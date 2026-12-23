@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>kid water front tall</title>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M45.5 128 V111 C45.5 54 105 50 128 14 C150 50 210.5 57 210.5 111 V128 H196 Q191 97 182 88  C173 69 148 65 129 65 C94 65 66.125 87 66.125 110 V128Z" fill="#96bbc0" stroke="none"/>
+    <path d="M45.5 128 V111 C45.5 54 105 50 128 14 C150 50 210.5 57 210.5 111 V128 M182 88 C173 69 148 65 129 65 C94 65 66.125 87 66.125 110 V128" fill="none" stroke-width="6.2" stroke-linecap="round"/>
+    <path d="M172 72 Q181 83 189 103 L200 104 L192 78Z" fill="#96bbc0" stroke="none"/>
+    <path d="M201 129 H193 Q193 111 188 100 L200 99Z" fill="#96bbc0" stroke="none"/>
+    <path d="M193 128 H186.7 Q187 120 188 114 Q191 116 193 128Z" fill="#1a1a1a" stroke="none"/>
+    <path d="M64 83 Q70 71 82 65" fill="none" stroke-width="7" stroke="#d3e4e8"/>
+  </g>
+</svg>

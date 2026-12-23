@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>potter costume: jug</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-1 round 2. D-044/D-045. No baked text or anatomy.</desc>
-  <path d="M215 171 Q236 159 237 181 Q237 199 217 198 L215 189 Q229 192 229 181 Q228 174 217 180 Z" fill="#d19871" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 164 L208 164 L205 175 Q226 183 216 199 Q203 212 177 200 Q163 183 181 175 Z" fill="#d19871" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 164 Q190 156 208 164 Q195 173 176 164 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <title>kid potter front jug</title>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M207 157 C164 138 164 195 209 181Z" stroke-width="14" fill="#fff1d5"/>
+    <path d="M207 157 C164 138 164 195 209 181" stroke-width="5" stroke="#d19871" fill="none"/>
+    <path d="M192 149 Q214 152 232 146 L227 159 C241 182 232 201 210 201 C183 201 180 178 197 162Z" fill="#d19871" stroke-width="6"/>
+  </g>
 </svg>

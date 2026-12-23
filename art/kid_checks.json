@@ -1,9 +1,12 @@
 {
   "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
-  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite"],
+  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero"],
   "checkedWild": ["star", "marble_run", "magic_slate"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
+    "water": [["kid_water_back_lining", "kid_water_front_pool"]],
+    "hero": [["kid_hero_back_cape", "kid_hero_front_clasp"]],
+    "firefighter": [["kid_firefighter_back_hose", "kid_firefighter_front_nozzle"]],
     "harbor": [["kid_harbor_front_dock", "kid_harbor_front_anchor"], ["kid_harbor_front_dock", "kid_harbor_front_water"]],
     "kite": [["kid_kite_front_kite", "kid_kite_front_line"], ["kid_kite_front_line", "kid_kite_front_spool"]],
     "observatory": [["kid_observatory_front_dome", "kid_observatory_front_telescope"]],

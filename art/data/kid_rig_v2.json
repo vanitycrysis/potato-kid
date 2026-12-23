@@ -2765,40 +2765,7 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_water_front_hood",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "face_centre",
-          "sourcePivot": [
-            128,
-            116
-          ],
-          "fitByBody": {
-            "round": [
-              1.16,
-              1
-            ],
-            "tall": [
-              1.16,
-              1
-            ],
-            "squat": [
-              1.16,
-              1
-            ],
-            "bean": [
-              1.16,
-              1
-            ]
-          }
-        }
-      ]
-    },
-    "firefighter": {
-      "status": "final",
-      "components": [
-        {
-          "asset": "kid_firefighter_back_hose",
+          "asset": "kid_water_back_lining",
           "status": "final",
           "layer": "back",
           "attachTo": "torso",
@@ -2812,12 +2779,185 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.825,
+              1.08
             ],
             "squat": [
-              1.08,
-              0.9
+              1.101,
+              0.78
+            ],
+            "bean": [
+              1.016,
+              0.94
+            ]
+          }
+        },
+        {
+          "asset": "kid_water_front_pool",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.825,
+              1.08
+            ],
+            "squat": [
+              1.101,
+              0.78
+            ],
+            "bean": [
+              1.016,
+              0.94
+            ]
+          }
+        },
+        {
+          "asset": "kid_water_front_hood",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              1.101,
+              1
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_water_front_tall",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            44
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_water_front_bean",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            143,
+            58
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_water_front_fold",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "firefighter": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_firefighter_back_hose",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              1,
+              1
             ],
             "bean": [
               1,
@@ -2859,8 +2999,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -2872,7 +3012,7 @@
               1
             ],
             "squat": [
-              1,
+              0.96,
               1
             ],
             "bean": [
@@ -2981,8 +3121,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -2990,15 +3130,15 @@
               1
             ],
             "tall": [
-              1,
+              1.08,
               1
             ],
             "squat": [
-              1,
+              0.94,
               1
             ],
             "bean": [
-              1,
+              1.1,
               1
             ]
           }
@@ -3108,7 +3248,7 @@
           "layer": "back",
           "attachTo": "torso",
           "sourcePivot": [
-            128,
+            126.8,
             166
           ],
           "fitByBody": {
@@ -3117,26 +3257,26 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.91,
+              1.08
             ],
             "squat": [
-              1.08,
-              0.9
+              1.068,
+              0.82
             ],
             "bean": [
               1,
-              1
+              0.965
             ]
           }
         },
         {
-          "asset": "kid_hero_front_medal",
+          "asset": "kid_hero_front_clasp",
           "status": "final",
           "layer": "front",
           "attachTo": "torso",
           "sourcePivot": [
-            128,
+            126.8,
             166
           ],
           "fitByBody": {
@@ -3145,16 +3285,16 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.91,
+              1.08
             ],
             "squat": [
-              1.08,
-              0.9
+              1.068,
+              0.82
             ],
             "bean": [
               1,
-              1
+              0.965
             ]
           }
         }
@@ -3342,41 +3482,13 @@
           }
         },
         {
-          "asset": "kid_gardener_front_apron",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
           "asset": "kid_gardener_front_trowel",
           "status": "final",
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -3388,8 +3500,8 @@
               1
             ],
             "squat": [
-              1,
-              1
+              0.93,
+              0.89
             ],
             "bean": [
               1,
@@ -4473,8 +4585,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -4486,36 +4598,8 @@
               1
             ],
             "squat": [
-              0.88,
-              0.95
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_potter_front_apron",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
+              0.93,
+              0.86
             ],
             "bean": [
               1,
@@ -4567,8 +4651,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -4576,43 +4660,15 @@
               1
             ],
             "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              0.94,
-              1
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_blacksmith_front_apron",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
               1.08,
-              0.9
+              1
+            ],
+            "squat": [
+              0.92,
+              1
             ],
             "bean": [
-              1,
+              1.12,
               1
             ]
           }
@@ -4687,27 +4743,27 @@
           "asset": "kid_captain_front_wheel",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
+          "attachTo": "torso",
           "sourcePivot": [
-            202,
-            168
+            128,
+            166
           ],
           "fitByBody": {
             "round": [
-              1,
-              1
+              0.96,
+              0.96
             ],
             "tall": [
               1,
               1
             ],
             "squat": [
-              0.85,
-              0.95
+              0.68,
+              0.655
             ],
             "bean": [
-              1,
-              1
+              0.89,
+              0.89
             ]
           }
         },

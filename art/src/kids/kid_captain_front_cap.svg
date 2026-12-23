@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>captain costume: cap</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-1. D-044/D-045. No baked text or anatomy.</desc>
-  <path d="M103 52 Q101 36 118 36 L144 39 L152 53 Z" fill="#809ba9" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 53 L155 53 L167 62 Q151 70 131 62 L102 60 Z" fill="#809ba9" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <title>kid captain front cap</title>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M76 60 C61 53 38 37 59 34 C101 29 129 14 148 21 C186 31 234 37 181 60Z" fill="#fff1d5" stroke-width="7.5"/>
+    <path d="M71 56 Q123 45 184 53 L181 70 L77 72Z" fill="#d8b576" stroke-width="6"/>
+    <path d="M76 70 Q129 59 182 67 L202 76 C184 94 118 92 76 70Z" fill="#809ba9" stroke-width="7.5"/>
+  </g>
 </svg>

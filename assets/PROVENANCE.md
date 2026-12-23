@@ -424,3 +424,13 @@ After Claude's first review, ChatGPT/Codex raised and reshaped the pretzel, move
 ChatGPT/Codex drew 21 original SVG costume parts and authored the habits for Moon Garden, Windmill, Soup, Kiln, Patisserie, Harbor, Observatory and Kite under D-107 and D-109. Windmill's four sails and hub rotate together on a fixed tower. The drawings use the owner's 22 WebP sketches and approved Potato Kid art as style references. The shared bodies, faces and motion marks are unchanged. No external art or audio was added. The existing motion build and Chromium export scripts generate the frame data, sidecars and trimmed PNGs. Claude's review is pending.
 
 After Claude's first review, ChatGPT/Codex redrew Windmill as the mill itself. Two pairs of canvas sails turn around a fixed hub above the tower door. Soup gained a round ladle and lost the steam mark in its habit. Kiln gained a wider hearth with a plain clay pot and two separate flames. All revised drawings are original hand-authored SVGs. ChatGPT/Codex also updated the costume references in the personality text for both batches.
+
+## ART-AUDIT, batch 3 (2026-12-23)
+
+ChatGPT/Codex hand-drew 16 original SVG costume parts and revised eight habits under D-107 and D-109. Water, Firefighter, Gardener, Blacksmith, Chef and Potter retain their original designs. Captain has a peaked cap and a turning helm. Hero has a swept cape and a round clasp. The owner's 22 sketches guided the drawing, especially the Cook sequence for Chef. The shared bodies, faces and motion marks are unchanged. The motion build and Chromium export scripts generated the clip data, sidecars and trimmed PNGs. No outside art or audio was added. Claude's review is pending.
+
+After Claude's first review, ChatGPT/Codex drew Water's pointed hood and rounded lower half, Hero's back cape and clasp, Gardener's pointed trowel and Captain's wooden wheel. The four habits follow the revised drawings. Gardener, Blacksmith and Potter lost their apron patches. Blacksmith's and Potter's descriptions now match the props. All revised art is original hand-authored SVG.
+
+After Claude's second review, ChatGPT/Codex redrew Water with open, overlapping sides and a blue lining. Round and squat share a hood. Tall and bean have their own cuts so the body's existing ink can form part of the opening. A small blue fold smooths the bean's left edge. Zero scale hides the unused cuts on each body. The flying drops use the common pool's fit.
+
+ChatGPT/Codex redrew Hero's collar in the same brick red as the cape, with a small gold diamond clasp and a turned-up right hem. The cape billows from the shoulders during takeoff. Both revisions are original hand-authored SVG and motion data.

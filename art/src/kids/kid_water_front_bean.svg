@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>kid water front bean</title>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M22.9 142 V126 C22.9 65 97 66 138 21 C165 61 226.1 68 226.1 126 V142 L201.2 142 V124 C201.2 94 171 77 136 77 C111 77 100 80 86 91 Q52 100 38 123 L39 142Z" fill="#96bbc0" stroke="none"/>
+    <path d="M22.9 142 V126 C22.9 65 97 66 138 21 C165 61 226.1 68 226.1 126 V142 M201.2 142 V124 C201.2 94 171 77 136 77 C111 77 100 80 86 91" fill="none" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M73 102 Q79 92 85 87 L90 93 Q81 100 76 103Z" stroke="none" fill="#1a1a1a"/>
+    <path d="M44 143 Q43 137 44 134 L37 130 L35 143Z" stroke="none" fill="#96bbc0"/>
+    <path d="M44.2 143 Q43 138 47 134 L52 129 V143Z" stroke="none" fill="#1a1a1a"/>
+    <path d="M49 94 Q57 81 71 74" fill="none" stroke-width="8" stroke="#d3e4e8"/>
+  </g>
+</svg>

@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>kid firefighter front nozzle</title>
-  <desc>Original Potato Kid v2 vector art. Status: final. Revision: asset-playable-a-1.</desc>
-  <g transform="translate(6 0)"><path d="M199 163 L217 169 L222 158 L205 151 Z" fill="#c6ad82" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 158 L188 144 L195 135 L213 151 Z" fill="#a8b8ae" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 143 L195 132 L202 138 L192 149 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g></svg>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M202 158 L215 132 L228 140 L222 165Z" fill="#809ba9" stroke-width="6"/>
+    <path d="M196 167 Q193 173 200 176 L216 183 Q222 185 224 178 L232 157 L203 151Z" fill="#d8b576" stroke-width="6"/>
+  </g>
+</svg>

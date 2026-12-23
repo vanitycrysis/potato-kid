@@ -5,18 +5,17 @@ import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, T
 import { bake, clamp01, keys, sin } from './lib.mjs';
 
 export const tier3 = {
-  /** Hero Kid: chest out, cape streaming, and the medal catches the light. */
-  hero: bake(2.4, (t) => {
-    const proud = keys([[0, 0], [0.3, -0.5, 'out'], [0.6, 1, 'out'], [1.6, 1], [2.1, 0, 'inOut']])(t);
+  /** A tiny take-off. The cape fills, then lags behind as the feet touch down. */
+  hero: bake(2.4, (t, i) => {
+    const soar = keys([[0, 0], [5, -0.4], [10, 1, 'out'], [15, 1], [20, -0.38, 'in'], [24, 0.1], [28, 0]])(i);
+    const billow = keys([[0, 0], [6, -0.15], [11, 1], [16, 0.75], [21, -0.2], [25, 0.08], [28, 0]])(i);
     return {
-      ...stretch(1 + 0.04 * proud),
-      rot: -1.5 * proud,
-      pivotY: MID,
+      body: i >= 8 && i <= 17 ? 'wave_high' : i >= 6 && i <= 19 ? 'wave_low' : 'stand',
+      y: -17 * Math.max(0, soar), rot: -5 * soar, pivotY: MID,
+      ...stretch(1 + 0.07 * Math.min(0, soar)),
       parts: {
-        [part('hero', 'back_cape')]: { sx: 1 + 0.1 * Math.max(0, proud), rot: Math.max(0, proud) * (4 + 3 * sin(t * 2.5)) },
-        [part('hero', 'front_medal')]: { y: 3 + 2 * Math.max(0, proud), rot: shake(t, 0.6, 0.8, 2, 4) },
+        [part('hero', 'back_cape')]: { about: [128, 132], sy: 1 + 0.1 * billow },
       },
-      marks: [fly('spark', TORSO, t, 0.75, 0.6, 26, 22, 10, -6, { s0: 0.4, s1: 0.5 })],
     };
   }),
 
@@ -36,23 +35,23 @@ export const tier3 = {
     };
   }),
 
-  /** Roll the blade down into two scoops. Earth comes off the rising tip. */
+  /** Plant the trowel, prise up one scoop and flick the soil off its tip. */
   gardener: bake(2.4, (t, i) => {
     const tool = part('gardener', 'front_trowel');
     const dig = frame => {
-      const angle = keys([[0, 0], [3, -9], [7, 105, 'in'], [10, 22, 'out'], [12, 6], [15, 111, 'in'], [19, 18, 'out'], [25, 0]])(frame);
-      const load = Math.max(0, angle / 110);
+      const angle = keys([[0, 0], [5, -9], [10, 30, 'in'], [13, 36], [17, -10, 'out'], [21, -5], [28, 0]])(frame);
+      const load = Math.max(0, angle / 36);
       return {
-        ...stretch(1 - 0.065 * load), rot: 3 * load, pivotY: MID,
+        ...stretch(1 - 0.055 * load), rot: 3 * load, pivotY: MID,
         parts: {
-          [tool]: { about: [209, 162], x: -2, y: -4, rot: angle, sx: 0.93, sy: 0.93 },
-          [part('gardener', 'front_hat')]: { rot: 5 * load },
+          [tool]: { about: [201, 163], rot: angle, y: 4 * load },
+          [part('gardener', 'front_hat')]: { rot: 4 * load },
         },
       };
     };
     const pose = dig(i);
-    pose.marks = [8, 16].map(start => cast('soil', onPart(dig(start), tool, 232, 140), i - start, 8, 21, 42,
-      { size: 0.42, arc: 21, spin: 150 }));
+    pose.marks = [cast('soil', onPart(dig(16), tool, 233, 213), i - 16, 9, 36, 23,
+      { size: 0.56, arc: 27, spin: 170 })];
     return pose;
   }),
 
@@ -182,16 +181,18 @@ export const tier3 = {
     };
   }),
 
-  /** Roll the lip below the body of the jug. Right it after the last drop. */
+  /** Tip the pitcher by its handle. Wait for the last drop before setting it upright. */
   potter: bake(2.4, (t, i) => {
     const jug = part('potter', 'front_jug');
-    const tip = keys([[0, 0], [4, -0.08], [10, 1], [18, 1], [25, 0]])(i);
-    const pose = {
-      rot: -2 * tip, pivotY: MID,
-      parts: { [jug]: { about: [205, 165], y: -8, x: -3, rot: -76 * tip, sx: 1 - 0.12 * tip, sy: 1 - 0.13 * tip } },
-    };
-    const lip = onPart(pose, jug, 176, 164);
-    pose.marks = [10, 13, 16].map(start => cast('drop', lip, i - start, 7, -26, 48, { size: 0.4, grow: 0.14, angle: 52, spin: -52, arc: 9 }));
+    const tip = keys([[0, 0], [4, -0.08], [10, 1], [18, 1], [25, -0.05], [28, 0]])(i);
+    const pour = amount => ({
+      rot: -2 * amount, pivotY: MID,
+      parts: { [jug]: { about: [199, 166], rot: 78 * amount, x: -3 * amount, y: 5 * amount } },
+    });
+    const pose = pour(tip);
+    const lip = onPart(pour(1), jug, 232, 146);
+    pose.marks = [10, 12, 17].map(start => cast('drop', lip, i - start, 6, 23, 36,
+      { size: start === 17 ? 0.32 : 0.46, angle: -90, spin: 90, arc: 8 }));
     return pose;
   }),
 
@@ -213,10 +214,10 @@ export const tier3 = {
     const lift = keys([[0, 0], [4, -0.3], [8, 1, 'out'], [11, 0.65], [16, 1], [20, 1], [24, -0.1], [27, 0]])(i);
     const pose = {
       ...stretch(1 + 0.038 * lift), rot: -2 * lift, pivotY: MID,
-      parts: { [hammer]: { about: [209, 157], y: -13 * lift, rot: 5 + lift, sx: 0.82, x: 1.5 } },
+      parts: { [hammer]: { about: [204, 165], y: -12 * lift, rot: -2 * lift } },
     };
     const flash = span(i, 13, 9);
-    pose.marks = [flash >= 0 && mark('spark', ...onPart(pose, hammer, 202 + 28 * flash, 82),
+    pose.marks = [flash >= 0 && mark('spark', ...onPart(pose, hammer, 181 + 47 * flash, 39 + 6 * flash),
       { s: 0.7 * Math.sin(Math.PI * flash), rot: 70 * flash, a: Math.min(1, 5 * flash, 5 * (1 - flash)) })];
     return pose;
   }),
@@ -239,11 +240,11 @@ export const tier3 = {
 
   /** Take up the slack, hold the new heading and ease the wheel back to centre. */
   captain: bake(2.4, (t, i) => {
-    const steer = keys([[0, 0], [3, -9], [12, 67], [17, 67], [25, -5], [28, 0]])(i);
+    const steer = keys([[0, 0], [3, -9], [12, 43], [17, 43], [25, -5], [28, 0]])(i);
     return {
       rot: -steer / 24, pivotY: MID,
       parts: {
-        [part('captain', 'front_wheel')]: { about: [217, 147], rot: steer, y: -1 },
+        [part('captain', 'front_wheel')]: { about: [128, 176], rot: steer },
         [part('captain', 'front_cap')]: { rot: steer / 14 },
       },
     };

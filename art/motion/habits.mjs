@@ -45,20 +45,22 @@ export const habits = {
     };
   }),
 
-  /** Water Kid: shakes itself like a wet dog, and the drops fly. */
-  water: bake(2, (t) => {
-    const wob = shake(t, 0.35, 0.9, 5, 1);
-    return {
-      rot: 5 * wob,
+  /** Water wrings out the hood with a two-beat shake. Drops break off its curved sides. */
+  water: bake(2, (t, i) => {
+    // All three cuts of the hood share the pool's width. Project from that common fit.
+    const pool = part('water', 'front_pool');
+    const pose = frame => ({
+      rot: keys([[0, 0], [4, -4], [7, 5], [10, -5], [13, 4], [16, -2], [19, 1], [23, 0]])(frame),
       pivotY: MID,
-      ...stretch(keys([[0, 1], [0.3, 0.95, 'out'], [0.45, 1.02], [1.3, 1.01], [1.5, 1, 'inOut']])(t)),
-      parts: { [part('water', 'front_hood')]: { sx: 1 + 0.05 * Math.abs(wob), sy: 1 - 0.03 * Math.abs(wob), rot: -2 * wob } },
-      marks: [
-        fly('drop', 'face_centre', t, 0.45, 0.6, -86, -20, -42, 10, { arc: 22, s0: 0.6, rot: -60 }),
-        fly('drop', 'face_centre', t, 0.6, 0.6, 88, -24, 44, 6, { arc: 22, s0: 0.6, rot: 60 }),
-        fly('drop', 'face_centre', t, 0.8, 0.6, -80, 6, -38, 22, { arc: 16, s0: 0.5, rot: -70 }),
-        fly('drop', 'face_centre', t, 0.95, 0.6, 82, 2, 40, 24, { arc: 16, s0: 0.5, rot: 70 }),
-      ],
+      ...stretch(keys([[0, 1], [4, 0.96], [7, 1.02], [13, 1.01], [16, 0.98], [22, 1]])(frame)),
+    });
+    return {
+      ...pose(i), face: i >= 6 && i <= 10 ? 'blink' : 'inherit',
+      marks: [7, 10, 13].map(start => {
+        const side = start === 10 ? -1 : 1;
+        return cast('drop', onPart(pose(start), pool, 128 + 83 * side, 89), i - start, 8,
+          55 * side, 18, { arc: 26, size: start === 13 ? 0.45 : 0.65, angle: -90 * side, spin: 90 * side });
+      }),
     };
   }),
 
@@ -114,38 +116,32 @@ export const habits = {
       ...stretch(keys([[0, 1], [4, 0.96], [6, 1.04], [15, 1.01], [17, 0.95], [22, 1]])(i)),
       faceY: k < 0 ? 0 : -2.5 * Math.sin(k * Math.PI),
       parts: {
-        [pan]: { about: [202, 169], y: -10, rot: keys([[0, 0], [4, 18], [6, -24], [10, 0], [16, 0], [17, 15], [21, 0]])(i) },
+        [pan]: { about: [190, 165], rot: keys([[0, 0], [4, 11], [6, -16], [10, 0], [16, 0], [17, 11], [21, 0]])(i) },
         [part('chef', 'front_hat')]: { rot: keys([[4, 0], [7, -6, 'out'], [11, 3], [15, 0]])(i) },
       },
     };
-    const [, x, y] = onPart(pose, pan, 220, 162);
+    const [, x, y] = onPart(pose, pan, 218, 155);
     const lift = k < 0 ? 0 : 4 * k * (1 - k);
-    pose.marks = [i < 3 || i > 19 ? null : mark('food', HAND, x + 12 * lift, y - 5 - 72 * lift,
-      { s: 0.59, rot: pose.parts[pan].rot + (k < 0 ? 0 : k * 360), a: Math.min(1, (i - 2) / 3, (20 - i) / 3) })];
+    pose.marks = [i < 3 || i > 19 ? null : mark('food', HAND, x + 18 * lift, y - 6 - 66 * lift,
+      { s: 0.69, rot: pose.parts[pan].rot + (k < 0 ? 0 : k * 360), a: Math.min(1, (i - 2) / 3, (20 - i) / 3) })];
     return pose;
   }),
 
-  /** Brace against the hose and swing the nozzle up and out before opening it. */
-  firefighter: bake(2.2, (t, i) => {
+  /** Brace the hose, open the nozzle, then ease it upright as the pressure falls. */
+  firefighter: bake(2, (t, i) => {
     const nozzle = part('firefighter', 'front_nozzle');
-    const aim = keys([[0, 0], [3, 0.18], [7, 1], [17, 1], [24, 0]])(i);
-    const pose = {
-      rot: -3 * aim, pivotY: MID, ...stretch(1 - 0.025 * aim),
+    const aim = keys([[0, 0], [4, -0.2], [7, 1, 'out'], [15, 1], [19, -0.1], [23, 0]])(i);
+    const brace = amount => ({
+      rot: -3 * amount, pivotY: MID, ...stretch(1 - 0.023 * amount),
       parts: {
-        [nozzle]: { about: [209, 159], rot: 78 * aim, x: -2, y: -2 },
-        [part('firefighter', 'front_helmet')]: { rot: -5 * aim },
+        [nozzle]: { about: [208, 166], rot: 8 * amount },
+        [part('firefighter', 'front_helmet')]: { rot: -3 * amount },
       },
-    };
-    // The SVG translates the mouth by 6. Its outward normal is (-11,-10).
-    const mouth = onPart(pose, nozzle, 196, 137.5);
-    const angle = Math.atan2(-10, -11) + (78 - 3) * Math.PI / 180;
-    pose.marks = [7, 9, 11, 13, 15].map(start => {
-      const age = i - start;
-      if (age < 0 || age >= 7) return null;
-      const k = age / 7;
-      return mark('drop', HAND, mouth[1] + 65 * Math.cos(angle) * k, mouth[2] + 65 * Math.sin(angle) * k + 56 * k * k,
-        { s: 0.43 + 0.15 * k, rot: 90 + angle * 180 / Math.PI + 85 * k, a: Math.min(1, 3 * (1 - k)) });
     });
+    const pose = brace(aim);
+    const mouth = onPart(brace(1), nozzle, 221.5, 136);
+    pose.marks = [7, 9, 11, 13, 15].map(start =>
+      cast('drop', mouth, i - start, 7, 78, -4, { arc: 23, size: 0.49, grow: 0.07, angle: -138, spin: 88 }));
     return pose;
   }),
 
