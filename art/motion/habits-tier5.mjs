@@ -5,25 +5,32 @@ import { fly, mark, MID, part, shake, span, stretch, HAND, HEAD } from './habit-
 import { bake, clamp01, keys, sin } from './lib.mjs';
 
 export const tier5 = {
-  /** Four beats, with the head of each note starting on the drum skin. */
-  festival: bake(2.6, (t, i) => {
+  /** A marching cadence. Each side of the drum gives under its beat, then rebounds. */
+  festival: bake(2.75, (t, i) => {
     const drum = part('festival', 'front_drum');
-    const beats = [5, 10, 15, 21];
+    const beats = [5, 10, 13, 20];
     const play = frame => {
-      const beat = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start) / 2));
+      let tilt = 0;
+      let press = 0;
+      beats.forEach((start, n) => {
+        const impulse = keys([[-3, 0], [-2, -0.25], [0, 1, 'in'], [2, -0.25, 'out'], [4, 0]])(frame - start);
+        press += impulse;
+        tilt += impulse * (n % 2 ? 1 : -1);
+      });
       return {
-        ...stretch(1 - 0.045 * beat),
+        sy: 1 - 0.048 * press,
         parts: {
-          [drum]: { about: [207, 178], y: -22, sy: 1 - 0.2 * beat, rot: -15 * beat },
-          [part('festival', 'front_bunting')]: { rot: 5 * beat },
+          [drum]: { rot: 4 * tilt, sy: 1 - 0.18 * press, y: 3 * press },
+          [part('festival', 'back_pennants')]: { rot: -2 * tilt },
         },
       };
     };
     const pose = play(i);
     pose.marks = beats.map((start, n) => {
-      const [, x, y] = onPart(play(start), drum, 218, 177);
-      return cast('note', [HAND, x + 5, y - 9], i - start, 9, n % 2 ? 24 : 38, -58,
-        { size: 0.72, grow: 0.2, spin: n % 2 ? 16 : -18 });
+      const side = n % 2 ? 1 : -1;
+      const [anchor, x, y] = onPart(play(start), drum, 128 + 72 * side, 164);
+      return cast('note', [anchor, x + 5, y - 10], i - start, 10, 49 * side, -66,
+        { size: 0.77, grow: 0.28, spin: 23 * side });
     });
     return pose;
   }),
@@ -46,21 +53,17 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Present the tray, then let the two shoots unfurl a leaf apiece. */
-  botanical_garden: bake(2.8, (t, i) => {
-    const tray = part('botanical_garden', 'front_tray');
-    const show = keys([[0, 0], [8, 1, 'out'], [23, 1], [31, 0]])(i);
+  /** Stretch up and bloom along the arch, from the crown to the right post. */
+  botanical_garden: bake(3, (t, i) => {
+    const arch = part('botanical_garden', 'back_trellis');
+    const rise = keys([[0, 0], [4, -0.55], [11, 1, 'out'], [24, 1], [34, 0]])(i);
     const pose = {
-      ...stretch(1 + 0.045 * show),
-      parts: {
-        [tray]: { about: [205, 184], x: 3, y: -24, rot: -14 * show },
-        [part('botanical_garden', 'back_trellis')]: { rot: 3 * show * sin(t * 0.7) },
-      },
+      sy: 1 + 0.025 * rise,
+      parts: { [arch]: { y: -4 * rise } },
     };
-    pose.marks = [9, 13].map((start, n) => {
-      const s = keys([[start, 0], [start + 5, 0.49, 'back'], [23, 0.49], [29, 0]])(i);
-      const [, x, y] = onPart(pose, tray, n ? 220 : 213, n ? 175 : 174);
-      return s > 0 && mark('leaf', HAND, x + (n ? 15 : -8) * s, y - 15 * s, { s, rot: n ? -14 : 92 });
+    pose.marks = [[7, 123, 28], [12, 181, 31], [17, 214, 68]].map(([start, x, y], n) => {
+      const s = keys([[start, 0], [start + 5, 0.9, 'back'], [24 + n, 0.9], [31 + n, 0]])(i);
+      return s > 0.2 && mark('bloom', ...onPart(pose, arch, x, y), { s, rot: n * 24 - 20 * s });
     });
     return pose;
   }),
@@ -146,26 +149,22 @@ export const tier5 = {
     };
   }),
 
-  /** Flash twice. Each fan is centred on the torch axis at the lens. */
-  rescue_station: bake(2.8, (t, i) => {
-    const torch = part('rescue_station', 'front_torch');
-    const alert = keys([[0, 0], [6, 1], [26, 1], [32, 0]])(i);
-    const angle = alert * keys([[11, 34], [19, 19]])(i);
+  /** Sound the alarm. The mounted ring winds back and snaps through a quarter turn. */
+  rescue_station: bake(2.5, (t, i) => {
+    const ring = part('rescue_station', 'front_ring');
+    const alert = keys([[0, 0], [5, -1], [10, 1, 'out'], [17, 0.65], [26, 0]])(i);
+    const turn = keys([[0, 0], [5, -16], [12, 103], [16, 84], [20, 92], [25, 90]])(i);
     const pose = {
-      y: -5 * alert,
-      parts: {
-        [torch]: { about: [213, 174], x: -6, y: -16, rot: angle },
-        [part('rescue_station', 'back_stretcher')]: { rot: 1.5 * alert },
-      },
+      sy: 1 + 0.026 * alert,
+      parts: { [ring]: { rot: turn } },
     };
-    const [, x, y] = onPart(pose, torch, 217.5, 168);
-    const k = Math.max(span(i, 8, 5), span(i, 20, 5));
-    pose.marks = [-1, 0, 1].map(ray => {
-      const a = angle + 26 * ray;
-      const length = 15 + 24 * k;
-      return k >= 0 && mark('tick', HAND, x + length * sin(a / 360), y - length * sin(a / 360 + 0.25),
-        { s: ray ? 0.66 : 0.9, rot: a - 90, a: 1 - k * k });
-    });
+    const [anchor, x, y] = onPart(pose, ring, 128, 55);
+    const k = Math.max(span(i, 9, 6), span(i, 17, 6));
+    if (k >= 0) {
+      pose.marks = [-1, 1].map(side =>
+        mark('tick', anchor, x + side * (59 + 26 * k), y - 23 - 6 * k,
+          { s: 0.74 + 0.2 * k, rot: -side * 21, a: 1 - k * k }));
+    }
     return pose;
   }),
 

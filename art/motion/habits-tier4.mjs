@@ -33,23 +33,20 @@ export const tier4 = {
     };
   }),
 
-  /** A long sniff dislodges one leaf from the rightmost flower. */
-  bouquet: bake(2.8, (t, i) => {
-    const flowers = part('bouquet', 'front_flowers');
-    const inhale = frame => {
-      const sniff = keys([[0, 0], [7, 1], [19, 1], [27, 0]])(frame);
+  /** A courtly bow, flowers first. One petal tumbles free as the posy tips. */
+  bouquet: bake(2.75, (t, i) => {
+    const bow = frame => {
+      const dip = keys([[0, 0], [4, -0.11], [11, 1], [17, 1], [26, -0.05], [32, 0]])(frame);
+      const tip = keys([[0, 0], [6, 1], [13, -9], [18, -8], [26, 3], [32, 0]])(frame);
       return {
-        rot: 2 * sniff, pivotY: MID, ...stretch(1 + 0.035 * sniff),
-        face: frame > 8 && frame < 20 ? 'asleep' : 'inherit',
-        parts: {
-          [flowers]: { about: [209, 159], y: -4 * sniff, rot: 2 * sniff },
-          [part('bouquet', 'front_wrap')]: { rot: -1.5 * sniff },
-        },
+        sy: 1 - 0.15 * dip, rot: -3 * dip, pivotY: MID,
+        face: frame >= 10 && frame < 20 ? 'asleep' : 'inherit',
+        parts: { [part('bouquet', 'front_flowers')]: { rot: tip, y: -5 * dip } },
       };
     };
-    const pose = inhale(i);
-    pose.marks = [cast('leaf', onPart(inhale(15), flowers, 228, 94), i - 15, 16, 32, 91,
-      { size: 0.56, arc: 14, spin: 215 })];
+    const pose = bow(i);
+    const from = onPart(bow(12), part('bouquet', 'front_flowers'), 44, 57);
+    pose.marks = [cast('petal', from, i - 12, 18, -30, 105, { size: 0.9, arc: 25, spin: -245 })];
     return pose;
   }),
 
@@ -119,15 +116,15 @@ export const tier4 = {
     return pose;
   }),
 
-  /** Pretzel Kid: the pretzel gives itself an extra twist one way, then the other, and springs back. */
-  pretzel: bake(2.4, (t) => {
-    const twist = keys([[0, 0], [0.5, 22, 'inOut'], [1.0, -22, 'inOut'], [1.3, 6, 'out'], [1.6, 0, 'inOut']])(t);
+  /** Wind the dough up tight, then let the whole knot spring wide. */
+  pretzel: bake(2.25, (t, i) => {
+    const coil = keys([[0, 0], [8, 1], [10, 1], [14, -0.55, 'out'], [18, 0.23], [22, -0.08], [26, 0]])(i);
     return {
-      rot: twist * 0.12,
-      pivotY: MID,
+      ...stretch(1 - 0.055 * coil),
+      rot: -3 * coil, pivotY: MID,
+      face: i === 10 || i === 11 ? 'blink' : 'inherit',
       parts: {
-        [part('pretzel', 'front_pretzel')]: { rot: twist, sx: 1 - Math.abs(twist) * 0.006, about: 'centre' },
-        [part('pretzel', 'front_ribbon')]: { rot: -twist * 0.3 },
+        [part('pretzel', 'front_pretzel')]: { sx: 1 - 0.23 * coil, sy: 1 + 0.08 * coil, rot: 10 * coil },
       },
     };
   }),

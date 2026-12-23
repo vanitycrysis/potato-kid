@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Marble Run Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><rect x="62" y="82" width="132" height="109" rx="20" fill="#fff1d5" stroke="#1a1a1a" stroke-width="7.5"/><path d="M34 91 Q15 64 43 47 L195 47 Q224 48 221 73 Q220 90 203 96 M48 172 Q23 178 33 198 Q42 211 71 211 L202 211 Q226 207 224 185" fill="none" stroke="#1a1a1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="40" r="18" fill="#9fbdc9" stroke="#1a1a1a" stroke-width="7.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Marble Run Kid - switchback chute</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff1d5" d="M53 62 L175 77 Q204 85 205 110 L192 131 Q185 139 171 143 L63 162 Q47 175 47 154 L47 83 Q47 65 53 62 Z"/>
+    <path stroke-width="32" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 L179 202"/>
+    <path stroke-width="20" stroke="#d8b576" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 L179 202"/>
+    <circle cx="56" cy="42" r="22" fill="#96bbc0"/>
+    <path d="M44 38 Q47 31 54 30" stroke-width="5"/>
+    <path fill="#bd655b" stroke-width="6" d="M24 48 Q46 56 85 54 L75 75 L40 71 Z"/>
+    <path fill="#bd655b" stroke-width="6" d="M150 170 Q186 175 224 172 Q219 216 187 216 Q154 216 150 170 Z"/>
+  </g>
+</svg>

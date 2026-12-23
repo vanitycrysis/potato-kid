@@ -148,27 +148,42 @@ export const wildHabits = {
     };
   }),
 
-  /** Magic Slate Kid: shakes itself clean in a blur, and blinks at the empty page. */
-  magic_slate: bake(2.4, (t) => ({
-    x: t > 0.3 && t < 1.0 ? 3 * flutter(t) : 0,
-    ...stretch(keys([[0, 1], [0.3, 0.97, 'out'], [1.0, 0.97], [1.2, 1.03, 'out'], [1.5, 1]])(t)),
-    face: t > 1.2 && t < 1.4 ? 'blink' : t > 1.7 && t < 1.9 ? 'blink' : 'inherit',
-    marks: [fly('dust', TORSO, t, 0.5, 0.7, -70, -40, -30, -14, { s0: 0.35, s1: 0.4 }), fly('dust', TORSO, t, 0.7, 0.7, 70, -44, 30, -12, { s0: 0.35, s1: 0.4 })],
-  })),
-
-  /** A second marble rolls downhill and back to the stop as the rail tips. */
-  marble_run: bake(3, (t, i) => {
+  /** A row of stars draws itself across the slate. One quick shake wipes it clean. */
+  magic_slate: bake(2.5, (t, i) => {
+    const wipe = keys([[0, 0], [14, 0], [17, -3], [19, 5], [21, -4], [23, 2], [26, 0]])(i);
     const pose = {
-      rot: keys([[0, 0], [6, 4], [12, 4], [18, -4], [25, -4], [32, 0]])(i),
-      pivotY: MID,
+      x: wipe, y: -Math.abs(wipe), rot: wipe * 0.65, pivotY: MID,
+      face: i === 19 || i === 20 ? 'blink' : 'inherit',
     };
-    pose.y = -0.65 * Math.abs(pose.rot);
-    // Top of the 15 px rail is 39.5. Leave half a pixel of contact.
-    const x = keys([[5, 91], [12, 149, 'in'], [17, 194, 'out'], [24, 143, 'in'], [30, 91, 'out']])(i);
-    const radius = 14;
-    pose.marks = [mark('bubble', ...project(pose, x, 40 - radius), {
-      s: radius / 15.25, rot: (x - 91) * 180 / (Math.PI * radius), a: Math.min(1, (i - 2) / 4, (34 - i) / 4),
-    })];
+    pose.marks = [0, 1, 2].map(n => {
+      const start = 2 + n * 4;
+      const s = keys([[start, 0], [start + 3, 0.75, 'back'], [16 + n, 0.75], [19 + n, 0]])(i);
+      return s > 0.3 && mark('star', ...project(pose, 85 + n * 43, 87), { s, rot: 14 * (n - 1) });
+    });
+    return pose;
+  }),
+
+  /** Feed one marble through the two bends, then dip as it lands in the cup. */
+  marble_run: bake(3, (t, i) => {
+    const lean = keys([[0, 0], [4, -1.5], [11, 3], [20, -3], [28, 2], [34, 0]])(i);
+    const catchBall = keys([[27, 0], [29, 1, 'in'], [32, -0.35, 'out'], [35, 0]])(i);
+    const pose = {
+      rot: lean, pivotY: MID, y: -Math.abs(lean),
+      sy: 1 - 0.05 * catchBall, face: i === 29 ? 'blink' : 'inherit',
+    };
+    // Centres along the chute, one per frame from release to the cup lip.
+    const route = [
+      [80, 61], [87, 62], [96, 63], [108, 65], [122, 67], [138, 69], [157, 71],
+      [178, 74], [196, 80], [208, 93], [212, 109], [207, 125], [196, 137],
+      [178, 143], [158, 146], [137, 150], [115, 153], [92, 157], [68, 161],
+      [46, 167], [35, 180], [43, 193], [61, 198], [85, 199], [111, 200],
+      [138, 201], [154, 201],
+    ];
+    const point = route[i - 3];
+    if (point) {
+      const size = Math.min(1, (i - 2) / 3, (30 - i) / 2);
+      pose.marks = [mark('bubble', ...project(pose, ...point), { s: 0.72 * size, rot: i * 58 })];
+    }
     return pose;
   }),
 
