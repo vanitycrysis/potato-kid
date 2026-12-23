@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { boot } from './helpers';
 
 // Motion v1 on the map (D-099..D-101): the fusion's moment, marks and their zoom gate, the
@@ -50,6 +50,64 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     expect(Math.max(...seen.frames.map((f) => f.childScaleY ?? 1))).toBeGreaterThan(1.1);
     expect(seen.frames.at(-1)!.clip).not.toBe('fusion_child');
     expect(seen.frames.at(-1)!.childScaleY).toBeCloseTo(1, 1);
+    expect(errors).toEqual([]);
+  });
+
+  /**
+   * Fuses a hero and a glassblower into a lantern, a kind already known by a recipe that is
+   * not, whose costume takes `delay` ms to come. Per frame, for `ms`: the parents on screen,
+   * whether the child is drawn, its clip and its effects.
+   */
+  const slowFusion = async (page: Page, delay: number, ms: number) => {
+    await page.route('**/kid_lantern_*', async (route) => {
+      await new Promise((r) => setTimeout(r, delay));
+      await route.continue();
+    });
+    const errors = await boot(page, '?seed=3&debug=1&calm=1');
+    await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'lantern');
+    // Both parents drawn, well apart, before they meet: their own costumes load too.
+    const hero = await page.evaluate(() => window.__PK__!.debugAdd!('hero', 1300, 3300, { body: 'round', scale: 1 }));
+    const far = await page.evaluate(() => window.__PK__!.debugAdd!('glassblower', 1300, 2700, { body: 'round', scale: 1 }));
+    for (const id of [hero, far]) await expect.poll(() => page.evaluate((k) => !!window.__PK__!.screenPointOf(k), id)).toBe(true);
+    const frames = await page.evaluate(async (span) => {
+      const pk = window.__PK__!;
+      const box = pk.kids().find((k) => k.type === 'hero')!.box;
+      pk.debugAdd!('glassblower', 1300 + (box.right - box.left) + 2, 3300, { body: 'round', scale: 1 });
+      const out: { ms: number; ghosts: number; born: boolean; drawn: boolean; clip: string | undefined; effects: string[] }[] = [];
+      const start = performance.now();
+      while (performance.now() - start < span) {
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        const child = pk.kids().find((k) => k.type === 'lantern');
+        const shown = child ? pk.presentationOf(child.id) : undefined;
+        out.push({ ms: performance.now() - start, ghosts: pk.ghosts!(), born: !!child, drawn: !!shown, clip: shown?.clip, effects: shown?.effects ?? [] });
+      }
+      return out;
+    }, ms);
+    return { frames, errors };
+  };
+
+  test('a fusion whose child is still loading: the parents wait, then all of it plays together (Codex review, PR #128)', async ({ page }) => {
+    const { frames, errors } = await slowFusion(page, 300, 3500);
+    const waiting = frames.filter((f) => f.born && !f.drawn);
+    expect(waiting.length).toBeGreaterThan(2);
+    for (const f of waiting) expect(f.ghosts).toBe(2);
+    // Once the child is there the parents still have their whole moment (5/12 s) to come.
+    const shown = frames.find((f) => f.drawn)!;
+    expect(shown.clip).toBe('fusion_child');
+    expect(frames.filter((f) => f.ghosts > 0).at(-1)!.ms - shown.ms).toBeGreaterThan(200);
+    // The discovery spark (0.5 s) waits for the child to come up out of the puff.
+    const spark = frames.filter((f) => f.effects.includes('discovery'));
+    expect(spark.at(-1)!.ms - spark[0]!.ms).toBeGreaterThan(700);
+    expect(frames.at(-1)!.ghosts).toBe(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('a child that takes too long does not hold its parents: they go, and it is born when it comes', async ({ page }) => {
+    const { frames, errors } = await slowFusion(page, 3500, 6500);
+    const gone = frames.find((f) => f.born && f.ghosts === 0)!;
+    expect(gone.drawn).toBe(false);
+    expect(frames.find((f) => f.drawn)?.clip).toBe('fusion_child');
+    expect(frames.at(-1)!.ghosts).toBe(0);
     expect(errors).toEqual([]);
   });
 

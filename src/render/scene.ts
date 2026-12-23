@@ -151,6 +151,8 @@ interface Drag {
  */
 /** How much of the way to the child's spot a fusion's parents travel before the puff takes them. */
 const GHOST_REACH = 0.8;
+/** Seconds a fusion's parents stand waiting for a child whose costume is still loading. */
+const GHOST_WAIT = 1;
 
 export class MapScene {
   readonly game: Game;
@@ -184,13 +186,13 @@ export class MapScene {
   /** Rare marks and sleeves, beneath every kid (GUI_MVP §16.1-16.2). */
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
-  /** Kids whose costume is still loading: their view, and what it should play, come after. */
-  private readonly pendingViews = new Map<number, ((v: KidRigView) => void)[]>();
+  /** Kids whose costume is still loading, each with the token of the load that will draw it. */
+  private readonly pendingViews = new Map<number, object>();
   /**
    * The parents of a fusion, for the moment they stay on screen (D-101, rig `meetSeconds`):
    * gone from the sim, their views slide together into the puff and are then destroyed.
    */
-  private readonly ghosts: { view: KidRigView; from: { x: number; y: number }; to: { x: number; y: number }; t: number }[] = [];
+  private readonly ghosts: { view: KidRigView; from: { x: number; y: number }; to: { x: number; y: number }; t: number; waited: number; cue: { childDrawn: boolean } }[] = [];
   /** Loaded costume types with no kid on the map, and since when (wall ms). */
   private readonly absentSince = new Map<KidId, number>();
   /** Types kept loaded however long they are absent: the Garden spawns them all the time. */
@@ -984,36 +986,36 @@ export class MapScene {
   }
 
   /**
-   * A kid's view, now if its costume is loaded, else as soon as it is (ROSTER-SCALE). The
-   * handle records what the view should play meanwhile (a spawn, an effect) and replays it.
+   * A kid's view, now if its costume is loaded, else as soon as it is (ROSTER-SCALE).
+   * `onDrawn` runs once, with the view, when it exists: start its spawn or effects there.
    */
-  private addView(kid: Kid): Pick<KidRigView, 'play' | 'startEffect'> {
-    if (this.art.textures.ready(kid.type)) return this.createView(kid);
-    const actions: ((v: KidRigView) => void)[] = [];
-    this.pendingViews.set(kid.id, actions);
+  private addView(kid: Kid, onDrawn?: (view: KidRigView) => void): void {
+    if (this.art.textures.ready(kid.type)) {
+      const view = this.createView(kid);
+      onDrawn?.(view);
+      return;
+    }
+    const pending = {};
+    this.pendingViews.set(kid.id, pending);
     // A failed load is retried with backoff while the kid still needs a view, so a
     // transient fetch failure never leaves it invisible for good (Codex review, PR #35).
     const attempt = (delay: number) => {
       this.art.textures.ensure(kid.type).then(
         () => {
-          if (this.pendingViews.get(kid.id) !== actions) return; // consumed while loading
+          if (this.pendingViews.get(kid.id) !== pending) return; // consumed while loading
           this.pendingViews.delete(kid.id);
           const live = this.game.state.world.kids.find((k) => k.id === kid.id);
           if (!live) return;
           const view = this.createView(live);
-          for (const a of actions) a(view);
+          onDrawn?.(view);
         },
         () => {
-          if (this.pendingViews.get(kid.id) !== actions) return;
+          if (this.pendingViews.get(kid.id) !== pending) return;
           window.setTimeout(() => attempt(Math.min(delay * 2, 30_000)), delay);
         },
       );
     };
     attempt(1000);
-    return {
-      play: (name) => void actions.push((v) => v.play(name)),
-      startEffect: (name) => void actions.push((v) => v.startEffect(name)),
-    };
   }
 
   private createView(kid: Kid): KidRigView {
@@ -1048,9 +1050,10 @@ export class MapScene {
   /**
    * A fusion's parent leaves the sim but stays on screen for `meetSeconds` (D-101): its view
    * becomes a ghost that slides from where it was drawn toward the child's spot. A ghost is
-   * decoration: it takes no press, and nothing else knows it.
+   * decoration: it takes no press, and nothing else knows it. It sets off once `cue` says the
+   * child is drawn, or after GHOST_WAIT.
    */
-  private ghostView(kidId: number, to: { x: number; y: number }): void {
+  private ghostView(kidId: number, to: { x: number; y: number }, cue: { childDrawn: boolean }): void {
     const view = this.views.get(kidId);
     if (!view || this.meetSeconds <= 0) {
       this.removeView(kidId);
@@ -1062,7 +1065,7 @@ export class MapScene {
     this.views.delete(kidId);
     this.prev.delete(kidId);
     view.root.eventMode = 'none';
-    this.ghosts.push({ view, from: { x: from.x, y: from.y }, to, t: 0 });
+    this.ghosts.push({ view, from: { x: from.x, y: from.y }, to, t: 0, waited: 0, cue });
     view.updateGhost(from.x, from.y, 0);
   }
 
@@ -1071,6 +1074,10 @@ export class MapScene {
     const total = this.meetSeconds;
     for (let i = this.ghosts.length - 1; i >= 0; i--) {
       const g = this.ghosts[i]!;
+      if (total > 0 && !g.cue.childDrawn && g.t === 0 && g.waited < GHOST_WAIT) {
+        g.waited += dt;
+        continue;
+      }
       g.t += dt;
       if (total <= 0 || g.t >= total) {
         g.view.destroy();
@@ -1817,7 +1824,7 @@ export class MapScene {
   private handle(e: GameEvent): void {
     switch (e.type) {
       case 'spawned':
-        this.addView(e.kid).play('spawn');
+        this.addView(e.kid, (v) => v.play('spawn'));
         // A rare or special newborn's burst, once it is on the map (GUI_MVP §15.5).
         if (e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
         break;
@@ -1830,7 +1837,7 @@ export class MapScene {
       }
       case 'unplanted':
         // Back from a plot by the Garden (D-074), as a sprout comes up; no burst.
-        this.addView(e.kid).play('spawn');
+        this.addView(e.kid, (v) => v.play('spawn'));
         break;
       case 'farming':
         // Off the map, into its field, at once (GUI_MVP §22.1): the field draws it from now.
@@ -1847,15 +1854,20 @@ export class MapScene {
         // they hop together into the puff, and the child, born where the sim resolved it,
         // stretches up out of it. Under reduced motion, or with a rig that has no such
         // moment, the parents vanish and the child is simply born (rig: fusion onStart).
+        // The puff and the child share the parents' timeline, so the parents wait for the
+        // child's costume when it is still loading (Codex review, PR #128).
         const meet = this.meetSeconds;
+        const cue = { childDrawn: false };
         for (const p of e.parents) {
           if (this.drag?.kidId === p.id) this.endHeld();
-          this.ghostView(p.id, { x: e.child.x, y: e.child.y });
+          this.ghostView(p.id, { x: e.child.x, y: e.child.y }, cue);
         }
-        const child = this.addView(e.child);
-        child.play(meet > 0 && this.art.rig.clips.fusion_child ? 'fusion_child' : 'spawn');
-        child.startEffect('fusion');
-        if (e.firstDiscovery) child.startEffect('discovery', meet);
+        this.addView(e.child, (child) => {
+          cue.childDrawn = true;
+          child.play(meet > 0 && this.art.rig.clips.fusion_child ? 'fusion_child' : 'spawn');
+          child.startEffect('fusion');
+          if (e.firstDiscovery) child.startEffect('discovery', meet);
+        });
         break;
       }
       default:
