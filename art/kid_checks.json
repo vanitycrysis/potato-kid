@@ -1,7 +1,8 @@
 {
-  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body).",
+  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
   "checked": ["bee", "sleepy", "umbrella", "wizard"],
   "checkedWild": ["star"],
+  "released": { "builder": ["kid_builder_front_brick"] },
   "joined": { "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]] },
   "under": { "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]] }
 }

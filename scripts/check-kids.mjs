@@ -14,6 +14,11 @@
 //           of any of its clips (D-045). Checked for every kid, always.
 //   cover   no front costume part moves onto the face in a clip, where it is clear of it
 //           standing (D-045). Checked for every kid, always.
+//   hold    in every clip frame that moves a prop in the right hand, the prop overlaps the arm
+//           by the grip rule's area (or, for an older costume that holds it by less, by what it
+//           has in that pose unmoved), and `joined` parts still overlap (D-098). Checked for
+//           every kid, always. `released` in art/kid_checks.json: props a habit lets go of on
+//           purpose (Builder tosses its brick).
 //   face    nothing in front covers or crowds the eyes and smirk, on any face, with the face
 //           where it rests and where a glance moves it (D-045)
 // Usage: npm run art:kids [-- --types wizard,bee] [--all]
@@ -113,10 +118,16 @@ const report = await page.evaluate(
     };
     // As KidRigView composes a part: the attachment (position plus any clip offset, rotation,
     // scale), then the part's fit for this body about its pivot.
-    const place = (asset, a, pivot, fit, offset = [0, 0]) => () => {
+    // `d`: a clip's transform of the part, about the attachment point or its own `pivotPx`.
+    const place = (asset, a, pivot, fit, offset = [0, 0], d = {}) => () => {
       ctx.translate(a.position[0] + offset[0], a.position[1] + offset[1]);
       ctx.rotate(((a.rotationDeg ?? 0) * Math.PI) / 180);
       ctx.scale(a.scale?.[0] ?? 1, a.scale?.[1] ?? 1);
+      const about = d.pivotPx ? [(d.pivotPx[0] - pivot[0]) * fit[0], (d.pivotPx[1] - pivot[1]) * fit[1]] : [0, 0];
+      ctx.translate((d.offsetPx?.[0] ?? 0) + about[0], (d.offsetPx?.[1] ?? 0) + about[1]);
+      ctx.rotate(((d.rotationDeg ?? 0) * Math.PI) / 180);
+      ctx.scale(d.scale?.[0] ?? 1, d.scale?.[1] ?? 1);
+      ctx.translate(-about[0], -about[1]);
       ctx.scale(fit[0], fit[1]);
       ctx.translate(-pivot[0], -pivot[1]);
       ctx.drawImage(images[asset], 0, 0, 256, 256);
@@ -142,6 +153,17 @@ const report = await page.evaluate(
       for (let i = 0; i < a.length; i++) if (a[i] && b[i]) n++;
       return n / (K * K);
     };
+    const armMasks = {};
+    const armMask = (bodyId, frameId) =>
+      (armMasks[`${bodyId}/${frameId}`] ??= mask(() => {
+        const armOf = arms[bodyId][frameId];
+        ctx.translate(armOf.shift[0], armOf.shift[1]);
+        ctx.lineWidth = 7.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#000';
+        ctx.stroke(new Path2D(armOf.d));
+      }));
     const out = [];
     for (const type of types) {
       const costume = rig.costumes[type];
@@ -151,15 +173,7 @@ const report = await page.evaluate(
         for (const [frameId, frame] of Object.entries(body.frames)) {
           const where = `${type} / ${bodyId} / ${frameId}`;
           const front = new Uint8Array(S * S);
-          const armOf = arms[bodyId][frameId];
-          const arm = mask(() => {
-            ctx.translate(armOf.shift[0], armOf.shift[1]);
-            ctx.lineWidth = 7.5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = '#000';
-            ctx.stroke(new Path2D(armOf.d));
-          });
+          const arm = armMask(bodyId, frameId);
           const masks = {};
           for (const c of costume.components) {
             const m = mask(place(c.asset, frame.attachments[c.attachTo], c.sourcePivot, c.fitByBody[bodyId] ?? [1, 1]));
@@ -337,9 +351,45 @@ const report = await page.evaluate(
       }
       return null;
     };
+    /** Every frame of `clip` that loses a held prop or parts a joined pair: [part, note]. */
+    const lostHolds = (type, clip, costume) => {
+      const lost = [];
+      const pairs = rules.joined[type] ?? [];
+      for (const [bodyId, body] of Object.entries(rig.bodies)) {
+        const at = (c, f, moved) => {
+          const a = body.frames[f.bodyFrame ?? 'stand'].attachments[c.attachTo];
+          return mask(place(c.asset, a, c.sourcePivot, c.fitByBody[bodyId] ?? [1, 1], moved ? f.attachmentOffsets?.[c.attachTo] : undefined, moved ? f.componentTransforms?.[c.asset] : undefined));
+        };
+        const part = (asset) => costume.components.find((c) => c.asset === asset);
+        const still = {};
+        for (const [i, f] of clip.frames.entries()) {
+          const moves = (c) => f.componentTransforms?.[c.asset] || f.attachmentOffsets?.[c.attachTo];
+          const pose = f.bodyFrame ?? 'stand';
+          const arm = armMask(bodyId, pose);
+          for (const c of costume.components) {
+            if (c.attachTo !== 'hand_right' || !moves(c) || rules.released[type]?.includes(c.asset)) continue;
+            const rest = (still[`${c.asset}/${pose}`] ??= shared(at(c, f, false), arm));
+            const area = shared(at(c, f, true), arm);
+            // Half a px² for the edge pixels a small turn moves.
+            if (area < Math.min(rules.gripArea, rest) - 0.5) lost.push([c.asset, `frame ${i} on ${bodyId}: ${area.toFixed(1)} px² on the arm, ${rest.toFixed(1)} unmoved`]);
+          }
+          for (const [a, b] of pairs) {
+            if (!moves(part(a)) && !moves(part(b))) continue;
+            const area = shared(at(part(a), f, true), at(part(b), f, true));
+            if (area < rules.joinArea) lost.push([`${a} + ${b}`, `frame ${i} on ${bodyId}: ${area.toFixed(1)} px² joined`]);
+          }
+        }
+      }
+      return lost;
+    };
     for (const [type, clipNames, margin, everyClip] of motionKids) {
       const costume = rig.costumes[type];
       const own = wildAll[type];
+      if (!own && costume) {
+        for (const clipName of everyClip) {
+          for (const [part, note] of lostHolds(type, motionClips[clipName], costume)) out.push({ rule: 'hold', where: `${type} / ${clipName}`, part, by: 0, note });
+        }
+      }
       if (!own && costume) {
         for (const clipName of everyClip) {
           const hit = partOnFace(motionClips[clipName], costume);
@@ -429,6 +479,7 @@ const report = await page.evaluate(
       faceShifts: [0, -5, 5],
       joined: checks.joined ?? {},
       under: checks.under ?? {},
+      released: checks.released ?? {},
     },
   },
 );
@@ -440,15 +491,15 @@ for (const p of report) {
   const key = `${p.rule}|${p.where.split(' / ')[0]}|${p.part}`;
   const g = groups.get(key) ?? { ...p, count: 0, wheres: [] };
   g.count++;
-  g.wheres.push(`${p.rule === 'motion' || p.rule === 'marks' || p.rule === 'cover' ? '' : p.where.split(' / ').slice(1).join('/')}${p.by ? ` ${p.by}px` : ''}${p.note ? ` (${p.note})` : ''}`.trim());
+  g.wheres.push(`${p.rule === 'motion' || p.rule === 'marks' || p.rule === 'cover' || p.rule === 'hold' ? '' : p.where.split(' / ').slice(1).join('/')}${p.by ? ` ${p.by}px` : ''}${p.note ? ` (${p.note})` : ''}`.trim());
   if (p.by >= g.by) Object.assign(g, { by: p.by, where: p.where });
   groups.set(key, g);
 }
-const said = { bounds: 'outside the lifetime box', grip: 'is not held by the right arm', face: 'crowds the face', join: 'do not join', under: 'shows', wild: 'is not wholly on the body', motion: 'leaves the lifetime box and its motion margin', marks: 'puts a mark across the face', cover: 'moves a part onto the face' };
+const said = { bounds: 'outside the lifetime box', grip: 'is not held by the right arm', face: 'crowds the face', join: 'do not join', under: 'shows', wild: 'is not wholly on the body', motion: 'leaves the lifetime box and its motion margin', marks: 'puts a mark across the face', cover: 'moves a part onto the face', hold: 'comes loose' };
 for (const g of groups.values()) {
   console.log(`${g.rule.padEnd(6)} ${g.where.split(' / ')[0]}: ${g.part} ${said[g.rule]} in ${g.count} pose(s)${g.by ? `, worst ${g.by} px` : ''}: ${g.wheres.slice(0, 8).join(', ')}${g.wheres.length > 8 ? ', …' : ''}`);
 }
 // Under --all the older costumes' drawing problems are only reported; a motion problem always fails.
-const failing = [...groups.values()].filter((g) => g.rule === 'motion' || g.rule === 'marks' || g.rule === 'cover' || !all || checks.checked.includes(g.where.split(' / ')[0]));
+const failing = [...groups.values()].filter((g) => g.rule === 'motion' || g.rule === 'marks' || g.rule === 'cover' || g.rule === 'hold' || !all || checks.checked.includes(g.where.split(' / ')[0]));
 console.log(`\n${types.length + wildTypes.length} kid(s) checked in every body and pose: ${groups.size === 0 ? 'no problems' : `${groups.size} problem(s)`}.`);
 if (failing.length) process.exit(1);
