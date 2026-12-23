@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Moon Garden Kid - night bloom</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#a5b58a" stroke-width="5.5" d="M133 59 Q151 44 164 60 Q181 50 197 63 Q179 86 157 71 Q143 79 133 59 Z"/>
+    <path fill="#bbb2cc" stroke-width="6" d="M150 30 C151 13 173 14 173 30 C190 26 194 47 178 50 C184 65 165 72 159 58 C149 72 133 58 142 48 C126 41 136 22 150 30 Z"/>
+    <circle fill="#fff1d5" stroke-width="4" cx="161" cy="41" r="6.5"/>
+  </g>
+</svg>

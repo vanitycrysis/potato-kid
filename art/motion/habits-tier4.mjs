@@ -129,19 +129,18 @@ export const tier4 = {
     };
   }),
 
-  /** Stir twice, draw the bowl up through the rim and ease it back in. */
-  soup: bake(2.8, (t, i) => {
-    const stir = span(i, 3, 16);
-    const turn = stir < 0 ? 0 : sin(stir * 2);
-    const dip = stir < 0 ? 0 : 1 - sin(stir * 2 + 0.25);
-    const scoop = keys([[18, 0], [23, 1, 'out'], [26, 1], [31, 0]])(i);
+  /** Swirl the ladle in the broth, then bring a spoonful up to the rim. */
+  soup: bake(2.5, (t, i) => {
+    const stir = span(i, 2, 14);
+    const turn = stir < 0 ? 0 : sin(stir);
+    const dip = stir < 0 ? 0 : 1 - sin(stir + 0.25);
+    const lift = keys([[16, 0], [21, 1, 'out'], [24, 1], [29, 0]])(i);
     return {
-      rot: -1.5 * turn, pivotY: MID, ...stretch(1 + 0.035 * scoop),
+      ...stretch(1 + 0.026 * lift),
       parts: {
         [part('soup', 'front_ladle')]: {
-          about: [220, 157], x: -15 - 2 * turn, y: -4 + 2 * dip - 21 * scoop, rot: 8 + 9 * turn + 6 * scoop,
+          about: [167, 158], x: -7 * turn + 3 * lift, y: 2.5 * dip - 4 * lift, rot: 6 * turn + 2 * lift,
         },
-        [part('soup', 'front_pot')]: { rot: -2 * turn, y: 3 * scoop },
       },
     };
   }),
@@ -244,18 +243,19 @@ export const tier4 = {
     };
   }),
 
-  /** Two strokes of the tile fan the flame, with the foot fixed to the hearth. */
-  kiln: bake(2.6, (t, i) => {
-    const arch = part('kiln', 'front_arch');
-    const fan = keys([[0, 0], [5, -1], [8, 1], [14, -1], [17, 1], [25, 0]])(i);
-    const s = keys([[4, 0], [9, 0.43], [14, 0.24], [18, 0.45], [22, 0.34], [28, 0]])(i);
-    const pose = {
-      ...stretch(1 - 0.02 * fan),
-      parts: { [part('kiln', 'front_tile')]: { about: [209, 170], x: -3, y: -13, rot: fan * 20 } },
+  /** Stoke the kiln. Two tongues of fire lick up around the pot and subside. */
+  kiln: bake(2.5, (t, i) => {
+    const heat = keys([[0, 0], [5, -0.5], [10, 1], [15, 0.48], [19, 0.82], [29, 0]])(i);
+    return {
+      ...stretch(1 + 0.026 * heat),
+      marks: [
+        fly('spark', HEAD, t, 0.66, 0.74, -75, -20, -16, -38, { s0: 0.4, s1: 0.24, rot: 64 }),
+        fly('spark', HEAD, t, 1.33, 0.68, 75, -20, 9, -33, { s0: 0.33, s1: 0.22, rot: -50 }),
+      ],
+      parts: {
+        [part('kiln', 'front_fire')]: { about: [128, 86], sy: 1 + 0.45 * heat },
+      },
     };
-    const [, x, y] = onPart(pose, arch, 128, 64);
-    pose.marks = [s > 0 && mark('flame', HEAD, x, y - 22 * s, { s })];
-    return pose;
   }),
 
   /** Aurora Kid: the curtain of light ripples across the sky behind it, and the pendant swings. */

@@ -348,7 +348,7 @@
       "hobbies": "Making doodles that loop back to where they began."
     },
     "soup": {
-      "description": "Carries a little pot and ladle with the air of someone expecting company. Sets out an extra bowl even on a quiet day.",
+      "description": "Carries a wide bowl of soup and a ladle with the air of someone expecting company. Sets out an extra bowl even on a quiet day.",
       "favouriteFood": "soup",
       "likes": "round bowls and a table with space for everyone.",
       "hatedFood": "apple",
@@ -436,23 +436,23 @@
       "hobbies": "Plotting patterns of bright dots, then inventing names for the patterns."
     },
     "botanical_garden": {
-      "description": "A little trellis and seed tray accompany a patient note-taker. Every leaf deserves a label, though some labels need smaller writing.",
+      "description": "A flowering vine arches over a patient note-taker. Every leaf deserves a label, though some labels need smaller writing.",
       "favouriteFood": "carrot",
       "likes": "leaf shapes and labels written in a careful hand.",
       "hatedFood": "toast",
-      "hates": "crumbs mixed into the seed tray and tags with missing dates.",
+      "hates": "crumbs in the planter and tags with missing dates.",
       "hobbies": "Drawing leaf outlines and trying to fit them all on one page."
     },
     "moon_garden": {
-      "description": "A crescent cap and little shaded lamp suit this late stroller. Checks on the garden when the day's noisy visitors have gone home.",
+      "description": "A flower tucked into a crescent suits this late stroller. Checks on the garden when the day's noisy visitors have gone home.",
       "favouriteFood": "cracker",
       "likes": "pale paths and the soft rustle of leaves after dusk.",
       "hatedFood": "carrot",
       "hates": "loud crunches on a quiet stroll and lights left much too bright.",
-      "hobbies": "Drawing the same garden corner by daylight and by lamplight."
+      "hobbies": "Drawing the same garden corner by daylight and by moonlight."
     },
     "patisserie": {
-      "description": "A tiered cake cap gives this kid lofty ideas about decorating. Adds one delicate flourish, steps back, then adds a much tinier one.",
+      "description": "A layer cake cap gives this kid lofty ideas about decorating. Adds one delicate flourish, steps back, then adds a much tinier one.",
       "favouriteFood": "berry_jam",
       "likes": "little swirls and neatly spaced dots.",
       "hatedFood": "mushroom",
@@ -484,12 +484,12 @@
       "hobbies": "Designing tickets for imaginary rides, including a very slow one."
     },
     "rescue_station": {
-      "description": "Folded canvas and a little torch are packed for helpful outings. This kid always brings somewhere to rest, plus a spare snack bag.",
+      "description": "A little roof and a life ring go along on every outing. This kid always brings somewhere to rest, plus a spare snack bag.",
       "favouriteFood": "carrot",
       "likes": "easy-to-pack snacks and a comfy place to pause.",
       "hatedFood": "berries",
       "hates": "squashed supplies and bags with no room left for a spare.",
-      "hobbies": "Packing a rest-stop kit and checking that the canvas folds neatly."
+      "hobbies": "Packing a rest-stop kit and checking that the ring is within reach."
     },
     "sculpture_park": {
       "description": "A curling sculpture sits overhead like a very grand doodle. This kid pauses beside every interesting shape and gives it a little title.",
@@ -620,7 +620,7 @@
       "hobbies": "Winding the box slowly and listening for the very last note."
     },
     "magic_slate": {
-      "description": "Carries a drawing slate with room for one favourite doodle. Almost slides it clean, then decides the doodle deserves one more afternoon.",
+      "description": "A drawing slate with room for one favourite doodle. Almost slides it clean, then decides the doodle deserves one more afternoon.",
       "favouriteFood": "soup",
       "likes": "slow spoonfuls and a drawing with plenty of empty space.",
       "hatedFood": "pickle",
@@ -628,7 +628,7 @@
       "hobbies": "Drawing the same little house with a different door each time."
     },
     "marble_run": {
-      "description": "Waits beside a marble track for the final landing. The marble takes only a moment to arrive, but choosing its next trip is a serious job.",
+      "description": "Peers over the track for the final landing. The marble takes only a moment to arrive, but choosing its next trip is a serious job.",
       "favouriteFood": "apple",
       "likes": "little rounded snack pieces and a clean landing in the tray.",
       "hatedFood": "cheese",
