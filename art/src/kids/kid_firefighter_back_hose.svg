@@ -2,7 +2,7 @@
   <title>kid firefighter back hose</title>
   <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
   <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M214 159 C237 189 208 195 178 184" fill="none" stroke-width="23"/>
-    <path d="M214 159 C237 189 208 195 178 184" fill="none" stroke-width="11" stroke="#d8b576"/>
+    <path d="M211 159 C236 183 217 197 199 186 Q185 178 195 161" fill="none" stroke-width="23"/>
+    <path d="M211 159 C236 183 217 197 199 186 Q185 178 195 161" fill="none" stroke-width="11" stroke="#d8b576"/>
   </g>
 </svg>

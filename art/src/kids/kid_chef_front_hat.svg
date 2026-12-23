@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>kid chef front hat</title>
-  <desc>Original Potato Kid v2 vector art. Status: final. Revision: asset-playable-a-1. D-044/D-045.</desc>
-  <path d="M103 76 L103 51 C88 54 79 42 85 32 C88 26 95 26 100 28 C102 18 118 17 127 25 C137 17 153 22 155 31 C173 28 175 48 151 53 L149 76 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M103 63 Q126 66 150 62 M113 41 L113 51 M139 40 L139 51" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M102 73 L101 49 C76 51 77 25 97 28 Q110 13 127 23 Q148 12 158 28 C181 26 178 49 153 49 L154 72 Q129 76 102 73Z" fill="#fff1d5" stroke-width="7.5"/>
+  </g>
 </svg>

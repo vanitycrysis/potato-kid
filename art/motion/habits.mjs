@@ -115,14 +115,14 @@ export const habits = {
       ...stretch(keys([[0, 1], [4, 0.96], [6, 1.04], [15, 1.01], [17, 0.95], [22, 1]])(i)),
       faceY: k < 0 ? 0 : -2.5 * Math.sin(k * Math.PI),
       parts: {
-        [pan]: { about: [202, 169], y: -10, rot: keys([[0, 0], [4, 18], [6, -24], [10, 0], [16, 0], [17, 15], [21, 0]])(i) },
+        [pan]: { about: [190, 165], rot: keys([[0, 0], [4, 11], [6, -16], [10, 0], [16, 0], [17, 11], [21, 0]])(i) },
         [part('chef', 'front_hat')]: { rot: keys([[4, 0], [7, -6, 'out'], [11, 3], [15, 0]])(i) },
       },
     };
-    const [, x, y] = onPart(pose, pan, 220, 162);
+    const [, x, y] = onPart(pose, pan, 218, 155);
     const lift = k < 0 ? 0 : 4 * k * (1 - k);
-    pose.marks = [i < 3 || i > 19 ? null : mark('food', HAND, x + 12 * lift, y - 5 - 72 * lift,
-      { s: 0.59, rot: pose.parts[pan].rot + (k < 0 ? 0 : k * 360), a: Math.min(1, (i - 2) / 3, (20 - i) / 3) })];
+    pose.marks = [i < 3 || i > 19 ? null : mark('food', HAND, x + 18 * lift, y - 6 - 66 * lift,
+      { s: 0.69, rot: pose.parts[pan].rot + (k < 0 ? 0 : k * 360), a: Math.min(1, (i - 2) / 3, (20 - i) / 3) })];
     return pose;
   }),
 

@@ -2,7 +2,7 @@
   <title>kid firefighter front nozzle</title>
   <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
   <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M201 163 L213 131 L230 141 L221 177Z" fill="#809ba9" stroke-width="6"/>
-    <path d="M195 169 Q190 174 198 178 L214 184 Q221 185 224 175 L229 163 L203 151Z" fill="#d8b576" stroke-width="6"/>
+    <path d="M202 158 L215 132 L228 140 L222 165Z" fill="#809ba9" stroke-width="6"/>
+    <path d="M196 167 Q193 173 200 176 L216 183 Q222 185 224 178 L232 157 L203 151Z" fill="#d8b576" stroke-width="6"/>
   </g>
 </svg>

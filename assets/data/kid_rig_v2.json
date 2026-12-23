@@ -2981,8 +2981,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -2990,15 +2990,15 @@
               1
             ],
             "tall": [
-              1,
+              1.08,
               1
             ],
             "squat": [
-              1,
+              0.94,
               1
             ],
             "bean": [
-              1,
+              1.1,
               1
             ]
           }
@@ -3103,35 +3103,7 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_hero_back_cape",
-          "status": "final",
-          "layer": "back",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_hero_front_medal",
+          "asset": "kid_hero_front_cape",
           "status": "final",
           "layer": "front",
           "attachTo": "torso",
@@ -3145,16 +3117,44 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.91,
+              1
             ],
             "squat": [
-              1.08,
-              0.9
+              1.087,
+              0.82
             ],
             "bean": [
+              1.04,
+              0.94
+            ]
+          }
+        },
+        {
+          "asset": "kid_hero_front_clasp",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
               1,
               1
+            ],
+            "tall": [
+              0.78,
+              1
+            ],
+            "squat": [
+              1.14,
+              1
+            ],
+            "bean": [
+              0.88,
+              0.97
             ]
           }
         }
@@ -3357,15 +3357,15 @@
             ],
             "tall": [
               0.86,
-              0.93
+              1
             ],
             "squat": [
               1.08,
-              0.9
+              0.78
             ],
             "bean": [
-              1,
-              1
+              0.96,
+              0.88
             ]
           }
         },
@@ -3375,8 +3375,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -3388,8 +3388,8 @@
               1
             ],
             "squat": [
-              1,
-              1
+              0.94,
+              0.91
             ],
             "bean": [
               1,
@@ -4468,34 +4468,6 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_potter_front_jug",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "hand_right",
-          "sourcePivot": [
-            202,
-            168
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              0.88,
-              0.95
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
           "asset": "kid_potter_front_apron",
           "status": "final",
           "layer": "front",
@@ -4510,12 +4482,40 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.79,
+              1
             ],
             "squat": [
-              1.08,
+              1.22,
+              0.78
+            ],
+            "bean": [
+              1,
               0.9
+            ]
+          }
+        },
+        {
+          "asset": "kid_potter_front_jug",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              0.93,
+              0.86
             ],
             "bean": [
               1,
@@ -4567,8 +4567,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -4576,15 +4576,15 @@
               1
             ],
             "tall": [
-              1,
+              1.08,
               1
             ],
             "squat": [
-              0.94,
+              0.92,
               1
             ],
             "bean": [
-              1,
+              1.12,
               1
             ]
           }
@@ -4605,15 +4605,15 @@
             ],
             "tall": [
               0.86,
-              0.93
+              1
             ],
             "squat": [
               1.08,
-              0.9
+              0.8
             ],
             "bean": [
               1,
-              1
+              0.9
             ]
           }
         }
@@ -4687,10 +4687,10 @@
           "asset": "kid_captain_front_wheel",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
+          "attachTo": "torso",
           "sourcePivot": [
-            202,
-            168
+            128,
+            161
           ],
           "fitByBody": {
             "round": [
@@ -4698,16 +4698,16 @@
               1
             ],
             "tall": [
-              1,
-              1
+              0.97,
+              0.97
             ],
             "squat": [
-              0.85,
-              0.95
+              0.86,
+              0.8
             ],
             "bean": [
-              1,
-              1
+              0.96,
+              0.91
             ]
           }
         },

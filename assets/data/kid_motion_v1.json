@@ -7102,15 +7102,7 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
@@ -7123,14 +7115,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 2.3,
+              "rotationDeg": 1.4,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           }
@@ -7146,14 +7134,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 9,
+              "rotationDeg": 5.5,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           }
@@ -7169,14 +7153,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 15.8,
+              "rotationDeg": 9.6,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           },
@@ -7184,11 +7164,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                21.4,
-                -13.8
+                23,
+                -16
               ],
-              "rotationDeg": 15.8,
-              "scale": 0.59,
+              "rotationDeg": 9.6,
+              "scale": 0.69,
               "opacity": 0.333,
               "anchor": "hand_right"
             }
@@ -7205,14 +7185,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 18,
+              "rotationDeg": 11,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           },
@@ -7220,11 +7196,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                21.8,
-                -12.8
+                23.5,
+                -15
               ],
-              "rotationDeg": 18,
-              "scale": 0.59,
+              "rotationDeg": 11,
+              "scale": 0.69,
               "opacity": 0.667,
               "anchor": "hand_right"
             }
@@ -7235,14 +7211,10 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": -3,
+              "rotationDeg": -2.5,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             },
             "kid_chef_front_hat": {
@@ -7253,11 +7225,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                17.6,
-                -21.9
+                18.9,
+                -24.2
               ],
-              "rotationDeg": -3,
-              "scale": 0.59,
+              "rotationDeg": -2.5,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7273,14 +7245,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": -24,
+              "rotationDeg": -16,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             },
             "kid_chef_front_hat": {
@@ -7291,11 +7259,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                11.2,
-                -30.6
+                13,
+                -33.3
               ],
-              "rotationDeg": -24,
-              "scale": 0.59,
+              "rotationDeg": -16,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7317,14 +7285,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": -21,
+              "rotationDeg": -14,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             },
             "kid_chef_front_hat": {
@@ -7335,11 +7299,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                16.3,
-                -55.7
+                20.1,
+                -56.1
               ],
-              "rotationDeg": 15,
-              "scale": 0.59,
+              "rotationDeg": 22,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7361,14 +7325,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": -12,
+              "rotationDeg": -8,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             },
             "kid_chef_front_hat": {
@@ -7379,11 +7339,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                21.6,
-                -73.2
+                26.8,
+                -71.6
               ],
-              "rotationDeg": 60,
-              "scale": 0.59,
+              "rotationDeg": 64,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7405,14 +7365,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": -3,
+              "rotationDeg": -2,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             },
             "kid_chef_front_hat": {
@@ -7423,11 +7379,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                25.6,
-                -84.6
+                31.9,
+                -81.6
               ],
-              "rotationDeg": 105,
-              "scale": 0.59,
+              "rotationDeg": 106,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7448,12 +7404,6 @@
             ]
           },
           "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            },
             "kid_chef_front_hat": {
               "rotationDeg": 1.9
             }
@@ -7462,11 +7412,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                27.8,
-                -91.9
+                34.8,
+                -88.2
               ],
               "rotationDeg": 144,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7487,12 +7437,6 @@
             ]
           },
           "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            },
             "kid_chef_front_hat": {
               "rotationDeg": 3
             }
@@ -7501,11 +7445,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                28.6,
-                -94.4
+                35.9,
+                -90.4
               ],
               "rotationDeg": 180,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7526,12 +7470,6 @@
             ]
           },
           "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            },
             "kid_chef_front_hat": {
               "rotationDeg": 2.6
             }
@@ -7540,11 +7478,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                28.5,
-                -91.2
+                35.6,
+                -87.5
               ],
               "rotationDeg": 216,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7565,12 +7503,6 @@
             ]
           },
           "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            },
             "kid_chef_front_hat": {
               "rotationDeg": 1.5
             }
@@ -7579,11 +7511,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                27.3,
-                -82.3
+                33.6,
+                -79.3
               ],
               "rotationDeg": 252,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7604,12 +7536,6 @@
             ]
           },
           "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            },
             "kid_chef_front_hat": {
               "rotationDeg": 0.4
             }
@@ -7618,11 +7544,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                25,
-                -67.8
+                30.2,
+                -65.9
               ],
               "rotationDeg": 288,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7642,23 +7568,15 @@
               -0.8
             ]
           },
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          },
           "marks": [
             {
               "asset": "fx_mark_food",
               "at": [
-                21.7,
-                -47.6
+                25.2,
+                -47.4
               ],
               "rotationDeg": 324,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7672,23 +7590,15 @@
               0.98
             ]
           },
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          },
           "marks": [
             {
               "asset": "fx_mark_food",
               "at": [
-                19.2,
-                -19.7
+                20.7,
+                -21.7
               ],
               "rotationDeg": 360,
-              "scale": 0.59,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7704,14 +7614,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 15,
+              "rotationDeg": 11,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           },
@@ -7719,11 +7625,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                22.4,
-                -13.1
+                24.1,
+                -14.4
               ],
-              "rotationDeg": 15,
-              "scale": 0.59,
+              "rotationDeg": 11,
+              "scale": 0.69,
               "anchor": "hand_right"
             }
           ]
@@ -7739,14 +7645,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 13.1,
+              "rotationDeg": 9.6,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           },
@@ -7754,11 +7656,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                22,
-                -14
+                23.7,
+                -15.3
               ],
-              "rotationDeg": 13.1,
-              "scale": 0.59,
+              "rotationDeg": 9.6,
+              "scale": 0.69,
               "opacity": 0.667,
               "anchor": "hand_right"
             }
@@ -7775,14 +7677,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 7.5,
+              "rotationDeg": 5.5,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           },
@@ -7790,11 +7688,11 @@
             {
               "asset": "fx_mark_food",
               "at": [
-                20.9,
-                -16.5
+                22.5,
+                -18.1
               ],
-              "rotationDeg": 7.5,
-              "scale": 0.59,
+              "rotationDeg": 5.5,
+              "scale": 0.69,
               "opacity": 0.333,
               "anchor": "hand_right"
             }
@@ -7811,14 +7709,10 @@
           },
           "componentTransforms": {
             "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ],
-              "rotationDeg": 1.9,
+              "rotationDeg": 1.4,
               "pivotPx": [
-                202,
-                169
+                190,
+                165
               ]
             }
           }
@@ -7831,63 +7725,23 @@
               1.003,
               0.996
             ]
-          },
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_chef_front_pan": {
-              "offsetPx": [
-                0,
-                -10
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
@@ -14852,35 +14706,31 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.5,
+              -0.2,
               0
             ],
-            "rotationDeg": 0.4,
+            "rotationDeg": 0.2,
             "scale": [
-              1.007,
-              0.99
+              1.002,
+              0.998
             ]
           },
           "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
+            "kid_hero_front_cape": {
+              "scale": [
+                1,
+                0.997
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -14895,15 +14745,20 @@
             ],
             "rotationDeg": 0.6,
             "scale": [
-              1.011,
-              0.984
+              1.006,
+              0.991
             ]
           },
           "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.1,
+              "scale": [
+                1,
+                0.989
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -14913,20 +14768,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -1.1,
+              -2,
               0
             ],
-            "rotationDeg": 0.7,
+            "rotationDeg": 1.4,
             "scale": [
-              1.014,
+              1.013,
               0.981
             ]
           },
           "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.2,
+              "scale": [
+                1,
+                0.976
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -14936,20 +14796,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.4,
+              -2.7,
               0
             ],
-            "rotationDeg": 0.3,
+            "rotationDeg": 1.8,
             "scale": [
-              1.005,
-              0.993
+              1.018,
+              0.974
             ]
           },
           "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.3,
+              "scale": [
+                1,
+                0.963
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -14959,27 +14824,361 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1,
+              -3,
               0
             ],
-            "rotationDeg": -0.7,
+            "rotationDeg": 2,
             "scale": [
-              0.988,
-              1.018
+              1.02,
+              0.972
             ]
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 2.1,
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.4,
               "scale": [
-                1.044,
-                1
+                1,
+                0.955
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3.9
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_low",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.8,
+              -1.8
+            ],
+            "rotationDeg": -0.5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.5,
+              "scale": [
+                1,
+                0.952
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_low",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3.7,
+              -8.4
+            ],
+            "rotationDeg": -2.5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.2,
+              "scale": [
+                1,
+                0.981
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              5.8,
+              -13.2
+            ],
+            "rotationDeg": -3.9
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.7,
+              "scale": [
+                1,
+                1.07
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7,
+              -16
+            ],
+            "rotationDeg": -4.7
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -1.9,
+              "scale": [
+                1,
+                1.202
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.7,
+              "scale": [
+                1,
+                1.291
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -3,
+              "scale": [
+                1,
+                1.32
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.9,
+              "scale": [
+                1,
+                1.314
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.8,
+              "scale": [
+                1,
+                1.294
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.5,
+              "scale": [
+                1,
+                1.266
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -17
+            ],
+            "rotationDeg": -5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.3,
+              "scale": [
+                1,
+                1.246
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7,
+              -16.1
+            ],
+            "rotationDeg": -4.7
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2.2,
+              "scale": [
+                1,
+                1.24
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_high",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              5.8,
+              -13.2
+            ],
+            "rotationDeg": -3.9
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -2,
+              "scale": [
+                1,
+                1.216
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_low",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3.7,
+              -8.6
+            ],
+            "rotationDeg": -2.5
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -1.3,
+              "scale": [
+                1,
+                1.143
+              ],
+              "pivotPx": [
+                90,
+                174
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "wave_low",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.9,
+              -2
+            ],
+            "rotationDeg": -0.6
+          },
+          "componentTransforms": {
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.3,
+              "scale": [
+                1,
+                1.033
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -14989,27 +15188,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1.9,
+              -2.8,
               0
             ],
-            "rotationDeg": -1.3,
+            "rotationDeg": 1.9,
             "scale": [
-              0.977,
-              1.033
+              1.019,
+              0.973
             ]
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 5.8,
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.4,
               "scale": [
-                1.083,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                4.7
+                1,
+                0.96
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15019,27 +15216,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              2.2,
+              -2.4,
               0
             ],
-            "rotationDeg": -1.5,
+            "rotationDeg": 1.6,
             "scale": [
-              0.972,
-              1.04
+              1.016,
+              0.978
             ]
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 4.8,
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.6,
               "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
+                1,
+                0.936
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15049,386 +15244,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              2.2,
+              -1,
               0
             ],
-            "rotationDeg": -1.5,
+            "rotationDeg": 0.7,
             "scale": [
-              0.972,
-              1.04
+              1.007,
+              0.99
             ]
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 1.4,
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.5,
               "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
+                1,
+                0.947
               ],
-              "rotationDeg": 3.3
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 1.9,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": 2.5
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 5.5,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": -1.7
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                27.4,
-                21.2
-              ],
-              "scale": 0.469,
-              "opacity": 0.926,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 6.9,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": -2.9
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                28.8,
-                20.3
-              ],
-              "scale": 0.539,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 4,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                30.2,
-                19.5
-              ],
-              "scale": 0.608,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 1.1,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": 2.5
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                31.6,
-                18.7
-              ],
-              "scale": 0.678,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 2.5,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": 1.1
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                32.9,
-                17.8
-              ],
-              "scale": 0.747,
-              "opacity": 0.873,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 6.1,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": -1.4
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                34.3,
-                17
-              ],
-              "scale": 0.817,
-              "opacity": 0.476,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 6.6,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ],
-              "rotationDeg": -1.6
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                35.7,
-                16.2
-              ],
-              "scale": 0.886,
-              "opacity": 0.079,
-              "anchor": "torso"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 3.2,
-              "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15438,27 +15272,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              2.2,
-              0
+              0.3,
+              -0.7
             ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
+            "rotationDeg": -0.2
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 1,
+            "kid_hero_front_cape": {
+              "rotationDeg": 0.2,
               "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
+                1,
+                0.981
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15468,117 +15296,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              2.2,
-              0
+              0.7,
+              -1.7
             ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.972,
-              1.04
-            ]
+            "rotationDeg": -0.5
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 3.2,
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.1,
               "scale": [
-                1.1,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                5
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.1,
-              0
-            ],
-            "rotationDeg": -1.4,
-            "scale": [
-              0.973,
-              1.039
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 6.4,
-              "scale": [
-                1.096,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                4.9
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.8,
-              0
-            ],
-            "rotationDeg": -1.2,
-            "scale": [
-              0.977,
-              1.033
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 5,
-              "scale": [
-                1.082,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                4.6
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.3,
-              0
-            ],
-            "rotationDeg": -0.8,
-            "scale": [
-              0.984,
-              1.023
-            ]
-          },
-          "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 1.4,
-              "scale": [
-                1.056,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                4.1
+                1,
+                1.014
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15589,26 +15321,20 @@
           "rig": {
             "offsetPx": [
               0.6,
-              0
+              -1.5
             ],
-            "rotationDeg": -0.4,
-            "scale": [
-              0.992,
-              1.011
-            ]
+            "rotationDeg": -0.4
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 0.3,
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.2,
               "scale": [
-                1.027,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3.5
+                1,
+                1.026
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15618,27 +15344,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.2,
-              0
+              0.4,
+              -0.8
             ],
-            "rotationDeg": -0.1,
-            "scale": [
-              0.998,
-              1.003
-            ]
+            "rotationDeg": -0.2
           },
           "componentTransforms": {
-            "kid_hero_back_cape": {
-              "rotationDeg": 0.3,
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.2,
               "scale": [
-                1.008,
-                1
-              ]
-            },
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3.2
+                1,
+                1.02
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
@@ -15646,50 +15366,30 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.1,
+              -0.2
+            ],
+            "rotationDeg": -0.1
+          },
           "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
+            "kid_hero_front_cape": {
+              "rotationDeg": -0.1,
+              "scale": [
+                1,
+                1.006
+              ],
+              "pivotPx": [
+                90,
+                174
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_hero_front_medal": {
-              "offsetPx": [
-                0,
-                3
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
@@ -16154,20 +15854,17 @@
       "frames": [
         {
           "bodyFrame": "stand",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -0.7,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -16177,18 +15874,10 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": -2,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -2.9,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -16198,18 +15887,10 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": -7,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -6.1,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -16219,18 +15900,23 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
+              "rotationDeg": -8.3,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
               "rotationDeg": -9,
-              "scale": [
-                0.93,
-                0.93
-              ],
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -16240,18 +15926,10 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": -1.9,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -7.4,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -16259,247 +15937,15 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.8,
-              0
-            ],
-            "rotationDeg": 0.5,
-            "scale": [
-              1.008,
-              0.988
-            ]
-          },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 19.5,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -2.8,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 0.9
             }
           }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.2,
-              0
-            ],
-            "rotationDeg": 1.5,
-            "scale": [
-              1.023,
-              0.967
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 55.1,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 2.5
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -4.2,
-              0
-            ],
-            "rotationDeg": 2.9,
-            "scale": [
-              1.043,
-              0.938
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 105,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.4,
-              0
-            ],
-            "rotationDeg": 1.6,
-            "scale": [
-              1.024,
-              0.965
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 58.9,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 2.7
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                35.1,
-                2.5
-              ],
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.3,
-              0
-            ],
-            "rotationDeg": 0.9,
-            "scale": [
-              1.013,
-              0.982
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 31.2,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 1.4
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                37.7,
-                -1.4
-              ],
-              "rotationDeg": 18.8,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.9,
-              0
-            ],
-            "rotationDeg": 0.6,
-            "scale": [
-              1.009,
-              0.987
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 22,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 1
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                40.3,
-                -2.7
-              ],
-              "rotationDeg": 37.5,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
         },
         {
           "bodyFrame": "stand",
@@ -16511,288 +15957,36 @@
             ],
             "rotationDeg": 0.4,
             "scale": [
-              1.006,
+              1.005,
               0.992
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                0.6
               ],
-              "rotationDeg": 14,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 5,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
               "rotationDeg": 0.6
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                42.9,
-                -1.4
-              ],
-              "rotationDeg": 56.3,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.2,
+              -2,
               0
             ],
-            "rotationDeg": 0.2,
-            "scale": [
-              1.002,
-              0.996
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 6,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 0.3
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                45.6,
-                2.5
-              ],
-              "rotationDeg": 75,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.7,
-              0
-            ],
-            "rotationDeg": 0.5,
-            "scale": [
-              1.007,
-              0.99
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 17.7,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 0.8
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                48.2,
-                9.1
-              ],
-              "rotationDeg": 93.8,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.1,
-              0
-            ],
-            "rotationDeg": 1.4,
-            "scale": [
-              1.022,
-              0.969
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 52.7,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 2.4
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                50.8,
-                18.3
-              ],
-              "rotationDeg": 112.5,
-              "scale": 0.42,
-              "opacity": 0.75,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -4.5,
-              0
-            ],
-            "rotationDeg": 3,
-            "scale": [
-              1.046,
-              0.934
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 111,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 5
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                53.4,
-                30.1
-              ],
-              "rotationDeg": 131.3,
-              "scale": 0.42,
-              "opacity": 0.375,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.8,
-              0
-            ],
-            "rotationDeg": 1.9,
-            "scale": [
-              1.029,
-              0.958
-            ]
-          },
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 70.3,
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            },
-            "kid_gardener_front_hat": {
-              "rotationDeg": 3.2
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                33,
-                8.7
-              ],
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.7,
-              0
-            ],
-            "rotationDeg": 1.1,
+            "rotationDeg": 1.3,
             "scale": [
               1.017,
               0.976
@@ -16801,271 +15995,174 @@
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                1.8
               ],
-              "rotationDeg": 41.3,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 16,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 1.9
+              "rotationDeg": 1.8
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                35.6,
-                4.7
-              ],
-              "rotationDeg": 18.8,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -1,
+              -3.7,
               0
             ],
-            "rotationDeg": 0.6,
+            "rotationDeg": 2.5,
             "scale": [
-              1.01,
-              0.986
+              1.032,
+              0.954
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                3.3
               ],
-              "rotationDeg": 23.8,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 30,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 1.1
+              "rotationDeg": 3.3
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                38.2,
-                3.4
-              ],
-              "rotationDeg": 37.5,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.7,
+              -3.9,
               0
             ],
-            "rotationDeg": 0.5,
+            "rotationDeg": 2.6,
             "scale": [
-              1.007,
-              0.989
+              1.034,
+              0.952
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                3.5
               ],
-              "rotationDeg": 18,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 31.3,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 0.8
+              "rotationDeg": 3.5
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                40.9,
-                4.7
-              ],
-              "rotationDeg": 56.3,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.7,
+              -4.3,
               0
             ],
-            "rotationDeg": 0.5,
+            "rotationDeg": 2.9,
             "scale": [
-              1.007,
-              0.99
+              1.037,
+              0.947
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                3.9
               ],
-              "rotationDeg": 17,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 34.7,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 0.8
+              "rotationDeg": 3.9
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                43.5,
-                8.7
-              ],
-              "rotationDeg": 75,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.6,
+              -4.4,
               0
             ],
-            "rotationDeg": 0.4,
+            "rotationDeg": 3,
             "scale": [
-              1.006,
-              0.992
+              1.039,
+              0.945
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                4
               ],
-              "rotationDeg": 14,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 36,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 0.6
+              "rotationDeg": 4
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                46.1,
-                15.2
-              ],
-              "rotationDeg": 93.8,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.4,
+              -2,
               0
             ],
-            "rotationDeg": 0.2,
+            "rotationDeg": 1.3,
             "scale": [
-              1.004,
-              0.995
+              1.017,
+              0.976
             ]
           },
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                1.8
               ],
-              "rotationDeg": 9,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 15.9,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
-              "rotationDeg": 0.4
+              "rotationDeg": 1.8
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_soil",
-              "at": [
-                48.7,
-                24.4
-              ],
-              "rotationDeg": 112.5,
-              "scale": 0.42,
-              "opacity": 0.75,
-              "anchor": "hand_right"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -17084,33 +16181,40 @@
           "componentTransforms": {
             "kid_gardener_front_trowel": {
               "offsetPx": [
-                -2,
-                -4
+                0,
+                0.2
               ],
-              "rotationDeg": 4,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": 1.5,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             },
             "kid_gardener_front_hat": {
               "rotationDeg": 0.2
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -7.1,
+              "pivotPx": [
+                201,
+                163
+              ]
             }
           },
           "marks": [
             {
               "asset": "fx_mark_soil",
               "at": [
-                51.4,
-                36.2
+                35.3,
+                31.5
               ],
-              "rotationDeg": 131.3,
-              "scale": 0.42,
-              "opacity": 0.375,
+              "scale": 0.56,
               "anchor": "hand_right"
             }
           ]
@@ -17118,26 +16222,214 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1,
-              0.999
-            ]
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -10,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
           },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                39.3,
+                23.4
+              ],
+              "rotationDeg": 18.9,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "rotationDeg": 1,
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -9.4,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                43.3,
+                18
+              ],
+              "rotationDeg": 37.8,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -7.5,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                47.3,
+                15.2
+              ],
+              "rotationDeg": 56.7,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -5.6,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                51.3,
+                15.1
+              ],
+              "rotationDeg": 75.6,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -5,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                55.3,
+                17.6
+              ],
+              "rotationDeg": 94.4,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -4.8,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                59.3,
+                22.8
+              ],
+              "rotationDeg": 113.3,
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -4.2,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                63.3,
+                30.7
+              ],
+              "rotationDeg": 132.2,
+              "scale": 0.56,
+              "opacity": 0.667,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -3.2,
+              "pivotPx": [
+                201,
+                163
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_soil",
+              "at": [
+                67.3,
+                41.3
+              ],
+              "rotationDeg": 151.1,
+              "scale": 0.56,
+              "opacity": 0.333,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_gardener_front_trowel": {
+              "rotationDeg": -1.8,
+              "pivotPx": [
+                201,
+                163
               ]
             }
           }
@@ -17147,17 +16439,10 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -0.8,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
@@ -17167,60 +16452,17 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "scale": [
-                0.93,
-                0.93
-              ],
+              "rotationDeg": -0.2,
               "pivotPx": [
-                209,
-                162
+                201,
+                163
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_gardener_front_trowel": {
-              "offsetPx": [
-                -2,
-                -4
-              ],
-              "scale": [
-                0.93,
-                0.93
-              ],
-              "pivotPx": [
-                209,
-                162
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
@@ -23754,15 +22996,7 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
@@ -23770,17 +23004,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0,
+                0
               ],
-              "rotationDeg": 0.8,
-              "scale": [
-                1.001,
-                1.001
-              ],
+              "rotationDeg": -0.8,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23798,17 +23028,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0.1,
+                -0.2
               ],
-              "rotationDeg": 3,
-              "scale": [
-                1.005,
-                1.005
-              ],
+              "rotationDeg": -3.1,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23826,17 +23052,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0.2,
+                -0.4
               ],
-              "rotationDeg": 5.3,
-              "scale": [
-                1.008,
-                1.009
-              ],
+              "rotationDeg": -5.5,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23854,17 +23076,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0.2,
+                -0.4
               ],
-              "rotationDeg": 6.1,
-              "scale": [
-                1.01,
-                1.01
-              ],
+              "rotationDeg": -6.2,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23881,17 +23099,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0.1,
+                -0.1
               ],
-              "rotationDeg": 1.5,
-              "scale": [
-                1.002,
-                1.003
-              ],
+              "rotationDeg": -1.6,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23909,17 +23123,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -0.5,
+                0.8
               ],
-              "rotationDeg": -12.2,
-              "scale": [
-                0.981,
-                0.979
-              ],
+              "rotationDeg": 12.5,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23937,17 +23147,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -1.4,
+                2.3
               ],
-              "rotationDeg": -35,
-              "scale": [
-                0.945,
-                0.94
-              ],
+              "rotationDeg": 35.9,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23965,17 +23171,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -2.3,
+                3.8
               ],
-              "rotationDeg": -57.8,
-              "scale": [
-                0.909,
-                0.901
-              ],
+              "rotationDeg": 59.3,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -23993,17 +23195,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -2.8,
+                4.7
               ],
-              "rotationDeg": -71.4,
-              "scale": [
-                0.887,
-                0.878
-              ],
+              "rotationDeg": 73.3,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           }
@@ -24022,16 +23220,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24039,11 +23233,11 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -5.1,
-                9.9
+                24.1,
+                23.5
               ],
-              "rotationDeg": 52,
-              "scale": 0.4,
+              "rotationDeg": -90,
+              "scale": 0.46,
               "anchor": "hand_right"
             }
           ]
@@ -24062,16 +23256,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24079,11 +23269,11 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -8.9,
-                12.4
+                27.9,
+                25
               ],
-              "rotationDeg": 44.6,
-              "scale": 0.42,
+              "rotationDeg": -75,
+              "scale": 0.46,
               "anchor": "hand_right"
             }
           ]
@@ -24102,16 +23292,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24119,61 +23305,21 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -12.6,
-                16.3
+                31.7,
+                28.4
               ],
-              "rotationDeg": 37.1,
-              "scale": 0.44,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2
-          },
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
-              "pivotPx": [
-                205,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -16.3,
-                21.7
-              ],
-              "rotationDeg": 29.7,
+              "rotationDeg": -60,
               "scale": 0.46,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -5.1,
-                9.9
+                24.1,
+                23.5
               ],
-              "rotationDeg": 52,
-              "scale": 0.4,
+              "rotationDeg": -90,
+              "scale": 0.46,
               "anchor": "hand_right"
             }
           ]
@@ -24192,16 +23338,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24209,133 +23351,21 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -20,
-                28.5
+                35.6,
+                33.5
               ],
-              "rotationDeg": 22.3,
-              "scale": 0.48,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -8.9,
-                12.4
-              ],
-              "rotationDeg": 44.6,
-              "scale": 0.42,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2
-          },
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
-              "pivotPx": [
-                205,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -23.7,
-                36.9
-              ],
-              "rotationDeg": 14.9,
-              "scale": 0.5,
-              "opacity": 0.857,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -12.6,
-                16.3
-              ],
-              "rotationDeg": 37.1,
-              "scale": 0.44,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2
-          },
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
-              "pivotPx": [
-                205,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -27.4,
-                46.7
-              ],
-              "rotationDeg": 7.4,
-              "scale": 0.52,
-              "opacity": 0.429,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -16.3,
-                21.7
-              ],
-              "rotationDeg": 29.7,
+              "rotationDeg": -45,
               "scale": 0.46,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -5.1,
-                9.9
+                27.9,
+                25
               ],
-              "rotationDeg": 52,
-              "scale": 0.4,
+              "rotationDeg": -75,
+              "scale": 0.46,
               "anchor": "hand_right"
             }
           ]
@@ -24354,16 +23384,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24371,21 +23397,21 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -20,
-                28.5
+                39.4,
+                40.4
               ],
-              "rotationDeg": 22.3,
-              "scale": 0.48,
+              "rotationDeg": -30,
+              "scale": 0.46,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -8.9,
-                12.4
+                31.7,
+                28.4
               ],
-              "rotationDeg": 44.6,
-              "scale": 0.42,
+              "rotationDeg": -60,
+              "scale": 0.46,
               "anchor": "hand_right"
             }
           ]
@@ -24404,16 +23430,12 @@
             "kid_potter_front_jug": {
               "offsetPx": [
                 -3,
-                -8
+                5
               ],
-              "rotationDeg": -76,
-              "scale": [
-                0.88,
-                0.87
-              ],
+              "rotationDeg": 78,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24421,22 +23443,141 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -23.7,
-                36.9
+                43.2,
+                49
               ],
-              "rotationDeg": 14.9,
-              "scale": 0.5,
-              "opacity": 0.857,
+              "rotationDeg": -15,
+              "scale": 0.46,
+              "opacity": 0.5,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -12.6,
-                16.3
+                35.6,
+                33.5
               ],
-              "rotationDeg": 37.1,
-              "scale": 0.44,
+              "rotationDeg": -45,
+              "scale": 0.46,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3,
+              0
+            ],
+            "rotationDeg": -2
+          },
+          "componentTransforms": {
+            "kid_potter_front_jug": {
+              "offsetPx": [
+                -3,
+                5
+              ],
+              "rotationDeg": 78,
+              "pivotPx": [
+                199,
+                166
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                39.4,
+                40.4
+              ],
+              "rotationDeg": -30,
+              "scale": 0.46,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3,
+              0
+            ],
+            "rotationDeg": -2
+          },
+          "componentTransforms": {
+            "kid_potter_front_jug": {
+              "offsetPx": [
+                -3,
+                5
+              ],
+              "rotationDeg": 78,
+              "pivotPx": [
+                199,
+                166
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                43.2,
+                49
+              ],
+              "rotationDeg": -15,
+              "scale": 0.46,
+              "opacity": 0.5,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                24.1,
+                23.5
+              ],
+              "rotationDeg": -90,
+              "scale": 0.32,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3,
+              0
+            ],
+            "rotationDeg": -2
+          },
+          "componentTransforms": {
+            "kid_potter_front_jug": {
+              "offsetPx": [
+                -3,
+                5
+              ],
+              "rotationDeg": 78,
+              "pivotPx": [
+                199,
+                166
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                27.9,
+                25
+              ],
+              "rotationDeg": -75,
+              "scale": 0.32,
               "anchor": "hand_right"
             }
           ]
@@ -24454,17 +23595,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -2.9,
+                4.8
               ],
-              "rotationDeg": -72.9,
-              "scale": [
-                0.885,
-                0.875
-              ],
+              "rotationDeg": 74.7,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24472,22 +23609,11 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -28.8,
-                46.5
+                31.7,
+                28.4
               ],
-              "rotationDeg": 7.4,
-              "scale": 0.52,
-              "opacity": 0.429,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -17.6,
-                21.5
-              ],
-              "rotationDeg": 29.7,
-              "scale": 0.46,
+              "rotationDeg": -60,
+              "scale": 0.32,
               "anchor": "hand_right"
             }
           ]
@@ -24505,17 +23631,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -2.5,
+                4.1
               ],
-              "rotationDeg": -63.6,
-              "scale": [
-                0.9,
-                0.891
-              ],
+              "rotationDeg": 64.6,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24523,11 +23645,11 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -25.4,
-                27.6
+                35.6,
+                33.5
               ],
-              "rotationDeg": 22.3,
-              "scale": 0.48,
+              "rotationDeg": -45,
+              "scale": 0.32,
               "anchor": "hand_right"
             }
           ]
@@ -24537,25 +23659,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1.9,
+              1.8,
               0
             ],
-            "rotationDeg": -1.3
+            "rotationDeg": -1.2
           },
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -1.8,
+                3.1
               ],
-              "rotationDeg": -48.1,
-              "scale": [
-                0.924,
-                0.918
-              ],
+              "rotationDeg": 47.9,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24563,12 +23681,11 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -35.3,
-                33
+                39.4,
+                40.4
               ],
-              "rotationDeg": 14.9,
-              "scale": 0.5,
-              "opacity": 0.857,
+              "rotationDeg": -30,
+              "scale": 0.32,
               "anchor": "hand_right"
             }
           ]
@@ -24578,7 +23695,7 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1.1,
+              1,
               0
             ],
             "rotationDeg": -0.7
@@ -24586,17 +23703,13 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -1,
+                1.7
               ],
-              "rotationDeg": -27.9,
-              "scale": [
-                0.956,
-                0.952
-              ],
+              "rotationDeg": 26.2,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
               ]
             }
           },
@@ -24604,12 +23717,12 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                -45.5,
-                36.6
+                43.2,
+                49
               ],
-              "rotationDeg": 7.4,
-              "scale": 0.52,
-              "opacity": 0.429,
+              "rotationDeg": -15,
+              "scale": 0.32,
+              "opacity": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -24619,25 +23732,34 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.5,
+              0.4,
               0
             ],
-            "rotationDeg": -0.3
+            "rotationDeg": -0.2
           },
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                -0.4,
+                0.6
               ],
-              "rotationDeg": -12.4,
-              "scale": [
-                0.98,
-                0.979
-              ],
+              "rotationDeg": 9.5,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_potter_front_jug": {
+              "rotationDeg": -0.6,
+              "pivotPx": [
+                199,
+                166
               ]
             }
           }
@@ -24647,25 +23769,45 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.1,
+              -0.1,
               0
             ],
-            "rotationDeg": -0.1
+            "rotationDeg": 0.1
           },
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0.2,
+                -0.3
               ],
-              "rotationDeg": -3.1,
-              "scale": [
-                0.995,
-                0.995
-              ],
+              "rotationDeg": -3.9,
               "pivotPx": [
-                205,
-                165
+                199,
+                166
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.1,
+              0
+            ],
+            "rotationDeg": 0.1
+          },
+          "componentTransforms": {
+            "kid_potter_front_jug": {
+              "offsetPx": [
+                0.1,
+                -0.2
+              ],
+              "rotationDeg": -3,
+              "pivotPx": [
+                199,
+                166
               ]
             }
           }
@@ -24676,47 +23818,20 @@
           "componentTransforms": {
             "kid_potter_front_jug": {
               "offsetPx": [
-                -3,
-                -8
+                0,
+                -0.1
+              ],
+              "rotationDeg": -0.9,
+              "pivotPx": [
+                199,
+                166
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_potter_front_jug": {
-              "offsetPx": [
-                -3,
-                -8
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
@@ -25538,24 +24653,7 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                1.5,
-                0
-              ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                209,
-                157
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
@@ -25574,17 +24672,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
+                0,
                 0.5
               ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.1,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25606,17 +24700,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                2
+                0,
+                1.8
               ],
-              "rotationDeg": 4.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.3,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25638,17 +24728,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                3.4
+                0,
+                3.2
               ],
-              "rotationDeg": 4.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.5,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25670,17 +24756,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                3.9
+                0,
+                3.6
               ],
-              "rotationDeg": 4.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.6,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25702,17 +24784,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -3.5
+                0,
+                -3.2
               ],
-              "rotationDeg": 5.3,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -0.5,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25734,17 +24812,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -8.8
+                0,
+                -8.1
               ],
-              "rotationDeg": 5.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.3,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25766,17 +24840,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -11.9
+                0,
+                -11
               ],
-              "rotationDeg": 5.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.8,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25798,17 +24868,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25830,17 +24896,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -12
+                0,
+                -11.1
               ],
-              "rotationDeg": 5.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.8,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25862,17 +24924,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -9.5
+                0,
+                -8.7
               ],
-              "rotationDeg": 5.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.5,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25894,17 +24952,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -8.5
+                0,
+                -7.8
               ],
-              "rotationDeg": 5.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.3,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25926,17 +24980,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -8.8
+                0,
+                -8.1
               ],
-              "rotationDeg": 5.7,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.4,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25958,17 +25008,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -9.9
+                0,
+                -9.1
               ],
-              "rotationDeg": 5.8,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.5,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -25990,17 +25036,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -11.5
+                0,
+                -10.7
               ],
-              "rotationDeg": 5.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.8,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26008,8 +25050,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                8.8,
-                -104.9
+                -21.7,
+                -150.4
               ],
               "rotationDeg": 7.8,
               "scale": 0.239,
@@ -26035,17 +25077,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -12.6
+                0,
+                -11.7
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.9,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26053,8 +25091,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                10.9,
-                -106.5
+                -17.3,
+                -151.7
               ],
               "rotationDeg": 15.6,
               "scale": 0.45,
@@ -26079,17 +25117,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26097,8 +25131,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                13.2,
-                -106.9
+                -12.4,
+                -152
               ],
               "rotationDeg": 23.3,
               "scale": 0.606,
@@ -26123,17 +25157,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26141,8 +25171,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                15.6,
-                -106.7
+                -7.2,
+                -151.7
               ],
               "rotationDeg": 31.1,
               "scale": 0.689,
@@ -26167,17 +25197,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26185,8 +25211,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                18,
-                -106.5
+                -2,
+                -151.3
               ],
               "rotationDeg": 38.9,
               "scale": 0.689,
@@ -26211,17 +25237,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26229,8 +25251,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                20.4,
-                -106.4
+                3.2,
+                -151
               ],
               "rotationDeg": 46.7,
               "scale": 0.606,
@@ -26255,17 +25277,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -13
+                0,
+                -12
               ],
-              "rotationDeg": 6,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26273,8 +25291,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                22.8,
-                -106.2
+                8.5,
+                -150.7
               ],
               "rotationDeg": 54.4,
               "scale": 0.45,
@@ -26299,17 +25317,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -11.2
+                0,
+                -10.4
               ],
-              "rotationDeg": 5.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -1.7,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           },
@@ -26317,8 +25331,8 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                25.8,
-                -103
+                15.2,
+                -147.3
               ],
               "rotationDeg": 62.2,
               "scale": 0.239,
@@ -26344,17 +25358,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -5.8
+                0,
+                -5.4
               ],
-              "rotationDeg": 5.5,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -0.9,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -26376,17 +25386,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                -0.5
+                0,
+                -0.4
               ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": -0.1,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -26408,17 +25414,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                1.3
+                0,
+                1.2
               ],
-              "rotationDeg": 4.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -26440,17 +25442,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
-                1
+                0,
+                0.9
               ],
-              "rotationDeg": 4.9,
-              "scale": [
-                0.82,
-                1
-              ],
+              "rotationDeg": 0.2,
               "pivotPx": [
-                209,
-                157
+                204,
+                165
               ]
             }
           }
@@ -26471,62 +25469,19 @@
           "componentTransforms": {
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                1.5,
+                0,
                 0.3
-              ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                209,
-                157
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                1.5,
-                0
-              ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                209,
-                157
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                1.5,
-                0
-              ],
-              "rotationDeg": 5,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                209,
-                157
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
@@ -27566,15 +26521,7 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
@@ -27588,14 +26535,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -2,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -27615,14 +26558,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -7,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -27642,14 +26581,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -9,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -27662,25 +26597,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.4,
+              -0.5,
               0
             ],
             "rotationDeg": 0.3
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": -7.1,
+              "rotationDeg": -7.7,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": -0.5
+              "rotationDeg": -0.6
             }
           }
         },
@@ -27689,25 +26620,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              -0.1,
+              -0.2,
               0
             ],
-            "rotationDeg": 0.1
+            "rotationDeg": 0.2
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": -1.5,
+              "rotationDeg": -3.9,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": -0.1
+              "rotationDeg": -0.3
             }
           }
         },
@@ -27716,25 +26643,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.5,
+              0.2,
               0
             ],
-            "rotationDeg": -0.3
+            "rotationDeg": -0.1
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 7.9,
+              "rotationDeg": 2.6,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": 0.6
+              "rotationDeg": 0.2
             }
           }
         },
@@ -27743,376 +26666,44 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1.3,
+              0.7,
+              0
+            ],
+            "rotationDeg": -0.5
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 11.5,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 0.8
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.4,
               0
             ],
             "rotationDeg": -0.9
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 21,
+              "rotationDeg": 22.5,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": 1.5
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.3,
-              0
-            ],
-            "rotationDeg": -1.5
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 37,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 2.6
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3.1,
-              0
-            ],
-            "rotationDeg": -2.1
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 50.1,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 3.6
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3.7,
-              0
-            ],
-            "rotationDeg": -2.5
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 59.5,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.2
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4,
-              0
-            ],
-            "rotationDeg": -2.7
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 65.1,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.7
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.1,
-              0
-            ],
-            "rotationDeg": -2.8
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 67,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.8
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4,
-              0
-            ],
-            "rotationDeg": -2.7
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 64.8,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.6
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3.6,
-              0
-            ],
-            "rotationDeg": -2.4
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 58,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 4.1
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.9,
-              0
-            ],
-            "rotationDeg": -1.9
-          },
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 46.8,
-              "pivotPx": [
-                217,
-                147
-              ]
-            },
-            "kid_captain_front_cap": {
-              "rotationDeg": 3.3
+              "rotationDeg": 1.6
             }
           }
         },
@@ -28128,14 +26719,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 31,
+              "rotationDeg": 31.4,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -28148,25 +26735,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.9,
+              2.3,
               0
             ],
-            "rotationDeg": -0.6
+            "rotationDeg": -1.6
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 15.3,
+              "rotationDeg": 37.9,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": 1.1
+              "rotationDeg": 2.7
             }
           }
         },
@@ -28175,25 +26758,296 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.2,
+              2.6,
               0
             ],
-            "rotationDeg": -0.2
+            "rotationDeg": -1.7
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": 4,
+              "rotationDeg": 41.7,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
-              "rotationDeg": 0.3
+              "rotationDeg": 3
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.7,
+              0
+            ],
+            "rotationDeg": -1.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 43,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.6,
+              0
+            ],
+            "rotationDeg": -1.7
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 41.5,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 3
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.3,
+              0
+            ],
+            "rotationDeg": -1.5
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 37,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 2.6
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.8,
+              0
+            ],
+            "rotationDeg": -1.2
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 29.5,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 2.1
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.2,
+              0
+            ],
+            "rotationDeg": -0.8
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 19,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 1.4
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.5,
+              0
+            ],
+            "rotationDeg": -0.4
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 8.5,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 0.6
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.1,
+              0
+            ]
+          },
+          "componentTransforms": {
+            "kid_captain_front_wheel": {
+              "rotationDeg": 1,
+              "pivotPx": [
+                128,
+                185
+              ]
+            },
+            "kid_captain_front_cap": {
+              "rotationDeg": 0.1
             }
           }
         },
@@ -28209,14 +27063,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
-              "rotationDeg": -2.7,
+              "rotationDeg": -3.5,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -28236,14 +27086,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -5,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -28263,14 +27109,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -3.9,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -28289,14 +27131,10 @@
           },
           "componentTransforms": {
             "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ],
               "rotationDeg": -1.1,
               "pivotPx": [
-                217,
-                147
+                128,
+                185
               ]
             },
             "kid_captain_front_cap": {
@@ -28306,15 +27144,7 @@
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_captain_front_wheel": {
-              "offsetPx": [
-                0,
-                -1
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },

@@ -148,7 +148,7 @@
       "hobbies": "Rating shady spots on a scale from lovely to especially lovely."
     },
     "gardener": {
-      "description": "Carries a watering can and remembers every pot's usual spot. Says good morning to the seedlings before checking the day's list.",
+      "description": "Carries a trowel and remembers every pot's usual spot. Says good morning to the seedlings before checking the day's list.",
       "favouriteFood": "carrot",
       "likes": "well-used tools and a row of neatly labelled pots.",
       "hatedFood": "cracker",
@@ -236,7 +236,7 @@
       "hobbies": "Sorting shiny pebbles by which patch of daylight suits them."
     },
     "blacksmith": {
-      "description": "A small hammer and apron accompany a very particular craftsperson. Makes hooks for everyone, including a hook for spare hooks.",
+      "description": "A heavy hammer and apron accompany a very particular craftsperson. Makes hooks for everyone, including a hook for spare hooks.",
       "favouriteFood": "pickle",
       "likes": "square tool handles and a tidy row of hooks.",
       "hatedFood": "berries",
