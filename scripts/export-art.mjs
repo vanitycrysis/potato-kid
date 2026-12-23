@@ -8,7 +8,7 @@ import { basename, dirname, join } from 'node:path';
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'art/src');
-const PREVIEWS = join(ROOT, 'art/previews');
+const PREVIEWS = join(ROOT, '.review');
 const checkOnly = process.argv.includes('--check-only');
 
 

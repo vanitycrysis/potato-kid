@@ -9,7 +9,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const score=JSON.parse(readFileSync(resolve(root,'art/src/audio/score.json'),'utf8'));
 const params=JSON.parse(readFileSync(resolve(root,'art/src/audio/synthesis.json'),'utf8'));
 const check=process.argv.includes('--check'), auditOnly=process.argv.includes('--audit-only');
-const audio=resolve(root,'art/audio'),previews=resolve(root,'art/previews/audio'),notes=resolve(root,'.codex-out');
+const audio=resolve(root,'art/audio'),previews=resolve(root,'.review/audio'),notes=resolve(root,'.codex-out');
 for(const dir of [audio,previews,notes]) mkdirSync(dir,{recursive:true});
 const rows=[],overview=new Plot(1080,750);
 for(const [index,asset] of [...score.sfx,score.music].entries()) {

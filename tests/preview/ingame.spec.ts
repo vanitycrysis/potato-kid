@@ -1,7 +1,7 @@
 import { expect, test, type Browser } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const OUT = 'art/previews/ingame';
+const OUT = '.review/ingame'; // not tracked
 const types = (JSON.parse(readFileSync('src/content/kids.json', 'utf8')) as { id: string }[]).map((k) => k.id);
 
 async function open(browser: Browser, w: number, h: number, query: string) {

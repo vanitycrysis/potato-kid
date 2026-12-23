@@ -1,5 +1,7 @@
 # Asset provenance
 
+Review captures cited below under `art/previews/` were removed from the tree on 2026-12-22 (PREVIEWS-OUT, D-101); they are in the git history up to `c4852bd`. What stays there: the mock-ups `art/data/ui_v2.json` cites and three editable boards. New captures go to `.review/`, which is not tracked.
+
 ## PLANT-V2-DESIGN (ChatGPT, 2026-10-04; Claude review pending)
 
 Original project artwork, revision `plant-v2-design-1`. Twenty editable SVGs in `art/src/plant-v2/`: eight external rare looks/eight matching native icons, common two-star sparkle FX/icon, five-slot filling overlay and one filled-slot stamp. ChatGPT authored geometric paths with Node.js; the unchanged Playwright Chromium exporter produces eleven cropped runtime PNGs, nine copied native SVGs and generated sidecars. No image generator, outside art, downloaded resource, tracing, embedded reference, baked text, per-type rare costume or new anatomy. Palette/outline and unchanged accepted kid composites follow all 22 references inspected through the existing contact sheet. PNGs and mockups inherit source provenance; local Patrick Hand font uses its existing licensed bundle.
