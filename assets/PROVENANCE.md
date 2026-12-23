@@ -1,5 +1,7 @@
 # Asset provenance
 
+Review captures cited below under `art/previews/` were removed from the tree on 2026-12-22 (PREVIEWS-OUT, D-101); they are in the git history up to `c4852bd`. The mock-ups `art/data/ui_v2.json` cites and three editable boards moved to the same place under `art/review/`. New captures go to `.review/`, which is not tracked.
+
 ## PLANT-V2-DESIGN (ChatGPT, 2026-10-04; Claude review pending)
 
 Original project artwork, revision `plant-v2-design-1`. Twenty editable SVGs in `art/src/plant-v2/`: eight external rare looks/eight matching native icons, common two-star sparkle FX/icon, five-slot filling overlay and one filled-slot stamp. ChatGPT authored geometric paths with Node.js; the unchanged Playwright Chromium exporter produces eleven cropped runtime PNGs, nine copied native SVGs and generated sidecars. No image generator, outside art, downloaded resource, tracing, embedded reference, baked text, per-type rare costume or new anatomy. Palette/outline and unchanged accepted kid composites follow all 22 references inspected through the existing contact sheet. PNGs and mockups inherit source provenance; local Patrick Hand font uses its existing licensed bundle.
@@ -328,11 +330,11 @@ Every asset below is revision **v2-slice-1**. Status means maturity; gate 2 is p
 | kid_rig_v2 | `art/data/kid_rig_v2.json` | Authored appearances, attachments, component order/fits, timings, collision boxes, subset/deferred coverage |
 | map_garden_v2 | `art/data/map_garden_v2.json` | Authored deterministic tiled world, path ports, explicit instance pivots/envelopes/outlet |
 | ui_v2 | `art/data/ui_v2.json` | Authored tokens, DOM SVG IDs, live-layout contract and review dimensions |
-| v2_slice_contacts | `art/previews/kids/v2_slice_contacts.svg` | Neutral body/face and costume sheet reusing source paths/transforms |
-| v2_pose_strip | `art/previews/animation/v2_pose_strip.svg` | Stand/left step/right step/sit, reusing source paths/transforms |
-| v2_garden_corner | `art/previews/maps/v2_garden_corner.svg` | Editable map crop with three labelled-in-description decor exemplars, review only |
-| ui_hud_v2_390x844 | `art/previews/ui/ui_hud_v2_390x844.svg` | HUD/tray mockup, static review text and safe-inset guides |
-| ui_hud_v2_390x693 | `art/previews/ui/ui_hud_v2_390x693.svg` | Short portrait HUD/tray mockup, static review text and safe-inset guides |
+| v2_slice_contacts | `art/review/kids/v2_slice_contacts.svg` | Neutral body/face and costume sheet reusing source paths/transforms |
+| v2_pose_strip | `art/review/animation/v2_pose_strip.svg` | Stand/left step/right step/sit, reusing source paths/transforms |
+| v2_garden_corner | `art/review/maps/v2_garden_corner.svg` | Editable map crop with three labelled-in-description decor exemplars, review only |
+| ui_hud_v2_390x844 | `art/review/ui/ui_hud_v2_390x844.svg` | HUD/tray mockup, static review text and safe-inset guides |
+| ui_hud_v2_390x693 | `art/review/ui/ui_hud_v2_390x693.svg` | Short portrait HUD/tray mockup, static review text and safe-inset guides |
 
 Claude's extended art:export will rasterize only the 74 world SVGs into the runtime directories in docs/ASSETS.md, copy the 31 DOM UI SVGs to assets/ui without PNG siblings, validate/copy the three authored sidecars, and generate runtime mappings. Derivatives inherit v2-slice-1. No v2 raster derivative, font binary, engine capture, device check or alpha-validation result is claimed here. Legacy r2 sources/exports and generated manifest were preserved; they must not coexist in the v2 runtime allocation. Raw world allocation for this subset is 19.25 MiB before packing; full-production ceiling remains 32 MiB.
 

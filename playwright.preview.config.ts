@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // `npm run art:preview`: renders review captures of ChatGPT/Codex's art through the real
-// engine (not a second composer), into art/previews/ingame/. Not part of CI.
+// engine (not a second composer), into .review/ (not tracked). Not part of CI.
 export default defineConfig({
   testDir: 'tests/preview',
   use: { baseURL: 'http://localhost:4174' },

@@ -150,7 +150,7 @@
   },
   "mockups": [
     {
-      "source": "art/previews/ui/ui_hud_v2_390x844.svg",
+      "source": "art/review/ui/ui_hud_v2_390x844.svg",
       "size": [
         390,
         844
@@ -163,7 +163,7 @@
       "screen": "hud_compatibility"
     },
     {
-      "source": "art/previews/ui/ui_hud_v2_390x693.svg",
+      "source": "art/review/ui/ui_hud_v2_390x693.svg",
       "size": [
         390,
         693
@@ -176,7 +176,7 @@
       "screen": "hud_compatibility"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_390x844.svg",
+      "source": "art/review/ui/ui_mvp_hud_390x844.svg",
       "size": [
         390,
         844
@@ -189,7 +189,7 @@
       "screen": "hud"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_full_390x844.svg",
+      "source": "art/review/ui/ui_mvp_hud_full_390x844.svg",
       "size": [
         390,
         844
@@ -202,7 +202,7 @@
       "screen": "hud_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_broke_390x844.svg",
+      "source": "art/review/ui/ui_mvp_hud_broke_390x844.svg",
       "size": [
         390,
         844
@@ -215,7 +215,7 @@
       "screen": "hud_broke"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_390x844.svg",
+      "source": "art/review/ui/ui_mvp_garden_390x844.svg",
       "size": [
         390,
         844
@@ -228,7 +228,7 @@
       "screen": "garden"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_short_funds_390x844.svg",
+      "source": "art/review/ui/ui_mvp_garden_short_funds_390x844.svg",
       "size": [
         390,
         844
@@ -241,7 +241,7 @@
       "screen": "garden_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_max_390x844.svg",
+      "source": "art/review/ui/ui_mvp_garden_max_390x844.svg",
       "size": [
         390,
         844
@@ -254,7 +254,7 @@
       "screen": "garden_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_390x844.svg",
+      "source": "art/review/ui/ui_mvp_capacity_390x844.svg",
       "size": [
         390,
         844
@@ -267,7 +267,7 @@
       "screen": "capacity"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_short_funds_390x844.svg",
+      "source": "art/review/ui/ui_mvp_capacity_short_funds_390x844.svg",
       "size": [
         390,
         844
@@ -280,7 +280,7 @@
       "screen": "capacity_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_max_390x844.svg",
+      "source": "art/review/ui/ui_mvp_capacity_max_390x844.svg",
       "size": [
         390,
         844
@@ -293,7 +293,7 @@
       "screen": "capacity_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_390x844.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_390x844.svg",
       "size": [
         390,
         844
@@ -306,7 +306,7 @@
       "screen": "bias_picker"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_scrolled_390x844.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_scrolled_390x844.svg",
       "size": [
         390,
         844
@@ -319,7 +319,7 @@
       "screen": "bias_picker_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_unbuilt_390x844.svg",
+      "source": "art/review/ui/ui_mvp_bias_unbuilt_390x844.svg",
       "size": [
         390,
         844
@@ -332,7 +332,7 @@
       "screen": "bias_unbuilt"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_short_funds_390x844.svg",
+      "source": "art/review/ui/ui_mvp_bias_short_funds_390x844.svg",
       "size": [
         390,
         844
@@ -345,7 +345,7 @@
       "screen": "bias_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_max_390x844.svg",
+      "source": "art/review/ui/ui_mvp_bias_max_390x844.svg",
       "size": [
         390,
         844
@@ -358,7 +358,7 @@
       "screen": "bias_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_locked_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_locked_390x844.svg",
       "size": [
         390,
         844
@@ -371,7 +371,7 @@
       "screen": "compendium_locked"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_short_funds_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_short_funds_390x844.svg",
       "size": [
         390,
         844
@@ -384,7 +384,7 @@
       "screen": "compendium_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_390x844.svg",
       "size": [
         390,
         844
@@ -397,7 +397,7 @@
       "screen": "compendium"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_full_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_full_390x844.svg",
       "size": [
         390,
         844
@@ -410,7 +410,7 @@
       "screen": "compendium_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_scrolled_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_scrolled_390x844.svg",
       "size": [
         390,
         844
@@ -423,7 +423,7 @@
       "screen": "compendium_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_poor_390x844.svg",
+      "source": "art/review/ui/ui_mvp_compendium_poor_390x844.svg",
       "size": [
         390,
         844
@@ -436,7 +436,7 @@
       "screen": "compendium_poor"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_kids_390x844.svg",
+      "source": "art/review/ui/ui_mvp_dex_kids_390x844.svg",
       "size": [
         390,
         844
@@ -449,7 +449,7 @@
       "screen": "dex_kids"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_undiscovered_390x844.svg",
+      "source": "art/review/ui/ui_mvp_dex_undiscovered_390x844.svg",
       "size": [
         390,
         844
@@ -462,7 +462,7 @@
       "screen": "dex_undiscovered"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_recipes_390x844.svg",
+      "source": "art/review/ui/ui_mvp_dex_recipes_390x844.svg",
       "size": [
         390,
         844
@@ -475,7 +475,7 @@
       "screen": "dex_recipes"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_detail_390x844.svg",
+      "source": "art/review/ui/ui_mvp_dex_detail_390x844.svg",
       "size": [
         390,
         844
@@ -488,7 +488,7 @@
       "screen": "dex_detail"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_search_empty_390x844.svg",
+      "source": "art/review/ui/ui_mvp_dex_search_empty_390x844.svg",
       "size": [
         390,
         844
@@ -501,7 +501,7 @@
       "screen": "dex_search_empty"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_390x844.svg",
+      "source": "art/review/ui/ui_mvp_offline_390x844.svg",
       "size": [
         390,
         844
@@ -514,7 +514,7 @@
       "screen": "offline"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_capped_390x844.svg",
+      "source": "art/review/ui/ui_mvp_offline_capped_390x844.svg",
       "size": [
         390,
         844
@@ -527,7 +527,7 @@
       "screen": "offline_capped"
     },
     {
-      "source": "art/previews/ui/ui_mvp_refusal_390x844.svg",
+      "source": "art/review/ui/ui_mvp_refusal_390x844.svg",
       "size": [
         390,
         844
@@ -540,7 +540,7 @@
       "screen": "refusal"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_discovery_390x844.svg",
+      "source": "art/review/ui/ui_mvp_reward_discovery_390x844.svg",
       "size": [
         390,
         844
@@ -553,7 +553,7 @@
       "screen": "reward_discovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_milestone_390x844.svg",
+      "source": "art/review/ui/ui_mvp_reward_milestone_390x844.svg",
       "size": [
         390,
         844
@@ -566,7 +566,7 @@
       "screen": "reward_milestone"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_combined_390x844.svg",
+      "source": "art/review/ui/ui_mvp_reward_combined_390x844.svg",
       "size": [
         390,
         844
@@ -579,7 +579,7 @@
       "screen": "reward_combined"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_unsaved_390x844.svg",
+      "source": "art/review/ui/ui_mvp_save_unsaved_390x844.svg",
       "size": [
         390,
         844
@@ -592,7 +592,7 @@
       "screen": "save_unsaved"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_recovery_390x844.svg",
+      "source": "art/review/ui/ui_mvp_save_recovery_390x844.svg",
       "size": [
         390,
         844
@@ -605,7 +605,7 @@
       "screen": "save_recovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_update_390x844.svg",
+      "source": "art/review/ui/ui_mvp_save_update_390x844.svg",
       "size": [
         390,
         844
@@ -618,7 +618,7 @@
       "screen": "save_update"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_390x844.svg",
+      "source": "art/review/ui/ui_mvp_settings_390x844.svg",
       "size": [
         390,
         844
@@ -631,7 +631,7 @@
       "screen": "settings"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_off_390x844.svg",
+      "source": "art/review/ui/ui_mvp_settings_off_390x844.svg",
       "size": [
         390,
         844
@@ -644,7 +644,7 @@
       "screen": "settings_off"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_save_warning_390x844.svg",
+      "source": "art/review/ui/ui_mvp_offline_save_warning_390x844.svg",
       "size": [
         390,
         844
@@ -657,7 +657,7 @@
       "screen": "offline_save_warning"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_390x693.svg",
+      "source": "art/review/ui/ui_mvp_hud_390x693.svg",
       "size": [
         390,
         693
@@ -670,7 +670,7 @@
       "screen": "hud"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_full_390x693.svg",
+      "source": "art/review/ui/ui_mvp_hud_full_390x693.svg",
       "size": [
         390,
         693
@@ -683,7 +683,7 @@
       "screen": "hud_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_broke_390x693.svg",
+      "source": "art/review/ui/ui_mvp_hud_broke_390x693.svg",
       "size": [
         390,
         693
@@ -696,7 +696,7 @@
       "screen": "hud_broke"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_390x693.svg",
+      "source": "art/review/ui/ui_mvp_garden_390x693.svg",
       "size": [
         390,
         693
@@ -709,7 +709,7 @@
       "screen": "garden"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_short_funds_390x693.svg",
+      "source": "art/review/ui/ui_mvp_garden_short_funds_390x693.svg",
       "size": [
         390,
         693
@@ -722,7 +722,7 @@
       "screen": "garden_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_max_390x693.svg",
+      "source": "art/review/ui/ui_mvp_garden_max_390x693.svg",
       "size": [
         390,
         693
@@ -735,7 +735,7 @@
       "screen": "garden_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_390x693.svg",
+      "source": "art/review/ui/ui_mvp_capacity_390x693.svg",
       "size": [
         390,
         693
@@ -748,7 +748,7 @@
       "screen": "capacity"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_short_funds_390x693.svg",
+      "source": "art/review/ui/ui_mvp_capacity_short_funds_390x693.svg",
       "size": [
         390,
         693
@@ -761,7 +761,7 @@
       "screen": "capacity_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_max_390x693.svg",
+      "source": "art/review/ui/ui_mvp_capacity_max_390x693.svg",
       "size": [
         390,
         693
@@ -774,7 +774,7 @@
       "screen": "capacity_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_390x693.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_390x693.svg",
       "size": [
         390,
         693
@@ -787,7 +787,7 @@
       "screen": "bias_picker"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_scrolled_390x693.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_scrolled_390x693.svg",
       "size": [
         390,
         693
@@ -800,7 +800,7 @@
       "screen": "bias_picker_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_unbuilt_390x693.svg",
+      "source": "art/review/ui/ui_mvp_bias_unbuilt_390x693.svg",
       "size": [
         390,
         693
@@ -813,7 +813,7 @@
       "screen": "bias_unbuilt"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_short_funds_390x693.svg",
+      "source": "art/review/ui/ui_mvp_bias_short_funds_390x693.svg",
       "size": [
         390,
         693
@@ -826,7 +826,7 @@
       "screen": "bias_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_max_390x693.svg",
+      "source": "art/review/ui/ui_mvp_bias_max_390x693.svg",
       "size": [
         390,
         693
@@ -839,7 +839,7 @@
       "screen": "bias_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_locked_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_locked_390x693.svg",
       "size": [
         390,
         693
@@ -852,7 +852,7 @@
       "screen": "compendium_locked"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_short_funds_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_short_funds_390x693.svg",
       "size": [
         390,
         693
@@ -865,7 +865,7 @@
       "screen": "compendium_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_390x693.svg",
       "size": [
         390,
         693
@@ -878,7 +878,7 @@
       "screen": "compendium"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_full_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_full_390x693.svg",
       "size": [
         390,
         693
@@ -891,7 +891,7 @@
       "screen": "compendium_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_scrolled_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_scrolled_390x693.svg",
       "size": [
         390,
         693
@@ -904,7 +904,7 @@
       "screen": "compendium_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_poor_390x693.svg",
+      "source": "art/review/ui/ui_mvp_compendium_poor_390x693.svg",
       "size": [
         390,
         693
@@ -917,7 +917,7 @@
       "screen": "compendium_poor"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_kids_390x693.svg",
+      "source": "art/review/ui/ui_mvp_dex_kids_390x693.svg",
       "size": [
         390,
         693
@@ -930,7 +930,7 @@
       "screen": "dex_kids"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_undiscovered_390x693.svg",
+      "source": "art/review/ui/ui_mvp_dex_undiscovered_390x693.svg",
       "size": [
         390,
         693
@@ -943,7 +943,7 @@
       "screen": "dex_undiscovered"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_recipes_390x693.svg",
+      "source": "art/review/ui/ui_mvp_dex_recipes_390x693.svg",
       "size": [
         390,
         693
@@ -956,7 +956,7 @@
       "screen": "dex_recipes"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_detail_390x693.svg",
+      "source": "art/review/ui/ui_mvp_dex_detail_390x693.svg",
       "size": [
         390,
         693
@@ -969,7 +969,7 @@
       "screen": "dex_detail"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_search_empty_390x693.svg",
+      "source": "art/review/ui/ui_mvp_dex_search_empty_390x693.svg",
       "size": [
         390,
         693
@@ -982,7 +982,7 @@
       "screen": "dex_search_empty"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_390x693.svg",
+      "source": "art/review/ui/ui_mvp_offline_390x693.svg",
       "size": [
         390,
         693
@@ -995,7 +995,7 @@
       "screen": "offline"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_capped_390x693.svg",
+      "source": "art/review/ui/ui_mvp_offline_capped_390x693.svg",
       "size": [
         390,
         693
@@ -1008,7 +1008,7 @@
       "screen": "offline_capped"
     },
     {
-      "source": "art/previews/ui/ui_mvp_refusal_390x693.svg",
+      "source": "art/review/ui/ui_mvp_refusal_390x693.svg",
       "size": [
         390,
         693
@@ -1021,7 +1021,7 @@
       "screen": "refusal"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_discovery_390x693.svg",
+      "source": "art/review/ui/ui_mvp_reward_discovery_390x693.svg",
       "size": [
         390,
         693
@@ -1034,7 +1034,7 @@
       "screen": "reward_discovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_milestone_390x693.svg",
+      "source": "art/review/ui/ui_mvp_reward_milestone_390x693.svg",
       "size": [
         390,
         693
@@ -1047,7 +1047,7 @@
       "screen": "reward_milestone"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_combined_390x693.svg",
+      "source": "art/review/ui/ui_mvp_reward_combined_390x693.svg",
       "size": [
         390,
         693
@@ -1060,7 +1060,7 @@
       "screen": "reward_combined"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_unsaved_390x693.svg",
+      "source": "art/review/ui/ui_mvp_save_unsaved_390x693.svg",
       "size": [
         390,
         693
@@ -1073,7 +1073,7 @@
       "screen": "save_unsaved"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_recovery_390x693.svg",
+      "source": "art/review/ui/ui_mvp_save_recovery_390x693.svg",
       "size": [
         390,
         693
@@ -1086,7 +1086,7 @@
       "screen": "save_recovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_update_390x693.svg",
+      "source": "art/review/ui/ui_mvp_save_update_390x693.svg",
       "size": [
         390,
         693
@@ -1099,7 +1099,7 @@
       "screen": "save_update"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_390x693.svg",
+      "source": "art/review/ui/ui_mvp_settings_390x693.svg",
       "size": [
         390,
         693
@@ -1112,7 +1112,7 @@
       "screen": "settings"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_off_390x693.svg",
+      "source": "art/review/ui/ui_mvp_settings_off_390x693.svg",
       "size": [
         390,
         693
@@ -1125,7 +1125,7 @@
       "screen": "settings_off"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_save_warning_390x693.svg",
+      "source": "art/review/ui/ui_mvp_offline_save_warning_390x693.svg",
       "size": [
         390,
         693
@@ -1138,7 +1138,7 @@
       "screen": "offline_save_warning"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_640x360.svg",
+      "source": "art/review/ui/ui_mvp_hud_640x360.svg",
       "size": [
         640,
         360
@@ -1151,7 +1151,7 @@
       "screen": "hud"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_full_640x360.svg",
+      "source": "art/review/ui/ui_mvp_hud_full_640x360.svg",
       "size": [
         640,
         360
@@ -1164,7 +1164,7 @@
       "screen": "hud_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_hud_broke_640x360.svg",
+      "source": "art/review/ui/ui_mvp_hud_broke_640x360.svg",
       "size": [
         640,
         360
@@ -1177,7 +1177,7 @@
       "screen": "hud_broke"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_640x360.svg",
+      "source": "art/review/ui/ui_mvp_garden_640x360.svg",
       "size": [
         640,
         360
@@ -1190,7 +1190,7 @@
       "screen": "garden"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_short_funds_640x360.svg",
+      "source": "art/review/ui/ui_mvp_garden_short_funds_640x360.svg",
       "size": [
         640,
         360
@@ -1203,7 +1203,7 @@
       "screen": "garden_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_garden_max_640x360.svg",
+      "source": "art/review/ui/ui_mvp_garden_max_640x360.svg",
       "size": [
         640,
         360
@@ -1216,7 +1216,7 @@
       "screen": "garden_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_640x360.svg",
+      "source": "art/review/ui/ui_mvp_capacity_640x360.svg",
       "size": [
         640,
         360
@@ -1229,7 +1229,7 @@
       "screen": "capacity"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_short_funds_640x360.svg",
+      "source": "art/review/ui/ui_mvp_capacity_short_funds_640x360.svg",
       "size": [
         640,
         360
@@ -1242,7 +1242,7 @@
       "screen": "capacity_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_capacity_max_640x360.svg",
+      "source": "art/review/ui/ui_mvp_capacity_max_640x360.svg",
       "size": [
         640,
         360
@@ -1255,7 +1255,7 @@
       "screen": "capacity_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_640x360.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_640x360.svg",
       "size": [
         640,
         360
@@ -1268,7 +1268,7 @@
       "screen": "bias_picker"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_picker_scrolled_640x360.svg",
+      "source": "art/review/ui/ui_mvp_bias_picker_scrolled_640x360.svg",
       "size": [
         640,
         360
@@ -1281,7 +1281,7 @@
       "screen": "bias_picker_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_unbuilt_640x360.svg",
+      "source": "art/review/ui/ui_mvp_bias_unbuilt_640x360.svg",
       "size": [
         640,
         360
@@ -1294,7 +1294,7 @@
       "screen": "bias_unbuilt"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_short_funds_640x360.svg",
+      "source": "art/review/ui/ui_mvp_bias_short_funds_640x360.svg",
       "size": [
         640,
         360
@@ -1307,7 +1307,7 @@
       "screen": "bias_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_bias_max_640x360.svg",
+      "source": "art/review/ui/ui_mvp_bias_max_640x360.svg",
       "size": [
         640,
         360
@@ -1320,7 +1320,7 @@
       "screen": "bias_max"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_locked_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_locked_640x360.svg",
       "size": [
         640,
         360
@@ -1333,7 +1333,7 @@
       "screen": "compendium_locked"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_short_funds_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_short_funds_640x360.svg",
       "size": [
         640,
         360
@@ -1346,7 +1346,7 @@
       "screen": "compendium_short_funds"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_640x360.svg",
       "size": [
         640,
         360
@@ -1359,7 +1359,7 @@
       "screen": "compendium"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_full_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_full_640x360.svg",
       "size": [
         640,
         360
@@ -1372,7 +1372,7 @@
       "screen": "compendium_full"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_scrolled_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_scrolled_640x360.svg",
       "size": [
         640,
         360
@@ -1385,7 +1385,7 @@
       "screen": "compendium_scrolled"
     },
     {
-      "source": "art/previews/ui/ui_mvp_compendium_poor_640x360.svg",
+      "source": "art/review/ui/ui_mvp_compendium_poor_640x360.svg",
       "size": [
         640,
         360
@@ -1398,7 +1398,7 @@
       "screen": "compendium_poor"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_kids_640x360.svg",
+      "source": "art/review/ui/ui_mvp_dex_kids_640x360.svg",
       "size": [
         640,
         360
@@ -1411,7 +1411,7 @@
       "screen": "dex_kids"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_undiscovered_640x360.svg",
+      "source": "art/review/ui/ui_mvp_dex_undiscovered_640x360.svg",
       "size": [
         640,
         360
@@ -1424,7 +1424,7 @@
       "screen": "dex_undiscovered"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_recipes_640x360.svg",
+      "source": "art/review/ui/ui_mvp_dex_recipes_640x360.svg",
       "size": [
         640,
         360
@@ -1437,7 +1437,7 @@
       "screen": "dex_recipes"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_detail_640x360.svg",
+      "source": "art/review/ui/ui_mvp_dex_detail_640x360.svg",
       "size": [
         640,
         360
@@ -1450,7 +1450,7 @@
       "screen": "dex_detail"
     },
     {
-      "source": "art/previews/ui/ui_mvp_dex_search_empty_640x360.svg",
+      "source": "art/review/ui/ui_mvp_dex_search_empty_640x360.svg",
       "size": [
         640,
         360
@@ -1463,7 +1463,7 @@
       "screen": "dex_search_empty"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_640x360.svg",
+      "source": "art/review/ui/ui_mvp_offline_640x360.svg",
       "size": [
         640,
         360
@@ -1476,7 +1476,7 @@
       "screen": "offline"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_capped_640x360.svg",
+      "source": "art/review/ui/ui_mvp_offline_capped_640x360.svg",
       "size": [
         640,
         360
@@ -1489,7 +1489,7 @@
       "screen": "offline_capped"
     },
     {
-      "source": "art/previews/ui/ui_mvp_refusal_640x360.svg",
+      "source": "art/review/ui/ui_mvp_refusal_640x360.svg",
       "size": [
         640,
         360
@@ -1502,7 +1502,7 @@
       "screen": "refusal"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_discovery_640x360.svg",
+      "source": "art/review/ui/ui_mvp_reward_discovery_640x360.svg",
       "size": [
         640,
         360
@@ -1515,7 +1515,7 @@
       "screen": "reward_discovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_milestone_640x360.svg",
+      "source": "art/review/ui/ui_mvp_reward_milestone_640x360.svg",
       "size": [
         640,
         360
@@ -1528,7 +1528,7 @@
       "screen": "reward_milestone"
     },
     {
-      "source": "art/previews/ui/ui_mvp_reward_combined_640x360.svg",
+      "source": "art/review/ui/ui_mvp_reward_combined_640x360.svg",
       "size": [
         640,
         360
@@ -1541,7 +1541,7 @@
       "screen": "reward_combined"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_unsaved_640x360.svg",
+      "source": "art/review/ui/ui_mvp_save_unsaved_640x360.svg",
       "size": [
         640,
         360
@@ -1554,7 +1554,7 @@
       "screen": "save_unsaved"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_recovery_640x360.svg",
+      "source": "art/review/ui/ui_mvp_save_recovery_640x360.svg",
       "size": [
         640,
         360
@@ -1567,7 +1567,7 @@
       "screen": "save_recovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_save_update_640x360.svg",
+      "source": "art/review/ui/ui_mvp_save_update_640x360.svg",
       "size": [
         640,
         360
@@ -1580,7 +1580,7 @@
       "screen": "save_update"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_640x360.svg",
+      "source": "art/review/ui/ui_mvp_settings_640x360.svg",
       "size": [
         640,
         360
@@ -1593,7 +1593,7 @@
       "screen": "settings"
     },
     {
-      "source": "art/previews/ui/ui_mvp_settings_off_640x360.svg",
+      "source": "art/review/ui/ui_mvp_settings_off_640x360.svg",
       "size": [
         640,
         360
@@ -1606,7 +1606,7 @@
       "screen": "settings_off"
     },
     {
-      "source": "art/previews/ui/ui_mvp_offline_save_warning_640x360.svg",
+      "source": "art/review/ui/ui_mvp_offline_save_warning_640x360.svg",
       "size": [
         640,
         360
@@ -1619,7 +1619,7 @@
       "screen": "offline_save_warning"
     },
     {
-      "source": "art/previews/ui/ui_mvp_short_unsaved_568x320.svg",
+      "source": "art/review/ui/ui_mvp_short_unsaved_568x320.svg",
       "size": [
         568,
         320
@@ -1632,7 +1632,7 @@
       "screen": "short_unsaved"
     },
     {
-      "source": "art/previews/ui/ui_mvp_short_recovery_568x320.svg",
+      "source": "art/review/ui/ui_mvp_short_recovery_568x320.svg",
       "size": [
         568,
         320
@@ -1645,7 +1645,7 @@
       "screen": "short_recovery"
     },
     {
-      "source": "art/previews/ui/ui_mvp_short_unsaved_640x360.svg",
+      "source": "art/review/ui/ui_mvp_short_unsaved_640x360.svg",
       "size": [
         640,
         360
@@ -1658,7 +1658,7 @@
       "screen": "short_unsaved"
     },
     {
-      "source": "art/previews/ui/ui_mvp_short_recovery_640x360.svg",
+      "source": "art/review/ui/ui_mvp_short_recovery_640x360.svg",
       "size": [
         640,
         360
