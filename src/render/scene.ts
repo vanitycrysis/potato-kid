@@ -149,8 +149,11 @@ interface Drag {
  * Owns the Pixi stage for the map. Runs the fixed-step game, turns pointer
  * input into commands, and interpolates kid positions between steps.
  */
-/** How much of the way to the child's spot a fusion's parents travel before the puff takes them. */
-const GHOST_REACH = 0.8;
+/**
+ * How much of the way to the child's spot a fusion's parents travel before the puff takes them:
+ * near enough to touch, not so near that one covers the other's face (Codex art review, PR #128).
+ */
+const GHOST_REACH = 0.4;
 /** Seconds a fusion's parents stand waiting for a child whose costume is still loading. */
 const GHOST_WAIT = 1;
 
@@ -1084,7 +1087,7 @@ export class MapScene {
         this.ghosts.splice(i, 1);
         continue;
       }
-      // Slow off the mark, fast into the puff; they stop a little short of each other.
+      // Slow off the mark, fast into the puff; they stop short of each other.
       const k = (g.t / total) ** 2 * GHOST_REACH;
       g.view.updateGhost(g.from.x + (g.to.x - g.from.x) * k, g.from.y + (g.to.y - g.from.y) * k, g.t);
     }
