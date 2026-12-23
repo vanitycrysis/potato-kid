@@ -42,6 +42,9 @@ test.describe('decorations kids use (D-090)', () => {
   });
 
   test('a full bench is just ground: the third kid lands beside it; picked up, a sitter frees its slot', async ({ page }) => {
+    // Five drags, where the other tests have one or two: CI's software renderer ran out of the
+    // default 30 s during the last of them, twice on `main`.
+    test.setTimeout(60_000);
     const [a, b, c] = await nearBench(page, ['plain', 'fire', 'snow']);
     await dragTo(page, a!, BENCH.left);
     await dragTo(page, b!, BENCH.right);

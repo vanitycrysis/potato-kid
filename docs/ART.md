@@ -49,11 +49,11 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 |---|---|
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
-| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face. `-- --all` also reports the drawing rules for the older costumes |
+| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined. `-- --all` also reports the drawing rules for the older costumes |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
 | `PK_REVIEW=<ids> npx playwright test -c playwright.preview.config.ts review.spec` | Captures those kids through the engine, every body with every face, colour and grey, into `.review/` |
-| `PK_MOTION=<clips> [PK_TYPE=<id>] [PK_BODY=<body>] npx playwright test -c playwright.preview.config.ts motion.spec` | Captures clips frame by frame through the engine. `habit:<id>` shows a kid's own habit |
+| `PK_MOTION=<clips> [PK_TYPE=<id>] [PK_BODY=<body>] [PK_FACE=<face>] npx playwright test -c playwright.preview.config.ts motion.spec` | Captures every frame of those clips through the engine, twenty to a sheet, with the event effects that play over them. `habit:<id>` shows a kid's own habit |
 
 Build first (`npm run build`): the preview captures run against `dist/`. The debug hook behind `motion.spec` is `window.__PK__.debugPose(kidId, clip, seconds)`.
 
@@ -80,6 +80,7 @@ Animation is authored data. Nothing is animated in engine code.
 |---|---|
 | `art/motion/lib.mjs` | `bake`, `keys` (keyframes with eases), `steps`, `sin` |
 | `art/motion/core.mjs` | The clips every kid shares: `idle`, `walk`, `look_around`, `sit_down`, `seated`, `sleep`, `wake`, `wave`, `pick_up`, `held`, `drop`, `spawn`, `fusion_parent`, `fusion_child`; and `MARGIN` |
+| `art/motion/placement.mjs` | Where a mark belongs: a point on a moving costume part (`onPart`) or wild body (`project`), so an effect starts at the thing it comes from |
 | `art/motion/habit-kit.mjs` | Helpers for habits: `fly` (a mark that travels and fades), `hop`, `stretch`, `shake`, `flutter`, anchors |
 | `art/motion/habits*.mjs` | One habit per kid, by tier; `habits-wild.mjs` for specials and rares |
 
@@ -111,6 +112,5 @@ A prompt that worked is in the history of PR #127: name the decisions to judge a
 
 ## Known gaps
 
-- `npm run art:kids -- --all` reports about fifty problems in costumes drawn before D-098: a few props that miss the waving arm on the squat body, a few faces crowded on the wide face, and bounds overshoots of a pixel or two. They are reported, not failed.
-- The owner's review found that tier 4 and 5 costumes read weaker at game size than tier 1 (small caps and hand props). Redrawing them around one large shape is approved (D-101) and not started.
+- `docs/ART_AUDIT.md`: 54 kids to redraw and 24 to correct, in batches. It covers the older costumes `npm run art:kids -- --all` still reports (54 problems) and the weak tier 4 and 5 costumes (D-101).
 - Outline shimmer when zoomed out: see `docs/RENDERING.md`.
