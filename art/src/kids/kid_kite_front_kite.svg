@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Kite Kid - paper diamond and spars</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d79a8c" d="M174 18 L226 46 L181 99 L135 55 Z"/>
+    <path fill="#efd6a0" stroke="none" d="M175 22 L221 46 L177 51 Z M141 56 L177 51 L181 93 Z"/>
+    <path stroke-width="5" d="M174 19 L181 98 M136 55 L225 46"/>
+  </g>
+</svg>

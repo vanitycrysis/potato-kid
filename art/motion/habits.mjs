@@ -256,14 +256,15 @@ export const habits = {
     };
   }),
 
-  /** Two long pulls against the kite, each followed by a quicker reel-in. */
-  kite: bake(2.4, (t, i) => {
-    const pull = keys([[0, 0], [7, 1], [11, -0.6], [18, 1], [22, -0.5], [27, 0]])(i);
+  /** The wind banks the kite. Lean away, then reel it back over the shoulder. */
+  kite: bake(2.75, (t, i) => {
+    const pull = keys([[0, 0], [6, -0.32], [14, 1, 'out'], [19, 0.78], [26, -0.2], [32, 0]])(i);
     return {
-      rot: -2.5 * pull, pivotY: MID, ...stretch(1 + 0.02 * pull),
+      rot: -2 * pull, pivotY: MID,
       parts: {
-        [part('kite', 'back_kite')]: { x: 7 * pull, y: -3 * pull, rot: 10 * pull },
-        [part('kite', 'front_spool')]: { about: [206, 164], y: -6, rot: 29 * pull },
+        [part('kite', 'front_kite')]: { about: [177, 51], x: -8 * pull, y: 2 * pull, rot: -15 * pull },
+        [part('kite', 'front_line')]: { about: [220, 162], rot: -3 * pull },
+        [part('kite', 'front_spool')]: { about: [215, 162], rot: 14 * pull },
       },
     };
   }),

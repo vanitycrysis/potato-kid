@@ -1,8 +1,8 @@
 // Habits of the tier 5 kids, D-099 (Wizard is in habits.mjs). See habits.mjs for how habits
 // are written.
 import { cast, onPart } from './placement.mjs';
-import { fly, mark, MID, part, shake, span, stretch, HAND, HEAD } from './habit-kit.mjs';
-import { bake, clamp01, keys, sin } from './lib.mjs';
+import { fly, mark, MID, part, shake, span, stretch, HEAD } from './habit-kit.mjs';
+import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier5 = {
   /** A marching cadence. Each side of the drum gives under its beat, then rebounds. */
@@ -36,21 +36,18 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Raise the telescope by the eyepiece. A star appears in its line of sight. */
+  /** Sweep the slot, stop on a star, then lower the tube. */
   observatory: bake(3, (t, i) => {
+    const angle = keys([[0, 0], [7, 14], [15, -6, 'out'], [18, -3], [25, -3], [34, 0]])(i);
+    const found = span(i, 15, 13);
     const scope = part('observatory', 'front_telescope');
-    const up = keys([[0, 0], [9, 1], [24, 1], [32, 0]])(i);
-    const found = span(i, 13, 12);
     const pose = {
-      rot: -2.5 * up, pivotY: MID, faceY: -2 * up,
-      parts: {
-        [scope]: { about: [204, 160], rot: -9 * up, x: 2 * up, y: -3 * up },
-        [part('observatory', 'front_dome')]: { rot: -5 * up },
-      },
+      faceY: angle * 0.22,
+      parts: { [scope]: { about: [146, 62], rot: angle } },
     };
-    const [, x, y] = onPart(pose, scope, 227, 120);
-    pose.marks = [found >= 0 && mark('star', HAND, x + 23, y - 77,
-      { s: 0.25 + 0.45 * clamp01(found / 0.25), a: Math.min(1, (1 - found) * 4), rot: 20 * found })];
+    const [, x, y] = onPart(pose, scope, 218, 34);
+    pose.marks = [found >= 0 && mark('star', HEAD, x + 32, y - 14,
+      { s: 0.25 + 0.56 * clamp01(found / 0.25), a: Math.min(1, (1 - found) * 4), rot: 28 * found })];
     return pose;
   }),
 
@@ -69,35 +66,34 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Moon Garden Kid: the crescent rocks like a cradle and the lamp swings with it, slow and even. */
-  moon_garden: bake(3.2, (t) => {
-    const on = keys([[0, 0], [0.5, 1, 'inOut'], [2.6, 1], [3.2, 0, 'inOut']])(t);
-    const rock = on * sin(t / 1.6);
+  /** Rock the crescent to sleep. The flower nods a beat behind it. */
+  moon_garden: bake(3, (t, i) => {
+    const swing = keys([[0, 0], [6, -1], [15, 1], [24, -0.58], [31, 0.18], [35, 0]]);
+    const rock = swing(i);
+    const nod = swing(i - 2) - rock;
     return {
-      rot: 1.5 * rock,
-      pivotY: MID,
-      face: t > 1.4 && t < 2.2 ? 'asleep' : 'inherit',
+      rot: 2 * rock, pivotY: MID, face: i >= 9 && i < 25 ? 'asleep' : 'inherit',
       parts: {
-        [part('moon_garden', 'front_crescent')]: { rot: 8 * rock },
-        [part('moon_garden', 'front_lamp')]: { rot: -9 * rock },
+        [part('moon_garden', 'front_crescent')]: { about: [138, 65], rot: 9 * rock },
+        [part('moon_garden', 'front_flower')]: { about: [138, 65], rot: 9 * rock + 14 * nod },
       },
-      marks: [fly('spark', HAND, t, 1.0, 0.7, 26, -18, 4, -10, { s0: 0.3, s1: 0.4 })],
+      marks: [fly('spark', HEAD, t, 0.75, 1.3, 96, -19, 10, -39, { s0: 0.52, s1: 0.32, rot: 70 })],
     };
   }),
 
-  /** Three squeezes grow one curl of icing. Its neck stays on the nozzle as the bag turns. */
-  patisserie: bake(2.8, (t, i) => {
-    const bag = part('patisserie', 'front_bag');
-    const press = Math.max(0, ...[9, 16, 23].map(beat => 1 - Math.abs(i - beat) / 3));
-    const angle = keys([[0, 0], [7, -20], [15, -36], [23, -50], [27, -50], [32, 0]])(i);
-    const lift = keys([[0, 0], [7, 1], [27, 1], [32, 0]])(i);
-    const pose = {
-      ...stretch(1 - 0.025 * press),
-      parts: { [bag]: { about: [214, 169], x: -8, y: -12 - 2 * lift, rot: angle, sx: 1 - 0.18 * press, sy: 1 - 0.12 * lift } },
+  /** Give the sponge a springy dip. The strawberry tips into the icing and rights itself. */
+  patisserie: bake(2.5, (t, i) => {
+    const dip = keys([[0, 0], [6, 1], [10, -0.45], [15, 0.3], [21, 0]])(i);
+    const tip = keys([[1, 0], [7, -8], [12, 30], [17, -12], [22, 5], [28, 0]])(i);
+    const cake = { about: [128, 89], sy: 1 - 0.17 * dip };
+    return {
+      ...stretch(1 - 0.037 * dip),
+      parts: {
+        [part('patisserie', 'front_cake')]: cake,
+        [part('patisserie', 'front_cream')]: { about: [119, 46], y: 7 * dip, sy: 1 - 0.17 * dip },
+        [part('patisserie', 'front_berry')]: { about: [153, 48], y: 7 * dip, rot: tip },
+      },
     };
-    const s = keys([[6, 0], [10, 0.45, 'out'], [13, 0.4], [17, 0.7, 'out'], [20, 0.65], [24, 0.9, 'out'], [27, 0.9], [31, 0]])(i);
-    if (s > 0) pose.marks = [mark('cream', ...onPart(pose, bag, 198, 204), { s, rot: angle + 25 })];
-    return pose;
   }),
 
   /** Winter Market Kid: snow gathers on the awning until the kid shakes it off in one go. */
@@ -121,18 +117,16 @@ export const tier5 = {
     };
   }),
 
-  /** Haul the anchor up, pay it out and hold it at the waterline as the ripple spreads. */
+  /** A swell lifts the water against the piles. The anchor swings on its pin. */
   harbor: bake(3, (t, i) => {
-    const anchor = part('harbor', 'front_anchor');
-    const haul = keys([[0, 0], [9, 1], [13, 1], [17, -0.55, 'in'], [27, -0.55], [34, 0]])(i);
-    const pose = {
-      ...stretch(1 + 0.045 * haul),
-      parts: { [anchor]: { about: [211, 159], x: -1, y: -7 * haul, rot: 3 * Math.max(0, haul), sx: 0.92 - 0.13 * Math.max(0, haul) } },
+    const swell = keys([[0, 0], [5, -0.24], [13, 1], [22, -0.16], [28, 0.18], [35, 0]])(i);
+    const swing = keys([[0, 0], [6, -4], [15, 22], [24, -4], [30, 4], [35, 0]])(i);
+    return {
+      parts: {
+        [part('harbor', 'front_water')]: { about: [128, 225], sy: 1 + 0.3 * swell },
+        [part('harbor', 'front_anchor')]: { about: [209, 151], rot: swing },
+      },
     };
-    const k = span(i, 17, 10);
-    pose.marks = [k >= 0 && mark('ring', ...onPart(pose, anchor, 211, 198),
-      { s: 0.39 + 1.18 * k, a: 1 - k * k })];
-    return pose;
   }),
 
   /** Offer the ticket, hold it out for inspection, then tuck it back against the belly. */
@@ -181,26 +175,14 @@ export const tier5 = {
     };
   }),
 
-  /** A curl reaches the sails. The kid braces, jolting flour out of the sack. */
-  windmill: bake(2.8, (t, i) => {
-    const sack = part('windmill', 'front_grain');
-    const brace = frame => {
-      const gust = keys([[3, 0], [11, 1, 'out'], [19, 0.8], [29, 0]])(frame);
-      const jolt = keys([[8, 0], [11, -1], [13, 1], [17, -0.3], [21, 0]])(frame);
-      return {
-        rot: -3.5 * gust, pivotY: MID, ...stretch(1 - 0.055 * gust),
-        parts: {
-          [part('windmill', 'back_sails')]: { about: [45, 125], rot: 11 * gust + 3 * jolt },
-          [sack]: { about: [212, 180], x: -6, y: -24 - 3 * jolt, rot: 19 * jolt },
-        },
-      };
+  /** A gust catches the rotor. The tower stays put as the sails coast to rest. */
+  windmill: bake(3, (t, i) => {
+    const turn = keys([[0, 0], [4, -8], [12, 88, 'in'], [18, 226, 'linear'], [31, 365, 'out'], [35, 360]])(i);
+    const lean = keys([[0, 0], [4, -1], [12, 2.6], [26, 0], [30, -0.5], [35, 0]])(i);
+    return {
+      rot: lean, pivotY: MID,
+      parts: { [part('windmill', 'front_sails')]: { about: [128, 51], rot: turn } },
     };
-    const pose = brace(i);
-    pose.marks = [
-      cast('steam', [HEAD, -180, -23], i - 2, 8, 54, 4, { angle: 93, size: 0.92 }),
-      cast('dust', onPart(brace(13), sack, 217, 178), i - 13, 10, 38, -27, { size: 0.4, grow: 0.44, arc: 10 }),
-    ];
-    return pose;
   }),
 
   /** Lift the crooked row, slide it into register, tamp it down and polish one corner. */

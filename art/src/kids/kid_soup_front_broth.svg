@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Soup Kid - hot broth</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d19871" d="M39 166 C42 145 210 145 217 166 Q217 188 124 189 Q43 187 39 166 Z"/>
+    <path stroke-width="4.5" fill="#a5b58a" d="M75 166 q9 -9 24 -4 q-8 10 -24 4 Z"/>
+    <path fill="#efd6a0" stroke-width="4.5" d="M112 169 Q114 155 128 159 L132 169 Z"/>
+  </g>
+</svg>
