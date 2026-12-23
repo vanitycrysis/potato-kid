@@ -5,8 +5,8 @@ The working arrangement, the review loop and the commands. The roles and the own
 ## Who does what
 
 - **The owner** talks only to Claude, decides at the gates, and settles anything Claude and Codex cannot.
-- **Claude** owns engineering. Since 2026-11-11 Claude also draws the art and animation (D-096; on a model other than Fable 5.2, read O-004 in `docs/DECISIONS.md` first).
-- **Codex** fills the ChatGPT role (D-027), always on `gpt-6.1-sol` at high reasoning effort (D-035). It reviews every Claude pull request, reviews Claude's art, and owns audio and its own earlier art and design.
+- **Claude** owns engineering, on Opus 5.6 (D-106), and reviews Codex's art and audio.
+- **Codex** fills the ChatGPT role (D-027), always on `gpt-6.3-astra` at high reasoning effort (D-106). It reviews every Claude pull request and owns the art, animation drawing, design and audio (D-107).
 - **Full access, no permission questions:** Claude acts and reports. It stops only at an owner gate or a real design choice.
 
 ## The loop for a change
@@ -33,13 +33,13 @@ COMPANION="C:/Users/Adria/.claude/plugins/cache/openai-codex/codex/1.0.6/scripts
 
 ```
 cd ../potato-kid-review-82 && git fetch origin && git checkout --detach origin/<branch>
-node "$COMPANION" review --wait --model gpt-6.1-sol --cwd "C:/Users/Adria/potato-kid-review-82" --base origin/main --scope branch
+node "$COMPANION" review --wait --model gpt-6.3-astra --cwd "C:/Users/Adria/potato-kid-review-82" --base origin/main --scope branch
 ```
 
 **A task** (an art review, or work for Codex to do): write the prompt to a file, then
 
 ```
-node "$COMPANION" task --model gpt-6.1-sol --effort high --cwd "<worktree>" --prompt-file <file>
+node "$COMPANION" task --model gpt-6.3-astra --effort high --cwd "<worktree>" --prompt-file <file>
 ```
 
 - Add `--write` when Codex is to change files. It then works in `C:\Users\Adria\potato-kid-chatgpt` on a `chatgpt/` branch. Its sandbox has no git and no network: Claude commits its files unchanged with `git -c user.name=ChatGPT -c user.email=noreply@openai.com commit` and pushes.
@@ -53,7 +53,7 @@ If a session ends abruptly, unposted Codex results are in `~/.claude/plugins/dat
 
 ## Reviewing art
 
-See `docs/ART.md`, "Review". In short: Claude checks every drawing and frame, `npm run art:kids` must pass, then Codex reviews as a read-only task, then the owner sees it.
+See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run art:kids` must pass, then Claude reviews every drawing and frame, then the owner sees it.
 
 ## Builds for the owner
 

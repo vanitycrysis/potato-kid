@@ -2,7 +2,7 @@
 
 How Potato Kid's kid art and animation work today: the rules, the rig, the tools and the review. This is the current state. The history (who delivered what, round by round) is in `docs/archive/` and `docs/DECISIONS.md`.
 
-Since 2026-11-11 Claude draws the art and Codex reviews it (D-096). Codex's earlier art stays unless a decision changes it.
+Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-096). Art drawn by either stays unless a decision changes it.
 
 ## The rules a drawing must meet
 
@@ -66,7 +66,7 @@ The checker is a floor under the review, not the review. It cannot judge whether
 3. Add it to `src/content/kids.json`, its recipe to `src/content/recipes.json` (the result's tier must exceed both parents'), and its personality to `art/data/personality_v1.json` (description 117 to 137 graphemes).
 4. Add it to `art/kid_checks.json` and run `npm run art:export` and `npm run art:kids`.
 5. Write its habit (below) and run `npm run motion:build`.
-6. Capture it (`review.spec`, `motion.spec`), look at every sheet, then hand it to Codex for an art review.
+6. Capture it (`review.spec`, `motion.spec`), look at every sheet, then hand it to Claude for an art review.
 
 ## Animation (motion v1, D-105)
 
@@ -103,8 +103,8 @@ Four costumes are one drawing with their stand, so the part that should spin can
 
 ## Review
 
-1. **Claude** checks every drawing large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
-2. **Codex** reviews the art: a read-only task (`codex-companion task`, no `--write`) in a review worktree, asked to open the rendered sheets and to check the geometry itself. Its findings are fixed and it reviews again until it accepts. Its reviews go on the pull request, verbatim.
+1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
+2. **Claude** reviews the art critically: opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, and kids that do not read as their name (D-098, D-109). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
 3. **The owner** sees it after that.
 
 A prompt that worked is in the history of PR #127: name the decisions to judge against, list the files, say what changed since the last round, and ask for a verdict per kid.

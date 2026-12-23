@@ -1,5 +1,7 @@
 # Rendering notes
 
+Not to be confused with **line boil** (D-108), the deliberate, wanted redraw of the outlines. This page is about an unwanted texture fault.
+
 ## Outline shimmer when zoomed out: the plan (D-103)
 
 The owner's direction: change nothing until the animation work has been seen on the device. This is the plan to use if kids' outlines shimmer or crawl when the map is zoomed out.

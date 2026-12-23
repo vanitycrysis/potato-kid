@@ -1,5 +1,7 @@
 # Handoff (2026-11-12)
 
+> **Update, 2026-12-22 (owner; D-106 to D-109).** Claude codes on Opus 5.6. Codex runs on `gpt-6.3-astra`, reviews code and draws the art again; Claude reviews the art. O-004 is resolved. Two new tasks: ART-AUDIT and LINE-BOIL. Where the page below differs, this note wins. The next step is still to finish #128.
+
 For the next session, on any model. **To start:** read `CLAUDE.md`, `docs/README.md` (the reading order), then this page.
 
 This session ran on Claude Fable 5.2 on 11 and 12 November 2026. The owner asked for a review of the project and an art trial, then answered both. Everything below follows from those answers (D-096 to D-105 in `docs/DECISIONS.md`).
