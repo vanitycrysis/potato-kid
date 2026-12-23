@@ -195,7 +195,7 @@ export class MapScene {
    * The parents of a fusion, for the moment they stay on screen (D-101, rig `meetSeconds`):
    * gone from the sim, their views slide together into the puff and are then destroyed.
    */
-  private readonly ghosts: { view: KidRigView; from: { x: number; y: number }; to: { x: number; y: number }; t: number; waited: number; cue: { childDrawn: boolean } }[] = [];
+  private readonly ghosts: { type: KidId; view: KidRigView; from: { x: number; y: number }; to: { x: number; y: number }; t: number; waited: number; cue: { childDrawn: boolean } }[] = [];
   /** Loaded costume types with no kid on the map, and since when (wall ms). */
   private readonly absentSince = new Map<KidId, number>();
   /** Types kept loaded however long they are absent: the Garden spawns them all the time. */
@@ -637,8 +637,9 @@ export class MapScene {
    * last kid of a type and a respawn moments later don't thrash the loader.
    */
   private releaseUnused(now: number): void {
-    // Kids on the map and kids farming (D-069) both need their costumes.
-    const present = new Set([...this.game.state.world.kids, ...this.game.state.fields.flatMap((f) => f.workers)].map((k) => k.type));
+    // Kids on the map, kids farming (D-069) and a fusion's parents still on screen all need
+    // their costumes: the app can sleep mid-fusion and wake past the limit (Codex review, PR #128).
+    const present = new Set([...this.game.state.world.kids, ...this.game.state.fields.flatMap((f) => f.workers), ...this.ghosts].map((k) => k.type));
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);
@@ -1056,7 +1057,7 @@ export class MapScene {
    * decoration: it takes no press, and nothing else knows it. It sets off once `cue` says the
    * child is drawn, or after GHOST_WAIT.
    */
-  private ghostView(kidId: number, to: { x: number; y: number }, cue: { childDrawn: boolean }): void {
+  private ghostView({ id: kidId, type }: Pick<Kid, 'id' | 'type'>, to: { x: number; y: number }, cue: { childDrawn: boolean }): void {
     const view = this.views.get(kidId);
     if (!view || this.meetSeconds <= 0) {
       this.removeView(kidId);
@@ -1068,7 +1069,7 @@ export class MapScene {
     this.views.delete(kidId);
     this.prev.delete(kidId);
     view.root.eventMode = 'none';
-    this.ghosts.push({ view, from: { x: from.x, y: from.y }, to, t: 0, waited: 0, cue });
+    this.ghosts.push({ type, view, from: { x: from.x, y: from.y }, to, t: 0, waited: 0, cue });
     view.updateGhost(from.x, from.y, 0);
   }
 
@@ -1863,7 +1864,7 @@ export class MapScene {
         const cue = { childDrawn: false };
         for (const p of e.parents) {
           if (this.drag?.kidId === p.id) this.endHeld();
-          this.ghostView(p.id, { x: e.child.x, y: e.child.y }, cue);
+          this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
         }
         this.addView(e.child, (child) => {
           cue.childDrawn = true;

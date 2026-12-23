@@ -111,6 +111,36 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('waking long after a fusion began keeps its parents’ costumes until they are gone (Codex review, PR #128)', async ({ page }) => {
+    const errors = await boot(page, '?seed=3&debug=1&calm=1');
+    await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'lantern');
+    const hero = await page.evaluate(() => window.__PK__!.debugAdd!('hero', 1300, 3300, { body: 'round', scale: 1 }));
+    const far = await page.evaluate(() => window.__PK__!.debugAdd!('glassblower', 1300, 2700, { body: 'round', scale: 1 }));
+    for (const id of [hero, far]) await expect.poll(() => page.evaluate((k) => !!window.__PK__!.screenPointOf(k), id)).toBe(true);
+    const after = await page.evaluate(async () => {
+      const pk = window.__PK__!;
+      const frame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
+      const box = pk.kids().find((k) => k.type === 'hero')!.box;
+      pk.debugAdd!('glassblower', 1300 + (box.right - box.left) + 2, 3300, { body: 'round', scale: 1 });
+      while (pk.ghosts!() === 0) await frame();
+      await frame(); // the hero's absence is timed from here at the latest
+      // The clock jumps 20 s, as it does when the app sleeps, with the parents mid-way.
+      const now = performance.now.bind(performance);
+      performance.now = () => now() + 20_000;
+      const out: { ghosts: number; loaded: boolean }[] = [];
+      for (const start = now(); now() - start < 2500; ) {
+        await frame();
+        out.push({ ghosts: pk.ghosts!(), loaded: pk.debugLoadedCostumes!().includes('hero') });
+      }
+      return out;
+    });
+    const withGhosts = after.filter((f) => f.ghosts > 0);
+    expect(withGhosts.length).toBeGreaterThan(1);
+    for (const f of withGhosts) expect(f.loaded).toBe(true);
+    expect(after.at(-1)!.ghosts).toBe(0);
+    expect(errors).toEqual([]);
+  });
+
   test('reduced motion: a fusion’s parents vanish at once and the child is simply there', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = await boot(page, '?seed=3&debug=1&calm=1');
