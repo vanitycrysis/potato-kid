@@ -144,12 +144,12 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
       const pk = window.__PK__!;
       const kid = pk.debugAdd!('plain', 1300, 3300, { body: 'round', scale: 1 });
       pk.centerOn(1300, 3200);
-      // Held on a frame of sleep with all three z's showing.
-      pk.debugPose!(kid, 'sleep', 2);
+      // Held on a frame of sleep with both z's showing.
+      pk.debugPose!(kid, 'sleep', 1);
       return kid;
     });
     const marks = () => page.evaluate((k) => window.__PK__!.drawnOf!(k)?.marks ?? -1, id);
-    await expect.poll(marks).toBe(3);
+    await expect.poll(marks).toBe(2);
     const zoom = () => page.evaluate(() => window.__PK__!.zoom());
     const opened = await zoom();
     const at = await page.evaluate((k) => window.__PK__!.screenPointOf(k)!, id);
@@ -161,7 +161,7 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     // Back in, past where it opened: they return.
     await page.mouse.wheel(0, -600);
     await expect.poll(zoom).toBeGreaterThan(opened);
-    await expect.poll(marks).toBe(3);
+    await expect.poll(marks).toBe(2);
     expect(errors).toEqual([]);
   });
 
