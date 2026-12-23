@@ -79,7 +79,6 @@ export class ClipPicker {
   /** The clip to show this frame. `dt` is real seconds since the last call. */
   advance(activity: Activity, simHeld: boolean, dt: number): ClipPick {
     const held = simHeld && !this.released;
-    if (held) this.heldT += dt;
     if (this.oneShot) {
       if (this.oneShot.fresh) this.oneShot.fresh = false;
       else this.oneShot.t += dt;
@@ -98,7 +97,13 @@ export class ClipPicker {
       const { name, t } = this.oneShot;
       return { name, clip: clips[name], time: t, reverse: false };
     }
-    if (held) return { name: 'held', clip: clips.held, time: this.heldT, reverse: false };
+    if (held) {
+      // Its clock runs only while it shows, so the dangle starts from rest when the pick-up
+      // ends, not partway through a swing (Codex art review, PR #128).
+      const time = this.heldT;
+      this.heldT += dt;
+      return { name: 'held', clip: clips.held, time, reverse: false };
+    }
     return this.activityClip(activity);
   }
 
@@ -194,6 +199,14 @@ export class EffectTracks {
       if (def && frame) out.push({ effect: clip.effect!, def, asset: frame.asset, opacity: frame.opacity });
     }
     return out;
+  }
+
+  /** The frame an effect clip shows `t` seconds in, for a kid held on a pose (review captures). */
+  at(clipName: string, t: number): EffectFrame[] {
+    const still = new EffectTracks(this.rig);
+    still.start(clipName);
+    still.advance(t);
+    return still.advance(0);
   }
 
   get active(): string[] {

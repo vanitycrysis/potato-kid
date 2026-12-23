@@ -1,7 +1,7 @@
 import { Container, Sprite, type Texture } from 'pixi.js';
 import { activityEffects, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildData, type WildFrame } from '../content/artData';
 import type { Activity, Kid } from '../sim/world';
-import { ClipPicker, EffectTracks, type OneShot } from './presentation';
+import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
 
 const DEG = Math.PI / 180;
 const OPEN = 'open';
@@ -227,6 +227,8 @@ export class KidRigView {
     const frame = frameAt(clip, t, false);
     this.apply(frame, undefined, 0);
     this.drawMarks(frame.marks);
+    // With what the event plays over it: a fusion's child comes up out of the puff.
+    this.showEffects(this.effects.at(clipName === 'fusion_child' ? 'fusion' : clipName, t));
     this.shadow.alpha = 1;
   }
 
@@ -458,8 +460,12 @@ export class KidRigView {
   }
 
   private drawEffects(dt: number): void {
+    this.showEffects(this.effects.advance(dt));
+  }
+
+  private showEffects(frames: EffectFrame[]): void {
     const live = new Set<string>();
-    for (const f of this.effects.advance(dt)) {
+    for (const f of frames) {
       live.add(f.effect);
       let sprite = this.fxSprites.get(f.effect);
       if (!sprite) {
