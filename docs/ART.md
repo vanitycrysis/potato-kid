@@ -2,7 +2,7 @@
 
 How Potato Kid's kid art and animation work today: the rules, the rig, the tools and the review. This is the current state. The history (who delivered what, round by round) is in `docs/archive/` and `docs/DECISIONS.md`.
 
-Since 2026-11-11 Claude draws the art and Codex reviews it (D-096). Codex's earlier art stays unless a decision changes it.
+Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-096). Art drawn by either stays unless a decision changes it.
 
 ## The rules a drawing must meet
 
@@ -49,11 +49,11 @@ Since 2026-11-11 Claude draws the art and Codex reviews it (D-096). Codex's earl
 |---|---|
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
-| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face. `-- --all` also reports the drawing rules for the older costumes |
+| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined. `-- --all` also reports the drawing rules for the older costumes |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
 | `PK_REVIEW=<ids> npx playwright test -c playwright.preview.config.ts review.spec` | Captures those kids through the engine, every body with every face, colour and grey, into `.review/` |
-| `PK_MOTION=<clips> [PK_TYPE=<id>] [PK_BODY=<body>] npx playwright test -c playwright.preview.config.ts motion.spec` | Captures clips frame by frame through the engine. `habit:<id>` shows a kid's own habit |
+| `PK_MOTION=<clips> [PK_TYPE=<id>] [PK_BODY=<body>] [PK_FACE=<face>] npx playwright test -c playwright.preview.config.ts motion.spec` | Captures every frame of those clips through the engine, twenty to a sheet, with the event effects that play over them. `habit:<id>` shows a kid's own habit |
 
 Build first (`npm run build`): the preview captures run against `dist/`. The debug hook behind `motion.spec` is `window.__PK__.debugPose(kidId, clip, seconds)`.
 
@@ -66,7 +66,7 @@ The checker is a floor under the review, not the review. It cannot judge whether
 3. Add it to `src/content/kids.json`, its recipe to `src/content/recipes.json` (the result's tier must exceed both parents'), and its personality to `art/data/personality_v1.json` (description 117 to 137 graphemes).
 4. Add it to `art/kid_checks.json` and run `npm run art:export` and `npm run art:kids`.
 5. Write its habit (below) and run `npm run motion:build`.
-6. Capture it (`review.spec`, `motion.spec`), look at every sheet, then hand it to Codex for an art review.
+6. Capture it (`review.spec`, `motion.spec`), look at every sheet, then hand it to Claude for an art review.
 
 ## Animation (motion v1, D-105)
 
@@ -80,6 +80,7 @@ Animation is authored data. Nothing is animated in engine code.
 |---|---|
 | `art/motion/lib.mjs` | `bake`, `keys` (keyframes with eases), `steps`, `sin` |
 | `art/motion/core.mjs` | The clips every kid shares: `idle`, `walk`, `look_around`, `sit_down`, `seated`, `sleep`, `wake`, `wave`, `pick_up`, `held`, `drop`, `spawn`, `fusion_parent`, `fusion_child`; and `MARGIN` |
+| `art/motion/placement.mjs` | Where a mark belongs: a point on a moving costume part (`onPart`) or wild body (`project`), so an effect starts at the thing it comes from |
 | `art/motion/habit-kit.mjs` | Helpers for habits: `fly` (a mark that travels and fades), `hop`, `stretch`, `shake`, `flutter`, anchors |
 | `art/motion/habits*.mjs` | One habit per kid, by tier; `habits-wild.mjs` for specials and rares |
 
@@ -103,14 +104,13 @@ Four costumes are one drawing with their stand, so the part that should spin can
 
 ## Review
 
-1. **Claude** checks every drawing large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
-2. **Codex** reviews the art: a read-only task (`codex-companion task`, no `--write`) in a review worktree, asked to open the rendered sheets and to check the geometry itself. Its findings are fixed and it reviews again until it accepts. Its reviews go on the pull request, verbatim.
+1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
+2. **Claude** reviews the art critically: opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, and kids that do not read as their name (D-098, D-109). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
 3. **The owner** sees it after that.
 
 A prompt that worked is in the history of PR #127: name the decisions to judge against, list the files, say what changed since the last round, and ask for a verdict per kid.
 
 ## Known gaps
 
-- `npm run art:kids -- --all` reports about fifty problems in costumes drawn before D-098: a few props that miss the waving arm on the squat body, a few faces crowded on the wide face, and bounds overshoots of a pixel or two. They are reported, not failed.
-- The owner's review found that tier 4 and 5 costumes read weaker at game size than tier 1 (small caps and hand props). Redrawing them around one large shape is approved (D-101) and not started.
+- `docs/ART_AUDIT.md`: 54 kids to redraw and 24 to correct, in batches. It covers the older costumes `npm run art:kids -- --all` still reports (54 problems) and the weak tier 4 and 5 costumes (D-101).
 - Outline shimmer when zoomed out: see `docs/RENDERING.md`.

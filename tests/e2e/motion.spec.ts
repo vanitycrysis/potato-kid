@@ -223,14 +223,21 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     await page.waitForTimeout(250);
     await page.mouse.up();
     const frames = await sampling;
-    const drop = frames.filter((f) => f.clip === 'drop');
-    expect(drop.length).toBeGreaterThan(2);
-    expect(Math.min(...drop.map((f) => f.sy))).toBeLessThan(0.9);
-    expect(Math.max(...drop.map((f) => f.sx))).toBeGreaterThan(1.05);
+    // Let go, it plays the landing. Its squash lasts one clip frame (1/12 s), which a slow
+    // runner can draw straight past, so that frame is looked at posed.
+    expect(frames.filter((f) => f.clip === 'drop').length).toBeGreaterThan(0);
     // Afterwards it is back to its own proportions (the idle breathes by under 2 %).
     const after = frames.at(-1)!;
     expect(after.clip).not.toBe('drop');
     expect(Math.abs(after.sy - 1)).toBeLessThan(0.03);
+    const squash = await page.evaluate(async (k) => {
+      const pk = window.__PK__!;
+      pk.debugPose!(k, 'drop', 1.5 / 12);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+      return pk.drawnOf!(k)!.scale;
+    }, id);
+    expect(squash[1]).toBeLessThan(0.9);
+    expect(squash[0]).toBeGreaterThan(1.05);
     // Posed on a walk frame, the body leans: the waddle, not a foot swap alone.
     const lean = await page.evaluate(async (k) => {
       const pk = window.__PK__!;
