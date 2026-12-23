@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Origami Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M66 96 L29 50 L101 69 L129 48 L179 71 L223 45 L206 134 L185 188 L79 188 L38 144 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 55 L65 84 M219 51 L194 83 M126 54 L128 85" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Origami Kid - folded paper crane</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#96bbc0" d="M139 134 L238 64 L183 173 L132 196 Z"/>
+    <path fill="#d3e4e8" d="M76 166 L41 66 L17 80 L41 42 L108 129 Z"/>
+    <path fill="#96bbc0" stroke-width="5" d="M17 80 L41 42 L54 59 Z"/>
+    <path fill="#96bbc0" d="M54 159 L130 204 L195 170 L126 126 Z"/>
+    <path fill="#fff1d5" d="M54 159 L150 28 L195 170 Z"/>
+  </g>
+</svg>

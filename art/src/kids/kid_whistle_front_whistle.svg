@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Whistle Kid - pea whistle with a lanyard ring</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="58" cy="40" r="14" stroke-width="6"/>
+    <path fill="#bd655b" d="M102 25 H121 L127 39 L145 23 L198 17 L201 41 L144 51 C141 99 75 103 70 61 C68 41 82 26 102 25 Z"/>
+    <circle cx="105" cy="58" r="18" fill="#d79a8c" stroke-width="5"/>
+  </g>
+</svg>

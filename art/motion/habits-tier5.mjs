@@ -129,19 +129,20 @@ export const tier5 = {
     };
   }),
 
-  /** Offer the ticket, hold it out for inspection, then tuck it back against the belly. */
-  sky_fair: bake(2.6, (t, i) => {
-    const offer = keys([[0, 0], [5, -0.16], [12, 1, 'out'], [21, 1], [28, 0]])(i);
-    const present = Math.max(0, offer);
-    return {
-      rot: 2 * offer, pivotY: MID,
-      parts: {
-        [part('sky_fair', 'front_ticket')]: {
-          about: [129, 198], x: 63 * offer, y: -15 * offer,
-          rot: 13 * offer + shake(t, 1.1, 0.55, 1, 10), sx: 1 + 0.45 * present, sy: 1 + 0.45 * present,
-        },
-      },
-    };
+  /** Bring a cabin to the top, pause for the view, then finish the circuit.
+   * The cabins ride the five spoke tips on free pivots, keeping their floors level. */
+  sky_fair: bake(3, (t, i) => {
+    const turn = keys([[0, 0], [4, 30, 'in'], [12, 150, 'linear'], [16, 180, 'out'],
+      [19, 180], [23, 210, 'in'], [31, 330, 'linear'], [35, 360, 'out']])(i);
+    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 58], rot: turn } };
+    ['rose', 'gold', 'blue', 'red', 'green'].forEach((colour, n) => {
+      const a = (n + 0.5) * 2 * Math.PI / 5;
+      const b = a + turn * Math.PI / 180;
+      parts[part('sky_fair', 'front_' + colour)] = {
+        x: 32 * (Math.sin(b) - Math.sin(a)), y: 32 * (Math.cos(a) - Math.cos(b)),
+      };
+    });
+    return { parts };
   }),
 
   /** Sound the alarm. The mounted ring winds back and snaps through a quarter turn. */
@@ -163,15 +164,12 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Balance on the plinth's corner, catch it in two frames, freeze. */
-  sculpture_park: bake(3, (t, i) => {
-    const lean = keys([[1, 0], [10, 0.34], [18, 1, 'in'], [20, -0.18, 'out'], [23, 0]])(i);
+  /** A turn of the kinetic sculpture, springing just past its balance point. */
+  sculpture_park: bake(2.75, (t, i) => {
+    const turn = keys([[0, 0], [5, 17], [12, -95, 'in'], [17, -255, 'linear'],
+      [24, -377, 'out'], [28, -354], [32, -360]])(i);
     return {
-      rot: -4 * lean, pivotY: MID, face: i === 19 ? 'blink' : 'inherit',
-      parts: {
-        [part('sculpture_park', 'front_spiral')]: { about: [149, 77], rot: 19 * lean },
-        [part('sculpture_park', 'front_plinth')]: { rot: 4 * lean },
-      },
+      parts: { [part('sculpture_park', 'front_spiral')]: { about: [128, 51], rot: turn } },
     };
   }),
 

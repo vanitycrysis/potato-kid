@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Seashell Kid body</title><desc>Original ChatGPT vector, wild-art-2. Body only; renderer adds the unchanged D-045 face. Claude round 2 review pending.</desc><path d="M75 78 L83 60 L99 60 L102 41 L118 41 L131 23 L146 44 L162 44 L177 70 Q194 82 202 100 Q213 94 230 77 Q239 108 227 139 Q215 156 208 166 Q192 189 165 194 L148 208 L124 209 L116 195 Q66 190 47 158 Q32 130 46 105 Q55 86 75 78 Z" fill="#e7aa9b" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 67 Q123 82 166 68 M106 46 L145 46 M207 111 Q218 126 207 149" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Seashell Kid - five scallops and a narrow hinge</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bd655b" stroke-width="6" d="M91 163 L73 204 L184 204 L165 163 Z"/>
+    <path fill="#d79a8c" d="M109 205 C65 175 22 133 22 102 Q22 77 49 76 C43 48 76 28 97 48 C103 12 154 12 160 48 C181 28 214 47 208 76 Q234 78 234 102 C234 135 191 175 147 205 Q128 212 109 205 Z"/>
+    <path fill="#efd6a0" d="M49 76 C43 48 76 28 97 48 C103 12 154 12 160 48 C181 28 214 47 208 76 C201 133 172 171 144 206 Q128 212 112 206 C87 174 56 132 49 76 Z" stroke-width="6"/>
+    <path stroke-width="6" d="M97 48 L105 85 M160 48 L152 84"/>
+  </g>
+</svg>

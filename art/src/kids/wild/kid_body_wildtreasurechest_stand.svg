@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Treasure Chest Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M32 107 Q34 51 126 45 Q220 48 224 107 L222 196 L34 196 Z" fill="#d3a47d" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 95 Q60 54 78 59 L78 85 M179 60 Q204 66 211 94 M54 153 V180 M204 153 V180" fill="none" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Treasure Chest Kid - strapped lid and brass lock</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d19871" d="M26 119 H230 V199 Q230 207 218 207 H38 Q26 207 26 199 Z"/>
+    <path fill="#d8b576" d="M24 139 V97 Q24 41 83 41 H173 Q232 41 232 97 V139 Z"/>
+    <path stroke-width="6" fill="#809ba9" d="M38 207 V95 Q38 61 61 44 L84 41 Q56 58 56 94 V207 Z M218 207 V95 Q218 61 195 44 L172 41 Q200 58 200 94 V207 Z"/>
+    <path d="M25 139 H231"/>
+    <path fill="#efd6a0" stroke-width="6" d="M103 121 H153 V157 Q153 181 128 181 Q103 181 103 157 Z"/>
+    <path fill="#1a1a1a" stroke="none" d="M122 149 A10 10 0 1 1 134 149 L137 165 H119 Z"/>
+  </g>
+</svg>

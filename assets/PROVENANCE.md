@@ -434,3 +434,7 @@ After Claude's first review, ChatGPT/Codex drew Water's pointed hood and rounded
 After Claude's second review, ChatGPT/Codex redrew Water with open, overlapping sides and a blue lining. Round and squat share a hood. Tall and bean have their own cuts so the body's existing ink can form part of the opening. A small blue fold smooths the bean's left edge. Zero scale hides the unused cuts on each body. The flying drops use the common pool's fit.
 
 ChatGPT/Codex redrew Hero's collar in the same brick red as the cape, with a small gold diamond clasp and a turned-up right hem. The cape billows from the shoulders during takeoff. Both revisions are original hand-authored SVG and motion data.
+
+## ART-AUDIT batch 4 and COSTUME-SPLIT (2026-12-23)
+
+ChatGPT/Codex hand-drew original SVGs for Pinwheel, Sky Fair, Sculpture Park, Whistle, Seashell, Origami, Treasure Chest and Blimp under D-107 and D-109, guided by the owner's sketches. The three rotating costumes have separate supports. All eight have revised habits using the existing motion system and marks. Four descriptions changed to match the drawings. The project scripts generated the motion data, exported sidecars and trimmed PNGs. No outside assets were added. Claude's review is pending.
