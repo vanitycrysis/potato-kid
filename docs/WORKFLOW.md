@@ -57,6 +57,8 @@ See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run ar
 
 ## Builds for the owner
 
+Every test build carries the same signature (D-110), so it installs over the last one and keeps the save. If CI says the signing secret is missing, set `ANDROID_TEST_KEYSTORE` (the `.p12` in base64) and `ANDROID_TEST_KEYSTORE_PASSWORD` again from the owner's `potato-kid-signing` folder. Never make a new key: the owner would have to uninstall.
+
 Builds are CI artifacts (D-060): on the `main` run, `potato-kid-web` (the web build) and `potato-kid-debug-apk`. At a gate, give the owner a short summary: what was done, what was decided, what is open, and what is needed from them.
 
 ## The balance simulator
