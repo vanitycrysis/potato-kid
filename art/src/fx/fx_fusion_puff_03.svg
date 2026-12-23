@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
   <title>fusion puff 3</title>
-  <desc>Original Potato Kid vector art by Claude (D-096, D-100). Status: review. Revision: motion-1.</desc>
-  <path d="M58 168 C52 158 62 150 70 154 C74 146 88 148 88 158 C96 160 96 172 86 174 C78 178 62 176 58 168 Z" fill="#f1ecdf" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 160 C226 150 236 142 244 146 C248 138 262 140 262 150 C270 152 270 164 260 166 C252 170 236 168 232 160 Z" fill="#f1ecdf" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 110 C92 102 100 96 106 100 C110 94 120 96 120 104 C126 106 126 114 118 116 C112 118 100 116 96 110 Z" fill="#f1ecdf" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 104 C196 96 204 90 210 94 C214 88 224 90 224 98 C230 100 230 108 222 110 C216 112 204 110 200 104 Z" fill="#f1ecdf" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 78 L150 62 M176 78 L182 64 M122 84 L112 72" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <desc>Original Potato Kid vector art by Claude and ChatGPT (D-100). Status: review. Revision: motion-1.</desc>
+  <g fill="#f1ecdf" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 214 C10 207 16 197 24 198 C29 187 44 188 45 199 C55 202 52 215 43 216 Q28 222 18 214 Z"/>
+    <path d="M270 213 C264 204 272 197 278 197 C282 184 297 186 300 199 C311 203 308 215 297 217 Q279 221 270 213 Z"/>
+    <path d="M41 268 C35 260 45 253 51 257 C55 248 65 252 65 259 C76 265 63 276 56 271 Q45 274 41 268 Z"/>
+    <path d="M251 256 C246 249 254 242 260 245 C264 236 276 240 275 248 C284 252 280 262 271 262 Q256 265 251 256 Z"/>
+  </g>
 </svg>

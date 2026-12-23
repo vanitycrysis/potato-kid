@@ -7,6 +7,7 @@
 //   attach to), the body (hop, squash, lean) and a few marks. The face only blinks or sleeps.
 // - Marks are placed from an attachment (`anchor`), so they sit right on every body shape.
 // - A wild kid (specials, rares) has one drawing: its habit is body motion and marks only.
+import { cast, onPart } from './placement.mjs';
 import { fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
 import { tier3 } from './habits-tier3.mjs';
 import { tier4 } from './habits-tier4.mjs';
@@ -78,20 +79,13 @@ export const habits = {
     };
   }),
 
-  /** Wind Kid: a gust fills the windsock; the kid leans into it as the air streaks by. */
-  wind: bake(2.2, (t) => {
-    const gust = keys([[0, 0], [0.3, 0, 'out'], [0.6, 1, 'out'], [1.5, 1], [1.9, 0, 'inOut']])(t);
-    const flap = gust * 6 * sin(t * 5);
+  /** The wind comes from the left. Two curls pass the mouth of the inflated sock. */
+  wind: bake(2.2, (t, i) => {
+    const gust = keys([[2, 0], [7, 1, 'out'], [15, 1], [23, 0]])(i);
     return {
-      rot: -4.5 * gust,
-      pivotY: MID,
-      ...stretch(1 - 0.02 * gust),
-      parts: { [part('wind', 'front_windsock')]: { rot: -6 * gust + flap * 0.6, sx: 1 + 0.12 * gust } },
-      marks: [
-        fly('tick', TORSO, t, 0.5, 0.45, 110, -70, -70, 0, { s0: 1.2, s1: 0.4, behind: true }),
-        fly('tick', TORSO, t, 0.8, 0.45, 118, -20, -78, 0, { s0: 1, s1: 0.4, behind: true }),
-        fly('tick', TORSO, t, 1.1, 0.45, 108, -100, -66, 0, { s0: 0.9, s1: 0.4, behind: true }),
-      ],
+      rot: -4 * gust, pivotY: MID, ...stretch(1 - 0.02 * gust),
+      parts: { [part('wind', 'front_windsock')]: { rot: gust * (-6 + 4 * sin(t * 3)), sx: 1 + 0.14 * gust } },
+      marks: [3, 10].map(start => cast('steam', [HEAD, -149, -25], i - start, 7, 54, -7, { angle: 82, size: 0.8, grow: 0.25 })),
     };
   }),
 
@@ -112,35 +106,47 @@ export const habits = {
 
   // === Tier 2 ===================================================================================
 
-  /** Chef Kid: flips what is in the pan, watches it turn in the air, and catches it. */
-  chef: bake(2.2, (t) => {
-    const flick = keys([[0, 0], [0.3, 12, 'out'], [0.45, -34, 'out'], [0.7, 0, 'inOut'], [1.25, 0], [1.35, 8, 'out'], [1.6, 0, 'inOut']])(t);
-    const k = span(t, 0.45, 0.85);
-    return {
-      ...stretch(keys([[0, 1], [0.3, 0.96, 'out'], [0.5, 1.04, 'out'], [1.25, 1.01], [1.35, 0.96, 'in'], [1.6, 1, 'out']])(t)),
+  /** Load the pan, flip a little pancake once and cushion its landing. */
+  chef: bake(2.2, (t, i) => {
+    const pan = part('chef', 'front_pan');
+    const k = span(i, 6, 10);
+    const pose = {
+      ...stretch(keys([[0, 1], [4, 0.96], [6, 1.04], [15, 1.01], [17, 0.95], [22, 1]])(i)),
       faceY: k < 0 ? 0 : -2.5 * Math.sin(k * Math.PI),
       parts: {
-        [part('chef', 'front_pan')]: { rot: flick },
-        [part('chef', 'front_hat')]: { rot: keys([[0, 0], [0.45, 0], [0.6, -6, 'out'], [0.9, 3], [1.2, 0, 'inOut']])(t) },
+        [pan]: { about: [202, 169], y: -10, rot: keys([[0, 0], [4, 18], [6, -24], [10, 0], [16, 0], [17, 15], [21, 0]])(i) },
+        [part('chef', 'front_hat')]: { rot: keys([[4, 0], [7, -6, 'out'], [11, 3], [15, 0]])(i) },
       },
-      marks: [k < 0 ? null : mark('dust', HAND, 22, -14 - 74 * 4 * k * (1 - k), { s: 0.62, rot: 540 * k, a: 1 })],
     };
+    const [, x, y] = onPart(pose, pan, 220, 162);
+    const lift = k < 0 ? 0 : 4 * k * (1 - k);
+    pose.marks = [i < 3 || i > 19 ? null : mark('food', HAND, x + 12 * lift, y - 5 - 72 * lift,
+      { s: 0.59, rot: pose.parts[pan].rot + (k < 0 ? 0 : k * 360), a: Math.min(1, (i - 2) / 3, (20 - i) / 3) })];
+    return pose;
   }),
 
-  /** Firefighter Kid: braces, and the nozzle lets go a burst of water. */
-  firefighter: bake(2.2, (t) => {
-    const on = t > 0.5 && t < 1.5;
-    const kick = on ? 1.2 * (Math.floor(t * 12) % 2 ? 1 : -1) : 0;
-    return {
-      rot: keys([[0, 0], [0.4, 2, 'out'], [0.55, -3, 'out'], [1.5, -3], [1.9, 0, 'inOut']])(t) + kick * 0.4,
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [0.4, 0.96, 'out'], [0.6, 1.01], [1.9, 1]])(t)),
+  /** Brace against the hose and swing the nozzle up and out before opening it. */
+  firefighter: bake(2.2, (t, i) => {
+    const nozzle = part('firefighter', 'front_nozzle');
+    const aim = keys([[0, 0], [3, 0.18], [7, 1], [17, 1], [24, 0]])(i);
+    const pose = {
+      rot: -3 * aim, pivotY: MID, ...stretch(1 - 0.025 * aim),
       parts: {
-        [part('firefighter', 'front_nozzle')]: { rot: keys([[0, 0], [0.4, -4, 'out'], [0.55, 7, 'out'], [1.5, 7], [1.9, 0, 'inOut']])(t) + kick },
-        [part('firefighter', 'front_helmet')]: { rot: keys([[0, 0], [0.55, -5, 'out'], [1.5, -5], [1.9, 0, 'inOut']])(t) },
+        [nozzle]: { about: [209, 159], rot: 78 * aim, x: -2, y: -2 },
+        [part('firefighter', 'front_helmet')]: { rot: -5 * aim },
       },
-      marks: [0, 1, 2, 3, 4].map((i) => fly('drop', HAND, t, 0.55 + i * 0.19, 0.45, 38, -34, 26, 8 + (i % 2) * 14, { arc: 12, s0: 0.5, s1: 0.2, rot: 80 })),
     };
+    // The SVG translates the mouth by 6. Its outward normal is (-11,-10).
+    const mouth = onPart(pose, nozzle, 196, 137.5);
+    const angle = Math.atan2(-10, -11) + (78 - 3) * Math.PI / 180;
+    pose.marks = [7, 9, 11, 13, 15].map(start => {
+      const age = i - start;
+      if (age < 0 || age >= 7) return null;
+      const k = age / 7;
+      return mark('drop', HAND, mouth[1] + 65 * Math.cos(angle) * k, mouth[2] + 65 * Math.sin(angle) * k + 56 * k * k,
+        { s: 0.43 + 0.15 * k, rot: 90 + angle * 180 / Math.PI + 85 * k, a: Math.min(1, 3 * (1 - k)) });
+    });
+    return pose;
   }),
 
   /** Snowman Kid: tips the snowball on its head, nearly loses it, and sets it straight. */
@@ -223,9 +229,9 @@ export const habits = {
     const up = k < 0 ? 0 : 4 * k * (1 - k);
     return {
       ...stretch(keys([[0, 1], [0.35, 0.95, 'out'], [0.5, 1.04, 'out'], [1.2, 1.01], [1.3, 0.94, 'in'], [1.55, 1.02, 'out'], [1.8, 1]])(t)),
-      faceY: -2.5 * up,
+      faceX: -4 * Math.sqrt(up), faceY: -2.5 * up,
       parts: {
-        [part('builder', 'front_brick')]: { x: 3 * up, y: -34 * up + keys([[0, 0], [0.35, 4, 'out'], [0.45, 0], [1.25, 0], [1.32, 5, 'out'], [1.55, 0]])(t), rot: k < 0 ? 0 : 7 * Math.sin(k * Math.PI * 2), about: 'centre' },
+        [part('builder', 'front_brick')]: { x: 9 * Math.sqrt(up), sx: 1 - 0.1 * up, y: -55 * up + keys([[0, 0], [0.35, 3, 'out'], [0.45, 0], [1.25, 0], [1.32, 5, 'out'], [1.55, 0]])(t), rot: k < 0 ? 0 : 3 * Math.sin(k * Math.PI * 2), about: 'centre' },
         [part('builder', 'front_belt')]: { y: keys([[0, 0], [1.25, 0], [1.32, 1.5], [1.55, 0]])(t) },
       },
       marks: [fly('tick', HAND, t, 1.27, 0.25, 30, -46, 6, -12, { s0: 0.8, rot: -70 }), fly('tick', HAND, t, 1.27, 0.25, 48, -30, 14, -6, { s0: 0.8, rot: -30 })],
@@ -250,19 +256,15 @@ export const habits = {
     };
   }),
 
-  /** Kite Kid: the kite catches a breeze and tugs; the kid reels the spool to hold it. */
-  kite: bake(2.4, (t) => {
-    const pull = keys([[0, 0], [0.5, 1, 'out'], [1.7, 1], [2.2, 0, 'inOut']])(t);
-    const sway = pull * sin(t * 1.2);
+  /** Two long pulls against the kite, each followed by a quicker reel-in. */
+  kite: bake(2.4, (t, i) => {
+    const pull = keys([[0, 0], [7, 1], [11, -0.6], [18, 1], [22, -0.5], [27, 0]])(i);
     return {
-      rot: 2.5 * sway,
-      pivotY: MID,
-      ...stretch(1 + 0.02 * pull),
+      rot: -2.5 * pull, pivotY: MID, ...stretch(1 + 0.02 * pull),
       parts: {
-        [part('kite', 'back_kite')]: { x: 6 * sway, y: -2 * pull, rot: 9 * sway },
-        [part('kite', 'front_spool')]: { rot: pull * (Math.floor(t * 12) % 2 ? 16 : -16), about: 'centre' },
+        [part('kite', 'back_kite')]: { x: 7 * pull, y: -3 * pull, rot: 10 * pull },
+        [part('kite', 'front_spool')]: { about: [206, 164], y: -6, rot: 29 * pull },
       },
-      marks: [fly('tick', HEAD, t, 0.7, 0.4, -90, -44, 40, -6, { s0: 1, rot: -8, behind: true }), fly('tick', HEAD, t, 1.2, 0.4, -84, -70, 40, -6, { s0: 0.9, rot: -8, behind: true })],
     };
   }),
 
@@ -303,24 +305,27 @@ export const habits = {
     ],
   })),
 
-  /** Umbrella Kid: gives the umbrella a twirl, and the last of the rain flies off its rim. */
-  umbrella: bake(2.4, (t) => {
-    const k = span(t, 0.4, 1.2);
-    const turn = k < 0 ? 0 : ease.inOut(k) * 2; // two turns of the canopy, seen as it narrows and widens
-    const wide = Math.cos(turn * Math.PI * 2) * 0.5 + 0.5; // 1 facing us, 0 edge on
-    return {
-      ...stretch(keys([[0, 1], [0.35, 0.96, 'out'], [0.6, 1.03, 'out'], [1.6, 1.01], [1.9, 1]])(t)),
-      parts: {
-        [part('umbrella', 'front_canopy')]: { sx: 0.78 + 0.22 * wide, y: k < 0 ? 0 : -2 * Math.sin(k * Math.PI) },
-        [part('umbrella', 'front_handle')]: { rot: keys([[0, 0], [0.35, 3, 'out'], [0.6, -2], [1.6, -1], [1.9, 0, 'inOut']])(t) },
-      },
-      marks: [
-        fly('drop', HEAD, t, 0.6, 0.5, -96, 16, -30, 6, { arc: 12, s0: 0.5, rot: -70 }),
-        fly('drop', HEAD, t, 0.85, 0.5, 96, 16, 28, 8, { arc: 12, s0: 0.5, rot: 70 }),
-        fly('drop', HEAD, t, 1.1, 0.5, -90, 18, -26, 10, { arc: 10, s0: 0.45, rot: -70 }),
-        fly('drop', HEAD, t, 1.3, 0.5, 92, 18, 24, 10, { arc: 10, s0: 0.45, rot: 70 }),
-      ],
+  /** Twirl about the shaft. The hook stays planted on the arm as the ribs fold in. */
+  umbrella: bake(2.4, (t, i) => {
+    const canopy = part('umbrella', 'front_canopy');
+    const turn = frame => {
+      const k = clamp01((frame - 5) / 15);
+      const fold = 0.5 - 0.5 * Math.cos(4 * Math.PI * ease.inOut(k));
+      return {
+        ...stretch(keys([[0, 1], [4, 0.96], [7, 1.03], [19, 1.01], [24, 1]])(frame)),
+        parts: {
+          [canopy]: { about: [213, 67], sx: 1 - 0.25 * fold },
+          [part('umbrella', 'front_handle')]: { about: [213, 160], x: -2, rot: -1.5 * fold },
+        },
+      };
     };
+    const pose = turn(i);
+    pose.marks = [7, 11, 14, 18].map((start, n) => {
+      const side = n % 2 ? 1 : -1;
+      return cast('drop', onPart(turn(start), canopy, 128 + side * 98, 72), i - start, 6, side * 32, 17,
+        { size: 0.42, grow: 0.2, arc: 13, spin: -side * 65 });
+    });
+    return pose;
   }),
 
   /** Wizard Kid: winds up, flicks the wand, and something goes off: a puff and a scatter of stars. */

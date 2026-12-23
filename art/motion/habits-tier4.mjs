@@ -1,5 +1,6 @@
 // Habits of the tier 4 kids, D-099 (Lantern is with tier 3; Bee, Sleepy and Umbrella are in
 // habits.mjs). See habits.mjs for how habits are written.
+import { cast, onPart } from './placement.mjs';
 import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
 import { bake, keys, sin } from './lib.mjs';
 
@@ -32,20 +33,24 @@ export const tier4 = {
     };
   }),
 
-  /** Bouquet Kid: leans in to the flowers for a long sniff, eyes shut, and one petal comes loose. */
-  bouquet: bake(2.8, (t) => {
-    const sniff = keys([[0, 0], [0.6, 1, 'inOut'], [1.6, 1], [2.2, 0, 'inOut']])(t);
-    return {
-      rot: 3 * sniff,
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [0.6, 1.02, 'inOut'], [1.0, 1.04, 'inOut'], [1.6, 1.01], [2.2, 1]])(t)),
-      face: t > 0.7 && t < 1.7 ? 'asleep' : 'inherit',
-      parts: {
-        [part('bouquet', 'front_flowers')]: { y: -4 * sniff, rot: 3 * sniff },
-        [part('bouquet', 'front_wrap')]: { rot: -1.5 * sniff },
-      },
-      marks: [fly('leaf', HAND, t, 1.2, 1.2, 14, -40, 20, 84, { s0: 0.5, s1: 0, rot: 240 })],
+  /** A long sniff dislodges one leaf from the rightmost flower. */
+  bouquet: bake(2.8, (t, i) => {
+    const flowers = part('bouquet', 'front_flowers');
+    const inhale = frame => {
+      const sniff = keys([[0, 0], [7, 1], [19, 1], [27, 0]])(frame);
+      return {
+        rot: 2 * sniff, pivotY: MID, ...stretch(1 + 0.035 * sniff),
+        face: frame > 8 && frame < 20 ? 'asleep' : 'inherit',
+        parts: {
+          [flowers]: { about: [209, 159], y: -4 * sniff, rot: 2 * sniff },
+          [part('bouquet', 'front_wrap')]: { rot: -1.5 * sniff },
+        },
+      };
     };
+    const pose = inhale(i);
+    pose.marks = [cast('leaf', onPart(inhale(15), flowers, 228, 94), i - 15, 16, 32, 91,
+      { size: 0.56, arc: 14, spin: 215 })];
+    return pose;
   }),
 
   /** Bonsai Kid: stands perfectly still, then the little tree shivers and drops one leaf. */
@@ -59,22 +64,20 @@ export const tier4 = {
     face: t > 2.3 && t < 2.5 ? 'blink' : 'inherit',
   })),
 
-  /** Terrarium Kid: rocks the jar gently and watches bubbles rise through it. */
-  terrarium: bake(2.6, (t) => {
-    const rock = 5 * sin(t / 1.3) * keys([[0, 0], [0.4, 1, 'out'], [2.0, 1], [2.6, 0, 'inOut']])(t);
-    return {
-      rot: rock * 0.3,
-      pivotY: MID,
-      parts: {
-        [part('terrarium', 'front_jar')]: { rot: rock },
-        [part('terrarium', 'front_mushroom')]: { y: hop(t, 0.9, 0.35, 4) + hop(t, 1.6, 0.35, 4) },
-      },
-      marks: [
-        fly('bubble', HEAD, t, 0.5, 0.9, -10, -8, 4, -30, { s0: 0.3, s1: 0.25 }),
-        fly('bubble', HEAD, t, 1.0, 0.9, 12, -6, -4, -32, { s0: 0.25, s1: 0.25 }),
-        fly('bubble', HEAD, t, 1.5, 0.9, 0, -10, 6, -28, { s0: 0.3, s1: 0.2 }),
-      ],
+  /** Bubbles lift from the mushroom cap into the dome of the jar. */
+  terrarium: bake(2.6, (t, i) => {
+    const jar = part('terrarium', 'front_jar');
+    const rock = keys([[0, 0], [5, -8], [13, 7], [23, -4], [29, 0]])(i);
+    const pose = {
+      rot: rock / 4, pivotY: MID,
+      parts: { [jar]: { about: [84, 79], rot: rock } },
     };
+    pose.marks = [5, 15].map((start, n) => {
+      const k = span(i, start, 12);
+      return k >= 0 && mark('bubble', ...onPart(pose, jar, 85 + (n ? -1 : 1) * 5 * sin(k / 2), 48 - 18 * k),
+        { s: 0.29 + 0.13 * k, a: Math.min(1, 4 * k, 5 * (1 - k)) });
+    });
+    return pose;
   }),
 
   /** Teapot Kid: comes to the boil; the lid rattles, steam jets, and it tips itself to pour. */
@@ -99,23 +102,21 @@ export const tier4 = {
     };
   }),
 
-  /** Cookie Kid: three quick nibbles shake the cookie, and crumbs tumble. */
-  cookie: bake(2.4, (t) => {
-    const bite = (t0) => {
-      const k = span(t, t0, 0.22);
-      return k < 0 ? 0 : Math.sin(k * Math.PI);
+  /** Three nibbles at the bite in the drawing, each shedding a dark crumb. */
+  cookie: bake(2.4, (t, i) => {
+    const cookie = part('cookie', 'front_cookie');
+    const beats = [6, 11, 16];
+    const bite = frame => {
+      const nib = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start) / 2));
+      return {
+        ...stretch(1 - 0.03 * nib), face: nib > 0.4 ? 'blink' : 'inherit',
+        parts: { [cookie]: { rot: -6 * nib, y: 2.5 * nib }, [part('cookie', 'front_pocket')]: { y: nib } },
+      };
     };
-    const nib = bite(0.4) + bite(0.8) + bite(1.2);
-    return {
-      ...stretch(1 - 0.03 * nib),
-      face: nib > 0.4 ? 'blink' : 'inherit',
-      parts: { [part('cookie', 'front_cookie')]: { rot: -6 * nib, y: 2.5 * nib }, [part('cookie', 'front_pocket')]: { y: 1 * nib } },
-      marks: [
-        fly('dust', HEAD, t, 0.5, 0.6, -48, -6, -34, 44, { s0: 0.22, s1: 0.05, rot: 90, arc: 8 }),
-        fly('dust', HEAD, t, 0.9, 0.6, 50, -8, 36, 46, { s0: 0.2, s1: 0.05, rot: -90, arc: 8 }),
-        fly('dust', HEAD, t, 1.3, 0.6, -52, -4, -36, 42, { s0: 0.22, s1: 0.05, rot: 60, arc: 8 }),
-      ],
-    };
+    const pose = bite(i);
+    pose.marks = beats.map((start, n) => cast('crumb', onPart(bite(start), cookie, 154, 47), i - start, 9,
+      42 + n * 8, 43, { size: n === 1 ? 0.53 : 0.46, arc: 14, spin: 125 }));
+    return pose;
   }),
 
   /** Pretzel Kid: the pretzel gives itself an extra twist one way, then the other, and springs back. */
@@ -131,61 +132,53 @@ export const tier4 = {
     };
   }),
 
-  /** Soup Kid: stirs the pot, round and round, and has a taste. */
-  soup: bake(2.8, (t) => {
-    const stir = keys([[0, 0], [0.3, 1, 'out'], [1.6, 1], [1.9, 0, 'inOut']])(t);
-    const taste = keys([[0, 0], [1.9, 0], [2.2, 1, 'out'], [2.5, 1], [2.8, 0, 'inOut']])(t);
+  /** Stir twice, draw the bowl up through the rim and ease it back in. */
+  soup: bake(2.8, (t, i) => {
+    const stir = span(i, 3, 16);
+    const turn = stir < 0 ? 0 : sin(stir * 2);
+    const dip = stir < 0 ? 0 : 1 - sin(stir * 2 + 0.25);
+    const scoop = keys([[18, 0], [23, 1, 'out'], [26, 1], [31, 0]])(i);
     return {
-      rot: 2 * stir * sin(t * 1.5),
-      pivotY: MID,
-      face: taste > 0.6 ? 'blink' : 'inherit',
+      rot: -1.5 * turn, pivotY: MID, ...stretch(1 + 0.035 * scoop),
       parts: {
-        [part('soup', 'front_ladle')]: { rot: stir * 14 * sin(t * 1.5) - 22 * taste, x: stir * 4 * sin(t * 1.5 + 0.25), y: -8 * taste },
-        [part('soup', 'front_pot')]: { rot: stir * -1.5 * sin(t * 1.5) },
+        [part('soup', 'front_ladle')]: {
+          about: [220, 157], x: -15 - 2 * turn, y: -4 + 2 * dip - 21 * scoop, rot: 8 + 9 * turn + 6 * scoop,
+        },
+        [part('soup', 'front_pot')]: { rot: -2 * turn, y: 3 * scoop },
       },
-      marks: [
-        fly('steam', TORSO, t, 0.5, 0.9, 86, -10, 6, -24, { s0: 0.5, s1: 0.4 }),
-        fly('steam', TORSO, t, 1.1, 0.9, 100, -8, 8, -24, { s0: 0.5, s1: 0.4 }),
-      ],
     };
   }),
 
-  /** Snowglobe Kid: gives itself a good shake, and the snow swirls up and settles. */
-  snowglobe: bake(2.8, (t) => {
-    const jolt = t > 0.3 && t < 0.9 ? 2.6 * flutter(t) : 0;
-    const swirl = (i) => {
-      const k = span(t, 0.5 + i * 0.12, 1.7);
-      if (k < 0) return null;
-      const a = (i * 1.7 + k * 5) % (Math.PI * 2);
-      return mark('snow', HEAD, 26 * Math.cos(a) * (1 - k * 0.3), -34 + 16 * Math.sin(a) + 26 * k * k, { s: 0.38, a: k > 0.75 ? (1 - k) / 0.25 : Math.min(1, k * 6), rot: 200 * k, behind: Math.sin(a) < 0 });
+  /** A sharp shake lifts the snow off its bank. Flakes spiral down inside the glass. */
+  snowglobe: bake(2.8, (t, i) => {
+    const glass = part('snowglobe', 'back_globe');
+    const shake = keys([[0, 0], [4, -1], [7, 1], [10, -0.8], [13, 0.45], [17, 0]])(i);
+    const pose = {
+      rot: 3 * shake, pivotY: MID,
+      parts: { [glass]: { about: [190, 84], rot: 7 * shake, y: -2 * Math.abs(shake) } },
     };
-    return {
-      x: jolt,
-      ...stretch(keys([[0, 1], [0.3, 0.97, 'out'], [0.9, 0.97], [1.2, 1.02, 'out'], [1.6, 1]])(t)),
-      face: t > 0.9 && t < 1.15 ? 'blink' : 'inherit',
-      parts: { [part('snowglobe', 'back_globe')]: { rot: -jolt * 1.2 }, [part('snowglobe', 'front_pedestal')]: { rot: jolt * 0.3 } },
-      marks: [0, 1, 2, 3, 4].map(swirl),
-    };
+    pose.marks = [5, 10].map((start, n) => {
+      const k = span(i, start, 21);
+      const x = 193 + 10 * sin(k + n / 2);
+      const y = 57 - 18 * Math.sin(Math.PI * k);
+      return k >= 0 && mark('snow', ...onPart(pose, glass, x, y),
+        { s: 0.36, rot: 140 * k, a: Math.min(1, 6 * k, 6 * (1 - k)) });
+    });
+    return pose;
   }),
 
-  /** Ice Sculptor Kid: three taps of the chisel, chips flying, and a look at the work. */
-  ice_sculptor: bake(2.6, (t) => {
-    const tap = (t0) => {
-      const k = span(t, t0, 0.2);
-      return k < 0 ? 0 : Math.sin(k * Math.PI);
+  /** Turn the whole carving in the light. A glint runs along the top bevel. */
+  ice_sculptor: bake(2.6, (t, i) => {
+    const ice = part('ice_sculptor', 'front_ice');
+    const angle = keys([[0, 0], [7, -5], [16, 6], [21, 6], [28, 0]])(i);
+    const pose = {
+      rot: -angle / 2, pivotY: MID,
+      parts: { [ice]: { about: [204, 157], rot: angle, sx: 1 - Math.abs(angle) * 0.035 } },
     };
-    const taps = tap(0.4) + tap(0.75) + tap(1.1);
-    return {
-      ...stretch(1 - 0.02 * taps),
-      rot: keys([[0, 0], [1.5, 0], [1.9, -3, 'inOut'], [2.3, 0, 'inOut']])(t),
-      pivotY: MID,
-      parts: { [part('ice_sculptor', 'front_ice')]: { rot: -7 * taps, x: 2 * taps }, [part('ice_sculptor', 'front_holster')]: { rot: 2 * taps } },
-      marks: [
-        fly('snow', HAND, t, 0.45, 0.45, 30, -30, 22, -20, { s0: 0.3, s1: 0.1, arc: 6, rot: 140 }),
-        fly('tick', HAND, t, 0.8, 0.3, 34, -24, 18, -4, { s0: 0.6, rot: -30 }),
-        fly('snow', HAND, t, 1.15, 0.45, 28, -34, 24, -14, { s0: 0.3, s1: 0.1, arc: 6, rot: -140 }),
-      ],
-    };
+    const k = span(i, 11, 10);
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 211 + 22 * k, 100 + 5 * k),
+      { s: 0.72 * Math.sin(k * Math.PI), rot: 60 * k, a: Math.min(1, k * 4, (1 - k) * 4) })];
+    return pose;
   }),
 
   /** Weather Vane Kid: the wind changes: the arrow swings round to point the other way, and back, the compass quivering after it. */
@@ -254,15 +247,18 @@ export const tier4 = {
     };
   }),
 
-  /** Kiln Kid: fans the fire with the tile; a flame leaps in the arch and settles. */
-  kiln: bake(2.6, (t) => {
-    const fan = t > 0.3 && t < 1.3 ? 10 * sin((t - 0.3) * 4) : 0;
-    const fire = span(t, 0.6, 1.5);
-    return {
-      ...stretch(keys([[0, 1], [0.3, 0.98, 'out'], [1.3, 0.98], [1.6, 1.01, 'out'], [2, 1]])(t)),
-      parts: { [part('kiln', 'front_tile')]: { rot: fan }, [part('kiln', 'front_arch')]: { sy: 1 + (fire < 0 ? 0 : 0.04 * Math.sin(fire * Math.PI)) } },
-      marks: [fire < 0 ? null : mark('flame', HEAD, 0 + 2 * flutter(t), -30, { s: 0.3 + 0.55 * Math.sin(fire * Math.PI), a: fire > 0.8 ? (1 - fire) / 0.2 : 1 })],
+  /** Two strokes of the tile fan the flame, with the foot fixed to the hearth. */
+  kiln: bake(2.6, (t, i) => {
+    const arch = part('kiln', 'front_arch');
+    const fan = keys([[0, 0], [5, -1], [8, 1], [14, -1], [17, 1], [25, 0]])(i);
+    const s = keys([[4, 0], [9, 0.43], [14, 0.24], [18, 0.45], [22, 0.34], [28, 0]])(i);
+    const pose = {
+      ...stretch(1 - 0.02 * fan),
+      parts: { [part('kiln', 'front_tile')]: { about: [209, 170], x: -3, y: -13, rot: fan * 20 } },
     };
+    const [, x, y] = onPart(pose, arch, 128, 64);
+    pose.marks = [s > 0 && mark('flame', HEAD, x, y - 22 * s, { s })];
+    return pose;
   }),
 
   /** Aurora Kid: the curtain of light ripples across the sky behind it, and the pendant swings. */

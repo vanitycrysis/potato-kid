@@ -107,7 +107,7 @@ const data = {
   clips: {
     ...clips,
     // The effect on the child of a fusion: Codex's arrows as the parents meet, then the puff.
-    fusion: { fps: FPS, loop: false, effect: 'fusion', frames: [0, 0, 1, 1, 2, 3, 3, 4, 4].map((effectFrame) => ({ effectFrame })) },
+    fusion: { fps: FPS, loop: false, effect: 'fusion', frames: [0, 0, 1, 1, 2, 3, 4, 4].map((effectFrame) => ({ effectFrame })) },
   },
   habits: habitOf,
   reducedMotion: Object.fromEntries(Object.keys(clips).filter((n) => !(n in rig.reducedMotion)).map((n) => [n, { bodyFrame: 'stand', faceState: 'open', effect: 'none' }])),

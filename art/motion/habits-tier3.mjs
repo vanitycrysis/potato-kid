@@ -1,7 +1,8 @@
 // Habits of the tier 3 kids (and Lantern, the first of tier 4), D-099. See habits.mjs for how
 // habits are written.
+import { cast, onPart } from './placement.mjs';
 import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
-import { bake, clamp01, ease, keys, sin } from './lib.mjs';
+import { bake, clamp01, keys, sin } from './lib.mjs';
 
 export const tier3 = {
   /** Hero Kid: chest out, cape streaming, and the medal catches the light. */
@@ -13,7 +14,7 @@ export const tier3 = {
       pivotY: MID,
       parts: {
         [part('hero', 'back_cape')]: { sx: 1 + 0.1 * Math.max(0, proud), rot: Math.max(0, proud) * (4 + 3 * sin(t * 2.5)) },
-        [part('hero', 'front_medal')]: { rot: shake(t, 0.6, 0.8, 2, 10) },
+        [part('hero', 'front_medal')]: { y: 3 + 2 * Math.max(0, proud), rot: shake(t, 0.6, 0.8, 2, 4) },
       },
       marks: [fly('spark', TORSO, t, 0.75, 0.6, 26, 22, 10, -6, { s0: 0.4, s1: 0.5 })],
     };
@@ -35,24 +36,24 @@ export const tier3 = {
     };
   }),
 
-  /** Gardener Kid: two quick digs with the trowel, and a little earth flies. */
-  gardener: bake(2.4, (t) => {
-    const dig = keys([[0, 0], [0.3, -14, 'out'], [0.45, 26, 'in'], [0.7, 6, 'out'], [0.9, -12, 'out'], [1.05, 26, 'in'], [1.3, 6, 'out'], [1.7, 0, 'inOut']])(t);
-    const dip = keys([[0, 0], [0.45, 1, 'in'], [0.7, 0.3, 'out'], [1.05, 1, 'in'], [1.3, 0.2, 'out'], [1.7, 0]])(t);
-    return {
-      rot: 3.5 * dip,
-      pivotY: MID,
-      ...stretch(1 - 0.04 * dip),
-      parts: {
-        [part('gardener', 'front_trowel')]: { rot: dig, y: 3 * dip },
-        [part('gardener', 'front_hat')]: { rot: -4 * dip, y: 1.5 * dip },
-        [part('gardener', 'front_apron')]: { y: 1 * dip },
-      },
-      marks: [
-        fly('dust', HAND, t, 0.47, 0.5, 30, 22, 14, -22, { s0: 0.4, s1: 0.3, arc: 8 }),
-        fly('dust', HAND, t, 1.07, 0.5, 26, 24, 18, -18, { s0: 0.4, s1: 0.3, arc: 8 }),
-      ],
+  /** Roll the blade down into two scoops. Earth comes off the rising tip. */
+  gardener: bake(2.4, (t, i) => {
+    const tool = part('gardener', 'front_trowel');
+    const dig = frame => {
+      const angle = keys([[0, 0], [3, -9], [7, 105, 'in'], [10, 22, 'out'], [12, 6], [15, 111, 'in'], [19, 18, 'out'], [25, 0]])(frame);
+      const load = Math.max(0, angle / 110);
+      return {
+        ...stretch(1 - 0.065 * load), rot: 3 * load, pivotY: MID,
+        parts: {
+          [tool]: { about: [209, 162], x: -2, y: -4, rot: angle, sx: 0.93, sy: 0.93 },
+          [part('gardener', 'front_hat')]: { rot: 5 * load },
+        },
+      };
     };
+    const pose = dig(i);
+    pose.marks = [8, 16].map(start => cast('crumb', onPart(dig(start), tool, 232, 140), i - start, 8, 21, 42,
+      { size: 0.42, arc: 21, spin: 150 }));
+    return pose;
   }),
 
   /** Raincloud Kid: the cloud rumbles, darkens its mood, and lets a shower go. */
@@ -70,20 +71,23 @@ export const tier3 = {
     };
   }),
 
-  /** Glassblower Kid: puffs its cheeks at the pipe, and a bubble of glass swells and floats off. */
-  glassblower: bake(2.8, (t) => {
-    const blow = keys([[0, 0], [0.4, -0.4, 'out'], [0.6, 1, 'out'], [1.5, 1], [1.8, 0, 'inOut']])(t);
-    const k = span(t, 0.6, 1.9);
-    const grow = k < 0 ? 0 : clamp01(k / 0.5);
-    return {
-      sx: 1 + 0.05 * Math.max(0, blow),
-      sy: 1 - 0.02 * Math.max(0, blow),
-      parts: {
-        [part('glassblower', 'front_pipe')]: { rot: -7 * blow },
-        [part('glassblower', 'front_goggles')]: { y: -1.5 * Math.max(0, blow) },
-      },
-      marks: [k < 0 ? null : mark('bubble', HAND, 34 + (k > 0.5 ? 10 * (k - 0.5) : 0), -52 - (k > 0.5 ? 70 * (k - 0.5) : 0), { s: 0.4 + 1.1 * grow, a: k > 0.75 ? (1 - k) / 0.25 : 1 })],
+  /** Inflate against the hot glass, hold the full sphere, then let it lift free. */
+  glassblower: bake(2.8, (t, i) => {
+    const pipe = part('glassblower', 'front_pipe');
+    const breath = keys([[0, 0], [5, 1], [21, 1], [28, 0]])(i);
+    const pose = {
+      ...stretch(1 + 0.03 * breath),
+      parts: { [pipe]: { about: [207, 162], y: -6, rot: -9 * breath } },
     };
+    const s = keys([[6, 0.28], [17, 1.28, 'out'], [19, 1.21], [31, 1.32]])(i);
+    const rise = clamp01((i - 19) / 12);
+    if (i >= 6 && i < 31) {
+      const [, x, y] = onPart(pose, pipe, 231, 139);
+      const r = 15 * s - 3;
+      pose.marks = [mark('bubble', HAND, x + 0.6 * r + 28 * rise, y - 0.8 * r - 76 * rise,
+        { s, a: Math.min(1, 3 * (1 - rise)) })];
+    }
+    return pose;
   }),
 
   /** Baker Kid: slides the paddle out, shows the loaf, and draws it back in; it is still steaming. */
@@ -122,20 +126,26 @@ export const tier3 = {
     };
   }),
 
-  /** Cocoa Kid: the marshmallow dunks itself, bobs back up, and the mug steams. */
-  cocoa: bake(2.4, (t) => {
-    const dunk = keys([[0, 0], [0.3, -6, 'out'], [0.55, 7, 'in'], [0.8, 7], [1.05, -9, 'out'], [1.4, 2], [1.7, 0, 'inOut']])(t);
-    return {
-      ...stretch(keys([[0, 1], [0.55, 0.96, 'in'], [0.8, 0.96], [1.05, 1.04, 'out'], [1.5, 1, 'inOut']])(t)),
+  /** A soft double bounce on the crown, then two curls off the mug's far rim. */
+  cocoa: bake(2.4, (t, i) => {
+    const mug = part('cocoa', 'front_mug');
+    const squash = keys([[0, 0], [4, 1], [6, -0.5], [11, 1], [13, -0.3], [16, 0.5], [19, 0]])(i);
+    const pose = {
+      ...stretch(1 - 0.035 * squash),
       parts: {
-        [part('cocoa', 'front_marshmallow')]: { y: dunk, rot: dunk * 1.2 },
-        [part('cocoa', 'front_mug')]: { y: keys([[0, 0], [0.55, 1.5], [1.05, -1], [1.5, 0]])(t) },
+        [part('cocoa', 'front_marshmallow')]: {
+          about: [128, 61], sx: 1 + 0.2 * squash, sy: 1 - 0.25 * squash,
+          y: hop(i, 5, 6, 12) + hop(i, 12, 4, 7), rot: 7 * squash,
+        },
       },
-      marks: [
-        fly('steam', TORSO, t, 0.9, 0.9, -86, -22, -8, -30, { s0: 0.5, s1: 0.4 }),
-        fly('steam', TORSO, t, 1.2, 0.9, 92, -22, 8, -30, { s0: 0.45, s1: 0.4 }),
-      ],
     };
+    pose.marks = [12, 19].map(start => {
+      const [, x, y] = onPart(pose, mug, 181, 154);
+      const k = span(i, start, 9);
+      return k >= 0 && mark('steam', TORSO, x + 16 + 47 * k, y - 1 - 47 * k * k,
+        { rot: 85 - 72 * k, s: 0.76 + 0.14 * k, a: Math.min(1, 3 * (1 - k)) });
+    });
+    return pose;
   }),
 
   /** Flower Kid: closes up for a moment, then opens wide to the sun and turns after it. */
@@ -153,17 +163,18 @@ export const tier3 = {
     };
   }),
 
-  /** Cactus Kid: the pads rock from side to side, and after a pause a single flower pops out on top. */
-  cactus: bake(2.6, (t) => {
-    const rock = shake(t, 0.2, 1.0, 2.5, 8);
-    const bloom = span(t, 1.35, 1.0);
-    return {
-      rot: rock * 0.25,
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [1.25, 1], [1.35, 0.96, 'out'], [1.5, 1.03, 'out'], [1.8, 1, 'inOut']])(t)),
-      parts: { [part('cactus', 'front_pads')]: { rot: rock }, [part('cactus', 'front_pot')]: { rot: -rock * 0.2 } },
-      marks: [bloom < 0 ? null : mark('spark', HEAD, 4, -44, { s: 0.2 + 0.7 * ease.back(clamp01(bloom / 0.3)), a: bloom > 0.7 ? (1 - bloom) / 0.3 : 1, rot: 45 * bloom })],
+  /** Brace the pads, then unfurl one blossom on the tallest pad. */
+  cactus: bake(2.6, (t, i) => {
+    const pads = part('cactus', 'front_pads');
+    const sway = keys([[0, 0], [5, -12], [10, 10], [14, 0], [23, 0], [26, -4], [29, 0]])(i);
+    const pose = {
+      rot: sway * 0.2, pivotY: MID,
+      parts: { [pads]: { about: [126, 65], rot: sway, sy: 1 - 0.012 * Math.abs(sway) } },
     };
+    const s = keys([[12, 0], [16, 0.92, 'out'], [18, 0.77], [23, 0.77], [28, 0]])(i);
+    const [, x, y] = onPart(pose, pads, 126, 20);
+    pose.marks = [s > 0 && mark('bloom', HEAD, x, y - 10 * s, { s, rot: 35 * s })];
+    return pose;
   }),
 
   /** Mushroom Kid: the cap squashes down like a spring and pops up, letting go a puff of spores. */
@@ -179,15 +190,17 @@ export const tier3 = {
     };
   }),
 
-  /** Potter Kid: tips the jug to pour, three drops, and rights it. */
-  potter: bake(2.4, (t) => {
-    const pour = keys([[0, 0], [0.3, -8, 'out'], [0.7, 30, 'inOut'], [1.5, 30], [1.9, 0, 'inOut']])(t);
-    return {
-      rot: pour * 0.08,
-      pivotY: MID,
-      parts: { [part('potter', 'front_jug')]: { rot: pour, y: -pour * 0.1 }, [part('potter', 'front_apron')]: { rot: pour * 0.04 } },
-      marks: [0, 1, 2].map((i) => fly('drop', HAND, t, 0.85 + i * 0.25, 0.5, 44, -10, 4, 44, { s0: 0.42, s1: 0.08 })),
+  /** Roll the lip below the body of the jug. Right it after the last drop. */
+  potter: bake(2.4, (t, i) => {
+    const jug = part('potter', 'front_jug');
+    const tip = keys([[0, 0], [4, -0.08], [10, 1], [18, 1], [25, 0]])(i);
+    const pose = {
+      rot: -2 * tip, pivotY: MID,
+      parts: { [jug]: { about: [205, 165], y: -8, x: -3, rot: -76 * tip, sx: 1 - 0.12 * tip, sy: 1 - 0.13 * tip } },
     };
+    const lip = onPart(pose, jug, 176, 164);
+    pose.marks = [10, 13, 16].map(start => cast('drop', lip, i - start, 7, -26, 48, { size: 0.4, grow: 0.14, angle: 52, spin: -52, arc: 9 }));
+    return pose;
   }),
 
   /** Crystal Kid: turns a little to the light, and three facets flash one after another. */
@@ -202,45 +215,45 @@ export const tier3 = {
     ],
   })),
 
-  // The hammer is tall and sits beside the face, so it rises and falls: a swing would cross the
-  // eyes or leave the box.
-  /** Blacksmith Kid: hammer up, hammer down, twice, with sparks at each blow. */
-  blacksmith: bake(2.4, (t) => {
-    const swing = keys([[0, 0], [0.35, -12, 'out'], [0.5, 5, 'in'], [0.7, -2, 'out'], [1.0, -12, 'out'], [1.15, 5, 'in'], [1.4, -2, 'out'], [1.8, 0, 'inOut']])(t);
-    const hit = (t0) => keys([[t0 - 0.01, 1], [t0 + 0.06, 0.94, 'out'], [t0 + 0.25, 1.01, 'out']])(t);
-    return {
-      ...stretch(t < 0.49 ? keys([[0, 1], [0.35, 1.03, 'out']])(t) : t < 1.0 ? hit(0.5) : t < 1.14 ? 1.03 : hit(1.15)),
-      parts: { [part('blacksmith', 'front_hammer')]: { y: swing, rot: swing * 0.25 }, [part('blacksmith', 'front_apron')]: { y: swing > 2 ? 1.5 : 0 } },
-      marks: [
-        fly('spark', HAND, t, 0.5, 0.4, 28, -100, 10, -16, { s0: 0.35, s1: 0.4 }),
-        fly('tick', HAND, t, 0.5, 0.25, 40, -78, 12, 4, { s0: 0.7, rot: 15 }),
-        fly('spark', HAND, t, 1.15, 0.4, 30, -98, 8, -18, { s0: 0.35, s1: 0.4 }),
-        fly('tick', HAND, t, 1.15, 0.25, 40, -84, 12, 6, { s0: 0.7, rot: 20 }),
-      ],
+  /** Test the hammer's weight with a short lift, then inspect the polished edge. */
+  blacksmith: bake(2.4, (t, i) => {
+    const hammer = part('blacksmith', 'front_hammer');
+    const lift = keys([[0, 0], [4, -0.3], [8, 1, 'out'], [11, 0.65], [16, 1], [20, 1], [24, -0.1], [27, 0]])(i);
+    const pose = {
+      ...stretch(1 + 0.038 * lift), rot: -2 * lift, pivotY: MID,
+      parts: { [hammer]: { about: [209, 157], y: -13 * lift, rot: 5 + lift, sx: 0.82, x: 1.5 } },
     };
+    const flash = span(i, 13, 9);
+    pose.marks = [flash >= 0 && mark('spark', ...onPart(pose, hammer, 202 + 28 * flash, 82),
+      { s: 0.7 * Math.sin(Math.PI * flash), rot: 70 * flash, a: Math.min(1, 5 * flash, 5 * (1 - flash)) })];
+    return pose;
   }),
 
-  /** Lighthouse Kid: the beacon swings its beam one way, then the other. */
-  lighthouse: bake(2.8, (t) => {
-    const side = keys([[0, 0], [0.5, -1, 'inOut'], [1.0, -1], [1.6, 1, 'inOut'], [2.1, 1], [2.6, 0, 'inOut']])(t);
-    const beam = (dir, t0) => [0, 1, 2].map((i) => fly('tick', HEAD, t, t0 + i * 0.12, 0.35, dir * 40, -22 + (i - 1) * 14, dir * 34, (i - 1) * 8, { s0: 0.9, s1: 0.5, rot: dir * (i - 1) * 14 }));
-    return {
-      rot: 1.5 * side,
-      pivotY: MID,
-      faceX: 2.5 * side,
-      parts: { [part('lighthouse', 'front_beacon')]: { rot: 9 * side }, [part('lighthouse', 'front_bib')]: { rot: -1 * side } },
-      marks: [...beam(-1, 0.55), ...beam(1, 1.65)],
-    };
+  /** One sweep from low to high on the beacon's lit side. */
+  lighthouse: bake(2.8, (t, i) => {
+    const beacon = part('lighthouse', 'front_beacon');
+    const angle = keys([[0, 0], [7, 20], [22, -16], [30, 0]])(i);
+    const pose = { parts: { [beacon]: { about: [126, 35], rot: angle } } };
+    const [, x, y] = onPart(pose, beacon, 174, 35);
+    const k = span(i, 5, 20);
+    pose.marks = [-1, 0, 1].map(ray => {
+      const a = angle + ray * 16;
+      const r = 19 + 24 * Math.sin(k * Math.PI);
+      return k >= 0 && mark('tick', HEAD, x + r * sin(a / 360 + 0.25), y + (r + 23) * sin(a / 360) - 23 * sin(angle / 360),
+        { s: ray ? 0.72 : 1.05, rot: a, a: Math.min(1, k * 5, (1 - k) * 5) });
+    });
+    return pose;
   }),
 
-  /** Captain Kid: gives the wheel a full turn to starboard, leaning with it, and steadies. */
-  captain: bake(2.4, (t) => {
-    const turn = keys([[0, 0], [0.3, -30, 'out'], [1.3, 380, 'inOut'], [1.6, 360, 'out']])(t);
-    const lean = keys([[0, 0], [0.3, -2, 'out'], [0.9, 4, 'inOut'], [1.5, 1], [1.9, 0, 'inOut']])(t);
+  /** Take up the slack, hold the new heading and ease the wheel back to centre. */
+  captain: bake(2.4, (t, i) => {
+    const steer = keys([[0, 0], [3, -9], [12, 67], [17, 67], [25, -5], [28, 0]])(i);
     return {
-      rot: lean,
-      pivotY: MID,
-      parts: { [part('captain', 'front_wheel')]: { rot: t >= 1.6 ? 0 : turn, about: 'centre' }, [part('captain', 'front_cap')]: { rot: -lean * 1.5 } },
+      rot: -steer / 24, pivotY: MID,
+      parts: {
+        [part('captain', 'front_wheel')]: { about: [217, 147], rot: steer, y: -1 },
+        [part('captain', 'front_cap')]: { rot: steer / 14 },
+      },
     };
   }),
 
@@ -265,21 +278,13 @@ export const tier3 = {
     };
   }),
 
-  /** Pinwheel Kid: sweeps the pinwheel through the air, twice, to set it going. */
-  pinwheel: bake(2.4, (t) => {
-    const sweep = keys([[0, 0], [0.35, 10, 'out'], [0.7, -16, 'inOut'], [1.05, 10, 'inOut'], [1.4, -14, 'inOut'], [1.9, 0, 'inOut']])(t);
+  /** The stick and vanes are one drawing. Swing the stick through a gust and coast to rest. */
+  pinwheel: bake(2.4, (t, i) => {
+    const sweep = keys([[0, 0], [6, -13, 'in'], [11, 19, 'in'], [15, -11, 'out'], [21, 4], [27, 0]])(i);
     return {
-      rot: sweep * 0.12,
-      pivotY: MID,
-      ...stretch(1 + 0.012 * Math.abs(sweep) * 0.1),
-      parts: {
-        [part('pinwheel', 'front_pinwheel')]: { rot: sweep },
-        [part('pinwheel', 'front_sash')]: { rot: -sweep * 0.15 },
-      },
-      marks: [
-        fly('tick', HAND, t, 0.45, 0.3, 30, -52, -20, 6, { s0: 0.8, rot: -20 }),
-        fly('tick', HAND, t, 1.15, 0.3, 30, -56, -20, 6, { s0: 0.8, rot: -20 }),
-      ],
+      rot: sweep / 6, pivotY: MID,
+      parts: { [part('pinwheel', 'front_pinwheel')]: { about: [215, 164], x: -5, y: -6, rot: sweep } },
+      marks: [6, 11].map(start => cast('steam', [HAND, 106, -31], i - start, 7, -41, 6, { size: 0.77, angle: -96 })),
     };
   }),
 

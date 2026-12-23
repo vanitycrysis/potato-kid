@@ -52,12 +52,12 @@ export const sit_down = bake(0.5, (t) => ({
 
 export const seated = bake(3, (t) => ({ body: 'sit', sy: 1 + 0.02 * sin(t / 3), sx: 1 - 0.012 * sin(t / 3) }), { loop: true });
 
-/** Asleep: slow deep breaths, and three z's that drift up from the head and fade. */
+/** Asleep: slow deep breaths, and two staggered z's that drift up from the head and fade. */
 export const sleep = bake(4, (t) => {
   const breath = sin(t / 4);
-  const zs = [0, 1, 2].map((i) => {
-    const k = ((t / 4 + i / 3) % 1 + 1) % 1; // each z's life, 0..1, a third of a loop apart
-    return M('fx_mark_z', 48 + 34 * k + 5 * sin(k * 2), 6 - 62 * k, { anchor: 'head_top', s: 0.55 + 0.6 * k, a: k < 0.15 ? k / 0.15 : k > 0.7 ? (1 - k) / 0.3 : 1, rot: -8 + 16 * k });
+  const zs = [0, 1].map((i) => {
+    const k = ((t / 4 + i / 2) % 1 + 1) % 1; // each z's life, 0..1, half of a loop apart
+    return M('fx_mark_z', 44 + 60 * k + 4 * sin(k * 2), 4 - 80 * k, { anchor: 'head_top', s: 0.62 + 0.34 * k, a: k < 0.15 ? k / 0.15 : k > 0.7 ? (1 - k) / 0.3 : 1, rot: -8 + 16 * k });
   });
   return { body: 'sit', face: 'asleep', sy: 1 + 0.03 * breath, sx: 1 - 0.018 * breath, marks: zs };
 }, { loop: true });
@@ -73,18 +73,18 @@ export const wake = bake(0.5, (t) => ({
 // --- greeting ------------------------------------------------------------------------------
 
 /**
- * The fast arm wiggle (D-059): a dip, then both stubby arms flap up and down six times while
+ * The fast arm wiggle (D-059): a dip, then both stubby arms flap up and down four times while
  * the kid bounces. The arms move; they never stretch or thicken (D-098).
  */
-export const wave = bake(1, (t) => {
+export const wave = bake(1, (t, i) => {
   const flapping = t >= 2 / 12 && t < 10 / 12;
-  const beat = Math.floor((t - 2 / 12) * 12);
+  const beat = i - 2;
   const hop = flapping ? Math.abs(sin((t - 2 / 12) / (4 / 12))) : 0; // two hops across the flaps
   return {
     body: flapping ? (beat % 2 === 0 ? 'wave_high' : 'wave_low') : 'stand',
     y: -5 * hop,
-    sy: keys([[0, 1], [1 / 12, 0.95, 'out'], [2 / 12, 1.03, 'out'], [10 / 12, 1.02], [11 / 12, 0.96, 'in'], [1, 1, 'out']])(t),
-    sx: keys([[0, 1], [1 / 12, 1.04, 'out'], [2 / 12, 0.97, 'out'], [10 / 12, 0.99], [11 / 12, 1.03, 'in'], [1, 1, 'out']])(t),
+    sy: keys([[0, 1], [1 / 12, 0.95, 'out'], [2 / 12, 1.03, 'out'], [9 / 12, 1.02], [10 / 12, 0.96, 'in'], [11 / 12, 1, 'out']])(t),
+    sx: keys([[0, 1], [1 / 12, 1.04, 'out'], [2 / 12, 0.97, 'out'], [9 / 12, 0.99], [10 / 12, 1.03, 'in'], [11 / 12, 1, 'out']])(t),
   };
 });
 
@@ -94,8 +94,8 @@ export const wave = bake(1, (t) => {
 export const pick_up = bake(0.25, (t) => ({
   body: t < 1 / 12 ? 'stand' : 'held',
   face: 'open',
-  sy: keys([[0, 0.94], [1 / 12, 1.1, 'out'], [0.25, 1.03, 'inOut']])(t),
-  sx: keys([[0, 1.05], [1 / 12, 0.93, 'out'], [0.25, 0.98, 'inOut']])(t),
+  sy: keys([[0, 0.94], [1 / 12, 1.1, 'out'], [2 / 12, 1.03, 'inOut']])(t),
+  sx: keys([[0, 1.05], [1 / 12, 0.93, 'out'], [2 / 12, 0.98, 'inOut']])(t),
 }));
 
 /** Dangling: a slow pendulum, a little longer than it is wide. */
@@ -110,8 +110,8 @@ export const drop = bake(0.5, (t) => {
   return {
     body: steps([[0, 'held'], [1 / 12, 'settle'], [4 / 12, 'stand']])(t),
     face: 'open',
-    sy: keys([[0, 1.06], [1 / 12, 0.84, 'in'], [3 / 12, 1.06, 'out'], [5 / 12, 0.98, 'inOut'], [0.5, 1, 'inOut']])(t),
-    sx: keys([[0, 0.96], [1 / 12, 1.12, 'in'], [3 / 12, 0.96, 'out'], [5 / 12, 1.01, 'inOut'], [0.5, 1, 'inOut']])(t),
+    sy: keys([[0, 1.06], [1 / 12, 0.84, 'in'], [3 / 12, 1.06, 'out'], [4 / 12, 0.98, 'inOut'], [5 / 12, 1, 'inOut']])(t),
+    sx: keys([[0, 0.96], [1 / 12, 1.12, 'in'], [3 / 12, 0.96, 'out'], [4 / 12, 1.01, 'inOut'], [5 / 12, 1, 'inOut']])(t),
     marks: [dust(-1), dust(1)],
   };
 });
@@ -123,8 +123,8 @@ export const spawn = bake(0.5, (t, i) => ({
   body: t < 1 / 12 ? 'settle' : t < 3 / 12 ? 'held' : 'stand',
   face: 'open',
   alpha: keys([[0, 0.4], [2 / 12, 1, 'out']])(t),
-  sy: keys([[0, 0.5], [2 / 12, 1.14, 'out'], [4 / 12, 0.95, 'inOut'], [0.5, 1, 'inOut']])(t),
-  sx: keys([[0, 1.2], [2 / 12, 0.9, 'out'], [4 / 12, 1.04, 'inOut'], [0.5, 1, 'inOut']])(t),
+  sy: keys([[0, 0.5], [2 / 12, 1.14, 'out'], [4 / 12, 0.95, 'inOut'], [5 / 12, 1, 'inOut']])(t),
+  sx: keys([[0, 1.2], [2 / 12, 0.9, 'out'], [4 / 12, 1.04, 'inOut'], [5 / 12, 1, 'inOut']])(t),
   fx: Math.min(2, i),
 }), { effect: 'spawn' });
 
@@ -145,13 +145,13 @@ export const fusion_parent = bake(MEET_SECONDS, (t) => ({
 
 /** The child of a fusion: unseen while its parents meet, then it stretches up out of the puff. */
 export const fusion_child = bake(MEET_SECONDS + 0.5, (t) => {
-  const u = t - MEET_SECONDS;
-  if (u < 0) return { face: 'open', alpha: 0 };
+  // Puff 01 is opaque. The first split cloud opens exactly as the parents leave.
+  if (t < MEET_SECONDS) return { face: 'open', alpha: 0 };
   return {
-    body: u < 2 / 12 ? 'held' : 'stand',
+    body: t < 7 / 12 ? 'held' : 'stand',
     face: 'open',
-    sy: keys([[0, 0.55], [2 / 12, 1.2, 'out'], [4 / 12, 0.93, 'inOut'], [0.5, 1, 'inOut']])(u),
-    sx: keys([[0, 1.25], [2 / 12, 0.86, 'out'], [4 / 12, 1.05, 'inOut'], [0.5, 1, 'inOut']])(u),
-    y: keys([[0, 0], [2 / 12, -10, 'out'], [4 / 12, 0, 'in']])(u),
+    sy: keys([[5 / 12, 0.62], [7 / 12, 1.16, 'out'], [9 / 12, 0.95], [10 / 12, 1]])(t),
+    sx: keys([[5 / 12, 1.08], [7 / 12, 0.89, 'out'], [9 / 12, 1.04], [10 / 12, 1]])(t),
+    y: keys([[5 / 12, 0], [7 / 12, -8, 'out'], [9 / 12, 0, 'in']])(t),
   };
 });

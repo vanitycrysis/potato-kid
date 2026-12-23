@@ -2,8 +2,9 @@
 // A wild kid is one drawing, so its habit is how the whole body moves, and a few marks. Marks
 // anchor to points of its lifetime box: HEAD its top middle, TORSO its middle, HAND its right
 // side. See habits.mjs for how habits are written.
+import { cast, project } from './placement.mjs';
 import { flutter, fly, hop, mark, MID, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
-import { bake, clamp01, keys, sin } from './lib.mjs';
+import { bake, clamp01, keys, sin, steps } from './lib.mjs';
 
 /** A pulse: 0 to 1 and back over `d` seconds from `t0`. */
 const pulse = (t, t0, d) => {
@@ -63,7 +64,7 @@ export const wildHabits = {
     rot: keys([[0, 0], [0.8, -3, 'inOut'], [1.6, 3, 'inOut'], [2.2, 0, 'inOut']])(t),
     pivotY: 40,
     ...stretch(keys([[0, 1], [2.2, 1], [2.32, 0.95, 'in'], [2.6, 1.01, 'out'], [2.8, 1]])(t)),
-    face: t < 0.5 ? 'asleep' : t < 0.7 ? 'blink' : 'inherit',
+    face: steps([[0, 'inherit'], [2 / 12, 'blink'], [4 / 12, 'asleep'], [8 / 12, 'blink'], [10 / 12, 'inherit']])(t),
     marks: [fly('dust', HEAD, t, 0.9, 0.9, -84, 14, -8, 54, { s0: 0.3, s1: 0.1 }), fly('dust', HEAD, t, 1.7, 0.9, 86, 12, 8, 56, { s0: 0.3, s1: 0.1 }), fly('tick', TORSO, t, 2.32, 0.25, -84, 60, -16, 0, { s0: 0.7 }), fly('tick', TORSO, t, 2.32, 0.25, 84, 60, 16, 0, { s0: 0.7 })],
   })),
 
@@ -116,14 +117,12 @@ export const wildHabits = {
     };
   }),
 
-  /** Acorn Kid: spins on its point like a top, wobbling wider as it slows, and rights itself. */
-  acorn: bake(2.8, (t) => {
-    const k = clamp01(span(t, 0.3, 1.9));
-    return {
-      rot: (1 + 3 * k) * sin(t * (4 - 2.5 * k)) * (t > 0.3 && t < 2.2 ? 1 : 0) * (t > 2.0 ? (2.2 - t) / 0.2 : 1),
-      pivotY: 20,
-      marks: [fly('leaf', HEAD, t, 1.6, 1.0, 26, -10, 30, 70, { s0: 0.5, s1: 0, rot: 200 })],
-    };
+  /** A slowing top. Integrate a linearly falling speed so the phase never reverses. */
+  acorn: bake(2.8, (t, i) => {
+    const k = clamp01((i - 2) / 29);
+    const phase = 5 * k - 2 * k * k;
+    const tip = (2 + 7 * k) * sin(phase);
+    return { rot: tip, pivotY: 10, sx: 1 - 0.024 * Math.abs(tip) };
   }),
 
   /** Postcard Kid: a breeze catches it; it flutters, slides a step, and is set straight again. */
@@ -157,25 +156,33 @@ export const wildHabits = {
     marks: [fly('dust', TORSO, t, 0.5, 0.7, -70, -40, -30, -14, { s0: 0.35, s1: 0.4 }), fly('dust', TORSO, t, 0.7, 0.7, 70, -44, 30, -12, { s0: 0.35, s1: 0.4 })],
   })),
 
-  /** Marble Run Kid: tilts one way and the other, and a marble skips along its top from end to end. */
-  marble_run: bake(3, (t) => {
-    const k = span(t, 0.4, 2.0);
-    const tilt = k < 0 ? 0 : 3 * Math.sin(k * Math.PI * 3);
-    return {
-      rot: tilt,
+  /** A second marble rolls downhill and back to the stop as the rail tips. */
+  marble_run: bake(3, (t, i) => {
+    const pose = {
+      rot: keys([[0, 0], [6, 4], [12, 4], [18, -4], [25, -4], [32, 0]])(i),
       pivotY: MID,
-      marks: [k < 0 ? null : mark('bubble', HEAD, -64 + 128 * k, -26 - 16 * Math.abs(Math.sin(k * Math.PI * 4)), { s: 0.42, a: k > 0.9 ? (1 - k) / 0.1 : Math.min(1, k * 8) })],
     };
+    pose.y = -0.65 * Math.abs(pose.rot);
+    // Top of the 15 px rail is 39.5. Leave half a pixel of contact.
+    const x = keys([[5, 91], [12, 149, 'in'], [17, 194, 'out'], [24, 143, 'in'], [30, 91, 'out']])(i);
+    const radius = 14;
+    pose.marks = [mark('bubble', ...project(pose, x, 40 - radius), {
+      s: radius / 15.25, rot: (x - 91) * 180 / (Math.PI * radius), a: Math.min(1, (i - 2) / 4, (34 - i) / 4),
+    })];
+    return pose;
   }),
 
-  /** Toy Train Kid: chuffs on the spot, three puffs of smoke trailing back over its roof. */
-  toy_train: bake(2.8, (t) => {
-    const chug = pulse(t, 0.3, 0.3) + pulse(t, 0.8, 0.3) + pulse(t, 1.3, 0.3);
-    return {
-      x: 3 * chug,
-      ...stretch(1 - 0.035 * chug),
-      marks: [0.35, 0.85, 1.35].map((t0) => fly('dust', HEAD, t, t0, 0.9, 30, -20, -60, -30, { s0: 0.4, s1: 0.6 })),
+  /** Three chuffs from the short gold chimney, trailing back over the roof. */
+  toy_train: bake(2.8, (t, i) => {
+    const beats = [5, 11, 17];
+    const engine = frame => {
+      const chug = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start) / 2));
+      return { x: -3 * chug, ...stretch(1 - 0.035 * chug) };
     };
+    const pose = engine(i);
+    pose.marks = beats.map(start => cast('dust', project(engine(start), 71.5, 32), i - start, 13, 61, -45,
+      { size: 0.52, grow: 0.57, arc: 11 }));
+    return pose;
   }),
 
   /** Puppet Theatre Kid: takes a bow, low and slow, to two sparks of applause. */
@@ -198,29 +205,35 @@ export const wildHabits = {
     };
   }),
 
-  /** Paper Town Kid: a ripple runs through its paper streets, twice, and one scrap blows free. */
-  paper_town: bake(2.6, (t) => {
-    const wave = shake(t, 0.3, 1.5, 4, 1);
-    return {
-      sx: 1 + 0.035 * wave,
-      sy: 1 - 0.035 * wave,
-      rot: 1.5 * wave,
-      pivotY: MID,
-      marks: [fly('dust', HEAD, t, 0.9, 1.0, 20, -10, 50, -30, { s0: 0.25, s1: 0.1, rot: 300, arc: 10 })],
-    };
+  /** Accordion folds open in a gust and spring shut, losing a folded sheet. */
+  paper_town: bake(2.6, (t, i) => {
+    const fold = frame => ({
+      sx: keys([[1, 1], [7, 0.81], [12, 1.05, 'out'], [18, 0.85], [24, 1.02], [29, 1]])(frame),
+      sy: keys([[1, 1], [7, 1.04], [12, 0.91], [18, 1.04], [25, 1]])(frame),
+    });
+    const pose = fold(i);
+    pose.marks = [
+      cast('steam', [undefined, -15, 53], i - 3, 7, 53, -24, { angle: 72, size: 0.95 }),
+      cast('paper', project(fold(12), 162, 52), i - 12, 16, 91, -37, { size: 0.66, grow: 0.12, arc: 29, spin: 275 }),
+    ];
+    return pose;
   }),
 
-  /** Treasure Chest Kid: something inside wants out: it bumps, hops, and gold glints from under the lid. */
-  treasure_chest: bake(2.6, (t) => ({
-    y: hop(t, 0.9, 0.4, 6),
-    x: t > 0.3 && t < 0.8 ? 1.8 * flutter(t) : 0,
-    ...stretch(keys([[0, 1], [0.8, 1], [0.9, 0.92, 'out'], [1.1, 1.03, 'out'], [1.32, 0.94, 'in'], [1.6, 1, 'out']])(t)),
-    marks: [
-      fly('spark', HEAD, t, 1.0, 0.6, -30, 0, -16, -26, { s0: 0.35, s1: 0.5 }),
-      fly('spark', HEAD, t, 1.1, 0.6, 0, -6, 0, -30, { s0: 0.4, s1: 0.5 }),
-      fly('spark', HEAD, t, 1.2, 0.6, 30, 0, 16, -26, { s0: 0.35, s1: 0.5 }),
-    ],
-  })),
+  /** A heavy double knock from within. Light leaks at alternate ends of the lid. */
+  treasure_chest: bake(2.6, (t, i) => {
+    const knock = keys([[0, 0], [5, -0.35], [7, 0.8, 'out'], [10, -0.2], [13, 0], [16, -0.5], [18, 1, 'out'], [21, -0.35], [26, 0]])(i);
+    const pose = {
+      sy: 1 + 0.055 * knock, sx: 1 - 0.036 * knock, y: 1.5 * knock,
+      face: i === 8 || i === 19 ? 'blink' : 'inherit',
+    };
+    pose.marks = [7, 18].map((start, n) => {
+      const k = span(i, start, 7);
+      const side = n ? 1 : -1;
+      return k >= 0 && mark('spark', ...project(pose, 128 + side * (96 + 20 * k), 107 - 5 * k),
+        { s: (n ? 0.8 : 0.64) * (1 - 0.4 * k), a: 1 - k * k, rot: 35 * k });
+    });
+    return pose;
+  }),
 
   // === Rares =====================================================================================
 
@@ -243,10 +256,15 @@ export const wildHabits = {
     };
   }),
 
-  /** Spool Kid: rolls a full turn one way, as if paying out thread, and winds itself back. */
-  spool: bake(3, (t) => {
-    const roll = keys([[0, 0], [1.2, 1, 'inOut'], [1.5, 1], [2.7, 0, 'inOut']])(t);
-    return { rot: 3 * Math.sin(roll * Math.PI * 2), x: 3 * roll * (1 - roll) * 4 * 0.5, pivotY: MID, ...stretch(1 + 0.02 * Math.sin(roll * Math.PI)) };
+  /** A pull on the loose end draws the spool left. It winds tight and snaps upright. */
+  spool: bake(3, (t, i) => {
+    const pull = keys([[0, 0], [4, -0.12], [15, 1, 'out'], [20, 1], [24, -0.24, 'out'], [28, 0.1], [32, 0]])(i);
+    const taut = Math.max(0, pull);
+    return {
+      x: -13 * pull, rot: -6.5 * pull, pivotY: 28, y: -5.2 * taut,
+      sx: 1 - 0.18 * taut, sy: 1 - 0.055 * taut + 0.02 * taut * sin(t * 3),
+      face: i === 23 ? 'blink' : 'inherit',
+    };
   }),
 
   /** Paper Fan Kid: snaps shut and open three times, sending a breeze off to one side. */
@@ -293,26 +311,29 @@ export const wildHabits = {
     };
   }),
 
-  /** Ring Planet Kid: tips its ring one way and the other while a small moon goes once round it. */
-  ring_planet: bake(3.2, (t) => {
-    const k = span(t, 0.4, 2.4);
-    const a = k < 0 ? 0 : k * Math.PI * 2;
-    return {
-      rot: keys([[0, 0], [0.8, -8, 'inOut'], [2.0, 8, 'inOut'], [2.9, 0, 'inOut']])(t),
-      pivotY: MID,
-      marks: [k < 0 ? null : mark('star', TORSO, 104 * Math.cos(a), -20 + 26 * Math.sin(a), { s: 0.34, a: k > 0.9 ? (1 - k) / 0.1 : Math.min(1, k * 8), behind: Math.sin(a) < 0, rot: 360 * k })],
-    };
+  /** The moon skims the lower rim in front, then rises clear of the far horizon. */
+  ring_planet: bake(3.2, (t, i) => {
+    const k = span(i, 3, 32);
+    const pose = { rot: keys([[0, 0], [9, -8], [24, 8], [35, 0]])(i), pivotY: MID };
+    const y = sin(k);
+    const x = 128 + 126 * sin(k + 0.25);
+    pose.marks = [k >= 0 && mark('star', ...project(pose, x, 125 + (y < 0 ? 96 : 76) * y), {
+      behind: y < 0, s: 0.68 + 0.1 * y, rot: 270 * k, a: Math.min(1, k * 10, (1 - k) * 10),
+    })];
+    return pose;
   }),
 
-  /** Wind-Up Key Kid: winds itself up, click by click, and lets go in one unwinding whirr. */
-  wind_up_key: bake(3, (t) => {
-    const clicks = Math.min(5, Math.floor(clamp01(span(t, 0.3, 1.5)) * 6));
-    const wound = t < 0.3 ? 0 : t < 1.8 ? clicks * 1.6 : 8 * (1 - clamp01((t - 1.8) / 0.5)) * Math.cos((t - 1.8) * 26);
-    return {
-      rot: wound,
-      pivotY: MID,
-      ...stretch(1 - (t < 1.8 ? clicks * 0.008 : 0) + (t > 1.8 && t < 2.3 ? 0.03 * Math.sin(clamp01((t - 1.8) / 0.5) * Math.PI) : 0)),
-      marks: [0, 1, 2, 3, 4].map((i) => fly('tick', HEAD, t, 0.3 + (i * 1.5) / 6, 0.2, 30, -12, 12, -10, { s0: 0.55, rot: -40 })),
+  /** Each tooth clicks on the very frame that advances it. */
+  wind_up_key: bake(3, (t, i) => {
+    const teeth = [7, 10, 13, 16, 19];
+    const clicks = teeth.filter(start => i >= start).length;
+    const release = clamp01((i - 22) / 7);
+    const pose = {
+      rot: clicks * 1.6 * (1 - release) * Math.cos(release * 12), pivotY: MID,
+      ...stretch(1 - 0.008 * clicks * (1 - release) + 0.03 * sin(release / 2)),
     };
+    pose.marks = teeth.map(start => cast('tick', project(pose, 205, 37), i - start, 2, 8, -8,
+      { size: 0.75, angle: -52 }));
+    return pose;
   }),
 };
