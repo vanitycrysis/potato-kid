@@ -4903,38 +4903,10 @@
           "asset": "kid_bouquet_front_flowers",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
-          "sourcePivot": [
-            202,
-            168
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              0.88,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_bouquet_front_wrap",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
@@ -4942,15 +4914,15 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.92,
+              0.82
             ],
             "squat": [
               1.08,
-              0.9
+              1
             ],
             "bean": [
-              1,
+              0.98,
               1
             ]
           }
@@ -5239,52 +5211,24 @@
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            55
+            70
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.74
             ],
             "tall": [
               0.92,
-              0.84
+              0.61
             ],
             "squat": [
               1.08,
-              0.94
+              0.8
             ],
             "bean": [
               1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_pretzel_front_ribbon",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
+              0.75
             ]
           }
         }
@@ -5843,9 +5787,9 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_festival_front_bunting",
+          "asset": "kid_festival_back_pennants",
           "status": "final",
-          "layer": "front",
+          "layer": "back",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
@@ -5858,14 +5802,14 @@
             ],
             "tall": [
               0.92,
-              0.84
+              0.9
             ],
             "squat": [
-              1.08,
-              0.94
+              1.07,
+              0.97
             ],
             "bean": [
-              1,
+              0.89,
               1
             ]
           }
@@ -5874,10 +5818,10 @@
           "asset": "kid_festival_front_drum",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
+          "attachTo": "torso",
           "sourcePivot": [
-            202,
-            168
+            128,
+            166
           ],
           "fitByBody": {
             "round": [
@@ -5885,16 +5829,16 @@
               1
             ],
             "tall": [
-              1,
-              1
+              0.92,
+              1.08
             ],
             "squat": [
-              0.88,
-              0.94
+              1.08,
+              0.77
             ],
             "bean": [
               1,
-              1
+              0.94
             ]
           }
         }
@@ -5971,52 +5915,52 @@
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            55
+            48
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.96
             ],
             "tall": [
-              0.92,
-              0.84
+              0.91,
+              0.99
             ],
             "squat": [
-              1.08,
-              0.94
+              1.04,
+              0.93
             ],
             "bean": [
-              1,
-              1
+              0.82,
+              0.96
             ]
           }
         },
         {
-          "asset": "kid_botanical_garden_front_tray",
+          "asset": "kid_botanical_garden_front_planter",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
+          "attachTo": "torso",
           "sourcePivot": [
-            202,
-            168
+            128,
+            166
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              1.05
             ],
             "tall": [
-              1,
-              1
+              0.93,
+              1.16
             ],
             "squat": [
-              0.88,
-              0.94
+              1.08,
+              0.75
             ],
             "bean": [
-              1,
-              1
+              1.02,
+              0.96
             ]
           }
         }
@@ -6331,13 +6275,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_rescue_station_back_stretcher",
+          "asset": "kid_rescue_station_back_posts",
           "status": "final",
           "layer": "back",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
@@ -6345,27 +6289,27 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.91,
+              1.05
             ],
             "squat": [
-              1.08,
-              0.9
+              1.07,
+              0.92
             ],
             "bean": [
-              1,
+              0.91,
               1
             ]
           }
         },
         {
-          "asset": "kid_rescue_station_front_torch",
+          "asset": "kid_rescue_station_back_base",
           "status": "final",
-          "layer": "front",
-          "attachTo": "hand_right",
+          "layer": "back",
+          "attachTo": "ground",
           "sourcePivot": [
-            202,
-            168
+            128,
+            224
           ],
           "fitByBody": {
             "round": [
@@ -6373,12 +6317,68 @@
               1
             ],
             "tall": [
+              0.92,
+              1.08
+            ],
+            "squat": [
+              1.07,
+              0.8
+            ],
+            "bean": [
+              1.04,
+              0.94
+            ]
+          }
+        },
+        {
+          "asset": "kid_rescue_station_front_roof",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
               1,
               1
             ],
+            "tall": [
+              0.91,
+              0.88
+            ],
             "squat": [
+              1.07,
+              1
+            ],
+            "bean": [
+              0.91,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_rescue_station_front_ring",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
               0.88,
-              0.94
+              0.88
+            ],
+            "squat": [
+              1.03,
+              1.03
             ],
             "bean": [
               1,

@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>bouquet costume: flowers</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M183 75 Q205 87 211 112 L209 175 M216 90 L216 140 M205 52 L211 112" fill="none" stroke="#a5b58a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M178 66 C165 58 159 74 171 78 C164 92 180 97 184 84 C195 96 208 84 195 77 C209 71 197 54 188 65 C186 52 174 54 178 66 Z" fill="#cf9caa" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="183" cy="75" r="4" fill="#d8b576" stroke="#1a1a1a" stroke-width="3"/><path d="M200 43 C187 35 181 51 193 55 C186 69 202 74 206 61 C217 73 230 61 217 54 C231 48 219 31 210 42 C208 29 196 31 200 43 Z" fill="#cf9caa" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="205" cy="52" r="4" fill="#d8b576" stroke="#1a1a1a" stroke-width="3"/><path d="M211 81 C198 73 192 89 204 93 C197 107 213 112 217 99 C228 111 241 99 228 92 C242 86 230 69 221 80 C219 67 207 69 211 81 Z" fill="#cf9caa" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="216" cy="90" r="4" fill="#d8b576" stroke="#1a1a1a" stroke-width="3"/><path d="M189 143 L225 137 L211 177 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M200 157 L218 153" fill="none" stroke="#d79a8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Bouquet Kid - a posy in a paper cone</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#a5b58a" stroke-width="6" d="M110 58 Q128 16 167 26 Q150 58 110 58 Z"/>
+    <path d="M183 64 L216 69 M180 70 L210 81" stroke-width="6"/>
+    <path fill="#ece6f1" stroke-width="6" d="M86 73 L129 38 L199 59 L194 80 L87 84 Z"/>
+    <path fill="#a5b58a" stroke-width="5" d="M107 67 Q81 101 57 77 Q75 52 107 67 Z"/>
+    <path fill="#d79a8c" stroke-width="6" d="M88 32 C84 15 104 11 110 26 C125 14 139 32 125 42 C137 56 117 68 107 55 C97 70 79 58 87 46 C68 43 71 23 88 32 Z"/>
+    <circle cx="103" cy="39" r="7" fill="#efd6a0" stroke-width="4.5"/>
+    <path fill="#efd6a0" stroke-width="6" d="M47 48 C44 31 65 27 70 43 C85 34 97 52 82 62 C93 76 74 88 65 74 C55 88 37 77 45 64 C28 63 30 43 47 48 Z"/>
+    <circle cx="60" cy="57" r="7" fill="#d79a8c" stroke-width="4.5"/>
+    <path fill="#bd655b" stroke-width="6" d="M106 61 C105 46 124 41 129 56 C144 46 155 63 141 71 C152 83 133 94 125 82 C114 95 99 85 105 74 C89 71 92 55 106 61 Z"/>
+    <circle cx="120" cy="68" r="6.5" fill="#efd6a0" stroke-width="4.5"/>
+    <path d="M150 45 Q156 66 183 80" stroke-width="5"/>
+  </g>
 </svg>

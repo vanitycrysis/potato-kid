@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>botanical_garden costume: trellis</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-3. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <g transform="translate(2 0)"><path d="M29 137 L29 26 L101 26 L101 137 L90 137 L90 38 L40 38 L40 137 Z" fill="#d8b576" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M41 65 L89 65 M41 97 L89 97 M65 39 L65 125" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M34 83 C14 77 18 54 34 60 Q49 65 34 83 Z M94 44 Q81 21 109 24 Q121 39 94 44 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <title>Botanical Garden Kid - potted garden arch</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d8b576" stroke-width="6" d="M39 170 L31 144 L31 93 C31 37 78 20 128 20 C180 20 225 37 225 93 L225 144 L217 170 H211 V93 C211 50 172 34 128 34 C85 34 45 50 45 93 V170 Z"/>
+    <path d="M38 163 Q20 137 37 97 C18 69 49 38 76 39 Q92 41 109 25" stroke-width="6"/>
+    <path fill="#a5b58a" stroke-width="6" d="M43 115 Q12 107 25 78 Q56 89 43 115 Z M39 77 Q10 61 33 31 Q58 57 39 77 Z M79 43 Q67 13 113 16 Q105 48 79 43 Z"/>
+    <path fill="#d79a8c" stroke-width="6" d="M51 38 C48 19 69 17 74 32 C90 21 103 43 86 51 C98 65 78 77 68 64 C57 78 39 65 49 53 C30 49 36 30 51 38 Z"/>
+    <circle cx="65" cy="47" r="7" fill="#efd6a0" stroke-width="5"/>
+    <path d="M218 163 C195 136 233 96 209 67 Q184 41 162 32" stroke-width="6"/>
+    <path fill="#a5b58a" stroke-width="6" d="M217 118 Q205 89 232 71 Q244 103 217 118 Z M204 64 Q189 32 152 51 Q173 78 204 64 Z M176 33 Q156 8 128 21 Q139 48 176 33 Z"/>
+  </g>
 </svg>

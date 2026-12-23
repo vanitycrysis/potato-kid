@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>festival costume: drum</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-3. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M204 177 L229 177 L229 202 Q215 209 204 202 Z" fill="#d79a8c" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M204 178 Q215 185 229 178 M208 202 L225 202" fill="none" stroke="#fff1d5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M207 183 L217 199 L225 185" fill="none" stroke="#fff1d5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Festival Kid - parade drum</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bd655b" d="M48 164 Q47 181 51 203 C70 221 186 221 205 203 Q209 181 208 164 Z"/>
+    <path fill="#efd6a0" stroke-width="5" d="M52 168 L74 212 L101 176 L128 216 L155 176 L182 212 L204 168 Z"/>
+    <path fill="#fff1d5" d="M48 164 C46 146 207 145 208 164 C209 183 47 184 48 164 Z"/>
+  </g>
 </svg>

@@ -1648,21 +1648,21 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Landscape slate with scalloped erase tab at top and thick side handles.",
+      "concept": "Drawing slate with a docked pencil and a broad eraser on its bottom rail.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildmagicslate_stand",
           "boundsPx": [
-            16,
-            30,
-            239,
+            18,
+            28,
+            237,
             207
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        121
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
@@ -1695,23 +1695,23 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "One enormous marble rides an open S chute wrapping a solid central toy body.",
+      "concept": "A marble feeder, a continuous S-shaped chute and a catch cup around a cream toy body.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildmarblerun_stand",
           "boundsPx": [
             18,
-            18,
-            232,
+            16,
+            229,
             219
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        116,
+        105
       ],
-      "faceScale": 1,
+      "faceScale": 0.9,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
         18,
