@@ -55,6 +55,16 @@ describe('which clip a kid shows (scheduler.priority)', () => {
     expect(p.advance(walk, false, FRAME).name).toBe('drop');
   });
 
+  it('the dangle begins from its first frame when the pick-up ends (Codex art review, PR #128)', () => {
+    const p = new ClipPicker(rig);
+    p.pickUp();
+    let pick = p.advance(walk, true, FRAME);
+    while (pick.name === 'pick_up') pick = p.advance(walk, true, FRAME);
+    expect(pick.name).toBe('held');
+    expect(pick.time).toBeCloseTo(0, 6);
+    expect(p.advance(walk, true, FRAME).time).toBeCloseTo(FRAME, 6);
+  });
+
   it('a drop shows from its first entry even while the sim still reports held (Codex review, PR #24)', () => {
     const p = new ClipPicker(rig);
     p.pickUp();

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Potato Kid bloom</title>
+  <desc>Original Potato Kid vector art by ChatGPT (D-100). Status: review. Revision: motion-1.</desc>
+  <g stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M121 117 C122 104 137 105 136 118 C148 111 155 127 142 131 C153 141 139 152 130 141 C122 154 108 143 116 133 C100 131 106 114 121 117 Z" fill="#d79a8c"/>
+    <circle cx="129" cy="128" r="5" fill="#efd6a0" stroke-width="4"/>
+  </g>
+</svg>
