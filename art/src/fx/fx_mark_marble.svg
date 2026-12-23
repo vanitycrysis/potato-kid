@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Marble Run Kid - rolling marble</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="#96bbc0" stroke="#1a1a1a" stroke-linecap="round">
+    <circle cx="128" cy="128" r="15" stroke-width="5.5"/>
+    <path d="M120 125 Q122 120 127 120" fill="none" stroke-width="3.5"/>
+  </g>
+</svg>

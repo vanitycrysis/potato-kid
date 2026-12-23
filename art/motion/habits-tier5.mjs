@@ -28,8 +28,9 @@ export const tier5 = {
     const pose = play(i);
     pose.marks = beats.map((start, n) => {
       const side = n % 2 ? 1 : -1;
-      const [anchor, x, y] = onPart(play(start), drum, 128 + 72 * side, 164);
-      return cast('note', [anchor, x + 5, y - 10], i - start, 10, 49 * side, -66,
+      // Leave room for the squat body's arm and the full width of the note.
+      const [anchor, , y] = onPart(play(start), drum, 128 + 80 * side, 164);
+      return cast('note', [anchor, 124 * side, y - 10], i - start, 10, 7 * side, -72,
         { size: 0.77, grow: 0.28, spin: 23 * side });
     });
     return pose;

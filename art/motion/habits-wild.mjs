@@ -163,26 +163,29 @@ export const wildHabits = {
     return pose;
   }),
 
-  /** Feed one marble through the two bends, then dip as it lands in the cup. */
+  /** One marble waits in the tray while the other rolls and hops into the cup. */
   marble_run: bake(3, (t, i) => {
     const lean = keys([[0, 0], [4, -1.5], [11, 3], [20, -3], [28, 2], [34, 0]])(i);
-    const catchBall = keys([[27, 0], [29, 1, 'in'], [32, -0.35, 'out'], [35, 0]])(i);
+    const catchBall = keys([[30, 0], [32, 1, 'in'], [34, -0.35, 'out'], [35, 0]])(i);
     const pose = {
       rot: lean, pivotY: MID, y: -Math.abs(lean),
-      sy: 1 - 0.05 * catchBall, face: i === 29 ? 'blink' : 'inherit',
+      sy: 1 - 0.05 * catchBall, face: i === 32 ? 'blink' : 'inherit',
     };
-    // Centres along the chute, one per frame from release to the cup lip.
+    // Centres along the chute, then a short arc off the upturned end.
     const route = [
       [80, 61], [87, 62], [96, 63], [108, 65], [122, 67], [138, 69], [157, 71],
       [178, 74], [196, 80], [208, 93], [212, 109], [207, 125], [196, 137],
-      [178, 143], [158, 146], [137, 150], [115, 153], [92, 157], [68, 161],
-      [46, 167], [35, 180], [43, 193], [61, 198], [85, 199], [111, 200],
-      [138, 201], [154, 201],
+      [178, 146], [158, 149], [137, 152], [115, 154], [92, 157], [68, 161],
+      [46, 167], [35, 180], [43, 193], [61, 198], [85, 199], [111, 199],
+      [133, 197], [151, 190], [165, 182], [177, 179], [186, 182], [190, 191],
+      [190, 196], [190, 201],
     ];
     const point = route[i - 3];
     if (point) {
-      const size = Math.min(1, (i - 2) / 3, (30 - i) / 2);
-      pose.marks = [mark('bubble', ...project(pose, ...point), { s: 0.72 * size, rot: i * 58 })];
+      const size = Math.min(1, (i - 2) / 3, (35 - i) / 3);
+      // Let the highlight reverse direction with each switchback.
+      const roll = (point[0] - route[0][0]) * 180 / (15 * Math.PI);
+      pose.marks = [mark('marble', ...project(pose, ...point), { s: size, rot: roll + lean })];
     }
     return pose;
   }),

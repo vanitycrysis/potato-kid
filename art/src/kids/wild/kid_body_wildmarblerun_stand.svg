@@ -3,11 +3,11 @@
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
     <path fill="#fff1d5" d="M53 62 L175 77 Q204 85 205 110 L192 131 Q185 139 171 143 L63 162 Q47 175 47 154 L47 83 Q47 65 53 62 Z"/>
-    <path stroke-width="32" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 L179 202"/>
-    <path stroke-width="20" stroke="#d8b576" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 L179 202"/>
+    <path stroke-width="32" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 C112 201 130 203 155 188"/>
+    <path stroke-width="20" stroke="#d8b576" d="M48 57 L179 74 C222 80 226 137 178 143 L63 162 C26 168 25 197 61 198 C112 201 130 203 155 188"/>
     <circle cx="56" cy="42" r="22" fill="#96bbc0"/>
     <path d="M44 38 Q47 31 54 30" stroke-width="5"/>
     <path fill="#bd655b" stroke-width="6" d="M24 48 Q46 56 85 54 L75 75 L40 71 Z"/>
-    <path fill="#bd655b" stroke-width="6" d="M150 170 Q186 175 224 172 Q219 216 187 216 Q154 216 150 170 Z"/>
+    <path fill="#bd655b" stroke-width="6" d="M148 173 Q186 184 224 177 Q219 216 187 216 Q156 216 148 173 Z"/>
   </g>
 </svg>

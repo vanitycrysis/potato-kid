@@ -5211,24 +5211,24 @@
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            55
+            70
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.74
             ],
             "tall": [
               0.92,
-              0.82
+              0.61
             ],
             "squat": [
               1.08,
-              0.94
+              0.8
             ],
             "bean": [
               1,
-              1
+              0.75
             ]
           }
         }
@@ -6290,15 +6290,43 @@
             ],
             "tall": [
               0.91,
-              0.88
+              1.05
             ],
             "squat": [
               1.07,
-              1
+              0.92
             ],
             "bean": [
               0.91,
               1
+            ]
+          }
+        },
+        {
+          "asset": "kid_rescue_station_back_base",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.92,
+              1.08
+            ],
+            "squat": [
+              1.07,
+              0.8
+            ],
+            "bean": [
+              1.04,
+              0.94
             ]
           }
         },

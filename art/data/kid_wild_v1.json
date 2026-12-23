@@ -1709,7 +1709,7 @@
       },
       "faceAnchorPx": [
         116,
-        108
+        105
       ],
       "faceScale": 0.9,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",

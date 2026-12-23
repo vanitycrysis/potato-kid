@@ -4,7 +4,7 @@
   "checkedWild": ["star", "marble_run", "magic_slate"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
-    "rescue_station": [["kid_rescue_station_back_posts", "kid_rescue_station_front_roof"], ["kid_rescue_station_front_roof", "kid_rescue_station_front_ring"]],
+    "rescue_station": [["kid_rescue_station_back_posts", "kid_rescue_station_front_roof"], ["kid_rescue_station_back_posts", "kid_rescue_station_back_base"], ["kid_rescue_station_front_roof", "kid_rescue_station_front_ring"]],
     "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],
     "botanical_garden": [["kid_botanical_garden_back_trellis", "kid_botanical_garden_front_planter"]],
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]

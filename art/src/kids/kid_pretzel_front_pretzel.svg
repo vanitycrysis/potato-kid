@@ -2,10 +2,12 @@
   <title>Pretzel Kid - folded dough</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <g fill="#d8b576" stroke-width="6">
-      <path d="M124 56 C110 44 99 34 85 34 C63 34 62 56 83 67 C105 80 151 81 173 67 C194 54 192 34 170 34 C147 34 123 68 95 81 C83 87 75 72 87 66 C113 54 134 17 170 17 C216 17 219 60 183 81 C154 99 100 98 72 82 C34 62 40 17 86 17 C106 17 121 29 136 41"/>
-      <path d="M136 41 C148 51 159 61 169 66 C182 72 176 87 163 83 C149 78 135 66 124 56"/>
-      <path d="M170 17 C134 17 113 54 87 66 C75 72 83 87 95 81 C123 68 147 34 170 34"/>
+    <!-- The crown fills the small opening below the twist. Both loops stay open. -->
+    <path fill="#fff1d5" stroke="none" d="M128 49 L167 88 L91 88 Z"/>
+    <g fill="#d8b576" stroke-width="7">
+      <path d="M124 56 C110 44 99 34 85 34 C63 34 62 56 83 67 C105 87 151 88 173 67 C194 54 192 34 170 34 C147 34 123 73 95 86 C83 92 75 75 87 68 C113 54 134 17 170 17 C216 17 219 60 183 84 C154 110 100 109 72 85 C34 62 40 17 86 17 C106 17 121 29 136 41"/>
+      <path d="M136 41 C148 51 159 63 169 68 C182 75 176 92 163 88 C149 83 135 66 124 56"/>
+      <path d="M170 17 C134 17 113 54 87 68 C75 75 83 92 95 86 C123 73 147 34 170 34"/>
     </g>
   </g>
 </svg>
