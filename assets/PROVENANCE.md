@@ -422,3 +422,5 @@ After Claude's first review, ChatGPT/Codex raised and reshaped the pretzel, move
 ## ART-AUDIT and COSTUME-READ, batch 2 (2026-12-23)
 
 ChatGPT/Codex drew 21 original SVG costume parts and authored the habits for Moon Garden, Windmill, Soup, Kiln, Patisserie, Harbor, Observatory and Kite under D-107 and D-109. Windmill's four sails and hub rotate together on a fixed tower. The drawings use the owner's 22 WebP sketches and approved Potato Kid art as style references. The shared bodies, faces and motion marks are unchanged. No external art or audio was added. The existing motion build and Chromium export scripts generate the frame data, sidecars and trimmed PNGs. Claude's review is pending.
+
+After Claude's first review, ChatGPT/Codex redrew Windmill as the mill itself. Two pairs of canvas sails turn around a fixed hub above the tower door. Soup gained a round ladle and lost the steam mark in its habit. Kiln gained a wider hearth with a plain clay pot and two separate flames. All revised drawings are original hand-authored SVGs. ChatGPT/Codex also updated the costume references in the personality text for both batches.

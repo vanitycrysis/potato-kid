@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Windmill Kid - canvas sails on one axle</title>
+  <title>Windmill Kid - descending pair of sails</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <g fill="#fff1d5" stroke-width="5.5">
-      <path d="M126 47 L109 20 L94 32 L121 49 Z"/>
-      <path d="M132 49 L159 32 L147 17 L130 44 Z"/>
-      <path d="M130 55 L147 82 L162 70 L135 53 Z"/>
-      <path d="M124 53 L97 70 L109 85 L126 58 Z"/>
+    <g transform="translate(128 56) rotate(22)" stroke-width="6.5">
+      <path d="M-64 0 H64"/>
+      <path fill="#fff1d5" d="M23 -9 L66 -13 Q70 -13 70 -9 L70 10 Q70 13 66 13 L23 9 Z M-23 9 L-66 13 Q-70 13 -70 9 L-70 -10 Q-70 -13 -66 -13 L-23 -9 Z"/>
+      <path stroke-width="4.5" d="M49 -11 V11 M-49 -11 V11"/>
     </g>
-    <circle cx="128" cy="51" r="8.5" fill="#d19871" stroke-width="5"/>
   </g>
 </svg>

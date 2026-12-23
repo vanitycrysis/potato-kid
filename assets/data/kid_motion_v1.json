@@ -36917,13 +36917,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -1.7,
-                0.1
+                -3,
+                0.2
               ],
               "rotationDeg": 2.6,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -36934,13 +36934,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -3.1,
-                0.6
+                -5.5,
+                0.9
               ],
               "rotationDeg": 4.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -36951,13 +36951,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -3.9,
-                1.2
+                -6.8,
+                1.9
               ],
               "rotationDeg": 5.8,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -36968,13 +36968,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -3.9,
-                1.8
+                -6.8,
+                3.1
               ],
               "rotationDeg": 5.8,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -36985,13 +36985,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -3.1,
-                2.4
+                -5.5,
+                4.1
               ],
               "rotationDeg": 4.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37002,13 +37002,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                -1.7,
-                2.9
+                -3,
+                4.8
               ],
               "rotationDeg": 2.6,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37020,7 +37020,7 @@
             "kid_soup_front_ladle": {
               "offsetPx": [
                 0,
-                3
+                5
               ]
             }
           }
@@ -37031,13 +37031,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                1.7,
-                2.9
+                3,
+                4.8
               ],
               "rotationDeg": -2.6,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37048,13 +37048,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.1,
-                2.4
+                5.5,
+                4.1
               ],
               "rotationDeg": -4.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37065,13 +37065,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.9,
-                1.8
+                6.8,
+                3.1
               ],
               "rotationDeg": -5.8,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37082,13 +37082,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.9,
-                1.2
+                6.8,
+                1.9
               ],
               "rotationDeg": -5.8,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37099,13 +37099,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.1,
-                0.6
+                5.5,
+                0.9
               ],
               "rotationDeg": -4.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37116,13 +37116,13 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                1.7,
-                0.1
+                3,
+                0.2
               ],
               "rotationDeg": -2.6,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
           }
@@ -37143,28 +37143,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                1.4,
-                -3.2
+                1.1,
+                -1.4
               ],
               "rotationDeg": 0.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -119.5,
-                -24.8
-              ],
-              "scale": 0.643,
-              "opacity": 0.444,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37178,27 +37166,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                2.6,
-                -5.8
+                1.9,
+                -2.6
               ],
               "rotationDeg": 1.3,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -120.2,
-                -28.3
-              ],
-              "scale": 0.673,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37212,27 +37189,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.4,
-                -7.6
+                2.5,
+                -3.4
               ],
               "rotationDeg": 1.7,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -120.9,
-                -31.8
-              ],
-              "scale": 0.702,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37246,27 +37212,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.8,
-                -8.6
+                2.9,
+                -3.8
               ],
               "rotationDeg": 1.9,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -121.5,
-                -35.3
-              ],
-              "scale": 0.731,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37280,27 +37235,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                4,
-                -9
+                3,
+                -4
               ],
               "rotationDeg": 2,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -122.2,
-                -38.8
-              ],
-              "scale": 0.76,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37314,27 +37258,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                4,
-                -9
+                3,
+                -4
               ],
               "rotationDeg": 2,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -122.9,
-                -42.3
-              ],
-              "scale": 0.789,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37348,27 +37281,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                4,
-                -9
+                3,
+                -4
               ],
               "rotationDeg": 2,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -123.5,
-                -45.8
-              ],
-              "scale": 0.818,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37382,27 +37304,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                4,
-                -9
+                3,
+                -4
               ],
               "rotationDeg": 2,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -124.2,
-                -49.3
-              ],
-              "scale": 0.847,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37416,28 +37327,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                3.7,
-                -8.3
+                2.8,
+                -3.7
               ],
               "rotationDeg": 1.8,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -124.9,
-                -52.8
-              ],
-              "scale": 0.877,
-              "opacity": 0.762,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37451,28 +37350,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                2.7,
-                -6.1
+                2,
+                -2.7
               ],
               "rotationDeg": 1.4,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -125.5,
-                -56.3
-              ],
-              "scale": 0.906,
-              "opacity": 0.524,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37486,28 +37373,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                1.3,
-                -2.9
+                1,
+                -1.3
               ],
               "rotationDeg": 0.6,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -126.2,
-                -59.8
-              ],
-              "scale": 0.935,
-              "opacity": 0.286,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -37521,28 +37396,16 @@
           "componentTransforms": {
             "kid_soup_front_ladle": {
               "offsetPx": [
-                0.3,
-                -0.7
+                0.2,
+                -0.3
               ],
               "rotationDeg": 0.2,
               "pivotPx": [
-                177,
-                165
+                167,
+                158
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                -126.9,
-                -63.3
-              ],
-              "scale": 0.964,
-              "opacity": 0.048,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -42880,13 +42743,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -0.1,
-                0
-              ],
               "scale": [
                 1,
-                0.988
+                0.982
               ],
               "pivotPx": [
                 128,
@@ -42906,13 +42765,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -0.3,
-                0
-              ],
               "scale": [
                 1,
-                0.954
+                0.928
               ],
               "pivotPx": [
                 128,
@@ -42934,7 +42789,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                0.901
+                0.847
               ],
               "pivotPx": [
                 128,
@@ -42954,13 +42809,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.8,
-                0
-              ],
               "scale": [
                 1,
-                0.867
+                0.793
               ],
               "pivotPx": [
                 128,
@@ -42980,13 +42831,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.9,
-                0
-              ],
               "scale": [
                 1,
-                0.855
+                0.775
               ],
               "pivotPx": [
                 128,
@@ -43008,7 +42855,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                0.89
+                0.829
               ],
               "pivotPx": [
                 128,
@@ -43030,7 +42877,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                0.994
+                0.991
               ],
               "pivotPx": [
                 128,
@@ -43050,13 +42897,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.9,
-                0
-              ],
               "scale": [
                 1,
-                1.151
+                1.234
               ],
               "pivotPx": [
                 128,
@@ -43091,7 +42934,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.255
+                1.396
               ],
               "pivotPx": [
                 128,
@@ -43124,13 +42967,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -1.7,
-                0
-              ],
               "scale": [
                 1,
-                1.29
+                1.45
               ],
               "pivotPx": [
                 128,
@@ -43162,13 +43001,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -1.7,
-                0
-              ],
               "scale": [
                 1,
-                1.278
+                1.431
               ],
               "pivotPx": [
                 128,
@@ -43202,7 +43037,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.242
+                1.375
               ],
               "pivotPx": [
                 128,
@@ -43234,13 +43069,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                1.1,
-                0
-              ],
               "scale": [
                 1,
-                1.187
+                1.291
               ],
               "pivotPx": [
                 128,
@@ -43272,13 +43103,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.9,
-                0
-              ],
               "scale": [
                 1,
-                1.151
+                1.235
               ],
               "pivotPx": [
                 128,
@@ -43313,7 +43140,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.139
+                1.216
               ],
               "pivotPx": [
                 128,
@@ -43346,13 +43173,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -0.9,
-                0
-              ],
               "scale": [
                 1,
-                1.152
+                1.235
               ],
               "pivotPx": [
                 128,
@@ -43396,13 +43219,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -1.1,
-                0
-              ],
               "scale": [
                 1,
-                1.189
+                1.293
               ],
               "pivotPx": [
                 128,
@@ -43437,7 +43256,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.225
+                1.35
               ],
               "pivotPx": [
                 128,
@@ -43469,13 +43288,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                1.4,
-                0
-              ],
               "scale": [
                 1,
-                1.238
+                1.369
               ],
               "pivotPx": [
                 128,
@@ -43507,13 +43322,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                1.4,
-                0
-              ],
               "scale": [
                 1,
-                1.233
+                1.362
               ],
               "pivotPx": [
                 128,
@@ -43547,7 +43358,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.219
+                1.339
               ],
               "pivotPx": [
                 128,
@@ -43579,13 +43390,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -1.2,
-                0
-              ],
               "scale": [
                 1,
-                1.195
+                1.303
               ],
               "pivotPx": [
                 128,
@@ -43618,13 +43425,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                -1,
-                0
-              ],
               "scale": [
                 1,
-                1.162
+                1.251
               ],
               "pivotPx": [
                 128,
@@ -43659,7 +43462,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.119
+                1.185
               ],
               "pivotPx": [
                 128,
@@ -43692,13 +43495,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.5,
-                0
-              ],
               "scale": [
                 1,
-                1.076
+                1.118
               ],
               "pivotPx": [
                 128,
@@ -43718,13 +43517,9 @@
           },
           "componentTransforms": {
             "kid_kiln_front_fire": {
-              "offsetPx": [
-                0.3,
-                0
-              ],
               "scale": [
                 1,
-                1.043
+                1.066
               ],
               "pivotPx": [
                 128,
@@ -43746,7 +43541,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.019
+                1.03
               ],
               "pivotPx": [
                 128,
@@ -43762,7 +43557,7 @@
             "kid_kiln_front_fire": {
               "scale": [
                 1,
-                1.005
+                1.007
               ],
               "pivotPx": [
                 128,
@@ -56587,119 +56382,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.2,
-              0
-            ],
-            "rotationDeg": -0.1
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": -1,
+              "rotationDeg": -1.4,
+              "scale": [
+                1.025,
+                1.025
+              ],
               "pivotPx": [
                 128,
-                51
+                56
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.7,
-              0
-            ],
-            "rotationDeg": -0.5
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": -4,
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -1.4,
+              "scale": [
+                0.975,
+                0.975
+              ],
               "pivotPx": [
                 128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.3,
-              0
-            ],
-            "rotationDeg": -0.9
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": -7,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.5,
-              0
-            ],
-            "rotationDeg": -1
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": -8,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.3,
-              0
-            ],
-            "rotationDeg": -0.9
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": -6.5,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.8,
-              0
-            ],
-            "rotationDeg": -0.5
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": -2,
-              "pivotPx": [
-                128,
-                51
+                56
               ]
             }
           }
@@ -56709,10 +56412,25 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 5.5,
+              "rotationDeg": -2.6,
+              "scale": [
+                1.049,
+                1.049
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -2.9,
+              "scale": [
+                0.949,
+                0.949
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56720,19 +56438,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.2,
-              0
-            ],
-            "rotationDeg": 0.8
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 16,
+              "rotationDeg": -1.8,
+              "scale": [
+                1.033,
+                1.033
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -1.9,
+              "scale": [
+                0.966,
+                0.966
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56740,19 +56466,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.4,
-              0
-            ],
-            "rotationDeg": 1.6
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 29.5,
+              "rotationDeg": 0.8,
+              "scale": [
+                0.985,
+                0.985
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 0.8,
+              "scale": [
+                1.015,
+                1.015
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56760,19 +56494,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.2,
-              0
-            ],
-            "rotationDeg": 2.2
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 46,
+              "rotationDeg": 5.9,
+              "scale": [
+                0.899,
+                0.899
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 4.9,
+              "scale": [
+                1.091,
+                1.091
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56780,19 +56522,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.7,
-              0
-            ],
-            "rotationDeg": 2.5
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 65.5,
+              "rotationDeg": 15,
+              "scale": [
+                0.776,
+                0.776
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 9.8,
+              "scale": [
+                1.182,
+                1.182
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56800,19 +56550,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.9,
-              0
-            ],
-            "rotationDeg": 2.6
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 88,
+              "rotationDeg": 31.8,
+              "scale": [
+                0.63,
+                0.63
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 15.2,
+              "scale": [
+                1.266,
+                1.266
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56820,19 +56578,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.8,
-              0
-            ],
-            "rotationDeg": 2.6
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 111,
+              "rotationDeg": 59.4,
+              "scale": [
+                0.535,
+                0.535
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 20.6,
+              "scale": [
+                1.309,
+                1.309
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56840,19 +56606,27 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.7,
-              0
-            ],
-            "rotationDeg": 2.5
-          },
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 134,
+              "rotationDeg": 90.5,
+              "scale": [
+                0.566,
+                0.566
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 25.9,
+              "scale": [
+                1.296,
+                1.296
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -56860,199 +56634,167 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.5,
-              0
-            ],
-            "rotationDeg": 2.4
-          },
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": 113.7,
+              "scale": [
+                0.701,
+                0.701
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 31.5,
+              "scale": [
+                1.228,
+                1.228
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": 128.5,
+              "scale": [
+                0.875,
+                0.875
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 38.1,
+              "scale": [
+                1.111,
+                1.111
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": 138.3,
+              "scale": [
+                1.043,
+                1.043
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 46.5,
+              "scale": [
+                0.955,
+                0.955
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": 145.6,
+              "scale": [
+                1.18,
+                1.18
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 58.7,
+              "scale": [
+                0.78,
+                0.78
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": 151.6,
+              "scale": [
+                1.271,
+                1.271
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 77.5,
+              "scale": [
+                0.619,
+                0.619
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
           "componentTransforms": {
             "kid_windmill_front_sails": {
               "rotationDeg": 157,
+              "scale": [
+                1.31,
+                1.31
+              ],
               "pivotPx": [
                 128,
-                51
+                56
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.2,
-              0
-            ],
-            "rotationDeg": 2.2
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 180,
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 105.8,
+              "scale": [
+                0.532,
+                0.532
+              ],
               "pivotPx": [
                 128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.9,
-              0
-            ],
-            "rotationDeg": 1.9
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 203,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -2.4,
-              0
-            ],
-            "rotationDeg": 1.6
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 226,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.9,
-              0
-            ],
-            "rotationDeg": 1.3
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 246.6,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.4,
-              0
-            ],
-            "rotationDeg": 1
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 265.5,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1,
-              0
-            ],
-            "rotationDeg": 0.7
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 282.8,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.6,
-              0
-            ],
-            "rotationDeg": 0.4
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 298.4,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.4,
-              0
-            ],
-            "rotationDeg": 0.2
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 312.4,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.2,
-              0
-            ],
-            "rotationDeg": 0.1
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 324.7,
-              "pivotPx": [
-                128,
-                51
+                56
               ]
             }
           }
@@ -57062,10 +56804,25 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 335.4,
+              "rotationDeg": -197.7,
+              "scale": [
+                1.293,
+                1.293
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 136.6,
+              "scale": [
+                0.573,
+                0.573
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
@@ -57075,169 +56832,25 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 344.4,
+              "rotationDeg": -192,
+              "scale": [
+                1.221,
+                1.221
+              ],
               "pivotPx": [
                 128,
-                51
+                56
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.1,
-              0
-            ],
-            "rotationDeg": -0.1
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 351.8,
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 159.1,
+              "scale": [
+                0.714,
+                0.714
+              ],
               "pivotPx": [
                 128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.4,
-              0
-            ],
-            "rotationDeg": -0.2
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 357.6,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.6,
-              0
-            ],
-            "rotationDeg": -0.4
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 361.7,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.7,
-              0
-            ],
-            "rotationDeg": -0.5
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 364.2,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.7,
-              0
-            ],
-            "rotationDeg": -0.5
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 365,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.5,
-              0
-            ],
-            "rotationDeg": -0.3
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 364.4,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.2,
-              0
-            ],
-            "rotationDeg": -0.2
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 362.5,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.1,
-              0
-            ]
-          },
-          "componentTransforms": {
-            "kid_windmill_front_sails": {
-              "rotationDeg": 360.6,
-              "pivotPx": [
-                128,
-                51
+                56
               ]
             }
           }
@@ -57247,13 +56860,480 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_windmill_front_sails": {
-              "rotationDeg": 360,
+              "rotationDeg": -185.4,
+              "scale": [
+                1.1,
+                1.1
+              ],
               "pivotPx": [
                 128,
-                51
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 173.4,
+              "scale": [
+                0.889,
+                0.889
+              ],
+              "pivotPx": [
+                128,
+                56
               ]
             }
           }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -176.7,
+              "scale": [
+                0.942,
+                0.942
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 183,
+              "scale": [
+                1.055,
+                1.055
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -164.2,
+              "scale": [
+                0.766,
+                0.766
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 190.1,
+              "scale": [
+                1.189,
+                1.189
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -144.6,
+              "scale": [
+                0.609,
+                0.609
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 196,
+              "scale": [
+                1.276,
+                1.276
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -115.7,
+              "scale": [
+                0.531,
+                0.531
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": 201.4,
+              "scale": [
+                1.311,
+                1.311
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -85.3,
+              "scale": [
+                0.581,
+                0.581
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -153.3,
+              "scale": [
+                1.289,
+                1.289
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -63.6,
+              "scale": [
+                0.727,
+                0.727
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -147.6,
+              "scale": [
+                1.213,
+                1.213
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -49.8,
+              "scale": [
+                0.902,
+                0.902
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -140.8,
+              "scale": [
+                1.089,
+                1.089
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -40.4,
+              "scale": [
+                1.066,
+                1.066
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -131.9,
+              "scale": [
+                0.929,
+                0.929
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -33.4,
+              "scale": [
+                1.197,
+                1.197
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -119,
+              "scale": [
+                0.753,
+                0.753
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -27.5,
+              "scale": [
+                1.281,
+                1.281
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -98.7,
+              "scale": [
+                0.599,
+                0.599
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -22.2,
+              "scale": [
+                1.311,
+                1.311
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -69.2,
+              "scale": [
+                0.53,
+                0.53
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -16.9,
+              "scale": [
+                1.285,
+                1.285
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -39.2,
+              "scale": [
+                0.59,
+                0.59
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -11.7,
+              "scale": [
+                1.216,
+                1.216
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -20,
+              "scale": [
+                0.723,
+                0.723
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -7.1,
+              "scale": [
+                1.134,
+                1.134
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -9.6,
+              "scale": [
+                0.845,
+                0.845
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -3.4,
+              "scale": [
+                1.063,
+                1.063
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -3.9,
+              "scale": [
+                0.933,
+                0.933
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_windmill_front_sails": {
+              "rotationDeg": -0.9,
+              "scale": [
+                1.016,
+                1.016
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            },
+            "kid_windmill_front_crossbar": {
+              "rotationDeg": -0.9,
+              "scale": [
+                0.984,
+                0.984
+              ],
+              "pivotPx": [
+                128,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit"
         }
       ]
     },

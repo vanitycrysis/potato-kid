@@ -5313,7 +5313,7 @@
             ],
             "squat": [
               1.09,
-              0.75
+              0.9
             ],
             "bean": [
               1.05,
@@ -6607,12 +6607,12 @@
               1
             ],
             "tall": [
-              0.88,
-              0.88
+              0.84,
+              0.84
             ],
             "squat": [
-              1.05,
-              1.05
+              1.06,
+              1.06
             ],
             "bean": [
               1,
@@ -6639,12 +6639,96 @@
               0.84
             ],
             "squat": [
-              1.05,
-              1.05
+              1.06,
+              1.06
             ],
             "bean": [
               1,
               1
+            ]
+          }
+        },
+        {
+          "asset": "kid_windmill_front_crossbar",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.84,
+              0.84
+            ],
+            "squat": [
+              1.06,
+              1.06
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_windmill_front_hub",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.84,
+              0.84
+            ],
+            "squat": [
+              1.06,
+              1.06
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_windmill_front_door",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.85,
+              1.07
+            ],
+            "squat": [
+              1.1,
+              0.75
+            ],
+            "bean": [
+              0.97,
+              0.9
             ]
           }
         }

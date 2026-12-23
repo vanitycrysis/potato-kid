@@ -10,7 +10,7 @@
     "patisserie": [["kid_patisserie_front_cake", "kid_patisserie_front_cream"], ["kid_patisserie_front_cake", "kid_patisserie_front_berry"]],
     "kiln": [["kid_kiln_front_arch", "kid_kiln_front_fire"], ["kid_kiln_front_arch", "kid_kiln_front_pot"]],
     "soup": [["kid_soup_front_broth", "kid_soup_front_bowl"], ["kid_soup_front_broth", "kid_soup_front_ladle"]],
-    "windmill": [["kid_windmill_front_tower", "kid_windmill_front_sails"]],
+    "windmill": [["kid_windmill_front_tower", "kid_windmill_front_hub"], ["kid_windmill_front_hub", "kid_windmill_front_sails"], ["kid_windmill_front_hub", "kid_windmill_front_crossbar"]],
     "moon_garden": [["kid_moon_garden_front_crescent", "kid_moon_garden_front_flower"]],
     "rescue_station": [["kid_rescue_station_back_posts", "kid_rescue_station_front_roof"], ["kid_rescue_station_back_posts", "kid_rescue_station_back_base"], ["kid_rescue_station_front_roof", "kid_rescue_station_front_ring"]],
     "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],

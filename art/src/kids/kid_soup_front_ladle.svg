@@ -2,7 +2,8 @@
   <title>Soup Kid - immersed ladle</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#809ba9" stroke-width="6" d="M167 175 L219 109 C225 99 240 106 233 118 L180 180 Z"/>
-    <path fill="#d3e4e8" stroke-width="5.5" d="M143 165 Q166 169 189 160 Q188 188 170 190 Q148 191 143 165 Z"/>
+    <path fill="#809ba9" stroke-width="6" d="M177 154 L219 102 C225 93 239 100 232 111 L188 164 Z"/>
+    <path fill="#d3e4e8" stroke-width="6" d="M143 160 C143 194 192 191 191 157 Z"/>
+    <ellipse fill="#809ba9" stroke-width="5.5" cx="167" cy="158" rx="24" ry="10" transform="rotate(-5 167 158)"/>
   </g>
 </svg>

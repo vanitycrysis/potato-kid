@@ -175,13 +175,24 @@ export const tier5 = {
     };
   }),
 
-  /** A gust catches the rotor. The tower stays put as the sails coast to rest. */
+  /** The rotor is seen from below. Project both spars onto the same ellipse,
+   * a quarter turn apart, so they share one axle and clear the face. */
   windmill: bake(3, (t, i) => {
-    const turn = keys([[0, 0], [4, -8], [12, 88, 'in'], [18, 226, 'linear'], [31, 365, 'out'], [35, 360]])(i);
-    const lean = keys([[0, 0], [4, -1], [12, 2.6], [26, 0], [30, -0.5], [35, 0]])(i);
+    const turn = keys([[0, 0], [2, -4], [7, 28.5, 'in'], [30, 327.5, 'linear'], [35, 360, 'out']])(i);
+    const pair = (sign) => {
+      const rad = Math.PI / 180;
+      const tilt = 22 * rad; // Angle of the two drawn spars at rest.
+      const angle = (turn + sign * 45) * rad;
+      const x = Math.SQRT2 * Math.cos(tilt) * Math.cos(angle);
+      const y = Math.SQRT2 * Math.sin(tilt) * Math.sin(angle);
+      const s = Math.hypot(x, y);
+      return { about: [128, 56], rot: Math.atan2(y, x) / rad - sign * tilt / rad, sx: s, sy: s };
+    };
     return {
-      rot: lean, pivotY: MID,
-      parts: { [part('windmill', 'front_sails')]: { about: [128, 51], rot: turn } },
+      parts: {
+        [part('windmill', 'front_sails')]: pair(1),
+        [part('windmill', 'front_crossbar')]: pair(-1),
+      },
     };
   }),
 

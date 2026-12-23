@@ -2,8 +2,8 @@
   <title>Kiln Kid - brick vault and hearth</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#bd655b" d="M61 88 C59 44 85 17 129 17 C175 17 198 49 195 88 Q128 92 61 88 Z"/>
-    <path stroke-width="5" d="M64 61 L85 66 M83 31 L98 49 M115 19 L119 39 M149 20 L141 40 M176 34 L158 49 M193 62 L170 67"/>
-    <path fill="#1a1a1a" stroke-width="6" d="M83 87 C80 24 177 23 173 88 Z"/>
+    <path fill="#bd655b" d="M45 89 C42 43 76 17 129 17 C182 17 213 44 211 89 Q128 91 45 89 Z"/>
+    <path stroke-width="5" d="M50 59 L71 65 M73 32 L86 49 M108 19 L112 38 M148 19 L144 38 M183 32 L170 49 M206 59 L185 65"/>
+    <path fill="#1a1a1a" stroke-width="6" d="M68 88 C66 19 191 19 188 88 Z"/>
   </g>
 </svg>

@@ -137,10 +137,9 @@ export const tier4 = {
     const lift = keys([[16, 0], [21, 1, 'out'], [24, 1], [29, 0]])(i);
     return {
       ...stretch(1 + 0.026 * lift),
-      marks: [fly('steam', TORSO, t, 1.35, 1, -119, -22, -8, -42, { s0: 0.62, s1: 0.35 })],
       parts: {
         [part('soup', 'front_ladle')]: {
-          about: [177, 165], x: -4 * turn + 4 * lift, y: 1.5 * dip - 9 * lift, rot: 6 * turn + 2 * lift,
+          about: [167, 158], x: -7 * turn + 3 * lift, y: 2.5 * dip - 4 * lift, rot: 6 * turn + 2 * lift,
         },
       },
     };
@@ -254,7 +253,7 @@ export const tier4 = {
         fly('spark', HEAD, t, 1.33, 0.68, 75, -20, 9, -33, { s0: 0.33, s1: 0.22, rot: -50 }),
       ],
       parts: {
-        [part('kiln', 'front_fire')]: { about: [128, 86], sy: 1 + 0.29 * heat, x: 2 * sin(t * 2) * heat },
+        [part('kiln', 'front_fire')]: { about: [128, 86], sy: 1 + 0.45 * heat },
       },
     };
   }),
