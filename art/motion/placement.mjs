@@ -1,6 +1,7 @@
 // Marks live outside the rig in KidRigView. Project a point on the drawing through
 // the same transforms at bake time, including the rotation about the feet.
 import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
 import { mark } from './habit-kit.mjs';
 
 const rig = JSON.parse(readFileSync(new URL('../data/kid_rig_v2.json', import.meta.url), 'utf8'));

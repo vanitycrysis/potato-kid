@@ -1,7 +1,7 @@
 // Habits of the tier 4 kids, D-099 (Lantern is with tier 3; Bee, Sleepy and Umbrella are in
 // habits.mjs). See habits.mjs for how habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
+import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
 import { bake, keys, sin } from './lib.mjs';
 
 export const tier4 = {
