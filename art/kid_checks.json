@@ -4,7 +4,7 @@
   "checkedWild": ["star", "marble_run", "magic_slate"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
-    "water": [["kid_water_back_lining", "kid_water_front_hood"], ["kid_water_front_pool", "kid_water_front_hood"]],
+    "water": [["kid_water_back_lining", "kid_water_front_pool"]],
     "hero": [["kid_hero_back_cape", "kid_hero_front_clasp"]],
     "firefighter": [["kid_firefighter_back_hose", "kid_firefighter_front_nozzle"]],
     "harbor": [["kid_harbor_front_dock", "kid_harbor_front_anchor"], ["kid_harbor_front_dock", "kid_harbor_front_water"]],

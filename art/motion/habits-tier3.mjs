@@ -14,7 +14,7 @@ export const tier3 = {
       y: -17 * Math.max(0, soar), rot: -5 * soar, pivotY: MID,
       ...stretch(1 + 0.07 * Math.min(0, soar)),
       parts: {
-        [part('hero', 'back_cape')]: { about: [128, 174], rot: -4 * billow, sy: 1 + 0.17 * billow },
+        [part('hero', 'back_cape')]: { about: [128, 132], sy: 1 + 0.1 * billow },
       },
     };
   }),
