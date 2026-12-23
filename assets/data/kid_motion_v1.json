@@ -36,14 +36,6 @@
       "allowOverlap": true,
       "frames": [
         {
-          "asset": "fx_fusion_01",
-          "opacity": 1
-        },
-        {
-          "asset": "fx_fusion_02",
-          "opacity": 1
-        },
-        {
           "asset": "fx_fusion_puff_01",
           "opacity": 1
         },
@@ -3337,8 +3329,7 @@
               0.97,
               1.045
             ]
-          },
-          "effectFrame": 2
+          }
         },
         {
           "bodyFrame": "stand",
@@ -3348,13 +3339,11 @@
               1.04,
               0.95
             ]
-          },
-          "effectFrame": 2
+          }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "open",
-          "effectFrame": 2
+          "faceState": "open"
         }
       ]
     },
@@ -16390,7 +16379,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 35.1,
                 2.5
@@ -16436,7 +16425,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 37.7,
                 -1.4
@@ -16483,7 +16472,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 40.3,
                 -2.7
@@ -16530,7 +16519,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 42.9,
                 -1.4
@@ -16577,7 +16566,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 45.6,
                 2.5
@@ -16624,7 +16613,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 48.2,
                 9.1
@@ -16671,7 +16660,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 50.8,
                 18.3
@@ -16719,7 +16708,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 53.4,
                 30.1
@@ -16767,7 +16756,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 33,
                 8.7
@@ -16813,7 +16802,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 35.6,
                 4.7
@@ -16860,7 +16849,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 38.2,
                 3.4
@@ -16907,7 +16896,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 40.9,
                 4.7
@@ -16954,7 +16943,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 43.5,
                 8.7
@@ -17001,7 +16990,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 46.1,
                 15.2
@@ -17048,7 +17037,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 48.7,
                 24.4
@@ -17096,7 +17085,7 @@
           },
           "marks": [
             {
-              "asset": "fx_mark_crumb",
+              "asset": "fx_mark_soil",
               "at": [
                 51.4,
                 36.2
@@ -21255,19 +21244,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                67.9,
-                -11.7
-              ],
-              "rotationDeg": 85,
-              "scale": 0.76,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21294,19 +21271,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                72.3,
-                -13.6
-              ],
-              "rotationDeg": 77,
-              "scale": 0.776,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21333,19 +21298,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                77.7,
-                -15
-              ],
-              "rotationDeg": 69,
-              "scale": 0.791,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21372,19 +21325,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                83.5,
-                -16.9
-              ],
-              "rotationDeg": 61,
-              "scale": 0.807,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21407,19 +21348,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                88.9,
-                -20.6
-              ],
-              "rotationDeg": 53,
-              "scale": 0.822,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21442,19 +21371,7 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                94,
-                -26.1
-              ],
-              "rotationDeg": 45,
-              "scale": 0.838,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
@@ -21477,187 +21394,43 @@
                 61
               ]
             }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                98.9,
-                -33.1
-              ],
-              "rotationDeg": 37,
-              "scale": 0.853,
-              "anchor": "torso"
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                104,
-                -40.8
-              ],
-              "rotationDeg": 29,
-              "scale": 0.869,
-              "opacity": 0.667,
-              "anchor": "torso"
-            },
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                67.4,
-                -12.4
-              ],
-              "rotationDeg": 85,
-              "scale": 0.76,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                109.2,
-                -49.5
-              ],
-              "rotationDeg": 21,
-              "scale": 0.884,
-              "opacity": 0.333,
-              "anchor": "torso"
-            },
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                72.6,
-                -13
-              ],
-              "rotationDeg": 77,
-              "scale": 0.776,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                77.9,
-                -14.7
-              ],
-              "rotationDeg": 69,
-              "scale": 0.791,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                83.1,
-                -17.6
-              ],
-              "rotationDeg": 61,
-              "scale": 0.807,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                88.3,
-                -21.7
-              ],
-              "rotationDeg": 53,
-              "scale": 0.822,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                93.5,
-                -26.9
-              ],
-              "rotationDeg": 45,
-              "scale": 0.838,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                98.7,
-                -33.3
-              ],
-              "rotationDeg": 37,
-              "scale": 0.853,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                104,
-                -40.8
-              ],
-              "rotationDeg": 29,
-              "scale": 0.869,
-              "opacity": 0.667,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_steam",
-              "at": [
-                109.2,
-                -49.5
-              ],
-              "rotationDeg": 21,
-              "scale": 0.884,
-              "opacity": 0.333,
-              "anchor": "torso"
-            }
-          ]
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
@@ -52026,9 +51799,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -12.1
               ],
-              "rotationDeg": 1.1,
+              "rotationDeg": -0.8,
+              "scale": [
+                1,
+                0.995
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52043,9 +51820,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -12.3
               ],
-              "rotationDeg": 4.4,
+              "rotationDeg": -3.3,
+              "scale": [
+                1,
+                0.98
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52060,9 +51841,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -12.7
               ],
-              "rotationDeg": 10,
+              "rotationDeg": -7.3,
+              "scale": [
+                1,
+                0.956
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52077,9 +51862,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -13.3
               ],
-              "rotationDeg": 15.6,
+              "rotationDeg": -12.7,
+              "scale": [
+                1,
+                0.924
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52094,9 +51883,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -13.7
               ],
-              "rotationDeg": 18.9,
+              "rotationDeg": -16.7,
+              "scale": [
+                1,
+                0.9
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52111,735 +51904,39 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
-              ],
-              "rotationDeg": 20,
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 20,
-              "scale": [
-                0.94,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -21.3,
-                20.3
-              ],
-              "scale": 0.25,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 20,
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                24.5
-              ],
-              "scale": 0.37,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.018,
-              0.975
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 20,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -19,
-                28.7
-              ],
-              "scale": 0.49,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 20,
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                31.7
-              ],
-              "scale": 0.61,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 17.5,
-              "scale": [
-                0.94,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 10,
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": 2.5,
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "scale": [
-                0.94,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "opacity": 0.9,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -10.5,
-                27.1
-              ],
-              "scale": 0.25,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "opacity": 0.6,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                30.9
-              ],
-              "scale": 0.37,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.018,
-              0.975
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -20.2,
-                32.9
-              ],
-              "scale": 0.65,
-              "opacity": 0.3,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -8,
-                34.8
-              ],
-              "scale": 0.49,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                38.1
-              ],
-              "scale": 0.61,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -2.5,
-              "scale": [
-                0.94,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -10,
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -17.5,
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -20,
-              "scale": [
-                0.94,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "opacity": 0.9,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                2.1,
-                29.9
-              ],
-              "scale": 0.25,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -20,
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "opacity": 0.6,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                3.4,
-                33.4
-              ],
-              "scale": 0.37,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.018,
-              0.975
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -20,
-              "scale": [
-                0.82,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                -9.2,
-                39.3
-              ],
-              "scale": 0.65,
-              "opacity": 0.3,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                4.7,
-                36.9
-              ],
-              "scale": 0.49,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.012,
-              0.983
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
-              ],
-              "rotationDeg": -20,
-              "scale": [
-                0.88,
-                1
-              ],
-              "pivotPx": [
-                214,
-                169
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_cream",
-              "at": [
-                3.4,
-                40.6
-              ],
-              "scale": 0.61,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.006,
-              0.992
-            ]
-          },
-          "componentTransforms": {
-            "kid_patisserie_front_bag": {
-              "offsetPx": [
-                -8,
-                -12
+                -13.9
               ],
               "rotationDeg": -19.2,
               "scale": [
+                1,
+                0.885
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -20,
+              "scale": [
                 0.94,
-                1
+                0.88
               ],
               "pivotPx": [
                 214,
@@ -52851,10 +51948,11 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                0.7,
+                20.1
               ],
-              "scale": 0.65,
+              "rotationDeg": 5,
+              "scale": 0.197,
               "anchor": "hand_right"
             }
           ]
@@ -52862,13 +51960,23 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
           "componentTransforms": {
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
               ],
-              "rotationDeg": -16.7,
+              "rotationDeg": -20.5,
+              "scale": [
+                0.88,
+                0.88
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52879,10 +51987,128 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                2.3,
+                20.1
               ],
-              "scale": 0.65,
+              "rotationDeg": 4.5,
+              "scale": 0.338,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.018,
+              0.975
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -22,
+              "scale": [
+                0.82,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                4.4,
+                20
+              ],
+              "rotationDeg": 3,
+              "scale": 0.422,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -24.5,
+              "scale": [
+                0.88,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                4.6,
+                20.1
+              ],
+              "rotationDeg": 0.5,
+              "scale": 0.45,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -28,
+              "scale": [
+                0.94,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                5.3,
+                20.2
+              ],
+              "rotationDeg": -3,
+              "scale": 0.439,
               "anchor": "hand_right"
             }
           ]
@@ -52894,9 +52120,241 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
+              ],
+              "rotationDeg": -31.5,
+              "scale": [
+                1,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                6.1,
+                20.3
+              ],
+              "rotationDeg": -6.5,
+              "scale": 0.411,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -34,
+              "scale": [
+                1,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                7.5,
+                20.1
+              ],
+              "rotationDeg": -9,
+              "scale": 0.4,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -35.5,
+              "scale": [
+                0.94,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                9.6,
+                19.7
+              ],
+              "rotationDeg": -10.5,
+              "scale": 0.531,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -36,
+              "scale": [
+                0.88,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                11.1,
+                19.4
+              ],
+              "rotationDeg": -11,
+              "scale": 0.625,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.018,
+              0.975
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -36.4,
+              "scale": [
+                0.82,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                12.6,
+                19.1
+              ],
+              "rotationDeg": -11.4,
+              "scale": 0.681,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -37.7,
+              "scale": [
+                0.88,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                12.1,
+                19.2
               ],
               "rotationDeg": -12.7,
+              "scale": 0.7,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -39.9,
+              "scale": [
+                0.94,
+                0.88
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52907,10 +52365,11 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                12.1,
+                19.2
               ],
-              "scale": 0.65,
+              "rotationDeg": -14.9,
+              "scale": 0.689,
               "anchor": "hand_right"
             }
           ]
@@ -52922,9 +52381,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
               ],
-              "rotationDeg": -7.3,
+              "rotationDeg": -43,
+              "scale": [
+                1,
+                0.88
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52935,11 +52398,11 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                12.7,
+                19.1
               ],
-              "scale": 0.65,
-              "opacity": 0.9,
+              "rotationDeg": -18,
+              "scale": 0.661,
               "anchor": "hand_right"
             }
           ]
@@ -52951,9 +52414,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
               ],
-              "rotationDeg": -3.3,
+              "rotationDeg": -46.1,
+              "scale": [
+                1,
+                0.88
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52964,11 +52431,206 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                14.4,
+                18.5
               ],
+              "rotationDeg": -21.1,
               "scale": 0.65,
-              "opacity": 0.6,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -48.2,
+              "scale": [
+                0.94,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                16.7,
+                17.7
+              ],
+              "rotationDeg": -23.2,
+              "scale": 0.759,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -49.6,
+              "scale": [
+                0.88,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                18.5,
+                17
+              ],
+              "rotationDeg": -24.6,
+              "scale": 0.838,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.018,
+              0.975
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -50,
+              "scale": [
+                0.82,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                19.9,
+                16.4
+              ],
+              "rotationDeg": -25,
+              "scale": 0.884,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.012,
+              0.983
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -50,
+              "scale": [
+                0.88,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                18.8,
+                16.8
+              ],
+              "rotationDeg": -25,
+              "scale": 0.9,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1.006,
+              0.992
+            ]
+          },
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -14
+              ],
+              "rotationDeg": -50,
+              "scale": [
+                0.94,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                17.6,
+                17.3
+              ],
+              "rotationDeg": -25,
+              "scale": 0.9,
               "anchor": "hand_right"
             }
           ]
@@ -52980,9 +52642,13 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
               ],
-              "rotationDeg": -0.8,
+              "rotationDeg": -50,
+              "scale": [
+                1,
+                0.88
+              ],
               "pivotPx": [
                 214,
                 169
@@ -52993,11 +52659,11 @@
             {
               "asset": "fx_mark_cream",
               "at": [
-                3.4,
-                41.8
+                16.5,
+                17.7
               ],
-              "scale": 0.65,
-              "opacity": 0.3,
+              "rotationDeg": -25,
+              "scale": 0.9,
               "anchor": "hand_right"
             }
           ]
@@ -53009,7 +52675,148 @@
             "kid_patisserie_front_bag": {
               "offsetPx": [
                 -8,
-                -12
+                -14
+              ],
+              "rotationDeg": -50,
+              "scale": [
+                1,
+                0.88
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                16.5,
+                17.7
+              ],
+              "rotationDeg": -25,
+              "scale": 0.9,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -13.8
+              ],
+              "rotationDeg": -46,
+              "scale": [
+                1,
+                0.89
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                14.6,
+                18.9
+              ],
+              "rotationDeg": -21,
+              "scale": 0.788,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -13.4
+              ],
+              "rotationDeg": -34,
+              "scale": [
+                1,
+                0.918
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                8.2,
+                21.9
+              ],
+              "rotationDeg": -9,
+              "scale": 0.45,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -12.6
+              ],
+              "rotationDeg": -16,
+              "scale": [
+                1,
+                0.962
+              ],
+              "pivotPx": [
+                214,
+                169
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_cream",
+              "at": [
+                -2.2,
+                23.9
+              ],
+              "rotationDeg": 9,
+              "scale": 0.113,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_patisserie_front_bag": {
+              "offsetPx": [
+                -8,
+                -12.2
+              ],
+              "rotationDeg": -4,
+              "scale": [
+                1,
+                0.99
+              ],
+              "pivotPx": [
+                214,
+                169
               ]
             }
           }
@@ -76430,14 +76237,12 @@
       "loop": false,
       "effect": "fusion",
       "frames": [
+        {},
+        {},
+        {},
+        {},
         {
           "effectFrame": 0
-        },
-        {
-          "effectFrame": 0
-        },
-        {
-          "effectFrame": 1
         },
         {
           "effectFrame": 1
@@ -76446,13 +76251,7 @@
           "effectFrame": 2
         },
         {
-          "effectFrame": 3
-        },
-        {
-          "effectFrame": 4
-        },
-        {
-          "effectFrame": 4
+          "effectFrame": 2
         }
       ]
     }

@@ -81,26 +81,18 @@ export const tier5 = {
     };
   }),
 
-  /** Squeeze, release and move along the row of piped rosettes. */
+  /** Three squeezes grow one curl of icing. Its neck stays on the nozzle as the bag turns. */
   patisserie: bake(2.8, (t, i) => {
     const bag = part('patisserie', 'front_bag');
-    const beats = [7, 14, 21];
-    const pipe = frame => {
-      const press = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start - 2) / 3));
-      const angle = keys([[0, 0], [6, 20], [10, 20], [14, 0], [17, 0], [21, -20], [24, -20], [31, 0]])(frame);
-      return {
-        ...stretch(1 - 0.025 * press),
-        parts: { [bag]: { about: [214, 169], x: -8, y: -12, rot: angle, sx: 1 - 0.18 * press } },
-      };
+    const press = Math.max(0, ...[9, 16, 23].map(beat => 1 - Math.abs(i - beat) / 3));
+    const angle = keys([[0, 0], [7, -20], [15, -36], [23, -50], [27, -50], [32, 0]])(i);
+    const lift = keys([[0, 0], [7, 1], [27, 1], [32, 0]])(i);
+    const pose = {
+      ...stretch(1 - 0.025 * press),
+      parts: { [bag]: { about: [214, 169], x: -8, y: -12 - 2 * lift, rot: angle, sx: 1 - 0.18 * press, sy: 1 - 0.12 * lift } },
     };
-    const pose = pipe(i);
-    pose.marks = beats.map(start => {
-      const k = span(i, start, 10);
-      const [, x, y] = onPart(pipe(Math.min(i, start + 3)), bag, 198, 204);
-      return k >= 0 && mark('cream', HAND, x, y + 4 + 12 * Math.min(1, k * 3), {
-        s: 0.25 + 0.4 * Math.min(1, 3 * k), a: Math.min(1, 3 * (1 - k)),
-      });
-    });
+    const s = keys([[6, 0], [10, 0.45, 'out'], [13, 0.4], [17, 0.7, 'out'], [20, 0.65], [24, 0.9, 'out'], [27, 0.9], [31, 0]])(i);
+    if (s > 0) pose.marks = [mark('cream', ...onPart(pose, bag, 198, 204), { s, rot: angle + 25 })];
     return pose;
   }),
 

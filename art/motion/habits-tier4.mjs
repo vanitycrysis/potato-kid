@@ -102,7 +102,7 @@ export const tier4 = {
     };
   }),
 
-  /** Three nibbles at the bite in the drawing, each shedding a dark crumb. */
+  /** Three nibbles at the bite in the drawing, each shedding a biscuit crumb. */
   cookie: bake(2.4, (t, i) => {
     const cookie = part('cookie', 'front_cookie');
     const beats = [6, 11, 16];

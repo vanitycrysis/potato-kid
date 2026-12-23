@@ -51,7 +51,7 @@ export const tier3 = {
       };
     };
     const pose = dig(i);
-    pose.marks = [8, 16].map(start => cast('crumb', onPart(dig(start), tool, 232, 140), i - start, 8, 21, 42,
+    pose.marks = [8, 16].map(start => cast('soil', onPart(dig(start), tool, 232, 140), i - start, 8, 21, 42,
       { size: 0.42, arc: 21, spin: 150 }));
     return pose;
   }),
@@ -126,11 +126,10 @@ export const tier3 = {
     };
   }),
 
-  /** A soft double bounce on the crown, then two curls off the mug's far rim. */
+  /** The marshmallow squashes, springs up and settles after a smaller second bounce. */
   cocoa: bake(2.4, (t, i) => {
-    const mug = part('cocoa', 'front_mug');
     const squash = keys([[0, 0], [4, 1], [6, -0.5], [11, 1], [13, -0.3], [16, 0.5], [19, 0]])(i);
-    const pose = {
+    return {
       ...stretch(1 - 0.035 * squash),
       parts: {
         [part('cocoa', 'front_marshmallow')]: {
@@ -139,13 +138,6 @@ export const tier3 = {
         },
       },
     };
-    pose.marks = [12, 19].map(start => {
-      const [, x, y] = onPart(pose, mug, 181, 154);
-      const k = span(i, start, 9);
-      return k >= 0 && mark('steam', TORSO, x + 16 + 47 * k, y - 1 - 47 * k * k,
-        { rot: 85 - 72 * k, s: 0.76 + 0.14 * k, a: Math.min(1, 3 * (1 - k)) });
-    });
-    return pose;
   }),
 
   /** Flower Kid: closes up for a moment, then opens wide to the sun and turns after it. */

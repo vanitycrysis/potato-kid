@@ -125,7 +125,7 @@ export const spawn = bake(0.5, (t, i) => ({
   alpha: keys([[0, 0.4], [2 / 12, 1, 'out']])(t),
   sy: keys([[0, 0.5], [2 / 12, 1.14, 'out'], [4 / 12, 0.95, 'inOut'], [5 / 12, 1, 'inOut']])(t),
   sx: keys([[0, 1.2], [2 / 12, 0.9, 'out'], [4 / 12, 1.04, 'inOut'], [5 / 12, 1, 'inOut']])(t),
-  fx: Math.min(2, i),
+  fx: i < 3 ? i : undefined,
 }), { effect: 'spawn' });
 
 /** How long the two parents stay on screen as they come together (D-101). */

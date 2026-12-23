@@ -101,13 +101,13 @@ const data = {
   effects: {
     fusion: {
       status: 'review', canvas: [320, 320], sourcePivot: [160, 288], layer: 'above_kid', anchor: 'event_ground', offsetPx: [0, 0], allowOverlap: true,
-      frames: ['fx_fusion_01', 'fx_fusion_02', 'fx_fusion_puff_01', 'fx_fusion_puff_02', 'fx_fusion_puff_03'].map((asset) => ({ asset, opacity: 1 })),
+      frames: ['fx_fusion_puff_01', 'fx_fusion_puff_02', 'fx_fusion_puff_03'].map((asset) => ({ asset, opacity: 1 })),
     },
   },
   clips: {
     ...clips,
-    // The effect on the child of a fusion: Codex's arrows as the parents meet, then the puff.
-    fusion: { fps: FPS, loop: false, effect: 'fusion', frames: [0, 0, 1, 1, 2, 3, 4, 4].map((effectFrame) => ({ effectFrame })) },
+    // Keep the approach clear of both parents' faces. The landing puff splits as the child appears.
+    fusion: { fps: FPS, loop: false, effect: 'fusion', frames: [{}, {}, {}, {}, { effectFrame: 0 }, { effectFrame: 1 }, { effectFrame: 2 }, { effectFrame: 2 }] },
   },
   habits: habitOf,
   reducedMotion: Object.fromEntries(Object.keys(clips).filter((n) => !(n in rig.reducedMotion)).map((n) => [n, { bodyFrame: 'stand', faceState: 'open', effect: 'none' }])),
