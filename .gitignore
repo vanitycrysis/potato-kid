@@ -1,4 +1,8 @@
 node_modules/
+# Signing keys never enter this public repository (D-110).
+*.p12
+*.jks
+*.keystore
 dist/
 playwright-report/
 test-results/

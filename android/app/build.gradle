@@ -16,7 +16,24 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Test builds are signed with one fixed key when CI provides it (D-110), so each installs over
+    // the last and keeps the save. Without it, Gradle uses the machine's own debug key.
+    def testKeystore = System.getenv("PK_TEST_KEYSTORE")
+    signingConfigs {
+        if (testKeystore) {
+            testBuild {
+                storeFile file(testKeystore)
+                storeType "PKCS12"
+                storePassword System.getenv("PK_TEST_KEYSTORE_PASSWORD")
+                keyAlias "potatokid"
+                keyPassword System.getenv("PK_TEST_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (testKeystore) signingConfig signingConfigs.testBuild
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

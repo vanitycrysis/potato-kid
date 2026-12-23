@@ -103,6 +103,9 @@ jobs:
 
   android:
     runs-on: ubuntu-latest
+    env:
+      # The test key's certificate. Public: every APK carries it.
+      TEST_KEY_SHA256: 66f25d8c51cb75777966362d5c26d2f8f9cf8e12b0246a996481c6c940209fd6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -118,8 +121,29 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync android
-      - run: ./gradlew assembleDebug
+      # One fixed key for every test build (D-110): Android installs a build over the last one,
+      # keeping the save, only when both carry the same signature. A fork's pull request gets no
+      # secrets and falls back to the runner's own debug key; `main` must have the fixed one.
+      - name: Build the debug APK
         working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_TEST_KEYSTORE }}
+          PK_TEST_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_TEST_KEYSTORE_PASSWORD }}
+          MUST_SIGN: ${{ github.repository == 'vanitycrysis/potato-kid' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "$MUST_SIGN" = true ]; then echo "::error::The secret ANDROID_TEST_KEYSTORE is missing"; exit 1; fi
+            echo "::notice::No signing key here: this APK will not install over a build from main"
+            ./gradlew assembleDebug
+            exit 0
+          fi
+          export PK_TEST_KEYSTORE="$RUNNER_TEMP/potato-kid-test.p12"
+          trap 'rm -f "$PK_TEST_KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$PK_TEST_KEYSTORE"
+          ./gradlew assembleDebug
+          signer="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$signer" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/certs.txt"
+          grep -q "$TEST_KEY_SHA256" "$RUNNER_TEMP/certs.txt" || { echo "::error::The APK is not signed with the test key"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: potato-kid-debug-apk
