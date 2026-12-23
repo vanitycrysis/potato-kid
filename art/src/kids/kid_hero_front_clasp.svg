@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>kid hero front clasp</title>
-  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.2.</desc>
   <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M42 141 Q68 160 90 165 L89 183 Q59 178 42 159Z" fill="#bd655b" stroke-width="7.5"/>
-    <circle cx="90" cy="174" r="16" fill="#d8b576" stroke-width="6"/>
+    <path d="M41 133 Q82 165 125 169 Q175 165 212 135" stroke-width="7" fill="none"/>
+    <circle cx="125" cy="169" r="11" fill="#d8b576" stroke-width="6"/>
   </g>
 </svg>

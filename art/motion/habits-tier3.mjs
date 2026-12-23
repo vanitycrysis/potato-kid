@@ -14,7 +14,7 @@ export const tier3 = {
       y: -17 * Math.max(0, soar), rot: -5 * soar, pivotY: MID,
       ...stretch(1 + 0.07 * Math.min(0, soar)),
       parts: {
-        [part('hero', 'front_cape')]: { about: [90, 174], rot: -3 * billow, sy: 1 + 0.32 * billow },
+        [part('hero', 'back_cape')]: { about: [128, 174], rot: -4 * billow, sy: 1 + 0.17 * billow },
       },
     };
   }),
@@ -50,7 +50,7 @@ export const tier3 = {
       };
     };
     const pose = dig(i);
-    pose.marks = [cast('soil', onPart(dig(16), tool, 230, 209), i - 16, 9, 36, 23,
+    pose.marks = [cast('soil', onPart(dig(16), tool, 233, 213), i - 16, 9, 36, 23,
       { size: 0.56, arc: 27, spin: 170 })];
     return pose;
   }),
@@ -244,7 +244,7 @@ export const tier3 = {
     return {
       rot: -steer / 24, pivotY: MID,
       parts: {
-        [part('captain', 'front_wheel')]: { about: [128, 185], rot: steer },
+        [part('captain', 'front_wheel')]: { about: [128, 176], rot: steer },
         [part('captain', 'front_cap')]: { rot: steer / 14 },
       },
     };

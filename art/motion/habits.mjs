@@ -45,7 +45,7 @@ export const habits = {
     };
   }),
 
-  /** Water wrings out the hood with a two-beat shake. Drops leave from alternate folds. */
+  /** Water wrings out the hood with a two-beat shake. Drops break off its curved sides. */
   water: bake(2, (t, i) => {
     const hood = part('water', 'front_hood');
     const pose = frame => ({
@@ -57,7 +57,7 @@ export const habits = {
       ...pose(i), face: i >= 6 && i <= 10 ? 'blink' : 'inherit',
       marks: [7, 10, 13].map(start => {
         const side = start === 10 ? -1 : 1;
-        return cast('drop', onPart(pose(start), hood, 128 + 92 * side, 86), i - start, 8,
+        return cast('drop', onPart(pose(start), hood, 128 + 83 * side, 89), i - start, 8,
           55 * side, 18, { arc: 26, size: start === 13 ? 0.45 : 0.65, angle: -90 * side, spin: 90 * side });
       }),
     };

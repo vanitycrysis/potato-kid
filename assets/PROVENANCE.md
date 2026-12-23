@@ -428,3 +428,5 @@ After Claude's first review, ChatGPT/Codex redrew Windmill as the mill itself. T
 ## ART-AUDIT, batch 3 (2026-12-23)
 
 ChatGPT/Codex hand-drew 16 original SVG costume parts and revised eight habits under D-107 and D-109. Water, Firefighter, Gardener, Blacksmith, Chef and Potter retain their original designs. Captain has a peaked cap and a turning helm. Hero has a swept cape and a round clasp. The owner's 22 sketches guided the drawing, especially the Cook sequence for Chef. The shared bodies, faces and motion marks are unchanged. The motion build and Chromium export scripts generated the clip data, sidecars and trimmed PNGs. No outside art or audio was added. Claude's review is pending.
+
+After Claude's first review, ChatGPT/Codex drew Water's pointed hood and rounded lower half, Hero's back cape and clasp, Gardener's pointed trowel and Captain's wooden wheel. The four habits follow the revised drawings. Gardener, Blacksmith and Potter lost their apron patches. Blacksmith's and Potter's descriptions now match the props. All revised art is original hand-authored SVG.

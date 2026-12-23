@@ -220,7 +220,7 @@
       "hobbies": "Making a miniature map of the dampest, quietest garden corners."
     },
     "potter": {
-      "description": "Carries a little clay pot with great care. Every cup in this kid's collection leans a different way, and each has its own shelf spot.",
+      "description": "Carries a little clay jug with great care. Every cup in this kid's collection leans a different way, and each has its own shelf spot.",
       "favouriteFood": "mushroom",
       "likes": "soft clay and useful things with uneven edges.",
       "hatedFood": "cracker",
@@ -236,7 +236,7 @@
       "hobbies": "Sorting shiny pebbles by which patch of daylight suits them."
     },
     "blacksmith": {
-      "description": "A heavy hammer and apron accompany a very particular craftsperson. Makes hooks for everyone, including a hook for spare hooks.",
+      "description": "This kid can hang a heavy hammer on the tiniest hook in the shop. Makes hooks for everyone, including a hook for spare hooks.",
       "favouriteFood": "pickle",
       "likes": "square tool handles and a tidy row of hooks.",
       "hatedFood": "berries",

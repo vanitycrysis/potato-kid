@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>kid gardener front trowel</title>
-  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.</desc>
+  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.2.</desc>
   <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M192 154 L215 173" stroke-width="22"/>
-    <path d="M192 154 L215 173" stroke="#d19871" stroke-width="10"/>
-    <path d="M202 176 Q203 165 217 157 Q231 147 232 161 Q233 184 230 209 Q202 199 202 176Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M210 164 L218 183" stroke-width="10"/>
+    <path d="M201 154 L211 165" stroke-width="23"/>
+    <path d="M201 154 L211 165" stroke="#d19871" stroke-width="10"/>
+    <path d="M217 182 C231 175 236 190 233 213 C211 203 202 189 217 182Z" fill="#d3e4e8" stroke-width="6"/>
   </g>
 </svg>
