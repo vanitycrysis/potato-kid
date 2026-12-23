@@ -2775,19 +2775,19 @@
           ],
           "fitByBody": {
             "round": [
-              1.16,
+              1,
               1
             ],
             "tall": [
-              1.16,
-              1
+              1.045,
+              0.98
             ],
             "squat": [
-              1.16,
+              1.065,
               1
             ],
             "bean": [
-              1.16,
+              0.97,
               1
             ]
           }
@@ -2801,10 +2801,10 @@
           "asset": "kid_firefighter_back_hose",
           "status": "final",
           "layer": "back",
-          "attachTo": "torso",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            166
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -2812,12 +2812,12 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              1,
+              1
             ],
             "squat": [
-              1.08,
-              0.9
+              1,
+              1
             ],
             "bean": [
               1,
@@ -2859,8 +2859,8 @@
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -2872,7 +2872,7 @@
               1
             ],
             "squat": [
-              1,
+              0.96,
               1
             ],
             "bean": [

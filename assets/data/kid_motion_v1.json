@@ -4697,9 +4697,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
+            "offsetPx": [
+              0.7,
+              0
+            ],
+            "rotationDeg": -0.5,
             "scale": [
-              1.017,
-              0.976
+              1.004,
+              0.995
             ]
           }
         },
@@ -4707,6 +4712,41 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
+            "offsetPx": [
+              3,
+              0
+            ],
+            "rotationDeg": -2,
+            "scale": [
+              1.014,
+              0.98
+            ]
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              5.2,
+              0
+            ],
+            "rotationDeg": -3.5,
+            "scale": [
+              1.025,
+              0.965
+            ]
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              5.9,
+              0
+            ],
+            "rotationDeg": -4,
             "scale": [
               1.028,
               0.96
@@ -4717,537 +4757,145 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "scale": [
-              1.034,
-              0.951
-            ]
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              1.03,
-              0.957
-            ]
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
             "offsetPx": [
-              -5.2,
+              3,
               0
             ],
-            "rotationDeg": 3.5,
+            "rotationDeg": -2,
             "scale": [
-              0.991,
-              1.013
+              1.019,
+              0.973
             ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": -1.4,
-              "scale": [
-                1.035,
-                0.979
-              ]
-            }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
+          "faceState": "blink",
           "rig": {
             "offsetPx": [
-              5.8,
+              -4.4,
               0
             ],
-            "rotationDeg": -3.9,
+            "rotationDeg": 3,
+            "scale": [
+              0.995,
+              1.007
+            ]
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "blink",
+          "rig": {
+            "offsetPx": [
+              -7.4,
+              0
+            ],
+            "rotationDeg": 5,
             "scale": [
               0.986,
               1.02
             ]
           },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": 1.6,
-              "scale": [
-                1.039,
-                0.977
-              ]
-            }
-          },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -89.5,
-                -25.9
+                95.9,
+                -24
               ],
-              "rotationDeg": -5,
-              "scale": 0.625,
-              "opacity": 0.556,
+              "rotationDeg": -90,
+              "scale": 0.65,
               "anchor": "face_centre"
             }
           ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
+          "faceState": "blink",
           "rig": {
             "offsetPx": [
-              -6,
+              -4.1,
               0
             ],
-            "rotationDeg": 4,
+            "rotationDeg": 2.8,
             "scale": [
               0.986,
-              1.02
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": -1.6,
-              "scale": [
-                1.04,
-                0.976
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -95.3,
-                -33
-              ],
-              "rotationDeg": -13.3,
-              "scale": 0.667,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              5.8,
-              0
-            ],
-            "rotationDeg": -3.9,
-            "scale": [
-              0.987,
               1.019
             ]
           },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": 1.6,
-              "scale": [
-                1.039,
-                0.976
-              ]
-            }
-          },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -101.2,
-                -36.7
+                102.8,
+                -33.1
               ],
-              "rotationDeg": -21.7,
-              "scale": 0.708,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                92.9,
-                -32
-              ],
-              "rotationDeg": 6.7,
-              "scale": 0.633,
-              "opacity": 0.741,
+              "rotationDeg": -78.7,
+              "scale": 0.65,
               "anchor": "face_centre"
             }
           ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
+          "faceState": "blink",
           "rig": {
             "offsetPx": [
-              -5.4,
+              4.1,
               0
             ],
-            "rotationDeg": 3.6,
+            "rotationDeg": -2.8,
             "scale": [
               0.988,
               1.018
             ]
           },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": -1.4,
-              "scale": [
-                1.036,
-                0.978
-              ]
-            }
-          },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -107,
-                -37
-              ],
-              "rotationDeg": -30,
-              "scale": 0.75,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                99,
+                109.7,
                 -39
               ],
-              "rotationDeg": 15,
-              "scale": 0.675,
+              "rotationDeg": -67.5,
+              "scale": 0.65,
               "anchor": "face_centre"
             }
           ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
+          "faceState": "blink",
           "rig": {
             "offsetPx": [
-              4.6,
+              7.4,
               0
             ],
-            "rotationDeg": -3.1,
+            "rotationDeg": -5,
             "scale": [
               0.989,
-              1.016
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": 1.2,
-              "scale": [
-                1.031,
-                0.981
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -112.8,
-                -33.9
-              ],
-              "rotationDeg": -38.3,
-              "scale": 0.792,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                105.1,
-                -42.6
-              ],
-              "rotationDeg": 23.3,
-              "scale": 0.717,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -82.1,
-                3.9
-              ],
-              "rotationDeg": -3.9,
-              "scale": 0.517,
-              "opacity": 0.37,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -3.7,
-              0
-            ],
-            "rotationDeg": 2.5,
-            "scale": [
-              0.99,
-              1.014
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": -1,
-              "scale": [
-                1.025,
-                0.985
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -118.7,
-                -27.4
-              ],
-              "rotationDeg": -46.7,
-              "scale": 0.833,
-              "opacity": 0.635,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                111.2,
-                -42.8
-              ],
-              "rotationDeg": 31.7,
-              "scale": 0.758,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -87.4,
-                0.3
-              ],
-              "rotationDeg": -13.6,
-              "scale": 0.558,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.7,
-              0
-            ],
-            "rotationDeg": -1.8,
-            "scale": [
-              0.991,
-              1.012
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": 0.7,
-              "scale": [
-                1.018,
-                0.989
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -124.5,
-                -17.6
-              ],
-              "rotationDeg": -55,
-              "scale": 0.875,
-              "opacity": 0.238,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                117.3,
-                -39.6
-              ],
-              "rotationDeg": 40,
-              "scale": 0.8,
-              "opacity": 0.952,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -92.7,
-                -0.9
-              ],
-              "rotationDeg": -23.3,
-              "scale": 0.6,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                85.3,
-                -0.9
-              ],
-              "rotationDeg": 5.8,
-              "scale": 0.525,
-              "opacity": 0.556,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -1.7,
-              0
-            ],
-            "rotationDeg": 1.1,
-            "scale": [
-              0.992,
-              1.011
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": -0.5,
-              "scale": [
-                1.011,
-                0.993
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                123.4,
-                -33
-              ],
-              "rotationDeg": 48.3,
-              "scale": 0.842,
-              "opacity": 0.556,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -97.9,
-                0.4
-              ],
-              "rotationDeg": -33.1,
-              "scale": 0.642,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                90.9,
-                -3.7
-              ],
-              "rotationDeg": 15.6,
-              "scale": 0.567,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.8,
-              0
-            ],
-            "rotationDeg": -0.5,
-            "scale": [
-              0.993,
-              1.01
-            ]
-          },
-          "componentTransforms": {
-            "kid_water_front_hood": {
-              "rotationDeg": 0.2,
-              "scale": [
-                1.005,
-                0.997
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                129.6,
-                -23
-              ],
-              "rotationDeg": 56.7,
-              "scale": 0.883,
-              "opacity": 0.159,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                -103.2,
-                4.2
-              ],
-              "rotationDeg": -42.8,
-              "scale": 0.683,
-              "anchor": "face_centre"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                96.4,
-                -4.1
-              ],
-              "rotationDeg": 25.3,
-              "scale": 0.608,
-              "anchor": "face_centre"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "scale": [
-              0.993,
-              1.01
+              1.015
             ]
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -108.5,
-                10.5
+                116.5,
+                -41.6
               ],
-              "rotationDeg": -52.5,
-              "scale": 0.725,
-              "opacity": 0.714,
+              "rotationDeg": -56.2,
+              "scale": 0.65,
               "anchor": "face_centre"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                102,
-                -2
+                -96.2,
+                -23.2
               ],
-              "rotationDeg": 35,
+              "rotationDeg": 90,
               "scale": 0.65,
               "anchor": "face_centre"
             }
@@ -5257,31 +4905,35 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
+            "offsetPx": [
+              4.4,
+              0
+            ],
+            "rotationDeg": -3,
             "scale": [
-              0.993,
-              1.009
+              0.991,
+              1.012
             ]
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -113.8,
-                19.2
+                123.4,
+                -41
               ],
-              "rotationDeg": -62.2,
-              "scale": 0.767,
-              "opacity": 0.317,
+              "rotationDeg": -45,
+              "scale": 0.65,
               "anchor": "face_centre"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                107.6,
-                2.6
+                -103.1,
+                -32.4
               ],
-              "rotationDeg": 44.7,
-              "scale": 0.692,
+              "rotationDeg": 78.8,
+              "scale": 0.65,
               "anchor": "face_centre"
             }
           ]
@@ -5290,6 +4942,96 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
+            "offsetPx": [
+              -3,
+              0
+            ],
+            "rotationDeg": 2,
+            "scale": [
+              0.993,
+              1.011
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                130.3,
+                -37.1
+              ],
+              "rotationDeg": -33.7,
+              "scale": 0.65,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                -109.9,
+                -38.2
+              ],
+              "rotationDeg": 67.5,
+              "scale": 0.65,
+              "anchor": "face_centre"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -5.9,
+              0
+            ],
+            "rotationDeg": 4,
+            "scale": [
+              0.993,
+              1.01
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                137.2,
+                -30
+              ],
+              "rotationDeg": -22.5,
+              "scale": 0.65,
+              "opacity": 0.75,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                -116.8,
+                -40.9
+              ],
+              "rotationDeg": 56.3,
+              "scale": 0.65,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                95.6,
+                -24.3
+              ],
+              "rotationDeg": -90,
+              "scale": 0.45,
+              "anchor": "face_centre"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -4,
+              0
+            ],
+            "rotationDeg": 2.7,
             "scale": [
               0.998,
               1.003
@@ -5299,12 +5041,32 @@
             {
               "asset": "fx_mark_drop",
               "at": [
-                113.1,
-                9.6
+                144,
+                -19.6
               ],
-              "rotationDeg": 54.4,
-              "scale": 0.733,
-              "opacity": 0.635,
+              "rotationDeg": -11.2,
+              "scale": 0.65,
+              "opacity": 0.375,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                -123.7,
+                -40.2
+              ],
+              "rotationDeg": 45,
+              "scale": 0.65,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                102.5,
+                -33.4
+              ],
+              "rotationDeg": -78.7,
+              "scale": 0.45,
               "anchor": "face_centre"
             }
           ]
@@ -5312,35 +5074,224 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1,
+              0
+            ],
+            "rotationDeg": -0.7,
+            "scale": [
+              1.009,
+              0.987
+            ]
+          },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                118.7,
-                19.1
+                -130.6,
+                -36.4
               ],
-              "rotationDeg": 64.2,
-              "scale": 0.775,
-              "opacity": 0.238,
+              "rotationDeg": 33.8,
+              "scale": 0.65,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                109.4,
+                -39.3
+              ],
+              "rotationDeg": -67.5,
+              "scale": 0.45,
               "anchor": "face_centre"
             }
           ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit"
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3,
+              0
+            ],
+            "rotationDeg": -2,
+            "scale": [
+              1.014,
+              0.98
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                -137.4,
+                -29.2
+              ],
+              "rotationDeg": 22.5,
+              "scale": 0.65,
+              "opacity": 0.75,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                116.2,
+                -41.9
+              ],
+              "rotationDeg": -56.2,
+              "scale": 0.45,
+              "anchor": "face_centre"
+            }
+          ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit"
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2,
+              0
+            ],
+            "rotationDeg": -1.3,
+            "scale": [
+              1.013,
+              0.981
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                -144.3,
+                -18.9
+              ],
+              "rotationDeg": 11.3,
+              "scale": 0.65,
+              "opacity": 0.375,
+              "anchor": "face_centre"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                123.1,
+                -41.3
+              ],
+              "rotationDeg": -45,
+              "scale": 0.45,
+              "anchor": "face_centre"
+            }
+          ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit"
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.5,
+              0
+            ],
+            "rotationDeg": 0.3,
+            "scale": [
+              1.011,
+              0.984
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                130,
+                -37.4
+              ],
+              "rotationDeg": -33.7,
+              "scale": 0.45,
+              "anchor": "face_centre"
+            }
+          ]
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit"
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -1.5,
+              0
+            ],
+            "rotationDeg": 1,
+            "scale": [
+              1.007,
+              0.99
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                136.9,
+                -30.3
+              ],
+              "rotationDeg": -22.5,
+              "scale": 0.45,
+              "opacity": 0.75,
+              "anchor": "face_centre"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -1.3,
+              0
+            ],
+            "rotationDeg": 0.9,
+            "scale": [
+              1.003,
+              0.996
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                143.7,
+                -19.9
+              ],
+              "rotationDeg": -11.2,
+              "scale": 0.45,
+              "opacity": 0.375,
+              "anchor": "face_centre"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.7,
+              0
+            ],
+            "rotationDeg": 0.5,
+            "scale": [
+              1.001,
+              0.999
+            ]
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.2,
+              0
+            ],
+            "rotationDeg": 0.1
+          }
         },
         {
           "bodyFrame": "stand",
@@ -7947,44 +7898,32 @@
       "frames": [
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.2,
+              -0.1,
               0
             ],
-            "rotationDeg": -0.1,
+            "rotationDeg": 0.1,
             "scale": [
-              1.001,
-              0.999
+              1,
+              1.001
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 3.1,
+              "rotationDeg": -0.2,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -0.2
+              "rotationDeg": 0.1
             }
           }
         },
@@ -7993,29 +7932,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.6,
+              -0.4,
               0
             ],
-            "rotationDeg": -0.4,
+            "rotationDeg": 0.3,
             "scale": [
-              1.002,
-              0.997
+              0.998,
+              1.002
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 10.9,
+              "rotationDeg": -0.8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -0.7
+              "rotationDeg": 0.3
             }
           }
         },
@@ -8024,29 +7959,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.8,
+              -0.8,
               0
             ],
-            "rotationDeg": -0.5,
+            "rotationDeg": 0.5,
             "scale": [
-              1.003,
-              0.996
+              0.997,
+              1.004
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 14,
+              "rotationDeg": -1.4,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -0.9
+              "rotationDeg": 0.5
             }
           }
         },
@@ -8055,25 +7986,48 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              1.3,
+              -0.9,
               0
             ],
-            "rotationDeg": -0.8,
+            "rotationDeg": 0.6,
             "scale": [
-              1.005,
-              0.993
+              0.997,
+              1.005
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 22,
+              "rotationDeg": -1.6,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
+              ]
+            },
+            "kid_firefighter_front_helmet": {
+              "rotationDeg": 0.6
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2.1,
+              0
+            ],
+            "rotationDeg": -1.4,
+            "scale": [
+              1.008,
+              0.989
+            ]
+          },
+          "componentTransforms": {
+            "kid_firefighter_front_nozzle": {
+              "rotationDeg": 3.7,
+              "pivotPx": [
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
@@ -8086,29 +8040,25 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              2.6,
+              3.9,
               0
             ],
-            "rotationDeg": -1.8,
+            "rotationDeg": -2.6,
             "scale": [
-              1.01,
-              0.985
+              1.014,
+              0.98
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 46,
+              "rotationDeg": 6.9,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -2.9
+              "rotationDeg": -2.6
             }
           }
         },
@@ -8117,71 +8067,36 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              4,
+              4.4,
               0
             ],
-            "rotationDeg": -2.7,
+            "rotationDeg": -3,
             "scale": [
               1.016,
-              0.978
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 70,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -4.5
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.4,
-              0
-            ],
-            "rotationDeg": -3,
-            "scale": [
-              1.018,
-              0.975
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                25.4,
-                -31.2
+                27.9,
+                -37
               ],
-              "rotationDeg": 27.3,
-              "scale": 0.43,
+              "rotationDeg": -138,
+              "scale": 0.49,
               "anchor": "hand_right"
             }
           ]
@@ -8196,35 +8111,31 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                29.6,
-                -38.3
+                39.1,
+                -48.9
               ],
-              "rotationDeg": 39.4,
-              "scale": 0.451,
+              "rotationDeg": -125.4,
+              "scale": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -8239,45 +8150,41 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                33.9,
-                -43.1
+                50.2,
+                -56.9
               ],
-              "rotationDeg": 51.6,
-              "scale": 0.473,
+              "rotationDeg": -112.9,
+              "scale": 0.51,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                25.4,
-                -31.2
+                27.9,
+                -37
               ],
-              "rotationDeg": 27.3,
-              "scale": 0.43,
+              "rotationDeg": -138,
+              "scale": 0.49,
               "anchor": "hand_right"
             }
           ]
@@ -8292,45 +8199,41 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                38.1,
-                -45.7
+                61.4,
+                -61.3
               ],
-              "rotationDeg": 63.7,
-              "scale": 0.494,
+              "rotationDeg": -100.3,
+              "scale": 0.52,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                29.6,
-                -38.3
+                39.1,
+                -48.9
               ],
-              "rotationDeg": 39.4,
-              "scale": 0.451,
+              "rotationDeg": -125.4,
+              "scale": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -8345,55 +8248,51 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                42.4,
-                -45.9
+                72.5,
+                -61.8
               ],
-              "rotationDeg": 75.8,
-              "scale": 0.516,
+              "rotationDeg": -87.7,
+              "scale": 0.53,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                33.9,
-                -43.1
+                50.2,
+                -56.9
               ],
-              "rotationDeg": 51.6,
-              "scale": 0.473,
+              "rotationDeg": -112.9,
+              "scale": 0.51,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                25.4,
-                -31.2
+                27.9,
+                -37
               ],
-              "rotationDeg": 27.3,
-              "scale": 0.43,
+              "rotationDeg": -138,
+              "scale": 0.49,
               "anchor": "hand_right"
             }
           ]
@@ -8408,56 +8307,52 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                46.7,
-                -43.9
+                83.6,
+                -58.7
               ],
-              "rotationDeg": 88,
-              "scale": 0.537,
+              "rotationDeg": -75.1,
+              "scale": 0.54,
               "opacity": 0.857,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                38.1,
-                -45.7
+                61.4,
+                -61.3
               ],
-              "rotationDeg": 63.7,
-              "scale": 0.494,
+              "rotationDeg": -100.3,
+              "scale": 0.52,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                29.6,
-                -38.3
+                39.1,
+                -48.9
               ],
-              "rotationDeg": 39.4,
-              "scale": 0.451,
+              "rotationDeg": -125.4,
+              "scale": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -8472,66 +8367,62 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                50.9,
-                -39.6
+                94.8,
+                -51.7
               ],
-              "rotationDeg": 100.1,
-              "scale": 0.559,
+              "rotationDeg": -62.6,
+              "scale": 0.55,
               "opacity": 0.429,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                42.4,
-                -45.9
+                72.5,
+                -61.8
               ],
-              "rotationDeg": 75.8,
-              "scale": 0.516,
+              "rotationDeg": -87.7,
+              "scale": 0.53,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                33.9,
-                -43.1
+                50.2,
+                -56.9
               ],
-              "rotationDeg": 51.6,
-              "scale": 0.473,
+              "rotationDeg": -112.9,
+              "scale": 0.51,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                25.4,
-                -31.2
+                27.9,
+                -37
               ],
-              "rotationDeg": 27.3,
-              "scale": 0.43,
+              "rotationDeg": -138,
+              "scale": 0.49,
               "anchor": "hand_right"
             }
           ]
@@ -8546,56 +8437,52 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                46.7,
-                -43.9
+                83.6,
+                -58.7
               ],
-              "rotationDeg": 88,
-              "scale": 0.537,
+              "rotationDeg": -75.1,
+              "scale": 0.54,
               "opacity": 0.857,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                38.1,
-                -45.7
+                61.4,
+                -61.3
               ],
-              "rotationDeg": 63.7,
-              "scale": 0.494,
+              "rotationDeg": -100.3,
+              "scale": 0.52,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                29.6,
-                -38.3
+                39.1,
+                -48.9
               ],
-              "rotationDeg": 39.4,
-              "scale": 0.451,
+              "rotationDeg": -125.4,
+              "scale": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -8610,66 +8497,62 @@
             ],
             "rotationDeg": -3,
             "scale": [
-              1.018,
-              0.975
+              1.016,
+              0.977
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 8,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                50.9,
-                -39.6
+                94.8,
+                -51.7
               ],
-              "rotationDeg": 100.1,
-              "scale": 0.559,
+              "rotationDeg": -62.6,
+              "scale": 0.55,
               "opacity": 0.429,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                42.4,
-                -45.9
+                72.5,
+                -61.8
               ],
-              "rotationDeg": 75.8,
-              "scale": 0.516,
+              "rotationDeg": -87.7,
+              "scale": 0.53,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                33.9,
-                -43.1
+                50.2,
+                -56.9
               ],
-              "rotationDeg": 51.6,
-              "scale": 0.473,
+              "rotationDeg": -112.9,
+              "scale": 0.51,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                25.4,
-                -31.2
+                27.9,
+                -37
               ],
-              "rotationDeg": 27.3,
-              "scale": 0.43,
+              "rotationDeg": -138,
+              "scale": 0.49,
               "anchor": "hand_right"
             }
           ]
@@ -8679,61 +8562,57 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              4.4,
+              3.8,
               0
             ],
-            "rotationDeg": -3,
+            "rotationDeg": -2.6,
             "scale": [
-              1.018,
-              0.975
+              1.014,
+              0.98
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 6.9,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -2.6
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                46.7,
-                -43.9
+                83.6,
+                -58.7
               ],
-              "rotationDeg": 88,
-              "scale": 0.537,
+              "rotationDeg": -75.1,
+              "scale": 0.54,
               "opacity": 0.857,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                38.1,
-                -45.7
+                61.4,
+                -61.3
               ],
-              "rotationDeg": 63.7,
-              "scale": 0.494,
+              "rotationDeg": -100.3,
+              "scale": 0.52,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                29.6,
-                -38.3
+                39.1,
+                -48.9
               ],
-              "rotationDeg": 39.4,
-              "scale": 0.451,
+              "rotationDeg": -125.4,
+              "scale": 0.5,
               "anchor": "hand_right"
             }
           ]
@@ -8743,291 +8622,60 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              4.4,
+              2,
               0
             ],
-            "rotationDeg": -3,
+            "rotationDeg": -1.3,
             "scale": [
-              1.018,
-              0.975
+              1.007,
+              0.99
             ]
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 78,
+              "rotationDeg": 3.6,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -5
+              "rotationDeg": -1.3
             }
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                50.9,
-                -39.6
+                94.8,
+                -51.7
               ],
-              "rotationDeg": 100.1,
-              "scale": 0.559,
+              "rotationDeg": -62.6,
+              "scale": 0.55,
               "opacity": 0.429,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                42.4,
-                -45.9
+                72.5,
+                -61.8
               ],
-              "rotationDeg": 75.8,
-              "scale": 0.516,
+              "rotationDeg": -87.7,
+              "scale": 0.53,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                33.9,
-                -43.1
+                50.2,
+                -56.9
               ],
-              "rotationDeg": 51.6,
-              "scale": 0.473,
+              "rotationDeg": -112.9,
+              "scale": 0.51,
               "anchor": "hand_right"
             }
           ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              4.3,
-              0
-            ],
-            "rotationDeg": -2.9,
-            "scale": [
-              1.017,
-              0.976
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 74.8,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -4.8
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                45.5,
-                -44.7
-              ],
-              "rotationDeg": 88,
-              "scale": 0.537,
-              "opacity": 0.857,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                37,
-                -46.5
-              ],
-              "rotationDeg": 63.7,
-              "scale": 0.494,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3.7,
-              0
-            ],
-            "rotationDeg": -2.5,
-            "scale": [
-              1.015,
-              0.979
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 65.3,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -4.2
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                46.1,
-                -42.4
-              ],
-              "rotationDeg": 100.1,
-              "scale": 0.559,
-              "opacity": 0.429,
-              "anchor": "hand_right"
-            },
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                37.6,
-                -48.8
-              ],
-              "rotationDeg": 75.8,
-              "scale": 0.516,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.8,
-              0
-            ],
-            "rotationDeg": -1.9,
-            "scale": [
-              1.011,
-              0.984
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 49.3,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -3.2
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                35.1,
-                -49
-              ],
-              "rotationDeg": 88,
-              "scale": 0.537,
-              "opacity": 0.857,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              1.6,
-              0
-            ],
-            "rotationDeg": -1.1,
-            "scale": [
-              1.006,
-              0.991
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 28.7,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -1.8
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_drop",
-              "at": [
-                29.9,
-                -45.1
-              ],
-              "rotationDeg": 100.1,
-              "scale": 0.559,
-              "opacity": 0.429,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.7,
-              0
-            ],
-            "rotationDeg": -0.5,
-            "scale": [
-              1.003,
-              0.996
-            ]
-          },
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 12.7,
-              "pivotPx": [
-                209,
-                159
-              ]
-            },
-            "kid_firefighter_front_helmet": {
-              "rotationDeg": -0.8
-            }
-          }
         },
         {
           "bodyFrame": "stand",
@@ -9045,44 +8693,192 @@
           },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ],
-              "rotationDeg": 3.2,
+              "rotationDeg": 0.3,
               "pivotPx": [
-                209,
-                159
+                208,
+                166
               ]
             },
             "kid_firefighter_front_helmet": {
-              "rotationDeg": -0.2
+              "rotationDeg": -0.1
             }
-          }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                83.6,
+                -58.7
+              ],
+              "rotationDeg": -75.1,
+              "scale": 0.54,
+              "opacity": 0.857,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                61.4,
+                -61.3
+              ],
+              "rotationDeg": -100.3,
+              "scale": 0.52,
+              "anchor": "hand_right"
+            }
+          ]
         },
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.4,
+              0
+            ],
+            "rotationDeg": 0.3,
+            "scale": [
+              0.998,
+              1.002
+            ]
+          },
           "componentTransforms": {
             "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
+              "rotationDeg": -0.8,
+              "pivotPx": [
+                208,
+                166
+              ]
+            },
+            "kid_firefighter_front_helmet": {
+              "rotationDeg": 0.3
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                94.8,
+                -51.7
+              ],
+              "rotationDeg": -62.6,
+              "scale": 0.55,
+              "opacity": 0.429,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                72.5,
+                -61.8
+              ],
+              "rotationDeg": -87.7,
+              "scale": 0.53,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.4,
+              0
+            ],
+            "rotationDeg": 0.3,
+            "scale": [
+              0.999,
+              1.002
+            ]
+          },
+          "componentTransforms": {
+            "kid_firefighter_front_nozzle": {
+              "rotationDeg": -0.7,
+              "pivotPx": [
+                208,
+                166
+              ]
+            },
+            "kid_firefighter_front_helmet": {
+              "rotationDeg": 0.3
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                83.6,
+                -58.7
+              ],
+              "rotationDeg": -75.1,
+              "scale": 0.54,
+              "opacity": 0.857,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.2,
+              0
+            ],
+            "rotationDeg": 0.2,
+            "scale": [
+              0.999,
+              1.001
+            ]
+          },
+          "componentTransforms": {
+            "kid_firefighter_front_nozzle": {
+              "rotationDeg": -0.4,
+              "pivotPx": [
+                208,
+                166
+              ]
+            },
+            "kid_firefighter_front_helmet": {
+              "rotationDeg": 0.2
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_drop",
+              "at": [
+                94.8,
+                -51.7
+              ],
+              "rotationDeg": -62.6,
+              "scale": 0.55,
+              "opacity": 0.429,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.1,
+              0
+            ]
+          },
+          "componentTransforms": {
+            "kid_firefighter_front_nozzle": {
+              "rotationDeg": -0.1,
+              "pivotPx": [
+                208,
+                166
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_firefighter_front_nozzle": {
-              "offsetPx": [
-                -2,
-                -2
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },
