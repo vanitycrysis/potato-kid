@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Sky Fair Kid - fixed trestle and axle</title>
+  <title>Sky Fair Kid - loading stand</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke-width="6" d="M109 98 L128 58 L147 98 M105 98 H151"/>
-    <circle cx="128" cy="58" r="7" fill="#efd6a0" stroke-width="5"/>
+    <path fill="#809ba9" d="M21 228 L24 147 Q25 132 38 126 C40 175 78 212 128 212 C178 212 216 175 218 126 Q231 132 232 147 L235 228 Z"/>
   </g>
 </svg>

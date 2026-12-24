@@ -52736,40 +52736,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 1.9,
+              "rotationDeg": 2.1,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                0.8,
-                0.6
+                2.3,
+                2.4
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -0.3,
-                1
+                -2.4,
+                2.3
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -1,
-                0
+                -2.3,
+                -2.4
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                -0.3,
-                -1
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                0.9,
-                -0.6
+                2.4,
+                -2.3
               ]
             }
           }
@@ -52779,40 +52773,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 7.5,
+              "rotationDeg": 8.6,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                3.2,
-                2.7
+                8.7,
+                10.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -1.6,
-                3.9
+                -10.1,
+                8.7
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -4.2,
-                -0.3
+                -8.7,
+                -10.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                -1,
-                -4.1
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                3.5,
-                -2.2
+                10.1,
+                -8.7
               ]
             }
           }
@@ -52822,40 +52810,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 16.9,
+              "rotationDeg": 19.3,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                6.7,
-                6.6
+                17.3,
+                24.3
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -4.2,
-                8.4
+                -24.3,
+                17.3
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -9.3,
-                -1.4
+                -17.3,
+                -24.3
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                -1.6,
-                -9.3
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                8.3,
-                -4.3
+                24.3,
+                -17.3
               ]
             }
           }
@@ -52865,40 +52847,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 30,
+              "rotationDeg": 32.2,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                10.4,
-                12.9
+                23.8,
+                43.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -9,
-                13.9
+                -43.1,
+                23.8
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -16,
-                -4.3
+                -23.8,
+                -43.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                -0.9,
-                -16.5
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                15.5,
-                -5.9
+                43.1,
+                -23.8
               ]
             }
           }
@@ -52911,80 +52887,68 @@
               "rotationDeg": 45,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                12.8,
-                20.9
+                26.1,
+                63
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -15.9,
-                18.6
+                -63,
+                26.1
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -22.6,
-                -9.4
+                -26.1,
+                -63
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                1.9,
-                -24.4
+                63,
+                -26.1
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 57.9,
+              "pivotPx": [
+                128,
+                122
               ]
             },
-            "kid_sky_fair_front_green": {
+            "kid_sky_fair_front_rose": {
               "offsetPx": [
                 23.8,
-                -5.7
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 60,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                13,
-                29.2
+                82.8
               ]
             },
             "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                -82.8,
+                23.8
+              ]
+            },
+            "kid_sky_fair_front_blue": {
               "offsetPx": [
                 -23.8,
-                21.4
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                -27.7,
-                -16
+                -82.8
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                6.7,
-                -31.3
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                31.8,
-                -3.3
+                82.8,
+                -23.8
               ]
             }
           }
@@ -52994,40 +52958,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 75,
+              "rotationDeg": 70.7,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                11.1,
-                37.4
+                17.2,
+                101.6
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -32.1,
-                22.1
+                -101.6,
+                17.2
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -30.9,
-                -23.7
+                -17.2,
+                -101.6
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                13,
-                -36.7
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                38.9,
-                1
+                101.6,
+                -17.2
               ]
             }
           }
@@ -53037,40 +52995,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 90,
+              "rotationDeg": 83.6,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                7.1,
-                44.7
+                6.6,
+                118.4
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -40.3,
-                20.5
+                -118.4,
+                6.6
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -32,
-                -32
+                -6.6,
+                -118.4
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                20.5,
-                -40.3
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                44.7,
-                7.1
+                118.4,
+                -6.6
               ]
             }
           }
@@ -53080,40 +53032,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 105,
+              "rotationDeg": 96.4,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                1.3,
-                50.8
+                -7.5,
+                132.5
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -47.9,
-                16.9
+                -132.5,
+                -7.5
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -30.9,
-                -40.3
+                7.5,
+                -132.5
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                28.8,
-                -41.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                48.7,
-                14.4
+                132.5,
+                7.5
               ]
             }
           }
@@ -53123,40 +53069,71 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 120,
+              "rotationDeg": 109.3,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -5.8,
-                55.1
+                -24.3,
+                143.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -54.2,
-                11.5
+                -143.1,
+                -24.3
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -27.7,
-                -48
+                24.3,
+                -143.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                37.1,
-                -41.2
+                143.1,
+                24.3
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 122.2,
+              "pivotPx": [
+                128,
+                122
               ]
             },
-            "kid_sky_fair_front_green": {
+            "kid_sky_fair_front_rose": {
               "offsetPx": [
-                50.6,
-                22.5
+                -43.1,
+                149.7
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                -149.7,
+                -43.1
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                43.1,
+                -149.7
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                149.7,
+                43.1
               ]
             }
           }
@@ -53169,37 +53146,31 @@
               "rotationDeg": 135,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -13.8,
-                57.5
+                -63,
+                151.9
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -58.9,
-                4.6
+                -151.9,
+                -63
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -22.6,
-                -54.6
+                63,
+                -151.9
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                45,
-                -38.4
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                50.4,
-                30.9
+                151.9,
+                63
               ]
             }
           }
@@ -53209,40 +53180,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 150,
+              "rotationDeg": 147.9,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -22.2,
-                57.7
+                -82.8,
+                149.7
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -61.7,
-                -3.2
+                -149.7,
+                -82.8
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -16,
-                -59.7
+                82.8,
+                -149.7
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                51.8,
-                -33.7
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                48,
-                38.9
+                149.7,
+                82.8
               ]
             }
           }
@@ -53252,40 +53217,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 163.1,
+              "rotationDeg": 160.7,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -29.3,
-                56.1
+                -101.6,
+                143.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -62.4,
-                -10.5
+                -143.1,
+                -101.6
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -9.3,
-                -62.6
+                101.6,
+                -143.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                56.7,
-                -28.2
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                44.3,
-                45.2
+                143.1,
+                101.6
               ]
             }
           }
@@ -53295,40 +53254,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 172.5,
+              "rotationDeg": 173.6,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -34.1,
-                54
+                -118.4,
+                132.5
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -61.9,
-                -15.7
+                -132.5,
+                -118.4
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -4.2,
-                -63.7
+                118.4,
+                -132.5
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                59.3,
-                -23.7
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                40.8,
-                49.1
+                132.5,
+                118.4
               ]
             }
           }
@@ -53338,40 +53291,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 178.1,
+              "rotationDeg": 186.4,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -36.8,
-                52.4
+                -132.5,
+                118.4
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -61.2,
-                -18.8
+                -118.4,
+                -132.5
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                -1,
-                -64
+                132.5,
+                -118.4
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                60.5,
-                -20.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                38.5,
-                51.1
+                118.4,
+                132.5
               ]
             }
           }
@@ -53381,40 +53328,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 180,
+              "rotationDeg": 199.3,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -37.6,
-                51.8
+                -143.1,
+                101.5
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -60.9,
-                -19.8
+                -101.5,
+                -143.1
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                0,
-                -64
+                143.1,
+                -101.5
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                37.6,
-                51.8
+                101.5,
+                143.1
               ]
             }
           }
@@ -53424,298 +53365,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 180,
+              "rotationDeg": 212.2,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -37.6,
-                51.8
+                -149.7,
+                82.7
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -60.9,
-                -19.8
+                -82.7,
+                -149.7
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                0,
-                -64
+                149.7,
+                -82.7
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                37.6,
-                51.8
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 180,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -37.6,
-                51.8
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                0,
-                -64
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                37.6,
-                51.8
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 180,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -37.6,
-                51.8
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                0,
-                -64
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                60.9,
-                -19.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                37.6,
-                51.8
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 181.9,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -38.5,
-                51.1
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -60.5,
-                -20.8
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                1,
-                -64
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                61.2,
-                -18.8
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                36.8,
-                52.4
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 187.5,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -40.8,
-                49.1
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -59.3,
-                -23.7
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                4.2,
-                -63.7
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                61.9,
-                -15.7
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                34.1,
-                54
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 196.9,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -44.3,
-                45.2
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -56.7,
-                -28.2
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                9.3,
-                -62.6
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                62.4,
-                -10.5
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                29.3,
-                56.1
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 210,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -48,
-                38.9
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                -51.8,
-                -33.7
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                16,
-                -59.7
-              ]
-            },
-            "kid_sky_fair_front_red": {
-              "offsetPx": [
-                61.7,
-                -3.2
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                22.2,
-                57.7
+                82.7,
+                149.7
               ]
             }
           }
@@ -53728,37 +53405,31 @@
               "rotationDeg": 225,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -50.4,
-                30.9
+                -151.9,
+                62.9
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -45,
-                -38.4
+                -62.9,
+                -151.9
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                22.6,
-                -54.6
+                151.9,
+                -62.9
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                58.9,
-                4.6
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                13.8,
-                57.5
+                62.9,
+                151.9
               ]
             }
           }
@@ -53768,40 +53439,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 240,
+              "rotationDeg": 237.9,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -50.6,
-                22.5
+                -149.7,
+                43.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -37.1,
-                -41.2
+                -43.1,
+                -149.7
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                27.7,
-                -48
+                149.7,
+                -43.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                54.2,
-                11.5
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                5.8,
-                55.1
+                43.1,
+                149.7
               ]
             }
           }
@@ -53811,40 +53476,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 255,
+              "rotationDeg": 250.7,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -48.7,
-                14.4
+                -143.1,
+                24.3
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -28.8,
-                -41.8
+                -24.3,
+                -143.1
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                30.9,
-                -40.3
+                143.1,
+                -24.3
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                47.9,
-                16.9
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -1.3,
-                50.8
+                24.3,
+                143.1
               ]
             }
           }
@@ -53854,40 +53513,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 270,
+              "rotationDeg": 263.6,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -44.7,
-                7.1
+                -132.5,
+                7.4
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -20.5,
-                -40.3
+                -7.4,
+                -132.5
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                32,
-                -32
+                132.5,
+                -7.4
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                40.3,
-                20.5
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -7.1,
-                44.7
+                7.4,
+                132.5
               ]
             }
           }
@@ -53897,83 +53550,182 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 285,
+              "rotationDeg": 276.4,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -38.9,
-                1
+                -118.4,
+                -6.7
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -13,
-                -36.7
+                6.7,
+                -118.4
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                30.9,
-                -23.7
+                118.4,
+                6.7
               ]
             },
             "kid_sky_fair_front_red": {
-              "offsetPx": [
-                32.1,
-                22.1
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -11.1,
-                37.4
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 300,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -31.8,
-                -3.3
-              ]
-            },
-            "kid_sky_fair_front_gold": {
               "offsetPx": [
                 -6.7,
-                -31.3
+                118.4
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 289.3,
+              "pivotPx": [
+                128,
+                122
+              ]
+            },
+            "kid_sky_fair_front_rose": {
+              "offsetPx": [
+                -101.5,
+                -17.3
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                17.3,
+                -101.5
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                27.7,
-                -16
+                101.5,
+                17.3
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                23.8,
-                21.4
+                -17.3,
+                101.5
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 300.5,
+              "pivotPx": [
+                128,
+                122
               ]
             },
-            "kid_sky_fair_front_green": {
+            "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -13,
-                29.2
+                -85.2,
+                -23.2
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                23.2,
+                -85.2
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                85.2,
+                23.2
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                -23.2,
+                85.2
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 308.6,
+              "pivotPx": [
+                128,
+                122
+              ]
+            },
+            "kid_sky_fair_front_rose": {
+              "offsetPx": [
+                -72.9,
+                -25.5
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                25.5,
+                -72.9
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                72.9,
+                25.5
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                -25.5,
+                72.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 313.4,
+              "pivotPx": [
+                128,
+                122
+              ]
+            },
+            "kid_sky_fair_front_rose": {
+              "offsetPx": [
+                -65.4,
+                -26
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                26,
+                -65.4
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                65.4,
+                26
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                -26,
+                65.4
               ]
             }
           }
@@ -53986,37 +53738,31 @@
               "rotationDeg": 315,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -23.8,
-                -5.7
+                -62.9,
+                -26.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                -1.9,
-                -24.4
+                26.1,
+                -62.9
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                22.6,
-                -9.4
+                62.9,
+                26.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                15.9,
-                18.6
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -12.8,
-                20.9
+                -26.1,
+                62.9
               ]
             }
           }
@@ -54026,40 +53772,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 330,
+              "rotationDeg": 315,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -15.5,
-                -5.9
+                -62.9,
+                -26.1
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                0.9,
-                -16.5
+                26.1,
+                -62.9
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                16,
-                -4.3
+                62.9,
+                26.1
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                9,
-                13.9
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -10.4,
-                12.9
+                -26.1,
+                62.9
               ]
             }
           }
@@ -54069,40 +53809,34 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 343.1,
+              "rotationDeg": 317.5,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -8.3,
-                -4.3
+                -59.1,
+                -26
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                1.6,
-                -9.3
+                26,
+                -59.1
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                9.3,
-                -1.4
+                59.1,
+                26
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                4.2,
-                8.4
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -6.7,
-                6.6
+                -26,
+                59.1
               ]
             }
           }
@@ -54112,83 +53846,145 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_sky_fair_front_wheel": {
-              "rotationDeg": 352.5,
+              "rotationDeg": 325,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             },
             "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -3.5,
-                -2.2
+                -47.5,
+                -24.7
               ]
             },
             "kid_sky_fair_front_gold": {
               "offsetPx": [
-                1,
-                -4.1
+                24.7,
+                -47.5
               ]
             },
             "kid_sky_fair_front_blue": {
               "offsetPx": [
-                4.2,
-                -0.3
+                47.5,
+                24.7
               ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                1.6,
-                3.9
+                -24.7,
+                47.5
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 337.5,
+              "pivotPx": [
+                128,
+                122
               ]
             },
-            "kid_sky_fair_front_green": {
+            "kid_sky_fair_front_rose": {
               "offsetPx": [
-                -3.2,
+                -28.9,
+                -19.3
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                19.3,
+                -28.9
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                28.9,
+                19.3
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                -19.3,
+                28.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 350,
+              "pivotPx": [
+                128,
+                122
+              ]
+            },
+            "kid_sky_fair_front_rose": {
+              "offsetPx": [
+                -11.9,
+                -10
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                10,
+                -11.9
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                11.9,
+                10
+              ]
+            },
+            "kid_sky_fair_front_red": {
+              "offsetPx": [
+                -10,
+                11.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_sky_fair_front_wheel": {
+              "rotationDeg": 357.5,
+              "pivotPx": [
+                128,
+                122
+              ]
+            },
+            "kid_sky_fair_front_rose": {
+              "offsetPx": [
+                -2.8,
+                -2.7
+              ]
+            },
+            "kid_sky_fair_front_gold": {
+              "offsetPx": [
+                2.7,
+                -2.8
+              ]
+            },
+            "kid_sky_fair_front_blue": {
+              "offsetPx": [
+                2.8,
                 2.7
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_wheel": {
-              "rotationDeg": 358.1,
-              "pivotPx": [
-                128,
-                58
-              ]
-            },
-            "kid_sky_fair_front_rose": {
-              "offsetPx": [
-                -0.9,
-                -0.6
-              ]
-            },
-            "kid_sky_fair_front_gold": {
-              "offsetPx": [
-                0.3,
-                -1
-              ]
-            },
-            "kid_sky_fair_front_blue": {
-              "offsetPx": [
-                1,
-                0
-              ]
             },
             "kid_sky_fair_front_red": {
               "offsetPx": [
-                0.3,
-                1
-              ]
-            },
-            "kid_sky_fair_front_green": {
-              "offsetPx": [
-                -0.8,
-                0.6
+                -2.7,
+                2.8
               ]
             }
           }
@@ -54201,7 +53997,7 @@
               "rotationDeg": 360,
               "pivotPx": [
                 128,
-                58
+                122
               ]
             }
           }
@@ -54919,13 +54715,24 @@
         },
         {
           "bodyFrame": "stand",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 1.4,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.992,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -54934,11 +54741,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 5.4,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.876,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -54947,11 +54757,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 11.6,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                7.556,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -54960,11 +54783,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 15.6,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_breast": {
+              "scale": [
+                8,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -54973,11 +54809,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 17,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_breast": {
+              "scale": [
+                8,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -54986,11 +54835,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 14.7,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_breast": {
+              "scale": [
+                8,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -54999,11 +54861,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": 7.9,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_breast": {
+              "scale": [
+                8,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55012,11 +54887,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -3.6,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                -7.556,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55025,11 +54913,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -19.6,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -0.876,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55038,11 +54929,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -40.1,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -0.992,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55051,11 +54945,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -65.3,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55064,11 +54961,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -95,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55077,11 +54977,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -127,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55090,11 +54993,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -159,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55103,11 +55009,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -191,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55116,11 +55025,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -223,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -1,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55129,11 +55041,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -255,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -0.999,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55142,11 +55057,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -287.4,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -0.985,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55155,11 +55073,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -314.8,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                -0.924,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55168,11 +55089,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -337.2,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                -8.239,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55181,11 +55115,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -354.6,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                -7.508,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55194,11 +55141,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -367,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_breast": {
+              "scale": [
+                8,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55207,11 +55167,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -374.5,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                7.508,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55220,11 +55193,24 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -377,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.125,
+                0.125
+              ],
               "pivotPx": [
                 128,
-                51
+                66
+              ]
+            },
+            "kid_sculpture_park_front_quarter": {
+              "scale": [
+                8.239,
+                8
+              ],
+              "pivotPx": [
+                128,
+                146
               ]
             }
           }
@@ -55233,11 +55219,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -374.1,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.924,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55246,11 +55235,14 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -365.5,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.985,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
@@ -55259,79 +55251,29 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -356.9,
+            "kid_sculpture_park_front_bird": {
+              "scale": [
+                0.999,
+                1
+              ],
               "pivotPx": [
                 128,
-                51
+                66
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -354,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -354.7,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -357,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -359.2,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sculpture_park_front_spiral": {
-              "rotationDeg": -360,
-              "pivotPx": [
-                128,
-                51
-              ]
-            }
-          }
+          "faceState": "inherit"
         }
       ]
     },

@@ -4,8 +4,8 @@
   "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
-    "sculpture_park": [["kid_sculpture_park_front_plinth", "kid_sculpture_park_front_spiral"]],
-    "sky_fair": [["kid_sky_fair_front_wheel", "kid_sky_fair_front_rose"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_gold"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_blue"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_red"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_green"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_frame"]],
+    "sculpture_park": [["kid_sculpture_park_front_bird", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_quarter", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_breast", "kid_sculpture_park_front_post"]],
+    "sky_fair": [["kid_sky_fair_front_wheel", "kid_sky_fair_front_frame"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_rose"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_gold"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_blue"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_red"]],
     "pinwheel": [["kid_pinwheel_front_stick", "kid_pinwheel_front_blades"]],
     "water": [["kid_water_back_lining", "kid_water_front_pool"]],
     "hero": [["kid_hero_back_cape", "kid_hero_front_clasp"]],

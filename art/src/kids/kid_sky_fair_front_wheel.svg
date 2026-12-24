@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Sky Fair Kid - rim and five spokes</title>
+  <title>Sky Fair Kid - rim</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="128" cy="58" r="32" fill="#d3e4e8" stroke-width="5"/>
-    <path stroke-width="4" d="M128 58 L146.81 32.11 M128 58 L158.43 67.89 M128 58 V90 M128 58 L97.57 67.89 M128 58 L109.19 32.11"/>
+    <path fill="#96bbc0" fill-rule="evenodd" stroke-width="6" d="M31 122 a97 97 0 1 0 194 0 a97 97 0 1 0 -194 0 M44 122 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0"/>
   </g>
 </svg>

@@ -129,17 +129,17 @@ export const tier5 = {
     };
   }),
 
-  /** Bring a cabin to the top, pause for the view, then finish the circuit.
-   * The cabins ride the five spoke tips on free pivots, keeping their floors level. */
+  /** Four level cars on a Ferris wheel. Slow down for the last view from the top.
+   * Each cabin travels on the centreline of the broad rim. */
   sky_fair: bake(3, (t, i) => {
-    const turn = keys([[0, 0], [4, 30, 'in'], [12, 150, 'linear'], [16, 180, 'out'],
-      [19, 180], [23, 210, 'in'], [31, 330, 'linear'], [35, 360, 'out']])(i);
-    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 58], rot: turn } };
-    ['rose', 'gold', 'blue', 'red', 'green'].forEach((colour, n) => {
-      const a = (n + 0.5) * 2 * Math.PI / 5;
+    const turn = keys([[0, 0], [3, 19.3, 'in'], [24, 289.3, 'linear'], [28, 315, 'out'],
+      [29, 315], [35, 360]])(i);
+    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 122], rot: turn } };
+    ['rose', 'gold', 'blue', 'red'].forEach((colour, n) => {
+      const a = (n + 0.5) * Math.PI / 2;
       const b = a + turn * Math.PI / 180;
       parts[part('sky_fair', 'front_' + colour)] = {
-        x: 32 * (Math.sin(b) - Math.sin(a)), y: 32 * (Math.cos(a) - Math.cos(b)),
+        x: 89 * (Math.sin(b) - Math.sin(a)), y: 89 * (Math.cos(a) - Math.cos(b)),
       };
     });
     return { parts };
@@ -164,12 +164,29 @@ export const tier5 = {
     return pose;
   }),
 
-  /** A turn of the kinetic sculpture, springing just past its balance point. */
+  /** The statue holds still. Its dove turns to look the other way, then back.
+   * Three drawings share the point just inside the post. At rest the two
+   * foreshortened views sit under the post at one eighth their display size. */
   sculpture_park: bake(2.75, (t, i) => {
-    const turn = keys([[0, 0], [5, 17], [12, -95, 'in'], [17, -255, 'linear'],
-      [24, -377, 'out'], [28, -354], [32, -360]])(i);
+    const yaw = keys([[0, 0], [2, 0], [7, 90], [8, 90], [13, 180], [18, 180], [30, 0]])(i);
+    const side = yaw > 90 ? -1 : 1;
+    const angle = Math.min(yaw, 180 - yaw);
+    const profile = angle < 32;
+    const quarter = !profile && angle < 76;
+    const end = !profile && !quarter;
+    const width = Math.cos(angle * Math.PI / 180);
     return {
-      parts: { [part('sculpture_park', 'front_spiral')]: { about: [128, 51], rot: turn } },
+      parts: {
+        [part('sculpture_park', 'front_bird')]: {
+          about: [128, 66], sx: profile ? side * width : 0.125, sy: profile ? 1 : 0.125,
+        },
+        [part('sculpture_park', 'front_quarter')]: {
+          about: [128, 146], sx: quarter ? side * (6.4 + 2.4 * width) : 1, sy: quarter ? 8 : 1,
+        },
+        [part('sculpture_park', 'front_breast')]: {
+          about: [128, 146], sx: end ? 8 : 1, sy: end ? 8 : 1,
+        },
+      },
     };
   }),
 
