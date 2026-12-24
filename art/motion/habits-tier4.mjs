@@ -1,35 +1,27 @@
 // Habits of the tier 4 kids, D-099 (Lantern is with tier 3; Bee, Sleepy and Umbrella are in
 // habits.mjs). See habits.mjs for how habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
+import { flutter, fly, mark, MID, part, span, stretch, HEAD } from './habit-kit.mjs';
 import { bake, keys, sin } from './lib.mjs';
 
 export const tier4 = {
-  /** Picnic Kid: swings the basket back and forth and does two small skips on the spot. */
-  picnic: bake(2.4, (t) => {
-    const swing = 13 * sin(t / 1.2) * keys([[0, 0], [0.3, 1, 'out'], [1.9, 1], [2.4, 0, 'inOut']])(t);
-    const land = keys([[0, 1], [0.5, 1], [0.6, 0.96, 'out'], [0.75, 1.03, 'out'], [1.1, 1], [1.2, 0.96, 'out'], [1.35, 1.03, 'out'], [1.7, 1, 'inOut']])(t);
+  /** The cloth flips up in a breeze, then flaps once on the way down. */
+  picnic: bake(2.25, (t, i) => {
+    const flap = keys([[0, 0], [4, -0.07], [9, 1, 'out'], [12, 0.77], [15, 0.92], [20, 0, 'in'], [22, 0.17], [26, 0]])(i);
     return {
-      y: hop(t, 0.62, 0.4, 7) + hop(t, 1.22, 0.4, 7),
-      ...stretch(land),
+      faceX: -4 * flap, faceY: 3 * flap,
       parts: {
-        [part('picnic', 'front_basket')]: { rot: swing },
-        [part('picnic', 'front_hat')]: { y: (hop(t, 0.62, 0.4, 7) + hop(t, 1.22, 0.4, 7)) * -0.3, rot: swing * 0.2 },
-        [part('picnic', 'front_bib')]: { rot: -swing * 0.1 },
+        [part('picnic', 'front_cloth')]: { about: [119, 173], sy: 1 - 0.65 * flap, sx: 1 + 0.07 * flap },
       },
     };
   }),
 
-  /** Greenhouse Kid: lifts the roof like a lid to let the air in, and a leaf escapes. */
-  greenhouse: bake(2.6, (t) => {
-    const lift = keys([[0, 0], [0.4, -3, 'out'], [0.8, 16, 'out'], [1.6, 14], [2.1, 0, 'in'], [2.25, -2, 'out'], [2.5, 0]])(t);
+  /** The seedling by the glass stretches into a patch of sun. */
+  greenhouse: bake(2.5, (t, i) => {
+    const growth = keys([[0, 0], [5, -0.17], [13, 1, 'out'], [17, 0.9], [21, 1], [29, 0]])(i);
     return {
-      ...stretch(keys([[0, 1], [0.4, 0.97, 'out'], [0.8, 1.02, 'out'], [2.1, 1.01], [2.2, 0.97, 'in'], [2.5, 1, 'out']])(t)),
-      parts: {
-        [part('greenhouse', 'front_roof')]: { rot: -lift * 0.8, y: -lift * 0.35 },
-        [part('greenhouse', 'front_tray')]: { y: keys([[0, 0], [2.1, 0], [2.2, 1.5], [2.5, 0]])(t) },
-      },
-      marks: [fly('leaf', HEAD, t, 0.9, 1.1, 10, -30, 38, -30, { s0: 0.5, s1: 0.2, rot: -160, arc: 14 })],
+      faceX: -4 * growth,
+      parts: { [part('greenhouse', 'front_plant')]: { about: [59, 201], sy: 1 + 0.36 * growth, rot: 1 * growth } },
     };
   }),
 
@@ -77,26 +69,21 @@ export const tier4 = {
     };
   }),
 
-  /** Teapot Kid: comes to the boil; the lid rattles, steam jets, and it tips itself to pour. */
-  teapot: bake(2.8, (t) => {
-    const boil = t > 0.3 && t < 1.2 ? flutter(t) : 0;
-    const pour = keys([[0, 0], [1.2, 0], [1.6, -9, 'inOut'], [2.1, -9], [2.5, 0, 'inOut']])(t);
-    return {
-      rot: pour,
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [0.3, 1.02, 'inOut'], [1.2, 1.03], [1.6, 1, 'inOut']])(t)),
-      parts: {
-        [part('teapot', 'front_lid')]: { y: -2.5 * Math.max(0, boil), rot: 3 * boil },
-        [part('teapot', 'front_spout')]: { rot: pour * 0.3 },
-        [part('teapot', 'back_handle')]: { rot: pour * 0.2 },
-      },
-      marks: [
-        fly('steam', HEAD, t, 0.4, 0.7, -8, -30, -8, -36, { s0: 0.5, s1: 0.5 }),
-        fly('steam', HEAD, t, 0.8, 0.7, 8, -30, 8, -36, { s0: 0.5, s1: 0.5 }),
-        fly('drop', TORSO, t, 1.7, 0.45, -112, -2, -6, 40, { s0: 0.4, s1: 0.1 }),
-        fly('drop', TORSO, t, 1.95, 0.45, -114, 0, -6, 38, { s0: 0.4, s1: 0.1 }),
-      ],
+  /** The lid rattles, then two drops fall from the lip. */
+  teapot: bake(2.75, (t, i) => {
+    const spout = part('teapot', 'front_spout');
+    const tip = frame => {
+      const boil = frame > 3 && frame < 14 ? flutter(frame / 12) : 0;
+      return {
+        rot: keys([[0, 0], [14, 0], [20, -9], [26, -9], [32, 0]])(frame),
+        pivotY: MID,
+        parts: { [part('teapot', 'front_lid')]: { y: -3 * Math.max(0, boil), rot: 4 * boil } },
+      };
     };
+    const pose = tip(i);
+    pose.marks = [20, 23].map(start => cast('drop', onPart(tip(start), spout, 29, 126), i - start, 9,
+      -16, 55, { size: 0.51, grow: -0.16, arc: 6 }));
+    return pose;
   }),
 
   /** Three nibbles at the bite in the drawing, each shedding a biscuit crumb. */
@@ -107,12 +94,12 @@ export const tier4 = {
       const nib = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start) / 2));
       return {
         ...stretch(1 - 0.03 * nib), face: nib > 0.4 ? 'blink' : 'inherit',
-        parts: { [cookie]: { rot: -6 * nib, y: 2.5 * nib }, [part('cookie', 'front_pocket')]: { y: nib } },
+        parts: { [cookie]: { rot: -6 * nib, y: 2.5 * nib } },
       };
     };
     const pose = bite(i);
-    pose.marks = beats.map((start, n) => cast('crumb', onPart(bite(start), cookie, 154, 47), i - start, 9,
-      42 + n * 8, 43, { size: n === 1 ? 0.53 : 0.46, arc: 14, spin: 125 }));
+    pose.marks = beats.map((start, n) => cast('crumb', onPart(bite(start), cookie, 154, 36), i - start, 9,
+      52 + n * 7, 49, { size: n === 1 ? 0.53 : 0.46, arc: 14, spin: 125 }));
     return pose;
   }),
 
@@ -174,34 +161,22 @@ export const tier4 = {
     return pose;
   }),
 
-  /** Weather Vane Kid: the wind changes: the arrow swings round to point the other way, and back, the compass quivering after it. */
-  weather_vane: bake(2.6, (t) => {
-    // Seen from the front, a vane turning on its post narrows to nothing and opens out the other way.
-    const face = keys([[0, 1], [0.3, 1.06, 'out'], [0.9, -1, 'inOut'], [1.3, -1], [1.9, 1, 'inOut'], [2.1, 1.05, 'out'], [2.3, 1, 'inOut']])(t);
+  /** The rooster swings west, holds into the wind, then hunts for east. */
+  weather_vane: bake(2.5, (t, i) => {
+    const turn = keys([[0, 1], [4, 1.04], [7, 0.5, 'in'], [8, -0.5, 'linear'], [11, -1, 'out'], [16, -1], [19, -0.5, 'in'], [20, 0.5, 'linear'], [23, 1, 'out'], [26, 0.9], [29, 1]])(i);
     return {
-      rot: keys([[0, 0], [0.5, 2, 'inOut'], [1.2, -2, 'inOut'], [1.8, 0, 'inOut']])(t),
-      pivotY: MID,
-      parts: {
-        [part('weather_vane', 'front_arrow')]: { sx: Math.abs(face) < 0.08 ? 0.08 * Math.sign(face || 1) : face, about: 'centre' },
-        [part('weather_vane', 'front_compass')]: { rot: shake(t, 1.0, 1.0, 5, 14), about: 'centre' },
-      },
-      marks: [fly('tick', HEAD, t, 0.4, 0.4, -86, -30, 50, 0, { s0: 1, behind: true }), fly('tick', HEAD, t, 0.7, 0.4, -90, -8, 52, 0, { s0: 0.85, behind: true })],
+      faceX: 4 * (turn - 1) / 2,
+      parts: { [part('weather_vane', 'front_arrow')]: { about: [128, 70], sx: turn } },
     };
   }),
 
-  /** Balloon Kid: the balloon tugs upward and the kid goes up on its toes after it, basket swaying. */
-  balloon: bake(2.8, (t) => {
-    const lift = keys([[0, 0], [0.5, 1, 'out'], [1.9, 1], [2.5, 0, 'inOut']])(t);
-    const sway = lift * sin(t / 1.4);
+  /** A gust tips the balloon sideways. Its pull lifts both feet. */
+  balloon: bake(2.5, (t, i) => {
+    const tug = keys([[0, 0], [5, -0.2], [11, 1], [15, 0.8], [23, -0.13], [29, 0]])(i);
+    const rise = keys([[0, 0], [7, 0], [14, 1, 'out'], [23, 0, 'in'], [25, 0.11], [29, 0]])(i);
     return {
-      y: -3 * lift + 1 * sway,
-      ...stretch(1 + 0.02 * lift),
-      rot: 2 * sway,
-      pivotY: MID,
-      parts: {
-        [part('balloon', 'back_balloon')]: { y: -1 * lift, rot: 5 * sway },
-        [part('balloon', 'front_basket')]: { rot: -5 * sway },
-      },
+      y: -6 * rise, faceY: -2 * tug, faceX: 2 * tug,
+      parts: { [part('balloon', 'front_balloon')]: { about: [217, 101], rot: -4 * tug, y: -6 * tug } },
     };
   }),
 
@@ -225,18 +200,12 @@ export const tier4 = {
     };
   }),
 
-  /** Lifeguard Kid: on lookout. It leans to scan one way, then the other, the float held ready. */
-  lifeguard: bake(3, (t) => {
-    const side = keys([[0, 0], [0.5, -1, 'inOut'], [1.2, -1], [1.8, 1, 'inOut'], [2.4, 1], [2.9, 0, 'inOut']])(t);
+  /** Scan one shore, then the other, rolling the ring as the gaze leads. */
+  lifeguard: bake(2.5, (t, i) => {
+    const scan = keys([[0, 0], [6, -1], [10, -1], [18, 1], [22, 1], [27, 0]]);
     return {
-      rot: 3 * side,
-      pivotY: MID,
-      faceX: 5 * side,
-      ...stretch(1 + 0.02 * Math.abs(side)),
-      parts: {
-        [part('lifeguard', 'front_float')]: { rot: -8 * Math.abs(side), y: -4 * Math.abs(side) },
-        [part('lifeguard', 'front_buoy')]: { rot: -3 * side },
-      },
+      faceX: 5 * scan(i),
+      parts: { [part('lifeguard', 'front_buoy')]: { about: [128, 124], rot: 13 * scan(i - 2) } },
     };
   }),
 

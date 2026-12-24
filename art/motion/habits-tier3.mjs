@@ -277,17 +277,15 @@ export const tier3 = {
     };
   }),
 
-  /** Lantern Kid: the glow swells and sinks twice, like a slow breath, and the star badge winks. */
-  lantern: bake(3, (t) => {
-    const glow = 0.5 - 0.5 * Math.cos(clamp01(span(t, 0.3, 2.2)) * Math.PI * 4);
+  /** The wick nearly goes out, then flares back to life. */
+  lantern: bake(2.25, (t, i) => {
+    const light = keys([[0, 1], [4, 0.84], [6, 1.06], [11, 0.35], [13, 0.37], [16, 1.42, 'out'], [20, 0.88], [23, 1.08], [26, 1]])(i);
     return {
-      ...stretch(1 + 0.015 * glow),
+      face: i === 15 || i === 16 ? 'blink' : 'inherit',
+      faceY: 4 * (1 - light),
       parts: {
-        [part('lantern', 'back_glow')]: { sx: 1 + 0.08 * glow, sy: 1 + 0.08 * glow, about: 'centre' },
-        [part('lantern', 'front_star')]: { rot: 18 * glow, sx: 1 + 0.1 * glow, sy: 1 + 0.1 * glow, about: 'centre' },
-        [part('lantern', 'front_cap')]: { y: -1.5 * glow },
+        [part('lantern', 'front_flame')]: { about: [128, 208], sy: light, sx: 0.6 + 0.4 * light, rot: 14 * (1 - light) },
       },
-      marks: [fly('spark', TORSO, t, 0.75, 0.5, 36, 14, 8, -6, { s0: 0.3, s1: 0.5 }), fly('spark', TORSO, t, 1.85, 0.5, -40, 16, -8, -6, { s0: 0.3, s1: 0.5 })],
     };
   }),
 };

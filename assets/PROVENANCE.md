@@ -450,3 +450,7 @@ ChatGPT/Codex replaced Sculpture Park's curl with three original views of a ston
 ChatGPT/Codex drew original SVGs and authored motion for Aurora, Mosaic, Winter Market, Bonsai, Ice Sculptor, Steamboat, Snowglobe and Terrarium under D-107 and D-109. Claude accepted the snow-covered stall, the pine in its shallow tray and the paddle steamer in the first review.
 
 For the second review, Snowglobe's loose snow moves between the glass backing and the body. Terrarium has a corked jar with a mushroom and leaves rooted in moss. Aurora's rays ripple across a starry sky behind the kid. Ice Sculptor carves a fir from a block of ice with a pointed chisel. Mosaic turns the sun tile in a grouted arch. The six revised descriptions cover these five kids and Steamboat. The project scripts baked the clips and exported the sidecars and trimmed sprites. No external artwork was used.
+
+## ART-AUDIT batch 6 (2026-12-24)
+
+ChatGPT/Codex drew Lantern, Picnic, Greenhouse, Balloon, Weather Vane and Lifeguard in original SVG and revised Teapot and Cookie. The same pass widened Ice Sculptor's chisel grip and tapered Aurora's light. ChatGPT/Codex authored the eight habits and updated the text for Lantern, Picnic, Balloon and Weather Vane. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
