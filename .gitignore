@@ -8,3 +8,5 @@ playwright-report/
 test-results/
 *.log
 .review/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

@@ -17,9 +17,32 @@ The working arrangement, the review loop and the commands. The roles and the own
 4. Commit, push, open a pull request.
 5. **Codex reviews it** (below). Post the review on the pull request verbatim, labelled as Codex's, and answer each finding. Fix, push, review again, until a round is clean. Expect several rounds on a large change: most find real things.
 6. **Merge only on a clean Codex round and a green `ci` check:** `gh pr merge <n> --merge --subject "Merge PR #<n>: <NAME>, <summary> (reviewed by Codex)"`. `main` is protected: `ci` is required and the branch must contain the current `main`, so rebase and push again if `main` moved (`git push --force-with-lease`, allowed on `claude/` branches only, D-093).
-7. Update `docs/HANDOFF.md` and `docs/TASKS.md` when the state of the project changes.
+7. **Before merging,** the same pull request must bring `docs/TASKS.md` and `docs/HANDOFF.md` up to date (D-111): what this change finishes, and what comes next. Do it in the last push, so CI runs once.
 
 Disagreements with Codex go on the pull request. If one round does not settle one, bring both positions to the owner.
+
+## Long runs
+
+How the work keeps going for hours without the owner, and without one conversation holding everything (D-111).
+
+**Who does what in a run**
+
+| Role | Does | Does not |
+|---|---|---|
+| Main session (coordinator) | Picks the next task, starts Codex jobs, reads short reports, decides, commits, merges, keeps the notes current | Open whole capture sets, paste long logs or full Codex output into the conversation |
+| `art-reviewer` subagent (`.claude/agents/`) | One review round: captures, opens every sheet, writes `findings.md`, returns a short verdict | Edit art, commit, or review the same batch twice |
+| Other subagents, when useful | Noisy or separate work: a long test investigation, an engineering task in its own worktree | Small jobs the coordinator can do in a few steps |
+
+**One art batch**
+
+1. Write Codex's prompt to a file and start the job in the background, with its output sent to a file under `.review/`.
+2. When it ends, read the end of the output, commit Codex's files, and start an `art-reviewer`.
+3. Give `findings.md` to Codex for the next round. Start a new `art-reviewer` on the result. Repeat until every kid is accepted. After three rounds on the same kid, accept it or put it to the owner under "With the owner", and go on.
+4. Make the before and after sheet, look at that one sheet yourself, update the notes, open or update the pull request, and merge when CI is green.
+
+**While Codex works, or is out of usage:** do the next engineering task that is `todo` and not blocked, in a worktree that neither Codex nor a reviewer is using (`npm ci` there first if it has no `node_modules`). Its Codex review waits in line for the next free slot. When Codex reports a usage limit: commit what it left as work in progress, write the reset time in `docs/HANDOFF.md`, set a wake-up for just after it, and continue with engineering. Tell the owner, but do not wait for an answer.
+
+**If the conversation is lost or restarted,** nothing should be missing: `docs/HANDOFF.md`, `docs/TASKS.md`, the open pull requests and `.review/` are enough to continue. If they are not, the notes are too old: fix that first. Between large pieces of work (all the redraws done, a gate passed) a fresh session is the cheaper way to go on.
 
 ## Running Codex
 
@@ -53,7 +76,7 @@ If a session ends abruptly, unposted Codex results are in `~/.claude/plugins/dat
 
 ## Reviewing art
 
-See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run art:kids` must pass, then Claude reviews every drawing and frame, then the owner sees it.
+See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run art:kids` must pass, then a fresh `art-reviewer` subagent reviews every drawing and frame for Claude ("Long runs", above), then the owner sees it.
 
 ## Builds for the owner
 

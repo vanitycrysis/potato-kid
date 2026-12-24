@@ -105,7 +105,7 @@ Four costumes are one drawing with their stand, so the part that should spin can
 ## Review
 
 1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
-2. **Claude** reviews the art critically: opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, and kids that do not read as their name (D-098, D-109). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
+2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, and kids that do not read as their name (D-098, D-109). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
 3. **The owner** sees it after that.
 
 A prompt that worked is in the history of PR #127: name the decisions to judge against, list the files, say what changed since the last round, and ask for a verdict per kid.
