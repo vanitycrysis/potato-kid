@@ -37,6 +37,9 @@ for (const type of types) {
       [type, bodies, faces, GRID] as const,
     );
     expect(placed).toBe(bodies.length * faces.length);
+    // Every kid drawn (a costume loads when its type first appears), then a moment to settle: on a
+    // slow machine a fixed wait alone captured an empty map.
+    await page.waitForFunction(() => window.__PK__!.kids().every((k) => !!window.__PK__!.presentationOf(k.id)), undefined, { timeout: 60_000 });
     await page.waitForTimeout(900);
     await page.screenshot({ path: `${OUT}/${type}.png` });
     await page.addStyleTag({ content: 'html{filter:grayscale(1)}' });

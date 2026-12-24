@@ -47,6 +47,9 @@ for (const name of clips) {
         },
         { type, body: BODY, face: FACE, clip: clip!, frames, fps: motion.fps, g: GRID },
       );
+      // Every kid drawn (a costume loads when its type first appears), then a moment to settle: on a
+      // slow machine a fixed wait alone captured an empty map.
+      await page.waitForFunction(() => window.__PK__!.kids().every((k) => !!window.__PK__!.presentationOf(k.id)), undefined, { timeout: 60_000 });
       await page.waitForTimeout(900);
       await page.screenshot({ path: `${OUT}/motion-${name.replace(':', '-')}-${type}-${BODY}${face}${sheet ? `-${sheet + 1}` : ''}.png` });
       expect(errors).toEqual([]);
