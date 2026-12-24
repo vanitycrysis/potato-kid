@@ -648,6 +648,8 @@ export class Game {
   /** Advances one fixed step. */
   step(commands: Command[], dt: number = STEP): GameEvent[] {
     const events: GameEvent[] = [];
+    // A save may already be past a milestone added since: with a full Dex, no discovery is left to pay it.
+    this.payMilestones(events);
     const { seen, targeted } = this.applyCommands(commands, events);
     const world = this.state.world;
     // A drop resolves its contacts first: a partner walking away mustn't escape the touch
@@ -1801,10 +1803,17 @@ export class Game {
   private discover(type: KidId, events?: GameEvent[]): void {
     if (this.state.discoveredKids.includes(type)) return;
     this.state.discoveredKids.push(type);
+    this.payMilestones(events);
+  }
+
+  /** Pays every Dex milestone reached and not yet paid. */
+  private payMilestones(events?: GameEvent[]): void {
     const milestones = this.content.balance.economy.dexMilestones;
-    while (this.state.milestonesPaid < this.milestonesReached()) {
-      const m = milestones[this.state.milestonesPaid++]!;
-      this.earn(m.potatokens, 'milestone', events);
+    for (;;) {
+      const next = milestones[this.state.milestonesPaid];
+      if (!next || this.state.discoveredKids.length < next.kids) return;
+      this.state.milestonesPaid++;
+      this.earn(next.potatokens, 'milestone', events);
     }
   }
 

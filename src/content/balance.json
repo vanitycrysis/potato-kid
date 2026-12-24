@@ -72,6 +72,18 @@
       {
         "kids": 64,
         "potatokens": 12
+      },
+      {
+        "kids": 75,
+        "potatokens": 14
+      },
+      {
+        "kids": 87,
+        "potatokens": 16
+      },
+      {
+        "kids": 99,
+        "potatokens": 20
       }
     ],
     "offlineSummaryMinSeconds": 60
