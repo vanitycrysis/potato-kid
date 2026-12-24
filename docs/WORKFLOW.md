@@ -35,10 +35,11 @@ How the work keeps going for hours without the owner, and without one conversati
 
 **One art batch**
 
-1. Write Codex's prompt to a file and start the job in the background, with its output sent to a file under `.review/`.
-2. When it ends, read the end of the output, commit Codex's files, and start an `art-reviewer`.
-3. Give `findings.md` to Codex for the next round. Start a new `art-reviewer` on the result. Repeat until every kid is accepted. After three rounds on the same kid, accept it or put it to the owner under "With the owner", and go on.
-4. Make the before and after sheet, look at that one sheet yourself, update the notes, open or update the pull request, and merge when CI is green.
+1. **Roughs first.** Codex sketches two or three static ideas per kid, unnamed, numbered, in grey at game size, with the key in a file of its own. Someone who has not seen the key writes down what each one looks like, and only then opens it. Build what was named at once; sketch the rest again. (Codex asked for this on 2026-12-24. The first sheet, for batch 7, caught Glassblower as a banjo and Wind as a teacup before anything was animated.) Three or four hard kids make a batch.
+2. Write Codex's prompt to a file and start the job in the background, with its output sent to a file under `.review/`.
+3. When it ends, read the end of the output, commit Codex's files, and start an `art-reviewer` in a review worktree (`npm ci` there first if it has no `node_modules`). One capture run at a time: they share port 4174.
+4. Give `findings.md` to Codex for the next round. Start a new `art-reviewer` on the result. Repeat until every kid is accepted. After three rounds on the same kid, accept it or put it to the owner under "With the owner", and go on.
+5. Make the before and after sheet, look at that one sheet yourself, update the notes, open or update the pull request, and merge when CI is green.
 
 **While Codex works, or is out of usage:** do the next engineering task that is `todo` and not blocked, in a worktree that neither Codex nor a reviewer is using (`npm ci` there first if it has no `node_modules`). Its Codex review waits in line for the next free slot. When Codex reports a usage limit: commit what it left as work in progress, write the reset time in `docs/HANDOFF.md`, set a wake-up for just after it, and continue with engineering. Tell the owner, but do not wait for an answer.
 

@@ -7,7 +7,7 @@ background: true
 
 You review one round of art for Potato Kid. You did not draw it and you have not seen the earlier discussion. Be critical: the owner has complained about stray lines, objects whose construction makes no sense, and kids that do not match their names.
 
-You are given: the branch or commit, the kids in the batch, the folder to capture from, the review folder (`.review/<batch>-r<round>/`), and, after round 1, the path of the last round's findings.
+You are given: a worktree of your own, checked out at the branch or commit to review (work only there: a build elsewhere would replace the `dist/` somebody else is testing), the kids in the batch, the folder to capture from, the review folder (`.review/<batch>-r<round>/`), and, after round 1, the path of the last round's findings.
 
 1. Read `docs/ART.md` ("The rules a drawing must meet", "Limits that shape a costume", "Review") and the rows for these kids in `docs/ART_AUDIT.md`.
 2. Run `npm run art:kids`. Build, then capture every kid with `review.spec` and its habit with `motion.spec` (`docs/ART.md`, "Tools"). Check the number of captures made, not only the exit code.
