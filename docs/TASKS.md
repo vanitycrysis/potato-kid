@@ -18,7 +18,7 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 
 | ID | Owner | Task | Status | Done when |
 |---|---|---|---|---|
-| ART-AUDIT | Codex (art) / Claude (review) | D-109: redraw what `ART_AUDIT.md` lists, in its batches of up to eight, worst first. It takes in COSTUME-READ, COSTUME-SPLIT and LEGACY-ART below, so no kid is redrawn twice | **doing**: batches 1 to 5 merged (39 kids: #131, #132, #134, #135, #136); batch 6 accepted, waiting for a code review of two test fixes (#137); batches 7 to 10 to do (30 kids), 7 sketched | Every listed kid redrawn or corrected; each batch passes `npm run art:kids` and Claude's review; the owner sees before and after |
+| ART-AUDIT | Codex (art) / Claude (review) | D-109: redraw what `ART_AUDIT.md` lists, in its batches of up to eight, worst first. It takes in COSTUME-READ, COSTUME-SPLIT and LEGACY-ART below, so no kid is redrawn twice | **doing**: batches 1 to 6 merged (47 kids: #131, #132, #134 to #137); batches 7 to 10 to do (30 kids), 7 sketched | Every listed kid redrawn or corrected; each batch passes `npm run art:kids` and Claude's review; the owner sees before and after |
 | LINE-BOIL | Claude (engine) / Codex (art) | D-108: bring the motion study's line boil into the game. Choose between redrawn body frames and a displacement shader, within the texture budget; still under reduced motion | todo | The owner likes it on the device; frame rate logged before and after |
 | COSTUME-READ | Codex (art) / Claude (review) | D-101: redraw tier 4 and 5 costumes around one large shape so rarer kids read at game size. Today most are a small cap and a hand prop | todo, inside ART-AUDIT | Each redrawn costume passes `npm run art:kids` and Claude's art review; a side-by-side sheet at 55 px for the owner |
 | COSTUME-SPLIT | Codex (art) / Claude (review) | Split four one-piece costumes so their wheels can spin: Sky Fair's wheel, Windmill's sails, Pinwheel, Sculpture Park's spiral (`docs/ART.md`, "Habits"). Then give them spinning habits | todo, inside ART-AUDIT | Each is two components; habits updated; checks and review pass |
@@ -29,7 +29,7 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 | SPLIT-SCENE | Claude | D-101: move map input (drag, tap, pinch, pan) out of `src/render/scene.ts` (about 1,870 lines) into a module of its own | todo | As above |
 | FRAME-ALLOC | Claude | D-101: `MapScene.frame` builds a map, a set and an object per kid every frame. Reuse them | todo | No allocation per frame in the kid loop; fps logged before and after |
 | DEBUG-HOOKS | Claude | The `?debug=1` hooks ship in the release bundle | todo | A release build without them, and the end-to-end suite still running against a build with them |
-| DEX-MILESTONES | Claude (numbers) | Dex milestones stop at 64 kids; the roster is 99 | todo | Milestones to the full roster, checked with `npm run balance` |
+| DEX-MILESTONES | Claude (numbers) | Dex milestones stop at 64 kids; the roster is 99 | doing (`claude/dex-milestones`) | Milestones to the full roster, checked with `npm run balance` |
 | MOTION-SIZE | Claude | The baked motion file adds about 630 KB to the bundle before compression | later | Only if the APK size or load time shows it |
 | TROPHY-MAP | Both | D-064: a second map to display special kids, bought at an absurd price | later (after gate 4) | — |
 | EXPEDITIONS | — | D-065: sending kids out to gather | parked (owner idea) | — |
