@@ -59,8 +59,12 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
    * whether the child is drawn, its clip and its effects.
    */
   const slowFusion = async (page: Page, delay: number, ms: number) => {
+    // The delay runs once, from the costume's first file. One per file would add up: Pixi loads
+    // one file per processor core at a time (four on CI), and a costume may have more files than that.
+    let ready: Promise<void> | undefined;
     await page.route('**/kid_lantern_*', async (route) => {
-      await new Promise((r) => setTimeout(r, delay));
+      ready ??= new Promise((r) => setTimeout(r, delay));
+      await ready;
       await route.continue();
     });
     const errors = await boot(page, '?seed=3&debug=1&calm=1');
