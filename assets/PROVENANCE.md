@@ -441,4 +441,6 @@ ChatGPT/Codex hand-drew original SVGs for Pinwheel, Sky Fair, Sculpture Park, Wh
 
 After Claude's first review, ChatGPT/Codex drew a full-size rim, four level cars and a fixed loading platform for Sky Fair. The new habit carries the cars around the kid and pauses a car at the top. The description now follows the ride.
 
+For the second Sky Fair review, ChatGPT/Codex drew a sky backing, fitted liners, a single-outline rim, two sloping supports and four hanging gondolas. The round liner includes a small piece that follows the head as the kid sits. The gondolas stay upright as their pins travel around the rim. All drawings and motion changes are original to Potato Kid.
+
 ChatGPT/Codex replaced Sculpture Park's curl with three original views of a stone dove turning on a fixed mount. The kid poses on a stepped grey plinth with a brass plate. The new description gives the piece a title. Both revisions use hand-authored SVG and motion data, with the project scripts generating the sidecars and sprites.

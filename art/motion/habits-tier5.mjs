@@ -130,16 +130,16 @@ export const tier5 = {
   }),
 
   /** Four level cars on a Ferris wheel. Slow down for the last view from the top.
-   * Each cabin travels on the centreline of the broad rim. */
+   * The hanger pins follow the rim, slightly inset vertically for clearance over the platform. */
   sky_fair: bake(3, (t, i) => {
     const turn = keys([[0, 0], [3, 19.3, 'in'], [24, 289.3, 'linear'], [28, 315, 'out'],
       [29, 315], [35, 360]])(i);
-    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 122], rot: turn } };
+    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 115], rot: turn } };
     ['rose', 'gold', 'blue', 'red'].forEach((colour, n) => {
       const a = (n + 0.5) * Math.PI / 2;
       const b = a + turn * Math.PI / 180;
       parts[part('sky_fair', 'front_' + colour)] = {
-        x: 89 * (Math.sin(b) - Math.sin(a)), y: 89 * (Math.cos(a) - Math.cos(b)),
+        x: 89 * (Math.sin(b) - Math.sin(a)), y: 85 * (Math.cos(a) - Math.cos(b)),
       };
     });
     return { parts };

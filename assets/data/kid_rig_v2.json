@@ -6382,6 +6382,34 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_sky_fair_back_sky",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.99,
+              0.99
+            ],
+            "squat": [
+              0.936,
+              0.936
+            ],
+            "bean": [
+              0.995,
+              0.995
+            ]
+          }
+        },
+        {
           "asset": "kid_sky_fair_front_frame",
           "status": "final",
           "layer": "front",
@@ -6392,20 +6420,104 @@
           ],
           "fitByBody": {
             "round": [
-              0.975,
-              0.91
+              1,
+              0.937
             ],
             "tall": [
-              0.93,
-              0.76
+              0.929,
+              0.61
             ],
             "squat": [
-              1.079,
-              1.02
+              1.07,
+              1.002
             ],
             "bean": [
-              0.975,
-              0.91
+              1,
+              0.695
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_crown",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_liner",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              1,
+              0.884
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_bean",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              1,
+              1
             ]
           }
         },
@@ -6424,16 +6536,16 @@
               1
             ],
             "tall": [
-              1,
-              1
+              0.99,
+              0.99
             ],
             "squat": [
-              0.98,
-              0.98
+              0.936,
+              0.936
             ],
             "bean": [
-              1,
-              1
+              0.995,
+              0.995
             ]
           }
         },
@@ -6452,12 +6564,12 @@
               1
             ],
             "tall": [
-              1,
+              0.958,
               1
             ],
             "squat": [
-              0.98,
-              0.98
+              0.983,
+              0.988
             ],
             "bean": [
               1,
@@ -6480,12 +6592,12 @@
               1
             ],
             "tall": [
-              1,
+              0.958,
               1
             ],
             "squat": [
-              0.98,
-              0.98
+              0.983,
+              0.988
             ],
             "bean": [
               1,
@@ -6508,12 +6620,12 @@
               1
             ],
             "tall": [
-              1,
+              0.958,
               1
             ],
             "squat": [
-              0.98,
-              0.98
+              0.983,
+              0.988
             ],
             "bean": [
               1,
@@ -6536,12 +6648,12 @@
               1
             ],
             "tall": [
-              1,
+              0.958,
               1
             ],
             "squat": [
-              0.98,
-              0.98
+              0.983,
+              0.988
             ],
             "bean": [
               1,
