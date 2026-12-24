@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Aurora Kid - polar night</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#586d85" stroke-width="6" d="M22 94 Q22 60 33 44 C56 43 79 14 118 17 C157 18 172 49 232 17 Q238 65 225 121 C193 93 156 111 110 113 Q56 113 22 150 Z Z"/>
+    <path fill="#fff1d5" stroke="none" d="M46 50 Q48 62 59 64 Q48 66 46 78 Q44 66 33 64 Q44 62 46 50 M214 84 Q216 94 224 95 Q216 97 214 106 Q212 97 204 95 Q212 94 214 84"/>
+    <circle cx="67" cy="47" r="3.5" fill="#fff1d5" stroke="none"/>
+  </g>
+</svg>

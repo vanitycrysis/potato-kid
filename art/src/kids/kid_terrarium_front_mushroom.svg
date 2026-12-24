@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>terrarium costume: mushroom</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M112 189 L143 189 L144 207 L112 207 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M122 202 L122 197 L134 197 L134 202 Z" fill="#d8b576" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M117 196 Q128 180 139 196 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Terrarium Kid - spotted toadstool</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fff1d5" stroke-width="5" d="M51 183 L55 220 H79 L68 182 Z"/>
+    <path fill="#bd655b" stroke-width="6" d="M32 188 Q32 164 50 163 C65 160 82 171 88 181 Q88 185 60 189 Q32 194 32 188 Z"/>
+    <path stroke="#fff1d5" stroke-width="8" d="M44 182 h1 M53 174 h1 M70 178 h1"/>
+  </g>
 </svg>

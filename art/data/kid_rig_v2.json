@@ -5050,13 +5050,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_terrarium_front_jar",
+          "asset": "kid_terrarium_back_glass",
           "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
+          "layer": "back",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            55
+            224
           ],
           "fitByBody": {
             "round": [
@@ -5064,16 +5064,72 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0.925,
+              1.02
             ],
             "squat": [
-              1.08,
-              0.94
+              1.073,
+              0.93
             ],
             "bean": [
+              1.025,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_terrarium_front_jar",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
               1,
               1
+            ],
+            "tall": [
+              0.925,
+              1.02
+            ],
+            "squat": [
+              1.073,
+              0.93
+            ],
+            "bean": [
+              1.025,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_terrarium_front_leaves",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.925,
+              1.02
+            ],
+            "squat": [
+              1.073,
+              0.93
+            ],
+            "bean": [
+              1.025,
+              0.99
             ]
           }
         },
@@ -5081,10 +5137,10 @@
           "asset": "kid_terrarium_front_mushroom",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            166
+            224
           ],
           "fitByBody": {
             "round": [
@@ -5092,16 +5148,44 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.925,
+              1.02
             ],
             "squat": [
-              1.08,
-              0.9
+              1.073,
+              0.81
             ],
             "bean": [
+              1.025,
+              0.88
+            ]
+          }
+        },
+        {
+          "asset": "kid_terrarium_front_moss",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
               1,
               1
+            ],
+            "tall": [
+              0.925,
+              1.02
+            ],
+            "squat": [
+              1.073,
+              0.93
+            ],
+            "bean": [
+              1.025,
+              0.99
             ]
           }
         }
@@ -5411,6 +5495,34 @@
           }
         },
         {
+          "asset": "kid_snowglobe_back_snow",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.92,
+              1.02
+            ],
+            "squat": [
+              1.074,
+              0.93
+            ],
+            "bean": [
+              1.02,
+              0.99
+            ]
+          }
+        },
+        {
           "asset": "kid_snowglobe_front_glass",
           "status": "final",
           "layer": "front",
@@ -5483,19 +5595,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.94
             ],
             "tall": [
-              0.91,
+              0.915,
               1
             ],
             "squat": [
-              1.06,
-              0.8
+              1.083,
+              0.81
             ],
             "bean": [
-              1.045,
-              0.9
+              1.047,
+              0.91
             ]
           }
         },
@@ -5518,11 +5630,11 @@
               1
             ],
             "squat": [
-              0.94,
+              0.92,
               0.94
             ],
             "bean": [
-              1,
+              0.96,
               1
             ]
           }
@@ -5894,13 +6006,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_aurora_front_sky",
+          "asset": "kid_aurora_back_sky",
           "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
+          "layer": "back",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            55
+            224
           ],
           "fitByBody": {
             "round": [
@@ -5908,27 +6020,27 @@
               1
             ],
             "tall": [
-              0.94,
-              0.82
+              0.92,
+              1.015
             ],
             "squat": [
-              1.07,
-              1
+              1.077,
+              0.93
             ],
             "bean": [
-              0.94,
-              1
+              1.03,
+              0.99
             ]
           }
         },
         {
-          "asset": "kid_aurora_front_curtain",
+          "asset": "kid_aurora_back_west",
           "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
+          "layer": "back",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            55
+            224
           ],
           "fitByBody": {
             "round": [
@@ -5936,16 +6048,100 @@
               1
             ],
             "tall": [
-              0.94,
-              0.82
+              0.92,
+              1.015
             ],
             "squat": [
-              1.07,
-              1
+              1.077,
+              0.93
             ],
             "bean": [
-              0.94,
+              1.03,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_aurora_back_centre",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
               1
+            ],
+            "tall": [
+              0.92,
+              1.015
+            ],
+            "squat": [
+              1.077,
+              0.93
+            ],
+            "bean": [
+              1.03,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_aurora_back_east",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.92,
+              1.015
+            ],
+            "squat": [
+              1.077,
+              0.93
+            ],
+            "bean": [
+              1.03,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_aurora_back_ribbon",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.92,
+              1.015
+            ],
+            "squat": [
+              1.077,
+              0.93
+            ],
+            "bean": [
+              1.03,
+              0.99
             ]
           }
         }

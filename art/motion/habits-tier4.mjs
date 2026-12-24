@@ -64,20 +64,17 @@ export const tier4 = {
     return pose;
   }),
 
-  /** Bubbles lift from the mushroom cap into the dome of the jar. */
-  terrarium: bake(2.6, (t, i) => {
-    const jar = part('terrarium', 'front_jar');
-    const rock = keys([[0, 0], [5, -8], [13, 7], [23, -4], [29, 0]])(i);
-    const pose = {
-      rot: rock / 4, pivotY: MID,
-      parts: { [jar]: { about: [84, 79], rot: rock } },
+  /** The toadstool pushes up through the moss. The leaves bob beside it. */
+  terrarium: bake(2.5, (t, i) => {
+    const pop = keys([[0, 1], [6, 0.48], [11, 1.12, 'out'], [16, 0.91], [22, 1]])(i);
+    const lean = keys([[0, 0], [7, 5], [13, -4], [19, 2], [27, 0]])(i);
+    return {
+      faceX: -3 * (1 - pop), faceY: 3 * (1 - pop),
+      parts: {
+        [part('terrarium', 'front_mushroom')]: { about: [62, 213], sy: pop },
+        [part('terrarium', 'front_leaves')]: { about: [192, 204], rot: lean, sy: 0.55 + 0.45 * pop },
+      },
     };
-    pose.marks = [5, 15].map((start, n) => {
-      const k = span(i, start, 12);
-      return k >= 0 && mark('bubble', ...onPart(pose, jar, 85 + (n ? -1 : 1) * 5 * sin(k / 2), 48 - 18 * k),
-        { s: 0.29 + 0.13 * k, a: Math.min(1, 4 * k, 5 * (1 - k)) });
-    });
-    return pose;
   }),
 
   /** Teapot Kid: comes to the boil; the lid rattles, steam jets, and it tips itself to pour. */
@@ -148,33 +145,32 @@ export const tier4 = {
     };
   }),
 
-  /** A quick shake. The snow circles slowly back to its bank. */
+  /** The loose snow flies up inside the glass, then drifts down behind the kid. */
   snowglobe: bake(3, (t, i) => {
-    const glass = part('snowglobe', 'front_glass');
     const tilt = keys([[0, 0], [4, -2], [7, 3], [10, -2], [13, 1], [17, 0]])(i);
-    const pose = { rot: tilt, pivotY: MID, face: i > 5 && i < 10 ? 'blink' : 'inherit' };
-    pose.marks = [-1, 1].map((side, n) => {
-      const k = span(i, 4 + 4 * n, 26);
-      if (k < 0) return null;
-      const angle = Math.PI * (0.71 - 1.42 * k);
-      return mark('flurry', ...onPart(pose, glass, 128 + side * 87 * Math.sin(angle), 108 - 58 * Math.cos(angle)),
-        { s: 0.58 + 0.09 * sin(2 * k), rot: 110 * side * k, a: Math.min(1, k * 10, (1 - k) * 7) });
-    });
-    return pose;
+    const lift = keys([[4, 0], [11, 1, 'out'], [32, 0]])(i);
+    return {
+      rot: tilt, pivotY: MID, face: i > 5 && i < 10 ? 'blink' : 'inherit',
+      parts: {
+        [part('snowglobe', 'back_snow')]: {
+          about: [128, 120], sx: 1 + 0.24 * lift, x: 7 * lift * sin((i - 7) / 13), y: -68 * lift, rot: 3 * lift * sin(i / 18),
+        },
+      },
+    };
   }),
 
-  /** Draw back, shave the ice behind the wing and check the new edge. */
+  /** Draw back, score the ice, then check the new edge. */
   ice_sculptor: bake(2.25, (t, i) => {
     const chisel = part('ice_sculptor', 'front_chisel');
     const ice = part('ice_sculptor', 'front_ice');
     const cut = keys([[0, 0], [7, 1], [9, 1], [11, -0.5, 'in'], [14, 0.3], [23, 0]])(i);
     const pose = {
       face: i === 11 ? 'blink' : 'inherit',
-      parts: { [chisel]: { rot: 14 * cut, y: -5 * cut } },
+      parts: { [chisel]: { rot: 10 * cut, y: -5 * cut } },
     };
     const k = span(i, 12, 11);
-    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 153 - 74 * k, 199 - 3 * k),
-      { s: 0.72 * sin(k / 2), rot: 90 * k })];
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 126 - 50 * k, 207 - 2 * k),
+      { s: 0.54 * sin(k / 2), rot: 90 * k })];
     return pose;
   }),
 
@@ -259,14 +255,20 @@ export const tier4 = {
     };
   }),
 
-  /** The rays brighten from west to east, folding back into the ribbon at rest. */
+  /** One swell of light runs from west to east. */
   aurora: bake(2.5, (t, i) => {
-    const sweep = keys([[0, 0], [6, -1], [16, 1], [24, -0.2], [29, 0]])(i);
-    const glow = keys([[0, 1], [5, 0.25], [12, 1.03], [20, 0.48], [29, 1]])(i);
+    const sweep = keys([[0, 0], [6, -1], [18, 1], [23, 1], [29, 0]])(i);
+    const ripple = (delay, x) => {
+      const k = keys([[0, 0], [4, -0.22], [9, 1], [15, -0.17], [19, 0]])(i - delay);
+      return { about: [x, 76], sy: 1 - 0.54 * k, rot: 4 * k };
+    };
     return {
       faceX: 5 * sweep, faceY: -3 * Math.abs(sweep),
       parts: {
-        [part('aurora', 'front_curtain')]: { about: [169, 53], x: 6 * sweep, sx: 0.72 + glow * 0.28, sy: glow, rot: 5 * sweep },
+        [part('aurora', 'back_west')]: ripple(0, 63),
+        [part('aurora', 'back_centre')]: ripple(5, 132),
+        [part('aurora', 'back_east')]: ripple(10, 206),
+        [part('aurora', 'back_ribbon')]: { about: [128, 60], rot: -3 * sweep },
       },
     };
   }),

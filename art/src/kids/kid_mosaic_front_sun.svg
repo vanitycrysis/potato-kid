@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Mosaic Kid - rising sun tile</title>
+  <title>Mosaic Kid - the last tile</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#efd6a0" stroke="none" d="M102 83 L117 51 L144 47 L160 83 Z"/>
+    <path fill="#efd6a0" stroke="none" d="M103 80 Q104 58 128 57 Q151 58 153 80 Z"/>
   </g>
 </svg>

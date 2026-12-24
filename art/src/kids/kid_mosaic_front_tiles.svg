@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Mosaic Kid - sunrise mosaic</title>
+  <title>Mosaic Kid - sky tiles and five rays in pale grout</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#1a1a1a" d="M30 87 L37 49 L87 20 L153 18 L207 47 L223 87 Z"/>
+    <path fill="#fff1d5" d="M36 87 C37 45 78 18 126 18 C174 17 216 43 220 87 Z"/>
     <g stroke="none">
-      <path fill="#809ba9" d="M102 83 L117 51 L144 47 L160 83 Z"/>
-      <path fill="#809ba9" d="M41 83 L77 55 L101 67 L94 83 Z M158 62 L185 48 L214 83 L168 83 Z"/>
-      <path fill="#d3e4e8" d="M35 79 L41 51 L78 30 L71 51 Z M189 42 L204 50 L212 69 Z"/>
-      <path fill="#d19871" d="M79 49 L87 26 L109 47 L104 60 Z M150 44 L157 24 L181 42 L155 56 Z"/>
-      <path fill="#bd655b" d="M95 24 L150 22 L143 40 L116 44 Z"/>
+      <path fill="#586d85" d="M44 80 L48 63 L68 64 L64 80 Z M50 58 L62 45 L79 53 L72 60 Z M66 42 L83 33 L94 44 L84 50 Z M88 31 L105 26 L110 39 L99 42 Z"/>
+      <path fill="#809ba9" d="M110 26 L130 24 L128 37 L115 38 Z M135 24 L153 27 L148 39 L133 37 Z M158 28 L174 34 L163 45 L153 41 Z"/>
+      <path fill="#586d85" d="M178 36 L193 44 L178 53 L167 47 Z M198 48 L207 60 L185 60 L181 56 Z M209 65 L213 80 L192 80 L187 65 Z"/>
+      <path fill="#bd655b" d="M69 80 L73 67 L99 73 L98 80 Z M89 52 L100 47 L110 57 L104 62 Z M120 43 L135 42 L133 53 L122 53 Z M154 47 L166 53 L152 63 L146 57 Z M157 73 L181 66 L186 80 L158 80 Z"/>
+      <path fill="#809ba9" d="M76 63 L85 55 L101 66 L100 69 Z M106 45 L115 43 L117 54 L114 55 Z M140 42 L149 45 L142 55 L138 54 Z M156 66 L170 56 L179 62 L157 69 Z"/>
+      <path fill="#586d85" d="M105 79 Q106 60 128 59 Q149 60 151 79 Z"/>
     </g>
   </g>
 </svg>

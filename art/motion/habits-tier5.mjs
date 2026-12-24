@@ -213,14 +213,14 @@ export const tier5 = {
     const pose = {
       ...stretch(keys([[0, 1], [4, 0.97], [10, 1], [15, 0.97], [20, 1]])(i)),
       parts: { [sun]: {
-        about: [131, 65],
-        sx: keys([[0, 1], [4, 1], [9, 0.12], [14, 1]])(i),
+        about: [128, 69],
+        sx: keys([[0, 1], [4, 1], [8, 0.06], [11, 0.06], [15, 1]])(i),
         sy: keys([[0, 1], [4, 1], [9, 0.82], [15, 1]])(i),
       } },
     };
     const k = span(i, 16, 9);
-    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, sun, 115 + 28 * k, 64),
-      { s: 0.72 * Math.sin(Math.PI * k), rot: 90 * k })];
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, sun, 117 + 22 * k, 70),
+      { s: 0.49 * Math.sin(Math.PI * k), rot: 90 * k })];
     return pose;
   }),
 };

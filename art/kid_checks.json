@@ -1,15 +1,16 @@
 {
   "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
-  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe"],
+  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium"],
   "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
+    "terrarium": [["kid_terrarium_back_glass", "kid_terrarium_front_moss"], ["kid_terrarium_front_jar", "kid_terrarium_front_moss"], ["kid_terrarium_front_leaves", "kid_terrarium_front_moss"], ["kid_terrarium_front_mushroom", "kid_terrarium_front_moss"]],
     "snowglobe": [["kid_snowglobe_back_globe", "kid_snowglobe_front_glass"], ["kid_snowglobe_front_glass", "kid_snowglobe_front_pedestal"]],
     "steamboat": [["kid_steamboat_front_hull", "kid_steamboat_front_wheel"], ["kid_steamboat_front_hull", "kid_steamboat_front_funnel"]],
     "bonsai": [["kid_bonsai_front_tree", "kid_bonsai_front_tray"]],
     "winter_market": [["kid_winter_market_back_posts", "kid_winter_market_front_counter"], ["kid_winter_market_back_posts", "kid_winter_market_front_awning"], ["kid_winter_market_front_awning", "kid_winter_market_front_snow"]],
     "mosaic": [["kid_mosaic_front_tiles", "kid_mosaic_front_sun"]],
-    "aurora": [["kid_aurora_front_sky", "kid_aurora_front_curtain"]],
+    "aurora": [["kid_aurora_back_sky", "kid_aurora_back_west"], ["kid_aurora_back_sky", "kid_aurora_back_centre"], ["kid_aurora_back_sky", "kid_aurora_back_east"], ["kid_aurora_back_sky", "kid_aurora_back_ribbon"]],
     "sculpture_park": [["kid_sculpture_park_front_bird", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_quarter", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_breast", "kid_sculpture_park_front_post"]],
     "sky_fair": [["kid_sky_fair_front_wheel", "kid_sky_fair_front_frame"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_rose"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_gold"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_blue"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_red"]],
     "pinwheel": [["kid_pinwheel_front_stick", "kid_pinwheel_front_blades"]],

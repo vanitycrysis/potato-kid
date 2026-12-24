@@ -444,3 +444,9 @@ After Claude's first review, ChatGPT/Codex drew a full-size rim, four level cars
 For the second Sky Fair review, ChatGPT/Codex drew a sky backing, fitted liners, a single-outline rim, two sloping supports and four hanging gondolas. The round liner includes a small piece that follows the head as the kid sits. The gondolas stay upright as their pins travel around the rim. All drawings and motion changes are original to Potato Kid.
 
 ChatGPT/Codex replaced Sculpture Park's curl with three original views of a stone dove turning on a fixed mount. The kid poses on a stepped grey plinth with a brass plate. The new description gives the piece a title. Both revisions use hand-authored SVG and motion data, with the project scripts generating the sidecars and sprites.
+
+## ART-AUDIT batch 5 (2026-12-24)
+
+ChatGPT/Codex drew original SVGs and authored motion for Aurora, Mosaic, Winter Market, Bonsai, Ice Sculptor, Steamboat, Snowglobe and Terrarium under D-107 and D-109. Claude accepted the snow-covered stall, the pine in its shallow tray and the paddle steamer in the first review.
+
+For the second review, Snowglobe's loose snow moves between the glass backing and the body. Terrarium has a corked jar with a mushroom and leaves rooted in moss. Aurora's rays ripple across a starry sky behind the kid. Ice Sculptor carves a fir from a block of ice with a pointed chisel. Mosaic turns the sun tile in a grouted arch. The six revised descriptions cover these five kids and Steamboat. The project scripts baked the clips and exported the sidecars and trimmed sprites. No external artwork was used.

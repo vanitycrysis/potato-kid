@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>terrarium costume: jar</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-3. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M62 80 L62 46 C62 10 105 10 105 46 L105 80 Z" fill="#d3e4e8" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M66 69 Q84 61 101 69 L101 78 L66 78 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M84 67 L84 52" fill="none" stroke="#d8b576" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M71 52 Q84 34 98 52 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M71 34 Q68 40 69 45" fill="none" stroke="#fff1d5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Terrarium Kid - wide mouth jar and cork</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 50 V62 C60 73 21 65 21 99 V202 Q21 229 48 229 H208 Q235 229 235 202 V99 C235 65 196 73 196 62 V50 Z"/>
+    <path fill="#d19871" d="M70 46 L66 21 Q66 17 74 17 H182 Q190 17 190 21 L186 46 Z"/>
+    <path stroke-width="4" d="M89 28 h3 M154 31 h2 M168 26 h1"/>
+    <rect fill="#96bbc0" x="50" y="40" width="156" height="29" rx="7"/>
+    <path stroke="#fff1d5" stroke-width="8" d="M34 105 V102 Q34 91 44 88"/>
+  </g>
 </svg>
