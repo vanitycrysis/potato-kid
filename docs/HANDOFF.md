@@ -16,6 +16,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #137 ART-AUDIT | Batch 6: eight kids (47 done). Two motion tests no longer depend on the runner's speed | merged |
 | #138 PREVIEW | Captures wait until every kid is drawn, so a slow machine no longer photographs an empty map | merged |
 | #139 LONG-RUNS | How long sessions work (D-111) | merged |
+| #140 DEX-MILESTONES | Milestones at 75, 87 and all 99 kids; a save already past one is paid it on loading | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -24,7 +25,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
 1. **Batch 7, first half,** started 2026-12-24 at 18:37: Lighthouse, Stone, Mushroom, Tea, plus two touch-ups from batch 6 (Lifeguard's outline by the foot on bean; Teapot's spout, which reads as an arm). Branch `chatgpt/redraw-7` in `../potato-kid-chatgpt`; Codex's prompt is `.review/kit/batch-7a-prompt.md`, its output `.review/codex/batch-7a-r1.txt` (both in `potato-kid-claude`). Next: commit its files, then an `art-reviewer`.
-2. **DEX-MILESTONES** (`claude/dex-milestones`, in `potato-kid-claude`): Claude's, while Codex draws.
+2. **LINE-BOIL** (`claude/line-boil`, in `potato-kid-work2`): Claude's, while Codex draws. The motion study the owner liked is their artifact "Potato Kid Motion Study" of 2026-11-12: smooth noise at frequency 0.022 per source px, two octaves, displacing by up to 2.5 px, three variants at 7 a second, over the whole kid.
 3. **Batch 7, second half:** Sail, Baker, Glassblower, Wind. From the blind test of the roughs (`.review/kit/sheet.png`, `colour.png`, `key.md`, `claude-blind-readings.md`):
    - **Sail:** number 19, the kid as one sail over a hull. Named at once, and different from Steamboat.
    - **Baker:** number 17, the loaf on its peel, but without the toque, which says Chef. A flat cap or a tied cloth.
@@ -34,7 +35,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## What to do next
 
 1. **ART-AUDIT**, batches 8 to 10 after that (`ART_AUDIT.md`, section 3): 30 kids are left, batch 7 included. Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
-2. **Engineering whenever Codex is busy or limited** (D-111). DEX-MILESTONES is under way. Then LINE-BOIL, which the owner likes, and FRAME-ALLOC, DEBUG-HOOKS, SPLIT-GAME, SPLIT-SCENE.
+2. **Engineering whenever Codex is busy or limited** (D-111). LINE-BOIL is under way. Then FRAME-ALLOC, DEBUG-HOOKS, SPLIT-GAME, SPLIT-SCENE.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
 ## The kit
@@ -55,6 +56,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-24-b.apk` (39 kids). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-24-c.apk` (47 kids). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.
