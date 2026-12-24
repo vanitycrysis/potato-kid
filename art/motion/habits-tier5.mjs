@@ -129,19 +129,20 @@ export const tier5 = {
     };
   }),
 
-  /** Offer the ticket, hold it out for inspection, then tuck it back against the belly. */
-  sky_fair: bake(2.6, (t, i) => {
-    const offer = keys([[0, 0], [5, -0.16], [12, 1, 'out'], [21, 1], [28, 0]])(i);
-    const present = Math.max(0, offer);
-    return {
-      rot: 2 * offer, pivotY: MID,
-      parts: {
-        [part('sky_fair', 'front_ticket')]: {
-          about: [129, 198], x: 63 * offer, y: -15 * offer,
-          rot: 13 * offer + shake(t, 1.1, 0.55, 1, 10), sx: 1 + 0.45 * present, sy: 1 + 0.45 * present,
-        },
-      },
-    };
+  /** Four level cars on a Ferris wheel. Slow down for the last view from the top.
+   * The hanger pins follow the rim, slightly inset vertically for clearance over the platform. */
+  sky_fair: bake(3, (t, i) => {
+    const turn = keys([[0, 0], [3, 19.3, 'in'], [24, 289.3, 'linear'], [28, 315, 'out'],
+      [29, 315], [35, 360]])(i);
+    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 115], rot: turn } };
+    ['rose', 'gold', 'blue', 'red'].forEach((colour, n) => {
+      const a = (n + 0.5) * Math.PI / 2;
+      const b = a + turn * Math.PI / 180;
+      parts[part('sky_fair', 'front_' + colour)] = {
+        x: 89 * (Math.sin(b) - Math.sin(a)), y: 85 * (Math.cos(a) - Math.cos(b)),
+      };
+    });
+    return { parts };
   }),
 
   /** Sound the alarm. The mounted ring winds back and snaps through a quarter turn. */
@@ -163,14 +164,28 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Balance on the plinth's corner, catch it in two frames, freeze. */
-  sculpture_park: bake(3, (t, i) => {
-    const lean = keys([[1, 0], [10, 0.34], [18, 1, 'in'], [20, -0.18, 'out'], [23, 0]])(i);
+  /** The statue holds still. Its dove turns to look the other way, then back.
+   * Three drawings share the point just inside the post. At rest the two
+   * foreshortened views sit under the post at one eighth their display size. */
+  sculpture_park: bake(2.75, (t, i) => {
+    const yaw = keys([[0, 0], [2, 0], [7, 90], [8, 90], [13, 180], [18, 180], [30, 0]])(i);
+    const side = yaw > 90 ? -1 : 1;
+    const angle = Math.min(yaw, 180 - yaw);
+    const profile = angle < 32;
+    const quarter = !profile && angle < 76;
+    const end = !profile && !quarter;
+    const width = Math.cos(angle * Math.PI / 180);
     return {
-      rot: -4 * lean, pivotY: MID, face: i === 19 ? 'blink' : 'inherit',
       parts: {
-        [part('sculpture_park', 'front_spiral')]: { about: [149, 77], rot: 19 * lean },
-        [part('sculpture_park', 'front_plinth')]: { rot: 4 * lean },
+        [part('sculpture_park', 'front_bird')]: {
+          about: [128, 66], sx: profile ? side * width : 0.125, sy: profile ? 1 : 0.125,
+        },
+        [part('sculpture_park', 'front_quarter')]: {
+          about: [128, 146], sx: quarter ? side * (6.4 + 2.4 * width) : 1, sy: quarter ? 8 : 1,
+        },
+        [part('sculpture_park', 'front_breast')]: {
+          about: [128, 146], sx: end ? 8 : 1, sy: end ? 8 : 1,
+        },
       },
     };
   }),

@@ -250,34 +250,30 @@ export const tier3 = {
     };
   }),
 
-  /** Whistle Kid: the pipes give three toots, each sending up a note, as the valve turns. */
-  whistle: bake(2.6, (t) => {
-    const toot = (t0) => {
-      const k = span(t, t0, 0.3);
-      return k < 0 ? 0 : Math.sin(k * Math.PI);
+  /** Two parade cues. A short peep, then a long one through the same vent. */
+  whistle: bake(2.5, (t, i) => {
+    const whistle = part('whistle', 'front_whistle');
+    const puff = keys([[0, 0], [5, -0.6], [7, 1, 'out'], [11, -0.35], [14, 1, 'out'], [20, 0.9], [26, 0]])(i);
+    const pose = {
+      sy: 1 - 0.032 * puff,
+      parts: { [whistle]: { about: [105, 58], rot: -5 * puff } },
     };
-    const blast = toot(0.4) + toot(0.9) + toot(1.4);
-    return {
-      ...stretch(1 - 0.03 * blast),
-      parts: {
-        [part('whistle', 'front_pipes')]: { sy: 1 + 0.12 * blast, sx: 1 - 0.04 * blast },
-        [part('whistle', 'front_valve')]: { rot: keys([[0, 0], [0.4, 0], [1.6, 270, 'inOut'], [1.9, 360, 'out']])(t) % 360, about: 'centre' },
-      },
-      marks: [
-        fly('note', HEAD, t, 0.45, 0.8, -26, -44, -16, -34, { s0: 0.6, s1: 0.2, rot: -15 }),
-        fly('note', HEAD, t, 0.95, 0.8, 8, -50, 6, -36, { s0: 0.6, s1: 0.2, rot: 10 }),
-        fly('note', HEAD, t, 1.45, 0.8, 34, -42, 18, -34, { s0: 0.6, s1: 0.2, rot: 20 }),
-      ],
-    };
+    const [anchor, x, y] = onPart(pose, whistle, 132, 27);
+    const k = Math.max(span(i, 7, 4), span(i, 14, 9));
+    if (k >= 0) {
+      pose.marks = [-1, 0, 1].map(n => mark('tick', anchor,
+        x + n * (23 + 15 * k), y - 26 - 18 * k + 5 * Math.abs(n),
+        { rot: -90 + 40 * n, s: 0.66 + 0.35 * k, a: 1 - k * k }));
+    }
+    return pose;
   }),
 
-  /** The stick and vanes are one drawing. Swing the stick through a gust and coast to rest. */
-  pinwheel: bake(2.4, (t, i) => {
-    const sweep = keys([[0, 0], [6, -13, 'in'], [11, 19, 'in'], [15, -11, 'out'], [21, 4], [27, 0]])(i);
+  /** A false start, then the breeze catches the paper. Coast through the last quarter turn. */
+  pinwheel: bake(2.5, (t, i) => {
+    const turn = keys([[0, 0], [3, 10], [6, -5], [11, 55, 'in'], [20, 271, 'linear'], [28, 360, 'out']])(i);
     return {
-      rot: sweep / 6, pivotY: MID,
-      parts: { [part('pinwheel', 'front_pinwheel')]: { about: [215, 164], x: -5, y: -6, rot: sweep } },
-      marks: [6, 11].map(start => cast('steam', [HAND, 106, -31], i - start, 7, -41, 6, { size: 0.77, angle: -96 })),
+      face: i === 6 ? 'blink' : 'inherit',
+      parts: { [part('pinwheel', 'front_blades')]: { about: [194, 58], rot: turn } },
     };
   }),
 

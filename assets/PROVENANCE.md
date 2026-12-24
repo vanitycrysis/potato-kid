@@ -434,3 +434,13 @@ After Claude's first review, ChatGPT/Codex drew Water's pointed hood and rounded
 After Claude's second review, ChatGPT/Codex redrew Water with open, overlapping sides and a blue lining. Round and squat share a hood. Tall and bean have their own cuts so the body's existing ink can form part of the opening. A small blue fold smooths the bean's left edge. Zero scale hides the unused cuts on each body. The flying drops use the common pool's fit.
 
 ChatGPT/Codex redrew Hero's collar in the same brick red as the cape, with a small gold diamond clasp and a turned-up right hem. The cape billows from the shoulders during takeoff. Both revisions are original hand-authored SVG and motion data.
+
+## ART-AUDIT batch 4 and COSTUME-SPLIT (2026-12-23)
+
+ChatGPT/Codex hand-drew original SVGs for Pinwheel, Sky Fair, Sculpture Park, Whistle, Seashell, Origami, Treasure Chest and Blimp under D-107 and D-109, guided by the owner's sketches. The three rotating costumes have separate supports. All eight have revised habits using the existing motion system and marks. Four descriptions changed to match the drawings. The project scripts generated the motion data, exported sidecars and trimmed PNGs. No outside assets were added. Claude's review is pending.
+
+After Claude's first review, ChatGPT/Codex drew a full-size rim, four level cars and a fixed loading platform for Sky Fair. The new habit carries the cars around the kid and pauses a car at the top. The description now follows the ride.
+
+For the second Sky Fair review, ChatGPT/Codex drew a sky backing, fitted liners, a single-outline rim, two sloping supports and four hanging gondolas. The round liner includes a small piece that follows the head as the kid sits. The gondolas stay upright as their pins travel around the rim. All drawings and motion changes are original to Potato Kid.
+
+ChatGPT/Codex replaced Sculpture Park's curl with three original views of a stone dove turning on a fixed mount. The kid poses on a stepped grey plinth with a brass plate. The new description gives the piece a title. Both revisions use hand-authored SVG and motion data, with the project scripts generating the sidecars and sprites.

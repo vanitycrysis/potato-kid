@@ -25,10 +25,16 @@ export const wildHabits = {
     marks: [fly('spark', HEAD, t, 1.45, 0.6, 0, -24, 0, -18, { s0: 0.4, s1: 0.5 }), fly('tick', HEAD, t, 0.4, 0.3, -70, 20, -14, -4, { s0: 0.7, rot: 20 }), fly('tick', HEAD, t, 0.7, 0.3, 70, 20, 14, -4, { s0: 0.7, rot: -20 })],
   })),
 
-  /** Origami Kid: beats its folded wings, three times, and lifts a little with each. */
-  origami: bake(2.4, (t) => {
-    const flap = pulse(t, 0.3, 0.35) + pulse(t, 0.75, 0.35) + pulse(t, 1.2, 0.35);
-    return { sx: 1 - 0.13 * flap, sy: 1 + 0.04 * flap, y: -6 * flap, marks: [fly('tick', TORSO, t, 0.45, 0.3, -70, 34, -14, 14, { s0: 0.7, rot: 60 }), fly('tick', TORSO, t, 0.9, 0.3, 70, 34, 14, 14, { s0: 0.7, rot: -60 })] };
+  /** A draft catches the leading fold. Bank, glide, then touch down tail first. */
+  origami: bake(2.5, (t, i) => {
+    const bank = keys([[0, 0], [4, -0.06], [10, 1], [18, 0.4], [24, 0], [29, 0]])(i);
+    return {
+      sx: 1 - 0.37 * bank,
+      rot: keys([[0, 0], [4, -2], [10, 9], [18, -4], [24, 2], [29, 0]])(i),
+      pivotY: 97,
+      x: keys([[0, 0], [8, 5], [17, -9], [26, 0]])(i),
+      y: keys([[0, 0], [4, 1], [11, -11, 'out'], [17, -9], [24, 1, 'in'], [29, 0]])(i),
+    };
   }),
 
   /** Puzzle Kid: turns this way and that looking for its fit, and snaps square with a click. */
@@ -237,18 +243,19 @@ export const wildHabits = {
     return pose;
   }),
 
-  /** A heavy double knock from within. Light leaks at alternate ends of the lid. */
-  treasure_chest: bake(2.6, (t, i) => {
-    const knock = keys([[0, 0], [5, -0.35], [7, 0.8, 'out'], [10, -0.2], [13, 0], [16, -0.5], [18, 1, 'out'], [21, -0.35], [26, 0]])(i);
+  /** The pebbles knock against the lid twice. Each knock lets a glint escape at one end of the seam. */
+  treasure_chest: bake(2.5, (t, i) => {
+    const knock = keys([[0, 0], [5, -0.35], [7, 0.8, 'out'], [10, -0.2], [13, 0],
+      [16, -0.5], [18, 1, 'out'], [21, -0.35], [26, 0]])(i);
     const pose = {
       sy: 1 + 0.055 * knock, sx: 1 - 0.036 * knock, y: 1.5 * knock,
       face: i === 8 || i === 19 ? 'blink' : 'inherit',
     };
     pose.marks = [7, 18].map((start, n) => {
-      const k = span(i, start, 7);
-      const side = n ? 1 : -1;
-      return k >= 0 && mark('spark', ...project(pose, 128 + side * (96 + 20 * k), 107 - 5 * k),
-        { s: (n ? 0.8 : 0.64) * (1 - 0.4 * k), a: 1 - k * k, rot: 35 * k });
+      const k = span(i, start, 8);
+      const dx = (n ? 1 : -1) * (107 + 20 * k);
+      return k >= 0 && mark('spark', ...project(pose, 128 + dx, 139 - 24 * k),
+        { s: (n ? 0.81 : 0.68) * (1 - 0.5 * k), a: 1 - k * k, rot: 55 * k });
     });
     return pose;
   }),
@@ -262,17 +269,13 @@ export const wildHabits = {
     marks: [fly('spark', TORSO, t, 0.9, 0.6, -84, 40, -6, -10, { s0: 0.3, s1: 0.5 }), fly('spark', TORSO, t, 2.0, 0.6, 84, 40, 6, -10, { s0: 0.3, s1: 0.5 })],
   })),
 
-  /** Blimp Kid: lifts off, noses up, drifts a little, and settles back as lightly. */
-  blimp: bake(3.2, (t) => {
-    const up = keys([[0, 0], [0.8, 1, 'inOut'], [2.2, 1], [3.1, 0, 'inOut']])(t);
-    return {
-      y: -8 * up,
-      x: 3 * up * sin(t / 2.4),
-      rot: -3 * up * Math.cos(t / 1.6 * Math.PI),
-      pivotY: MID,
-      marks: [fly('tick', TORSO, t, 1.0, 0.4, 96, -10, 40, 0, { s0: 0.9, behind: true }), fly('tick', TORSO, t, 1.6, 0.4, 100, 14, 40, 0, { s0: 0.8, behind: true })],
-    };
-  }),
+  /** The nose rises first. The tail catches up as the airship floats past. */
+  blimp: bake(3, (t, i) => ({
+    rot: keys([[0, 0], [7, 7], [17, -1.5], [26, -5], [32, 1], [35, 0]])(i),
+    pivotY: 104,
+    x: keys([[0, 0], [6, 3], [21, -5], [35, 0]])(i),
+    y: keys([[0, 0], [4, -1], [14, -11], [19, -9], [32, 0]])(i),
+  })),
 
   /** A pull on the loose end draws the spool left. It winds tight and snaps upright. */
   spool: bake(3, (t, i) => {
@@ -308,14 +311,16 @@ export const wildHabits = {
     marks: [fly('dust', TORSO, t, 0.5, 0.6, -80, 50, -26, -6, { s0: 0.4, s1: 0.4 }), fly('dust', TORSO, t, 0.5, 0.6, 80, 50, 26, -6, { s0: 0.4, s1: 0.4 })],
   })),
 
-  /** Seashell Kid: rocks as if the tide were under it, and rings spread out from its foot. */
-  seashell: bake(3.2, (t) => {
-    const on = keys([[0, 0], [0.5, 1, 'inOut'], [2.6, 1], [3.2, 0, 'inOut']])(t);
-    const ring = (t0) => {
-      const k = span(t, t0, 1.0);
-      return k < 0 ? null : mark('ring', TORSO, 0, 78, { s: 1 + 1.6 * k, a: 0.9 * (1 - k), behind: true });
-    };
-    return { rot: 4.5 * on * sin(t / 1.6), pivotY: 10, marks: [ring(0.6), ring(1.4), fly('drop', HEAD, t, 1.9, 0.6, 30, -6, 16, -30, { s0: 0.4, s1: 0.1, arc: 8 })] };
+  /** Tip onto one corner of the hinge as the tide comes in. A ripple trails the return. */
+  seashell: bake(3, (t, i) => {
+    const tide = keys([[0, 0], [4, -0.2], [12, 1], [22, -0.66], [30, 0.13], [35, 0]])(i);
+    const lift = Math.max(0, keys([[3, 0], [13, 1], [25, 0]])(i));
+    const pose = { rot: 6 * tide, pivotY: 41, y: -7 * lift, x: -4 * tide };
+    pose.marks = [6, 20].map(start => {
+      const k = span(i, start, 15);
+      return k >= 0 && mark('ring', undefined, 128, 208, { s: 1.4 + 1.7 * k, a: 0.56 * (1 - k), behind: true });
+    });
+    return pose;
   }),
 
   /** Flying Saucer Kid: lifts into a hover, tilting about its rim, lights flickering underneath. */

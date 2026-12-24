@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Blimp Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M188 91 L228 62 L224 115 L235 147 L190 139 Z" fill="#e2bf77" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 111 Q28 65 102 65 Q178 60 203 103 Q217 140 180 166 Q102 193 40 158 Q24 147 27 111 Z" fill="#9fbdc9" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 80 Q115 46 169 76" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Blimp Kid - a two-tone airship</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bd655b" d="M167 89 L205 54 H230 L219 113 V129 L230 186 H205 L165 151 Z"/>
+    <path fill="#809ba9" d="M74 153 H149 L138 193 H84 Z"/>
+    <path fill="#d3e4e8" d="M15 120 C15 84 53 66 101 66 Q172 66 224 105 Q243 120 224 135 Q172 174 101 174 C53 174 15 156 15 120 Z"/>
+    <path fill="#96bbc0" stroke="none" d="M19 109 C26 81 60 69 101 69 Q169 69 222 108 Q117 73 19 109 Z"/>
+    <path stroke-width="5" d="M18 109 Q117 73 222 108"/>
+    <path fill="#bd655b" stroke-width="6" d="M181 120 L213 109 H239 V131 H213 Z"/>
+  </g>
+</svg>

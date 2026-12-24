@@ -4801,7 +4801,7 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_whistle_front_pipes",
+          "asset": "kid_whistle_front_whistle",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
@@ -4815,40 +4815,12 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0.83,
+              0.82
             ],
             "squat": [
-              1.08,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_whistle_front_valve",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
+              1.06,
+              1.06
             ],
             "bean": [
               1,
@@ -4862,13 +4834,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_pinwheel_front_pinwheel",
+          "asset": "kid_pinwheel_front_stick",
           "status": "final",
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -4876,44 +4848,44 @@
               1
             ],
             "tall": [
-              1,
-              1
+              0.96,
+              1.065
             ],
             "squat": [
-              0.9,
-              0.95
+              1.13,
+              0.93
             ],
             "bean": [
-              1,
-              1
+              1.06,
+              1.06
             ]
           }
         },
         {
-          "asset": "kid_pinwheel_front_sash",
+          "asset": "kid_pinwheel_front_blades",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
-            128,
-            166
+            123,
+            55
           ],
           "fitByBody": {
             "round": [
-              1,
-              1
+              0.98,
+              0.98
             ],
             "tall": [
-              0.86,
-              0.93
+              0.87,
+              0.87
             ],
             "squat": [
-              1.08,
-              0.9
+              1.04,
+              1.04
             ],
             "bean": [
-              1,
-              1
+              0.84,
+              0.84
             ]
           }
         }
@@ -6410,9 +6382,65 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sky_fair_back_wheel",
+          "asset": "kid_sky_fair_back_sky",
           "status": "final",
           "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.99,
+              0.99
+            ],
+            "squat": [
+              0.936,
+              0.936
+            ],
+            "bean": [
+              0.995,
+              0.995
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_frame",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.937
+            ],
+            "tall": [
+              0.929,
+              0.61
+            ],
+            "squat": [
+              1.07,
+              1.002
+            ],
+            "bean": [
+              1,
+              0.695
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_crown",
+          "status": "final",
+          "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
@@ -6424,12 +6452,68 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_liner",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
             ],
             "squat": [
               1,
-              0.94
+              0.884
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_bean",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
             ],
             "bean": [
               1,
@@ -6438,13 +6522,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_ticket",
+          "asset": "kid_sky_fair_front_wheel",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            166
+            224
           ],
           "fitByBody": {
             "round": [
@@ -6452,12 +6536,124 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.99,
+              0.99
             ],
             "squat": [
-              1.08,
-              0.9
+              0.936,
+              0.936
+            ],
+            "bean": [
+              0.995,
+              0.995
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_rose",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.958,
+              1
+            ],
+            "squat": [
+              0.983,
+              0.988
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_gold",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.958,
+              1
+            ],
+            "squat": [
+              0.983,
+              0.988
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_blue",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.958,
+              1
+            ],
+            "squat": [
+              0.983,
+              0.988
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_sky_fair_front_red",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.958,
+              1
+            ],
+            "squat": [
+              0.983,
+              0.988
             ],
             "bean": [
               1,
@@ -6588,34 +6784,6 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sculpture_park_front_spiral",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
-          "sourcePivot": [
-            128,
-            55
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.92,
-              0.84
-            ],
-            "squat": [
-              1.08,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
           "asset": "kid_sculpture_park_front_plinth",
           "status": "final",
           "layer": "front",
@@ -6631,11 +6799,123 @@
             ],
             "tall": [
               0.86,
-              0.93
+              1.074
+            ],
+            "squat": [
+              1.078,
+              0.802
+            ],
+            "bean": [
+              1.01,
+              0.954
+            ]
+          }
+        },
+        {
+          "asset": "kid_sculpture_park_front_bird",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.93,
+              0.81
             ],
             "squat": [
               1.08,
-              0.9
+              1.07
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_sculpture_park_front_quarter",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            58
+          ],
+          "fitByBody": {
+            "round": [
+              0.125,
+              0.125
+            ],
+            "tall": [
+              0.11625,
+              0.10125
+            ],
+            "squat": [
+              0.135,
+              0.13375
+            ],
+            "bean": [
+              0.125,
+              0.125
+            ]
+          }
+        },
+        {
+          "asset": "kid_sculpture_park_front_breast",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            58
+          ],
+          "fitByBody": {
+            "round": [
+              0.125,
+              0.125
+            ],
+            "tall": [
+              0.11625,
+              0.10125
+            ],
+            "squat": [
+              0.135,
+              0.13375
+            ],
+            "bean": [
+              0.125,
+              0.125
+            ]
+          }
+        },
+        {
+          "asset": "kid_sculpture_park_front_post",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.93,
+              0.81
+            ],
+            "squat": [
+              1.08,
+              1.07
             ],
             "bean": [
               1,
