@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>snowglobe costume: pedestal</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M109 186 L144 186 L145 198 L152 198 L152 205 L102 205 L102 198 L108 198 Z" fill="#809ba9" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M113 195 Q126 188 140 195" fill="none" stroke="#fff1d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Snowglobe Kid - flared wooden base</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#bd655b" d="M35 195 H221 L234 228 H22 Z"/>
+    <path stroke="#fff1d5" stroke-width="5" d="M128 201 V222 M118 206 L138 217 M118 217 L138 206"/>
+  </g>
 </svg>

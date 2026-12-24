@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Snowglobe Kid - glass bowl and snow bank</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d3e4e8" stroke="none" d="M21 135 C52 147 45 181 104 182 Q159 181 186 174 C209 167 206 139 235 135 C235 173 236 187 214 199 H37 C20 184 21 171 21 135 Z"/>
+    <path stroke-width="6" d="M21 135 C52 147 45 181 104 182 Q159 181 186 174 C209 167 206 139 235 135"/>
+    <path d="M42 199 C20 187 21 173 21 135 C14 71 61 18 128 18 C195 18 242 71 235 135 C235 173 236 187 214 199"/>
+    <path stroke="#fff1d5" stroke-width="9" d="M65 56 Q78 44 94 40"/>
+  </g>
+</svg>

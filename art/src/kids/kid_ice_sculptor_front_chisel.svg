@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Ice Sculptor Kid - steel point and wooden grip</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#809ba9" stroke-width="6" d="M197 154 L209 171 L157 197 L135 199 L150 181 Z"/>
+    <path stroke="#d3e4e8" stroke-width="4" d="M156 189 L186 173"/>
+    <path fill="#bd655b" d="M188 160 L216 139 Q234 144 234 171 L207 181 Q193 178 188 160 Z"/>
+    <path stroke-width="5" d="M198 153 L213 178"/>
+  </g>
+</svg>

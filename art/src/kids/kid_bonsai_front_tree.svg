@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>bonsai costume: tree</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M121 69 Q149 53 138 39 L119 32 M140 47 L165 45" fill="none" stroke="#d8b576" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M79 32 Q78 23 94 25 Q99 19 109 25 Q125 20 132 27 Q148 25 147 34 Q120 43 79 36 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M153 45 Q151 36 166 39 Q174 32 181 40 Q202 34 203 45 Q187 56 155 52 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Bonsai Kid - windswept trunk and layered pine</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d19871" stroke-width="6" d="M59 78 Q65 64 96 58 Q114 55 97 33 L124 30 Q133 38 134 45 L176 39 L175 50 L138 56 Q149 62 169 65 Q185 67 191 78 Z"/>
+    <path fill="#a5b58a" d="M35 39 Q42 25 63 27 Q81 15 103 23 Q134 18 141 36 Q92 47 35 39 Z M164 51 Q162 39 178 36 Q190 24 205 37 Q220 35 222 49 Q199 58 164 51 Z"/>
+  </g>
 </svg>

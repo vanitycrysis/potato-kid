@@ -316,7 +316,7 @@
       "hobbies": "Drawing the same little branch each day to spot what has changed."
     },
     "terrarium": {
-      "description": "A miniature glass dome makes a fine hat for a collector of tiny worlds. Counts each patch of moss as an important landmark.",
+      "description": "There's a path through the moss inside this corked jar. It takes all morning to get from the mushroom to the far side of the leaf.",
       "favouriteFood": "mushroom",
       "likes": "little landscapes and beads of dew on glass.",
       "hatedFood": "toast",
@@ -356,7 +356,7 @@
       "hobbies": "Counting bowls, then checking whether one more will fit."
     },
     "snowglobe": {
-      "description": "A little globe sits beside this kid's crown like a pocket-sized day out. Finds it soothing when every speck settles in its own time.",
+      "description": "This kid lives inside a little glass globe with a winter all its own. Finds it soothing when every speck settles in its own time.",
       "favouriteFood": "berries",
       "likes": "tiny scenery and flakes drifting slowly downward.",
       "hatedFood": "toast",
@@ -364,7 +364,7 @@
       "hobbies": "Drawing miniature scenes with more detail than the page can hold."
     },
     "ice_sculptor": {
-      "description": "A little block of ice is this kid's latest project. Pauses after every careful chip to decide whether the shape might already be done.",
+      "description": "A little fir is taking shape at one end of the ice. After each chip this kid steps back to see if there's room for one more branch.",
       "favouriteFood": "cocoa",
       "likes": "cool shade and edges that catch a pale glint.",
       "hatedFood": "cheese",
@@ -388,7 +388,7 @@
       "hobbies": "Drawing round shapes that never quite manage to be circles."
     },
     "steamboat": {
-      "description": "A funnel cap and a tiny model boat make this kid's interests quite clear. Every trip is scheduled, though departure is often after lunch.",
+      "description": "A big paddle wheel turns beside this kid and a funnel puffs overhead. Every trip is scheduled, though departure is often after lunch.",
       "favouriteFood": "corn",
       "likes": "gentle chugging rhythms and a timetable with snack breaks.",
       "hatedFood": "berry_jam",
@@ -412,7 +412,7 @@
       "hobbies": "Testing new stamped patterns on small squares of clay."
     },
     "aurora": {
-      "description": "A soft fold of colour drapes behind this quiet stroller. Will take the long evening route just to see how the sky changes along it.",
+      "description": "The northern lights follow this kid home. Some evenings it takes three trips round the garden before the sky is quite finished.",
       "favouriteFood": "berries",
       "likes": "dusky colours and long pauses beneath the open sky.",
       "hatedFood": "cracker",
@@ -508,7 +508,7 @@
       "hobbies": "Counting slow turns and drawing a small mark for each one."
     },
     "mosaic": {
-      "description": "A stepped tile cap tops a collector who keeps every little offcut. The odd-shaped piece is usually the one this kid reaches for first.",
+      "description": "A tiled sunrise tops a collector who keeps every little offcut. The odd-shaped piece is usually the one this kid reaches for first.",
       "favouriteFood": "berry_jam",
       "likes": "colourful patches and finding a spot for the odd little piece.",
       "hatedFood": "cocoa",
