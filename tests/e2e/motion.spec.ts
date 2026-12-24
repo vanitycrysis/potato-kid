@@ -42,14 +42,23 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     expect(lasted).toBeGreaterThan(150);
     expect(lasted).toBeLessThan(900);
     expect(seen.frames.at(-1)!.ghosts).toBe(0);
-    // The child played its fusion birth (not the Garden's spawn), stretched as it came up,
-    // and then went about its day at its own size.
+    // The child played its fusion birth (not the Garden's spawn), and then went about its day at
+    // its own size.
     const clips = seen.frames.map((f) => f.clip).filter(Boolean);
     expect(clips[0]).toBe('fusion_child');
     expect(clips).not.toContain('spawn');
-    expect(Math.max(...seen.frames.map((f) => f.childScaleY ?? 1))).toBeGreaterThan(1.1);
     expect(seen.frames.at(-1)!.clip).not.toBe('fusion_child');
     expect(seen.frames.at(-1)!.childScaleY).toBeCloseTo(1, 1);
+    // It stretches as it comes up. The stretch lasts one clip frame, which a slow runner can draw
+    // straight past, so that frame is looked at posed (as the landing's squash is, below).
+    const stretch = await page.evaluate(async () => {
+      const pk = window.__PK__!;
+      const child = pk.kids().find((k) => k.type === 'firefighter')!.id;
+      pk.debugPose!(child, 'fusion_child', 7.5 / 12);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+      return pk.drawnOf!(child)!.scale[1];
+    });
+    expect(stretch).toBeGreaterThan(1.1);
     expect(errors).toEqual([]);
   });
 
