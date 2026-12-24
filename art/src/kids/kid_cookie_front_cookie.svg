@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>cookie costume: cookie</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M156 24 C132 13 105 22 98 38 C88 58 103 74 128 72 Q157 73 166 53 L153 50 L140 36 Z" fill="#d8b576" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M109 38 L115 36 L118 42 L112 45 Z M129 57 L135 54 L139 60 L133 63 Z" fill="#a5826f" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Cookie Kid - chocolate chip biscuit with two scallops bitten out</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d8b576" d="M142 20 C113 13 80 29 82 55 C84 80 109 89 135 85 Q170 81 174 50 Q151 57 154 35 Q136 40 142 20 Z"/>
+    <path fill="#1a1a1a" stroke-width="4" d="M108 37 L118 32 L121 41 L110 45 Z M98 59 L105 55 L111 64 L104 68 Z M131 60 L143 56 L146 65 L138 70 L132 68 Z"/>
+  </g>
 </svg>

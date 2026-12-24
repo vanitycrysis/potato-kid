@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Balloon Kid - a single balloon and its tied neck</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d79a8c" stroke-width="6" d="M212 91 L228 107 L207 111 L209 89 Z"/>
+    <path fill="#d79a8c" d="M209 98 C176 94 152 79 152 53 C152 32 168 17 190 17 C217 17 233 34 233 58 Q233 84 217 98 Z"/>
+    <path stroke="#fff1d5" stroke-width="8" d="M168 52 Q170 38 184 34"/>
+  </g>
+</svg>

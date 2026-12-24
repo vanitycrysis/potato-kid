@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>weather_vane costume: arrow</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M128 48 L128 73" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M81 24 L111 36 L163 36 L163 25 L184 43 L163 61 L163 50 L111 50 L81 60 L92 43 Z" fill="#cdb779" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Weather Vane Kid - rooster cut from sheet metal</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d8b576" stroke-width="6" d="M58 69 L39 53 H76 L90 64 H184 V52 L220 70 L184 88 V76 H90 L76 87 H39 Z"/>
+    <path fill="#bd655b" stroke-width="5" d="M144 37 Q131 17 146 24 Q151 9 158 23 Q175 14 163 35 Z"/>
+    <path fill="#809ba9" stroke-width="6" d="M111 42 Q132 50 138 36 Q152 20 164 35 L180 41 L165 46 Q162 66 132 66 Q108 67 95 44 Q86 26 64 39 C69 14 107 14 111 42 Z"/>
+  </g>
 </svg>

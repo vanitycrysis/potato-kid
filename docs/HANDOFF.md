@@ -13,23 +13,20 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #130 DOCS and MODELS | This documentation, D-106 to D-109, the audit (`ART_AUDIT.md`) | merged |
 | #133 SIGNING | One fixed key for test builds, so each installs over the last (D-110) | merged |
 | #131, #132, #134, #135, #136 ART-AUDIT | Batches 1 to 5: 39 kids redrawn or corrected. Before and after sheets in `art/review/redraws/` | merged |
-| #137 ART-AUDIT | Batch 6: eight kids, art accepted | open, see below |
+| #137 ART-AUDIT | Batch 6: eight kids (47 done). Two motion tests no longer depend on the runner's speed | merged |
 | #138 PREVIEW | Captures wait until every kid is drawn | open, see below |
-| #139 LONG-RUNS | How long sessions work (D-111), and this page | open, see below |
+| #139 LONG-RUNS | How long sessions work (D-111) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
-## Where it stopped (2026-12-24, 15:25)
+## Where it stands (2026-12-24, evening)
 
-The owner stopped the session to start a fresh one. **No Codex job and no background task is running.** Codex's short limit ended at 15:24. Every worktree is clean and every branch is pushed.
+**In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-**First, in this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
-
-1. **#139 LONG-RUNS** (`claude/long-runs`): Codex code review, CI, merge. The owner asked for exactly this.
-2. **#137 batch 6** (`claude/redraw-6`): the art is accepted. Two test commits of Claude's need Codex's code review: review the branch against `db6ac2b`, the last commit before them. Both tests failed only on CI's slow, four-core runner; the pull request explains them. Then rebase on `main`, update its row in `TASKS.md` and this page, wait for CI, merge, and fetch the build for the owner.
-3. **#138 PREVIEW** (`claude/preview-wait`): Codex review, bring the notes up to date, merge.
-4. **Batch 7, first half:** Lighthouse, Stone, Mushroom, Tea, plus two touch-ups from batch 6 (Lifeguard's outline by the foot on bean; Teapot's spout, which reads as an arm). The branch `chatgpt/redraw-7` is ready in `../potato-kid-chatgpt` and nothing is drawn. Start Codex with the finished prompt `.review/kit/batch-7a-prompt.md`.
-5. **Batch 7, second half:** Sail, Baker, Glassblower, Wind. From the blind test of the roughs (`.review/kit/sheet.png`, `colour.png`, `key.md`, `claude-blind-readings.md`):
+1. **#138 PREVIEW** (`claude/preview-wait`): Codex review, bring the notes up to date, merge.
+2. **Batch 7, first half:** Lighthouse, Stone, Mushroom, Tea, plus two touch-ups from batch 6 (Lifeguard's outline by the foot on bean; Teapot's spout, which reads as an arm). Branch `chatgpt/redraw-7` in `../potato-kid-chatgpt`; Codex's prompt is `.review/kit/batch-7a-prompt.md`.
+3. **DEX-MILESTONES** (`claude/dex-milestones`, in `potato-kid-claude`): Claude's, while Codex draws.
+4. **Batch 7, second half:** Sail, Baker, Glassblower, Wind. From the blind test of the roughs (`.review/kit/sheet.png`, `colour.png`, `key.md`, `claude-blind-readings.md`):
    - **Sail:** number 19, the kid as one sail over a hull. Named at once, and different from Steamboat.
    - **Baker:** number 17, the loaf on its peel, but without the toque, which says Chef. A flat cap or a tied cloth.
    - **Glassblower:** number 04 was closest (a bubble over a flame); 09 and 15 read as a banjo and a spoon. The pipe must stay clear of the smirk.
@@ -38,7 +35,7 @@ The owner stopped the session to start a fresh one. **No Codex job and no backgr
 ## What to do next
 
 1. **ART-AUDIT**, batches 8 to 10 after that (`ART_AUDIT.md`, section 3): 30 kids are left, batch 7 included. Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
-2. **Engineering whenever Codex is busy or limited** (D-111). DEX-MILESTONES is next: nothing is started. Then LINE-BOIL, which the owner likes, and FRAME-ALLOC, DEBUG-HOOKS, SPLIT-GAME, SPLIT-SCENE.
+2. **Engineering whenever Codex is busy or limited** (D-111). DEX-MILESTONES is under way. Then LINE-BOIL, which the owner likes, and FRAME-ALLOC, DEBUG-HOOKS, SPLIT-GAME, SPLIT-SCENE.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
 ## The kit

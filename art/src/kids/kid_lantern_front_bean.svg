@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Lantern Kid - foot of the glass, bean</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6, second pass.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#809ba9" stroke="none" d="M49 151 Q42 193 73 210 H177 Q206 187 207 155 L211 155 L214 141 H230 V181 Q230 201 189 210 H69 Q23 208 23 179 V144 H43Z"/>
+    <path fill="#fff1d5" stroke="none" d="M49 151 Q42 193 73 210 H177 Q206 187 207 155 L203 154 L194 151 V161 H179 L160 184 H83 L55 164 V151Z"/>
+    <path d="M49 151 Q42 193 73 210 H177 Q206 187 207 155"/>
+    <path fill="#1a1a1a" stroke="none" d="M46 149 Q49 143 53 144 L52 152 L45 153Z M206.5 147 Q210 149 210.6 155 H203.3Z"/>
+  </g>
+</svg>

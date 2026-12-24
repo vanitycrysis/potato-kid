@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>greenhouse costume: roof</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M81 44 L125 23 L174 45 L174 66 L82 66 Z" fill="#c4d9c8" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M84 45 L171 45 M125 25 L125 64 M99 46 L99 63 M149 46 L149 64" fill="none" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <title>Greenhouse Kid - curved panes on iron ribs</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#96bbc0" d="M22 76 Q28 40 91 17 H165 Q228 40 234 76 Z"/>
+    <path fill="#d3e4e8" stroke-width="6" d="M66 76 Q72 44 104 17 H152 Q184 44 190 76 Z"/>
+    <path stroke-width="5" d="M128 17 V76"/>
+    <path d="M22 76 V198 M234 76 V198"/>
+    <path stroke="#fff1d5" stroke-width="7.5" d="M107 33 L90 56 M199 46 L208 56"/>
+  </g>
 </svg>

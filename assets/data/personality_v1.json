@@ -276,7 +276,7 @@
       "hobbies": "Counting turns, losing count, and cheerfully starting over."
     },
     "lantern": {
-      "description": "A little lamp cap and star badge belong to a careful evening host. Checks that every visitor has a lit path all the way home.",
+      "description": "A little flame lights the way for the last visitor to leave. This kid waits at the gate until the very last wave comes back.",
       "favouriteFood": "cheese",
       "likes": "warm pools of light and unhurried goodbyes.",
       "hatedFood": "carrot",
@@ -284,7 +284,7 @@
       "hobbies": "Making a list of the cosiest reading spots after dusk."
     },
     "picnic": {
-      "description": "The paper cap is folded and the basket is packed. This kid spends more time choosing a blanket spot than anyone spends on lunch.",
+      "description": "The sandwiches are cut and the basket is packed. This kid spends more time choosing a blanket spot than anyone spends on lunch.",
       "favouriteFood": "cracker",
       "likes": "checked blankets and a patch of dry, level grass.",
       "hatedFood": "cocoa",
@@ -372,7 +372,7 @@
       "hobbies": "Sketching shapes with only three lines, then trying with two."
     },
     "weather_vane": {
-      "description": "An arrow cap accompanies a keen observer of passing breezes. Announces each change of direction, including the very brief ones.",
+      "description": "This kid keeps an eye on the rooster overhead. Announces each change of direction, including the very brief ones, twice.",
       "favouriteFood": "corn",
       "likes": "rustling husks and clear views in every direction.",
       "hatedFood": "mushroom",
@@ -384,7 +384,7 @@
       "favouriteFood": "berries",
       "likes": "light little snacks and open patches of sky.",
       "hatedFood": "carrot",
-      "hates": "pointy clutter and a string snagged beneath a basket.",
+      "hates": "pointy clutter and a string caught on a twig.",
       "hobbies": "Drawing round shapes that never quite manage to be circles."
     },
     "steamboat": {
