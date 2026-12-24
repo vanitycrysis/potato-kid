@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Steamboat Kid - paddle wheel</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="83" cy="197" r="30" fill="#d8b576"/>
+    <path stroke-width="6" d="M83 167 V227 M57 182 L109 212 M57 212 L109 182"/>
+  </g>
+</svg>

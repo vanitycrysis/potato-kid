@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Ice Sculptor Kid - bevelled chisel</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#809ba9" stroke-width="6" d="M197 158 L206 170 L170 197 L157 201 L146 188 L158 183 Z"/>
+    <path stroke="#d3e4e8" stroke-width="4" d="M155 190 L159 195"/>
+    <path fill="#d19871" d="M187 159 L216 133 Q228 138 232 159 L205 180 Q193 176 187 159 Z"/>
+  </g>
+</svg>

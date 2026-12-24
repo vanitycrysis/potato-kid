@@ -50,16 +50,19 @@ export const tier4 = {
     return pose;
   }),
 
-  /** Bonsai Kid: stands perfectly still, then the little tree shivers and drops one leaf. */
-  bonsai: bake(2.8, (t) => ({
-    ...stretch(keys([[0, 1], [0.9, 1], [1.05, 0.98, 'out'], [1.3, 1.01], [1.6, 1]])(t)),
-    parts: {
-      [part('bonsai', 'front_tree')]: { rot: shake(t, 0.9, 0.7, 4, 5) },
-      [part('bonsai', 'front_tray')]: { rot: shake(t, 0.9, 0.7, 4, -1) },
-    },
-    marks: [fly('leaf', HEAD, t, 1.2, 1.3, -60, -26, -42, 80, { s0: 0.5, s1: 0, rot: -260 })],
-    face: t > 2.3 && t < 2.5 ? 'blink' : 'inherit',
-  })),
+  /** A little shudder dislodges just one leaf. The kid watches it go. */
+  bonsai: bake(2.5, (t, i) => {
+    const tree = part('bonsai', 'front_tree');
+    const sway = keys([[0, 0], [6, 4], [9, -5], [12, 3], [15, -2], [20, 0]])(i);
+    const pose = {
+      faceX: keys([[8, 0], [15, -5], [24, -5], [29, 0]])(i),
+      parts: { [tree]: { about: [126, 72], rot: sway } },
+    };
+    const k = span(i, 9, 19);
+    pose.marks = [k >= 0 && mark('leaf', HEAD, -92 - 13 * sin(k / 3) - 6 * sin(k), -10 + 104 * k,
+      { behind: true, s: 0.62, rot: 240 * k, a: Math.min(1, 4 * (1 - k)) })];
+    return pose;
+  }),
 
   /** Bubbles lift from the mushroom cap into the dome of the jar. */
   terrarium: bake(2.6, (t, i) => {
@@ -145,35 +148,33 @@ export const tier4 = {
     };
   }),
 
-  /** A sharp shake lifts the snow off its bank. Flakes spiral down inside the glass. */
-  snowglobe: bake(2.8, (t, i) => {
-    const glass = part('snowglobe', 'back_globe');
-    const shake = keys([[0, 0], [4, -1], [7, 1], [10, -0.8], [13, 0.45], [17, 0]])(i);
-    const pose = {
-      rot: 3 * shake, pivotY: MID,
-      parts: { [glass]: { about: [190, 84], rot: 7 * shake, y: -2 * Math.abs(shake) } },
-    };
-    pose.marks = [5, 10].map((start, n) => {
-      const k = span(i, start, 21);
-      const x = 193 + 10 * sin(k + n / 2);
-      const y = 57 - 18 * Math.sin(Math.PI * k);
-      return k >= 0 && mark('snow', ...onPart(pose, glass, x, y),
-        { s: 0.36, rot: 140 * k, a: Math.min(1, 6 * k, 6 * (1 - k)) });
+  /** A quick shake. The snow circles slowly back to its bank. */
+  snowglobe: bake(3, (t, i) => {
+    const glass = part('snowglobe', 'front_glass');
+    const tilt = keys([[0, 0], [4, -2], [7, 3], [10, -2], [13, 1], [17, 0]])(i);
+    const pose = { rot: tilt, pivotY: MID, face: i > 5 && i < 10 ? 'blink' : 'inherit' };
+    pose.marks = [-1, 1].map((side, n) => {
+      const k = span(i, 4 + 4 * n, 26);
+      if (k < 0) return null;
+      const angle = Math.PI * (0.71 - 1.42 * k);
+      return mark('flurry', ...onPart(pose, glass, 128 + side * 87 * Math.sin(angle), 108 - 58 * Math.cos(angle)),
+        { s: 0.58 + 0.09 * sin(2 * k), rot: 110 * side * k, a: Math.min(1, k * 10, (1 - k) * 7) });
     });
     return pose;
   }),
 
-  /** Turn the whole carving in the light. A glint runs along the top bevel. */
-  ice_sculptor: bake(2.6, (t, i) => {
+  /** Draw back, shave the ice behind the wing and check the new edge. */
+  ice_sculptor: bake(2.25, (t, i) => {
+    const chisel = part('ice_sculptor', 'front_chisel');
     const ice = part('ice_sculptor', 'front_ice');
-    const angle = keys([[0, 0], [7, -5], [16, 6], [21, 6], [28, 0]])(i);
+    const cut = keys([[0, 0], [7, 1], [9, 1], [11, -0.5, 'in'], [14, 0.3], [23, 0]])(i);
     const pose = {
-      rot: -angle / 2, pivotY: MID,
-      parts: { [ice]: { about: [204, 157], rot: angle, sx: 1 - Math.abs(angle) * 0.035 } },
+      face: i === 11 ? 'blink' : 'inherit',
+      parts: { [chisel]: { rot: 14 * cut, y: -5 * cut } },
     };
-    const k = span(i, 11, 10);
-    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 211 + 22 * k, 100 + 5 * k),
-      { s: 0.72 * Math.sin(k * Math.PI), rot: 60 * k, a: Math.min(1, k * 4, (1 - k) * 4) })];
+    const k = span(i, 12, 11);
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 153 - 74 * k, 199 - 3 * k),
+      { s: 0.72 * sin(k / 2), rot: 90 * k })];
     return pose;
   }),
 
@@ -208,23 +209,23 @@ export const tier4 = {
     };
   }),
 
-  /** Steamboat Kid: rocks as if on a swell while the funnel sends up three puffs. */
-  steamboat: bake(2.8, (t) => {
-    const swell = 4 * sin(t / 1.4) * keys([[0, 0], [0.4, 1, 'out'], [2.2, 1], [2.8, 0, 'inOut']])(t);
-    const puff = (t0) => {
-      const k = span(t, t0, 0.25);
-      return k < 0 ? 0 : Math.sin(k * Math.PI);
-    };
-    const chuff = puff(0.5) + puff(1.1) + puff(1.7);
-    return {
-      rot: swell,
+  /** A hesitant paddle stroke catches, then two chuffs carry the boat forward. */
+  steamboat: bake(2.5, (t, i) => {
+    const funnel = part('steamboat', 'front_funnel');
+    const sail = (frame) => ({
+      x: keys([[0, 0], [5, -3], [18, 3], [29, 0]])(frame),
+      rot: keys([[0, 0], [5, 1], [10, -2], [16, 1], [21, -1.5], [29, 0]])(frame),
       pivotY: MID,
-      y: -1.5 * Math.abs(swell) * 0.4,
       parts: {
-        [part('steamboat', 'front_funnel')]: { sy: 1 - 0.1 * chuff, sx: 1 + 0.06 * chuff },
-        [part('steamboat', 'front_hull')]: { rot: -swell * 0.25 },
+        [part('steamboat', 'front_wheel')]: {
+          about: [83, 197], rot: keys([[0, 0], [4, -12], [10, 44, 'in'], [21, 181, 'linear'], [29, 240, 'out']])(frame),
+        },
       },
-      marks: [0.55, 1.15, 1.75].map((t0, i) => fly('dust', HEAD, t, t0, 0.8, 2 + i * 2, -42, -18, -30, { s0: 0.4, s1: 0.5 })),
+    });
+    return {
+      ...sail(i),
+      marks: [6, 15].map(start => cast('dust', onPart(sail(start), funnel, 38, 48), i - start, 12,
+        -12, -36, { size: 0.44, grow: 0.59 })),
     };
   }),
 
@@ -258,20 +259,15 @@ export const tier4 = {
     };
   }),
 
-  /** Aurora Kid: the curtain of light ripples across the sky behind it, and the pendant swings. */
-  aurora: bake(3, (t) => {
-    const on = keys([[0, 0], [0.5, 1, 'inOut'], [2.3, 1], [3, 0, 'inOut']])(t);
+  /** The rays brighten from west to east, folding back into the ribbon at rest. */
+  aurora: bake(2.5, (t, i) => {
+    const sweep = keys([[0, 0], [6, -1], [16, 1], [24, -0.2], [29, 0]])(i);
+    const glow = keys([[0, 1], [5, 0.25], [12, 1.03], [20, 0.48], [29, 1]])(i);
     return {
-      rot: 1.5 * on * sin(t / 1.5),
-      pivotY: MID,
+      faceX: 5 * sweep, faceY: -3 * Math.abs(sweep),
       parts: {
-        [part('aurora', 'back_curtain')]: { sx: 1 + 0.07 * on * sin(t / 0.9), sy: 1 + 0.05 * on * sin(t / 0.9 + 0.25), rot: 3 * on * sin(t / 1.5) },
-        [part('aurora', 'front_pendant')]: { rot: 12 * on * sin(t / 0.75) },
+        [part('aurora', 'front_curtain')]: { about: [169, 53], x: 6 * sweep, sx: 0.72 + glow * 0.28, sy: glow, rot: 5 * sweep },
       },
-      marks: [
-        fly('spark', HEAD, t, 0.7, 0.7, -60, -28, 20, -6, { s0: 0.3, s1: 0.4, behind: true }),
-        fly('spark', HEAD, t, 1.3, 0.7, 40, -36, 22, -4, { s0: 0.3, s1: 0.4, behind: true }),
-      ],
     };
   }),
 };

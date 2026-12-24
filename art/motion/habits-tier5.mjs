@@ -96,25 +96,21 @@ export const tier5 = {
     };
   }),
 
-  /** Winter Market Kid: snow gathers on the awning until the kid shakes it off in one go. */
-  winter_market: bake(3, (t) => {
-    const load = keys([[0, 0], [1.5, 1, 'linear'], [1.7, 1], [1.85, 0, 'out']])(t);
-    const off = shake(t, 1.7, 0.6, 4, 1);
-    return {
-      x: 2 * off,
-      ...stretch(1 - 0.03 * load + (t > 1.85 && t < 2.3 ? 0.03 * Math.sin(clamp01((t - 1.85) / 0.45) * Math.PI) : 0)),
-      parts: {
-        [part('winter_market', 'front_awning')]: { y: 3 * load, rot: 5 * off },
-        [part('winter_market', 'front_apron')]: { rot: -2 * off },
-      },
-      marks: [
-        fly('snow', HEAD, t, 0.2, 0.7, -30, -70, 4, 40, { s0: 0.35, rot: 90 }),
-        fly('snow', HEAD, t, 0.6, 0.7, 20, -74, -4, 42, { s0: 0.35, rot: -90 }),
-        fly('snow', HEAD, t, 1.0, 0.7, -6, -72, 2, 40, { s0: 0.35, rot: 90 }),
-        fly('dust', HEAD, t, 1.75, 0.6, -50, -12, -30, 26, { s0: 0.35, s1: 0.3, arc: 10 }),
-        fly('dust', HEAD, t, 1.8, 0.6, 52, -12, 30, 26, { s0: 0.35, s1: 0.3, arc: 10 }),
-      ],
+  /** The snow slips to one end. A quick heave sends the loose flakes over the eaves. */
+  winter_market: bake(2.25, (t, i) => {
+    const snow = part('winter_market', 'front_snow');
+    const stall = (frame) => {
+      const slip = keys([[0, 0], [8, 1], [10, 1], [13, -0.4], [18, 0]])(frame);
+      return {
+        sy: 1 - 0.05 * slip, x: shake(frame / 12, 0.85, 0.65, 2, 3),
+        parts: { [snow]: { about: [128, 45], x: 11 * slip, rot: 4 * slip } },
+      };
     };
+    const pose = stall(i);
+    pose.marks = [0, 3].map((delay, n) =>
+      cast('snow', onPart(stall(11 + delay), snow, 201 - 12 * n, 34), i - 11 - delay, 12, 46, 61,
+        { size: 0.76 - 0.16 * n, arc: 51, spin: 105 }));
+    return pose;
   }),
 
   /** A swell lifts the water against the piles. The anchor swings on its pin. */
@@ -211,20 +207,20 @@ export const tier5 = {
     };
   }),
 
-  /** Lift the crooked row, slide it into register, tamp it down and polish one corner. */
-  mosaic: bake(2.8, (t, i) => {
-    const tiles = part('mosaic', 'front_tiles');
+  /** Turn the last tile edge-on, fit it back in its bed, then check the shine. */
+  mosaic: bake(2.25, (t, i) => {
+    const sun = part('mosaic', 'front_sun');
     const pose = {
-      ...stretch(keys([[0, 1], [6, 0.97], [12, 1], [16, 0.96], [19, 1]])(i)),
-      parts: { [tiles]: {
-        x: keys([[0, 0], [6, -18], [10, -18], [14, 0]])(i),
-        y: keys([[0, 0], [9, -7], [14, -7], [16, 4, 'in'], [18, 0]])(i),
-        rot: keys([[0, 0], [6, -11], [11, 0]])(i),
+      ...stretch(keys([[0, 1], [4, 0.97], [10, 1], [15, 0.97], [20, 1]])(i)),
+      parts: { [sun]: {
+        about: [131, 65],
+        sx: keys([[0, 1], [4, 1], [9, 0.12], [14, 1]])(i),
+        sy: keys([[0, 1], [4, 1], [9, 0.82], [15, 1]])(i),
       } },
     };
-    const k = span(i, 19, 10);
-    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, tiles, 161, 45),
-      { s: 0.75 * Math.sin(Math.PI * k), rot: 75 * k, a: Math.min(1, 4 * k, 4 * (1 - k)) })];
+    const k = span(i, 16, 9);
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, sun, 115 + 28 * k, 64),
+      { s: 0.72 * Math.sin(Math.PI * k), rot: 90 * k })];
     return pose;
   }),
 };

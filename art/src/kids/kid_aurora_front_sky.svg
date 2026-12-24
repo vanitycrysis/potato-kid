@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Aurora Kid - polar night and the lower sweep of light</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#809ba9" d="M26 90 Q29 22 91 21 C117 20 126 31 156 22 Q204 12 225 48 L229 102 C166 37 131 101 26 90 Z"/>
+    <path fill="#fff1d5" stroke="none" d="M71 37 Q74 53 91 55 Q74 57 71 73 Q68 57 51 55 Q68 53 71 37"/>
+    <path fill="#96bbc0" d="M26 90 C109 85 109 29 156 22 Q204 12 225 48 L229 102 C166 37 131 101 26 90 Z"/>
+  </g>
+</svg>
