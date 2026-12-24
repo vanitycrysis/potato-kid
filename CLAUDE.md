@@ -18,3 +18,17 @@ The owner talks only to you. **Codex** fills the ChatGPT role, and you call it t
 4. Review Codex's art and audio yourself, critically.
 5. Disagreements go in the PR. If one round doesn't settle them, bring both positions to the owner.
 6. **Art is Codex's** (owner, D-107, 2026-12-22; it replaces D-096). Codex draws kids, costumes, effects and animation; **you review it** before the owner sees it. Open every drawing and every animation frame, large and at game size (D-098, D-109): props touch the arm that holds them, the parts of one object connect, nothing covers the face (D-045), no stem on the head (D-097), no stray lines, and the kid plainly reads as the thing it is named after. The rules and the workflow are in `docs/ART.md`.
+
+## Long runs without the owner (D-111)
+
+The owner directs and is often away for hours. The repository is the memory, not the conversation. Details: `docs/WORKFLOW.md`, "Long runs".
+
+1. **You coordinate.** Keep big output out of this conversation: test logs, Codex output and captures go to files, and you read the summary.
+2. **A fresh `art-reviewer` subagent does every art review**, a new one each round. Use a subagent for other noisy or separate work too, but do small jobs yourself: each subagent costs usage.
+3. **No pull request merges with stale notes.** Its own row in `docs/TASKS.md` and the state in `docs/HANDOFF.md` are updated in that same pull request.
+4. **Never sit idle while Codex works or is out of usage.** Take the next engineering task that is ready in `docs/TASKS.md`. When Codex is limited, note the reset time and set yourself a wake-up for it.
+5. **Stop only** at an owner gate, a real design choice, or when nothing is left that can move. Collect questions in "With the owner" in `docs/TASKS.md` and carry on with the rest.
+
+## Compact instructions
+
+When this conversation is compacted, keep: the task and pull request in progress and its next step, running Codex jobs and their output files, Codex's reset time, unanswered owner questions, and anything the owner said that is not yet in `docs/DECISIONS.md`. Afterwards, read `docs/HANDOFF.md` and `docs/TASKS.md` again before acting.

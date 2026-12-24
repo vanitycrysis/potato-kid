@@ -11,12 +11,14 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 | GATE-4 | Approve the MVP. Four rounds of feedback are built (D-050 to D-095). The next build also carries the November work: no stem, five new kids, motion v1 | **with the owner** | Explicit approval before polish |
 | O-005 | Rewarded ad (D-102): which ad network, and a daily limit? | **open question** | The owner answers |
 | O-006 | The Dex icon's potato has two ticks on top. Remove them, as the stem was (D-097)? | **open question** | The owner answers |
+| O-007 | Three favourite and three least favourite kids, one sentence each on why (Codex's own request, 2026-12-24). The sheets are in `art/review/redraws/` | **asked** | The owner answers; it guides the kids still to draw |
+| O-008 | The phone: is the save in the old app worth keeping? Moving to the fixed key takes one uninstall. And is `potato-kid-signing` backed up? | **asked** | The owner answers |
 
 ## Open work
 
 | ID | Owner | Task | Status | Done when |
 |---|---|---|---|---|
-| ART-AUDIT | Codex (art) / Claude (review) | D-109: redraw what `ART_AUDIT.md` lists, in its batches of up to eight, worst first. It takes in COSTUME-READ, COSTUME-SPLIT and LEGACY-ART below, so no kid is redrawn twice | **doing**: audit done; batch 1 (Pretzel, Marble Run, Magic Slate, Bouquet, Botanical Garden, Festival, Rescue Station) with Codex | Every listed kid redrawn or corrected; each batch passes `npm run art:kids` and Claude's review; the owner sees before and after |
+| ART-AUDIT | Codex (art) / Claude (review) | D-109: redraw what `ART_AUDIT.md` lists, in its batches of up to eight, worst first. It takes in COSTUME-READ, COSTUME-SPLIT and LEGACY-ART below, so no kid is redrawn twice | **doing**: batches 1 to 5 merged (39 kids: #131, #132, #134, #135, #136); batch 6 accepted, waiting for a code review of two test fixes (#137); batches 7 to 10 to do (30 kids), 7 sketched | Every listed kid redrawn or corrected; each batch passes `npm run art:kids` and Claude's review; the owner sees before and after |
 | LINE-BOIL | Claude (engine) / Codex (art) | D-108: bring the motion study's line boil into the game. Choose between redrawn body frames and a displacement shader, within the texture budget; still under reduced motion | todo | The owner likes it on the device; frame rate logged before and after |
 | COSTUME-READ | Codex (art) / Claude (review) | D-101: redraw tier 4 and 5 costumes around one large shape so rarer kids read at game size. Today most are a small cap and a hand prop | todo, inside ART-AUDIT | Each redrawn costume passes `npm run art:kids` and Claude's art review; a side-by-side sheet at 55 px for the owner |
 | COSTUME-SPLIT | Codex (art) / Claude (review) | Split four one-piece costumes so their wheels can spin: Sky Fair's wheel, Windmill's sails, Pinwheel, Sculpture Park's spiral (`docs/ART.md`, "Habits"). Then give them spinning habits | todo, inside ART-AUDIT | Each is two components; habits updated; checks and review pass |
