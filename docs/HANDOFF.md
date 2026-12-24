@@ -14,7 +14,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #133 SIGNING | One fixed key for test builds, so each installs over the last (D-110) | merged |
 | #131, #132, #134, #135, #136 ART-AUDIT | Batches 1 to 5: 39 kids redrawn or corrected. Before and after sheets in `art/review/redraws/` | merged |
 | #137 ART-AUDIT | Batch 6: eight kids (47 done). Two motion tests no longer depend on the runner's speed | merged |
-| #138 PREVIEW | Captures wait until every kid is drawn | open, see below |
+| #138 PREVIEW | Captures wait until every kid is drawn, so a slow machine no longer photographs an empty map | merged |
 | #139 LONG-RUNS | How long sessions work (D-111) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
@@ -23,10 +23,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **#138 PREVIEW** (`claude/preview-wait`): Codex review, bring the notes up to date, merge.
-2. **Batch 7, first half:** Lighthouse, Stone, Mushroom, Tea, plus two touch-ups from batch 6 (Lifeguard's outline by the foot on bean; Teapot's spout, which reads as an arm). Branch `chatgpt/redraw-7` in `../potato-kid-chatgpt`; Codex's prompt is `.review/kit/batch-7a-prompt.md`.
-3. **DEX-MILESTONES** (`claude/dex-milestones`, in `potato-kid-claude`): Claude's, while Codex draws.
-4. **Batch 7, second half:** Sail, Baker, Glassblower, Wind. From the blind test of the roughs (`.review/kit/sheet.png`, `colour.png`, `key.md`, `claude-blind-readings.md`):
+1. **Batch 7, first half,** started 2026-12-24 at 18:37: Lighthouse, Stone, Mushroom, Tea, plus two touch-ups from batch 6 (Lifeguard's outline by the foot on bean; Teapot's spout, which reads as an arm). Branch `chatgpt/redraw-7` in `../potato-kid-chatgpt`; Codex's prompt is `.review/kit/batch-7a-prompt.md`, its output `.review/codex/batch-7a-r1.txt` (both in `potato-kid-claude`). Next: commit its files, then an `art-reviewer`.
+2. **DEX-MILESTONES** (`claude/dex-milestones`, in `potato-kid-claude`): Claude's, while Codex draws.
+3. **Batch 7, second half:** Sail, Baker, Glassblower, Wind. From the blind test of the roughs (`.review/kit/sheet.png`, `colour.png`, `key.md`, `claude-blind-readings.md`):
    - **Sail:** number 19, the kid as one sail over a hull. Named at once, and different from Steamboat.
    - **Baker:** number 17, the loaf on its peel, but without the toque, which says Chef. A flat cap or a tied cloth.
    - **Glassblower:** number 04 was closest (a bubble over a flame); 09 and 15 read as a banjo and a spoon. The pipe must stay clear of the smirk.
