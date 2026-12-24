@@ -3637,6 +3637,34 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_lantern_front_shoulder",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
           "asset": "kid_lantern_back_glow",
           "status": "final",
           "layer": "back",
@@ -3661,6 +3689,90 @@
             "bean": [
               1.028,
               0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_lantern_front_glass",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              1.06,
+              0.903
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lantern_front_tall",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lantern_front_bean",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              1,
+              1
             ]
           }
         },
@@ -5884,6 +5996,62 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_lifeguard_front_shoulder",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_lining",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              1,
+              0.91
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
           "asset": "kid_lifeguard_front_buoy",
           "status": "final",
           "layer": "front",
@@ -5898,16 +6066,212 @@
               0.91
             ],
             "tall": [
-              0.932,
-              0.939
+              0,
+              0
             ],
             "squat": [
               1.064,
               0.844
             ],
             "bean": [
-              1.032,
-              0.88
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_back_canvas",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0.935,
+              1
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0.964,
+              0.964
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_canvas",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0.935,
+              0.935
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_apron",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0.964,
+              0.964
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_bands",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0.935,
+              0.935
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_straps",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0.964,
+              0.964
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_tall",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "asset": "kid_lifeguard_front_bean",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "ground",
+          "sourcePivot": [
+            128,
+            224
+          ],
+          "fitByBody": {
+            "round": [
+              0,
+              0
+            ],
+            "tall": [
+              0,
+              0
+            ],
+            "squat": [
+              0,
+              0
+            ],
+            "bean": [
+              1,
+              1
             ]
           }
         }

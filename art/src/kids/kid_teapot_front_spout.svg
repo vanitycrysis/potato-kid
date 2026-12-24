@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>teapot costume: spout</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-2 round 2. D-044/D-045. Costume equipment only; no baked text or anatomy.</desc>
-  <path d="M78 176 C46 179 26 154 25 126 L47 126 C44 149 55 155 78 158 Z" fill="#a5b58a" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 126 Q36 120 47 126 Q37 134 25 126 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <title>Teapot Kid - open porcelain throat and sage lip</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6, second pass.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fff1d5" d="M87 181 C50 183 28 161 25 126 H47 C46 148 64 154 84 154"/>
+    <path fill="#a5b58a" stroke-width="5" d="M25 126 Q36 119 47 126 Q37 134 25 126Z"/>
+  </g>
 </svg>

@@ -205,7 +205,12 @@ export const tier4 = {
     const scan = keys([[0, 0], [6, -1], [10, -1], [18, 1], [22, 1], [27, 0]]);
     return {
       faceX: 5 * scan(i),
-      parts: { [part('lifeguard', 'front_buoy')]: { about: [128, 124], rot: 13 * scan(i - 2) } },
+      parts: {
+        [part('lifeguard', 'front_buoy')]: { about: [128, 124], rot: 13 * scan(i - 2) },
+        [part('lifeguard', 'back_canvas')]: { about: [128, 124], rot: 11 * scan(i - 2) },
+        [part('lifeguard', 'front_straps')]: { about: [128, 124], rot: 11 * scan(i - 2) },
+        [part('lifeguard', 'front_bands')]: { about: [128, 124], rot: 11 * scan(i - 2) },
+      },
     };
   }),
 

@@ -454,3 +454,5 @@ For the second review, Snowglobe's loose snow moves between the glass backing an
 ## ART-AUDIT batch 6 (2026-12-24)
 
 ChatGPT/Codex drew Lantern, Picnic, Greenhouse, Balloon, Weather Vane and Lifeguard in original SVG and revised Teapot and Cookie. The same pass widened Ice Sculptor's chisel grip and tapered Aurora's light. ChatGPT/Codex authored the eight habits and updated the text for Lantern, Picnic, Balloon and Weather Vane. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+For Claude's second review, ChatGPT/Codex fitted the life ring and lantern glass to the four bodies. On tall and bean the upper canvas turns behind the kid while the lower bands turn in front. The steel lantern guards follow the sides of the kid down to the tank. Teapot's spout opens into the cream body. All additions are original SVG and motion data.

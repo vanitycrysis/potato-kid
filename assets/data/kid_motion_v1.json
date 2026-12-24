@@ -38250,6 +38250,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -0.6,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -0.6,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -0.6,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38265,6 +38286,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -2.9,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -2.4,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -2.4,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -2.4,
               "pivotPx": [
                 128,
                 124
@@ -38288,6 +38330,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -5.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -5.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -5.5,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38303,6 +38366,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -10.1,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -8.6,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -8.6,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -8.6,
               "pivotPx": [
                 128,
                 124
@@ -38326,21 +38410,23 @@
                 128,
                 124
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              -5,
-              0
-            ]
-          },
-          "componentTransforms": {
-            "kid_lifeguard_front_buoy": {
-              "rotationDeg": -13,
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -10.4,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -10.4,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -10.4,
               "pivotPx": [
                 128,
                 124
@@ -38364,6 +38450,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38379,6 +38486,67 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              -5,
+              0
+            ]
+          },
+          "componentTransforms": {
+            "kid_lifeguard_front_buoy": {
+              "rotationDeg": -13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -11,
               "pivotPx": [
                 128,
                 124
@@ -38402,6 +38570,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38417,6 +38606,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -11,
               "pivotPx": [
                 128,
                 124
@@ -38440,6 +38650,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -10.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -10.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -10.3,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38449,6 +38680,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -9.7,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -8.2,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -8.2,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -8.2,
               "pivotPx": [
                 128,
                 124
@@ -38468,6 +38720,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": -5.7,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": -4.8,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": -4.8,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": -4.8,
               "pivotPx": [
                 128,
                 124
@@ -38501,6 +38774,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38516,6 +38810,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": 9.8,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 8.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 8.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 8.3,
               "pivotPx": [
                 128,
                 124
@@ -38539,21 +38854,23 @@
                 128,
                 124
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              5,
-              0
-            ]
-          },
-          "componentTransforms": {
-            "kid_lifeguard_front_buoy": {
-              "rotationDeg": 13,
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 10.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 10.3,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 10.3,
               "pivotPx": [
                 128,
                 124
@@ -38577,6 +38894,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38592,6 +38930,67 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": 13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              5,
+              0
+            ]
+          },
+          "componentTransforms": {
+            "kid_lifeguard_front_buoy": {
+              "rotationDeg": 13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 11,
               "pivotPx": [
                 128,
                 124
@@ -38615,6 +39014,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38630,6 +39050,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": 13,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 11,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 11,
               "pivotPx": [
                 128,
                 124
@@ -38653,6 +39094,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 10.1,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 10.1,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 10.1,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38672,6 +39134,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 7.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 7.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 7.5,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38685,6 +39168,27 @@
                 128,
                 124
               ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 3.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 3.5,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 3.5,
+              "pivotPx": [
+                128,
+                124
+              ]
             }
           }
         },
@@ -38694,6 +39198,27 @@
           "componentTransforms": {
             "kid_lifeguard_front_buoy": {
               "rotationDeg": 1,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_back_canvas": {
+              "rotationDeg": 0.9,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_straps": {
+              "rotationDeg": 0.9,
+              "pivotPx": [
+                128,
+                124
+              ]
+            },
+            "kid_lifeguard_front_bands": {
+              "rotationDeg": 0.9,
               "pivotPx": [
                 128,
                 124
