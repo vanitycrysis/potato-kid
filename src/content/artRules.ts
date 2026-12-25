@@ -174,7 +174,10 @@ export function rigCoverage(rig: KidRig, kids: KidDef[], delivered: Set<string>,
     const own = wild?.types[kid.id];
     if (own) {
       if (!own.frames.stand) problems.push(`wild kid "${kid.id}" has no "stand" frame`);
-      for (const [name, f] of Object.entries(own.frames)) need(`wild kid "${kid.id}" frame "${name}"`, f.asset);
+      for (const [name, f] of Object.entries(own.frames)) {
+        need(`wild kid "${kid.id}" frame "${name}"`, f.asset);
+        if (f.front !== undefined) need(`wild kid "${kid.id}" frame "${name}" front`, f.front);
+      }
       continue;
     }
     // Specials and rares must be drawn wild: no legacy costume stands in (kid_wild_v1 selection).

@@ -78,9 +78,11 @@ const files = new Map();
 const clips = JSON.parse(readFileSync(join(ROOT, 'art/data/kid_motion_v1.json'), 'utf8')).clips;
 const texts = JSON.parse(readFileSync(join(ROOT, 'art/data/personality_v1.json'), 'utf8')).types;
 const changed = Object.entries(checks.approved ?? {}).flatMap(([t, was]) => {
-  const parts = rig.costumes[t]?.components ?? [];
+  // A wild kid is its own frames; the costume the rig may still list for it is never drawn.
+  const own = wild.types[t];
+  const parts = own ? Object.values(own.frames).flatMap((f) => [{ asset: f.asset }, ...(f.front ? [{ asset: f.front }] : [])]) : (rig.costumes[t]?.components ?? []);
   if (!parts.length || !clips[`habit_${t}`] || !texts[t]) throw new Error(`art/kid_checks.json: approved kid ${t} is not complete`);
-  const all = [parts, parts.map((c) => (files.get(c.asset) ?? '').replaceAll('\r', '')), clips[`habit_${t}`], texts[t]];
+  const all = [own ? { frames: own.frames, faceAnchorPx: own.faceAnchorPx, faceScale: own.faceScale } : parts, parts.map((c) => (files.get(c.asset) ?? '').replaceAll('\r', '')), clips[`habit_${t}`], texts[t]];
   const now = createHash('sha256').update(JSON.stringify(all)).digest('hex').slice(0, 12);
   return now === was ? [] : [`approved ${t}: no longer as the owner approved it (now ${now}). Put it back, or ask the owner first (D-121)`];
 });
@@ -105,7 +107,8 @@ for (const [b, body] of Object.entries(rig.bodies)) {
 const needed = new Set();
 for (const t of types) for (const c of rig.costumes[t]?.components ?? []) needed.add(c.asset);
 for (const f of Object.values(rig.faces)) for (const a of Object.values(f.states)) needed.add(a);
-for (const t of wildTypes) for (const f of Object.values(wild.types[t].frames)) needed.add(f.asset);
+const wildDrawings = (t) => Object.values(wild.types[t]?.frames ?? {}).flatMap((f) => (f.front ? [f.asset, f.front] : [f.asset]));
+for (const t of wildTypes) for (const a of wildDrawings(t)) needed.add(a);
 // Motion (kid_motion_v1.json): the clips a kid lives in, for the motion rule.
 const motionPath = join(ROOT, 'art/data/kid_motion_v1.json');
 const motion = existsSync(motionPath) ? JSON.parse(readFileSync(motionPath, 'utf8')) : undefined;
@@ -114,7 +117,7 @@ const EVENTS = new Set(['spawn', 'pick_up', 'held', 'drop', 'fusion_parent', 'fu
 const motionTypes = motion && !named ? [...Object.keys(rig.costumes).filter((t) => !wild.types[t]), ...Object.keys(wild.types)] : motion ? [...types, ...wildTypes] : [];
 for (const t of motionTypes) {
   for (const c of rig.costumes[t]?.components ?? []) needed.add(c.asset);
-  for (const f of Object.values(wild.types[t]?.frames ?? {})) needed.add(f.asset);
+  for (const a of wildDrawings(t)) needed.add(a);
 }
 for (const body of Object.values(rig.bodies)) for (const f of Object.values(body.frames)) needed.add(f.asset);
 for (const clip of Object.values(motion?.clips ?? {})) for (const f of clip.frames) for (const m of f.marks ?? []) needed.add(m.asset);
@@ -261,10 +264,14 @@ const report = await page.evaluate(
       const [l, t, r, b] = w.lifetimeBoundsPx.map((v) => v * K);
       for (const [frameId, frame] of Object.entries(w.frames)) {
         const where = `${type} / own body / ${frameId}`;
-        const body = mask(() => ctx.drawImage(images[frame.asset], 0, 0, 256, 256));
+        const body = mask(() => {
+          ctx.drawImage(images[frame.asset], 0, 0, 256, 256);
+          if (frame.front) ctx.drawImage(images[frame.front], 0, 0, 256, 256);
+        });
         let over = 0;
         for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (body[y * S + x]) over = Math.max(over, l - x, t - y, x + 1 - r, y + 1 - b);
         if (over > 0) out.push({ rule: 'bounds', where, part: frame.asset, by: over / K });
+        if (frame.face === false) continue;
         const anchor = { position: w.faceAnchorPx, rotationDeg: 0, scale: [w.faceScale, w.faceScale] };
         for (const [faceId, face] of Object.entries(rig.faces)) {
           for (const [state, asset] of Object.entries(face.states)) {
@@ -294,6 +301,8 @@ const report = await page.evaluate(
     const outlines = {};
     const outline = (asset) => (outlines[asset] ??= outlineOf(asset));
     const rad = Math.PI / 180;
+    /** The drawing a wild kid shows for a clip frame, as the engine picks it. */
+    const ownFrame = (own, f) => own.frames[f.bodyFrame ?? 'stand'] ?? own.frames.stand;
     /** p turned by `deg` and scaled by `s` about the origin, then moved by `o`. */
     const xf = (p, o, deg, s) => {
       const [x, y] = [p[0] * s[0], p[1] * s[1]];
@@ -315,7 +324,7 @@ const report = await page.evaluate(
     const markOnFace = (clip, own, bodyIds) => {
       for (const [i, f] of clip.frames.entries()) {
         const marks = (f.marks ?? []).filter((m) => !m.behind && (m.opacity ?? 1) > 0.15);
-        if (!marks.length) continue;
+        if (!marks.length || (own && ownFrame(own, f).face === false)) continue;
         for (const bodyId of bodyIds) {
           let anchors;
           let faceAt;
@@ -453,7 +462,8 @@ const report = await page.evaluate(
         const moved = f.attachmentOffsets?.face_centre;
         if (!moved || (!moved[0] && !moved[1])) continue;
         for (const bodyId of own ? ['own body'] : Object.keys(rig.bodies)) {
-          const pose = own ? own.frames[f.bodyFrame ?? 'stand'] ?? own.frames.stand : rig.bodies[bodyId].frames[f.bodyFrame ?? 'stand'];
+          const pose = own ? ownFrame(own, f) : rig.bodies[bodyId].frames[f.bodyFrame ?? 'stand'];
+          if (own && pose.face === false) continue;
           const at = own ? { position: own.faceAnchorPx, scale: [own.faceScale, own.faceScale] } : pose.attachments.face_centre;
           const k = own ? own.faceScale : 1;
           for (const [faceId, face] of Object.entries(rig.faces)) {
@@ -511,7 +521,10 @@ const report = await page.evaluate(
               return [gx + (r.offsetPx?.[0] ?? 0) + q[0], gy + (r.offsetPx?.[1] ?? 0) + q[1]];
             };
             const w = [0, 0, 0, 0];
-            if (own) worst(outline(own.frames.stand.asset).map(rigged), box, w);
+            if (own) {
+              const drawn = ownFrame(own, f);
+              for (const a of drawn.front ? [drawn.asset, drawn.front] : [drawn.asset]) worst(outline(a).map(rigged), box, w);
+            }
             else {
               const bf = rig.bodies[bodyId].frames[f.bodyFrame ?? 'stand'];
               worst(outline(bf.asset).map(rigged), box, w);

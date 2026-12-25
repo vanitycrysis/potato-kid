@@ -295,6 +295,30 @@ export interface WildFrame {
 }
 
 /**
+ * One drawing of a wild kid. Every wild kid has `stand`; a habit may name others (D-123: Paper
+ * Town folds itself up). The face always sits at the type's anchor, unscaled: a frame can only
+ * cover it with `front`, drawn over it, or leave it out.
+ */
+export interface WildBodyFrame {
+  asset: string;
+  boundsPx: BoundsPx;
+  /** Drawn over the face, on the same canvas. */
+  front?: string;
+  /** False when no face shows in this frame. */
+  face?: boolean;
+}
+
+/** The body frame a wild kid shows for a clip frame: its own of that name, or its stand. */
+export function wildFrameOf(frames: Record<string, WildBodyFrame>, name: string | undefined): WildBodyFrame {
+  return (name !== undefined && Object.hasOwn(frames, name) ? frames[name] : undefined) ?? frames.stand!;
+}
+
+/** Every drawing a wild kid's frames use. */
+export function wildAssets(frames: Record<string, WildBodyFrame>): string[] {
+  return Object.values(frames).flatMap((f) => (f.front ? [f.asset, f.front] : [f.asset]));
+}
+
+/**
  * Codex's wild kids (kid_wild_v1.json): the ten rares and twenty specials keep only the
  * shared face (D-072, D-073). Each draws one stand body of its own, the face at its anchor,
  * and simple bob clips; its collision box comes from its own lifetime bounds.
@@ -317,7 +341,7 @@ export interface WildData {
     {
       name: string;
       collection: 'rare' | 'special';
-      frames: Record<string, { asset: string; boundsPx: BoundsPx }>;
+      frames: Record<string, WildBodyFrame>;
       faceAnchorPx: Vec2;
       faceScale: number;
       /** The box every clip stays inside, in source px: collision, at the saved scale. */
