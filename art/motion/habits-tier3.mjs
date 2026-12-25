@@ -1,7 +1,7 @@
 // Habits of the tier 3 kids (and Lantern, the first of tier 4), D-099. See habits.mjs for how
 // habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
+import { flutter, fly, mark, MID, part, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
 import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier3 = {
@@ -19,18 +19,17 @@ export const tier3 = {
     };
   }),
 
-  /** Sundae Kid: the cherry jumps off the top, hangs, and lands back with a wobble through the whole bowl. */
-  sundae: bake(2.4, (t) => {
-    const up = hop(t, 0.4, 0.6, 16);
-    const wob = shake(t, 1.0, 0.9, 3, 1);
+  /** The cherry rolls down to the pink scoop. A quick lift rolls it back into place. */
+  sundae: bake(2.5, (t, i) => {
+    const roll = keys([[1, 0], [10, -18, 'in'], [12, -20, 'out'], [14, -20], [20, 6], [25, -2], [29, 0]])(i);
+    const lift = keys([[10, 0], [13, 3], [17, -8, 'out'], [22, 1], [27, 0]])(i);
+    const dip = roll * roll * 0.025;
     return {
-      sx: 1 + 0.035 * wob,
-      sy: keys([[0, 1], [0.3, 0.95, 'out'], [0.45, 1.03, 'out'], [0.98, 1.01], [1.06, 0.95, 'in'], [1.3, 1, 'out']])(t) - 0.035 * wob,
-      faceY: up * 0.12,
+      rot: keys([[5, 0], [12, 1.5], [17, -1.7], [23, 0.4], [28, 0]])(i), pivotY: MID,
+      faceY: keys([[2, 0], [9, -3], [13, -2], [18, -4], [25, 0]])(i),
+      hands: lift ? { hand_right: [0, lift] } : undefined,
       parts: {
-        [part('sundae', 'front_cherry')]: { y: up, rot: up * -1.2, about: 'centre' },
-        [part('sundae', 'front_rim')]: { rot: 1.5 * wob },
-        [part('sundae', 'back_bowl')]: { rot: 1.5 * wob },
+        [part('sundae', 'front_cherry')]: { about: [208, 51], x: roll, y: dip, rot: 4.2 * roll },
       },
     };
   }),

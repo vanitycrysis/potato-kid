@@ -147,20 +147,28 @@ export const habits = {
     return pose;
   }),
 
-  /** Snowman Kid: tips the snowball on its head, nearly loses it, and sets it straight. */
-  snowman: bake(2.4, (t) => {
-    const tip = keys([[0, 0], [0.4, -9, 'out'], [0.8, 14, 'inOut'], [1.05, 17, 'out'], [1.3, -4, 'out'], [1.6, 2], [1.9, 0, 'inOut']])(t);
-    return {
-      rot: tip * 0.22,
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [0.95, 1], [1.08, 1.04, 'out'], [1.35, 0.96, 'in'], [1.7, 1, 'out']])(t)),
-      face: t > 0.95 && t < 1.2 ? 'blink' : 'inherit',
-      parts: {
-        [part('snowman', 'back_snowball')]: { rot: tip, x: tip * 0.5 },
-        [part('snowman', 'front_buttons')]: { y: keys([[0, 0], [1.08, -2, 'out'], [1.35, 1.5], [1.7, 0]])(t) },
-      },
-      marks: [fly('snow', HEAD, t, 1.05, 0.9, 40, -30, 18, 60, { s0: 0.5, rot: 120 }), fly('snow', HEAD, t, 1.2, 0.9, 26, -18, 10, 52, { s0: 0.4, rot: -120 })],
+  /** A drop of meltwater swells at the brim. Dodge it and watch it fall. */
+  snowman: bake(2.5, (t, i) => {
+    const hat = part('snowman', 'front_hat');
+    const lean = keys([[0, 0], [9, -1.5], [13, -1.5], [17, 4], [20, 4], [25, -0.7], [29, 0]])(i);
+    const tip = keys([[0, 0], [11, -9], [14, -9], [18, 3], [22, -1], [27, 0]])(i);
+    const pose = {
+      rot: lean, pivotY: MID,
+      faceX: keys([[2, 0], [9, -0.8], [20, -0.8], [27, 0]])(i),
+      faceY: keys([[2, 0], [9, -3], [14, -3], [21, 4], [23, 4], [28, 0]])(i),
+      face: i === 16 || i === 17 ? 'blink' : 'inherit',
+      parts: { [hat]: { rot: tip } },
     };
+    if (i >= 3 && i <= 22) {
+      const size = keys([[3, 0.09], [12, 0.53], [19, 0.53], [22, 0.27]])(i);
+      const fall = Math.max(0, i - 13);
+      const brim = fall ? { rot: -1.5, pivotY: MID, parts: { [hat]: { rot: -9 } } } : pose;
+      const slide = keys([[3, 0], [13, 1, 'in']])(i);
+      const [anchor, x, y] = onPart(brim, hat, 88 - 20 * slide, 68 - 8 * slide);
+      pose.marks = [mark('drop', anchor, x - 5.5 * fall, y + 15 * size + 1.47 * fall * fall,
+        { s: size, a: Math.min(1, (23 - i) / 3) })];
+    }
+    return pose;
   }),
 
   /** Linger over a warm bath. One low puff uncurls from the rim and sways back to rest. */

@@ -3015,9 +3015,9 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_snowman_back_snowball",
+          "asset": "kid_snowman_front_hat",
           "status": "final",
-          "layer": "back",
+          "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
@@ -3029,12 +3029,12 @@
               1
             ],
             "tall": [
-              0.92,
+              0.84,
               0.84
             ],
             "squat": [
               1.08,
-              0.94
+              1.08
             ],
             "bean": [
               1,
@@ -3057,12 +3057,12 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              1,
+              1
             ],
             "squat": [
-              1.08,
-              0.84
+              1,
+              1
             ],
             "bean": [
               1,
@@ -3226,13 +3226,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sundae_back_bowl",
+          "asset": "kid_sundae_front_glass",
           "status": "final",
-          "layer": "back",
-          "attachTo": "torso",
+          "layer": "front",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            166
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -3240,12 +3240,12 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              1,
+              1
             ],
             "squat": [
-              1.08,
-              0.9
+              0.92,
+              0.92
             ],
             "bean": [
               1,
@@ -3257,10 +3257,10 @@
           "asset": "kid_sundae_front_cherry",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            55
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -3268,40 +3268,12 @@
               1
             ],
             "tall": [
+              1,
+              1
+            ],
+            "squat": [
               0.92,
-              0.84
-            ],
-            "squat": [
-              1.08,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_sundae_front_rim",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
+              0.92
             ],
             "bean": [
               1,

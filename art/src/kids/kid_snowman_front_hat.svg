@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>snowman sketch - hat</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#1a1a1a" d="M99 58 L94 22 Q123 16 158 21 L156 54 Z"/>
+    <path fill="#bd655b" stroke="none" d="M99 38 Q127 35 154 38 L153 53 L100 55 Z"/>
+    <path fill="#1a1a1a" d="M68 57 Q121 51 185 53 Q190 53 187 63 Q128 61 68 68 Q64 62 68 57Z"/>
+    <path fill="#d3e4e8" stroke-width="5" d="M67 57 C65 47 75 45 82 46 C88 35 109 37 113 45 C126 40 133 49 132 54 L97 57 Q99 72 91 72 Q84 72 84 57Z"/>
+  </g>
+</svg>
