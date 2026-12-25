@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Puzzle Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M57 69 L104 69 Q84 28 126 27 Q167 27 148 69 L224 69 L224 147 Q195 142 194 169 Q197 191 224 185 L224 204 L157 204 Q157 229 129 229 Q102 229 105 204 L57 204 L57 147 Q23 152 23 119 Q25 90 57 97 Z" fill="#b8caa2" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>puzzle 05b - A thick wooden puzzle piece painted with moonlit mountains.</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#d19871" d="M27.5 120 L70 124 V73 L226 73 L226 136 C179 121 180 182 226 166 V206 H164 C183 161 109 164 131 206 H61 L61 150 C36 162 27 144 27.5 120 Z"/>
+    <path fill="#809ba9" d="M60 64 Q60 60 67 60 L116 60 C92 16 181 15 159 60 L219 59 Q226 59 226 65 V123 C179 108 180 169 226 153 L226 193 L164 193 C183 148 109 151 131 193 H61 V137 C14 159 15 84 60 103 Z"/>
+    <path fill="#d3e4e8" stroke="none" d="M64 156 L88 132 L120 163 L96 189 L64 189 Z"/>
+    <path fill="#fff1d5" stroke="none" d="M71 149 L88 132 L107 150 L95 146 L90 153 L84 146 Z"/>
+    <path fill="#96bbc0" stroke="none" d="M71 189 L167 128 L203 176 L211 169 L222 177 V189 H169 C178 147 110 147 125 189 Z"/>
+    <path fill="#d3e4e8" stroke="none" d="M137 147 L167 128 L183 149 L170 143 L164 149 L158 142 Z"/>
+    <path fill="#efd6a0" stroke="none" d="M143 34 C124 31 117 52 131 61 C143 69 154 59 153 51 C143 56 134 44 143 34 Z"/>
+    <path fill="#fff1d5" stroke="none" d="M79 67 L83 75 L92 78 L83 81 L79 89 L76 81 L67 78 L76 75 Z M203 67 L206 73 L214 75 L206 78 L203 85 L200 78 L193 75 L200 73 Z"/>
+  </g>
+</svg>

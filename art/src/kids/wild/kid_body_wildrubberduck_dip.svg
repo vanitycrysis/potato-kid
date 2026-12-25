@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Rubber Duck Kid - dip</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M53 180 Q58 193 48 201 C42 214 76 210 78 191Z M203 180 Q198 193 208 201 C214 214 180 210 178 191Z" fill="#d8b576" stroke-width="6"/>
+<clipPath id="rim"><path d="M16 10 H240 V159 H16Z"/></clipPath>
+<g clip-path="url(#rim)">
+<g transform="translate(0 8)">
+<path d="M73 103 C32 68 64 24 125 24 C200 24 227 78 172 108 Q207 120 221 78 C235 147 203 170 140 172 H70 C21 169 26 125 73 103Z" fill="#efd6a0"/>
+<path d="M54 76 Q46 80 32 76 C19 72 23 101 65 93 Q65 86 54 76Z" fill="#d19871" stroke-width="6"/>
+<path transform="rotate(7 123 137)" d="M108 143 C105 117 143 132 164 115 Q164 152 126 156 Q111 156 108 143Z" fill="#d8b576" stroke-width="5"/>
+</g></g>
+<path d="M39 162 Q39 195 78 196 Q130 201 182 196 Q214 195 218 162Z" fill="#96bbc0"/>
+<path d="M36 150 Q127 157 220 150 C235 149 235 168 220 169 Q127 176 36 169 C21 168 21 149 36 150Z" fill="#fff1d5" stroke-width="6"/>
+<g transform="translate(0 -1.3)">
+<circle cx="218" cy="133" r="12" fill="#d3e4e8" stroke-width="5"/>
+<circle cx="215" cy="130" r="3" fill="#fff1d5" stroke="none"/>
+<path d="M166 152 Q159 137 172 134 C171 115 199 114 201 127 C220 121 229 142 215 151 Q211 164 196 159 C187 172 169 167 171 152Z" fill="#d3e4e8" stroke-width="5"/>
+<circle cx="183" cy="130" r="4" fill="#fff1d5" stroke="none"/>
+</g>
+</g>
+</svg>

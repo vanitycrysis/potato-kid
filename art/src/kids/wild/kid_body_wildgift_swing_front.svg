@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>gift swing front</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(-19 180 139)">
+    <path fill="#fff1d5" stroke-width="5" d="M174 156 L176 172 L150 200 L125 177 L152 154 Z"/>
+    <circle cx="163" cy="166" r="6" fill="#96bbc0" stroke-width="4"/>
+    <path stroke-width="4" d="M180 139 Q166 146 163 164"/>
+    <path fill="#bd655b" stroke="none" d="M141 184 Q139 166 146 166 Q151 165 151 171 C159 169 163 178 152 182 Z"/>
+    </g>
+  </g>
+</svg>

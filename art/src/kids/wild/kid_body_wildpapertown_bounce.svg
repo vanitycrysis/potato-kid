@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - bounce</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M93 178 L165 178 L172 203 L130 209 L91 202Z" fill="#96bbc0" stroke-width="6"/>
+    <path d="M93 171 L166 171 L170 194 L130 201 L91 193Z" fill="#fff1d5" stroke-width="4"/>
+    <path d="M93 171 L166 171 L169 189.1 L150 182.8 L130 188 L112 182.8 L91 189.1 Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M129 172 L130 188" stroke-width="4"/>
+  </g>
+</svg>

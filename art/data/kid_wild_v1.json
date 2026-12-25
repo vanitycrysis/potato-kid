@@ -755,29 +755,65 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Tall moulded dessert with broad wavy rim, visibly scalloped dome.",
+      "concept": "Strawberry and cream jelly on a footed glass stand.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildjelly_stand",
           "boundsPx": [
-            34,
-            27,
-            222,
-            203
+            22,
+            22,
+            234,
+            212
+          ]
+        },
+        "lean_left": {
+          "asset": "kid_body_wildjelly_lean_left",
+          "boundsPx": [
+            22,
+            22,
+            234,
+            212
+          ]
+        },
+        "lean_right": {
+          "asset": "kid_body_wildjelly_lean_right",
+          "boundsPx": [
+            22,
+            26,
+            234,
+            212
+          ]
+        },
+        "sway_left": {
+          "asset": "kid_body_wildjelly_sway_left",
+          "boundsPx": [
+            22,
+            20,
+            234,
+            212
+          ]
+        },
+        "sway_right": {
+          "asset": "kid_body_wildjelly_sway_right",
+          "boundsPx": [
+            22,
+            22,
+            234,
+            212
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        97
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
-        34,
-        24,
-        222,
-        203
+        22,
+        17,
+        234,
+        212
       ],
       "clips": [
         "idle",
@@ -802,29 +838,65 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Plump square pillow with small pointed corners and a seam along the left edge.",
+      "concept": "A tufted velvet cushion with gold cord, buttons and tassels.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildcushion_stand",
           "boundsPx": [
-            34,
-            33,
-            222,
-            212
+            22,
+            25,
+            234,
+            211
+          ]
+        },
+        "tuck": {
+          "asset": "kid_body_wildcushion_tuck",
+          "boundsPx": [
+            27,
+            29,
+            229,
+            209
+          ]
+        },
+        "inhale": {
+          "asset": "kid_body_wildcushion_inhale",
+          "boundsPx": [
+            27,
+            15,
+            229,
+            210
+          ]
+        },
+        "sink": {
+          "asset": "kid_body_wildcushion_sink",
+          "boundsPx": [
+            16,
+            38,
+            240,
+            211
+          ]
+        },
+        "flop": {
+          "asset": "kid_body_wildcushion_flop",
+          "boundsPx": [
+            13,
+            53,
+            243,
+            211
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        110
       ],
       "faceScale": 1,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        34,
-        30,
-        222,
-        212
+        13,
+        12,
+        243,
+        211
       ],
       "clips": [
         "idle",
@@ -990,29 +1062,65 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "A brass winding key lying on its side, with two open loops and a square socket.",
+      "concept": "A long blue socket key with a ribbon looped through the brass handle.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildwindupkey_stand",
           "boundsPx": [
+            22,
             21,
-            20,
+            234,
+            212
+          ]
+        },
+        "flick": {
+          "asset": "kid_body_wildwindupkey_flick",
+          "boundsPx": [
+            22,
+            22,
+            234,
+            209
+          ]
+        },
+        "wind_1": {
+          "asset": "kid_body_wildwindupkey_wind_1",
+          "boundsPx": [
+            22,
+            29,
+            234,
+            203
+          ]
+        },
+        "wind_2": {
+          "asset": "kid_body_wildwindupkey_wind_2",
+          "boundsPx": [
+            22,
+            28,
+            234,
+            192
+          ]
+        },
+        "wind_3": {
+          "asset": "kid_body_wildwindupkey_wind_3",
+          "boundsPx": [
+            22,
+            19,
             235,
-            213
+            180
           ]
         }
       },
       "faceAnchorPx": [
-        105,
-        114
+        93,
+        111
       ],
       "faceScale": 0.78,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        21,
-        17,
+        22,
+        16,
         235,
-        213
+        212
       ],
       "clips": [
         "idle",
@@ -1037,29 +1145,69 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Large tied bow over a squat rounded parcel; no torso cross.",
+      "concept": "A big satin bow over spotted paper, with a little heart tag.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildgift_stand",
           "boundsPx": [
-            41,
-            32,
-            215,
-            217
+            23,
+            20,
+            233,
+            212
+          ]
+        },
+        "swing": {
+          "asset": "kid_body_wildgift_box",
+          "front": "kid_body_wildgift_swing_front",
+          "boundsPx": [
+            23,
+            20,
+            233,
+            212
+          ]
+        },
+        "sweep": {
+          "asset": "kid_body_wildgift_box",
+          "front": "kid_body_wildgift_sweep_front",
+          "boundsPx": [
+            23,
+            20,
+            233,
+            212
+          ]
+        },
+        "flip": {
+          "asset": "kid_body_wildgift_box",
+          "front": "kid_body_wildgift_flip_front",
+          "boundsPx": [
+            23,
+            20,
+            233,
+            212
+          ]
+        },
+        "return": {
+          "asset": "kid_body_wildgift_box",
+          "front": "kid_body_wildgift_return_front",
+          "boundsPx": [
+            23,
+            20,
+            233,
+            212
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        105,
+        125
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
-        41,
-        29,
-        215,
-        217
+        23,
+        17,
+        233,
+        212
       ],
       "clips": [
         "idle",
@@ -1131,29 +1279,29 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Full jigsaw body with projecting crown tab and lower side socket.",
+      "concept": "A thick wooden puzzle piece painted with moonlit mountains.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpuzzle_stand",
           "boundsPx": [
-            19,
-            23,
-            228,
-            233
+            22,
+            22,
+            230,
+            210
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        135,
+        101
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
+        22,
         19,
-        20,
-        228,
-        233
+        230,
+        210
       ],
       "clips": [
         "idle",
@@ -1178,27 +1326,54 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "A floating bath duck with a blunt bill, moulded wing and a small upturned tail.",
+      "concept": "A rubber duck in a claw-foot bath with bubbles by its tail.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildrubberduck_stand",
           "boundsPx": [
             21,
+            20,
+            235,
+            212
+          ]
+        },
+        "dip": {
+          "asset": "kid_body_wildrubberduck_dip",
+          "boundsPx": [
             21,
+            28,
+            235,
+            212
+          ]
+        },
+        "kick": {
+          "asset": "kid_body_wildrubberduck_kick",
+          "boundsPx": [
+            21,
+            14,
+            235,
+            212
+          ]
+        },
+        "soak": {
+          "asset": "kid_body_wildrubberduck_soak",
+          "boundsPx": [
+            21,
+            35,
             235,
             212
           ]
         }
       },
       "faceAnchorPx": [
-        130,
-        77
+        128,
+        60
       ],
       "faceScale": 0.94,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         21,
-        18,
+        11,
         235,
         212
       ],
@@ -1225,29 +1400,69 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Short handle, huge flared bell and a broad rolled edge.",
+      "concept": "A polished brass bell with a velvet bow and diamond inlay.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildhandbell_stand",
           "boundsPx": [
-            23,
             22,
-            232,
-            218
+            20,
+            234,
+            212
+          ]
+        },
+        "swing_left": {
+          "asset": "kid_body_wildhandbell_brass",
+          "front": "kid_body_wildhandbell_swing_left_front",
+          "boundsPx": [
+            22,
+            20,
+            234,
+            209
+          ]
+        },
+        "swing_right": {
+          "asset": "kid_body_wildhandbell_brass",
+          "front": "kid_body_wildhandbell_swing_right_front",
+          "boundsPx": [
+            22,
+            20,
+            234,
+            209
+          ]
+        },
+        "strike_left": {
+          "asset": "kid_body_wildhandbell_brass_left",
+          "front": "kid_body_wildhandbell_strike_left_front",
+          "boundsPx": [
+            22,
+            20,
+            234,
+            203
+          ]
+        },
+        "strike_right": {
+          "asset": "kid_body_wildhandbell_brass_right",
+          "front": "kid_body_wildhandbell_strike_right_front",
+          "boundsPx": [
+            22,
+            20,
+            234,
+            203
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        118
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
-        23,
-        19,
-        232,
-        218
+        22,
+        17,
+        234,
+        212
       ],
       "clips": [
         "idle",
@@ -1272,29 +1487,59 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "A worn stone with a ribbed ammonite nestled in a shallow hollow.",
+      "concept": "A tiny fish skeleton in shale on a brass museum stand.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildfossil_stand",
           "boundsPx": [
-            21,
+            22,
             21,
             235,
-            213
+            212
+          ]
+        },
+        "curl": {
+          "asset": "kid_body_wildfossil_stand",
+          "front": "kid_body_wildfossil_curl_front",
+          "boundsPx": [
+            22,
+            21,
+            235,
+            212
+          ]
+        },
+        "drift": {
+          "asset": "kid_body_wildfossil_stand",
+          "front": "kid_body_wildfossil_drift_front",
+          "boundsPx": [
+            22,
+            21,
+            235,
+            212
+          ]
+        },
+        "flick": {
+          "asset": "kid_body_wildfossil_stand",
+          "front": "kid_body_wildfossil_flick_front",
+          "boundsPx": [
+            22,
+            21,
+            235,
+            212
           ]
         }
       },
       "faceAnchorPx": [
-        126,
-        160
+        128,
+        132
       ],
       "faceScale": 1,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        21,
+        22,
         18,
         235,
-        213
+        212
       ],
       "clips": [
         "idle",
@@ -1319,29 +1564,69 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Round case with a closed winding bow on the crown and a dial above the face.",
+      "concept": "An enamel pocket watch with a little seconds dial and four oval chain links.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpocketwatch_stand",
           "boundsPx": [
-            44,
-            9,
-            212,
-            214
+            26,
+            21,
+            234,
+            213
+          ]
+        },
+        "tick_1": {
+          "asset": "kid_body_wildpocketwatch_case",
+          "front": "kid_body_wildpocketwatch_tick_1_front",
+          "boundsPx": [
+            26,
+            21,
+            234,
+            213
+          ]
+        },
+        "tick_2": {
+          "asset": "kid_body_wildpocketwatch_case",
+          "front": "kid_body_wildpocketwatch_tick_2_front",
+          "boundsPx": [
+            14,
+            18,
+            234,
+            213
+          ]
+        },
+        "tick_3": {
+          "asset": "kid_body_wildpocketwatch_case",
+          "front": "kid_body_wildpocketwatch_tick_3_front",
+          "boundsPx": [
+            11,
+            21,
+            234,
+            213
+          ]
+        },
+        "tick_4": {
+          "asset": "kid_body_wildpocketwatch_case",
+          "front": "kid_body_wildpocketwatch_tick_4_front",
+          "boundsPx": [
+            17,
+            21,
+            234,
+            213
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        144,
+        130
       ],
       "faceScale": 1,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        44,
-        6,
-        212,
-        214
+        11,
+        15,
+        234,
+        213
       ],
       "clips": [
         "idle",
@@ -1413,28 +1698,68 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Two bowed open pages with a central notch and one turned upper corner.",
+      "concept": "A moonlit bedtime book with a brass clasp and two ribbon bookmarks.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildstorybook_stand",
           "boundsPx": [
-            24,
-            44,
-            234,
+            26,
+            21,
+            232,
             212
+          ]
+        },
+        "tug": {
+          "asset": "kid_body_wildstorybook_cover",
+          "front": "kid_body_wildstorybook_tug_front",
+          "boundsPx": [
+            26,
+            21,
+            232,
+            205
+          ]
+        },
+        "tuck": {
+          "asset": "kid_body_wildstorybook_cover",
+          "front": "kid_body_wildstorybook_tuck_front",
+          "boundsPx": [
+            26,
+            21,
+            232,
+            202
+          ]
+        },
+        "sleep": {
+          "asset": "kid_body_wildstorybook_cover",
+          "front": "kid_body_wildstorybook_sleep_front",
+          "boundsPx": [
+            26,
+            21,
+            232,
+            202
+          ]
+        },
+        "slip": {
+          "asset": "kid_body_wildstorybook_cover",
+          "front": "kid_body_wildstorybook_slip_front",
+          "boundsPx": [
+            26,
+            21,
+            232,
+            202
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        129,
+        113
       ],
       "faceScale": 1,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        24,
-        41,
-        234,
+        26,
+        18,
+        232,
         212
       ],
       "clips": [
@@ -1836,29 +2161,69 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Unequal toy battlement towers form the entire body; no uniform held box.",
+      "concept": "A pennant flies above two pointed turrets and a little plank drawbridge.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildtoycastle_stand",
           "boundsPx": [
-            30,
-            23,
+            21,
+            20,
             232,
-            209
+            211
+          ]
+        },
+        "bridge_1": {
+          "asset": "kid_body_wildtoycastle_walls",
+          "front": "kid_body_wildtoycastle_bridge_1_front",
+          "boundsPx": [
+            21,
+            19,
+            232,
+            205
+          ]
+        },
+        "bridge_2": {
+          "asset": "kid_body_wildtoycastle_walls",
+          "front": "kid_body_wildtoycastle_bridge_2_front",
+          "boundsPx": [
+            21,
+            19,
+            232,
+            205
+          ]
+        },
+        "bridge_3": {
+          "asset": "kid_body_wildtoycastle_raised",
+          "front": "kid_body_wildtoycastle_bridge_3_front",
+          "boundsPx": [
+            21,
+            16,
+            232,
+            205
+          ]
+        },
+        "bridge_4": {
+          "asset": "kid_body_wildtoycastle_raised",
+          "front": "kid_body_wildtoycastle_bridge_4_front",
+          "boundsPx": [
+            21,
+            16,
+            232,
+            205
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        123
       ],
       "faceScale": 1,
       "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
       "lifetimeBoundsPx": [
-        30,
-        20,
+        21,
+        13,
         232,
-        209
+        211
       ],
       "clips": [
         "idle",
@@ -1883,28 +2248,158 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Three joined paper houses with connected roof folds and a four-pane window on each outer panel.",
+      "concept": "A folded row of houses with a clock tower and lit windows.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpapertown_stand",
           "boundsPx": [
+            22,
             21,
-            20,
-            236,
+            234,
+            213
+          ]
+        },
+        "packet": {
+          "asset": "kid_body_wildpapertown_packet",
+          "face": false,
+          "boundsPx": [
+            89,
+            22,
+            176,
+            212
+          ]
+        },
+        "fall_1": {
+          "asset": "kid_body_wildpapertown_fall_1",
+          "face": false,
+          "boundsPx": [
+            89,
+            49,
+            181,
+            213
+          ]
+        },
+        "fall_2": {
+          "asset": "kid_body_wildpapertown_fall_2",
+          "face": false,
+          "boundsPx": [
+            91,
+            104,
+            188,
+            212
+          ]
+        },
+        "fall_3": {
+          "asset": "kid_body_wildpapertown_fall_3",
+          "face": false,
+          "boundsPx": [
+            91,
+            161,
+            190,
+            212
+          ]
+        },
+        "bounce": {
+          "asset": "kid_body_wildpapertown_bounce",
+          "face": false,
+          "boundsPx": [
+            88,
+            168,
+            175,
+            212
+          ]
+        },
+        "flat": {
+          "asset": "kid_body_wildpapertown_flat",
+          "face": false,
+          "boundsPx": [
+            88,
+            168,
+            175,
+            212
+          ]
+        },
+        "fold_1": {
+          "asset": "kid_body_wildpapertown_street",
+          "front": "kid_body_wildpapertown_fold_1_front",
+          "boundsPx": [
+            35,
+            21,
+            234,
+            213
+          ]
+        },
+        "fold_2": {
+          "asset": "kid_body_wildpapertown_street",
+          "front": "kid_body_wildpapertown_fold_2_front",
+          "boundsPx": [
+            44,
+            21,
+            234,
+            213
+          ]
+        },
+        "open": {
+          "asset": "kid_body_wildpapertown_street",
+          "front": "kid_body_wildpapertown_open_front",
+          "boundsPx": [
+            19,
+            21,
+            234,
+            213
+          ]
+        },
+        "fold_3": {
+          "asset": "kid_body_wildpapertown_street",
+          "front": "kid_body_wildpapertown_fold_3_front",
+          "boundsPx": [
+            59,
+            21,
+            234,
+            213
+          ]
+        },
+        "fold_4": {
+          "asset": "kid_body_wildpapertown_tower",
+          "front": "kid_body_wildpapertown_fold_4_front",
+          "boundsPx": [
+            59,
+            21,
+            213,
+            213
+          ]
+        },
+        "fold_5": {
+          "asset": "kid_body_wildpapertown_tower",
+          "front": "kid_body_wildpapertown_fold_5_front",
+          "boundsPx": [
+            59,
+            21,
+            198,
+            213
+          ]
+        },
+        "fold_6": {
+          "asset": "kid_body_wildpapertown_fold_6",
+          "front": "kid_body_wildpapertown_fold_6_front",
+          "boundsPx": [
+            58,
+            21,
+            198,
             213
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        119
       ],
       "faceScale": 1,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        21,
-        17,
-        236,
+        19,
+        18,
+        234,
         213
       ],
       "clips": [

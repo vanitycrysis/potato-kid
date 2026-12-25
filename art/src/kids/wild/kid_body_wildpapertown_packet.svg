@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - packet</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M157 53 L173 51 L173 178 L129 209 L151 160Z" fill="#809ba9" stroke-width="5"/>
+    <path d="M92 176 L92 78 L108 70 L129 25 L149 70 L164 77 L164 176 L129 209Z" fill="#bd655b" stroke-width="6"/>
+    <path d="M92 176 L92 87 L110 77 L129 44 L148 77 L164 87 L164 176 L129 209Z" fill="#fff1d5" stroke-width="4"/>
+    <path d="M92 176 L129 176 L164 176 L129 209Z" fill="#96bbc0" stroke-width="6"/>
+    <path d="M101 92 L101 34 L115 34 L115 92Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M155 94 L155 44 L141 44 L141 94Z" fill="#fff1d5" stroke-width="5"/>
+    <path d="M92 43 L129 65 L129 183 L92 176Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M92 43 L129 65 L129 80 L92 58Z" fill="#96bbc0" stroke="none"/>
+    <path d="M92 176 L92 43 L129 65 L129 183 L92 176" stroke-width="6"/>
+    <path d="M164 49 L129 68 L129 183 L164 176Z" fill="#fff1d5" stroke-width="6"/>
+    <path d="M164 49 L129 68 L129 83 L164 65Z" fill="#efd6a0" stroke="none"/>
+    <path d="M164 176 L164 49 L129 68 L129 183 L164 176" stroke-width="6"/>
+  </g>
+</svg>

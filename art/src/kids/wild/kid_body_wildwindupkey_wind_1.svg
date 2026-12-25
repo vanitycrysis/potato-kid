@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>windupkey wind 1</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="92" y="99" width="133" height="35" rx="5" fill="#96bbc0"/>
+<path d="M118 114 H213" fill="none" stroke-width="5" stroke="#d3e4e8"/>
+<rect x="197" y="88" width="33" height="57" rx="6" fill="#809ba9"/>
+<rect x="204" y="109" width="19" height="20" rx="2" fill="#1a1a1a" stroke="none"/>
+<path d="M118 42 Q146 55 175 41 Q205 28 227 34 L213 47 L229 58 Q206 54 179 67 Q151 81 112 66Z" fill="#bd655b" stroke-width="6"/>
+<path d="M30 115 C16 71.2 45 30.8 83 33.4 C116 35.1 130 54 135 79.8 Q143 93 163 97 L163 136 Q139 139 135 153.3 C129 186.9 102 200.6 76 198.9 Q14 191.2 30 115Z M52 65.2 C56 45.4 94 42 107 63.5 Q119 85 87 85 Q47 85 52 65.2Z M53 169.7 C42 149 60 142 86 143 Q115 142 105 164.5 C96 186 65 186.9 53 169.7Z" fill="#efd6a0" fill-rule="evenodd"/>
+<path d="M39 81.6 Q36 53 69 43 M39 146.4 Q34 182.5 71 188 M118 165.4 Q128 147.3 131 141" fill="none" stroke-width="5" stroke="#d8b576"/>
+<rect x="155" y="89" width="13" height="55" rx="5" fill="#d19871" stroke-width="6"/>
+<path d="M173 127 H192" fill="none" stroke-width="4" stroke="#809ba9"/>
+<path d="M97 73 C69 55.8 98 30.8 127 41.1 L142 54.9 Q113 50.6 106 78.1 Q100 77.3 97 73Z" fill="#d79a8c" stroke-width="5"/>
+<path d="M97 60.9 Q101 49.7 118 48" fill="none" stroke-width="4" stroke="#bd655b"/>
+<path d="M126 54 Q145 75 177 60 L167 71 L181 81 Q142 87 119 60Z" fill="#d79a8c" stroke-width="5"/>
+<path d="M116 48.9 Q126 37.7 142 45.4 L147 60.1 Q135 67.8 123 63.5Z" fill="#bd655b" stroke-width="5"/>
+</g>
+</svg>

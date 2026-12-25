@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Fossil Kid - A worn stone with a ribbed ammonite nestled in a shallow hollow.</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M40 186 Q31 171 26 151 Q24 143 29 130 L38 81 L73 42 Q88 29 108 28 L156 25 Q177 23 188 46 L215 75 Q226 108 230 141 Q233 152 226 162 L199 195 Q189 206 169 207 L79 209 Q54 209 40 186 Z" fill="#ece6f1"/>
-    <path d="M49 106 Q64 54 114 39 Q186 28 195 81 Q200 124 150 132 Q122 135 110 124 L94 131 Q54 124 49 106 Z" fill="#bbb2cc" stroke="none"/>
-    <path d="M59 103 C61 65 96 43 129 43 C183 43 202 97 161 116 Q133 130 108 108 Q103 120 94 119 Z" fill="#d8b576"/>
-    <path d="M108 108 C83 78 139 53 150 82 Q159 105 129 99" stroke-width="6"/>
-    <path d="M66 79 Q84 75 102 97 M91 53 Q111 57 111 75 M131 43 Q146 55 140 72 M174 65 Q174 83 151 87" stroke-width="4"/>
+  <title>fossil 08b · A tiny fish skeleton in shale on a brass museum stand.</title>
+  <g stroke="#1a1a1a" fill="none" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d19871" d="M59 181 L54 156 H75 L82 182Z M175 181 L179 151 H202 L198 181Z" stroke-width="6"/>
+    <path fill="#d19871" d="M34 208 L42 181 Q128 177 214 181 L222 208 Z"/>
+    <rect x="86" y="181" width="84" height="26" rx="4" fill="#efd6a0" stroke-width="5"/>
+    <path fill="#809ba9" d="M28 146 Q24 136 29 120 L39 68 L80 30 Q85 25 103 25 L176 30 Q187 30 194 37 L219 66 L230 125 Q232 137 226 145 L199 167 L53 169Z"/>
+    <path fill="#d3e4e8" stroke="none" d="M49 77 L91 31 L171 35 Q187 35 196 52 L209 76 L213 137 L193 163 L56 164 L35 144Z"/>
+    <path fill="#96bbc0" stroke="none" d="M44 85 C94 21 140 36 165 57 L196 47 L198 102 L165 90 Q88 122 44 85Z"/>
+    <path fill="#fff1d5" stroke-width="6" d="M165 73 L195 51 L191 74 L198 94 L168 84Z"/>
+    <path d="M91 76 Q128 69 169 78" stroke-width="7.5"/>
+    <path d="M113 51 Q96 74 112 97 M133 53 Q116 76 133 95 M151 59 Q138 76 150 91" stroke-width="6"/>
+    <path fill="#efd6a0" stroke-width="6" d="M48 80 Q60 59 90 56 Q99 79 90 98 Q60 93 48 80Z"/>
+    <path fill="#d8b576" d="M47 156 Q47 145 58 149 L61 181 H44Z M198 149 Q210 145 210 156 L212 181 H195Z" stroke-width="5"/>
   </g>
 </svg>

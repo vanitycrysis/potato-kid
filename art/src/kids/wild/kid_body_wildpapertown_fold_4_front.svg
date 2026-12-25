@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>papertown fold 4 front</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76.2 92.4 V39.4 L90.3 39.8 V92.8Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M63 49 L97.8 81 V198 L63 182Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M63 54 L95.9 83.9 V95.9 L63 65Z" fill="#96bbc0" stroke="none"/>
+    <path d="M63 49 L97.8 81 V198 L63 182Z" stroke-width="6"/>
+    <path d="M200 94.9 V51.9 L206 54.8 V97.8Z" fill="#d19871" stroke-width="4"/>
+    <path d="M194 55 L208.4 94 V204 L194 181Z" fill="#bd655b"/>
+    <path d="M194 71 L208.4 110 V204 L194 181Z" fill="#fff1d5" stroke-width="4"/>
+    <path d="M194 148 L208.4 169 V204 L194 181Z" fill="#96bbc0" stroke="none"/>
+    <path d="M208.4 166 V204 L194 181 V148"/>
+    <path d="M198 185.9 V161.9 L203.6 171.7 V195.7Z" fill="#bd655b" stroke-width="4"/>
+  </g>
+</svg>

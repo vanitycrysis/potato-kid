@@ -1,9 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Pocket Watch Kid body</title>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="128" cy="29" rx="28" ry="16" stroke-width="7"/>
-    <rect x="111" y="30" width="34" height="22" rx="8" fill="#e2bf77"/>
-    <circle cx="128" cy="130" r="80" fill="#e2bf77"/>
-    <path d="M78 69 L84 77 M173 70 L167 77 M128 61 L128 85 L146 75" fill="none" stroke-width="7"/>
-  </g>
+<title>pocket watch body sketch</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(112 34) rotate(0)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(81 39) rotate(-18)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(55 55) rotate(-43)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(38 82) rotate(-69)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<ellipse cx="146" cy="38" rx="21" ry="14" fill="none" stroke-width="6"/>
+<ellipse cx="144" cy="128" rx="86" ry="81" fill="#d8b576"/>
+<ellipse cx="144" cy="128" rx="76" ry="71" fill="#fff1d5" stroke-width="5"/>
+<rect x="131" y="44" width="30" height="16" rx="4" fill="#d19871" stroke-width="5"/>
+<path d="M141 45 V59 M151 45 V59" fill="none" stroke-width="4"/>
+<path d="M133 68 L141 79 M133 79 L141 68 M149 68 V79 M157 68 V79 M110 78 L114 84 M94 97 L101 101 M180 78 L176 84 M198 97 L191 101 M91 157 L96 154 M198 160 L191 156 M180 179 L176 172 M146 188 V182" fill="none" stroke-width="4"/>
+<path d="M125 91 L146 104 L167 88" fill="none" stroke-width="5.5"/>
+<circle cx="146" cy="104" r="5" fill="#bd655b" stroke-width="4"/>
+<circle cx="113" cy="171" r="12" fill="#96bbc0" stroke-width="4"/>
+<path d="M113 171 L116 165" fill="none" stroke-width="4"/>
+</g>
 </svg>
