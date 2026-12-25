@@ -1,4 +1,3 @@
-import { MapCamera } from './mapCamera';
 import { Application, Container, FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
 import type { FarmData, KidRig, MapData, PlantingArt, WildData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
@@ -15,7 +14,9 @@ import { kidUnder } from './dropTarget';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
-import { HomeTarget, type HomeSpec, type HomeState } from './homeTarget';
+import { DropTargets, type GardenTargetArt, type HomeView } from './dropTargets';
+import type { HomeState } from './homeTarget';
+import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
 import { KidRigView } from './rigView';
 
@@ -41,32 +42,9 @@ export interface SceneArt {
   /** Whether the kids' outlines boil (D-108); reduced motion always stills them. */
   boil: boolean;
   /** The Garden's drop target (GUI_MVP §15.1, from Send home's §13): Codex's tokens and its ink. */
-  home?: {
-    target: HomeSpec;
-    tether: { strokePx: number; dashPx: [number, number]; stopBeforeKidBoxPx: number };
-    ink: string;
-  } | undefined;
+  home?: GardenTargetArt | undefined;
   /** Planting (D-061, GUI_MVP §15): Codex's plot art and its placement. */
   planting?: PlantingArt | undefined;
-}
-
-/** What the Send home overlay draws this frame, in screen (CSS px) coordinates. */
-export interface HomeView {
-  state: HomeState;
-  target: { left: number; top: number; right: number; bottom: number };
-  /** The raw pointer, while over the target. */
-  point: { x: number; y: number } | null;
-  /** The held kid's drawn silhouette box, while one is held. */
-  held: { left: number; top: number; right: number; bottom: number } | null;
-  /** The plot a release would add to (0-based) and the kids already in it (GUI_MVP §15.1). */
-  plot: { index: number; count: number } | null;
-  /** No plot takes kids: filled plots wait to be started (`full`), or all are growing. */
-  busy: 'full' | 'growing' | null;
-  /**
-   * A food field under the finger instead of the Garden (D-069, GUI_MVP §22.4): which one,
-   * its food and kids, and what a release would do: farm (`ok`, or `favourite`), or not.
-   */
-  field?: { index: number; food: string | null; foodName: string; count: number; limit: number; kind: 'ok' | 'favourite' | 'noFood' | 'hated' | 'full'; kidName: string };
 }
 
 /** A screen box, CSS px. */
@@ -187,26 +165,12 @@ export class MapScene {
   private readonly absentSince = new Map<KidId, number>();
   /** Types kept loaded however long they are absent: the Garden spawns them all the time. */
   private readonly resident: Set<KidId>;
-  /** The plot and count the Garden target pointed at last frame; a change restarts the dwell. */
-  private lastPlotKey = '';
-  /** The held kid is over the target while every plot is busy: the map still holds still. */
-  private overBusyHome = false;
   /** The plots on the map, if the art has them. */
   private readonly plotsView: PlotsView | null;
   private readonly fieldsView: FieldsView | null;
   private readonly decorationsView: DecorationsView | null;
   /** Test-only (`?debug=1`): no sim steps while set, so a frame shows what waits to be applied. */
   debugHoldSteps = false;
-  /** Each bought field's drop target (§22.4): the Garden's dwell rules, on Codex's drag rect. */
-  private fieldTargets: HomeTarget[] = [];
-  /** What each field's dwell was started for (its food and places): a change starts it over (§22.4). */
-  private readonly fieldDwellKeys = new Map<number, string>();
-
-  /** Field `i`'s food and free places now, as its dwell sees them. */
-  private fieldDwellKey(i: number): string {
-    const f = this.game.state.fields[i];
-    return f ? `${f.food}|${f.workers.length}` : '';
-  }
   private readonly prev = new Map<number, Prev>();
   private readonly worldWidth: number;
   private readonly worldHeight: number;
@@ -253,9 +217,8 @@ export class MapScene {
   private readonly markedPool: RareKid[] = [];
   /** Costumes in use now (`releaseUnused`). */
   private readonly present = new Set<KidId>();
-  /** Send home (D-048): the Garden target, its tether layer, and kids on their way out. */
-  private readonly home: HomeTarget | null;
-  private readonly homeLayer = new Graphics();
+  /** Where a held kid can be let go besides the map: the Garden and the bought fields. */
+  readonly targets: DropTargets;
   private readonly homeListeners = new Set<(v: HomeView) => void>();
   private readonly frameListeners = new Set<() => void>();
   private readonly recipeListeners = new Set<(v: RecipeView | null) => void>();
@@ -267,14 +230,6 @@ export class MapScene {
   private recipeNow: RecipeView | null = null;
   /** Foreground time (ms): it only advances while frames run, never while hidden. */
   private clock = 0;
-  /** The view last frame, to tell when the map moved under the finger. */
-  private lastView = '';
-  /**
-   * Whether the overlay can place the target's label (GUI_MVP §13.1); without room for it
-   * the target is not offered. Set by the GUI.
-   */
-  homeFits: (target: HomeView['target'], held: HomeView['held']) => boolean = () => true;
-
   constructor(
     private readonly app: Application,
     content: Content,
@@ -307,9 +262,17 @@ export class MapScene {
     this.resident = new Set(Object.keys(content.balance.spawnWeights));
     const [gx, gy] = art.map.garden.worldGround;
     this.gardenGround = { x: gx, y: gy };
-    this.home = art.home ? new HomeTarget({ x: gx, y: gy }, art.home.target) : null;
-    // The tether is drawn beneath kids (GUI_MVP §13.1) and takes no input.
-    this.homeLayer.eventMode = 'none';
+    this.targets = new DropTargets({
+      game: this.game,
+      camera: this.camera,
+      cam: this.cam,
+      screen: () => app.screen,
+      ground: this.gardenGround,
+      garden: art.home,
+      farm: art.farm,
+      held: () => (this.drag ? { kidId: this.drag.kidId, spot: this.drag.spot, finger: this.dragScreen, interrupted: !!this.drag.interrupted } : null),
+      inputPaused: () => this.inputPaused,
+    });
     // Plots sit on the ground after the Garden and below kids (GUI_MVP §15.2); no input.
     this.plotsView = art.planting ? new PlotsView(art.planting, { x: gx, y: gy }, art.textures.map) : null;
     if (this.plotsView) this.plotsView.root.eventMode = 'none';
@@ -345,7 +308,7 @@ export class MapScene {
       ...(this.plotsView ? [this.plotsView.root] : []),
       ...(this.fieldsView ? [this.fieldsView.root] : []),
       ...(this.decorationsView ? [this.decorationsView.back] : []),
-      this.homeLayer,
+      this.targets.layer,
       this.rareLayer.root,
       this.drawnKids,
     );
@@ -464,7 +427,7 @@ export class MapScene {
 
   /** The Send home target's state (tests). */
   get homeState(): HomeState {
-    return this.home?.state ?? 'hidden';
+    return this.targets.state;
   }
 
   /** A gesture is under way on the map: a kid held, a pan or a pinch (§27.4: nothing interrupts it). */
@@ -597,7 +560,7 @@ export class MapScene {
     // Fingers on the map are dropped too: their pointerup may never arrive (Codex review, PRs #11, #83).
     this.cam.release();
     // Hidden: any dwell starts over (§15.1).
-    this.home?.reset();
+    this.targets.reset();
     this.app.ticker.stop();
   }
 
@@ -840,7 +803,7 @@ export class MapScene {
     // then keeps the kid (§22.4; Codex review, #90).
     if (this.drag && e.pointerId !== this.drag.pointerId) {
       this.drag.interrupted = true;
-      for (const t of this.fieldTargets) t.reset();
+      this.targets.resetFields();
     }
     if (this.cam.isPinching()) return true;
     // A press past its tap window is a drag even if no frame has promoted it yet (Codex review, PR #83).
@@ -915,6 +878,8 @@ export class MapScene {
       if (this.drag) this.promoteToDrag();
       this.startDrag(kid.id, e);
     });
+    // Where it stands, until its first frame places it: `screenPointOf` may be asked before that.
+    view.root.position.set(kid.x, kid.y);
     this.views.set(kid.id, view);
     setPoint(this.prev, kid.id, kid.x, kid.y);
     this.kidLayer.addChild(view.root);
@@ -994,8 +959,7 @@ export class MapScene {
     this.placing.delete(kidId);
     this.drag = { kidId, pointerId: e.pointerId, startX: start.x, startY: start.y, x: w.x, y: w.y - HOLD_LIFT, spot: start };
     // A new gesture starts with no dwell (§13.1), on the Garden or any field (Codex review, #90).
-    this.home?.reset();
-    for (const t of this.fieldTargets) t.reset();
+    this.targets.reset();
     this.pending.push({ type: 'pickUp', kidId });
     this.views.get(kidId)?.pickedUp();
     this.kidTap = { pointerId: e.pointerId, kidId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key(), ...(candidates && candidates.length > 1 ? { candidates } : {}) };
@@ -1015,8 +979,7 @@ export class MapScene {
     if (this.kidTap && Math.hypot(e.global.x - this.kidTap.x, e.global.y - this.kidTap.y) > TAP_SLOP) this.promoteToDrag();
     this.dragScreen = { x: e.global.x, y: e.global.y };
     const w = this.toWorld(e);
-    this.home?.move(w);
-    for (const t of this.fieldTargets) t.move(w);
+    this.targets.move(w);
     this.drag.x = w.x;
     this.drag.y = w.y - HOLD_LIFT;
   }
@@ -1087,45 +1050,19 @@ export class MapScene {
     // Not a tap after all: a drag that never sounded gets its pick-up now, then its drop.
     if (tap) for (const fn of this.gestureListeners) fn('drag');
     const w = this.toWorld(e);
-    // A view change since the last frame (camera, viewport, insets) also restarts the dwell,
-    // checked here too: no frame may have run in between (Codex review, PR #50).
-    if (this.cam.key() !== this.lastView) {
-      this.home?.restartDwell();
-      for (const t of this.fieldTargets) t.restartDwell();
-    }
-    // Released over a field (§22.4): farming if it armed and the field takes this kid; any
-    // other release there keeps the kid on the map, safely, never fusing.
-    const fieldIndex = this.fieldTargets.findIndex((t) => t.contains(w));
-    if (fieldIndex >= 0) {
-      const info = this.fieldInfo(fieldIndex);
-      const target = this.fieldTargets[fieldIndex]!;
-      // Armed for the field as it is now: a change since the last frame disarms it (§22.4).
-      if (this.fieldDwellKeys.get(fieldIndex) !== this.fieldDwellKey(fieldIndex)) target.restartDwell();
-      if (info && (info.kind === 'ok' || info.kind === 'favourite') && target.releases(this.clock, this.fieldEligible(fieldIndex), w)) {
-        const { kidId, spot } = this.drag;
-        this.pending.push({ type: 'farm', field: fieldIndex, kidIds: [kidId], ...(info.food ? { food: info.food } : {}) });
-        this.placing.set(kidId, spot);
-        this.views.get(kidId)?.dropped();
-        this.endHeld();
-        target.reset();
-        return;
-      }
-      // Kept on the map: put down clear of partners, never fusing (§22.4).
+    // Released over the Garden or a field: farming, planted, or kept on the map, put down clear
+    // of partners, never fusing (§§13.1, 22.4). Exactly one command is ever sent.
+    const release = this.targets.release(w, this.clock);
+    if (release?.to === 'map') {
       this.cancelActiveDrag(true);
       return;
     }
-    // Released over the armed target, rechecked now: the kid goes home instead of landing
-    // (GUI_MVP §13.1). Exactly one of the two commands is ever sent.
-    // Released over the armed target, or over the target while every plot is busy: the
-    // plant is sent, and the sim refuses the busy one (the kid is put down clear, §15.1).
-    const busyRelease = !!this.home && this.homeEligible() && this.home.contains(w) && this.plantTarget().busy !== null;
-    if (this.home && (busyRelease || this.home.releases(this.clock, this.homeEligible(), w))) {
+    if (release) {
       const { kidId, spot } = this.drag;
-      this.pending.push({ type: 'plant', kidIds: [kidId] });
+      this.pending.push(release.to === 'garden' ? { type: 'plant', kidIds: [kidId] } : { type: 'farm', field: release.field, kidIds: [kidId], ...(release.food ? { food: release.food } : {}) });
       this.placing.set(kidId, spot);
       this.views.get(kidId)?.dropped();
       this.endHeld();
-      this.home.reset();
       return;
     }
     // Released over a decoration with a free slot (D-090): into the slot nearest the finger.
@@ -1175,8 +1112,7 @@ export class MapScene {
    */
   private dropTargetAt(p: { x: number; y: number }): number | undefined {
     if (!this.drag) return undefined;
-    if (this.home && this.homeEligible() && this.home.contains(p)) return undefined;
-    if (this.fieldTargets.some((t) => t.contains(p))) return undefined;
+    if (this.targets.covers(p)) return undefined;
     const boxes = new Map(this.game.state.world.kids.filter((k) => this.views.has(k.id)).map((k) => [k.id, k.box]));
     return kidUnder(p, this.drawn, boxes, this.drag.kidId);
   }
@@ -1318,8 +1254,7 @@ export class MapScene {
   private cancelActiveDrag(safe = false): void {
     // A cancelled press resolves as nothing: never a tap, never a later drag (Codex review).
     this.kidTap = null;
-    this.home?.reset();
-    for (const t of this.fieldTargets) t.reset();
+    this.targets.reset();
     if (!this.drag) return;
     const { kidId, startX, startY } = this.drag;
     this.finishDrag({ type: 'cancelDrag', kidId, x: startX, y: startY, ...(safe ? { safe } : {}) });
@@ -1338,187 +1273,6 @@ export class MapScene {
     this.placing.set(this.drag.kidId, spot);
     this.views.get(this.drag.kidId)?.dropped();
     this.endHeld();
-  }
-
-  // --- Send home (D-048, GUI_MVP §13) ---------------------------------------
-
-  /** The target's projection on screen (CSS px). */
-  private homeScreenRect(): HomeView['target'] {
-    const r = this.home!.rect;
-    const a = this.camera.toGlobal({ x: r.minX, y: r.minY });
-    const b = this.camera.toGlobal({ x: r.maxX, y: r.maxY });
-    return { left: a.x, top: a.y, right: b.x, bottom: b.y };
-  }
-
-  /** The held kid's drawn silhouette box on screen. */
-  private heldScreenRect(): HomeView['held'] {
-    if (!this.drag) return null;
-    const kid = this.game.state.world.kids.find((k) => k.id === this.drag!.kidId);
-    if (!kid) return null;
-    const a = this.camera.toGlobal({ x: this.drag.spot.x + kid.box.left, y: this.drag.spot.y + kid.box.top });
-    const b = this.camera.toGlobal({ x: this.drag.spot.x + kid.box.right, y: this.drag.spot.y + kid.box.bottom });
-    return { left: a.x, top: a.y, right: b.x, bottom: b.y };
-  }
-
-  /**
-   * The target is offered only while a kid is held, input isn't paused, the whole target is
-   * inside the unobscured world view at a usable size, and its label has room (§13.1).
-   */
-  private homeEligible(): boolean {
-    if (!this.home || !this.drag || this.inputPaused) return false;
-    const r = this.homeScreenRect();
-    const { width, height } = this.app.screen;
-    const min = this.art.home!.target.minimumProjectedSidePx;
-    const onScreen = r.left >= 0 && r.right <= width && r.top >= this.cam.insets.top && r.bottom <= height - this.cam.insets.bottom;
-    return onScreen && r.right - r.left >= min && r.bottom - r.top >= min && this.homeFits(r, this.heldScreenRect());
-  }
-
-  /** What a release of the held kid over field `i` would do (§22.4), or null. */
-  private fieldInfo(i: number): NonNullable<HomeView['field']> | null {
-    const field = this.game.state.fields[i];
-    const kid = this.drag && this.game.state.world.kids.find((k) => k.id === this.drag!.kidId);
-    if (!field || !kid) return null;
-    const limit = this.game.kidsPerField;
-    const likes = this.game.likes(kid.type);
-    const kind = field.food === null ? 'noFood' : likes?.hatedFood === field.food ? 'hated' : field.workers.length >= limit ? 'full' : likes?.favouriteFood === field.food ? 'favourite' : 'ok';
-    return { index: i, food: field.food, foodName: field.food ? this.game.foodName(field.food) : '', count: field.workers.length, limit, kind, kidName: kid.name ?? this.game.kidName(kid.type) };
-  }
-
-  /** Field `i`'s target in screen CSS px. */
-  private fieldScreenRect(i: number): HomeView['target'] {
-    const r = this.fieldTargets[i]!.rect;
-    const a = this.worldToScreen(r.minX, r.minY);
-    const b = this.worldToScreen(r.maxX, r.maxY);
-    return { left: a.x, top: a.y, right: b.x, bottom: b.y };
-  }
-
-  /** A field's target counts while a kid is held and it shows whole and at least 44 px (§22.4). */
-  private fieldEligible(i: number): boolean {
-    if (!this.drag || this.drag.interrupted || this.inputPaused) return false;
-    const r = this.fieldScreenRect(i);
-    const { width, height } = this.app.screen;
-    const onScreen = r.left >= 0 && r.top >= this.cam.insets.top && r.right <= width && r.bottom <= height - this.cam.insets.bottom;
-    // Its label needs room too; without it, assigning is done from Garden → Fields (§22.4).
-    return onScreen && r.right - r.left >= 44 && r.bottom - r.top >= 44 && this.homeFits(r, this.heldScreenRect());
-  }
-
-  private updateHome(): void {
-    // Bought fields' targets follow the fields (D-069).
-    const site = this.art.farm?.fields;
-    const dwell = this.art.home?.target.dwellMs ?? 400;
-    while (site && this.fieldTargets.length < this.game.state.fields.length) {
-      const f = site[this.fieldTargets.length];
-      if (!f) break;
-      this.fieldTargets.push(new HomeTarget({ x: f.worldGround[0], y: f.worldGround[1] }, { rectRelativeWorld: f.dragRelative, dwellMs: dwell, minimumProjectedSidePx: 44 }));
-    }
-    // The view this frame, against the last: a moved camera restarts any dwell. Recorded here,
-    // before any early return, so a field's dwell sees each frame's change only once.
-    const viewNow = this.cam.key();
-    const viewMoved = viewNow !== this.lastView;
-    const fieldPoint = this.drag ? this.camera.toLocal(this.dragScreen) : null;
-    const overField = fieldPoint ? this.fieldTargets.findIndex((t) => t.contains(fieldPoint)) : -1;
-    if (overField >= 0 && fieldPoint) {
-      const info = this.fieldInfo(overField)!;
-      const able = info.kind === 'ok' || info.kind === 'favourite';
-      const eligible = this.fieldEligible(overField);
-      // A field that won't take the kid never arms: no dwell, no ready (§22.4). A new food or a
-      // place taken or freed starts the hold over (Codex review, #90).
-      const dwellKey = this.fieldDwellKey(overField);
-      if (this.fieldDwellKeys.get(overField) !== dwellKey) {
-        this.fieldTargets[overField]!.restartDwell();
-        this.fieldDwellKeys.set(overField, dwellKey);
-      }
-      this.lastView = viewNow;
-      const state = this.fieldTargets[overField]!.update(this.clock, eligible, able ? fieldPoint : null, viewMoved);
-      this.fieldTargets.forEach((t, i) => i !== overField && t.reset());
-      const p = this.worldToScreen(fieldPoint.x, fieldPoint.y);
-      const v: HomeView = { state, target: this.fieldScreenRect(overField), point: p, held: this.heldScreenRect(), plot: null, busy: null, field: info };
-      for (const fn of this.homeListeners) fn(v);
-      return;
-    }
-    // Not over a field: the Garden's target when it's usable, else the nearest field's on
-    // screen, in its entry state, so the player sees where to hold (§22.4).
-    if (this.drag && fieldPoint && !(this.home && this.homeEligible())) {
-      let near = -1;
-      let best = Infinity;
-      this.fieldTargets.forEach((t, i) => {
-        if (!this.fieldEligible(i)) return;
-        const d = Math.hypot((t.rect.minX + t.rect.maxX) / 2 - fieldPoint.x, (t.rect.minY + t.rect.maxY) / 2 - fieldPoint.y);
-        if (d < best) {
-          best = d;
-          near = i;
-        }
-      });
-      if (near >= 0) {
-        this.lastView = viewNow;
-        this.fieldTargets.forEach((t, i) => (i === near ? t.update(this.clock, true, null, false) : t.reset()));
-        const v: HomeView = { state: 'shown', target: this.fieldScreenRect(near), point: null, held: this.heldScreenRect(), plot: null, busy: null, field: this.fieldInfo(near)! };
-        for (const fn of this.homeListeners) fn(v);
-        return;
-      }
-    }
-    for (const t of this.fieldTargets) t.reset();
-    if (!this.home) return;
-    const view = this.cam.key();
-    const moved = view !== this.lastView;
-    this.lastView = view;
-    const point = this.drag ? this.camera.toLocal(this.dragScreen) : null;
-    const { plot, busy } = this.plantTarget();
-    // A different plot or count under a still finger starts the dwell over (GUI_MVP §15.1).
-    const plotKey = plot ? `${plot.index}:${plot.count}` : '';
-    if (plotKey !== this.lastPlotKey) this.home.restartDwell();
-    this.lastPlotKey = plotKey;
-    // With every plot busy the target never arms; a release over it is refused (§15.1).
-    const state = this.home.update(this.clock, this.homeEligible(), point && !busy ? { x: point.x, y: point.y } : null, moved);
-    const over = state === 'waiting' || state === 'ready';
-    this.overBusyHome = !!busy && !!point && state !== 'hidden' && this.home.contains(point);
-    this.drawTether(over);
-    const v: HomeView = {
-      state,
-      target: this.homeScreenRect(),
-      point: over ? { x: this.dragScreen.x, y: this.dragScreen.y } : null,
-      held: state === 'hidden' ? null : this.heldScreenRect(),
-      plot,
-      busy,
-    };
-    for (const fn of this.homeListeners) fn(v);
-  }
-
-  /** Where a drop on the Garden goes now: a plot and its count, or why none takes kids. */
-  private plantTarget(): Pick<HomeView, 'plot' | 'busy'> {
-    const index = this.game.plotForDrop();
-    if (index !== null) return { plot: { index, count: this.game.state.plots[index]?.seed?.planted.length ?? 0 }, busy: null };
-    return { plot: null, busy: this.game.state.plots.some((p) => p.seed && !p.seed.sprout) ? 'full' : 'growing' };
-  }
-
-  /**
-   * A static dashed line from the target's centre to the nearest point of the held kid's
-   * box, stopping short of it (§13.1). Screen-constant widths, so divided by the zoom.
-   */
-  private drawTether(show: boolean): void {
-    const g = this.homeLayer;
-    g.clear();
-    if (!show || !this.drag || !this.home) return;
-    const kid = this.game.state.world.kids.find((k) => k.id === this.drag!.kidId);
-    if (!kid) return;
-    const t = this.art.home!.tether;
-    const z = this.cam.zoom;
-    const r = this.home.rect;
-    const cx = (r.minX + r.maxX) / 2;
-    const cy = (r.minY + r.maxY) / 2;
-    const s = this.drag.spot;
-    const nx = Math.min(Math.max(cx, s.x + kid.box.left), s.x + kid.box.right);
-    const ny = Math.min(Math.max(cy, s.y + kid.box.top), s.y + kid.box.bottom);
-    const len = Math.hypot(nx - cx, ny - cy) - t.stopBeforeKidBoxPx / z;
-    if (len <= 0) return;
-    const ux = (nx - cx) / Math.hypot(nx - cx, ny - cy);
-    const uy = (ny - cy) / Math.hypot(nx - cx, ny - cy);
-    const [dash, gap] = [t.dashPx[0] / z, t.dashPx[1] / z];
-    for (let d = 0; d < len; d += dash + gap) {
-      const e = Math.min(len, d + dash);
-      g.moveTo(cx + ux * d, cy + uy * d).lineTo(cx + ux * e, cy + uy * e);
-    }
-    g.stroke({ width: t.strokePx / z, color: this.art.home!.ink });
   }
 
   // --- Frame loop --------------------------------------------------------
@@ -1554,7 +1308,8 @@ export class MapScene {
     this.updateRecipe();
     this.plotsView?.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom);
     this.fieldsView?.update(this.game.state.fields, dt);
-    this.updateHome();
+    const home = this.targets.update(this.clock);
+    if (home) for (const fn of this.homeListeners) fn(home);
     this.decorationsView?.hideSplashes();
     // Motion marks only when the player is zoomed in enough to read them (D-100).
     const marks = this.cam.factor >= (this.art.rig.marksMinZoom ?? 0);
@@ -1681,14 +1436,11 @@ export class MapScene {
       // even on short landscape screens.
       const zy = zone(bottom - top - (held ? held.bottom - held.top : 0));
       const ey = held ? -ramp(held.top - top, zy) + ramp(bottom - held.bottom, zy) : 0;
-      // Over the planting target, the map holds still, armed or busy (GUI_MVP §13.1, §15.1).
-      const overHome = this.home?.state === 'waiting' || this.home?.state === 'ready' || this.overBusyHome;
-      // Inside a usable field's target too, armed or not (§22.4).
-      const point = this.camera.toLocal(this.dragScreen);
-      const overField = this.fieldTargets.some((t, i) => t.contains(point) && this.fieldEligible(i));
+      // Over a target the map holds still, armed or not (GUI_MVP §§13.1, 15.1, 22.4).
+      const overTarget = this.targets.holdsMap(this.camera.toLocal(this.dragScreen));
       // A press that may still be a tap on the kid (§18.1) never moves the map.
       const maybeTap = this.kidTap !== null && performance.now() - this.kidTap.t <= TAP_MS;
-      if ((ex || ey) && !this.drag.noRoom && !overHome && !overField && !maybeTap) {
+      if ((ex || ey) && !this.drag.noRoom && !overTarget && !maybeTap) {
         this.cam.moveBy(ex * EDGE_SPEED * step, ey * EDGE_SPEED * step);
         // The map moved under a still finger: keep the held kid under it.
         const w = this.camera.toLocal(this.dragScreen);
