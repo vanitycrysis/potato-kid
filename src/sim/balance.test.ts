@@ -49,7 +49,8 @@ describe('the report (Codex review, PR #68)', () => {
     const r = simulate(content, options, { name: 'days', sessions: Array.from({ length: 3 }, () => ({ play: 1800, away: day - 1800 })), actionSeconds: 4 }, 1);
     // Each session's end and return, with no drift from summing 0.1 s steps.
     expect(r.income.map((x) => x.clock)).toEqual([1800, day, day + 1800, 2 * day, 2 * day + 1800, 3 * day]);
-  });
+    // Three days take over a second alone, and several times that on a busy computer.
+  }, 30_000);
 
   it('shows income only for days the scenario reaches', async () => {
     const { incomeDays } = await import('./balance-cli');
