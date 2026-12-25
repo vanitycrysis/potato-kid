@@ -37,6 +37,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | TEMPLATE-REDRAW | The last three, which were on no list: Snowman (hat and buttons, no snow body), Sundae (a glass in the hand) and Festival (a drum on the head, a beater in the hand). `art/review/redraws/template-3.png` | merged |
 | RESTORE-21 | The owner prefers the old versions: all 21 kids of TEMPLATE-REDRAW are back as at 8779965, with Snowman's snowy hat and Sculpture Park's blue bird kept. The template rule is wider, and approved kids are guarded by `npm run art:kids` (D-113, D-121) | merged |
 | STAR-LINE | Star without the line on its forehead (owner, D-122) | merged |
+| ACCORDION-OUT | Accordion Kid is out of the game; a save's Accordions become other specials and keep their names (schema 15, D-123). The roster is 98. Wild kids may have more body frames, with a layer over the face | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -44,7 +45,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **RICH-KIDS** (D-122): Astra sketches richer designs for 13 high-tier kids; **the owner chooses, Claude does not pick,** and nothing is built before that. See `TASKS.md`. All 99 kids of today are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
+1. **RICH-KIDS** (D-122, D-123): the owner chose 12 of the 27 sketches; Astra builds them as sketched on `chatgpt/rich-kids` (`../potato-kid-sketches`), with new habits. Then the art review of every frame, the `approved` list, merge, a new build. See `TASKS.md`. **Never replace a kid the owner approved without asking** (D-121).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
