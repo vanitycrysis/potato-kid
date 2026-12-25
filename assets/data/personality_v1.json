@@ -540,12 +540,12 @@
       "hobbies": "Sorting puzzle pieces by their tabs, with a separate pile for maybes."
     },
     "rubber_duck": {
-      "description": "Brings a rubber duck to every puddle, including the ones too small for floating. Those puddles still deserve a very short duck visit.",
+      "description": "Paddles over to every puddle, including the ones too small for floating. Those puddles still deserve a very short duck visit.",
       "favouriteFood": "corn",
       "likes": "small golden morsels and puddles with room for a visitor.",
       "hatedFood": "cracker",
       "hates": "dry crumbs scattered over a freshly cleaned duck.",
-      "hobbies": "Testing puddles with the duck, then drying its little flat bottom."
+      "hobbies": "Testing puddles for floating, then drying its little flat bottom."
     },
     "handbell": {
       "description": "Keeps a polished handbell ready for visitors. Plans to ring it just once, but sometimes gives it a quiet second ring to check the first.",
@@ -556,7 +556,7 @@
       "hobbies": "Polishing the bell and comparing the sound in different corners."
     },
     "fossil": {
-      "description": "Protects a spiral fossil and wonders what its very slow afternoon was like. Takes the stone on outings so it can enjoy a change of view.",
+      "description": "Protects a spiral fossil and wonders what its very slow afternoon was like. Takes it on outings so it can enjoy a change of view.",
       "favouriteFood": "mushroom",
       "likes": "earthy snacks and stones with a long story to tell.",
       "hatedFood": "carrot",
@@ -612,12 +612,12 @@
       "hobbies": "Drawing tiny landscapes and choosing who might enjoy the view."
     },
     "music_box": {
-      "description": "Turns a music box handle slowly so the tune lasts longer. Keeps a little quiet time after the last note before deciding to wind it again.",
+      "description": "Turns its handle slowly so the tune lasts longer. Keeps a little quiet time after the last note before deciding to wind it again.",
       "favouriteFood": "cocoa",
       "likes": "a warm cup beside a quiet tune and handles that turn smoothly.",
       "hatedFood": "mushroom",
       "hates": "soft snack bits lodging beside the winding grip.",
-      "hobbies": "Winding the box slowly and listening for the very last note."
+      "hobbies": "Winding up slowly and listening for the very last note."
     },
     "magic_slate": {
       "description": "A drawing slate with room for one favourite doodle. Almost slides it clean, then decides the doodle deserves one more afternoon.",
@@ -636,15 +636,15 @@
       "hobbies": "Sending one marble down the track and checking where it comes to rest."
     },
     "toy_train": {
-      "description": "Rolls a toy locomotive along the ground and stops when someone wants to wave. There is always time for an extra station on the way home.",
+      "description": "Rolls along on its little wheels and stops when someone wants to wave. There is always time for an extra station on the way home.",
       "favouriteFood": "soup",
       "likes": "warm station breaks and a route with time for visitors.",
       "hatedFood": "berry_jam",
       "hates": "sticky fingerprints on wheels that were turning freely.",
-      "hobbies": "Planning tiny stations and parking the engine neatly beside each."
+      "hobbies": "Planning tiny stations and parking neatly beside each."
     },
     "puppet_theatre": {
-      "description": "Carries a curtain stage and prepares a very short cloth-puppet show. Saves a place for late visitors, even if the show has already finished.",
+      "description": "Puts on a very short show with a cloth rabbit. Saves a place for late visitors, even if the show has already finished.",
       "favouriteFood": "carrot",
       "likes": "tidy snack sticks and an audience with time for one more scene.",
       "hatedFood": "cocoa",
