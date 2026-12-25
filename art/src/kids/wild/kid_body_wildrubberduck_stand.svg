@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Rubber Duck Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M63 160 Q40 146 33 122 Q17 82 34 55 Q66 40 70 87 Q104 41 157 54 Q200 66 204 108 L230 101 Q237 125 209 135 Q217 194 145 207 Q67 217 45 182 Z" fill="#e2bf77" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Rubber Duck Kid - A floating bath duck with a blunt bill, moulded wing and a small upturned tail.</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M80 132 C32 100 44 25 128 25 C196 25 229 68 192 121 Q202 124 221 108 Q233 96 230 127 C225 186 198 207 159 208 L86 208 C26 207 14 150 80 132 Z" fill="#efd6a0"/>
+    <path d="M55 96 Q44 99 34 95 C22 92 21 109 35 114 Q49 119 66 115 Q69 106 55 96 Z" fill="#d19871"/>
+    <path d="M136 159 Q145 153 160 154 Q179 155 194 141 Q193 175 159 184 C135 192 120 174 136 159 Z" fill="#fff1d5" stroke-width="6"/>
+  </g>
+</svg>

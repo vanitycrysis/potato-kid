@@ -567,29 +567,29 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Six-colour scalloped puff; whole body rainbow, ink seams retain identity in gray.",
+      "concept": "Six bands of colour rise from one soft cloud.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildrainbow_stand",
           "boundsPx": [
-            24,
+            21,
             20,
-            238,
-            212
+            235,
+            213
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        166
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        24,
+        21,
         17,
-        238,
-        212
+        235,
+        213
       ],
       "clips": [
         "idle",
@@ -708,29 +708,29 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Wide pleated semicircle with stepped upper edge and short folded base.",
+      "concept": "A pleated paper fan with open bamboo ribs and a round brass pivot.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpaperfan_stand",
           "boundsPx": [
+            22,
             21,
-            21,
-            233,
-            200
+            235,
+            212
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        91
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.91,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         21,
         18,
-        233,
-        200
+        235,
+        212
       ],
       "clips": [
         "idle",
@@ -990,29 +990,29 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Two rounded key lobes and a short two-toothed stem, no long tool.",
+      "concept": "A brass winding key lying on its side, with two open loops and a square socket.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildwindupkey_stand",
           "boundsPx": [
-            23,
-            46,
-            230,
-            225
+            21,
+            20,
+            235,
+            213
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        105,
+        114
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.78,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        23,
-        43,
-        230,
-        225
+        21,
+        17,
+        235,
+        213
       ],
       "clips": [
         "idle",
@@ -1178,29 +1178,29 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "One plump faceless-bill toy body with swept tail; face stays two dots and smirk.",
+      "concept": "A floating bath duck with a blunt bill, moulded wing and a small upturned tail.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildrubberduck_stand",
           "boundsPx": [
             21,
-            47,
-            236,
-            213
+            21,
+            235,
+            212
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        130,
+        77
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.94,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         21,
-        44,
-        236,
-        213
+        18,
+        235,
+        212
       ],
       "clips": [
         "idle",
@@ -1272,29 +1272,29 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Uneven stone disc with a broad ammonite curl above the face.",
+      "concept": "A worn stone with a ribbed ammonite nestled in a shallow hollow.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildfossil_stand",
           "boundsPx": [
-            24,
-            25,
-            223,
-            211
+            21,
+            21,
+            235,
+            213
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        126,
+        160
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        24,
-        22,
-        223,
-        211
+        21,
+        18,
+        235,
+        213
       ],
       "clips": [
         "idle",
@@ -1601,29 +1601,29 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Scalloped cylindrical music drum with enormous side crank and plain note on lid.",
+      "concept": "An open rose music box with a golden note on a spindle and a side crank.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildmusicbox_stand",
           "boundsPx": [
-            37,
-            34,
-            235,
-            217
+            22,
+            21,
+            234,
+            213
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        105,
+        170
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.94,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        37,
-        31,
-        235,
-        217
+        22,
+        18,
+        234,
+        213
       ],
       "clips": [
         "idle",
@@ -1742,29 +1742,29 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Full blunt engine with tall chimney, square cab and three broad wheels.",
+      "concept": "A little steam engine with a flared funnel and one big driving wheel.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildtoytrain_stand",
           "boundsPx": [
-            29,
-            30,
-            234,
-            226
+            21,
+            21,
+            235,
+            213
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        119
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        29,
-        27,
-        234,
-        226
+        21,
+        18,
+        235,
+        213
       ],
       "clips": [
         "idle",
@@ -1789,29 +1789,29 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Curtain-shaped theatre body, closed solid curtains carry the face; no child in stage.",
+      "concept": "A rabbit glove puppet waves over the ledge of a curtained booth.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpuppettheatre_stand",
           "boundsPx": [
-            25,
-            26,
-            231,
-            208
+            21,
+            22,
+            235,
+            213
           ]
         }
       },
       "faceAnchorPx": [
         128,
-        116
+        175
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.94,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        25,
-        23,
-        231,
-        208
+        21,
+        19,
+        235,
+        213
       ],
       "clips": [
         "idle",
