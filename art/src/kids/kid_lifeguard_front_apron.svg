@@ -2,7 +2,7 @@
   <title>Lifeguard Kid - near half of the life ring</title>
   <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6, second pass.</desc>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#fff1d5" d="M21.3 132 A107 107 0 0 0 234.7 132 H222 L220 140 L216 152 H199 V164 H172 L156 174 H100 L86 164 H51 V146 H48 L41 132Z" stroke="none"/>
+    <path fill="#fff1d5" d="M21.3 132 A107 107 0 0 0 234.7 132 H216 L215 140 L213 152 H199 V164 H172 L156 174 H100 L86 164 H51 V148 H42 L40 132Z" stroke="none"/>
     <path d="M21 124 A107 107 0 0 0 235 124"/>
   </g>
 </svg>
