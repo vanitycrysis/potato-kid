@@ -469,8 +469,6 @@ ChatGPT/Codex adapted the owner's choices, Mushroom 07b and Sail 02b, into origi
 
 After the first batch 7 review, ChatGPT/Codex restored the sketched Lighthouse beam and Stone colours, adjusted Glassblower's pipe and animated a lift and tilt, and redrew Tea's cup, handle and tag. The project scripts exported the revised original artwork and motion.
 
-ChatGPT/Codex adjusted the shared sleep motion so the two existing z marks rise from above the crown behind the kid and its costume. The project scripts baked and exported the clip. No new artwork was added.
-
 ## ART-AUDIT batch 8 (2026-12-24)
 
 ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Box, Paper Fan, Puppet Theatre, Rainbow, Rubber Duck, Toy Train and Wind-up Key from the eight sketches Claude selected. All use the game's shared faces and existing effect marks. The descriptions for Fossil, Music Box, Puppet Theatre, Rubber Duck and Toy Train now match the drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.

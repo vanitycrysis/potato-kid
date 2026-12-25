@@ -57,11 +57,7 @@ export const sleep = bake(4, (t) => {
   const breath = sin(t / 4);
   const zs = [0, 1].map((i) => {
     const k = ((t / 4 + i / 2) % 1 + 1) % 1; // each z's life, 0..1, half of a loop apart
-    // Rise over the crown, clear of props on the right. Tall hats can hide the start of the fade-in.
-    return M('fx_mark_z', 12 + 60 * k + 4 * sin(k * 2), -46 - 80 * k, {
-      anchor: 'head_top', behind: true, s: 0.62 + 0.34 * k,
-      a: k < 0.15 ? k / 0.15 : k > 0.7 ? (1 - k) / 0.3 : 1, rot: -8 + 16 * k,
-    });
+    return M('fx_mark_z', 44 + 60 * k + 4 * sin(k * 2), 4 - 80 * k, { anchor: 'head_top', s: 0.62 + 0.34 * k, a: k < 0.15 ? k / 0.15 : k > 0.7 ? (1 - k) / 0.3 : 1, rot: -8 + 16 * k });
   });
   return { body: 'sit', face: 'asleep', sy: 1 + 0.03 * breath, sx: 1 - 0.018 * breath, marks: zs };
 }, { loop: true });
