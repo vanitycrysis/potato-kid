@@ -36,6 +36,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. `art/review/redraws/template-2.png` | merged |
 | TEMPLATE-REDRAW | The last three, which were on no list: Snowman (hat and buttons, no snow body), Sundae (a glass in the hand) and Festival (a drum on the head, a beater in the hand). `art/review/redraws/template-3.png` | merged |
 | RESTORE-21 | The owner prefers the old versions: all 21 kids of TEMPLATE-REDRAW are back as at 8779965, with Snowman's snowy hat and Sculpture Park's blue bird kept. The template rule is wider, and approved kids are guarded by `npm run art:kids` (D-113, D-121) | merged |
+| STAR-LINE | Star without the line on its forehead (owner, D-122) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -43,7 +44,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`); all are on one sheet, `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
+1. **RICH-KIDS** (D-122): Astra sketches richer designs for 13 high-tier kids; **the owner chooses, Claude does not pick,** and nothing is built before that. See `TASKS.md`. All 99 kids of today are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
@@ -72,6 +73,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-c.apk` (the 21 old kids are back). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-d.apk` (the 21 old kids are back, Star without its line). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.
