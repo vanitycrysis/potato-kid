@@ -33,6 +33,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | SLEEP-Z | The sleeping "z" marks rise from behind the kid, and under any kid standing close behind it | merged |
 | TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
 | EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
+| TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. Every ordinary kid now keeps to the template rule. `art/review/redraws/template-2.png` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -40,12 +41,12 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **TEMPLATE-REDRAW, second half**, on `chatgpt/redraw-12` (worktree `../potato-kid-sketches`): nine kids built, seven accepted in round 1; Rescue Station and Sky Fair are being corrected (prompt `.review/kit/batch-12-fix-r1-prompt.md`). Then a second review, its pull request, and a new test build for the owner. **The owner approves no more designs** (D-119): Claude picks.
+1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
-1. **TEMPLATE-REDRAW**, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `.review/kit/merge-art.py`, run in the worktree, settles the usual conflicts when `main` is merged into an art branch. `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
+1. **New or changed art**: work as in `WORKFLOW.md`, "One art batch". `.review/kit/merge-art.py`, run in the worktree, settles the usual conflicts when `main` is merged into an art branch. `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
 2. **Engineering whenever Codex is busy or limited** (D-111). The D-101 list is done but for SHIMMER, which waits for a look on the S26 Ultra.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
