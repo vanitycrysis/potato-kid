@@ -27,6 +27,8 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | WILD-SKETCHES | `npm run art:sketches` draws wild kids too; D-118 to D-120 | merged |
 | BUSY-TESTS | Two unit tests no longer fail on a busy computer | merged |
 | ART-AUDIT | Batch 8: eight wild kids redrawn (55 done). Before and after in `art/review/redraws/batch-8.png` | merged |
+| ART-AUDIT | Batch 7: Baker, Lighthouse, Glassblower, Stone, Tea, Wind, Mushroom and Sail under the template rule (63 done). `art/review/redraws/batch-7.png` | merged |
+| ART-AUDIT | Batch 10: Storybook, Cushion, Spool, Pocket Watch, Ring Planet and Paper Town, one faulty detail corrected each (69 done). `art/review/redraws/batch-10.png` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -34,14 +36,14 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Batch 7**, on `chatgpt/redraw-7`: Baker, Lighthouse, Glassblower, Stone, Wind, Mushroom and Sail are accepted. **Tea** goes back to its approved sketch (prompt `.review/kit/batch-7-fix-r2-prompt.md`), then a last review, one pull request for all eight.
-   - On the same branch line, `chatgpt/sleep-z`: the sleeping "z" marks rise from behind the kid and no longer cross its hat. It needs its review.
-2. **Batch 9**, on `chatgpt/redraw-9` (from batch 8): Blizzard 04, Cocoa 01, Crystal 11, Forge 09, Sprout 07 and Yo-Yo 14 are being built; Builder and Steam get a third sketch (prompt `.review/kit/batch-9-build-prompt.md`). **The owner approves no more designs** (D-119): Claude picks.
-3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+1. **Batch 9**, on `chatgpt/redraw-9` (worktree `../potato-kid-sketches`): Blizzard 04, Cocoa 01, Crystal 11, Forge 09, Sprout 07 and Yo-Yo 14 are built and need their review; Builder 17 and Steam 19 are being built (prompt `.review/kit/batch-9-build2-prompt.md`). **The owner approves no more designs** (D-119): Claude picks.
+2. **SLEEP-Z**, on `claude/sleep-z` (worktree `../potato-kid-chatgpt`): the sleeping "z" marks behind the kid; second round with Codex, then an art review and a code review.
+3. **TEMPLATE-REDRAW**, first half, is being sketched in `../potato-kid-work2/.review/sketches11/` (prompt `.review/kit/sketches-11-prompt.md`): Claude picks, Astra builds.
+4. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
-1. **ART-AUDIT**, batch 10 after that (`ART_AUDIT.md`, section 3), then **TEMPLATE-REDRAW**, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
+1. **TEMPLATE-REDRAW**, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
 2. **Engineering whenever Codex is busy or limited** (D-111). The D-101 list is done but for SHIMMER, which waits for a look on the S26 Ultra.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
@@ -56,6 +58,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 - **CI's runners are slow and have four cores.** A test must not hope to catch a pose that lasts one clip frame (hold it with `debugPose`), nor assume that all of a costume's files load at once: Pixi loads one per core. To reproduce here, set `hardwareConcurrency` to 4 in an init script.
 - **Recurring faults in Codex's drawings:** black clots where the body's outline runs beside an opening's edge; a curve on the belly that reads as a second mouth; patches held by nothing; parts that read as extra legs; steps where two parts join. The full list of lessons is in the kit's prompt.
 - **The template rule (D-113) goes into every prompt to Astra,** word for word. Claude's earlier advice, "the kid is the thing", was wrong for ordinary kids.
+- **When a hand prop misses the arm in a wave, move the whole prop first** (its pivot in `kid_rig_v2.json`), before stretching or shrinking a part of it. Tea's handle grew into a saucepan's before that was tried; a small grid of pivots and scales run through `npm run art:kids -- --types tea` found the place in a minute.
 - **Leave a sketch that reads alone.** In batches 7 and 8 the corrections asked for between sketch and build made four good designs worse (Lighthouse's beam, Tea's cup, Wind-up Key, Puppet Theatre), and each went back to its sketch. Ask only for real faults, and show the sketch beside the built kid in every review.
 - **A piped test run hides its exit code.** Read the pass count (14 of 99 captures once failed behind an exit code of 0).
 - A costume must fit the lifetime box in every pose, so its large shape goes on the head or behind the body; hand props are small. More in `ART.md`, "Limits that shape a costume".

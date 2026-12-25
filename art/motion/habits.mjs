@@ -81,28 +81,29 @@ export const habits = {
     };
   }),
 
-  /** The wind comes from the left. Two curls pass the mouth of the inflated sock. */
-  wind: bake(2.2, (t, i) => {
-    const gust = keys([[2, 0], [7, 1, 'out'], [15, 1], [23, 0]])(i);
+  /** A gust pulls the sock taut. Its tail flicks up and settles as the kid braces. */
+  wind: bake(2.5, (t, i) => {
+    const gust = keys([[0, 0], [5, -0.2], [10, 1, 'out'], [17, 0.85], [23, -0.08], [28, 0]])(i);
+    const slack = keys([[0, 0], [5, 1], [10, 0], [21, 0.35], [28, 0]])(i);
+    const flick = keys([[0, 0], [5, -1.5], [10, 4], [14, 0], [17, 2], [22, -1], [28, 0]])(i);
     return {
-      rot: -4 * gust, pivotY: MID, ...stretch(1 - 0.02 * gust),
-      parts: { [part('wind', 'front_windsock')]: { rot: gust * (-6 + 4 * sin(t * 3)), sx: 1 + 0.14 * gust } },
-      marks: [3, 10].map(start => cast('steam', [HEAD, -149, -25], i - start, 7, 54, -7, { angle: 82, size: 0.8, grow: 0.25 })),
+      rot: -2 * gust, pivotY: MID,
+      ...stretch(1 - 0.025 * gust),
+      parts: { [part('wind', 'front_windsock')]: { about: [230, 37], sx: 1 + 0.045 * gust - 0.13 * slack, rot: flick } },
     };
   }),
 
-  /** Stone Kid: bumps the pebble off its head, twice, and catches it each time with a thud. */
-  stone: bake(2.2, (t) => {
-    const up = hop(t, 0.35, 0.55, 20) + hop(t, 1.1, 0.5, 13);
-    const land = (t0) => keys([[t0 - 0.01, 1], [t0 + 0.06, 0.93, 'out'], [t0 + 0.22, 1.02, 'out'], [t0 + 0.4, 1, 'inOut']])(t);
-    const sy = t < 0.3 ? keys([[0, 1], [0.2, 0.95, 'out'], [0.3, 1.04, 'out']])(t) : t < 1.02 ? land(0.9) : t < 1.1 ? 1.03 : land(1.6);
+  /** Catch the top stone just as it slides to the right. The middle one rocks under it. */
+  stone: bake(2.5, (t, i) => {
+    const slide = keys([[1, 0], [6, -3], [14, 18, 'in'], [17, 18], [22, -4, 'out'], [26, 1], [29, 0]])(i);
+    const tip = keys([[0, 0], [5, -2], [13, 6], [18, -7], [23, 2], [28, 0]])(i);
     return {
-      ...stretch(sy),
-      parts: { [part('stone', 'front_pebble')]: { y: up, rot: -up * 0.9, about: 'centre' } },
-      marks: [
-        fly('tick', HEAD, t, 0.9, 0.25, -34, -6, -14, -6, { s0: 0.8, rot: 20 }),
-        fly('tick', HEAD, t, 0.9, 0.25, 34, -6, 14, -6, { s0: 0.8, rot: -20 }),
-      ],
+      rot: -0.44 * tip, pivotY: MID,
+      face: i === 17 || i === 18 ? 'blink' : 'inherit',
+      parts: {
+        [part('stone', 'front_middle')]: { about: [132, 48], rot: tip },
+        [part('stone', 'front_pebble')]: { x: slide, y: -0.1 * slide, about: [127, 33], rot: 0.8 * slide },
+      },
     };
   }),
 
@@ -186,19 +187,16 @@ export const habits = {
     };
   }),
 
-  /** Sail Kid: the sail takes the wind and carries the kid up on its toes. */
-  sail: bake(2.4, (t) => {
-    const fill = keys([[0, 0], [0.4, -0.3, 'out'], [0.8, 1, 'out'], [1.6, 0.9], [2.1, 0, 'inOut']])(t);
+  /** The boat rides over one wave, bow first. The kid looks ahead of it. */
+  sail: bake(2.5, (t, i) => {
+    const glide = keys([[0, 0], [6, -7], [16, 15], [20, 12], [28, 0]])(i);
+    const lift = keys([[0, 0], [5, 0.5], [12, -4], [17, 0.4], [22, -0.8], [28, 0]])(i);
+    const pitch = keys([[0, 0], [5, 3], [10, -11], [17, 7], [22, -2], [26, 0.5], [29, 0]])(i);
     return {
-      rot: 4 * fill,
-      pivotY: MID,
-      y: -3 * Math.max(0, fill),
-      ...stretch(1 + 0.03 * fill),
+      faceX: keys([[0, 0], [4, 0], [10, 4], [18, 4], [25, 0]])(i),
       parts: {
-        [part('sail', 'back_sail')]: { sx: 1 + 0.14 * fill, rot: 3 * fill + (fill > 0.5 ? 1.5 * sin(t * 4) : 0) },
-        [part('sail', 'front_rope')]: { rot: -2 * fill },
+        [part('sail', 'front_boat')]: { about: [130, 70], x: glide, y: lift, rot: pitch },
       },
-      marks: [fly('tick', HEAD, t, 0.6, 0.4, -100, -20, 46, 0, { s0: 1.1, behind: true }), fly('tick', HEAD, t, 0.85, 0.4, -106, 12, 50, 0, { s0: 0.9, behind: true })],
     };
   }),
 

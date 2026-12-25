@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>lighthouse costume: beacon</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-1 round 2. D-044/D-045. No baked text or anatomy.</desc>
-  <path d="M143 31 L174 22 L174 48 L143 40 Z" fill="#fff1d5" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M105 68 L111 39 L140 39 L147 68 Z" fill="#a5c2cd" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M109 49 L142 49 M106 62 L146 62" fill="none" stroke="#fff1d5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M111 38 L111 23 L140 23 L140 38 Z" fill="#d8b576" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M111 21 L140 21" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 26 L126 35" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M123 39 L115 74 L157 74 L148 39Z" fill="#ece6f1"/>
+    <path d="M121 51 L151 51 L154 63 L118 63Z" fill="#bd655b" stroke="none"/>
+    <path d="M123 39 L115 74 L157 74 L148 39Z" fill="none"/>
+    <path d="M122 27 H150 V43 H122 Z" fill="#d8b576" stroke-width="5"/>
+    <path d="M114 44 H158" fill="none" stroke-width="6"/>
+    <path d="M116 27 L135 15 L156 27Z" fill="#bd655b" stroke-width="6"/>
+  </g>
 </svg>
