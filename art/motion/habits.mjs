@@ -45,22 +45,23 @@ export const habits = {
     };
   }),
 
-  /** Water wrings out the hood with a two-beat shake. Drops break off its curved sides. */
-  water: bake(2, (t, i) => {
-    // All three cuts of the hood share the pool's width. Project from that common fit.
-    const pool = part('water', 'front_pool');
-    const pose = frame => ({
-      rot: keys([[0, 0], [4, -4], [7, 5], [10, -5], [13, 4], [16, -2], [19, 1], [23, 0]])(frame),
-      pivotY: MID,
-      ...stretch(keys([[0, 1], [4, 0.96], [7, 1.02], [13, 1.01], [16, 0.98], [22, 1]])(frame)),
-    });
+  /** The crest draws back, breaks to the right and throws a pair of drops. */
+  water: bake(2.5, (t, i) => {
+    const wave = part('water', 'front_wave');
+    const swell = frame => {
+      const travel = keys([[0, 0], [6, -9], [12, 13, 'out'], [18, -4], [23, 2], [29, 0]])(frame);
+      const height = keys([[0, 1], [7, 1.09], [13, 0.74], [19, 1.04], [24, 0.98], [29, 1]])(frame);
+      return {
+        faceX: travel * 0.32, faceY: (1 - height) * 11,
+        parts: { [wave]: { about: [128, 67], x: travel, sy: height, sx: 1.5 - height * 0.5 } },
+      };
+    };
     return {
-      ...pose(i), face: i >= 6 && i <= 10 ? 'blink' : 'inherit',
-      marks: [7, 10, 13].map(start => {
-        const side = start === 10 ? -1 : 1;
-        return cast('drop', onPart(pose(start), pool, 128 + 83 * side, 89), i - start, 8,
-          55 * side, 18, { arc: 26, size: start === 13 ? 0.45 : 0.65, angle: -90 * side, spin: 90 * side });
-      }),
+      ...swell(i), face: i === 12 || i === 13 ? 'blink' : 'inherit',
+      marks: [
+        cast('drop', onPart(swell(10), wave, 175, 42), i - 10, 12, 41, 47, { size: 0.4, arc: 31, angle: -47, spin: 68 }),
+        cast('drop', onPart(swell(12), wave, 176, 50), i - 12, 9, 10, 44, { size: 0.28, arc: 11, angle: -35, spin: 58 }),
+      ],
     };
   }),
 
