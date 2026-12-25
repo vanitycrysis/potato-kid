@@ -24,6 +24,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | DEBUG-HOOKS | Release builds (APK, Pages) leave out the test hooks: `npm run build:release` | merged |
 | SPLIT-GAME | Planting, farming and feeding have modules of their own, out of `game.ts` | merged |
 | SPLIT-SCENE | The camera and the drop targets have modules of their own, out of `scene.ts` | merged |
+| WILD-SKETCHES | `npm run art:sketches` draws wild kids too; D-118 to D-120 | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -31,12 +32,13 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Batch 7** (D-115). The owner chose from the new sketches. **To build as sketched:** Baker 10, Lighthouse 09, Glassblower 16, Stone 01, Tea 15, Wind 11. **To sketch again and show the owner first:** Mushroom 07 (cap lifted on a tiny stem, solid underside) and Sail 02 (a better boat). Prompt: `.review/kit/batch-7-build-prompt.md`. The approved pieces are in `.review/sketches7/approved-round1/`, the sheet in `art/review/sketches/`.
-2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+1. **Batch 7**, on `chatgpt/redraw-7`: Baker, Lighthouse, Glassblower, Stone, Tea and Wind as sketched (D-115), then Mushroom 07b and Sail 02b (D-118; prompt `.review/kit/batch-7-build-part3-prompt.md`). All eight go to one `art-reviewer`, then one pull request.
+2. **Batch 8**, wild kids: sixteen sketches in `art/review/sketches/batch-8.png`. **The owner approves no more designs** (D-119): Claude picks, Astra builds.
+3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
-1. **ART-AUDIT**, batches 8 to 10 after that (`ART_AUDIT.md`, section 3). **Batch 8's sketch sheet goes to the owner before anything is built** (D-117): 30 kids are left, batch 7 included. Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
+1. **ART-AUDIT**, batches 9 and 10 after that (`ART_AUDIT.md`, section 3), then **TEMPLATE-REDRAW**, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
 2. **Engineering whenever Codex is busy or limited** (D-111). The D-101 list is done but for SHIMMER, which waits for a look on the S26 Ultra.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
