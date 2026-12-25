@@ -22,6 +22,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #142 TEMPLATE-RULE | The template rule and what follows from it (D-113 to D-117); `npm run art:sketches` | merged |
 | FRAME-ALLOC | The kid loop reuses its memory: 27 KB a frame with 44 kids, before 193 KB | merged |
 | DEBUG-HOOKS | Release builds (APK, Pages) leave out the test hooks: `npm run build:release` | merged |
+| SPLIT-GAME | Planting, farming and feeding have modules of their own, out of `game.ts` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -35,7 +36,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## What to do next
 
 1. **ART-AUDIT**, batches 8 to 10 after that (`ART_AUDIT.md`, section 3). **Batch 8's sketch sheet goes to the owner before anything is built** (D-117): 30 kids are left, batch 7 included. Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
-2. **Engineering whenever Codex is busy or limited** (D-111). SPLIT-GAME is next, then SPLIT-SCENE.
+2. **Engineering whenever Codex is busy or limited** (D-111). SPLIT-SCENE is next.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
 ## The kit

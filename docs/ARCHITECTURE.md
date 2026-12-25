@@ -26,7 +26,7 @@ TypeScript (strict), PixiJS v8 for the map, a DOM overlay for the UI, Vite to bu
 
 | Folder | What is in it |
 |---|---|
-| `src/sim/` | The simulation: `game.ts` (the `Game` class: commands, the step, spawning, fusion, planting, farming, feeding, purchases, offline catch-up), `world.ts` (kids, activities, wandering), `space.ts` (the no-overlap rules), `visits.ts` (decorations), `offlineWander.ts`, `names.ts`, `rng.ts`, and the balance simulator (`balance.ts`, `balance-cli.ts`) |
+| `src/sim/` | The simulation: `game.ts` (the `Game` class: commands, the step, spawning, fusion, purchases, offline catch-up; it owns the state), `planting.ts`, `farming.ts` and `feeding.ts` (their rules, working on the game's state through `context.ts`), `world.ts` (kids, activities, wandering), `space.ts` (the no-overlap rules), `visits.ts` (decorations), `offlineWander.ts`, `names.ts`, `rng.ts`, and the balance simulator (`balance.ts`, `balance-cli.ts`) |
 | `src/content/` | Game data and its rules: `kids.json`, `recipes.json`, `balance.json`, `validate.ts` (the content contract, run at boot and in tests), `artData.ts` (loads the art sidecars from `assets/data/`), `artRules.ts` (turns art data into what the sim needs: boxes, rest timings, obstacles, the motion overlay) |
 | `src/render/` | The map: `scene.ts` (`MapScene`: camera, input, the frame loop, fusion ghosts), `rigView.ts` (one kid drawn from the rig), `presentation.ts` (which clip a kid shows), `art.ts` (texture loading by type), and views for plots, fields, decorations, rares and the map itself |
 | `src/ui/` | The DOM overlay: `hud.ts` (the frame, the HUD, wiring), `sheet.ts` (the modal shell), one file per sheet or widget (`buildings`, `gardenPlots`, `fields`, `dex`, `kidCard`, `newKidPopup`, `lessons*`, `tutorial`, `settings`, `offline`, …), `portrait.ts` and `animatedPortrait.ts` (kids drawn in the DOM) |
@@ -51,7 +51,7 @@ TypeScript (strict), PixiJS v8 for the map, a DOM overlay for the UI, Vite to bu
 - **Test hooks:** with `?debug=1` the app exposes `window.__PK__` (add a kid, pose it, give Materials, skip time). They are in `src/testHooks.ts`. **A release build has none of this** (`npm run build:release`; the APK and the Pages site use it): `__TEST_HOOKS__` is false there, the parameters are ignored, and the build fails if the hooks are still in the bundle. The tests run against `npm run build`. `?calm=1` stops wandering and starting kids.
 - **Line boil** (D-112, `src/render/boil.ts`): one filter on the container that holds the farming kids and the kid layer (`drawnKids` in `scene.ts`), so it costs one screen-sized pass however many kids there are. A new layer of kids belongs inside that container.
 - **Texture budget:** decoded textures stay under 32 MiB (D-034). Costume textures load when a type first appears and are released after it leaves (`TextureStore`); `src/render/budget.test.ts` checks the worst case.
-- **The two largest files** are `src/sim/game.ts` and `src/render/scene.ts` (about 1,850 lines each). Splitting them is approved (D-101) and not done: `visits.ts` is the model for moving planting, farming and feeding out of `game.ts`; input handling can leave `scene.ts` for a module of its own.
+- **The largest file** is `src/render/scene.ts` (about 1,900 lines). Splitting it is approved (D-101) and not done: input handling can leave it for a module of its own. `src/sim/game.ts` was split that way: planting, farming and feeding have their own modules.
 
 ## Commands
 

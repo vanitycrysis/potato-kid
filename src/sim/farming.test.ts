@@ -38,6 +38,30 @@ function withField(food: string = ordinary): Game {
 }
 
 describe('fields (D-069, GUI_MVP §22.1-22.3)', () => {
+  it('no room for the kids in its bay: nothing is bought, nobody moves and the bay stays open ground (§22.2)', () => {
+    const c = structuredClone(content);
+    c.recipes = [];
+    c.balance.wander = { speed: 0, turnChancePerSecond: 0, idleChancePerSecond: 0, idleSeconds: [1, 1], ambientChance: 0 };
+    c.balance.spawn = { ...c.balance.spawn, tutorialSpawns: 0, startingKids: 0, intervalSeconds: 1e9 };
+    const w = box.right - box.left;
+    const h = box.bottom - box.top;
+    // One row high: beside the bay there is room for one kid, and two stand in it.
+    const all: Obstacle = { box: { minX: w + 10, minY: 0, maxX: 5 * w, maxY: h + 10 }, circle: { x: 3 * w, y: h / 2, r: 0 } };
+    const g = new Game(c, { bounds: { minX: 0, minY: 0, maxX: 5 * w, maxY: h + 10 }, spawnAt: { x: 3 * w, y: h / 2 }, now: T0, fieldBays: [all] }, 3);
+    const a = place(g, 'plain', 2 * w, -box.top + 5);
+    const b = place(g, 'plain', 4 * w, -box.top + 5);
+    g.state.materials = 1e6;
+    const now = () => ({ at: g.state.world.kids.map((k) => [k.id, k.x, k.y]), fields: g.state.fields.length, materials: g.state.materials });
+    const before = now();
+    expect(rejected(g.step([{ type: 'unlockField' }], 0))).toEqual({ type: 'rejected', command: 'unlockField', reason: 'noRoom' });
+    expect(now()).toEqual(before);
+    expect(g.state.world.obstacles).toEqual([]);
+    // With only one of them there it has room, so it was the second that found none.
+    g.state.world.kids = g.state.world.kids.filter((k) => k !== b);
+    expect(g.step([{ type: 'unlockField' }], 0)).toContainEqual({ type: 'fieldUnlocked', fields: 1 });
+    expect(a.x).toBeLessThan(w);
+  });
+
   it('a field is bought with Materials, at its own price, up to maxFields', () => {
     const g = game();
     g.state.materials = fm.unlockPrices[0]! - 1;
