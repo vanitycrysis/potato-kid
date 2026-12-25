@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>Cocoa Kid - Mug handle</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M165 164 C199 136 235 154 218 178 Q206 193 164 187 L164 176 C219 184 221 141 167 175 Z" fill="#d79a8c" stroke-width="6"/>
+    <path d="M165 165 C201 135 231 146 213 179 Q203 195 164 193 L164 181 C202 184 204 146 166 175 Z" fill="#d79a8c"/>
   </g>
 </svg>

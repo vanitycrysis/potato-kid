@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>Cocoa Kid - Cocoa mug</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M100 165 L175 165 L174 183 Q173 196 150 196 L124 196 Q101 196 101 183 Z" fill="#bd655b"/>
+    <path d="M100 165 L175 165 L174 189 Q173 205 150 205 L124 205 Q101 205 101 189 Z" fill="#bd655b"/>
     <path d="M100 165 C104 152 173 152 175 165 C170 177 104 177 100 165 Z" fill="#d19871" stroke-width="6"/>
   </g>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>Forge Kid - Leather apron</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M88 153 Q129 158 167 153 L174 185 Q128 196 82 185 Z" fill="#d19871"/>
-    <path d="M109 165 L148 164 L147 177 Q126 183 110 177 Z" stroke-width="4"/>
+    <path d="M88 153 Q129 158 167 153 L177 191 Q128 199 78 191 Z" fill="#d19871"/>
+    <path d="M108 166 L150 165 L149 179 Q126 189 109 179 Z" stroke-width="5"/>
   </g>
 </svg>
