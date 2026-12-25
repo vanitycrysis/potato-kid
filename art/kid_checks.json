@@ -31,7 +31,6 @@
     "soup": [["kid_soup_front_stockpot", "kid_soup_front_stirrer"]],
     "windmill": [["kid_windmill_front_hub", "kid_windmill_front_cap"], ["kid_windmill_front_hub", "kid_windmill_front_sails"], ["kid_windmill_front_hub", "kid_windmill_front_crossbar"]],
     "moon_garden": [["kid_moon_garden_front_crescent", "kid_moon_garden_front_flower"]],
-    "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]],
     "steam": [["kid_steam_front_billow", "kid_steam_front_pail"]],
     "builder": [["kid_builder_front_upper", "kid_builder_front_lower"]],

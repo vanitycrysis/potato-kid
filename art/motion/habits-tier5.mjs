@@ -5,35 +5,27 @@ import { fly, mark, MID, part, shake, span, stretch, HEAD } from './habit-kit.mj
 import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier5 = {
-  /** A marching cadence. Each side of the drum gives under its beat, then rebounds. */
-  festival: bake(2.75, (t, i) => {
+  /** Two rim taps, the second accented. The drum rocks away and sings back. */
+  festival: bake(2.5, (t, i) => {
     const drum = part('festival', 'front_drum');
-    const beats = [5, 10, 13, 20];
-    const play = frame => {
-      let tilt = 0;
-      let press = 0;
-      beats.forEach((start, n) => {
-        const impulse = keys([[-3, 0], [-2, -0.25], [0, 1, 'in'], [2, -0.25, 'out'], [4, 0]])(frame - start);
-        press += impulse;
-        tilt += impulse * (n % 2 ? 1 : -1);
-      });
-      return {
-        sy: 1 - 0.048 * press,
-        parts: {
-          [drum]: { rot: 4 * tilt, sy: 1 - 0.18 * press, y: 3 * press },
-          [part('festival', 'back_pennants')]: { rot: -2 * tilt },
-        },
-      };
+    const beats = [7, 17];
+    const stroke = keys([
+      [0, 0], [4, 3], [6, -3], [7, -15, 'in'], [10, 2, 'out'], [12, 0],
+      [14, 3], [16, -3], [17, -15, 'in'], [20, 3, 'out'], [24, -1], [28, 0],
+    ])(i);
+    const answer = keys([[0, 0], [1, 1], [3, -0.45], [5, 0.17], [8, 0]]);
+    const ring = 0.68 * answer(i - beats[0]) + answer(i - beats[1]);
+    return {
+      sy: 1 - 0.045 * ring,
+      faceX: keys([[0, 0], [5, -3], [18, -3], [25, 0]])(i),
+      parts: {
+        [part('festival', 'front_mallet')]: { about: [214.5, 156], rot: stroke, y: -0.16 * stroke },
+        [drum]: { about: [128, 72], rot: -9 * ring },
+      },
+      marks: beats.map((beat, n) =>
+        cast('note', onPart({}, drum, 53, 43), i - beat, 10, -35, -23,
+          { size: 0.52, grow: 0.43 + 0.2 * n, spin: -20 })),
     };
-    const pose = play(i);
-    pose.marks = beats.map((start, n) => {
-      const side = n % 2 ? 1 : -1;
-      // Leave room for the squat body's arm and the full width of the note.
-      const [anchor, , y] = onPart(play(start), drum, 128 + 80 * side, 164);
-      return cast('note', [anchor, 124 * side, y - 10], i - start, 10, 7 * side, -72,
-        { size: 0.77, grow: 0.28, spin: 23 * side });
-    });
-    return pose;
   }),
 
   /** Sweep the slot, stop on a star, then lower the tube. */
