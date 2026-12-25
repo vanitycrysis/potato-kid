@@ -26,11 +26,13 @@ const SEATED: Activity = { kind: 'pause', left: 1 };
  * transform order exactly with nested containers:
  *
  *   root (world ground point) → scale (appearance × worldCanvasSize/256)
- *     → shadow, effects and marks behind the kid
+ *     → shadow and effects behind the kid
  *     → rig (clip offset/rotation/scale/opacity about the ground) → canvas (−groundAnchor)
  *       → back components, body, face, front components
  *     → marks and effects above the kid (marks in canvas coordinates, outside the rig
  *       transform: a z does not squash with the kid)
+ *   under (marks behind the kid, at the same place and scale): the first thing in the root, until
+ *     the scene gives it a depth of its own on the map (`marksDepth`)
  *   component: attachment (position+offset, rotation, scale) → delta (clip component
  *   transform) → sprite (anchor = sourcePivot, scale = fitByBody)
  *
@@ -41,6 +43,8 @@ const SEATED: Activity = { kind: 'pause', left: 1 };
  */
 export class KidRigView {
   readonly root = new Container();
+  /** The marks behind the kid, which rise past it onto whoever stands behind. */
+  readonly under = new Container();
   private readonly scaled = new Container();
   private readonly rigC = new Container();
   private readonly canvas = new Container();
@@ -131,13 +135,14 @@ export class KidRigView {
     this.shadow.eventMode = 'none';
     this.fxBehind.eventMode = 'none';
     this.fxAbove.eventMode = 'none';
-    for (const c of [this.marksBehind, this.marksAbove]) {
-      c.eventMode = 'none';
-      c.position.set(-rig.groundAnchor[0], -rig.groundAnchor[1]);
-    }
-    this.scaled.addChild(this.shadow, this.fxBehind, this.marksBehind, this.rigC, this.marksAbove, this.fxAbove);
-    this.root.addChild(this.scaled);
-    this.picker = new ClipPicker(rig, rig.habits?.[kid.type], !!this.wildType);
+    this.under.eventMode = 'none';
+    this.under.scale.set(k);
+    this.marksAbove.eventMode = 'none';
+    for (const c of [this.marksBehind, this.marksAbove]) c.position.set(-rig.groundAnchor[0], -rig.groundAnchor[1]);
+    this.under.addChild(this.marksBehind);
+    this.scaled.addChild(this.shadow, this.fxBehind, this.rigC, this.marksAbove, this.fxAbove);
+    this.root.addChild(this.under, this.scaled);
+    this.picker = new ClipPicker(rig, rig.habits?.[kid.type]);
     this.effects = new EffectTracks(rig);
     this.blinkIn = this.blinkDelay();
   }
@@ -172,8 +177,14 @@ export class KidRigView {
 
   private lastClip = '';
 
-  /** What is drawn now, for tests: body and face assets, the clip's offset, the face's place, costume parts. */
-  get drawn(): { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number } {
+  /** Whether any mark behind the kid shows this frame. */
+  get marksUnder(): boolean {
+    for (let i = 0; i < this.marksUsed; i++) if (this.markPool[i]!.parent === this.marksBehind) return true;
+    return false;
+  }
+
+  /** What is drawn now, for tests: body and face assets, the clip's offset, the face's place, costume parts, and how deep the kid and the marks behind it are. */
+  get drawn(): { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
     const name = (t: Texture) => [...this.textures].find(([, v]) => v === t)?.[0] ?? '';
     return {
       body: name(this.body.texture),
@@ -185,6 +196,8 @@ export class KidRigView {
       parts: this.parts.length,
       stamp: this.stamp?.visible ?? false,
       marks: this.markPool.filter((s) => s.visible).length,
+      depth: this.root.zIndex,
+      underDepth: this.marksUnder && this.under.visible ? this.under.zIndex : null,
     };
   }
 
@@ -346,6 +359,7 @@ export class KidRigView {
   }
 
   destroy(): void {
+    this.under.destroy({ children: true });
     this.root.destroy({ children: true });
   }
 

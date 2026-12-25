@@ -46,18 +46,6 @@ describe('which clip a kid shows (scheduler.priority)', () => {
     expect(p.advance(walk, false, FRAME).name).toBe('drop');
   });
 
-  it('a wild kid sleeps with its own marks, and an ordinary kid with the shared ones', () => {
-    const own = { ...rig.clips.sleep! };
-    const both = { ...rig, clips: { ...rig.clips, sleep_wild: own } };
-    const asleep: Activity = { kind: 'sleep', left: 20, total: 30 };
-    expect(new ClipPicker(both, undefined, true).advance(asleep, false, FRAME)).toMatchObject({ name: 'sleep', clip: own });
-    expect(new ClipPicker(both).advance(asleep, false, FRAME).clip).toBe(rig.clips.sleep);
-    // A rig without that clip: the shared one.
-    const shared: typeof rig.clips = { ...both.clips };
-    delete shared.sleep_wild;
-    expect(new ClipPicker({ ...rig, clips: shared }, undefined, true).advance(asleep, false, FRAME).clip).toBe(rig.clips.sleep);
-  });
-
   it('a press and release between two frames still plays the drop (Codex review, PR #24)', () => {
     // The sim can apply both commands before the next frame, so the view never sees held.
     const p = new ClipPicker(rig);

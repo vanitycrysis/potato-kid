@@ -52,23 +52,21 @@ export const sit_down = bake(0.5, (t) => ({
 
 export const seated = bake(3, (t) => ({ body: 'sit', sy: 1 + 0.02 * sin(t / 3), sx: 1 - 0.012 * sin(t / 3) }), { loop: true });
 
-/** Asleep: slow deep breaths, and two staggered z's that drift up from the head and fade. */
-const sleepClip = (startY, rise, drift) => bake(4, (t) => {
+/**
+ * Asleep: slow deep breaths, and two staggered z's that drift up from the head and fade. They
+ * start clear of tall costumes, behind the kid; the scene draws them under whoever stands behind.
+ */
+export const sleep = bake(4, (t) => {
   const breath = sin(t / 4);
   const zs = [0, 1].map((i) => {
     const k = ((t / 4 + i / 2) % 1 + 1) % 1; // each z's life, 0..1, half of a loop apart
-    return M('fx_mark_z', 12 + drift * k + 4 * sin(k * 2), startY - rise * k, {
+    return M('fx_mark_z', 12 + 60 * k + 4 * sin(k * 2), -74 - 52 * k, {
       anchor: 'head_top', behind: true, s: 0.62 + 0.34 * k,
       a: k > 0.7 ? (1 - k) / 0.3 : clamp01((k - 0.2) / 0.15), rot: -8 + 16 * k,
     });
   });
   return { body: 'sit', face: 'asleep', sy: 1 + 0.03 * breath, sx: 1 - 0.018 * breath, marks: zs };
 }, { loop: true });
-
-// Clear tall costumes before fading in, keeping the same upper limit over a seated kid.
-export const sleep = sleepClip(-74, 52, 60);
-// Wild crowns sit higher. Stop below the next kid's face and spread the two z's sideways.
-export const sleep_wild = sleepClip(-46, 36, 68);
 
 /** Up with a stretch. */
 export const wake = bake(0.5, (t) => ({
