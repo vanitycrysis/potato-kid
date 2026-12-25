@@ -258,15 +258,13 @@ export const tier3 = {
     };
   }),
 
-  /** The wick nearly goes out, then flares back to life. */
-  lantern: bake(2.25, (t, i) => {
-    const light = keys([[0, 1], [4, 0.84], [6, 1.06], [11, 0.35], [13, 0.37], [16, 1.42, 'out'], [20, 0.88], [23, 1.08], [26, 1]])(i);
+  /** Swing the lamp out to light the path, then bring it back to the gate. */
+  lantern: bake(2.5, (t, i) => {
+    const staff = part('lantern', 'front_staff');
+    const reach = keys([[0, 0], [5, -0.18], [12, 1, 'out'], [17, 0.91], [24, -0.08], [29, 0]])(i);
     return {
-      face: i === 15 || i === 16 ? 'blink' : 'inherit',
-      faceY: 4 * (1 - light),
-      parts: {
-        [part('lantern', 'front_flame')]: { about: [128, 208], sy: light, sx: 0.6 + 0.4 * light, rot: 14 * (1 - light) },
-      },
+      faceX: reach * 5, faceY: -3 * reach,
+      parts: { [staff]: { about: [211, 164], rot: 4.6 * reach } },
     };
   }),
 };
