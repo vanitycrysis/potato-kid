@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>Paper Town Kid - fall 3</title>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M168.9 171.6 L187 171.1 L177.4 201.6 L129 209 L154.7 197.2Z" fill="#809ba9" stroke-width="5"/>
-    <path d="M94.5 201.1 L102 177.6 L118.6 175.6 L143 164.8 L159.6 175.6 L174 177.3 L166.5 201.1 L129 209Z" fill="#bd655b" stroke-width="6"/>
-    <path d="M94.5 201.1 L101.3 179.7 L120 177.3 L141.6 169.4 L158 177.3 L173.3 179.7 L166.5 201.1 L129 209Z" fill="#fff1d5" stroke-width="4"/>
-    <path d="M94.5 201.1 L131.5 201.1 L166.5 201.1 L129 209Z" fill="#96bbc0" stroke-width="6"/>
-    <path d="M109.9 180.9 L114.3 167 L128.3 167 L123.9 180.9Z" fill="#d3e4e8" stroke-width="5"/>
-    <path d="M163.8 181.4 L167.6 169.4 L153.6 169.4 L149.8 181.4Z" fill="#fff1d5" stroke-width="5"/>
-    <path d="M104.6 169.2 L140 174.4 L131 202.8 L94.5 201.1Z" fill="#d3e4e8" stroke-width="6"/>
-    <path d="M104.6 169.2 L140 174.4 L138.8 178 L103.5 172.8Z" fill="#96bbc0" stroke="none"/>
-    <path d="M94.5 201.1 L104.6 169.2 L140 174.4 L131 202.8 L94.5 201.1" stroke-width="6"/>
-    <path d="M176.2 170.6 L139.7 175.2 L131 202.8 L166.5 201.1Z" fill="#fff1d5" stroke-width="6"/>
-    <path d="M176.2 170.6 L139.7 175.2 L138.6 178.8 L175 174.4Z" fill="#efd6a0" stroke="none"/>
-    <path d="M166.5 201.1 L176.2 170.6 L139.7 175.2 L131 202.8 L166.5 201.1" stroke-width="6"/>
+    <path d="M48 209 L41 180 H174 L165 193 L232 200 V209Z" fill="#fff1d5" stroke-width="5"/>
+    <path d="M150 176 H189 V188 H150Z" fill="#d3e4e8" stroke-width="4"/>
+    <path d="M53 200 L46 173 H170 L161 186 L232 200Z" fill="#d3e4e8" stroke="none"/>
+    <path d="M53 200 L46 173 H73 L81 200Z" fill="#96bbc0" stroke="none"/>
+    <path d="M153 173 H170 L161 186 L232 200 H210 L143 186Z" fill="#bd655b" stroke="none"/>
+    <path d="M53 200 L46 173 H170 L161 186 L232 200Z" stroke-width="5"/>
   </g>
 </svg>

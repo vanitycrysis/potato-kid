@@ -68,8 +68,8 @@ export const wildHabits = {
       [16, 'swing_left'], [18, 'stand'], [19, 'swing_right'], [21, 'stand']])(i);
     return {
       ...ring(i), body,
-      marks: [8, 14].map((start, n) => cast('note', project(ring(start), n ? 26 : 230, 178),
-        i - start, 14, n ? -30 : 30, -105, { size: 0.48, grow: 0.62, arc: 9, angle: n ? -16 : 16 })),
+        marks: [8, 14].map((start, n) => cast('note', project(ring(start), n ? 9 : 253, 160),
+          i - start, 14, n ? -13 : 12, -94, { size: 0.86, grow: 0.24, arc: 9, angle: n ? -16 : 16 })),
     };
   }),
 
@@ -79,8 +79,8 @@ export const wildHabits = {
       [12, 'flick'], [14, 'drift'], [15, 'stand'], [16, 'curl'], [18, 'stand'],
       [19, 'drift'], [22, 'stand']])(i),
     face: i >= 7 && i <= 18 ? 'asleep' : 'inherit',
-    marks: [9, 15].map((start, n) => cast('bubble', [undefined, 47, 80], i - start,
-      15, n ? -13 : -33, n ? -59 : -75, { size: 0.3, grow: n ? 0.32 : 0.54 })),
+    marks: [9, 15].map((start, n) => cast('bubble', [undefined, 15, 75], i - start,
+      15, n ? 15 : -7, n ? -59 : -70, { size: n ? 0.66 : 0.8, grow: 0.16 })),
   })),
 
   /** A minute in five quick ticks. The travelling kink in the chain reaches its last link. */
@@ -100,11 +100,16 @@ export const wildHabits = {
 
   /** Tuck the two bookmarks in for the night, one after the other, without undoing the clasp. */
   storybook: bake(3, (t, i) => {
-    const body = steps([[0, 'stand'], [5, 'tug'], [8, 'tuck'], [12, 'sleep'],
-      [23, 'tuck'], [25, 'slip'], [28, 'tug'], [30, 'stand']])(i);
+    const body = steps([[0, 'stand'], [5, 'tug'], [6, 'slip'], [7, 'tuck'], [12, 'sleep'],
+      [23, 'tuck'], [28, 'slip'], [29, 'tug'], [30, 'stand']])(i);
     const nod = keys([[0, 0], [4, -1], [13, 3], [22, 3], [28, -1], [34, 0]])(i);
+    // The longer bookmark touches down until the cover takes its weight.
+    const tip = { stand: 209, tug: 207, slip: 203, tuck: 198, sleep: 192 }[body];
+    const pose = { rot: nod, pivotY: MID };
+    const ground = Math.max(project(pose, 111, tip)[2] + 2.5,
+      project(pose, 50, 198)[2] + 3.75, project(pose, 215, 197)[2] + 3.75);
     return {
-      body, rot: nod, pivotY: MID, y: (body === 'stand' ? 0 : 8) - 1.5 * Math.abs(nod),
+      body, ...pose, y: 211.5 - ground,
       face: steps([[0, 'inherit'], [6, 'blink'], [9, 'asleep'], [26, 'blink'], [28, 'inherit']])(i),
       marks: [fly('z', undefined, t, 1, 1.25, 143, 19, 38, -42, { s0: 0.47, s1: 0.44, rot: 15, behind: true })],
     };
@@ -259,21 +264,26 @@ export const wildHabits = {
     return pose;
   }),
 
-  /** Close the two side houses over the face, concertina the tower and topple forward.
+  /** Close the shutters, turn the right leaf over the left, then tip onto the spine.
    * The paper itself takes the perspective. The rig and the face stay at full scale. */
   paper_town: bake(3.5, (t, i) => {
     const body = steps([[0, 'stand'], [3, 'fold_1'], [5, 'fold_2'], [6, 'fold_3'],
-      [8, 'fold_4'], [9, 'fold_5'], [10, 'fold_6'], [12, 'packet'],
-      [16, 'fall_1'], [18, 'fall_2'], [19, 'fall_3'], [20, 'flat'], [21, 'bounce'],
-      [23, 'flat'], [28, 'fall_3'], [29, 'fall_2'], [30, 'fall_1'], [31, 'packet'],
-      [32, 'fold_6'], [33, 'fold_5'], [34, 'fold_4'], [35, 'fold_3'], [36, 'fold_2'],
-      [37, 'fold_1'], [38, 'open'], [40, 'stand']])(i);
-    return {
-      body,
-      rot: keys([[0, 0], [2, -1], [4, 0], [12, 0], [14, -4], [16, 0]])(i),
-      marks: [-1, 1].map(side => cast('dust', [undefined, 130 + 34 * side, 201],
-        i - 20, 7, 48 * side, -10, { size: 0.35, grow: 0.45, arc: 8 })),
-    };
+      [8, 'fold_4'], [9, 'fold_5'], [10, 'fold_6'], [11, 'turn_1'], [12, 'turn_2'],
+      [13, 'turn_3'], [14, 'packet'], [21, 'fall_1'], [22, 'fall_3'], [23, 'bounce'],
+      [24, 'flutter'], [25, 'flat'], [29, 'fall_2'], [30, 'packet'], [33, 'turn_3'],
+      [34, 'turn_1'], [35, 'fold_6'], [36, 'fold_5'], [37, 'fold_4'],
+      [38, 'fold_3'], [39, 'fold_2'], [40, 'open'], [41, 'stand']])(i);
+    if (body !== 'packet') return { body, rot: keys([[0, 0], [2, -1], [4, 0]])(i) };
+
+    // Keep the lower corner grounded as the booklet slips left and tips right.
+    // The long edge touches down from (48,209) to (232,209).
+    const rot = keys([[14, 0], [15, -4], [16, 9], [17, 27], [18, 54], [19, 90],
+      [20, 85], [30, 85], [31, 37], [32, 0]])(i);
+    const heel = rot < 0 ? 63 : 129;
+    const [, x, y] = project({ rot }, heel, 209);
+    const slide = keys([[14, 0], [15, 0], [16, 7], [17, 32], [18, 65], [19, 81],
+      [30, 81], [31, 39], [32, 5]])(i);
+    return { body, rot, x: heel - slide - x, y: 209 - y };
   }),
 
   /** The pebbles knock against the lid twice. Each knock lets a glint escape at one end of the seam. */
@@ -407,9 +417,6 @@ export const wildHabits = {
       [23, 'stand'], [24, 'wind_1'], [25, 'stand']])(i);
     const rot = keys([[0, 0], [4, -2], [8, 1], [14, 3], [17, 3], [21, -2],
       [24, 1], [28, 0]])(i);
-    const pose = { body, rot, pivotY: 108, y: -85 * sin(rot / 360) };
-    pose.marks = [0, 1].map(n => cast('tick', project(pose, 219 + n * 11, 154),
-      i - 14, 5, 6 + n * 15, 26 - n * 9, { size: 0.46, grow: 0.38, angle: 77 - n * 39 }));
-    return pose;
+    return { body, rot, pivotY: 108, y: -85 * sin(rot / 360) };
   }),
 };

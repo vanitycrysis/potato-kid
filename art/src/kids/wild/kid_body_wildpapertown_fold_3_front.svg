@@ -2,8 +2,9 @@
   <title>papertown fold 3 front</title>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M69 95 V42 L75.5 45.3 V98.3Z" fill="#d3e4e8" stroke-width="4"/>
-    <path d="M63 49 L78.9 88 V205 L63 182Z" fill="#d3e4e8" stroke-width="6"/>
-    <path d="M63 54 L78.1 90.6 V102.6 L63 65Z" fill="#96bbc0" stroke="none"/>
-    <path d="M63 49 L78.9 88 V205 L63 182Z" stroke-width="6"/>
+    <path d="M61.5 49 L78.9 88 V205 L61.5 182" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M61.5 54 L78.1 90.6 V102.6 L61.5 65Z" fill="#96bbc0" stroke="none"/>
+    <path d="M61.5 49 L78.9 88 V205 L61.5 182" stroke-width="6"/>
+    <path d="M61.5 49 V182" stroke-width="4"/>
   </g>
 </svg>

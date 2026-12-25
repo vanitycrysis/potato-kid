@@ -61946,27 +61946,7 @@
               -4.4
             ],
             "rotationDeg": 3
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                216.9,
-                154.4
-              ],
-              "rotationDeg": 77,
-              "scale": 0.46
-            },
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                227.9,
-                155
-              ],
-              "rotationDeg": 38,
-              "scale": 0.46
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "wind_3",
@@ -61977,27 +61957,7 @@
               -4.4
             ],
             "rotationDeg": 3
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                218.1,
-                159.6
-              ],
-              "rotationDeg": 77,
-              "scale": 0.536
-            },
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                232.1,
-                158.4
-              ],
-              "rotationDeg": 38,
-              "scale": 0.536
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "wind_3",
@@ -62008,27 +61968,7 @@
               -4.4
             ],
             "rotationDeg": 3
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                219.3,
-                164.8
-              ],
-              "rotationDeg": 77,
-              "scale": 0.612
-            },
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                236.3,
-                161.8
-              ],
-              "rotationDeg": 38,
-              "scale": 0.612
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "wind_3",
@@ -62039,27 +61979,7 @@
               -4.4
             ],
             "rotationDeg": 3
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                220.5,
-                170
-              ],
-              "rotationDeg": 77,
-              "scale": 0.688
-            },
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                240.5,
-                165.2
-              ],
-              "rotationDeg": 38,
-              "scale": 0.688
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "wind_2",
@@ -62070,29 +61990,7 @@
               -3.5
             ],
             "rotationDeg": 2.4
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                222.1,
-                175.1
-              ],
-              "rotationDeg": 77,
-              "scale": 0.764,
-              "opacity": 0.6
-            },
-            {
-              "asset": "fx_mark_tick",
-              "at": [
-                245.1,
-                168.4
-              ],
-              "rotationDeg": 38,
-              "scale": 0.764,
-              "opacity": 0.6
-            }
-          ]
+          }
         },
         {
           "bodyFrame": "wind_1",
@@ -64605,11 +64503,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                224.4,
-                184.5
+                249.5,
+                169.5
               ],
               "rotationDeg": 16,
-              "scale": 0.48
+              "scale": 0.86
             }
           ]
         },
@@ -64627,11 +64525,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                226.6,
-                174.6
+                250.3,
+                160.4
               ],
               "rotationDeg": 16,
-              "scale": 0.524
+              "scale": 0.877
             }
           ]
         },
@@ -64649,11 +64547,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                228.7,
-                165.1
+                251.2,
+                151.7
               ],
               "rotationDeg": 16,
-              "scale": 0.569
+              "scale": 0.894
             }
           ]
         },
@@ -64671,11 +64569,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                230.9,
-                156
+                252,
+                143.3
               ],
               "rotationDeg": 16,
-              "scale": 0.613
+              "scale": 0.911
             }
           ]
         },
@@ -64693,11 +64591,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                233,
-                147.2
+                252.9,
+                135.3
               ],
               "rotationDeg": 16,
-              "scale": 0.657
+              "scale": 0.929
             }
           ]
         },
@@ -64715,11 +64613,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                235.1,
-                138.8
+                253.8,
+                127.7
               ],
               "rotationDeg": 16,
-              "scale": 0.701
+              "scale": 0.946
             }
           ]
         },
@@ -64737,20 +64635,20 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                237.3,
-                130.7
+                254.6,
+                120.4
               ],
               "rotationDeg": 16,
-              "scale": 0.746
+              "scale": 0.963
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                30.8,
-                183.6
+                11.9,
+                167.6
               ],
               "rotationDeg": -16,
-              "scale": 0.48
+              "scale": 0.86
             }
           ]
         },
@@ -64768,20 +64666,20 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                239.4,
-                123
+                255.5,
+                113.5
               ],
               "rotationDeg": 16,
-              "scale": 0.79
+              "scale": 0.98
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                28.6,
-                173.8
+                11,
+                158.5
               ],
               "rotationDeg": -16,
-              "scale": 0.524
+              "scale": 0.877
             }
           ]
         },
@@ -64799,20 +64697,20 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                241.6,
-                115.7
+                256.3,
+                107
               ],
               "rotationDeg": 16,
-              "scale": 0.834
+              "scale": 0.997
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                26.5,
-                164.2
+                10.1,
+                149.7
               ],
               "rotationDeg": -16,
-              "scale": 0.569
+              "scale": 0.894
             }
           ]
         },
@@ -64830,20 +64728,20 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                243.7,
-                108.8
+                257.2,
+                100.8
               ],
               "rotationDeg": 16,
-              "scale": 0.879
+              "scale": 1.014
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                24.3,
-                155.1
+                9.1,
+                141.4
               ],
               "rotationDeg": -16,
-              "scale": 0.613
+              "scale": 0.911
             }
           ]
         },
@@ -64861,21 +64759,21 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                245.9,
-                102.2
+                258,
+                95
               ],
               "rotationDeg": 16,
-              "scale": 0.923,
+              "scale": 1.031,
               "opacity": 0.857
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                22.2,
-                146.3
+                8.2,
+                133.4
               ],
               "rotationDeg": -16,
-              "scale": 0.657
+              "scale": 0.929
             }
           ]
         },
@@ -64893,21 +64791,21 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                248,
-                96
+                258.9,
+                89.6
               ],
               "rotationDeg": 16,
-              "scale": 0.967,
+              "scale": 1.049,
               "opacity": 0.643
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                20,
-                137.9
+                7.3,
+                125.7
               ],
               "rotationDeg": -16,
-              "scale": 0.701
+              "scale": 0.946
             }
           ]
         },
@@ -64925,21 +64823,21 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                250.1,
-                90.1
+                259.8,
+                84.5
               ],
               "rotationDeg": 16,
-              "scale": 1.011,
+              "scale": 1.066,
               "opacity": 0.429
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                17.9,
-                129.8
+                6.4,
+                118.5
               ],
               "rotationDeg": -16,
-              "scale": 0.746
+              "scale": 0.963
             }
           ]
         },
@@ -64957,21 +64855,21 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                252.3,
-                84.6
+                260.6,
+                79.8
               ],
               "rotationDeg": 16,
-              "scale": 1.056,
+              "scale": 1.083,
               "opacity": 0.214
             },
             {
               "asset": "fx_mark_note",
               "at": [
-                15.8,
-                122.1
+                5.4,
+                111.6
               ],
               "rotationDeg": -16,
-              "scale": 0.79
+              "scale": 0.98
             }
           ]
         },
@@ -64989,11 +64887,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                13.6,
-                114.8
+                4.5,
+                105
               ],
               "rotationDeg": -16,
-              "scale": 0.834
+              "scale": 0.997
             }
           ]
         },
@@ -65011,11 +64909,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                11.5,
-                107.9
+                3.6,
+                98.9
               ],
               "rotationDeg": -16,
-              "scale": 0.879
+              "scale": 1.014
             }
           ]
         },
@@ -65033,11 +64931,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                9.3,
-                101.3
+                2.6,
+                93.1
               ],
               "rotationDeg": -16,
-              "scale": 0.923,
+              "scale": 1.031,
               "opacity": 0.857
             }
           ]
@@ -65056,11 +64954,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                7.2,
-                95.1
+                1.7,
+                87.6
               ],
               "rotationDeg": -16,
-              "scale": 0.967,
+              "scale": 1.049,
               "opacity": 0.643
             }
           ]
@@ -65079,11 +64977,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                5,
-                89.2
+                0.8,
+                82.6
               ],
               "rotationDeg": -16,
-              "scale": 1.011,
+              "scale": 1.066,
               "opacity": 0.429
             }
           ]
@@ -65102,11 +65000,11 @@
             {
               "asset": "fx_mark_note",
               "at": [
-                2.9,
-                83.8
+                -0.1,
+                77.9
               ],
               "rotationDeg": -16,
-              "scale": 1.056,
+              "scale": 1.083,
               "opacity": 0.214
             }
           ]
@@ -65195,102 +65093,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                47,
-                80
-              ],
-              "scale": 0.3
-            }
-          ]
-        },
-        {
-          "bodyFrame": "curl",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                44.8,
+                15,
                 75
               ],
-              "scale": 0.336
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                42.6,
-                70
-              ],
-              "scale": 0.372
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flick",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                40.4,
-                65
-              ],
-              "scale": 0.408
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flick",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                38.2,
-                60
-              ],
-              "scale": 0.444
-            }
-          ]
-        },
-        {
-          "bodyFrame": "drift",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                36,
-                55
-              ],
-              "scale": 0.48
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                33.8,
-                50
-              ],
-              "scale": 0.516
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                47,
-                80
-              ],
-              "scale": 0.3
+              "scale": 0.8
             }
           ]
         },
@@ -65301,40 +65107,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                31.6,
-                45
+                14.5,
+                70.3
               ],
-              "scale": 0.552
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                46.1,
-                76.1
-              ],
-              "scale": 0.321
-            }
-          ]
-        },
-        {
-          "bodyFrame": "curl",
-          "faceState": "asleep",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                29.4,
-                40
-              ],
-              "scale": 0.588
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                45.3,
-                72.1
-              ],
-              "scale": 0.343
+              "scale": 0.811
             }
           ]
         },
@@ -65345,86 +65121,282 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                27.2,
-                35
+                14.1,
+                65.7
               ],
-              "scale": 0.624
-            },
+              "scale": 0.821
+            }
+          ]
+        },
+        {
+          "bodyFrame": "flick",
+          "faceState": "asleep",
+          "marks": [
             {
               "asset": "fx_mark_bubble",
               "at": [
-                44.4,
-                68.2
+                13.6,
+                61
               ],
-              "scale": 0.364
+              "scale": 0.832
+            }
+          ]
+        },
+        {
+          "bodyFrame": "flick",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                13.1,
+                56.3
+              ],
+              "scale": 0.843
             }
           ]
         },
         {
           "bodyFrame": "drift",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                12.7,
+                51.7
+              ],
+              "scale": 0.853
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                12.2,
+                47
+              ],
+              "scale": 0.864
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                15,
+                75
+              ],
+              "scale": 0.66
+            }
+          ]
+        },
+        {
+          "bodyFrame": "curl",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                11.7,
+                42.3
+              ],
+              "scale": 0.875
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                16,
+                71.1
+              ],
+              "scale": 0.671
+            }
+          ]
+        },
+        {
+          "bodyFrame": "curl",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                11.3,
+                37.7
+              ],
+              "scale": 0.885
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                17,
+                67.1
+              ],
+              "scale": 0.681
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "asleep",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                10.8,
+                33
+              ],
+              "scale": 0.896
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                18,
+                63.2
+              ],
+              "scale": 0.692
+            }
+          ]
+        },
+        {
+          "bodyFrame": "drift",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                10.3,
+                28.3
+              ],
+              "scale": 0.907
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                19,
+                59.3
+              ],
+              "scale": 0.703
+            }
+          ]
+        },
+        {
+          "bodyFrame": "drift",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                9.9,
+                23.7
+              ],
+              "scale": 0.917,
+              "opacity": 0.8
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                20,
+                55.3
+              ],
+              "scale": 0.713
+            }
+          ]
+        },
+        {
+          "bodyFrame": "drift",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                9.4,
+                19
+              ],
+              "scale": 0.928,
+              "opacity": 0.6
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                21,
+                51.4
+              ],
+              "scale": 0.724
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                8.9,
+                14.3
+              ],
+              "scale": 0.939,
+              "opacity": 0.4
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                22,
+                47.5
+              ],
+              "scale": 0.735
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                8.5,
+                9.7
+              ],
+              "scale": 0.949,
+              "opacity": 0.2
+            },
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                23,
+                43.5
+              ],
+              "scale": 0.745
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "marks": [
+            {
+              "asset": "fx_mark_bubble",
+              "at": [
+                24,
+                39.6
+              ],
+              "scale": 0.756
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
           "faceState": "inherit",
           "marks": [
             {
               "asset": "fx_mark_bubble",
               "at": [
                 25,
-                30
+                35.7
               ],
-              "scale": 0.66
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                43.5,
-                64.3
-              ],
-              "scale": 0.385
-            }
-          ]
-        },
-        {
-          "bodyFrame": "drift",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                22.8,
-                25
-              ],
-              "scale": 0.696,
-              "opacity": 0.8
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                42.7,
-                60.3
-              ],
-              "scale": 0.407
-            }
-          ]
-        },
-        {
-          "bodyFrame": "drift",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                20.6,
-                20
-              ],
-              "scale": 0.732,
-              "opacity": 0.6
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                41.8,
-                56.4
-              ],
-              "scale": 0.428
+              "scale": 0.767
             }
           ]
         },
@@ -65435,84 +65407,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                18.4,
-                15
+                26,
+                31.7
               ],
-              "scale": 0.768,
-              "opacity": 0.4
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                40.9,
-                52.5
-              ],
-              "scale": 0.449
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                16.2,
-                10
-              ],
-              "scale": 0.804,
-              "opacity": 0.2
-            },
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                40.1,
-                48.5
-              ],
-              "scale": 0.471
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                39.2,
-                44.6
-              ],
-              "scale": 0.492
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                38.3,
-                40.7
-              ],
-              "scale": 0.513
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_bubble",
-              "at": [
-                37.5,
-                36.7
-              ],
-              "scale": 0.535,
+              "scale": 0.777,
               "opacity": 0.8
             }
           ]
@@ -65524,10 +65422,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                36.6,
-                32.8
+                27,
+                27.8
               ],
-              "scale": 0.556,
+              "scale": 0.788,
               "opacity": 0.6
             }
           ]
@@ -65539,10 +65437,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                35.7,
-                28.9
+                28,
+                23.9
               ],
-              "scale": 0.577,
+              "scale": 0.799,
               "opacity": 0.4
             }
           ]
@@ -65554,10 +65452,10 @@
             {
               "asset": "fx_mark_bubble",
               "at": [
-                34.9,
-                24.9
+                29,
+                19.9
               ],
-              "scale": 0.599,
+              "scale": 0.809,
               "opacity": 0.2
             }
           ]
@@ -66005,7 +65903,7 @@
           "rig": {
             "offsetPx": [
               0.2,
-              -0.2
+              0
             ],
             "rotationDeg": -0.1
           }
@@ -66016,7 +65914,7 @@
           "rig": {
             "offsetPx": [
               0.7,
-              -0.7
+              -0.1
             ],
             "rotationDeg": -0.5
           }
@@ -66027,7 +65925,7 @@
           "rig": {
             "offsetPx": [
               1.3,
-              -1.3
+              -0.3
             ],
             "rotationDeg": -0.9
           }
@@ -66038,7 +65936,7 @@
           "rig": {
             "offsetPx": [
               1.5,
-              -1.5
+              -0.3
             ],
             "rotationDeg": -1
           }
@@ -66049,29 +65947,29 @@
           "rig": {
             "offsetPx": [
               1.3,
-              6.6
+              1.7
             ],
             "rotationDeg": -0.9
           }
         },
         {
-          "bodyFrame": "tug",
+          "bodyFrame": "slip",
           "faceState": "blink",
           "rig": {
             "offsetPx": [
               0.9,
-              7.1
+              5.8
             ],
             "rotationDeg": -0.6
           }
         },
         {
-          "bodyFrame": "tug",
+          "bodyFrame": "tuck",
           "faceState": "blink",
           "rig": {
             "offsetPx": [
               0.2,
-              7.8
+              9.6
             ],
             "rotationDeg": -0.1
           }
@@ -66082,7 +65980,7 @@
           "rig": {
             "offsetPx": [
               -0.9,
-              7.1
+              9.9
             ],
             "rotationDeg": 0.6
           }
@@ -66093,7 +65991,7 @@
           "rig": {
             "offsetPx": [
               -2.1,
-              5.9
+              8.6
             ],
             "rotationDeg": 1.4
           }
@@ -66104,7 +66002,7 @@
           "rig": {
             "offsetPx": [
               -3.1,
-              4.8
+              7.5
             ],
             "rotationDeg": 2.1
           }
@@ -66115,7 +66013,7 @@
           "rig": {
             "offsetPx": [
               -3.9,
-              4.1
+              6.8
             ],
             "rotationDeg": 2.6
           }
@@ -66126,7 +66024,7 @@
           "rig": {
             "offsetPx": [
               -4.3,
-              3.6
+              6.3
             ],
             "rotationDeg": 2.9
           }
@@ -66137,7 +66035,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66161,7 +66059,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66185,7 +66083,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66208,7 +66106,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66231,7 +66129,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66254,7 +66152,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66277,7 +66175,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66300,7 +66198,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66323,7 +66221,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66346,7 +66244,7 @@
           "rig": {
             "offsetPx": [
               -4.4,
-              3.5
+              6.2
             ],
             "rotationDeg": 3
           },
@@ -66370,7 +66268,7 @@
           "rig": {
             "offsetPx": [
               -4.1,
-              3.8
+              6.5
             ],
             "rotationDeg": 2.8
           },
@@ -66394,7 +66292,7 @@
           "rig": {
             "offsetPx": [
               -3.1,
-              4.8
+              7.5
             ],
             "rotationDeg": 2.1
           },
@@ -66413,12 +66311,12 @@
           ]
         },
         {
-          "bodyFrame": "slip",
+          "bodyFrame": "tuck",
           "faceState": "asleep",
           "rig": {
             "offsetPx": [
               -1.5,
-              6.5
+              9.2
             ],
             "rotationDeg": 1
           },
@@ -66437,12 +66335,12 @@
           ]
         },
         {
-          "bodyFrame": "slip",
+          "bodyFrame": "tuck",
           "faceState": "blink",
           "rig": {
             "offsetPx": [
               0.2,
-              7.8
+              9.6
             ],
             "rotationDeg": -0.1
           },
@@ -66461,23 +66359,23 @@
           ]
         },
         {
-          "bodyFrame": "slip",
+          "bodyFrame": "tuck",
           "faceState": "blink",
           "rig": {
             "offsetPx": [
               1.2,
-              6.8
+              8.7
             ],
             "rotationDeg": -0.8
           }
         },
         {
-          "bodyFrame": "tug",
+          "bodyFrame": "slip",
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
               1.5,
-              6.5
+              5.7
             ],
             "rotationDeg": -1
           }
@@ -66488,7 +66386,7 @@
           "rig": {
             "offsetPx": [
               1.4,
-              6.6
+              1.7
             ],
             "rotationDeg": -0.9
           }
@@ -66499,7 +66397,7 @@
           "rig": {
             "offsetPx": [
               1.2,
-              -1.2
+              -0.2
             ],
             "rotationDeg": -0.8
           }
@@ -66510,7 +66408,7 @@
           "rig": {
             "offsetPx": [
               0.7,
-              -0.7
+              -0.1
             ],
             "rotationDeg": -0.5
           }
@@ -66521,7 +66419,7 @@
           "rig": {
             "offsetPx": [
               0.3,
-              -0.3
+              -0.1
             ],
             "rotationDeg": -0.2
           }
@@ -66532,7 +66430,7 @@
           "rig": {
             "offsetPx": [
               0.1,
-              -0.1
+              0
             ],
             "rotationDeg": -0.1
           }
@@ -71901,7 +71799,15 @@
           "faceState": "inherit"
         },
         {
-          "bodyFrame": "fold_6",
+          "bodyFrame": "turn_1",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "turn_2",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "turn_3",
           "faceState": "inherit"
         },
         {
@@ -71912,13 +71818,10 @@
           "bodyFrame": "packet",
           "faceState": "inherit",
           "rig": {
-            "rotationDeg": -2
-          }
-        },
-        {
-          "bodyFrame": "packet",
-          "faceState": "inherit",
-          "rig": {
+            "offsetPx": [
+              0.9,
+              -4.6
+            ],
             "rotationDeg": -4
           }
         },
@@ -71926,7 +71829,55 @@
           "bodyFrame": "packet",
           "faceState": "inherit",
           "rig": {
-            "rotationDeg": -2
+            "offsetPx": [
+              -9.3,
+              -0.3
+            ],
+            "rotationDeg": 9
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -38.7,
+              -2.1
+            ],
+            "rotationDeg": 27
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -76.7,
+              -7
+            ],
+            "rotationDeg": 54
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -95,
+              -16
+            ],
+            "rotationDeg": 90
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -95,
+              -14.7
+            ],
+            "rotationDeg": 85
           }
         },
         {
@@ -71934,193 +71885,75 @@
           "faceState": "inherit"
         },
         {
-          "bodyFrame": "fall_1",
-          "faceState": "inherit"
-        },
-        {
-          "bodyFrame": "fall_2",
-          "faceState": "inherit"
-        },
-        {
           "bodyFrame": "fall_3",
           "faceState": "inherit"
         },
         {
-          "bodyFrame": "flat",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                96,
-                201
-              ],
-              "scale": 0.35
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                164,
-                201
-              ],
-              "scale": 0.35
-            }
-          ]
-        },
-        {
           "bodyFrame": "bounce",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                89.1,
-                195.7
-              ],
-              "scale": 0.414
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                170.9,
-                195.7
-              ],
-              "scale": 0.414
-            }
-          ]
+          "faceState": "inherit"
         },
         {
-          "bodyFrame": "bounce",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                82.3,
-                191.6
-              ],
-              "scale": 0.479
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                177.7,
-                191.6
-              ],
-              "scale": 0.479
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flat",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                75.4,
-                188.9
-              ],
-              "scale": 0.543
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                184.6,
-                188.9
-              ],
-              "scale": 0.543
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flat",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                68.6,
-                187.4
-              ],
-              "scale": 0.607
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                191.4,
-                187.4
-              ],
-              "scale": 0.607
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flat",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                61.7,
-                187.3
-              ],
-              "scale": 0.671,
-              "opacity": 0.857
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                198.3,
-                187.3
-              ],
-              "scale": 0.671,
-              "opacity": 0.857
-            }
-          ]
-        },
-        {
-          "bodyFrame": "flat",
-          "faceState": "inherit",
-          "marks": [
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                54.9,
-                188.5
-              ],
-              "scale": 0.736,
-              "opacity": 0.429
-            },
-            {
-              "asset": "fx_mark_dust",
-              "at": [
-                205.1,
-                188.5
-              ],
-              "scale": 0.736,
-              "opacity": 0.429
-            }
-          ]
+          "bodyFrame": "flutter",
+          "faceState": "inherit"
         },
         {
           "bodyFrame": "flat",
           "faceState": "inherit"
         },
         {
-          "bodyFrame": "fall_3",
+          "bodyFrame": "flat",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "flat",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "flat",
           "faceState": "inherit"
         },
         {
           "bodyFrame": "fall_2",
-          "faceState": "inherit"
-        },
-        {
-          "bodyFrame": "fall_1",
           "faceState": "inherit"
         },
         {
           "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -95,
+              -14.7
+            ],
+            "rotationDeg": 85
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -47.8,
+              -3.6
+            ],
+            "rotationDeg": 37
+          }
+        },
+        {
+          "bodyFrame": "packet",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -5,
+              0
+            ]
+          }
+        },
+        {
+          "bodyFrame": "turn_3",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "turn_1",
           "faceState": "inherit"
         },
         {
@@ -72144,19 +71977,7 @@
           "faceState": "inherit"
         },
         {
-          "bodyFrame": "fold_1",
-          "faceState": "inherit"
-        },
-        {
           "bodyFrame": "open",
-          "faceState": "inherit"
-        },
-        {
-          "bodyFrame": "open",
-          "faceState": "inherit"
-        },
-        {
-          "bodyFrame": "stand",
           "faceState": "inherit"
         },
         {

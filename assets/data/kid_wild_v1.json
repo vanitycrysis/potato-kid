@@ -1669,7 +1669,7 @@
             26,
             21,
             232,
-            205
+            210
           ]
         },
         "tuck": {
@@ -1699,7 +1699,7 @@
             26,
             21,
             232,
-            202
+            206
           ]
         }
       },
@@ -2216,9 +2216,9 @@
           "asset": "kid_body_wildpapertown_packet",
           "face": false,
           "boundsPx": [
-            89,
+            60,
             22,
-            176,
+            132,
             212
           ]
         },
@@ -2226,19 +2226,19 @@
           "asset": "kid_body_wildpapertown_fall_1",
           "face": false,
           "boundsPx": [
-            89,
-            49,
-            181,
-            213
+            43,
+            145,
+            235,
+            212
           ]
         },
         "fall_2": {
           "asset": "kid_body_wildpapertown_fall_2",
           "face": false,
           "boundsPx": [
-            91,
-            104,
-            188,
+            40,
+            157,
+            235,
             212
           ]
         },
@@ -2246,9 +2246,9 @@
           "asset": "kid_body_wildpapertown_fall_3",
           "face": false,
           "boundsPx": [
-            91,
-            161,
-            190,
+            38,
+            170,
+            235,
             212
           ]
         },
@@ -2256,9 +2256,9 @@
           "asset": "kid_body_wildpapertown_bounce",
           "face": false,
           "boundsPx": [
-            88,
-            168,
-            175,
+            37,
+            163,
+            235,
             212
           ]
         },
@@ -2266,9 +2266,9 @@
           "asset": "kid_body_wildpapertown_flat",
           "face": false,
           "boundsPx": [
-            88,
-            168,
-            175,
+            37,
+            179,
+            235,
             212
           ]
         },
@@ -2306,7 +2306,7 @@
           "asset": "kid_body_wildpapertown_street",
           "front": "kid_body_wildpapertown_fold_3_front",
           "boundsPx": [
-            59,
+            58,
             21,
             234,
             213
@@ -2316,9 +2316,9 @@
           "asset": "kid_body_wildpapertown_tower",
           "front": "kid_body_wildpapertown_fold_4_front",
           "boundsPx": [
-            59,
+            58,
             21,
-            213,
+            211,
             213
           ]
         },
@@ -2326,7 +2326,7 @@
           "asset": "kid_body_wildpapertown_tower",
           "front": "kid_body_wildpapertown_fold_5_front",
           "boundsPx": [
-            59,
+            58,
             21,
             198,
             213
@@ -2339,7 +2339,50 @@
             58,
             21,
             198,
-            213
+            212
+          ]
+        },
+        "turn_1": {
+          "asset": "kid_body_wildpapertown_left_leaf",
+          "front": "kid_body_wildpapertown_turn_1",
+          "face": false,
+          "boundsPx": [
+            60,
+            22,
+            160,
+            212
+          ]
+        },
+        "turn_2": {
+          "asset": "kid_body_wildpapertown_left_leaf",
+          "front": "kid_body_wildpapertown_turn_2",
+          "face": false,
+          "boundsPx": [
+            60,
+            22,
+            137,
+            212
+          ]
+        },
+        "turn_3": {
+          "asset": "kid_body_wildpapertown_left_leaf",
+          "front": "kid_body_wildpapertown_turn_3",
+          "face": false,
+          "boundsPx": [
+            60,
+            22,
+            132,
+            212
+          ]
+        },
+        "flutter": {
+          "asset": "kid_body_wildpapertown_flutter",
+          "face": false,
+          "boundsPx": [
+            37,
+            171,
+            235,
+            212
           ]
         }
       },
@@ -2352,7 +2395,7 @@
       "lifetimeBoundsPx": [
         19,
         18,
-        234,
+        235,
         213
       ],
       "clips": [

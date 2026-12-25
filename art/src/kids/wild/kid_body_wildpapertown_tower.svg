@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>papertown tower</title>
+  <title>Paper Town Kid - tower</title>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M63 182 V49 L98 74 L130 25 L167 73 L194 55 V181 L129 209Z" fill="#bd655b"/>
-    <path d="M63 182 V65 L98 90 L130 41 L167 89 L194 71 V181 L129 209Z" fill="#fff1d5" stroke-width="6"/>
-    <path d="M63 149 L129 174 L194 147 V181 L129 209 L63 182Z" fill="#96bbc0" stroke="none"/>
-    <path d="M129 174 L194 147 V181 L129 209Z" fill="#809ba9" stroke="none"/>
+    <path d="M63 49 L98 74 L130 25 L167 73 L194 55 V181 L129 209 L63 182" fill="#bd655b" stroke="none"/>
+    <path d="M65 66 L98 90 L130 41 L167 89 L194 71 V181 L129 209 L63 182" fill="#fff1d5" stroke="none"/>
+    <path d="M63 149 L129 174 L194 147 V181 L129 209 L63 182" fill="#96bbc0" stroke="none"/>
+    <path d="M129 174 L194 147 V181 L129 209" fill="#809ba9" stroke="none"/>
+    <path d="M63 49 L98 74 L130 25 L167 73 L194 55"/>
+    <path d="M63 65 L98 90 L130 41 L167 89 L192 72" stroke-width="6"/>
     <path d="M63 182 L129 209 L194 181"/>
-    <path d="M63 182 V151 M129 208 V175 M194 181 V148" stroke-width="4"/>
+    <path d="M63 49 V182 M129 208 V175 M194 55 V181" stroke-width="4"/>
     <path d="M76 155 L101 165 V190 L76 180 Z M155 165 L180 155 V179 L155 190 Z" fill="#efd6a0" stroke-width="4"/>
     <path d="M88 160 V185 M76 167 L101 177 M167 160 V185 M155 177 L180 167" stroke-width="4"/>
     <circle cx="131" cy="77" r="13" fill="#fff1d5" stroke-width="5"/>
     <path d="M131 69 V77 L137 80" stroke-width="4"/>
-    <path d="M98 74 V90 M167 73 V89" stroke-width="5"/>
+    <path d="M98 74 v16 M167 73 v16" stroke-width="5"/>
   </g>
 </svg>

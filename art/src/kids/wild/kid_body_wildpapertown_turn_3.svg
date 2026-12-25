@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - turn 3</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M111 111 V69 L99 67 V109Z" fill="#d3e4e8" stroke-width="4"/>
+    <path d="M129 25 L108 89 L91 81 V203 H129Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M129 25 L108 89 L91 81 V96 L108 104 L129 41Z" fill="#bd655b" stroke-width="5"/>
+    <path d="M94 173 H126 V200 H94Z" fill="#96bbc0" stroke="none"/>
+  </g>
+</svg>

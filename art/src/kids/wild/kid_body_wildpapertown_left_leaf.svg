@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - left leaf</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M63 76 L98 88 L129 25 V209 H63Z" fill="#bd655b" stroke-width="6"/>
+    <path d="M63 92 L98 104 L129 41 V209 H63Z" fill="#fff1d5" stroke-width="5"/>
+    <path d="M63 174 H129 V209 H63Z" fill="#96bbc0" stroke="none"/>
+    <path d="M63 209 H129" stroke-width="6"/>
+    <path d="M77 114 V65 H93 V114Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M63 76 L102 92 V209 H63Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M66 81 L99 95 V106 L66 92" fill="#96bbc0" stroke="none"/>
+  </g>
+</svg>
