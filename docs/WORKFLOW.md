@@ -36,7 +36,7 @@ How the work keeps going for hours without the owner, and without one conversati
 **One art batch**
 
 1. **Roughs first.** Codex sketches two or three static ideas per kid as costume pieces only, and `npm run art:sketches` puts them on the game's real body and face (D-113): numbered in grey for the blind reading, named in colour. Someone who has not seen the names writes down what each one looks like, and only then opens the colour sheet. Build what was named at once; sketch the rest again. (Codex asked for this on 2026-12-24. The first sheet, for batch 7, caught Glassblower as a banjo and Wind as a teacup before anything was animated.) Three or four hard kids make a batch.
-2. Write Codex's prompt to a file, with the template rule (D-113) quoted in it, and start the job in the background, with its output sent to a file under `.review/`.
+2. Write Codex's prompt to a file, with the template rule (D-113) quoted in it and the order to pass it, with `art/review/plain-kid.png`, to any subagent that draws (D-114), and start the job in the background, with its output sent to a file under `.review/`.
 3. When it ends, read the end of the output, commit Codex's files, and start an `art-reviewer` in a review worktree (`npm ci` there first if it has no `node_modules`). One capture run at a time: they share port 4174.
 4. Give `findings.md` to Codex for the next round. Start a new `art-reviewer` on the result. Repeat until every kid is accepted. After three rounds on the same kid, accept it or put it to the owner under "With the owner", and go on.
 5. Make the before and after sheet, look at that one sheet yourself, update the notes, open or update the pull request, and merge when CI is green.
