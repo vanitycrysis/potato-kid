@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Rescue Station Kid - handle</title>
+  <title>Sky Fair Kid - left</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M185 180 V155 Q185 147 201 147 H217 Q230 147 230 157 V187 H218 V158 Q218 153 215 153 H193 V180 Z" fill="#d8b576" stroke-width="5"/>
+    <g transform="translate(97 48.5)"><path d="M-11 -4 L11 -4 L9 7 Q1 13 -9 7 Z" fill="#d79a8c" stroke-width="4.5"/></g>
   </g>
 </svg>

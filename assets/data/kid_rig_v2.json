@@ -7116,7 +7116,7 @@
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7144,7 +7144,7 @@
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7166,13 +7166,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_upper_right",
+          "asset": "kid_sky_fair_front_top",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7194,13 +7194,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_lower_right",
+          "asset": "kid_sky_fair_front_right",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7222,13 +7222,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_lower_left",
+          "asset": "kid_sky_fair_front_bottom",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7250,13 +7250,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_upper_left",
+          "asset": "kid_sky_fair_front_left",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            47
+            44
           ],
           "fitByBody": {
             "round": [
@@ -7283,41 +7283,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_rescue_station_front_handle",
+          "asset": "kid_rescue_station_front_case",
           "status": "final",
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            199,
-            172
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              1,
-              1
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_rescue_station_front_case",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            127,
-            167
+            197,
+            175
           ],
           "fitByBody": {
             "round": [
@@ -7329,8 +7301,8 @@
               0.93
             ],
             "squat": [
-              1.075,
-              0.96
+              0.93,
+              0.93
             ],
             "bean": [
               1,
