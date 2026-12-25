@@ -1,7 +1,7 @@
 import 'pixi.js/events';
 import { Texture, TextureSource } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import { activityEffects, kidMotion, kidRig, kidWild, mapRig, mapWild, type EventEffect, type KidRig } from '../content/artData';
+import { activityEffects, kidMotion, kidRig, kidWild, mapRig, mapWild, wildAssets, type EventEffect, type KidRig } from '../content/artData';
 import { ambientFrom, bodyBox, withMotion } from '../content/artRules';
 import { content } from '../content';
 import type { Activity, Kid } from '../sim/world';
@@ -25,7 +25,7 @@ function textures(): Map<string, Texture> {
     if (name === 'shadow') size.set(rig.effects.shadow.asset, rig.effects.shadow.canvas);
     else for (const f of (e as EventEffect).frames) size.set(f.asset, (e as EventEffect).canvas);
   }
-  for (const t of Object.values(wild.types)) for (const f of Object.values(t.frames)) size.set(f.asset, kidCanvas);
+  for (const t of Object.values(wild.types)) for (const a of wildAssets(t.frames)) size.set(a, kidCanvas);
   for (const fx of Object.values(activityEffects)) size.set(fx.asset, fx.canvas);
   for (const clip of Object.values(rig.clips)) for (const f of clip.frames) for (const m of f.marks ?? []) size.set(m.asset, kidCanvas);
   const out = new Map<string, Texture>();
@@ -91,7 +91,9 @@ describe('the motion sidecar over the rig (withMotion)', () => {
       const type = name.startsWith('habit_') ? name.slice(6) : undefined;
       const parts = new Set(type ? (rig.costumes[type]?.components ?? []).map((c) => c.asset) : []);
       for (const f of clip.frames) {
-        if (f.bodyFrame) expect(rig.bodies.round!.frames[f.bodyFrame], `${name}: ${f.bodyFrame}`).toBeDefined();
+        // A wild kid's habit names its own frames; everything else the shared bodies'.
+        const frames = (type ? wild.types[type]?.frames : undefined) ?? rig.bodies.round!.frames;
+        if (f.bodyFrame) expect(frames[f.bodyFrame], `${name}: ${f.bodyFrame}`).toBeDefined();
         for (const a of Object.keys(f.componentTransforms ?? {})) expect(parts.has(a), `${name}: ${a}`).toBe(true);
       }
     }

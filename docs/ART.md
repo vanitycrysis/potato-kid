@@ -40,7 +40,8 @@ The plain kid, as the game draws it: four bodies across, four faces down. Take a
 - **Four bodies:** round, tall, squat, bean. Each has frames: `stand`, `step_left`, `step_right`, `sit`, `settle`, `held`, `wave_high`, `wave_low` (in the rig), and `farm_left`, `farm_right`, `splash_out` (`kid_activity_v1.json`).
 - **Four faces:** classic, wide, crooked, dreamy, each `open`, `blink`, `asleep`. The wide face's eyes are at x 74 and 182 on the round body: keep front parts well clear of them.
 - **A costume** is a list of components. Each has a drawing, a layer (`back` or `front`), an attachment point (`head_top`, `torso`, `hand_right`, `face_centre`), the pivot on its canvas that sits on that point, and a scale per body (`fitByBody`). Draw on the round body's stand frame: head top (128, 55), torso (128, 166), right hand (199, 172).
-- **Wild kids** (the specials and the rares, `kid_wild_v1.json`) are one drawing of their own with the shared face placed on it. No costume, no body frames.
+- **Wild kids** (the specials and the rares, `kid_wild_v1.json`) are one drawing of their own, `stand`, with the shared face placed on it. No costume.
+  - A habit may show **more body frames** (D-123). They go in the type's `frames` beside `stand`, and a pose names one with `body: 'fold_1'`. A frame has `asset` (drawn under the face), and may have `front` (drawn over the face, on the same canvas: folded paper that covers it) and `face: false` (no face shows). The face itself always sits at the type's anchor at its own size, so a drawn frame can hide it but never distort it. Shared clips keep the stand.
 
 ### Limits that shape a costume
 
@@ -106,7 +107,7 @@ A mark in front of a kid must never cross its face. The torso's attachment point
 
 ### Habits (D-099)
 
-Every kid has one: two or three seconds, a small wind-up, one clear action, a settle. It moves the kid's own costume parts, the body and a few marks; the face only blinks or sleeps. A wild kid's habit is whole-body motion and marks. The sim picks a habit as one of a resting kid's activities.
+Every kid has one: two or three seconds, a small wind-up, one clear action, a settle. It moves the kid's own costume parts, the body and a few marks; the face only blinks or sleeps. A wild kid's habit is whole-body motion and marks, and its own extra body frames where a part has to move or fold. The sim picks a habit as one of a resting kid's activities.
 
 Hand props have little room to move. Turned toward the body they cross the face (the wide face's eye is 17 px from the hand's column); turned away they leave the box. Small turns, lifts and bobs work; a tall prop (the Blacksmith's hammer, the Bouquet) mostly rises and falls. To spin, a part must turn about its own middle (`about: 'centre'`), and its drawing must be the spinning thing alone.
 
