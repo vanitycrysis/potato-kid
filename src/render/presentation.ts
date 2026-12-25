@@ -50,10 +50,15 @@ export class ClipPicker {
   /** What `advance` returned last, reused for the next: read it before advancing again. */
   private readonly pick: ClipPick = { name: '', clip: undefined, time: 0, reverse: false };
 
-  /** `habit`: this kid's own habit clip (D-099), if the rig has one for its type. */
+  /**
+   * `habit`: this kid's own habit clip (D-099), if the rig has one for its type. `wild`: it has
+   * its own body, whose crown is higher over the ground than a seated kid's, so its sleeping
+   * z's need a shorter way up: the shared one takes them over the face of the kid behind it.
+   */
   constructor(
     private readonly rig: KidRig,
     private readonly habit?: string,
+    private readonly wild = false,
   ) {}
 
   /** Plays a one-shot unless something of higher priority (scheduler.priority) is playing. */
@@ -159,7 +164,7 @@ export class ClipPicker {
         const elapsed = a.total - a.left;
         if (elapsed < down) return this.show('sit_down', clips.sit_down, elapsed, false);
         if (a.left < wake) return this.show('wake', clips.wake, wake - a.left, false);
-        return this.show('sleep', clips.sleep, elapsed - down, false);
+        return this.show('sleep', (this.wild ? clips.sleep_wild : undefined) ?? clips.sleep, elapsed - down, false);
       }
     }
   }

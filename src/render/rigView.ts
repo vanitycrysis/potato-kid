@@ -137,7 +137,7 @@ export class KidRigView {
     }
     this.scaled.addChild(this.shadow, this.fxBehind, this.marksBehind, this.rigC, this.marksAbove, this.fxAbove);
     this.root.addChild(this.scaled);
-    this.picker = new ClipPicker(rig, rig.habits?.[kid.type]);
+    this.picker = new ClipPicker(rig, rig.habits?.[kid.type], !!this.wildType);
     this.effects = new EffectTracks(rig);
     this.blinkIn = this.blinkDelay();
   }
