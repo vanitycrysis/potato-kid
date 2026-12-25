@@ -1,9 +1,13 @@
 {
   "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
-  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie"],
-  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key"],
+  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "sprout", "forge", "crystal", "blizzard", "cocoa"],
+  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "yo_yo"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
+    "cocoa": [["kid_cocoa_front_handle", "kid_cocoa_front_mug"], ["kid_cocoa_front_mug", "kid_cocoa_front_left"], ["kid_cocoa_front_mug", "kid_cocoa_front_right"]],
+    "blizzard": [["kid_blizzard_back_tail", "kid_blizzard_front_scarf"]],
+    "crystal": [["kid_crystal_front_cord_left", "kid_crystal_front_gem"], ["kid_crystal_front_cord_right", "kid_crystal_front_gem"]],
+    "sprout": [["kid_sprout_front_leaf_left", "kid_sprout_front_leaf_right"]],
     "weather_vane": [["kid_weather_vane_front_mount", "kid_weather_vane_front_arrow"]],
     "balloon": [["kid_balloon_front_ribbon", "kid_balloon_front_balloon"]],
     "greenhouse": [["kid_greenhouse_front_roof", "kid_greenhouse_front_bed"], ["kid_greenhouse_back_glass", "kid_greenhouse_front_roof"], ["kid_greenhouse_back_glass", "kid_greenhouse_front_bed"], ["kid_greenhouse_front_plant", "kid_greenhouse_front_bed"]],

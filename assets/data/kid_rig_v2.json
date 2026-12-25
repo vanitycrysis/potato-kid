@@ -3393,7 +3393,7 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sprout_front_leaves",
+          "asset": "kid_sprout_front_leaf_left",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
@@ -3408,11 +3408,11 @@
             ],
             "tall": [
               0.92,
-              0.84
+              0.81
             ],
             "squat": [
-              1.08,
-              0.94
+              1,
+              0.97
             ],
             "bean": [
               1,
@@ -3421,13 +3421,13 @@
           }
         },
         {
-          "asset": "kid_sprout_front_bib",
+          "asset": "kid_sprout_front_leaf_right",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
@@ -3435,12 +3435,12 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.92,
+              0.81
             ],
             "squat": [
-              1.08,
-              0.9
+              1,
+              0.97
             ],
             "bean": [
               1,
@@ -4054,6 +4054,62 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_blizzard_back_tail",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.89,
+              1
+            ],
+            "squat": [
+              1.084,
+              1
+            ],
+            "bean": [
+              0.97,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_blizzard_front_scarf",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.756,
+              0.95
+            ],
+            "squat": [
+              1.126,
+              0.78
+            ],
+            "bean": [
+              0.969,
+              0.92
+            ]
+          }
+        },
+        {
           "asset": "kid_blizzard_front_snowflake",
           "status": "final",
           "layer": "front",
@@ -4068,43 +4124,15 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0.88,
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1.09,
+              1.11
             ],
             "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_blizzard_front_muffler",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
+              1.09,
               1
             ]
           }
@@ -4187,19 +4215,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.95
             ],
             "tall": [
-              0.92,
-              0.84
+              0.93,
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1,
+              0.96
             ],
             "bean": [
-              1,
-              1
+              0.95,
+              0.94
             ]
           }
         },
@@ -4218,16 +4246,16 @@
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.8,
+              1
             ],
             "squat": [
               1.08,
-              0.9
+              0.81
             ],
             "bean": [
-              1,
-              1
+              0.86,
+              0.94
             ]
           }
         }
@@ -4448,58 +4476,114 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_cocoa_front_mug",
+          "asset": "kid_cocoa_front_handle",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            166
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
-              1,
+              0.93,
               1
             ],
             "tall": [
-              0.86,
-              0.93
+              0.72,
+              0.96
             ],
             "squat": [
-              1.08,
+              1.09,
               0.9
             ],
             "bean": [
-              1,
+              0.95,
               1
             ]
           }
         },
         {
-          "asset": "kid_cocoa_front_marshmallow",
+          "asset": "kid_cocoa_front_mug",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "torso",
           "sourcePivot": [
-            128,
-            55
+            127,
+            167
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.98
             ],
             "tall": [
-              0.92,
-              0.84
+              0.79,
+              0.92
             ],
             "squat": [
               1.08,
-              0.94
+              0.79
             ],
             "bean": [
+              0.9,
+              0.84
+            ]
+          }
+        },
+        {
+          "asset": "kid_cocoa_front_left",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            127,
+            167
+          ],
+          "fitByBody": {
+            "round": [
               1,
-              1
+              0.98
+            ],
+            "tall": [
+              0.79,
+              0.92
+            ],
+            "squat": [
+              1.08,
+              0.79
+            ],
+            "bean": [
+              0.9,
+              0.84
+            ]
+          }
+        },
+        {
+          "asset": "kid_cocoa_front_right",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            127,
+            167
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.98
+            ],
+            "tall": [
+              0.79,
+              0.92
+            ],
+            "squat": [
+              1.08,
+              0.79
+            ],
+            "bean": [
+              0.9,
+              0.84
             ]
           }
         }
@@ -4725,13 +4809,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_crystal_front_cluster",
+          "asset": "kid_crystal_front_cord_left",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "torso",
           "sourcePivot": [
             128,
-            55
+            166
           ],
           "fitByBody": {
             "round": [
@@ -4739,16 +4823,72 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0.75,
+              1
             ],
             "squat": [
-              1.08,
-              0.94
+              1.13,
+              1
             ],
             "bean": [
+              0.9,
+              0.79
+            ]
+          }
+        },
+        {
+          "asset": "kid_crystal_front_cord_right",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
               1,
               1
+            ],
+            "tall": [
+              0.76,
+              1
+            ],
+            "squat": [
+              1.19,
+              1
+            ],
+            "bean": [
+              1.02,
+              0.91
+            ]
+          }
+        },
+        {
+          "asset": "kid_crystal_front_gem",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            176
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.8
+            ],
+            "tall": [
+              0.78,
+              0.82
+            ],
+            "squat": [
+              1,
+              0.62
+            ],
+            "bean": [
+              0.95,
+              0.72
             ]
           }
         }

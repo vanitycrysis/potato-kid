@@ -462,3 +462,7 @@ After Claude's art review of batch 6 (PR #137), ChatGPT/Codex redrew Teapot's sp
 ## ART-AUDIT batch 8 (2026-12-24)
 
 ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Box, Paper Fan, Puppet Theatre, Rainbow, Rubber Duck, Toy Train and Wind-up Key from the eight sketches Claude selected. All use the game's shared faces and existing effect marks. The descriptions for Fossil, Music Box, Puppet Theatre, Rubber Duck and Toy Train now match the drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.
+
+## ART-AUDIT batch 9 (2026-12-24)
+
+ChatGPT/Codex drew the costumes for Blizzard, Cocoa, Crystal, Forge and Sprout and the wild body for Yo-Yo from the original sketches Claude selected. The five costumes use the existing potato bodies. All six use the shared faces. ChatGPT/Codex authored six habits and revised the descriptions for Blizzard, Cocoa and Crystal. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
