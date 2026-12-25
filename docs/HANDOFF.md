@@ -18,6 +18,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #139 LONG-RUNS | How long sessions work (D-111) | merged |
 | #140 DEX-MILESTONES | Milestones at 75, 87 and all 99 kids; a save already past one is paid it on loading | merged |
 | #141 LINE-BOIL | The kids' outlines gently redraw themselves, with the motion study's numbers (D-112) | merged |
+| ART-AUDIT touch-up | Teapot's spout is green and starts behind the body, so it no longer reads as an arm. Lifeguard's touch-up failed its review and is dropped | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
