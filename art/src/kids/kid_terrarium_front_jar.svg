@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Terrarium Kid - wide mouth jar and cork</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M60 50 V62 C60 73 21 65 21 99 V202 Q21 229 48 229 H208 Q235 229 235 202 V99 C235 65 196 73 196 62 V50 Z"/>
-    <path fill="#d19871" d="M70 46 L66 21 Q66 17 74 17 H182 Q190 17 190 21 L186 46 Z"/>
-    <path stroke-width="4" d="M89 28 h3 M154 31 h2 M168 26 h1"/>
-    <rect fill="#96bbc0" x="50" y="40" width="156" height="29" rx="7"/>
-    <path stroke="#fff1d5" stroke-width="8" d="M34 105 V102 Q34 91 44 88"/>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M101 18 H154 L151 35 H104Z" fill="#d19871" stroke-width="6"/>
+    <path d="M104 32 H151 V39 Q169 42 168 54 V64 Q168 77 155 77 H100 Q87 77 87 65 V53 Q87 42 104 39Z" fill="#d3e4e8"/>
+    <path d="M92 69 Q108 63 125 68 Q143 63 164 68 Q163 74 156 74 H100 Q92 74 92 69Z" fill="#a5b58a" stroke="none"/>
+    <path d="M101 33 H154" fill="none" stroke-width="6"/>
+    <path d="M96 55 L100 49" fill="none" stroke="#fff1d5" stroke-width="5"/>
   </g>
 </svg>

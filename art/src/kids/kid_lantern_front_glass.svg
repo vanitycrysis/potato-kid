@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Lantern Kid - light to the edge of the broad glass</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6, second pass.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path stroke="none" fill="#fff1d5" fill-rule="evenodd" d="M34 115 Q34 79 80 79 H176 Q222 79 222 115 V164 Q222 195 181 216 H74 Q34 195 34 164Z M59 114 H71 V106 H77 V98 H117 L148 106 H185 V114 H197 V151 L190 161 H183 L152 179 H107 L89 161 H59Z"/>
-    <path fill="#809ba9" d="M62 217 C26 208 20 203 20 167 V118 Q22 67 84 60 L80 78 Q41 85 41 118 V145 Q41 187 77 206 Z M194 217 C230 208 236 203 236 167 V118 Q234 67 172 60 L176 78 Q215 85 215 118 V145 Q215 187 179 206 Z"/>
-  </g>
-</svg>

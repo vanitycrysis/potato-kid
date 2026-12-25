@@ -31,6 +31,8 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | ART-AUDIT | Batch 10: Storybook, Cushion, Spool, Pocket Watch, Ring Planet and Paper Town, one faulty detail corrected each (69 done). `art/review/redraws/batch-10.png` | merged |
 | ART-AUDIT | Batch 9: Blizzard, Cocoa, Crystal, Forge, Sprout, Yo-Yo, Builder and Steam. The list is finished (77 done). `art/review/redraws/batch-9.png` | merged |
 | SLEEP-Z | The sleeping "z" marks rise from behind the kid, and under any kid standing close behind it | merged |
+| TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
+| EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -38,9 +40,8 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **TEMPLATE-REDRAW, first half**, on `chatgpt/redraw-11` (worktree `../potato-kid-work2`, prompt `.review/kit/batch-11-build-prompt.md`): Astra builds Greenhouse 18, Lantern 10, Lifeguard 14, Snowglobe 02, Terrarium 09 and Water 06, and sketches Picnic, Soup and Teapot a third time (`.review/sketches11b/`). **The owner approves no more designs** (D-119): Claude picks.
-2. **TEMPLATE-REDRAW, second half**, is sketched (`.review/sketches12/`, copied to `../potato-kid-claude/.review/`; prompt `.review/kit/sketches-12-prompt.md`) and with an `art-reviewer` for the blind reading. Then Claude picks and Astra builds, on a new `chatgpt/redraw-12`.
-3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+1. **TEMPLATE-REDRAW, second half**, on `chatgpt/redraw-12` (worktree `../potato-kid-sketches`): nine kids built, seven accepted in round 1; Rescue Station and Sky Fair are being corrected (prompt `.review/kit/batch-12-fix-r1-prompt.md`). Then a second review, its pull request, and a new test build for the owner. **The owner approves no more designs** (D-119): Claude picks.
+2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 

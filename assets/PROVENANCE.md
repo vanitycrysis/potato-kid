@@ -485,6 +485,14 @@ ChatGPT/Codex drew the costumes for Blizzard, Cocoa, Crystal, Forge and Sprout a
 
 ChatGPT/Codex drew Builder and Steam from the two additional batch 9 sketches selected by Claude. Both costumes use original SVG and the existing potato bodies and faces. ChatGPT/Codex authored the brick stacking and rising steam habits and revised Steam's description. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
 
+## TEMPLATE-REDRAW batch 11 (2026-12-24)
+
+ChatGPT/Codex drew the costumes and authored the habits for Greenhouse, Lantern, Lifeguard, Snowglobe, Terrarium and Water from the six original sketches Claude selected. They use the shared potato bodies, faces and effect marks. The descriptions for Snowglobe, Terrarium and Water now match their drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.
+
+ChatGPT/Codex adapted two more selected sketches for Teapot and Picnic, animated the pour and the swing of the basket, and updated Teapot’s description. The same scripts exported their art and motion.
+
+ChatGPT/Codex adapted the selected Soup sketch, animated the ladle stirring, updated Soup’s description, removed the spark from Lantern’s swing and reduced Lifeguard’s gaze shift.
+
 ## TEMPLATE-REDRAW batch 12 (2026-12-24)
 
 ChatGPT/Codex drew the costumes for Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market from the original sketches selected by Claude. All nine use the existing potato bodies and faces. Sky Fair carries the Ferris wheel from sketch 31 by its wooden stand. Its four gondolas stay upright as the rim turns. ChatGPT/Codex authored all nine habits, including the paddle wheel and turning mill sails. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.

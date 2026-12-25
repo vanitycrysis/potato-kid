@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Lantern Kid - loop, vent hood and oil tank</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6, second pass.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M100 55 C88 4 168 4 156 55"/>
-    <path fill="#bd655b" d="M42 88 Q60 63 95 56 L96 46 H160 L161 56 Q196 63 214 88 Z"/>
-    <path fill="#bd655b" d="M42 230 Q46 207 72 207 H184 Q210 207 214 230 Z"/>
-  </g>
-</svg>

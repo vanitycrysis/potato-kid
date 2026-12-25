@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>kid water front hood</title>
-  <desc>Original Potato Kid vector art by ChatGPT. Status: final. Revision: redraw-3.3.</desc>
-  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M28 138 V122 C28 65 101 61 128 25 C155 61 228 68 228 122 V138 L203 138 V125 C203 104 184 85 166 81 Q149 76 129 76 C90 76 53 98 53 121 V138Z" fill="#96bbc0" stroke="none"/>
-    <path d="M28 138 V122 C28 65 101 61 128 25 C155 61 228 68 228 122 V138 M203 138 V125 C203 104 184 85 166 81 Q149 76 129 76 C90 76 53 98 53 121 V138" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-    <path d="M49 94 Q57 81 71 74" fill="none" stroke-width="8" stroke="#d3e4e8"/>
-  </g>
-</svg>
