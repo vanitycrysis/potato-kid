@@ -405,6 +405,8 @@ export class Game {
   private readonly recipes: Map<string, KidId>;
   private readonly spawnTable: { id: KidId; weight: number }[];
   private readonly tiers: Map<KidId, number>;
+  private readonly specials: ReadonlySet<KidId>;
+  private readonly rares: ReadonlySet<KidId>;
   private readonly looks: LookTable;
   private readonly spawnAt: { x: number; y: number };
   private readonly ambient: Ambient | undefined;
@@ -430,6 +432,8 @@ export class Game {
     this.recipes = new Map(content.recipes.map((r) => [pairKey(r.a, r.b), r.result]));
     this.spawnTable = Object.entries(content.balance.spawnWeights).map(([id, weight]) => ({ id, weight }));
     this.tiers = new Map(content.kids.map((k) => [k.id, k.tier]));
+    this.specials = new Set(content.kids.filter((k) => k.special).map((k) => k.id));
+    this.rares = new Set(content.kids.filter((k) => k.rare).map((k) => k.id));
     this.spawnAt = options.spawnAt;
     this.ambient = options.ambient;
     this.fieldBays = options.fieldBays ?? [];
@@ -1599,12 +1603,12 @@ export class Game {
   /** Seconds a seed takes to grow. */
   /** A planting-only special type (D-063). */
   isSpecial(type: KidId): boolean {
-    return !!this.content.kids.find((k) => k.id === type)?.special;
+    return this.specials.has(type);
   }
 
   /** One of the planting-only rare types (D-072). */
   isRare(type: KidId): boolean {
-    return !!this.content.kids.find((k) => k.id === type)?.rare;
+    return this.rares.has(type);
   }
 
   get growSeconds(): number {

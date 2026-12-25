@@ -32,8 +32,8 @@ export function gaps(a: Rect, b: Rect): { dx: number; dy: number } {
 }
 
 export function intersects(a: Rect, b: Rect): boolean {
-  const { dx, dy } = gaps(a, b);
-  return dx < -EPS && dy < -EPS;
+  // `gaps` written out: this runs for every pair of kids, every step and every frame.
+  return Math.max(a.minX - b.maxX, b.minX - a.maxX) < -EPS && Math.max(a.minY - b.maxY, b.minY - a.maxY) < -EPS;
 }
 
 /**
@@ -51,7 +51,10 @@ export function hitsObstacle(r: Rect, o: Obstacle): boolean {
   // Nearest point of the kid rect to the circle centre.
   const nx = Math.min(r.maxX, Math.max(r.minX, o.circle.x));
   const ny = Math.min(r.maxY, Math.max(r.minY, o.circle.y));
-  return Math.hypot(nx - o.circle.x, ny - o.circle.y) < o.circle.r - EPS;
+  const dx = nx - o.circle.x;
+  const dy = ny - o.circle.y;
+  // Not Math.hypot, which allocates on every call.
+  return Math.sqrt(dx * dx + dy * dy) < o.circle.r - EPS;
 }
 
 /** True if a box at (x, y) is inside the world and touches no grounded kid (except `ignore`) or scenery. */
@@ -223,55 +226,106 @@ function clampKid(b: Bounds, k: Kid): void {
   k.y = Math.min(ib.maxY, Math.max(ib.minY, k.y));
 }
 
+export interface Point {
+  x: number;
+  y: number;
+}
+
+/** Sets `id`'s point in `map`, reusing the point it has. The map owns its points: never keep one. */
+export function setPoint(map: Map<number, Point>, id: number, x: number, y: number): void {
+  const p = map.get(id);
+  if (!p) {
+    map.set(id, { x, y });
+    return;
+  }
+  p.x = x;
+  p.y = y;
+}
+
 /**
  * Render-time separation (D-043): positions to draw this frame. Interpolating two kids
  * independently can briefly overlap their boxes when collision changed the separating
  * axis (Codex review, PR #14). Any interpolated kid that would overlap another drawn kid
  * is drawn at its sim position instead; sim positions never overlap each other, so this
- * always settles. `fixed` kids (pending drops) keep their given position.
+ * always settles.
+ *
+ * It runs every frame, so it keeps its working memory (FRAME-ALLOC): a frame allocates only
+ * for a kid it hasn't drawn before.
  */
-export function resolveDrawn(
-  kids: Kid[],
-  interpolated: Map<number, { x: number; y: number }>,
-  fixed: Map<number, { x: number; y: number }>,
-  obstacles: Obstacle[] = [],
-): Map<number, { x: number; y: number }> {
-  const out = new Map<number, { x: number; y: number }>();
-  const snapped = new Set<number>();
-  // A just-released kid is still `held` in the sim until its drop is applied, but it has a
-  // fixed pending position and must be drawn there (Codex review, PR #14: no snap-back).
-  const grounded = kids.filter((k) => !k.held || fixed.has(k.id));
-  for (const k of grounded) out.set(k.id, fixed.get(k.id) ?? interpolated.get(k.id) ?? { x: k.x, y: k.y });
-  // Interpolating between two legal positions can cut through a scenery reserve
-  // (Codex review, PR #14): such a kid is drawn at its (legal) sim position.
-  for (const k of grounded) {
-    if (fixed.has(k.id)) continue;
-    const p = out.get(k.id)!;
-    const r = rectAt(k.box, p.x, p.y);
-    if (obstacles.some((o) => hitsObstacle(r, o))) {
-      out.set(k.id, { x: k.x, y: k.y });
-      snapped.add(k.id);
+export class DrawnPositions {
+  /** Where each kid is drawn, by id. The points change in place: copy one to keep it. */
+  readonly at = new Map<number, Point>();
+  private readonly grounded: Kid[] = [];
+  private readonly rects: Rect[] = [];
+  /** Kids that stay where they are: `fixed`, or already back at their sim position. */
+  private readonly settled: boolean[] = [];
+
+  /**
+   * Each kid `alpha` of the way from `prev` (where it was a step ago; none: where it is now) to
+   * its sim position. `fixed` kids (pending drops) keep their given position. A held kid has none.
+   */
+  resolve(kids: readonly Kid[], prev: ReadonlyMap<number, Point>, alpha: number, fixed: ReadonlyMap<number, Point>, obstacles: readonly Obstacle[] = []): ReadonlyMap<number, Point> {
+    const { at, grounded, rects, settled } = this;
+    let n = 0;
+    for (const k of kids) {
+      const given = fixed.get(k.id);
+      // A just-released kid is still `held` in the sim until its drop is applied, but it has a
+      // fixed pending position and must be drawn there (Codex review, PR #14: no snap-back).
+      if (k.held && !given) continue;
+      const from = prev.get(k.id) ?? k;
+      grounded[n] = k;
+      rects[n] ??= { minX: 0, minY: 0, maxX: 0, maxY: 0 };
+      settled[n] = !!given;
+      if (given) this.place(n, given.x, given.y);
+      else this.place(n, from.x + (k.x - from.x) * alpha, from.y + (k.y - from.y) * alpha);
+      n++;
     }
-  }
-  for (let pass = 0; pass <= grounded.length; pass++) {
-    let changed = false;
-    for (let i = 0; i < grounded.length; i++) {
-      for (let j = i + 1; j < grounded.length; j++) {
-        const a = grounded[i]!;
-        const b = grounded[j]!;
-        const pa = out.get(a.id)!;
-        const pb = out.get(b.id)!;
-        if (!intersects(rectAt(a.box, pa.x, pa.y), rectAt(b.box, pb.x, pb.y))) continue;
-        for (const k of [a, b]) {
-          if (fixed.has(k.id) || snapped.has(k.id)) continue;
-          out.set(k.id, { x: k.x, y: k.y });
-          snapped.add(k.id);
+    grounded.length = n;
+    if (at.size > n) this.forgetOthers();
+    // Interpolating between two legal positions can cut through a scenery reserve
+    // (Codex review, PR #14): such a kid is drawn at its (legal) sim position.
+    for (let i = 0; i < n; i++) {
+      if (settled[i]) continue;
+      for (const o of obstacles) {
+        if (!hitsObstacle(rects[i]!, o)) continue;
+        this.snap(i);
+        break;
+      }
+    }
+    for (let pass = 0; pass <= n; pass++) {
+      let changed = false;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          if (settled[i] && settled[j]) continue;
+          if (!intersects(rects[i]!, rects[j]!)) continue;
+          if (!settled[i]) this.snap(i);
+          if (!settled[j]) this.snap(j);
           changed = true;
         }
       }
+      if (!changed) break;
     }
-    if (!changed) break;
+    return at;
   }
-  return out;
-}
 
+  private place(i: number, x: number, y: number): void {
+    const k = this.grounded[i]!;
+    setPoint(this.at, k.id, x, y);
+    const r = this.rects[i]!;
+    r.minX = x + k.box.left;
+    r.minY = y + k.box.top;
+    r.maxX = x + k.box.right;
+    r.maxY = y + k.box.bottom;
+  }
+
+  private snap(i: number): void {
+    const k = this.grounded[i]!;
+    this.place(i, k.x, k.y);
+    this.settled[i] = true;
+  }
+
+  /** Drops kids that are gone, or held now. */
+  private forgetOthers(): void {
+    for (const id of this.at.keys()) if (!this.grounded.some((k) => k.id === id)) this.at.delete(id);
+  }
+}
