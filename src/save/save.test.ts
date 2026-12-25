@@ -695,6 +695,120 @@ describe('what the player has yet to see (schema 11, D-087, GUI_MVP §27.5)', ()
   });
 });
 
+describe('schema 15: Accordion Kid leaves the game (D-123)', () => {
+  const look = { body: 'round', face: 'wide', scale: 1.1 };
+  const others = content.kids.filter((k) => k.special).map((k) => k.id);
+  /** A game as schema 14 knew it, with Accordion Kids everywhere one can be. */
+  const before = (seed = 1) => {
+    const g = newGame();
+    const s = g.persisted() as PersistedState & { world: { kids: Record<string, unknown>[] } };
+    s.spawnRngState = seed;
+    const id = s.world.nextKidId;
+    s.world.nextKidId = id + 10;
+    const box = structuredClone(s.world.kids[0]!.box);
+    const onMap = { x: 600, y: 600, heading: 1, grace: 0, held: false, box, look, type: 'accordion' };
+    s.world.kids.push(
+      { ...onMap, id, name: 'Squeezy', happy: { left: 60, favourite: true }, activity: { kind: 'habit', left: 2 } } as never,
+      { ...onMap, id: id + 1, x: 1400, activity: { kind: 'sit', left: 5, total: 9 } } as never,
+    );
+    const kept = { look, type: 'accordion' };
+    const plain = { look, type: 'plain' };
+    s.plots = [
+      { seed: { planted: [{ ...kept, id: id + 2, name: 'Wheezy', happy: true, happiness: { left: 30, favourite: false } }], sprout: null, grown: 0 } },
+      { seed: { planted: [3, 4, 5].map((n) => ({ ...plain, id: id + n })), sprout: { type: 'accordion' }, grown: 7 } },
+    ];
+    s.fields = [{ food: 'corn', progress: 0.5, workers: [{ ...kept, id: id + 6, name: 'Reedy' }, { ...plain, id: id + 7 }] }];
+    s.discoveredKids = ['plain', 'accordion', 'fire'];
+    s.milestonesPaid = 13;
+    s.potatokens = 7;
+    const arrival = { source: 'plot' as const, type: 'accordion', look, isNew: true, potatokens: 2, line: 1 };
+    s.presentation.arrivals = [{ ...arrival, kidId: id + 1 }, arrival] as never;
+    return { s: s as PersistedState, id };
+  };
+  const load = async (state: PersistedState) => {
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(14, 4, 1, state));
+    return (await new SaveManager(storage, content).load()).state!;
+  };
+
+  it('every Accordion Kid becomes another special and stays the same kid otherwise', async () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const { s: old, id } = before(seed);
+      const now = await load(old);
+      expect(now, `seed ${seed}`).not.toBeNull();
+      expect(JSON.stringify(now)).not.toContain('accordion');
+      const [a, b] = now.world.kids.slice(-2);
+      expect(others).toContain(a!.type);
+      expect(others).toContain(b!.type);
+      const was = old.world.kids.slice(-2);
+      // The habit it was in belonged to its old type: it walks on. Nothing else changes.
+      expect(a).toEqual({ ...was[0], type: a!.type, activity: { kind: 'walk' } });
+      expect(b).toEqual({ ...was[1], type: b!.type });
+      const planted = now.plots[0]!.seed!.planted[0]!;
+      expect(planted).toEqual({ ...old.plots[0]!.seed!.planted[0], type: planted.type });
+      expect(others).toContain(planted.type);
+      const sprout = now.plots[1]!.seed!.sprout!.type;
+      expect(others).toContain(sprout);
+      expect(now.plots[1]!.seed!.grown).toBe(7);
+      const farmer = now.fields[0]!.workers[0]!;
+      expect(farmer).toEqual({ ...old.fields[0]!.workers[0], type: farmer.type });
+      expect(content.personality[farmer.type]!.hatedFood).not.toBe('corn');
+      // The Dex: Accordion out, the kids that took its place in; a sprout stays a surprise.
+      const owned = new Set([a!.type, b!.type, planted.type, farmer.type]);
+      expect(new Set(now.discoveredKids)).toEqual(new Set(['plain', 'fire', ...owned]));
+      expect(now.discoveredKids).toHaveLength(2 + owned.size);
+      // The popup still to come shows the kid it became.
+      const [first, second] = now.presentation.arrivals;
+      expect(first).toMatchObject({ kidId: id + 1, type: b!.type, isNew: true, potatokens: 2 });
+      expect(owned).toContain(second!.type);
+      expect(now).toMatchObject({ milestonesPaid: 13, potatokens: 7, spawnRngState: seed, materials: old.materials });
+    }
+  });
+
+  it('gives the same save the same kids, and different saves different ones', async () => {
+    const types = async (seed: number) => (await load(before(seed).s)).world.kids.at(-2)!.type;
+    expect(await types(5)).toBe(await types(5));
+    expect(new Set(await Promise.all(Array.from({ length: 60 }, (_, i) => types(i * 7919)))).size).toBeGreaterThan(10);
+  });
+
+  it('a popup for a kind already in the Dex is not new', async () => {
+    const { s } = before();
+    s.discoveredKids = ['accordion', 'plain', ...others];
+    const now = await load(s);
+    expect(now.presentation.arrivals.map((a) => a.isNew)).toEqual([false, false]);
+    expect(now.discoveredKids).toEqual(['plain', ...others]);
+  });
+
+  it('a full old Dex is a full new one, and its last milestone is not paid twice', async () => {
+    const { s } = before();
+    s.discoveredKids = [...content.kids.map((k) => k.id), 'accordion'];
+    s.milestonesPaid = content.balance.economy.dexMilestones.length;
+    const now = await load(s);
+    expect(now.discoveredKids).toHaveLength(content.kids.length);
+    const g = new Game(content, options, 1, now);
+    expect(g.step([]).some((e) => e.type === 'earned')).toBe(false);
+  });
+
+  it('a Dex that lacked only another kid keeps its place; one that lacked only Accordion is complete', async () => {
+    const all = content.kids.map((k) => k.id);
+    const last = content.balance.economy.dexMilestones.at(-1)!;
+    const paid = content.balance.economy.dexMilestones.length - 1;
+    // Nobody owns one: nothing takes its place.
+    const plain = { ...newGame().persisted(), milestonesPaid: paid, potatokens: 0 };
+    const short = await load({ ...plain, discoveredKids: ['accordion', ...all.slice(1)] });
+    expect(short.discoveredKids).toEqual(all.slice(1));
+    expect(new Game(content, options, 1, short).step([]).some((e) => e.type === 'earned')).toBe(false);
+    const done = await load({ ...plain, discoveredKids: all });
+    expect(new Game(content, options, 1, done).step([])).toContainEqual({ type: 'earned', potatokens: last.potatokens, reason: 'milestone' });
+  });
+
+  it('is gone from the content: never sprouted, not in the Dex, 98 kids to find', () => {
+    expect(content.kids.some((k) => k.id === 'accordion')).toBe(false);
+    expect(content.kids).toHaveLength(98);
+    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(98);
+  });
+});
+
 describe('the introduction and lessons (schema 12, D-086, GUI_MVP §27.3)', () => {
   const fresh = () => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 2000, maxY: 2000 }, spawnAt: { x: 1000, y: 300 } }, 1).persisted();
 

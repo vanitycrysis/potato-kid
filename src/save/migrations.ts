@@ -1,4 +1,5 @@
 import type { Content } from '../content/types';
+import { createRng } from '../sim/rng';
 import type { Migration } from './manager';
 
 /** Mini's size when schema 4 shipped (D-062); the balance no longer has it (D-072). */
@@ -9,6 +10,9 @@ const V3_GARDEN_SHIFT = { x: 1080, y: 2880 };
 
 /** Where the Garden moved from map v3 to v4 (D-076): (2160, 3500) to (1536, 2348). */
 const V4_GARDEN_SHIFT = { x: -624, y: -1152 };
+
+/** The special taken out of the game in schema 15 (D-123). */
+const RETIRED = 'accordion';
 
 /**
  * `migrations(content)[n]` upgrades a schema-n state to n+1 (plan §4). A shipped step is
@@ -108,5 +112,52 @@ export function migrations(content: Content): Record<number, Migration> {
     // Schema 14 (D-099): a kid may be in the middle of its habit. Nothing changes in an older
     // save; the bump keeps a habit away from a build that can't read it.
     13: (state) => state,
+    // Schema 15 (D-123): Accordion Kid leaves the game. Every one a player has becomes another
+    // special, picked at random, and stays the same kid otherwise: id, name, look, happiness and
+    // place, on the map, in a plot or in a field. A seed that was to sprout one sprouts another.
+    // The Dex forgets it and knows the kids that took its place; milestones paid stay paid.
+    14: (state) => retireAccordion(state, content),
   };
+}
+
+function retireAccordion(state: unknown, content: Content): unknown {
+  type Typed = { id?: number; type: string };
+  const s = structuredClone(state) as {
+    spawnRngState?: number;
+    discoveredKids?: string[];
+    world?: { kids?: (Typed & { activity?: { kind: string } })[] };
+    plots?: { seed: { planted: Typed[]; sprout: Typed | null } | null }[];
+    fields?: { food: string | null; workers: Typed[] }[];
+    presentation?: { arrivals: (Typed & { kidId?: number; isNew: boolean })[] };
+  };
+  const specials = content.kids.filter((k) => k.special && k.id !== RETIRED).map((k) => k.id);
+  // Its own stream, from the save: the same save always gets the same kids, and the game's rolls
+  // go on as they would have.
+  const rng = createRng(((s.spawnRngState ?? 0) ^ 0x5eed15) >>> 0);
+  const pick = (from = specials) => from[rng.int(0, from.length - 1)] ?? RETIRED;
+  const known = new Set(s.discoveredKids);
+  const became = new Map<number, string>();
+  const swap = (k: Typed, from?: string[]) => {
+    if (k.type !== RETIRED) return false;
+    k.type = pick(from);
+    if (k.id !== undefined) became.set(k.id, k.type);
+    return true;
+  };
+  // A habit runs as long as its own type's clip: a kid in the middle of one walks on.
+  for (const k of s.world?.kids ?? []) if (swap(k) && k.activity?.kind === 'habit') k.activity = { kind: 'walk' };
+  for (const { seed } of s.plots ?? []) for (const k of seed?.planted ?? []) swap(k);
+  // Nobody farms a food it hates (D-069).
+  for (const f of s.fields ?? []) for (const k of f.workers) swap(k, specials.filter((id) => content.personality[id]?.hatedFood !== f.food));
+  const owned = [...became.values()];
+  // A sprout has no id and stays a surprise: the Dex learns of it when it comes up.
+  for (const { seed } of s.plots ?? []) if (seed?.sprout) swap(seed.sprout);
+  // An arrival still to be shown shows the kid it became.
+  for (const a of s.presentation?.arrivals ?? []) {
+    if (a.type !== RETIRED) continue;
+    a.type = (a.kidId !== undefined ? became.get(a.kidId) : undefined) ?? pick(owned.length ? owned : specials);
+    a.isNew &&= !known.has(a.type);
+    if (!owned.includes(a.type)) owned.push(a.type);
+  }
+  if (s.discoveredKids) s.discoveredKids = [...new Set([...s.discoveredKids.filter((id) => id !== RETIRED), ...owned])];
+  return s;
 }

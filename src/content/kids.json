@@ -85,7 +85,6 @@
   {"id": "handbell", "tier": 5, "name": "Handbell Kid", "special": true},
   {"id": "fossil", "tier": 5, "name": "Fossil Kid", "special": true},
   {"id": "pocket_watch", "tier": 5, "name": "Pocket Watch Kid", "special": true},
-  {"id": "accordion", "tier": 5, "name": "Accordion Kid", "special": true},
   {"id": "storybook", "tier": 5, "name": "Storybook Kid", "special": true},
   {"id": "yo_yo", "tier": 5, "name": "Yo-Yo Kid", "special": true},
   {"id": "acorn", "tier": 5, "name": "Acorn Kid", "special": true},

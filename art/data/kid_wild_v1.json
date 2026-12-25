@@ -1646,53 +1646,6 @@
         "discovery"
       ]
     },
-    "accordion": {
-      "name": "Accordion Kid",
-      "collection": "special",
-      "tier": 5,
-      "tierAuthority": "D-066; unchanged",
-      "concept": "Wide horizontal instrument; deep pleated side edges and key bank.",
-      "frames": {
-        "stand": {
-          "asset": "kid_body_wildaccordion_stand",
-          "boundsPx": [
-            21,
-            61,
-            235,
-            208
-          ]
-        }
-      },
-      "faceAnchorPx": [
-        128,
-        116
-      ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
-      "lifetimeBoundsPx": [
-        21,
-        58,
-        235,
-        208
-      ],
-      "clips": [
-        "idle",
-        "walk",
-        "blink",
-        "look_around",
-        "sit_down",
-        "seated",
-        "sleep",
-        "wake",
-        "wave",
-        "pick_up",
-        "held",
-        "drop",
-        "spawn",
-        "fusion",
-        "discovery"
-      ]
-    },
     "storybook": {
       "name": "Storybook Kid",
       "collection": "special",
