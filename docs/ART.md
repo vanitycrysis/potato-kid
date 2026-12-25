@@ -11,7 +11,8 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 | **The template rule** | Every ordinary kid is the plain kid below with something added: same potato body, same stubby arms, same stubby legs, same face. It wears or holds the thing; it never becomes the thing, and nothing encloses the body or stands in for it. Only specials and rares are exempt | D-113 |
 | The face is fixed | Two dot eyes and the small smirk, with blink and asleep states. Nothing else on a kid may read as a facial feature: no brows, nose, cheeks, teeth, ears. A stroke near the eyes reads as a brow, and two arcs with a curl between them read as a face, so check marks and effects for this too | D-045 |
 | The face is clear | Nothing in front covers or crowds the eyes or smirk, on any of the four faces, in any pose | D-045 |
-| No stem | No stroke on top of the head | D-097 |
+| A potato kid of its thing | Not just the thing. Ask what a kid of tea wears or does: it holds its cup with the tea bag over the rim, rather than carrying a teapot on its head | D-116 |
+| No stem | No stroke on top of the head. One exception: Mushroom's cap stands on a tiny mushroom stem, which is part of the mushroom | D-097, D-115 |
 | Props are held | A prop in a hand overlaps the arm stroke in every pose. Parts of one object connect in every pose. An arm that moves really moves: it never just gets thicker | D-098 |
 | Kids never overlap | A kid's drawings stay inside its lifetime box (plus the motion margin) in every pose and every frame of the clips it lives in | D-043, D-105 |
 | No recipe hints | Art and writing never hint at a recipe the player has not found | D-033 |
