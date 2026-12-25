@@ -86,10 +86,17 @@ describe('findFreeSpot cost', () => {
     // A row of kids fills a 200-unit-tall band completely.
     for (let x = 60; x < 2160; x += 120) addKid(world, 'plain', x, 1000, createRng(x), 0, defaultBox(60));
     const limit = { minX: 0, minY: 990, maxX: 2160, maxY: 1010 };
-    const t0 = performance.now();
-    for (let i = 0; i < 60; i++) expect(findFreeSpot(world, defaultBox(60), 1000, 1000, undefined, limit)).toBeNull();
-    // 60 calls (a second of frames) stay far below a frame budget each.
-    expect((performance.now() - t0) / 60).toBeLessThan(8);
+    // Counted, not timed: a busy computer must not fail it. Each spot tried walks the kids once.
+    let tried = 0;
+    const kids = world.kids;
+    kids[Symbol.iterator] = () => {
+      tried++;
+      return kids.values();
+    };
+    expect(findFreeSpot(world, defaultBox(60), 1000, 1000, undefined, limit)).toBeNull();
+    expect(tried).toBeGreaterThan(8);
+    // Searching past the allowed area would try about 45,000.
+    expect(tried).toBeLessThan(25_000);
   });
 });
 

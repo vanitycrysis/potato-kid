@@ -25,6 +25,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | SPLIT-GAME | Planting, farming and feeding have modules of their own, out of `game.ts` | merged |
 | SPLIT-SCENE | The camera and the drop targets have modules of their own, out of `scene.ts` | merged |
 | WILD-SKETCHES | `npm run art:sketches` draws wild kids too; D-118 to D-120 | merged |
+| BUSY-TESTS | Two unit tests no longer fail on a busy computer | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
