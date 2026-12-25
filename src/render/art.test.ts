@@ -1,7 +1,7 @@
 import { Texture, TextureSource } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import { kidRig } from '../content/artData';
-import { TextureStore, type TextureLoader } from './art';
+import { kidRig, kidWild, wildPoses, wildStand, type WildData } from '../content/artData';
+import { POSE_BYTES, TextureStore, type TextureLoader } from './art';
 
 const rig = kidRig!;
 const tex = () => new Texture({ source: new TextureSource({ width: 8, height: 8 }) });
@@ -148,5 +148,88 @@ describe('TextureStore with Pixi-style deduplication (Codex review, PR #35 round
     await flush();
     expect(store.ready('hero')).toBe(true);
     for (const c of rig.costumes.hero!.components) expect(store.map.get(c.asset)!.source.destroyed).toBe(false);
+  });
+});
+
+describe('a wild kid’s extra body frames (D-123; Codex review, #162)', () => {
+  // Four kids whose poses take 1.25 MiB each (none is in trim.json, so each counts as 256 × 256): two fit.
+  const stand = (id: string) => ({ asset: `${id}_stand`, boundsPx: [0, 0, 1, 1] as [number, number, number, number] });
+  const wild = {
+    ...kidWild!,
+    types: Object.fromEntries(['a', 'b', 'c', 'd'].map((id) => [id, { ...kidWild!.types.blimp!, frames: { stand: stand(id), ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`p${n}`, { asset: `${id}_${n}`, boundsPx: [0, 0, 1, 1] }])) } }])),
+  } as unknown as WildData;
+  const none = new Set<string>();
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  const setup = async () => {
+    const m = manualLoader();
+    const store = new TextureStore(rig, m.loader, (n) => n, wild);
+    await Promise.all(['a', 'b', 'c', 'd'].map((t) => store.ensure(t)));
+    return { m, store, has: (t: string) => store.map.has(`${t}_1`) && store.map.has(`${t}_5`) };
+  };
+
+  it('are not part of what a kid needs to be drawn', async () => {
+    const { store, has } = await setup();
+    expect(store.ready('a')).toBe(true);
+    expect(has('a')).toBe(false);
+    store.wantPoses('a', none);
+    await settle();
+    expect(has('a')).toBe(true);
+    expect(store.loadedTypes.sort()).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('stay within their store: the ones wanted longest ago make room', async () => {
+    const { store, has } = await setup();
+    expect(2 * 5 * 256 * 1024).toBeLessThan(POSE_BYTES);
+    expect(3 * 5 * 256 * 1024).toBeGreaterThan(POSE_BYTES);
+    store.wantPoses('a', none);
+    store.wantPoses('b', none);
+    store.wantPoses('a', none); // again: b is the older one now
+    store.wantPoses('c', none);
+    await settle();
+    expect([has('a'), has('b'), has('c')]).toEqual([true, false, true]);
+    expect(store.map.has('b_stand')).toBe(true);
+  });
+
+  it('are never taken from a kid that is showing them', async () => {
+    const { store, has } = await setup();
+    store.wantPoses('a', none);
+    store.wantPoses('b', none);
+    store.wantPoses('c', new Set(['a']));
+    await settle();
+    expect([has('a'), has('b'), has('c')]).toEqual([true, false, true]);
+    // No room at all: nothing is freed for nothing.
+    store.wantPoses('d', new Set(['a', 'c']));
+    await settle();
+    expect([has('a'), has('c'), has('d')]).toEqual([true, true, false]);
+  });
+
+  it('go with the kid, come back after an unload, and are tried again after a failure', async () => {
+    const { m, store, has } = await setup();
+    store.wantPoses('a', none);
+    await settle();
+    store.release('a');
+    expect(store.posedTypes).toEqual([]);
+    expect([...store.map.keys()].some((k) => k.startsWith('a_'))).toBe(false);
+    store.wantPoses('a', none);
+    await settle();
+    expect(has('a')).toBe(false); // still unloading
+    for (const done of m.unloads) done();
+    await settle();
+    await settle();
+    expect(has('a')).toBe(true);
+    m.fail(1);
+    store.wantPoses('b', none);
+    await settle();
+    expect(has('b')).toBe(false);
+    store.wantPoses('b', none);
+    await settle();
+    expect(has('b')).toBe(true);
+  });
+
+  it('of the shipped kids: a stand each, and only the habit’s frames apart', () => {
+    for (const [id, t] of Object.entries(kidWild!.types)) {
+      expect(wildStand(t.frames), id).toEqual([t.frames.stand!.asset]);
+      expect(wildPoses(t.frames), id).not.toContain(t.frames.stand!.asset);
+    }
   });
 });

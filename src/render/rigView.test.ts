@@ -118,8 +118,22 @@ describe('a wild kid (kid_wild_v1, D-072/D-073)', () => {
       [stand.asset, null, true],
       [stand.asset, null, true],
     ]);
+    // Its frames not loaded (yet, or for want of room): it stands, and nothing breaks.
+    for (const a of [front, flat]) tex.delete(a);
+    const again = () => {
+      view.update(0, 0, { kind: 'walk' }, false, 0.05);
+      view.update(0, 0, { kind: 'habit', left: 0.5 }, false, 0.001);
+    };
+    again();
+    for (const left of [0.4, 0.3]) {
+      view.update(0, 0, { kind: 'habit', left }, false, 1 / 12);
+      expect(view.drawn).toMatchObject({ body: stand.asset, overFace: null, faceShown: true, poseMissing: true });
+    }
+    for (const a of [front, flat]) tex.set(a, new Texture({ source: new TextureSource({ width: 256, height: 256 }) }));
     // Interrupted while folded up, it is itself again at once.
-    view.update(0, 0, { kind: 'habit', left: 0.3 }, false, 0);
+    again();
+    view.update(0, 0, { kind: 'habit', left: 0.4 }, false, 1 / 12);
+    expect(view.drawn.overFace).toBe(front);
     view.update(0, 0, { kind: 'walk' }, false, 0.05);
     expect(view.drawn).toMatchObject({ body: stand.asset, overFace: null, faceShown: true });
   });

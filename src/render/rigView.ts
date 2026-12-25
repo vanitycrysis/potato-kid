@@ -1,4 +1,4 @@
-import { Container, Sprite, type Texture } from 'pixi.js';
+import { Container, Sprite, Texture } from 'pixi.js';
 import { activityEffects, wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
 import type { Activity, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
@@ -56,6 +56,8 @@ export class KidRigView {
   private readonly face = new Sprite();
   /** What a wild kid's body frame draws over its face (`WildBodyFrame.front`), made on first use. */
   private wildFront: Sprite | null = null;
+  /** The clip asks for a body frame that isn't loaded: the stand shows instead. */
+  private poseMissing = false;
   private readonly parts: { attachTo: string; asset: string; attach: Container; delta: Container; sprite: Sprite; pivot: Vec2; fit: Vec2 }[] = [];
   private readonly shadow: Sprite;
   private readonly fxBehind = new Container();
@@ -188,13 +190,14 @@ export class KidRigView {
   }
 
   /** What is drawn now, for tests: body and face assets, the clip's offset, the face's place, costume parts, and how deep the kid and the marks behind it are. */
-  get drawn(): { body: string; face: string; faceShown: boolean; overFace: string | null; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
+  get drawn(): { body: string; face: string; faceShown: boolean; overFace: string | null; poseMissing: boolean; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
     const name = (t: Texture) => [...this.textures].find(([, v]) => v === t)?.[0] ?? '';
     return {
       body: name(this.body.texture),
       face: name(this.face.texture),
       faceShown: this.faceAttach.visible,
       overFace: this.wildFront?.visible ? name(this.wildFront.texture) : null,
+      poseMissing: this.poseMissing,
       offset: [this.rigC.position.x, this.rigC.position.y],
       scale: [this.rigC.scale.x, this.rigC.scale.y],
       rotation: this.rigC.rotation / DEG,
@@ -446,7 +449,9 @@ export class KidRigView {
       this.drawWildBody(wildFrameOf(this.wildType.frames, frame.bodyFrame));
       this.anchors = this.wildAnchors;
       const k = this.wildType.faceScale;
-      this.faceAttach.position.set(this.wildType.faceAnchorPx[0] + (look[0] + glance) * k, this.wildType.faceAnchorPx[1] + look[1] * k);
+      // On the stand in a pose's place, the face stays where the stand has it.
+      const [lx, ly] = this.poseMissing ? ZERO : look;
+      this.faceAttach.position.set(this.wildType.faceAnchorPx[0] + (lx + glance) * k, this.wildType.faceAnchorPx[1] + ly * k);
       return;
     }
     const body = this.rig.bodies[this.kid.look.body]!;
@@ -463,13 +468,17 @@ export class KidRigView {
   }
 
   /** A wild kid's drawing for this frame: its body, whether its face shows, and what covers the face. */
-  private drawWildBody(f: WildBodyFrame): void {
+  private drawWildBody(wanted: WildBodyFrame): void {
+    // The extra frames come and go with the texture store's room for them; the stand is always there.
+    this.poseMissing = !this.textures.has(wanted.asset) || (wanted.front !== undefined && !this.textures.has(wanted.front));
+    const f = this.poseMissing ? this.wildType!.frames.stand! : wanted;
     this.body.texture = this.tex(f.asset);
     this.faceAttach.visible = f.face !== false;
     if (f.front) {
       if (!this.wildFront) this.canvas.addChild((this.wildFront = new Sprite()));
       this.wildFront.texture = this.tex(f.front);
     }
+    else if (this.wildFront) this.wildFront.texture = Texture.EMPTY; // never a freed one
     if (this.wildFront) this.wildFront.visible = f.front !== undefined;
   }
 
