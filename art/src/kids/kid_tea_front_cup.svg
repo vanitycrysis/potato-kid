@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>tea costume: cup</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-1 round 2. D-044/D-045. No baked text or anatomy.</desc>
-  <path d="M208 170 Q234 162 234 181 Q233 199 211 198 L209 189 Q226 191 225 181 Q225 175 210 180 Z" fill="#a8bc9d" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M161 169 L213 169 L209 203 Q191 215 169 203 Z" fill="#a8bc9d" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 169 Q190 177 213 169" fill="none" stroke="#fff1d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 205 L210 205" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M181 177 L184 190 L193 190 L193 181" fill="none" stroke="#fff1d5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 163 C192 150 217 147 217 160 C217 178 194 184 177 183 L178 176 Q202 174 203 158 Q190 158 178 171Z" fill="#96bbc0" stroke-width="5"/>
+    <path d="M119 162 Q121 185 140 192 Q156 196 170 188 Q182 180 183 162Z" fill="#96bbc0"/>
+    <ellipse cx="151" cy="162" rx="32" ry="8" fill="#d19871" stroke-width="5"/>
+    <path d="M143 161 C130 160 131 169 127 182" fill="none" stroke-width="4"/>
+    <path d="M117 184 L127 178 136 187 132 198 113 194Z" fill="#a5b58a" stroke-width="5"/>
+  </g>
 </svg>

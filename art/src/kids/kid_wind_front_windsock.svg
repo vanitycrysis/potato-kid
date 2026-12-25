@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>wind costume: windsock</title>
-  <desc>Original Potato Kid vector costume by ChatGPT. Status: final. Revision: asset-mvp-1 round 2. D-044/D-045. No baked text or anatomy.</desc>
-  <path d="M82 27 Q106 19 133 25 L160 34 Q174 38 186 25 L190 45 Q180 61 160 53 L144 47 Q111 60 82 53 Z" fill="#c4d9c8" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 27 Q74 40 82 53 M110 23 L110 55 M137 27 L135 50" fill="#fff1d5" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M175 16 L230 37 L172 49Z" fill="none" stroke-width="5"/>
+    <g transform="translate(0 3.2) scale(1 .8)">
+      <path d="M175 16 C130 12 86 40 39 18 L33 35 C78 64 133 35 172 57Z" fill="#ece6f1"/>
+      <path d="M67 24 Q62 40 61 47 L80 48 Q81 42 88 26 Z M116 22 Q107 36 108 48 L128 48 Q130 33 139 18Z" fill="#bd655b" stroke="none"/>
+      <path d="M175 16 C130 12 86 40 39 18 L33 35 C78 64 133 35 172 57Z" fill="none"/>
+      <ellipse cx="174" cy="36.5" rx="11" ry="20.5" fill="#bd655b" stroke-width="6"/>
+    </g>
+  </g>
 </svg>

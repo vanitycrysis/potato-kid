@@ -3576,58 +3576,30 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_glassblower_front_goggles",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
-          "sourcePivot": [
-            128,
-            55
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.92,
-              0.84
-            ],
-            "squat": [
-              1.08,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
           "asset": "kid_glassblower_front_pipe",
           "status": "final",
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
-            202,
-            168
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.93
             ],
             "tall": [
               1,
-              1
+              0.92
             ],
             "squat": [
-              1,
-              1
+              0.92,
+              0.9
             ],
             "bean": [
               1,
-              1
+              0.93
             ]
           }
         }
@@ -3927,6 +3899,34 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_wind_front_pole",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              1.08,
+              1.01
+            ],
+            "squat": [
+              0.9,
+              0.94
+            ],
+            "bean": [
+              1.1,
+              1
+            ]
+          }
+        },
+        {
           "asset": "kid_wind_front_windsock",
           "status": "final",
           "layer": "front",
@@ -3938,19 +3938,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.96
             ],
             "tall": [
-              0.92,
-              0.84
+              0.91,
+              0.79
             ],
             "squat": [
-              1.08,
-              0.94
+              1.085,
+              1.04
             ],
             "bean": [
-              1,
-              1
+              0.86,
+              0.98
             ]
           }
         }
@@ -3959,6 +3959,62 @@
     "stone": {
       "status": "final",
       "components": [
+        {
+          "asset": "kid_stone_front_base",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.97
+            ],
+            "tall": [
+              0.92,
+              0.8
+            ],
+            "squat": [
+              1.06,
+              1.04
+            ],
+            "bean": [
+              1,
+              0.99
+            ]
+          }
+        },
+        {
+          "asset": "kid_stone_front_middle",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.97
+            ],
+            "tall": [
+              0.92,
+              0.8
+            ],
+            "squat": [
+              1.06,
+              1.04
+            ],
+            "bean": [
+              1,
+              0.99
+            ]
+          }
+        },
         {
           "asset": "kid_stone_front_pebble",
           "status": "final",
@@ -3971,19 +4027,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.97
             ],
             "tall": [
               0.92,
-              0.84
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1.06,
+              1.04
             ],
             "bean": [
               1,
-              1
+              0.99
             ]
           }
         }
@@ -4326,58 +4382,30 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_baker_front_paddle",
+          "asset": "kid_baker_front_loaf",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
-          "sourcePivot": [
-            202,
-            168
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              0.92,
-              0.92
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_baker_front_apron",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
               1,
-              1
+              0.97
             ],
             "tall": [
-              0.86,
-              0.93
+              0.92,
+              0.81
             ],
             "squat": [
-              1.08,
-              0.9
+              1.06,
+              1.04
             ],
             "bean": [
               1,
-              1
+              0.99
             ]
           }
         }
@@ -4390,55 +4418,27 @@
           "asset": "kid_tea_front_cup",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            166
+            199,
+            168
           ],
           "fitByBody": {
             "round": [
               1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
               0.9
             ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_tea_front_tag",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "head_top",
-          "sourcePivot": [
-            128,
-            55
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
             "tall": [
-              0.92,
-              0.84
+              0.9,
+              0.88
             ],
             "squat": [
-              1.08,
-              0.94
+              1.05,
+              0.79
             ],
             "bean": [
               1,
-              1
+              0.86
             ]
           }
         }
@@ -4791,6 +4791,34 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_lighthouse_front_beam",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.96
+            ],
+            "tall": [
+              0.92,
+              0.8
+            ],
+            "squat": [
+              1.06,
+              1.04
+            ],
+            "bean": [
+              1,
+              0.99
+            ]
+          }
+        },
+        {
           "asset": "kid_lighthouse_front_beacon",
           "status": "final",
           "layer": "front",
@@ -4802,47 +4830,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.96
             ],
             "tall": [
               0.92,
-              0.84
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1.06,
+              1.04
             ],
             "bean": [
               1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_lighthouse_front_bib",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
+              0.99
             ]
           }
         }

@@ -36,7 +36,7 @@
       "hobbies": "Leaving a short trail of footprints, then admiring the spacing."
     },
     "wind": {
-      "description": "A scarf-wearing rambler who always takes the breeziest path. Stops often to check whether the scarf has discovered a new direction.",
+      "description": "This little rambler always takes the breeziest path. Stops often to check whether the windsock has discovered a new direction.",
       "favouriteFood": "apple",
       "likes": "billowing laundry and a clear stretch of path.",
       "hatedFood": "berry_jam",
@@ -44,7 +44,7 @@
       "hobbies": "Following drifting leaves without ever asking where they are going."
     },
     "stone": {
-      "description": "Steady as the slab perched overhead, this kid is an excellent keeper of places. Will wait beside a chosen spot all afternoon.",
+      "description": "Steady as the three stones balanced on its head, this kid is an excellent keeper of places. Will wait beside a chosen spot all afternoon.",
       "favouriteFood": "mushroom",
       "likes": "cool shade and things that stay where they are put.",
       "hatedFood": "cocoa",
@@ -164,7 +164,7 @@
       "hobbies": "Keeping a list of all the different sounds a drizzle can make."
     },
     "glassblower": {
-      "description": "Goggles pushed up, this kid pauses to inspect every little glass bubble. The slightly lopsided ones get the best shelf.",
+      "description": "Turns the blowpipe a little at a time to inspect each new glass vase. The slightly lopsided ones get the best shelf at home.",
       "favouriteFood": "cheese",
       "likes": "clear colours and a bubble with an interesting wobble.",
       "hatedFood": "corn",
@@ -172,7 +172,7 @@
       "hobbies": "Drawing possible shapes for a collection of tiny glass vases."
     },
     "baker": {
-      "description": "Carries a bread paddle like a very important tray. Leaves a little space in every basket in case someone arrives late.",
+      "description": "Balances a warm loaf on its head all the way home. Leaves a little space in every basket in case someone arrives late.",
       "favouriteFood": "toast",
       "likes": "warm baskets and floury notes pinned up neatly.",
       "hatedFood": "carrot",
@@ -244,7 +244,7 @@
       "hobbies": "Sketching new handles for tools that already have perfectly good handles."
     },
     "lighthouse": {
-      "description": "With a little lamp cap and striped band, this kid has a knack for marking the way. Even a trip to the next bench gets directions.",
+      "description": "With a striped lighthouse on its head, this kid has a knack for marking the way. Even a trip to the next bench gets directions.",
       "favouriteFood": "apple",
       "likes": "clear evening views and a well-marked turning.",
       "hatedFood": "mushroom",
