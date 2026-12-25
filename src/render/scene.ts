@@ -1,3 +1,4 @@
+import { MapCamera } from './mapCamera';
 import { Application, Container, FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
 import type { FarmData, KidRig, MapData, PlantingArt, WildData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
@@ -17,15 +18,6 @@ import { RareLayer, type RareKid } from './rareView';
 import { HomeTarget, type HomeSpec, type HomeState } from './homeTarget';
 import { clipLength } from './presentation';
 import { KidRigView } from './rigView';
-
-/** Width of world shown across a portrait screen; height follows the screen's aspect (D-040). */
-const VIEW_WIDTH = 1080;
-/** On short/landscape screens, at least this much world height stays visible. */
-const VIEW_MIN_HEIGHT = 1920;
-/** Compact screens are at most this tall, CSS px (GUI_MVP §§3, 20.1). */
-const COMPACT_HEIGHT = 520;
-/** The fitted zoom's floor on compact landscape screens: 65 CSS px per 180 world units (§20.1). */
-const LANDSCAPE_FIT_FLOOR = 65 / 180;
 
 /** Everything the scene needs from ChatGPT/Codex's art (D-036: the engine draws none itself). */
 export interface SceneArt {
@@ -112,19 +104,10 @@ const TAP_MS = 220;
 const TAP_SLOP = 8;
 /** The least a small kid's pickup target spans each way, in CSS px (GUI_MVP §16.1). */
 const TAP_TARGET = 44;
-/**
- * Pinch-zoom range (D-071), as a factor on the fitted zoom (1080 units across a portrait
- * screen). Farthest: twice as much map each way, kids at about half size; nearest: twice.
- */
-export const ZOOM_MIN = 0.5;
-export const ZOOM_MAX = 2;
 /** Mouse-wheel zoom per wheel pixel (desktop and tests). */
 const WHEEL_ZOOM = 0.0015;
 /** CSS px a wheel line counts for. */
 const WHEEL_LINE_PX = 16;
-/** Pan inertia decay rate per second (higher stops sooner). */
-const PAN_FRICTION = 6;
-
 interface Prev {
   x: number;
   y: number;
@@ -176,9 +159,7 @@ export class MapScene {
   set inputPaused(on: boolean) {
     this.paused = on;
     if (on) {
-      this.pan = undefined;
-      this.pinch = undefined;
-      this.panVelocity = { x: 0, y: 0 };
+      this.cam.release();
       // No recipe preview under a sheet, from this moment (§25.1).
       this.updateRecipe();
     }
@@ -233,26 +214,7 @@ export class MapScene {
   private drag: Drag | undefined;
   /** Last screen position of the dragging pointer, so edge scroll can keep the kid under it. */
   private dragScreen = { x: 0, y: 0 };
-  /** Camera: world point at the screen's top-left, and world → CSS px scale. */
-  private cam = { x: 0, y: 0, zoom: 1 };
-  /**
-   * Screen space covered by DOM overlays (HUD on top, tray at the bottom), in CSS px. The
-   * camera may scroll this far past the world edges so nothing stays hidden underneath
-   * (Codex review, PR #15).
-   */
-  private insets = { top: 0, bottom: 0 };
-  /** Screen size the camera was last laid out for, to keep the view centre across resizes. */
-  private laidOut = { width: 0, height: 0 };
-  private pan: { pointerId: number; lastX: number; lastY: number; vx: number; vy: number; lastT: number } | undefined;
-  /**
-   * Two fingers on the map (D-071): where each is now, how far apart they started, the zoom
-   * then, and the world point under their midpoint then, which stays under it.
-   */
-  private pinch: { points: Map<number, { x: number; y: number }>; startDist: number; startFactor: number; anchor: { x: number; y: number } } | undefined;
-  /** The fitted zoom for this screen (`layout`), and the player's zoom on top of it. */
-  private fitZoom = 1;
-  private zoomFactor = 1;
-  private panVelocity = { x: 0, y: 0 };
+  private readonly cam: MapCamera;
   /**
    * A ground press that may still be a tap on a plot (GUI_MVP §15.2): at most 220 ms and
    * 8 CSS px, with no camera move and no second pointer. Until it moves 8 px the map holds.
@@ -324,6 +286,7 @@ export class MapScene {
     const [w, h] = art.map.worldSize;
     this.worldWidth = w;
     this.worldHeight = h;
+    this.cam = new MapCamera(this.camera, () => app.screen, { width: w, height: h });
     const [sx, sy] = art.map.garden.spawnOutlet;
     this.game = new Game(
       content,
@@ -411,8 +374,8 @@ export class MapScene {
     // stage, which would leave the kid held forever (Codex review, PR #5).
     app.canvas.addEventListener('pointercancel', (e) => {
       if (this.drag && e.pointerId === this.drag.pointerId) this.cancelActiveDrag();
-      if (this.pan && e.pointerId === this.pan.pointerId) this.pan = undefined;
-      if (this.pinch?.points.has(e.pointerId)) this.pinch = undefined;
+      if (this.cam.isPanning(e.pointerId)) this.cam.dropPan();
+      if (this.cam.isPinching(e.pointerId)) this.cam.dropPinch();
     });
     // A click listener makes the map a tap target in its own right. Otherwise a touch's
     // fat-finger adjustment moves a tap on a kid just under the HUD onto the nearest stat chip
@@ -423,11 +386,11 @@ export class MapScene {
       'wheel',
       (e) => {
         e.preventDefault();
-        if (this.inputPaused || this.drag || this.pinch) return;
+        if (this.inputPaused || this.drag || this.cam.isPinching()) return;
         const r = app.canvas.getBoundingClientRect();
         // Lines and pages to CSS px, or a line-counting wheel (Firefox's) barely zooms (Codex review, PR #83).
         const dy = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_PX : e.deltaMode === WheelEvent.DOM_DELTA_PAGE ? r.height : 1);
-        this.zoomAt(e.clientX - r.left, e.clientY - r.top, this.zoomFactor * Math.exp(-dy * WHEEL_ZOOM));
+        this.cam.zoomAt(e.clientX - r.left, e.clientY - r.top, this.cam.factor * Math.exp(-dy * WHEEL_ZOOM));
       },
       { passive: false },
     );
@@ -506,7 +469,7 @@ export class MapScene {
 
   /** A gesture is under way on the map: a kid held, a pan or a pinch (§27.4: nothing interrupts it). */
   get busy(): boolean {
-    return !!(this.drag || this.pan || this.pinch);
+    return !!this.drag || this.cam.gesture;
   }
 
   /** Calls `fn` after each drawn frame: screen overlays that follow kids (map nicknames, D-091). */
@@ -561,7 +524,7 @@ export class MapScene {
       const r = this.partnerMark.getBounds();
       exclusions.push({ left: r.x, top: r.y, right: r.x + r.width, bottom: r.y + r.height });
     }
-    return { kids: out, band: { left: 0, top: this.insets.top, right: width, bottom: height - this.insets.bottom }, exclusions, finger: this.drag ? { ...this.dragScreen } : null };
+    return { kids: out, band: { left: 0, top: this.cam.insets.top, right: width, bottom: height - this.cam.insets.bottom }, exclusions, finger: this.drag ? { ...this.dragScreen } : null };
   }
 
   /** Calls `fn` once per sim step with all of that step's events (GUI feedback batches them). */
@@ -631,13 +594,10 @@ export class MapScene {
     if (this.drag) this.cancelActiveDrag();
     // Apply the cancel now, with no time passing, so the save never holds a kid mid-air.
     if (this.pending.length) this.stepOnce(0);
-    // Panning is dropped too: its pointerup may never arrive (Codex review, PR #11).
-    this.pan = undefined;
-    // So is a pinch, for the same reason, or it would swallow every press after (Codex review, PR #83).
-    this.pinch = undefined;
+    // Fingers on the map are dropped too: their pointerup may never arrive (Codex review, PRs #11, #83).
+    this.cam.release();
     // Hidden: any dwell starts over (§15.1).
     this.home?.reset();
-    this.panVelocity = { x: 0, y: 0 };
     this.app.ticker.stop();
   }
 
@@ -764,58 +724,18 @@ export class MapScene {
 
   /** Tells the camera how much of the screen the GUI overlays cover. */
   setInsets(top: number, bottom: number): void {
-    this.insets = { top: Math.max(0, top), bottom: Math.max(0, bottom) };
-    this.applyCamera();
+    this.cam.setInsets(top, bottom);
   }
 
   /** Moves the camera so world (x, y) is at the centre of the screen (clamped to the world). */
   centerOn(x: number, y: number): void {
-    const { width, height } = this.app.screen;
-    this.cam.x = x - width / this.cam.zoom / 2;
-    this.cam.y = y - height / this.cam.zoom / 2;
-    this.applyCamera();
+    this.cam.centerOn(x, y);
   }
 
-  /**
-   * Zoom shows 1080 world units across a portrait screen; short or landscape screens
-   * zoom out so at least 1920 units of height stay visible.
-   */
+  /** The screen changed size. */
   private layout(): void {
-    const { width, height } = this.app.screen;
-    // The centre must come from the *previous* viewport: app.screen already has the new size
-    // (Codex review, PR #11). The first layout has no previous viewport, so centre is moot.
-    const centre = {
-      x: this.cam.x + this.laidOut.width / this.cam.zoom / 2,
-      y: this.cam.y + this.laidOut.height / this.cam.zoom / 2,
-    };
-    this.laidOut = { width, height };
-    this.fitZoom = Math.min(width / VIEW_WIDTH, height / VIEW_MIN_HEIGHT);
-    // A compact landscape screen would draw kids too small to read: the fitted zoom keeps a
-    // 180-unit kid canvas at 65 CSS px (about 55 px of kid) at 1× (GUI_MVP §20.1).
-    if (width > height && height <= COMPACT_HEIGHT) this.fitZoom = Math.max(this.fitZoom, LANDSCAPE_FIT_FLOOR);
-    this.cam.zoom = this.fitZoom * this.zoomFactor;
     this.app.stage.hitArea = this.app.screen;
-    this.centerOn(centre.x, centre.y);
-  }
-
-  /** Keeps the view inside the world (centred if the world is smaller than the view). */
-  private applyCamera(): void {
-    const { width, height } = this.app.screen;
-    const z = this.cam.zoom;
-    const vw = width / z;
-    const vh = height / z;
-    const W = this.worldWidth;
-    const H = this.worldHeight;
-    this.cam.x = vw >= W ? (W - vw) / 2 : Math.min(W - vw, Math.max(0, this.cam.x));
-    // Vertically, the usable view is between the overlays: let the world's top edge reach
-    // the HUD's bottom and its bottom edge reach the tray's top.
-    const top = this.insets.top / z;
-    const bottom = this.insets.bottom / z;
-    const minY = -top;
-    const maxY = H - vh + bottom;
-    this.cam.y = maxY <= minY ? (minY + maxY) / 2 : Math.min(maxY, Math.max(minY, this.cam.y));
-    this.camera.scale.set(z);
-    this.camera.position.set(-this.cam.x * z, -this.cam.y * z);
+    this.cam.layout();
   }
 
   // --- Panning -------------------------------------------------------------
@@ -823,9 +743,9 @@ export class MapScene {
   private startPan(e: FederatedPointerEvent): void {
     if (this.startPinch(e)) return;
     // A second pointer is never a tap.
-    if (this.pan) this.tap = null;
+    if (this.cam.panning) this.tap = null;
     if (this.drag) this.promoteToDrag();
-    if (this.drag || this.pan || this.inputPaused) return;
+    if (this.drag || this.cam.panning || this.inputPaused) return;
     // A press near a kid drawn smaller than 44 CSS px picks it up: its target is at least that
     // each way (§16.1, first for Minis; now for any kid, as at far zoom, D-071). Its own body,
     // any other kid's and real soil all come first: they took the press already.
@@ -838,10 +758,8 @@ export class MapScene {
       return;
     }
     // A press that stops a moving map is no tap: the camera was moving (§15.2).
-    const still = Math.hypot(this.panVelocity.x, this.panVelocity.y) < 5;
-    this.tap = still ? { pointerId: e.pointerId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.viewKey() } : null;
-    this.panVelocity = { x: 0, y: 0 };
-    this.pan = { pointerId: e.pointerId, lastX: e.global.x, lastY: e.global.y, vx: 0, vy: 0, lastT: performance.now() };
+    this.tap = !this.cam.coasting ? { pointerId: e.pointerId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key() } : null;
+    this.cam.startPan(e.pointerId, e.global, performance.now());
   }
 
   /**
@@ -874,25 +792,17 @@ export class MapScene {
 
   /** The player's zoom on top of the fitted zoom, in [ZOOM_MIN, ZOOM_MAX]. */
   get zoom(): number {
-    return this.zoomFactor;
+    return this.cam.factor;
   }
 
   /** The world point at the centre of the play band, between the HUD and the navigation (§19.1). */
   bandCentre(): { x: number; y: number } {
-    const { width, height } = this.app.screen;
-    const sy = this.insets.top + (height - this.insets.top - this.insets.bottom) / 2;
-    return { x: this.cam.x + width / 2 / this.cam.zoom, y: this.cam.y + sy / this.cam.zoom };
+    return this.cam.bandCentre();
   }
 
   /** Zooms to `factor` (clamped) with world point `at` at the play band's centre (Map view, §20.1). */
   zoomAround(at: { x: number; y: number }, factor: number): void {
-    const { width, height } = this.app.screen;
-    this.zoomFactor = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, factor));
-    this.cam.zoom = this.fitZoom * this.zoomFactor;
-    const sy = this.insets.top + (height - this.insets.top - this.insets.bottom) / 2;
-    this.cam.x = at.x - width / 2 / this.cam.zoom;
-    this.cam.y = at.y - sy / this.cam.zoom;
-    this.applyCamera();
+    this.cam.zoomAround(at, factor);
   }
 
   /** The Garden as Find Garden frames it: its building's drawn top down to its outlet (§20.1). */
@@ -909,18 +819,13 @@ export class MapScene {
    */
   findGarden(): void {
     const { x, top, bottom } = this.gardenFrame;
-    const band = (this.app.screen.height - this.insets.top - this.insets.bottom) / this.cam.zoom;
-    this.zoomAround({ x, y: bottom - top <= band ? (top + bottom) / 2 : top + band / 2 }, this.zoomFactor);
+    const band = this.cam.bandHeight;
+    this.zoomAround({ x, y: bottom - top <= band ? (top + bottom) / 2 : top + band / 2 }, this.cam.factor);
   }
 
   /** Zooms to `factor` (clamped), keeping the world point under screen (sx, sy) where it is. */
   zoomAt(sx: number, sy: number, factor: number): void {
-    const anchor = { x: this.cam.x + sx / this.cam.zoom, y: this.cam.y + sy / this.cam.zoom };
-    this.zoomFactor = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, factor));
-    this.cam.zoom = this.fitZoom * this.zoomFactor;
-    this.cam.x = anchor.x - sx / this.cam.zoom;
-    this.cam.y = anchor.y - sy / this.cam.zoom;
-    this.applyCamera();
+    this.cam.zoomAt(sx, sy, factor);
   }
 
   /**
@@ -937,83 +842,30 @@ export class MapScene {
       this.drag.interrupted = true;
       for (const t of this.fieldTargets) t.reset();
     }
-    if (this.pinch) return true;
+    if (this.cam.isPinching()) return true;
     // A press past its tap window is a drag even if no frame has promoted it yet (Codex review, PR #83).
     this.promoteExpiredTap();
     let first: { id: number; x: number; y: number } | undefined;
-    if (this.pan && e.pointerId !== this.pan.pointerId) first = { id: this.pan.pointerId, x: this.pan.lastX, y: this.pan.lastY };
+    const pan = this.cam.panning;
+    if (pan && e.pointerId !== pan.pointerId) first = { id: pan.pointerId, x: pan.x, y: pan.y };
     else if (this.drag && this.kidTap && e.pointerId !== this.drag.pointerId) {
       first = { id: this.drag.pointerId, x: this.dragScreen.x, y: this.dragScreen.y };
       this.cancelActiveDrag();
     }
     if (!first) return false;
     this.tap = null;
-    this.pan = undefined;
-    this.panVelocity = { x: 0, y: 0 };
-    const points = new Map([
-      [first.id, { x: first.x, y: first.y }],
-      [e.pointerId, { x: e.global.x, y: e.global.y }],
-    ]);
-    const mid = { x: (first.x + e.global.x) / 2, y: (first.y + e.global.y) / 2 };
-    this.pinch = {
-      points,
-      startDist: Math.max(1, Math.hypot(e.global.x - first.x, e.global.y - first.y)),
-      startFactor: this.zoomFactor,
-      anchor: { x: this.cam.x + mid.x / this.cam.zoom, y: this.cam.y + mid.y / this.cam.zoom },
-    };
+    this.cam.startPinch(first, { id: e.pointerId, x: e.global.x, y: e.global.y });
     return true;
   }
 
-  /** Spread or pinch zooms; both fingers moving together pan. The anchor stays under the midpoint. */
-  private movePinch(e: FederatedPointerEvent): void {
-    const pinch = this.pinch!;
-    pinch.points.set(e.pointerId, { x: e.global.x, y: e.global.y });
-    const [a, b] = [...pinch.points.values()] as [{ x: number; y: number }, { x: number; y: number }];
-    const dist = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y));
-    this.zoomFactor = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, (pinch.startFactor * dist) / pinch.startDist));
-    this.cam.zoom = this.fitZoom * this.zoomFactor;
-    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    this.cam.x = pinch.anchor.x - mid.x / this.cam.zoom;
-    this.cam.y = pinch.anchor.y - mid.y / this.cam.zoom;
-    this.applyCamera();
-  }
-
-  /** One finger lifts: the other pans on from where it is, with no fling and never a tap. */
-  private endPinch(pointerId: number): void {
-    const pinch = this.pinch!;
-    this.pinch = undefined;
-    pinch.points.delete(pointerId);
-    const [rest] = [...pinch.points];
-    if (!rest || this.inputPaused) return;
-    const [id, at] = rest;
-    this.pan = { pointerId: id, lastX: at.x, lastY: at.y, vx: 0, vy: 0, lastT: performance.now() };
-  }
-
   private movePan(e: FederatedPointerEvent): void {
-    const pan = this.pan!;
     // Within 8 px a press may still be a tap: the map holds still. Crossing it pans.
-    if (this.tap) {
-      if (Math.hypot(e.global.x - this.tap.x, e.global.y - this.tap.y) <= TAP_SLOP) {
-        pan.lastX = e.global.x;
-        pan.lastY = e.global.y;
-        pan.lastT = performance.now();
-        return;
-      }
-      this.tap = null;
+    if (this.tap && Math.hypot(e.global.x - this.tap.x, e.global.y - this.tap.y) <= TAP_SLOP) {
+      this.cam.holdPan(e.global, performance.now());
+      return;
     }
-    const dx = e.global.x - pan.lastX;
-    const dy = e.global.y - pan.lastY;
-    const now = performance.now();
-    const dt = Math.max(1, now - pan.lastT) / 1000;
-    // Smoothed finger velocity in world units per second, for the release fling.
-    pan.vx = pan.vx * 0.6 + (-dx / this.cam.zoom / dt) * 0.4;
-    pan.vy = pan.vy * 0.6 + (-dy / this.cam.zoom / dt) * 0.4;
-    pan.lastX = e.global.x;
-    pan.lastY = e.global.y;
-    pan.lastT = now;
-    this.cam.x -= dx / this.cam.zoom;
-    this.cam.y -= dy / this.cam.zoom;
-    this.applyCamera();
+    this.tap = null;
+    this.cam.movePan(e.global, performance.now());
   }
 
   /**
@@ -1130,8 +982,8 @@ export class MapScene {
   }
 
   private startDrag(kidId: number, e: FederatedPointerEvent, candidates?: number[]): void {
-    if (this.drag || this.pan || this.inputPaused) return; // one gesture at a time; none under a sheet
-    this.panVelocity = { x: 0, y: 0 };
+    if (this.drag || this.cam.panning || this.inputPaused) return; // one gesture at a time; none under a sheet
+    this.cam.stopCoasting();
     this.dragScreen = { x: e.global.x, y: e.global.y };
     const kid = this.game.state.world.kids.find((k) => k.id === kidId);
     if (!kid) return;
@@ -1146,16 +998,16 @@ export class MapScene {
     for (const t of this.fieldTargets) t.reset();
     this.pending.push({ type: 'pickUp', kidId });
     this.views.get(kidId)?.pickedUp();
-    this.kidTap = { pointerId: e.pointerId, kidId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.viewKey(), ...(candidates && candidates.length > 1 ? { candidates } : {}) };
+    this.kidTap = { pointerId: e.pointerId, kidId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key(), ...(candidates && candidates.length > 1 ? { candidates } : {}) };
   }
 
   private onPointerMove(e: FederatedPointerEvent): void {
     if (this.paused) return;
-    if (this.pinch?.points.has(e.pointerId)) {
-      this.movePinch(e);
+    if (this.cam.isPinching(e.pointerId)) {
+      this.cam.movePinch(e.pointerId, e.global);
       return;
     }
-    if (this.pan && e.pointerId === this.pan.pointerId) {
+    if (this.cam.isPanning(e.pointerId)) {
       this.movePan(e);
       return;
     }
@@ -1170,15 +1022,15 @@ export class MapScene {
   }
 
   private endPointer(e: FederatedPointerEvent, kind: 'drop' | 'cancelDrag'): void {
-    if (this.pinch?.points.has(e.pointerId)) {
-      this.endPinch(e.pointerId);
+    if (this.cam.isPinching(e.pointerId)) {
+      this.cam.endPinch(e.pointerId, !this.inputPaused, performance.now());
       return;
     }
-    if (this.pan && e.pointerId === this.pan.pointerId) {
+    if (this.cam.isPanning(e.pointerId)) {
       const tap = this.tap;
       this.tap = null;
-      if (kind === 'drop' && tap && !this.inputPaused && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.viewKey() === tap.view) {
-        this.pan = undefined;
+      if (kind === 'drop' && tap && !this.inputPaused && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
+        this.cam.dropPan();
         // A farming kid first: an actual kid's hit comes before its field's (§20.1, §22.2).
         const worker = this.fieldsView?.workerAt(e.global) ?? null;
         if (worker !== null) {
@@ -1209,12 +1061,7 @@ export class MapScene {
         if (field !== null) for (const fn of this.fieldTapListeners) fn(field);
         return;
       }
-      // Fling with the finger's recent velocity, decayed by however long it then rested,
-      // so a pause before lifting doesn't fling (Codex review, PR #11). Cancels never fling.
-      const rested = (performance.now() - this.pan.lastT) / 1000;
-      const keep = kind === 'drop' && rested < 0.1 ? Math.exp(-PAN_FRICTION * 4 * rested) : 0;
-      this.panVelocity = { x: this.pan.vx * keep, y: this.pan.vy * keep };
-      this.pan = undefined;
+      this.cam.endPan(kind === 'drop', performance.now());
       return;
     }
     this.endDrag(e, kind);
@@ -1230,7 +1077,7 @@ export class MapScene {
     }
     // A tap on a kid: put it back untouched, and open its card (GUI_MVP §18.1). The view must
     // be as it was at the press: a camera or viewport change makes it something else.
-    if (tap && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.viewKey() === tap.view) {
+    if (tap && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
       this.cancelActiveDrag();
       for (const fn of this.gestureListeners) fn('tap');
       if (tap.candidates) for (const fn of this.kidChoiceListeners) fn(tap.candidates);
@@ -1242,7 +1089,7 @@ export class MapScene {
     const w = this.toWorld(e);
     // A view change since the last frame (camera, viewport, insets) also restarts the dwell,
     // checked here too: no frame may have run in between (Codex review, PR #50).
-    if (this.viewKey() !== this.lastView) {
+    if (this.cam.key() !== this.lastView) {
       this.home?.restartDwell();
       for (const t of this.fieldTargets) t.restartDwell();
     }
@@ -1429,8 +1276,8 @@ export class MapScene {
     const limit = {
       minX: this.cam.x - kid.box.left,
       maxX: this.cam.x + width / z - kid.box.right,
-      minY: this.cam.y + this.insets.top / z - kid.box.top,
-      maxY: this.cam.y + (height - this.insets.bottom) / z - kid.box.bottom,
+      minY: this.cam.y + this.cam.insets.top / z - kid.box.top,
+      maxY: this.cam.y + (height - this.cam.insets.bottom) / z - kid.box.bottom,
     };
     if (limit.minY > limit.maxY) limit.maxY = limit.minY;
     if (limit.minX > limit.maxX) limit.maxX = limit.minX;
@@ -1522,14 +1369,8 @@ export class MapScene {
     const r = this.homeScreenRect();
     const { width, height } = this.app.screen;
     const min = this.art.home!.target.minimumProjectedSidePx;
-    const onScreen = r.left >= 0 && r.right <= width && r.top >= this.insets.top && r.bottom <= height - this.insets.bottom;
+    const onScreen = r.left >= 0 && r.right <= width && r.top >= this.cam.insets.top && r.bottom <= height - this.cam.insets.bottom;
     return onScreen && r.right - r.left >= min && r.bottom - r.top >= min && this.homeFits(r, this.heldScreenRect());
-  }
-
-  /** Everything about the view that moves the target on screen. */
-  private viewKey(): string {
-    const { width, height } = this.app.screen;
-    return `${this.cam.x},${this.cam.y},${this.cam.zoom},${width},${height},${this.insets.top},${this.insets.bottom}`;
   }
 
   /** What a release of the held kid over field `i` would do (§22.4), or null. */
@@ -1556,7 +1397,7 @@ export class MapScene {
     if (!this.drag || this.drag.interrupted || this.inputPaused) return false;
     const r = this.fieldScreenRect(i);
     const { width, height } = this.app.screen;
-    const onScreen = r.left >= 0 && r.top >= this.insets.top && r.right <= width && r.bottom <= height - this.insets.bottom;
+    const onScreen = r.left >= 0 && r.top >= this.cam.insets.top && r.right <= width && r.bottom <= height - this.cam.insets.bottom;
     // Its label needs room too; without it, assigning is done from Garden → Fields (§22.4).
     return onScreen && r.right - r.left >= 44 && r.bottom - r.top >= 44 && this.homeFits(r, this.heldScreenRect());
   }
@@ -1572,7 +1413,7 @@ export class MapScene {
     }
     // The view this frame, against the last: a moved camera restarts any dwell. Recorded here,
     // before any early return, so a field's dwell sees each frame's change only once.
-    const viewNow = this.viewKey();
+    const viewNow = this.cam.key();
     const viewMoved = viewNow !== this.lastView;
     const fieldPoint = this.drag ? this.camera.toLocal(this.dragScreen) : null;
     const overField = fieldPoint ? this.fieldTargets.findIndex((t) => t.contains(fieldPoint)) : -1;
@@ -1618,7 +1459,7 @@ export class MapScene {
     }
     for (const t of this.fieldTargets) t.reset();
     if (!this.home) return;
-    const view = this.viewKey();
+    const view = this.cam.key();
     const moved = view !== this.lastView;
     this.lastView = view;
     const point = this.drag ? this.camera.toLocal(this.dragScreen) : null;
@@ -1684,7 +1525,7 @@ export class MapScene {
 
   /** A kid press held past 220 ms, or under a view that changed, is a drag (§18.1). */
   private promoteExpiredTap(): void {
-    if (this.kidTap && (performance.now() - this.kidTap.t > TAP_MS || this.viewKey() !== this.kidTap.view)) this.promoteToDrag();
+    if (this.kidTap && (performance.now() - this.kidTap.t > TAP_MS || this.cam.key() !== this.kidTap.view)) this.promoteToDrag();
   }
 
   private frame(dt: number): void {
@@ -1716,7 +1557,7 @@ export class MapScene {
     this.updateHome();
     this.decorationsView?.hideSplashes();
     // Motion marks only when the player is zoomed in enough to read them (D-100).
-    const marks = this.zoomFactor >= (this.art.rig.marksMinZoom ?? 0);
+    const marks = this.cam.factor >= (this.art.rig.marksMinZoom ?? 0);
     for (const k of kids) {
       const view = this.views.get(k.id);
       if (!view) continue;
@@ -1833,8 +1674,8 @@ export class MapScene {
       const ramp = (into: number, z: number) => Math.min(1, Math.max(0, 1 - into / z));
       const zx = zone(width);
       const ex = -ramp(this.dragScreen.x, zx) + ramp(width - this.dragScreen.x, zx);
-      const top = this.insets.top;
-      const bottom = height - this.insets.bottom;
+      const top = this.cam.insets.top;
+      const bottom = height - this.cam.insets.bottom;
       const held = this.heldScreenBox();
       // The zones share what's left after the kid's own height, so a neutral band survives
       // even on short landscape screens.
@@ -1848,9 +1689,7 @@ export class MapScene {
       // A press that may still be a tap on the kid (§18.1) never moves the map.
       const maybeTap = this.kidTap !== null && performance.now() - this.kidTap.t <= TAP_MS;
       if ((ex || ey) && !this.drag.noRoom && !overHome && !overField && !maybeTap) {
-        this.cam.x += ex * EDGE_SPEED * step;
-        this.cam.y += ey * EDGE_SPEED * step;
-        this.applyCamera();
+        this.cam.moveBy(ex * EDGE_SPEED * step, ey * EDGE_SPEED * step);
         // The map moved under a still finger: keep the held kid under it.
         const w = this.camera.toLocal(this.dragScreen);
         this.drag.x = w.x;
@@ -1858,15 +1697,7 @@ export class MapScene {
       }
       return;
     }
-    if (!this.pan && (this.panVelocity.x || this.panVelocity.y)) {
-      this.cam.x += this.panVelocity.x * step;
-      this.cam.y += this.panVelocity.y * step;
-      this.applyCamera();
-      const decay = Math.exp(-PAN_FRICTION * step);
-      this.panVelocity.x *= decay;
-      this.panVelocity.y *= decay;
-      if (Math.hypot(this.panVelocity.x, this.panVelocity.y) < 5) this.panVelocity = { x: 0, y: 0 };
-    }
+    this.cam.coast(step);
   }
 
   private handle(e: GameEvent): void {
