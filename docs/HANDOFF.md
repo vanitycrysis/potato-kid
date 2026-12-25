@@ -28,6 +28,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | BUSY-TESTS | Two unit tests no longer fail on a busy computer | merged |
 | ART-AUDIT | Batch 8: eight wild kids redrawn (55 done). Before and after in `art/review/redraws/batch-8.png` | merged |
 | ART-AUDIT | Batch 7: Baker, Lighthouse, Glassblower, Stone, Tea, Wind, Mushroom and Sail under the template rule (63 done). `art/review/redraws/batch-7.png` | merged |
+| ART-AUDIT | Batch 10: Storybook, Cushion, Spool, Pocket Watch, Ring Planet and Paper Town, one faulty detail corrected each (69 done). `art/review/redraws/batch-10.png` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -35,14 +36,14 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Batch 10**, on `chatgpt/redraw-10` (worktree `../potato-kid-work2`): six wild kids with one faulty detail corrected each; with an `art-reviewer`.
-2. **Batch 9**, on `chatgpt/redraw-9` (worktree `../potato-kid-sketches`): Blizzard 04, Cocoa 01, Crystal 11, Forge 09, Sprout 07 and Yo-Yo 14 are built and need their review; Builder 17 and Steam 19 are being built (prompt `.review/kit/batch-9-build2-prompt.md`). **The owner approves no more designs** (D-119): Claude picks.
-3. **SLEEP-Z**, on `claude/sleep-z` (worktree `../potato-kid-chatgpt`): the sleeping "z" marks behind the kid; second round with Codex, then an art review and a code review.
+1. **Batch 9**, on `chatgpt/redraw-9` (worktree `../potato-kid-sketches`): Blizzard 04, Cocoa 01, Crystal 11, Forge 09, Sprout 07 and Yo-Yo 14 are built and need their review; Builder 17 and Steam 19 are being built (prompt `.review/kit/batch-9-build2-prompt.md`). **The owner approves no more designs** (D-119): Claude picks.
+2. **SLEEP-Z**, on `claude/sleep-z` (worktree `../potato-kid-chatgpt`): the sleeping "z" marks behind the kid; second round with Codex, then an art review and a code review.
+3. **TEMPLATE-REDRAW**, first half, is being sketched in `../potato-kid-work2/.review/sketches11/` (prompt `.review/kit/sketches-11-prompt.md`): Claude picks, Astra builds.
 4. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
-1. **TEMPLATE-REDRAW** once batches 9 and 10 are in, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
+1. **TEMPLATE-REDRAW**, the 18 merged kids that stray from the template rule (D-120). Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
 2. **Engineering whenever Codex is busy or limited** (D-111). The D-101 list is done but for SHIMMER, which waits for a look on the S26 Ultra.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 

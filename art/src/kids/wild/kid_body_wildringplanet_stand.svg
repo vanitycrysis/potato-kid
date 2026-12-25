@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Ring Planet Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><g transform="rotate(-18 128 125)"><ellipse cx="128" cy="125" rx="110" ry="39" fill="#e2bf77" stroke="#1a1a1a" stroke-width="7.5"/><ellipse cx="128" cy="125" rx="91" ry="20" fill="#fff1d5" stroke="#1a1a1a" stroke-width="6"/></g><circle cx="128" cy="125" r="78" fill="#e2bf77" stroke="#1a1a1a" stroke-width="7.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Ring Planet Kid body</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-18 128 125)">
+      <path d="M18 125 A110 39 0 0 1 238 125 C238 201 18 201 18 125 Z" fill="#e2bf77"/>
+      <path d="M37 125 A91 20 0 0 1 219 125 C219 177 37 177 37 125 Z" fill="#fff1d5" stroke-width="6"/>
+    </g>
+    <circle cx="128" cy="125" r="78" fill="#e2bf77"/>
+    <g transform="rotate(-18 128 125)">
+      <path d="M18 125 C18 201 238 201 238 125 H219 C219 177 37 177 37 125 Z" fill="#e2bf77" stroke="none"/>
+      <path d="M18 125 C18 201 238 201 238 125"/>
+      <path d="M37 125 C37 177 219 177 219 125" stroke-width="6"/>
+    </g>
+  </g>
+</svg>
