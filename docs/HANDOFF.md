@@ -33,7 +33,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | SLEEP-Z | The sleeping "z" marks rise from behind the kid, and under any kid standing close behind it | merged |
 | TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
 | EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
-| TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. Every ordinary kid now keeps to the template rule. `art/review/redraws/template-2.png` | merged |
+| TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. `art/review/redraws/template-2.png` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -41,7 +41,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`).
+1. **Snowman and Sundae**, on `chatgpt/redraw-13` (worktree `../potato-kid-sketches`, prompt `.review/kit/sketches-13-prompt.md`): the last two ordinary kids that break the template rule. The sheet of all kids showed them. Then no kid art is left on the list; all 99 are on the permanent check (`art/kid_checks.json`).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
@@ -52,7 +52,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 ## The kit
 
-`potato-kid-claude/.review/kit/` is not tracked and exists on this machine only: the prompt for the batch 7 sketches, an example of a fix-round prompt and of findings, and `before-after-sheets.py <batch> <kids,comma> <capture folders under .review, newest first>`, which writes the owner's sheet and the habit strips into `art/review/`. The "before" captures of all 99 kids are in `.review/audit/`. Commit Codex's files with `git -c user.name=ChatGPT -c user.email=noreply@openai.com`.
+`potato-kid-claude/.review/kit/` is not tracked and exists on this machine only: the prompt for the batch 7 sketches, an example of a fix-round prompt and of findings, and `before-after-sheets.py <batch> <kids,comma> <capture folders under .review, newest first>`, which writes the owner's sheet and the habit strips into `art/review/`; `merge-art.py`; and `all-kids.mjs`, which draws every kid on one sheet (`art/review/all-kids.png`). The "before" captures of all 99 kids are in `.review/audit/`. Commit Codex's files with `git -c user.name=ChatGPT -c user.email=noreply@openai.com`.
 
 ## Things worth knowing
 
@@ -70,6 +70,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-24-c.apk` (47 kids). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25.apk` (all of #157). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.
