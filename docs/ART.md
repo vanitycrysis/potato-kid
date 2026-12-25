@@ -97,7 +97,7 @@ Motion carries a kid a little outside its lifetime box, so every box grows by `M
 
 ### Marks (D-100)
 
-Marks are small drawings (`art/src/fx/fx_mark_*.svg`: z, dust, spark, star, note, drop, tick, steam, leaf, snow, bubble, flame, ring) shown with a frame. They show only at the zoom the map opens at or closer (`marksMinZoom`), and never under reduced motion. Place a mark from an attachment (`anchor: 'head_top'`), so it sits right on every body shape.
+Marks are small drawings (`art/src/fx/fx_mark_*.svg`: z, dust, spark, star, note, drop, tick, steam, leaf, snow, bubble, flame, ring) shown with a frame. They show only at the zoom the map opens at or closer (`marksMinZoom`), and never under reduced motion. Place a mark from an attachment (`anchor: 'head_top'`), so it sits right on every body shape. A mark with `behind: true` is drawn behind its own kid, and under any kid standing close behind that one, so it can rise past them without crossing a face.
 
 A mark in front of a kid must never cross its face. The torso's attachment point is only about 30 px below the smirk, so a mark placed "above the torso" lands on the face: place steam and sparks beside the prop they come from (the Tea Kid's cup is 84 px to the right of the torso point), or draw the mark `behind`.
 
