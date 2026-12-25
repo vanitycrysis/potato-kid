@@ -53,7 +53,7 @@ describe('which clip a kid shows (scheduler.priority)', () => {
     expect(new ClipPicker(both, undefined, true).advance(asleep, false, FRAME)).toMatchObject({ name: 'sleep', clip: own });
     expect(new ClipPicker(both).advance(asleep, false, FRAME).clip).toBe(rig.clips.sleep);
     // A rig without that clip: the shared one.
-    const shared = { ...both.clips };
+    const shared: typeof rig.clips = { ...both.clips };
     delete shared.sleep_wild;
     expect(new ClipPicker({ ...rig, clips: shared }, undefined, true).advance(asleep, false, FRAME).clip).toBe(rig.clips.sleep);
   });
