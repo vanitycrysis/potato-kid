@@ -34,6 +34,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
 | EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
 | TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. `art/review/redraws/template-2.png` | merged |
+| TEMPLATE-REDRAW | The last three, which were on no list: Snowman (hat and buttons, no snow body), Sundae (a glass in the hand) and Festival (a drum on the head, a beater in the hand). All 68 ordinary kids now keep the template rule. `art/review/redraws/template-3.png` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -41,7 +42,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Snowman, Sundae and Festival**, on `chatgpt/redraw-13` (worktree `../potato-kid-sketches`, prompts `.review/kit/*13*`): the last three ordinary kids that break the template rule; a reviewer held all 68 against it. Snowman and Sundae are built and accepted; Festival is sketched, then built. Then no kid art is left on the list; all 99 are on the permanent check (`art/kid_checks.json`).
+1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`), and all 68 ordinary ones were held against the template rule one by one (`art/review/all-kids.png`).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
@@ -70,6 +71,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25.apk` (all of #157). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-b.apk` (every redraw). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.
