@@ -77,7 +77,7 @@ If a session ends abruptly, unposted Codex results are in `~/.claude/plugins/dat
 
 ## Reviewing art
 
-See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run art:kids` must pass, then a fresh `art-reviewer` subagent reviews every drawing and frame for Claude ("Long runs", above), then the owner sees it.
+See `docs/ART.md`, "Review". In short: Codex checks its own work and `npm run art:kids` must pass, then a fresh `art-reviewer` subagent reviews every drawing and frame for Claude ("Long runs", above). The owner does not approve designs any more (D-119); the before and after sheets are there to look at.
 
 ## Builds for the owner
 

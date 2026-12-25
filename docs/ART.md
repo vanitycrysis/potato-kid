@@ -56,7 +56,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Cover 
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
 | `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined. `-- --all` also reports the drawing rules for the older costumes |
-| `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names |
+| `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names. A wild kid's sketch is its whole body; the script adds the game's face and shows today's kid beside it. It refuses a body for an ordinary kid |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
 | `PK_REVIEW=<ids> npx playwright test -c playwright.preview.config.ts review.spec` | Captures those kids through the engine, every body with every face, colour and grey, into `.review/` |
@@ -113,7 +113,7 @@ Four costumes are one drawing with their stand, so the part that should spin can
 
 1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
 2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, kids that do not read as their name (D-098, D-109), and ordinary kids that are no longer the plain kid with something added (D-113). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
-3. **The owner** sees it after that.
+3. **The owner** does not approve designs one by one any more (D-119). They can look at the before and after sheets in `art/review/`.
 
 A prompt that worked is in the history of PR #127: name the decisions to judge against, quote the template rule (D-113) word for word, list the files, say what changed since the last round, and ask for a verdict per kid.
 
