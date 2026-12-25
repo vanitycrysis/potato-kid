@@ -34,7 +34,8 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
 | EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
 | TEMPLATE-REDRAW | Second half: Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market. `art/review/redraws/template-2.png` | merged |
-| TEMPLATE-REDRAW | The last three, which were on no list: Snowman (hat and buttons, no snow body), Sundae (a glass in the hand) and Festival (a drum on the head, a beater in the hand). All 68 ordinary kids now keep the template rule. `art/review/redraws/template-3.png` | merged |
+| TEMPLATE-REDRAW | The last three, which were on no list: Snowman (hat and buttons, no snow body), Sundae (a glass in the hand) and Festival (a drum on the head, a beater in the hand). `art/review/redraws/template-3.png` | merged |
+| RESTORE-21 | The owner prefers the old versions: all 21 kids of TEMPLATE-REDRAW are back as at 8779965, with Snowman's snowy hat and Sculpture Park's blue bird kept. The template rule is wider, and approved kids are guarded by `npm run art:kids` (D-113, D-121) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -42,7 +43,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`), and all 68 ordinary ones were held against the template rule one by one (`art/review/all-kids.png`).
+1. **No kid art is left on the list.** All 99 kids are drawn and on the permanent check (`art/kid_checks.json`); all are on one sheet, `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
@@ -61,7 +62,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 - **Look at what a mark becomes at game size.** Correctly placed marks still read wrong: icing as droppings, steam as a stray hair, black crumbs as flies. No check finds that; opening the frames does.
 - **CI's runners are slow and have four cores.** A test must not hope to catch a pose that lasts one clip frame (hold it with `debugPose`), nor assume that all of a costume's files load at once: Pixi loads one per core. To reproduce here, set `hardwareConcurrency` to 4 in an init script.
 - **Recurring faults in Codex's drawings:** black clots where the body's outline runs beside an opening's edge; a curve on the belly that reads as a second mouth; patches held by nothing; parts that read as extra legs; steps where two parts join. The full list of lessons is in the kit's prompt.
-- **The template rule (D-113) goes into every prompt to Astra,** word for word. Claude's earlier advice, "the kid is the thing", was wrong for ordinary kids.
+- **The template rule (D-113) goes into every prompt to Astra,** word for word. That includes the owner's addition of 2026-12-25: a kid may sit inside or behind an object. Claude had read the first wording too strictly and replaced 21 kids the owner liked (D-120, D-121). Claude's earlier advice, "the kid is the thing", was wrong for ordinary kids.
 - **When a hand prop misses the arm in a wave, move the whole prop first** (its pivot in `kid_rig_v2.json`), before stretching or shrinking a part of it. Tea's handle grew into a saucepan's before that was tried; a small grid of pivots and scales run through `npm run art:kids -- --types tea` found the place in a minute.
 - **Leave a sketch that reads alone.** In batches 7 and 8 the corrections asked for between sketch and build made four good designs worse (Lighthouse's beam, Tea's cup, Wind-up Key, Puppet Theatre), and each went back to its sketch. Ask only for real faults, and show the sketch beside the built kid in every review.
 - **A piped test run hides its exit code.** Read the pass count (14 of 99 captures once failed behind an exit code of 0).
@@ -71,6 +72,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-b.apk` (every redraw). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-c.apk` (the 21 old kids are back). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.

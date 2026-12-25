@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Picnic Kid - gingham folded over the rim</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fff1d5" d="M67 173 H172 V209 Q172 218 163 218 H76 Q67 218 67 209 Z"/>
+    <path fill="#bd655b" stroke="none" d="M70 176 H93 V196 H70 Z M119 176 H145 V196 H119 Z M93 196 H119 V215 H93 Z M145 196 H169 V208 Q169 215 163 215 H145 Z"/>
+  </g>
+</svg>

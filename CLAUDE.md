@@ -17,7 +17,7 @@ The owner talks only to you. **Codex** fills the ChatGPT role, and you call it t
 3. Run `/codex:review` on every one of your PRs before merging to `main`. Post its review to the PR, labelled as Codex's.
 4. Review Codex's art and audio yourself, critically.
 5. Disagreements go in the PR. If one round doesn't settle them, bring both positions to the owner.
-6. **Art is Codex's** (owner, D-107, 2026-12-22; it replaces D-096). Codex draws kids, costumes, effects and animation; **you review it** before the owner sees it. Open every drawing and every animation frame, large and at game size (D-098, D-109): props touch the arm that holds them, the parts of one object connect, nothing covers the face (D-045), no stem on the head (D-097), no stray lines, and the kid plainly reads as the thing it is named after. The rules and the workflow are in `docs/ART.md`.
+6. **Art is Codex's** (owner, D-107, 2026-12-22; it replaces D-096). Codex draws kids, costumes, effects and animation; **you review it** before the owner sees it. Open every drawing and every animation frame, large and at game size (D-098, D-109): props touch the arm that holds them, the parts of one object connect, nothing covers the face (D-045), no stem on the head (D-097), no stray lines, and the kid plainly reads as the thing it is named after. **Never replace a kid the owner approved without asking them first** (D-121); new kids need no approval (D-119). The rules and the workflow are in `docs/ART.md`.
 
 ## Long runs without the owner (D-111)
 

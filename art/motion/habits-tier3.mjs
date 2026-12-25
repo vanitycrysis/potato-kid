@@ -1,7 +1,7 @@
 // Habits of the tier 3 kids (and Lantern, the first of tier 4), D-099. See habits.mjs for how
 // habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, mark, MID, part, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
+import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
 import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier3 = {
@@ -19,17 +19,18 @@ export const tier3 = {
     };
   }),
 
-  /** The cherry rolls down to the pink scoop. A quick lift rolls it back into place. */
-  sundae: bake(2.5, (t, i) => {
-    const roll = keys([[1, 0], [10, -18, 'in'], [12, -20, 'out'], [14, -20], [20, 6], [25, -2], [29, 0]])(i);
-    const lift = keys([[10, 0], [13, 3], [17, -8, 'out'], [22, 1], [27, 0]])(i);
-    const dip = roll * roll * 0.025;
+  /** Sundae Kid: the cherry jumps off the top, hangs, and lands back with a wobble through the whole bowl. */
+  sundae: bake(2.4, (t) => {
+    const up = hop(t, 0.4, 0.6, 16);
+    const wob = shake(t, 1.0, 0.9, 3, 1);
     return {
-      rot: keys([[5, 0], [12, 1.5], [17, -1.7], [23, 0.4], [28, 0]])(i), pivotY: MID,
-      faceY: keys([[2, 0], [9, -3], [13, -2], [18, -4], [25, 0]])(i),
-      hands: lift ? { hand_right: [0, lift] } : undefined,
+      sx: 1 + 0.035 * wob,
+      sy: keys([[0, 1], [0.3, 0.95, 'out'], [0.45, 1.03, 'out'], [0.98, 1.01], [1.06, 0.95, 'in'], [1.3, 1, 'out']])(t) - 0.035 * wob,
+      faceY: up * 0.12,
       parts: {
-        [part('sundae', 'front_cherry')]: { about: [208, 51], x: roll, y: dip, rot: 4.2 * roll },
+        [part('sundae', 'front_cherry')]: { y: up, rot: up * -1.2, about: 'centre' },
+        [part('sundae', 'front_rim')]: { rot: 1.5 * wob },
+        [part('sundae', 'back_bowl')]: { rot: 1.5 * wob },
       },
     };
   }),
@@ -257,13 +258,15 @@ export const tier3 = {
     };
   }),
 
-  /** Swing the lamp out to light the path, then bring it back to the gate. */
-  lantern: bake(2.5, (t, i) => {
-    const staff = part('lantern', 'front_staff');
-    const reach = keys([[0, 0], [5, -0.18], [12, 1, 'out'], [17, 0.91], [24, -0.08], [29, 0]])(i);
+  /** The wick nearly goes out, then flares back to life. */
+  lantern: bake(2.25, (t, i) => {
+    const light = keys([[0, 1], [4, 0.84], [6, 1.06], [11, 0.35], [13, 0.37], [16, 1.42, 'out'], [20, 0.88], [23, 1.08], [26, 1]])(i);
     return {
-      faceX: reach * 5, faceY: -3 * reach,
-      parts: { [staff]: { about: [211, 164], rot: 4.6 * reach } },
+      face: i === 15 || i === 16 ? 'blink' : 'inherit',
+      faceY: 4 * (1 - light),
+      parts: {
+        [part('lantern', 'front_flame')]: { about: [128, 208], sy: light, sx: 0.6 + 0.4 * light, rot: 14 * (1 - light) },
+      },
     };
   }),
 };

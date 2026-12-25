@@ -45,23 +45,22 @@ export const habits = {
     };
   }),
 
-  /** The crest draws back, breaks to the right and throws a pair of drops. */
-  water: bake(2.5, (t, i) => {
-    const wave = part('water', 'front_wave');
-    const swell = frame => {
-      const travel = keys([[0, 0], [6, -9], [12, 13, 'out'], [18, -4], [23, 2], [29, 0]])(frame);
-      const height = keys([[0, 1], [7, 1.09], [13, 0.74], [19, 1.04], [24, 0.98], [29, 1]])(frame);
-      return {
-        faceX: travel * 0.32, faceY: (1 - height) * 11,
-        parts: { [wave]: { about: [128, 67], x: travel, sy: height, sx: 1.5 - height * 0.5 } },
-      };
-    };
+  /** Water wrings out the hood with a two-beat shake. Drops break off its curved sides. */
+  water: bake(2, (t, i) => {
+    // All three cuts of the hood share the pool's width. Project from that common fit.
+    const pool = part('water', 'front_pool');
+    const pose = frame => ({
+      rot: keys([[0, 0], [4, -4], [7, 5], [10, -5], [13, 4], [16, -2], [19, 1], [23, 0]])(frame),
+      pivotY: MID,
+      ...stretch(keys([[0, 1], [4, 0.96], [7, 1.02], [13, 1.01], [16, 0.98], [22, 1]])(frame)),
+    });
     return {
-      ...swell(i), face: i === 12 || i === 13 ? 'blink' : 'inherit',
-      marks: [
-        cast('drop', onPart(swell(10), wave, 175, 42), i - 10, 12, 41, 47, { size: 0.4, arc: 31, angle: -47, spin: 68 }),
-        cast('drop', onPart(swell(12), wave, 176, 50), i - 12, 9, 10, 44, { size: 0.28, arc: 11, angle: -35, spin: 58 }),
-      ],
+      ...pose(i), face: i >= 6 && i <= 10 ? 'blink' : 'inherit',
+      marks: [7, 10, 13].map(start => {
+        const side = start === 10 ? -1 : 1;
+        return cast('drop', onPart(pose(start), pool, 128 + 83 * side, 89), i - start, 8,
+          55 * side, 18, { arc: 26, size: start === 13 ? 0.45 : 0.65, angle: -90 * side, spin: 90 * side });
+      }),
     };
   }),
 
@@ -147,28 +146,20 @@ export const habits = {
     return pose;
   }),
 
-  /** A drop of meltwater swells at the brim. Dodge it and watch it fall. */
-  snowman: bake(2.5, (t, i) => {
-    const hat = part('snowman', 'front_hat');
-    const lean = keys([[0, 0], [9, -1.5], [13, -1.5], [17, 4], [20, 4], [25, -0.7], [29, 0]])(i);
-    const tip = keys([[0, 0], [11, -9], [14, -9], [18, 3], [22, -1], [27, 0]])(i);
-    const pose = {
-      rot: lean, pivotY: MID,
-      faceX: keys([[2, 0], [9, -0.8], [20, -0.8], [27, 0]])(i),
-      faceY: keys([[2, 0], [9, -3], [14, -3], [21, 4], [23, 4], [28, 0]])(i),
-      face: i === 16 || i === 17 ? 'blink' : 'inherit',
-      parts: { [hat]: { rot: tip } },
+  /** Snowman Kid: tips the snowy hat on its head, nearly loses it, and sets it straight. */
+  snowman: bake(2.4, (t) => {
+    const tip = keys([[0, 0], [0.4, -9, 'out'], [0.8, 14, 'inOut'], [1.05, 17, 'out'], [1.3, -4, 'out'], [1.6, 2], [1.9, 0, 'inOut']])(t);
+    return {
+      rot: tip * 0.22,
+      pivotY: MID,
+      ...stretch(keys([[0, 1], [0.95, 1], [1.08, 1.04, 'out'], [1.35, 0.96, 'in'], [1.7, 1, 'out']])(t)),
+      face: t > 0.95 && t < 1.2 ? 'blink' : 'inherit',
+      parts: {
+        [part('snowman', 'front_hat')]: { rot: tip, x: tip * 0.5 },
+        [part('snowman', 'front_buttons')]: { y: keys([[0, 0], [1.08, -2, 'out'], [1.35, 1.5], [1.7, 0]])(t) },
+      },
+      marks: [fly('snow', HEAD, t, 1.05, 0.9, 54, -30, 18, 60, { s0: 0.5, rot: 120 }), fly('snow', HEAD, t, 1.2, 0.9, 40, -18, 10, 52, { s0: 0.4, rot: -120 })],
     };
-    if (i >= 3 && i <= 22) {
-      const size = keys([[3, 0.09], [12, 0.53], [19, 0.53], [22, 0.27]])(i);
-      const fall = Math.max(0, i - 13);
-      const brim = fall ? { rot: -1.5, pivotY: MID, parts: { [hat]: { rot: -9 } } } : pose;
-      const slide = keys([[3, 0], [13, 1, 'in']])(i);
-      const [anchor, x, y] = onPart(brim, hat, 88 - 20 * slide, 68 - 8 * slide);
-      pose.marks = [mark('drop', anchor, x - 5.5 * fall, y + 15 * size + 1.47 * fall * fall,
-        { s: size, a: Math.min(1, (23 - i) / 3) })];
-    }
-    return pose;
   }),
 
   /** Linger over a warm bath. One low puff uncurls from the rim and sways back to rest. */

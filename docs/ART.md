@@ -8,7 +8,8 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 
 | Rule | What it means | Decision |
 |---|---|---|
-| **The template rule** | Every ordinary kid is the plain kid below with something added: same potato body, same stubby arms, same stubby legs, same face. It wears or holds the thing; it never becomes the thing, and nothing encloses the body or stands in for it. Only specials and rares are exempt | D-113 |
+| **The template rule** | Every ordinary kid is the plain kid below with something added: same potato body, same stubby arms, same stubby legs, same face. It wears or holds the thing, or sits inside or behind it, even if that hides its arms or legs. The face never changes, and the kid never becomes the object. Only specials and rares are exempt | D-113, D-121 |
+| **Approved kids stay** | A kid the owner approved is never replaced or redrawn without asking the owner first. New kids need no approval. The approved ones are listed in `art/kid_checks.json` (`approved`) with a fingerprint, and `npm run art:kids` fails if one changes. The 21 kids of D-121 are approved as they are, whatever another rule here says | D-121, D-119 |
 | The face is fixed | Two dot eyes and the small smirk, with blink and asleep states. Nothing else on a kid may read as a facial feature: no brows, nose, cheeks, teeth, ears. A stroke near the eyes reads as a brow, and two arcs with a curl between them read as a face, so check marks and effects for this too | D-045 |
 | The face is clear | Nothing in front covers or crowds the eyes or smirk, on any of the four faces, in any pose | D-045 |
 | A potato kid of its thing | Not just the thing. Ask what a kid of tea wears or does: it holds its cup with the tea bag over the rim, rather than carrying a teapot on its head | D-116 |
@@ -20,7 +21,7 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 
 `npm run art:kids` checks the measurable ones. The review checks the rest.
 
-The plain kid, as the game draws it: four bodies across, four faces down. Cover an ordinary kid's costume, and one of these must be left.
+The plain kid, as the game draws it: four bodies across, four faces down. Take an ordinary kid's costume away, and one of these must be left.
 
 ![The plain kid on its four bodies with its four faces](../art/review/plain-kid.png)
 
@@ -55,7 +56,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Cover 
 |---|---|
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
-| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. Every kid is listed; a new one is added with its art |
+| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. A kid the owner approved must be exactly as approved. Every kid is listed; a new one is added with its art |
 | `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names. A wild kid's sketch is its whole body; the script adds the game's face and shows today's kid beside it. It refuses a body for an ordinary kid |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
@@ -109,12 +110,12 @@ Every kid has one: two or three seconds, a small wind-up, one clear action, a se
 
 Hand props have little room to move. Turned toward the body they cross the face (the wide face's eye is 17 px from the hand's column); turned away they leave the box. Small turns, lifts and bobs work; a tall prop (the Blacksmith's hammer, the Bouquet) mostly rises and falls. To spin, a part must turn about its own middle (`about: 'centre'`), and its drawing must be the spinning thing alone.
 
-Four costumes are one drawing with their stand, so the part that should spin cannot: Sky Fair's wheel, Windmill's sails, Pinwheel's wheel and Sculpture Park's spiral. Their habits work around it. Splitting each drawing into two components would let them turn.
+A part that spins is its own component: Sky Fair's wheel, Steamboat's paddle wheel, Windmill's sails, the Pinwheel. Something that turns to face another way needs a drawing per view: Sculpture Park's dove has three, one shown at a time and the others folded away (scale 0). A part that rides on another hand prop is listed as `mounted` in `art/kid_checks.json`, with the `joined` pairs that lead to the part in the hand.
 
 ## Review
 
 1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
-2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, kids that do not read as their name (D-098, D-109), and ordinary kids that are no longer the plain kid with something added (D-113). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
+2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, kids that do not read as their name (D-098, D-109), and ordinary kids that are no longer the potato kid, or whose face changed (D-113). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
 3. **The owner** does not approve designs one by one any more (D-119). They can look at the before and after sheets in `art/review/`.
 
 A prompt that worked is in the history of PR #127: name the decisions to judge against, quote the template rule (D-113) word for word, list the files, say what changed since the last round, and ask for a verdict per kid.
