@@ -661,12 +661,12 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Broad thread reel with projecting oval end flanges.",
+      "concept": "Broad reel with oval flanges and a single thread curling out of the lower windings.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildspool_stand",
           "boundsPx": [
-            27,
+            15,
             27,
             216,
             225
@@ -678,9 +678,9 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        27,
+        15,
         24,
         216,
         225
@@ -802,15 +802,15 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Plump concave-sided square pillow with four oversized tied corners.",
+      "concept": "Plump square pillow with small pointed corners and a seam along the left edge.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildcushion_stand",
           "boundsPx": [
-            25,
-            19,
-            229,
-            224
+            34,
+            33,
+            222,
+            212
           ]
         }
       },
@@ -819,12 +819,12 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        25,
-        16,
-        229,
-        224
+        34,
+        30,
+        222,
+        212
       ],
       "clips": [
         "idle",
@@ -943,14 +943,14 @@
       "collection": "rare",
       "tier": null,
       "tierAuthority": "Claude simulator; null is a handoff placeholder, never valid shipping tier",
-      "concept": "Round globe with a broad oblique rear ring, exposed on both sides without crossing the face.",
+      "concept": "Round globe with a tilted ring passing in front of its lower edge.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildringplanet_stand",
           "boundsPx": [
             18,
             43,
-            237,
+            239,
             207
           ]
         }
@@ -960,11 +960,11 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         18,
         40,
-        237,
+        239,
         207
       ],
       "clips": [
@@ -1319,14 +1319,14 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Round case with large winding crown and attached short chain; dial details above face.",
+      "concept": "Round case with a closed winding bow on the crown and a dial above the face.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpocketwatch_stand",
           "boundsPx": [
             44,
-            21,
-            236,
+            9,
+            212,
             214
           ]
         }
@@ -1336,11 +1336,11 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         44,
-        18,
-        236,
+        6,
+        212,
         214
       ],
       "clips": [
@@ -1413,7 +1413,7 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Two bowed open page lobes and a pronounced central top notch.",
+      "concept": "Two bowed open pages with a central notch and one turned upper corner.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildstorybook_stand",
@@ -1430,7 +1430,7 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         24,
         41,
@@ -1883,7 +1883,7 @@
       "collection": "special",
       "tier": 6,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Three joined folded houses with unequal roof heights; face on middle paper panel.",
+      "concept": "Three joined paper houses with connected roof folds and a four-pane window on each outer panel.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildpapertown_stand",
@@ -1900,7 +1900,7 @@
         116
       ],
       "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
         21,
         17,

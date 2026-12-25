@@ -1,8 +1,8 @@
 // Habits of the tier 3 kids (and Lantern, the first of tier 4), D-099. See habits.mjs for how
 // habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
-import { bake, clamp01, keys, sin } from './lib.mjs';
+import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
+import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier3 = {
   /** A tiny take-off. The cape fills, then lags behind as the feet touch down. */
@@ -70,58 +70,36 @@ export const tier3 = {
     };
   }),
 
-  /** Inflate against the hot glass, hold the full sphere, then let it lift free. */
-  glassblower: bake(2.8, (t, i) => {
-    const pipe = part('glassblower', 'front_pipe');
-    const breath = keys([[0, 0], [5, 1], [21, 1], [28, 0]])(i);
-    const pose = {
-      ...stretch(1 + 0.03 * breath),
-      parts: { [pipe]: { about: [207, 162], y: -6, rot: -9 * breath } },
-    };
-    const s = keys([[6, 0.28], [17, 1.28, 'out'], [19, 1.21], [31, 1.32]])(i);
-    const rise = clamp01((i - 19) / 12);
-    if (i >= 6 && i < 31) {
-      const [, x, y] = onPart(pose, pipe, 231, 139);
-      const r = 15 * s - 3;
-      pose.marks = [mark('bubble', HAND, x + 0.6 * r + 28 * rise, y - 0.8 * r - 76 * rise,
-        { s, a: Math.min(1, 3 * (1 - rise)) })];
-    }
-    return pose;
-  }),
-
-  /** Baker Kid: slides the paddle out, shows the loaf, and draws it back in; it is still steaming. */
-  baker: bake(2.4, (t) => {
-    const out = keys([[0, 0], [0.3, -0.25, 'out'], [0.6, 1, 'out'], [1.4, 1], [1.9, 0, 'inOut']])(t);
+  /** Lift the vase and tip it towards the light for a closer look. */
+  glassblower: bake(2.4, (t, i) => {
+    const lift = keys([[0, 0], [4, -0.12], [11, 1, 'out'], [17, 1], [24, -0.06], [28, 0]])(i);
+    const tilt = keys([[0, 0], [6, -0.6], [14, 4.8], [17, 4.8], [24, -0.4], [28, 0]])(i);
     return {
-      rot: 2 * out,
-      pivotY: MID,
-      ...stretch(1 - 0.02 * Math.abs(out)),
-      parts: {
-        [part('baker', 'front_paddle')]: { x: 5 * out, rot: -7 * out },
-        [part('baker', 'front_apron')]: { rot: -1.5 * out },
-      },
-      marks: [
-        fly('steam', HAND, t, 0.8, 0.9, 30, -26, 4, -34, { s0: 0.6, s1: 0.5 }),
-        fly('steam', HAND, t, 1.1, 0.9, 16, -22, -6, -32, { s0: 0.5, s1: 0.5 }),
-      ],
+      faceX: 3 * lift, faceY: -2 * lift,
+      parts: { [part('glassblower', 'front_pipe')]: { about: [214, 158], y: -9 * lift, rot: tilt } },
     };
   }),
 
-  /** Tea Kid: the tag swings on its string while the cup is raised for a sip; steam curls off it. */
-  tea: bake(2.6, (t) => {
-    const sip = keys([[0, 0], [0.5, 1, 'inOut'], [1.3, 1], [1.8, 0, 'inOut']])(t);
+  /** The loaf rises once. The baker sinks under its weight and springs back. */
+  baker: bake(2.3, (t, i) => {
+    const rise = keys([[0, 0], [4, -0.12], [15, 1, 'out'], [18, 1], [22, -0.08], [26, 0]])(i);
+    const weight = keys([[2, 0], [16, 1], [18, 1], [23, -0.12], [26, 0]])(i);
     return {
-      rot: -2 * sip,
-      pivotY: MID,
-      face: t > 0.7 && t < 1.25 ? 'blink' : 'inherit',
-      parts: {
-        [part('tea', 'front_tag')]: { rot: 13 * sin(t * 1.4) * (1 - 0.3 * sip) },
-        [part('tea', 'front_cup')]: { y: -5 * sip, rot: -9 * sip },
-      },
-      marks: [
-        fly('steam', TORSO, t, 0.3, 1.0, 84, -10, 8, -26, { s0: 0.5, s1: 0.4 }),
-        fly('steam', TORSO, t, 1.5, 0.9, 98, -8, 8, -24, { s0: 0.5, s1: 0.4 }),
-      ],
+      ...stretch(1 - 0.042 * weight),
+      face: i === 18 || i === 19 ? 'blink' : 'inherit',
+      parts: { [part('baker', 'front_loaf')]: { about: [125, 65], sy: 1 + 0.28 * rise, sx: 1 + 0.095 * rise } },
+    };
+  }),
+
+  /** Offer the cup, keeping it level as the host gives a small bow. */
+  tea: bake(2.5, (t, i) => {
+    const offer = keys([[0, 0], [4, -0.12], [12, 1, 'out'], [19, 1], [27, 0]])(i);
+    const bow = keys([[4, 0], [13, 1], [16, 1], [24, 0]])(i);
+    return {
+      rot: -4 * bow, pivotY: MID,
+      ...stretch(1 - 0.03 * bow),
+      face: i >= 13 && i <= 15 ? 'blink' : 'inherit',
+      parts: { [part('tea', 'front_cup')]: { x: -9 * offer, y: 4 * bow, rot: 4 * bow } },
     };
   }),
 
@@ -170,16 +148,17 @@ export const tier3 = {
     return pose;
   }),
 
-  /** Mushroom Kid: the cap squashes down like a spring and pops up, letting go a puff of spores. */
-  mushroom: bake(2.2, (t) => {
-    const cap = keys([[0, 1], [0.35, 0.8, 'inOut'], [0.5, 1.14, 'out'], [0.75, 0.95, 'inOut'], [1.0, 1.03], [1.3, 1, 'inOut']])(t);
+  /** The stem springs up and tips the cap to puff spores from under its left rim. */
+  mushroom: bake(2.5, (t, i) => {
+    const spring = keys([[0, 0], [6, -0.42], [10, 1, 'out'], [15, 0.65], [19, -0.16], [23, 0.07], [28, 0]])(i);
+    const tilt = keys([[0, 0], [7, -2], [11, 8, 'out'], [16, 5], [20, -2], [25, 0.6], [29, 0]])(i);
     return {
-      ...stretch(keys([[0, 1], [0.35, 0.94, 'inOut'], [0.5, 1.04, 'out'], [0.8, 0.99], [1.2, 1]])(t)),
-      parts: { [part('mushroom', 'front_cap')]: { sy: cap, sx: 2 - cap }, [part('mushroom', 'front_bib')]: { y: keys([[0, 0], [0.35, 2], [0.5, -1.5], [1.0, 0]])(t) } },
-      marks: [
-        fly('dust', HEAD, t, 0.5, 0.8, -52, 6, -26, -14, { s0: 0.35, s1: 0.35 }),
-        fly('dust', HEAD, t, 0.55, 0.8, 54, 4, 26, -16, { s0: 0.35, s1: 0.35 }),
-      ],
+      face: i === 9 || i === 10 ? 'blink' : 'inherit',
+      parts: {
+        [part('mushroom', 'front_stem')]: { about: [124, 74], sy: 1 + 0.4 * spring },
+        [part('mushroom', 'front_cap')]: { about: [124, 54], y: -8 * spring, rot: tilt },
+      },
+      marks: [fly('dust', HEAD, t, 0.75, 1, -70, -6, -25, 20, { s0: 0.22, s1: 0.46, arc: -6, rot: -22, behind: true })],
     };
   }),
 
@@ -229,20 +208,15 @@ export const tier3 = {
     return pose;
   }),
 
-  /** One sweep from low to high on the beacon's lit side. */
+  /** Sweep the light across the horizon and back, foreshortening it behind the lantern. */
   lighthouse: bake(2.8, (t, i) => {
-    const beacon = part('lighthouse', 'front_beacon');
-    const angle = keys([[0, 0], [7, 20], [22, -16], [30, 0]])(i);
-    const pose = { parts: { [beacon]: { about: [126, 35], rot: angle } } };
-    const [, x, y] = onPart(pose, beacon, 174, 35);
-    const k = span(i, 5, 20);
-    pose.marks = [-1, 0, 1].map(ray => {
-      const a = angle + ray * 16;
-      const r = 19 + 24 * Math.sin(k * Math.PI);
-      return k >= 0 && mark('tick', HEAD, x + r * sin(a / 360 + 0.25), y + (r + 23) * sin(a / 360) - 23 * sin(angle / 360),
-        { s: ray ? 0.72 : 1.05, rot: a, a: Math.min(1, k * 5, (1 - k) * 5) });
-    });
-    return pose;
+    const reach = keys([[0, 1], [4, 0.94], [15, -0.88], [19, -0.88], [31, 1]])(i);
+    // Tuck the foreshortened beam inside the lantern so filtering cannot smear it above the roof.
+    const height = Math.min(1, 0.15 + 2 * Math.abs(reach));
+    return {
+      faceX: 2 * (1 - reach),
+      parts: { [part('lighthouse', 'front_beam')]: { about: [135, 35], sx: reach, sy: height } },
+    };
   }),
 
   /** Take up the slack, hold the new heading and ease the wheel back to centre. */
