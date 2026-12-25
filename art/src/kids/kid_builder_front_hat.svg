@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Builder Kid - Ridged hard hat</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M61 67 Q64 24 113 23 Q166 20 175 56 Q205 56 205 66 Q205 74 175 72 L61 62 Z" fill="#efd6a0"/>
+    <path d="M101 50 Q97 29 104 19 Q113 16 127 19 Q138 32 135 50 Z" fill="#d8b576" stroke-width="6"/>
+    <path d="M126 55 L175 56" stroke-width="5"/>
+  </g>
+</svg>

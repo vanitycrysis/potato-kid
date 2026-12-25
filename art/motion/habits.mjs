@@ -161,17 +161,17 @@ export const habits = {
     };
   }),
 
-  /** Steam Kid: holds its breath, swells, and lets it all out in two curls of steam. */
-  steam: bake(2.4, (t) => {
-    const hold = keys([[0, 1], [0.7, 1.07, 'inOut'], [0.9, 1.08], [1.1, 0.95, 'out'], [1.6, 1, 'inOut']])(t);
+  /** Linger over a warm bath. One low puff uncurls from the rim and sways back to rest. */
+  steam: bake(2.75, (t, i) => {
+    const rise = keys([[0, 1], [9, 0.79, 'inOut'], [16, 1.11, 'out'], [22, 0.93], [28, 1.02], [32, 1]])(i);
+    const curl = keys([[1, 0], [8, 1.5], [14, -3.5], [21, 1.4], [27, -1], [32, 0]])(i);
     return {
-      sx: hold,
-      sy: 2 - hold,
-      parts: { [part('steam', 'front_vapour')]: { sy: keys([[0, 1], [0.9, 0.7, 'inOut'], [1.15, 1.06, 'out'], [1.8, 1, 'inOut']])(t), sx: keys([[0, 1], [0.9, 0.9], [1.15, 1.25, 'out'], [1.8, 1]])(t) } },
-      marks: [
-        fly('steam', HEAD, t, 1.0, 1.0, -24, -44, -10, -40, { s0: 0.8, s1: 0.6, rot: -12 }),
-        fly('steam', HEAD, t, 1.15, 1.0, 22, -48, 12, -40, { s0: 0.7, s1: 0.6, rot: 12 }),
-      ],
+      rot: keys([[0, 0], [9, 1.7], [16, -1.5], [24, 0.4], [32, 0]])(i),
+      pivotY: MID,
+      face: i >= 8 && i <= 18 ? 'asleep' : 'inherit',
+      parts: {
+        [part('steam', 'front_billow')]: { about: [215, 154], sy: rise, rot: curl, sx: 1 - 0.44 * (1 - rise) },
+      },
     };
   }),
 
@@ -221,18 +221,17 @@ export const habits = {
     };
   }),
 
-  /** Builder Kid: tosses the brick straight up, watches it hang, and catches it with a bump. */
-  builder: bake(2.2, (t) => {
-    const k = span(t, 0.45, 0.8);
-    const up = k < 0 ? 0 : 4 * k * (1 - k);
+  /** Slide the lower brick square under the one in hand, check the edges, then stagger them again. */
+  builder: bake(2.5, (t, i) => {
+    const slide = keys([[0, 0], [4, -0.09], [11, 1, 'out'], [17, 1], [24, -0.04], [28, 0]])(i);
+    const tap = keys([[8, 0], [11, 1, 'in'], [15, 0, 'out'], [21, 0], [24, 0.6], [28, 0]])(i);
     return {
-      ...stretch(keys([[0, 1], [0.35, 0.95, 'out'], [0.5, 1.04, 'out'], [1.2, 1.01], [1.3, 0.94, 'in'], [1.55, 1.02, 'out'], [1.8, 1]])(t)),
-      faceX: -4 * Math.sqrt(up), faceY: -2.5 * up,
+      ...stretch(1 - 0.038 * tap),
+      face: i === 11 || i === 12 ? 'blink' : 'inherit',
       parts: {
-        [part('builder', 'front_brick')]: { x: 9 * Math.sqrt(up), sx: 1 - 0.1 * up, y: -55 * up + keys([[0, 0], [0.35, 3, 'out'], [0.45, 0], [1.25, 0], [1.32, 5, 'out'], [1.55, 0]])(t), rot: k < 0 ? 0 : 3 * Math.sin(k * Math.PI * 2), about: 'centre' },
-        [part('builder', 'front_belt')]: { y: keys([[0, 0], [1.25, 0], [1.32, 1.5], [1.55, 0]])(t) },
+        [part('builder', 'front_lower')]: { x: 32 * slide, y: 2 * tap },
+        [part('builder', 'front_upper')]: { x: -10 * slide, y: 2 * tap },
       },
-      marks: [fly('tick', HAND, t, 1.27, 0.25, 30, -46, 6, -12, { s0: 0.8, rot: -70 }), fly('tick', HAND, t, 1.27, 0.25, 48, -30, 14, -6, { s0: 0.8, rot: -30 })],
     };
   }),
 

@@ -3210,12 +3210,12 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_steam_front_vapour",
+          "asset": "kid_steam_front_towel",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
-            128,
+            133,
             55
           ],
           "fitByBody": {
@@ -3224,16 +3224,72 @@
               1
             ],
             "tall": [
-              0.92,
-              0.84
+              0.95,
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1,
+              1
+            ],
+            "bean": [
+              0.79,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_steam_front_billow",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            196,
+            165
+          ],
+          "fitByBody": {
+            "round": [
+              0.88,
+              0.93
+            ],
+            "tall": [
+              1,
+              0.91
+            ],
+            "squat": [
+              0.81,
+              0.92
+            ],
+            "bean": [
+              1.05,
+              0.9
+            ]
+          }
+        },
+        {
+          "asset": "kid_steam_front_pail",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            165
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.74
+            ],
+            "tall": [
+              0.93,
+              0.75
+            ],
+            "squat": [
+              0.94,
+              0.67
             ],
             "bean": [
               1,
-              1
+              0.73
             ]
           }
         }
@@ -4143,13 +4199,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_builder_front_brick",
+          "asset": "kid_builder_front_hat",
           "status": "final",
           "layer": "front",
-          "attachTo": "hand_right",
+          "attachTo": "head_top",
           "sourcePivot": [
-            202,
-            168
+            128,
+            55
           ],
           "fitByBody": {
             "round": [
@@ -4157,8 +4213,8 @@
               1
             ],
             "tall": [
-              1,
-              1
+              0.92,
+              0.77
             ],
             "squat": [
               1,
@@ -4171,30 +4227,58 @@
           }
         },
         {
-          "asset": "kid_builder_front_belt",
+          "asset": "kid_builder_front_lower",
           "status": "final",
           "layer": "front",
           "attachTo": "torso",
           "sourcePivot": [
-            128,
-            166
+            145,
+            181
           ],
           "fitByBody": {
             "round": [
-              1,
-              1
+              0.96,
+              0.92
             ],
             "tall": [
-              0.86,
-              0.93
+              0.79,
+              0.87
             ],
             "squat": [
-              1.08,
-              0.9
+              1.12,
+              0.76
+            ],
+            "bean": [
+              0.91,
+              0.79
+            ]
+          }
+        },
+        {
+          "asset": "kid_builder_front_upper",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            130,
+            181
+          ],
+          "fitByBody": {
+            "round": [
+              0.98,
+              0.77
+            ],
+            "tall": [
+              0.83,
+              0.82
+            ],
+            "squat": [
+              1.16,
+              0.6
             ],
             "bean": [
               1,
-              1
+              0.69
             ]
           }
         }

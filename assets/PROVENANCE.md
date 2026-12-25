@@ -466,3 +466,5 @@ ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Bo
 ## ART-AUDIT batch 9 (2026-12-24)
 
 ChatGPT/Codex drew the costumes for Blizzard, Cocoa, Crystal, Forge and Sprout and the wild body for Yo-Yo from the original sketches Claude selected. The five costumes use the existing potato bodies. All six use the shared faces. ChatGPT/Codex authored six habits and revised the descriptions for Blizzard, Cocoa and Crystal. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+ChatGPT/Codex drew Builder and Steam from the two additional batch 9 sketches selected by Claude. Both costumes use original SVG and the existing potato bodies and faces. ChatGPT/Codex authored the brick stacking and rising steam habits and revised Steam's description. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
