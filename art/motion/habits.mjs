@@ -162,28 +162,31 @@ export const habits = {
     };
   }),
 
-  /** Steam Kid: holds its breath, swells, and lets it all out in two curls of steam. */
-  steam: bake(2.4, (t) => {
-    const hold = keys([[0, 1], [0.7, 1.07, 'inOut'], [0.9, 1.08], [1.1, 0.95, 'out'], [1.6, 1, 'inOut']])(t);
+  /** Linger over a warm bath. One low puff uncurls from the rim and sways back to rest. */
+  steam: bake(2.75, (t, i) => {
+    const rise = keys([[0, 1], [9, 0.79, 'inOut'], [16, 1.11, 'out'], [22, 0.93], [28, 1.02], [32, 1]])(i);
+    const curl = keys([[1, 0], [8, 1.5], [14, -3.5], [21, 1.4], [27, -1], [32, 0]])(i);
     return {
-      sx: hold,
-      sy: 2 - hold,
-      parts: { [part('steam', 'front_vapour')]: { sy: keys([[0, 1], [0.9, 0.7, 'inOut'], [1.15, 1.06, 'out'], [1.8, 1, 'inOut']])(t), sx: keys([[0, 1], [0.9, 0.9], [1.15, 1.25, 'out'], [1.8, 1]])(t) } },
-      marks: [
-        fly('steam', HEAD, t, 1.0, 1.0, -24, -44, -10, -40, { s0: 0.8, s1: 0.6, rot: -12 }),
-        fly('steam', HEAD, t, 1.15, 1.0, 22, -48, 12, -40, { s0: 0.7, s1: 0.6, rot: 12 }),
-      ],
+      rot: keys([[0, 0], [9, 1.7], [16, -1.5], [24, 0.4], [32, 0]])(i),
+      pivotY: MID,
+      face: i >= 8 && i <= 18 ? 'asleep' : 'inherit',
+      parts: {
+        [part('steam', 'front_billow')]: { about: [215, 154], sy: rise, rot: curl, sx: 1 - 0.44 * (1 - rise) },
+      },
     };
   }),
 
-  /** Sprout Kid: the leaves wag, then stretch up for the sun, and one lets a leaf go. */
-  sprout: bake(2.4, (t) => {
-    const wag = shake(t, 0.2, 0.8, 3, 12);
-    const grow = keys([[0, 1], [1.0, 0.9, 'inOut'], [1.4, 1.2, 'out'], [1.9, 1.16], [2.3, 1, 'inOut']])(t);
+  /** The two leaves fold together for the night and open one at a time. */
+  sprout: bake(2.5, (t, i) => {
+    const fold = start => keys([[0, 0], [4, -0.06], [10, 1], [start, 1], [start + 5, -0.08, 'out'], [start + 10, 0]])(i);
+    const leaf = (k, side) => ({ about: [119, 58], sx: 1 - 0.40 * k, sy: 1 - 0.2 * k, rot: side * 21 * k });
     return {
-      ...stretch(keys([[0, 1], [1.0, 0.96, 'inOut'], [1.4, 1.03, 'out'], [1.9, 1.02], [2.3, 1, 'inOut']])(t)),
-      parts: { [part('sprout', 'front_leaves')]: { rot: wag, sy: grow, sx: 1 + (grow - 1) * 0.3 } },
-      marks: [fly('leaf', HEAD, t, 1.45, 0.9, 34, -40, 26, 70, { s0: 0.7, s1: 0, rot: 200 })],
+      ...stretch(1 - 0.043 * fold(13)),
+      face: i >= 9 && i <= 14 ? 'asleep' : 'inherit',
+      parts: {
+        [part('sprout', 'front_leaf_left')]: leaf(fold(13), 1),
+        [part('sprout', 'front_leaf_right')]: leaf(fold(17), -1),
+      },
     };
   }),
 
@@ -200,54 +203,58 @@ export const habits = {
     };
   }),
 
-  /** Blizzard Kid: the snowflake on its head spins right round and flings three flakes. */
-  blizzard: bake(2.2, (t) => {
-    const spin = keys([[0, 0], [0.3, -25, 'out'], [1.3, 385, 'inOut'], [1.6, 360, 'out']])(t);
+  /** Brace in a gust as the loose end streams out and the flake tumbles. */
+  blizzard: bake(2.5, (t, i) => {
+    const gust = keys([[0, 0], [5, -0.15], [10, 1, 'out'], [18, 0.82], [23, -0.12], [29, 0]])(i);
+    const flap = shake(i, 7, 15, 2, 4);
     return {
-      ...stretch(keys([[0, 1], [0.3, 0.96, 'out'], [0.7, 1.03, 'out'], [1.4, 1.01], [1.7, 1]])(t)),
+      rot: -3 * gust, pivotY: MID,
+      face: i >= 9 && i <= 12 ? 'blink' : 'inherit',
       parts: {
-        [part('blizzard', 'front_snowflake')]: { rot: t >= 1.6 ? 0 : spin, sx: 1 + 0.06 * Math.sin(clamp01(span(t, 0.3, 1.3)) * Math.PI), sy: 1 + 0.06 * Math.sin(clamp01(span(t, 0.3, 1.3)) * Math.PI), about: 'centre' },
-        [part('blizzard', 'front_muffler')]: { rot: shake(t, 0.5, 0.9, 2, 2.5) },
+        [part('blizzard', 'back_tail')]: { rot: -6 * gust + flap, about: [60, 184] },
+        [part('blizzard', 'front_snowflake')]: { rot: -98 * gust, about: [45, 45], x: 3 * gust, y: -7 * gust },
       },
-      marks: [
-        fly('snow', HEAD, t, 0.6, 0.6, -20, -26, -44, -16, { s0: 0.5, rot: -180 }),
-        fly('snow', HEAD, t, 0.85, 0.6, 20, -28, 46, -10, { s0: 0.5, rot: 180 }),
-        fly('snow', HEAD, t, 1.1, 0.6, 0, -40, 6, -34, { s0: 0.45, rot: 180 }),
-      ],
+      marks: [4, 8, 12].map((start, n) => fly('snow', HEAD, i, start, 12,
+        91, n === 1 ? -30 : -8, -136, n === 1 ? 9 : -17, { s0: 0.48, s1: 0.15, rot: -125 })),
     };
   }),
 
-  /** Builder Kid: tosses the brick straight up, watches it hang, and catches it with a bump. */
-  builder: bake(2.2, (t) => {
-    const k = span(t, 0.45, 0.8);
-    const up = k < 0 ? 0 : 4 * k * (1 - k);
+  /** Slide the lower brick square under the one in hand, check the edges, then stagger them again. */
+  builder: bake(2.5, (t, i) => {
+    const slide = keys([[0, 0], [4, -0.09], [11, 1, 'out'], [17, 1], [24, -0.04], [28, 0]])(i);
+    const tap = keys([[8, 0], [11, 1, 'in'], [15, 0, 'out'], [21, 0], [24, 0.6], [28, 0]])(i);
     return {
-      ...stretch(keys([[0, 1], [0.35, 0.95, 'out'], [0.5, 1.04, 'out'], [1.2, 1.01], [1.3, 0.94, 'in'], [1.55, 1.02, 'out'], [1.8, 1]])(t)),
-      faceX: -4 * Math.sqrt(up), faceY: -2.5 * up,
+      ...stretch(1 - 0.038 * tap),
+      face: i === 11 || i === 12 ? 'blink' : 'inherit',
       parts: {
-        [part('builder', 'front_brick')]: { x: 9 * Math.sqrt(up), sx: 1 - 0.1 * up, y: -55 * up + keys([[0, 0], [0.35, 3, 'out'], [0.45, 0], [1.25, 0], [1.32, 5, 'out'], [1.55, 0]])(t), rot: k < 0 ? 0 : 3 * Math.sin(k * Math.PI * 2), about: 'centre' },
-        [part('builder', 'front_belt')]: { y: keys([[0, 0], [1.25, 0], [1.32, 1.5], [1.55, 0]])(t) },
+        [part('builder', 'front_lower')]: { x: 32 * slide, y: 2 * tap },
+        [part('builder', 'front_upper')]: { x: -10 * slide, y: 2 * tap },
       },
-      marks: [fly('tick', HAND, t, 1.27, 0.25, 30, -46, 6, -12, { s0: 0.8, rot: -70 }), fly('tick', HAND, t, 1.27, 0.25, 48, -30, 14, -6, { s0: 0.8, rot: -30 })],
     };
   }),
 
-  /** Forge Kid: the anvil jumps and comes down with a clang of sparks. */
-  forge: bake(2.2, (t) => {
-    const up = hop(t, 0.4, 0.45, 10);
-    return {
-      ...stretch(keys([[0, 1], [0.3, 0.94, 'out'], [0.45, 1.03, 'out'], [0.85, 1.01], [0.93, 0.9, 'in'], [1.15, 1.02, 'out'], [1.4, 1, 'inOut']])(t)),
-      face: t > 0.87 && t < 1.1 ? 'blink' : 'inherit',
-      parts: {
-        [part('forge', 'front_anvil')]: { y: up, rot: shake(t, 0.87, 0.5, 2, 5) },
-        [part('forge', 'front_apron')]: { y: keys([[0, 0], [0.87, 0], [0.95, 2.5], [1.2, 0]])(t) },
-      },
-      marks: [
-        fly('spark', HEAD, t, 0.88, 0.5, -30, -16, -34, -22, { s0: 0.5, s1: 0.35, rot: 60 }),
-        fly('spark', HEAD, t, 0.88, 0.5, 32, -18, 36, -20, { s0: 0.5, s1: 0.35, rot: -60 }),
-        fly('spark', HEAD, t, 0.94, 0.5, 2, -40, 4, -34, { s0: 0.4, s1: 0.35 }),
-      ],
+  /** Ring the anvil like a bell. The horn quivers as the note dies away. */
+  forge: bake(2.5, (t, i) => {
+    const anvil = part('forge', 'front_anvil');
+    const brace = keys([[0, 0], [6, -0.4], [9, 1, 'in'], [14, -0.18, 'out'], [20, 0]]);
+    const chime = frame => {
+      const ring = shake(frame, 9, 14, 3, 4);
+      return { rot: 3 * brace(frame) + ring, x: ring, about: [133, 77] };
     };
+    const pose = {
+      ...stretch(1 - 0.065 * brace(i)),
+      face: i >= 9 && i <= 11 ? 'blink' : 'inherit',
+      parts: { [anvil]: chime(i) },
+    };
+    pose.marks = [9, 14, 19].flatMap((start, n) => {
+      const [, x, y] = onPart({ parts: { [anvil]: chime(start) } }, anvil, 47, 24);
+      // Marks sit outside the rig. Include the compression about the feet at release.
+      const { sx, sy } = stretch(1 - 0.065 * brace(start));
+      const horn = [HEAD, x * sx, y + (165 - y) * (1 - sy)];
+      return [-1, 1].map(side => cast('tick', horn, i - start, 6, -29, side * 16,
+        { angle: side * -29, size: 0.18, grow: 0.74 - n * 0.19 }));
+    });
+    return pose;
   }),
 
   /** The wind banks the kite. Lean away, then reel it back over the shoulder. */

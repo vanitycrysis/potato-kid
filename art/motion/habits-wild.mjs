@@ -128,17 +128,26 @@ export const wildHabits = {
     };
   }),
 
-  /** Yo-Yo Kid: climbs its own string in two rocking hops and drops back down. */
-  yo_yo: bake(2.6, (t) => {
-    const k1 = span(t, 0.3, 0.7);
-    const k2 = span(t, 1.2, 0.7);
-    const up = (k1 < 0 ? 0 : Math.sin(k1 * Math.PI)) + (k2 < 0 ? 0 : Math.sin(k2 * Math.PI));
-    return {
-      y: -9 * up,
-      rot: k1 >= 0 ? 7 * Math.sin(k1 * Math.PI * 2) : k2 >= 0 ? -7 * Math.sin(k2 * Math.PI * 2) : 0,
+  /** Sleep on the string for a spin, then wind back up in one pull. */
+  yo_yo: bake(2.5, (t, i) => {
+    const wind = keys([[0, 0], [6, 1], [14, 0.88], [19, 0.55], [23, 0], [26, 0.08], [29, 0]])(i);
+    const pose = {
+      sx: 1 - 0.19 * wind,
+      sy: keys([[1, 1], [6, 0.93], [13, 1], [18, 0.96], [23, 0.91, 'in'], [27, 1, 'out']])(i),
+      y: keys([[12, 0], [18, -21, 'out'], [23, 0, 'in']])(i),
+      rot: keys([[1, 0], [6, -6], [13, 2], [18, -10], [23, 1.5], [28, 0]])(i),
       pivotY: MID,
-      ...stretch(keys([[0, 1], [0.25, 0.95, 'out'], [0.4, 1.03], [1.0, 1], [1.08, 0.95, 'in'], [1.25, 1.03, 'out'], [1.9, 1], [1.98, 0.95, 'in'], [2.2, 1, 'out']])(t)),
+      face: i === 6 || i === 7 ? 'blink' : 'inherit',
     };
+    // Two sweeps trace the exposed side of the spinning rim.
+    pose.marks = [4, 12].flatMap(start => [0, 1].map(lag => {
+      const k = span(i, start + lag, 7);
+      if (k < 0) return null;
+      const a = 0.58 + 0.34 * k;
+      return mark('tick', ...project(pose, 103 + 96 * sin(a), 134 - 93 * sin(a + 0.25)),
+        { rot: a * 360 + pose.rot, s: lag ? 0.52 : 0.87, a: sin(k / 2) });
+    }));
+    return pose;
   }),
 
   /** A slowing top. Integrate a linearly falling speed so the phase never reverses. */

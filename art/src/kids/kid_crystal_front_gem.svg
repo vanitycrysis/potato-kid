@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Crystal Kid - Faceted pendant</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M83 178 L103 155 L154 155 L174 178 L129 214 Z" fill="#bbb2cc"/>
+    <path d="M83 178 L103 155 L154 155 L174 178 Z" fill="#ece6f1" stroke-width="5"/>
+    <path d="M103 155 L114 178 L143 178 L154 155 Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M114 178 L129 214 L143 178" stroke-width="5"/>
+  </g>
+</svg>
