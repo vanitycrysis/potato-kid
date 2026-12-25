@@ -49,8 +49,10 @@ const faceStates = new Set(['inherit', ...Object.keys(rig.faces.classic.states)]
 for (const [name, clip] of Object.entries(clips)) {
   const type = name.startsWith('habit_') ? name.slice(6) : undefined;
   const parts = new Set(type ? (rig.costumes[type]?.components ?? []).map((c) => c.asset) : []);
+  // A wild kid's habit shows that kid's own frames (D-123).
+  const own = type && wild.types[type] ? new Set(Object.keys(wild.types[type].frames)) : bodyFrames;
   clip.frames.forEach((f, i) => {
-    if (!bodyFrames.has(f.bodyFrame)) problems.push(`${name} frame ${i}: no body frame "${f.bodyFrame}"`);
+    if (!own.has(f.bodyFrame)) problems.push(`${name} frame ${i}: no body frame "${f.bodyFrame}"`);
     if (!faceStates.has(f.faceState)) problems.push(`${name} frame ${i}: no face state "${f.faceState}"`);
     for (const a of Object.keys(f.componentTransforms ?? {})) if (!parts.has(a)) problems.push(`${name} frame ${i}: "${a}" is not a part of ${type ?? 'a shared clip'}`);
     for (const m of f.marks ?? []) if (!existsSync(join(ROOT, 'art/src/fx', `${m.asset}.svg`))) problems.push(`${name} frame ${i}: no mark "${m.asset}"`);
