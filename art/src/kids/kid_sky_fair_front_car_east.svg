@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Sky Fair Kid - car east</title>
+  <title>Sky Fair sketch - right</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="translate(219 61.5)">
-      <path d="M-10 0 C-9 -10 9 -10 10 0" fill="#ece6f1" stroke-width="4"/>
-      <path d="M-13 -1 H13 L10 6 Q7 9 0 9 Q-7 9 -10 6 Z" fill="#bd655b" stroke-width="4.5"/>
+    <g transform="translate(224 57)">
+      <path d="M-10 1 Q-9 -10 0 -10 Q9 -10 10 1" fill="#ece6f1" stroke-width="4"/>
+      <path d="M-13 0 H13 L10 9 Q0 16 -10 9 Z" fill="#bd655b" stroke-width="5"/>
     </g>
   </g>
 </svg>

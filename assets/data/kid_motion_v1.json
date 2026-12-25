@@ -52142,12 +52142,18 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -0.3
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 1.4,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
@@ -52159,7 +52165,7 @@
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
                 0,
-                0.6
+                0.7
               ]
             },
             "kid_sky_fair_front_car_south": {
@@ -52171,7 +52177,7 @@
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
                 0,
-                -0.6
+                -0.7
               ]
             }
           }
@@ -52179,36 +52185,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -1.3
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 5.6,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                3.7,
+                3.4,
                 0.1
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
                 -0.2,
-                2.5
+                2.8
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -3.7,
+                -3.4,
                 -0.1
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
                 0.2,
-                -2.5
+                -2.8
               ]
             }
           }
@@ -52216,36 +52228,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -3
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 12.7,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                8.3,
-                0.6
+                7.7,
+                0.7
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
                 -0.9,
-                5.7
+                6.3
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -8.3,
-                -0.6
+                -7.7,
+                -0.7
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
                 0.9,
-                -5.7
+                -6.3
               ]
             }
           }
@@ -52253,36 +52271,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -4.7
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 22.5,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                14.5,
-                2
+                13.4,
+                2.2
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -2.9,
-                9.9
+                -2.7,
+                10.9
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -14.5,
-                -2
+                -13.4,
+                -2.2
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                2.9,
-                -9.9
+                2.7,
+                -10.9
               ]
             }
           }
@@ -52290,36 +52314,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -5.7
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 33.8,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                21.1,
-                4.4
+                19.5,
+                4.8
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -6.4,
-                14.4
+                -5.9,
+                15.9
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -21.1,
-                -4.4
+                -19.5,
+                -4.8
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                6.4,
-                -14.4
+                5.9,
+                -15.9
               ]
             }
           }
@@ -52327,36 +52357,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 45,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                26.9,
-                7.6
+                24.8,
+                8.4
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -11.1,
-                18.4
+                -10.3,
+                20.2
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -26.9,
-                -7.6
+                -24.8,
+                -8.4
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                11.1,
-                -18.4
+                10.3,
+                -20.2
               ]
             }
           }
@@ -52364,36 +52400,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 56.3,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                31.6,
-                11.6
+                29.2,
+                12.7
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -16.9,
-                21.6
+                -15.6,
+                23.7
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -31.6,
-                -11.6
+                -29.2,
+                -12.7
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                16.9,
-                -21.6
+                15.6,
+                -23.7
               ]
             }
           }
@@ -52401,36 +52443,171 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 67.5,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                32.4,
+                17.6
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -21.7,
+                26.4
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                -32.4,
+                -17.6
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                21.7,
+                -26.4
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": 77.3,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                34.2,
+                22.3
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -27.4,
+                27.9
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                -34.2,
+                -22.3
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                27.4,
+                -27.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": 84.4,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                34.9,
+                25.8
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -31.7,
+                28.4
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                -34.9,
+                -25.8
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                31.7,
+                -28.4
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": 88.6,
+              "pivotPx": [
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
                 35.1,
-                16.1
+                27.8
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -23.5,
-                24
+                -34.2,
+                28.5
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
                 -35.1,
-                -16.1
+                -27.8
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                23.5,
-                -24
+                34.2,
+                -28.5
               ]
             }
           }
@@ -52438,406 +52615,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 77.3,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                37.1,
-                20.3
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -29.7,
-                25.4
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -37.1,
-                -20.3
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                29.7,
-                -25.4
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 84.4,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                37.8,
-                23.5
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -34.3,
-                25.9
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -37.8,
-                -23.5
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                34.3,
-                -25.9
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 88.6,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                25.4
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -37.1,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -25.4
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                37.1,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
               "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                38,
-                26
+                35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -38,
-                26
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 90,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 90,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 90,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 90,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 90,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 91.4,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                38,
-                26.6
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -38.9,
-                26
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -38,
-                -26.6
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                38.9,
-                -26
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 95.6,
-              "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                37.8,
-                28.5
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -41.7,
-                25.9
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -37.8,
+                -35.1,
                 -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                41.7,
-                -25.9
+                35.1,
+                -28.6
               ]
             }
           }
@@ -52845,73 +52658,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 102.7,
+              "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
-              ]
-            },
-            "kid_sky_fair_front_car_north": {
-              "offsetPx": [
-                37.1,
-                31.7
-              ]
-            },
-            "kid_sky_fair_front_car_east": {
-              "offsetPx": [
-                -46.3,
-                25.4
-              ]
-            },
-            "kid_sky_fair_front_car_south": {
-              "offsetPx": [
-                -37.1,
-                -31.7
-              ]
-            },
-            "kid_sky_fair_front_car_west": {
-              "offsetPx": [
-                46.3,
-                -25.4
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_sky_fair_front_rim": {
-              "rotationDeg": 112.5,
-              "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
                 35.1,
-                35.9
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -52.5,
-                24
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
                 -35.1,
-                -35.9
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                52.5,
-                -24
+                35.1,
+                -28.6
               ]
             }
           }
@@ -52919,36 +52701,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 123.8,
+              "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                31.6,
-                40.4
+                35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -59.1,
-                21.6
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -31.6,
-                -40.4
+                -35.1,
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                59.1,
-                -21.6
+                35.1,
+                -28.6
               ]
             }
           }
@@ -52956,36 +52744,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 135,
+              "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                26.9,
-                44.4
+                35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -64.9,
-                18.4
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -26.9,
-                -44.4
+                -35.1,
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                64.9,
-                -18.4
+                35.1,
+                -28.6
               ]
             }
           }
@@ -52993,36 +52787,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 146.3,
+              "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                21.1,
-                47.6
+                35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -69.6,
-                14.4
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -21.1,
-                -47.6
+                -35.1,
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                69.6,
-                -14.4
+                35.1,
+                -28.6
               ]
             }
           }
@@ -53030,36 +52830,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 157.5,
+              "rotationDeg": 90,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                14.5,
-                50
+                35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -73.1,
-                9.9
+                -35.1,
+                28.6
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -14.5,
-                -50
+                -35.1,
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                73.1,
-                -9.9
+                35.1,
+                -28.6
               ]
             }
           }
@@ -53067,36 +52873,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 167.3,
+              "rotationDeg": -88.6,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                8.3,
-                51.4
+                -35.1,
+                27.8
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -75.1,
-                5.7
+                -34.2,
+                -28.5
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -8.3,
-                -51.4
+                35.1,
+                -27.8
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                75.1,
-                -5.7
+                34.2,
+                28.5
               ]
             }
           }
@@ -53104,36 +52916,42 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 174.4,
+              "rotationDeg": -84.4,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                3.7,
-                51.9
+                -34.9,
+                25.8
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -75.8,
-                2.5
+                -31.7,
+                -28.4
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                -3.7,
-                -51.9
+                34.9,
+                -25.8
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                75.8,
-                -2.5
+                31.7,
+                28.4
               ]
             }
           }
@@ -53141,36 +52959,300 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 178.6,
+              "rotationDeg": -77.3,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                0.9,
-                52
+                -34.2,
+                22.3
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -76,
-                0.6
+                -27.4,
+                -27.9
               ]
             },
             "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                34.2,
+                -22.3
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                27.4,
+                27.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -67.5,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -32.4,
+                17.6
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -21.7,
+                -26.4
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                32.4,
+                -17.6
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                21.7,
+                26.4
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -56.2,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -29.2,
+                12.7
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -15.6,
+                -23.7
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                29.2,
+                -12.7
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                15.6,
+                23.7
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -6
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -45,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -24.8,
+                8.4
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -10.3,
+                -20.2
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                24.8,
+                -8.4
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                10.3,
+                20.2
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -5.7
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -33.7,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -19.5,
+                4.8
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -5.9,
+                -15.9
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                19.5,
+                -4.8
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                5.9,
+                15.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -4.7
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -22.5,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -13.4,
+                2.2
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                -2.7,
+                -10.9
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                13.4,
+                -2.2
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                2.7,
+                10.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -3
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -12.7,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -7.7,
+                0.7
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
               "offsetPx": [
                 -0.9,
-                -52
+                -6.3
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                7.7,
+                -0.7
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                76,
-                -0.6
+                0.9,
+                6.3
               ]
             }
           }
@@ -53178,39 +53260,92 @@
         {
           "bodyFrame": "stand",
           "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -1.3
+            ]
+          },
           "componentTransforms": {
             "kid_sky_fair_front_rim": {
-              "rotationDeg": 180,
+              "rotationDeg": -5.6,
               "pivotPx": [
-                181,
-                61.5
+                187,
+                57
               ]
             },
             "kid_sky_fair_front_car_north": {
               "offsetPx": [
-                0,
-                52
+                -3.4,
+                0.1
               ]
             },
             "kid_sky_fair_front_car_east": {
               "offsetPx": [
-                -76,
-                0
+                -0.2,
+                -2.8
               ]
             },
             "kid_sky_fair_front_car_south": {
               "offsetPx": [
-                0,
-                -52
+                3.4,
+                -0.1
               ]
             },
             "kid_sky_fair_front_car_west": {
               "offsetPx": [
-                76,
-                0
+                0.2,
+                2.8
               ]
             }
           }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "hand_right": [
+              0,
+              -0.3
+            ]
+          },
+          "componentTransforms": {
+            "kid_sky_fair_front_rim": {
+              "rotationDeg": -1.4,
+              "pivotPx": [
+                187,
+                57
+              ]
+            },
+            "kid_sky_fair_front_car_north": {
+              "offsetPx": [
+                -0.9,
+                0
+              ]
+            },
+            "kid_sky_fair_front_car_east": {
+              "offsetPx": [
+                0,
+                -0.7
+              ]
+            },
+            "kid_sky_fair_front_car_south": {
+              "offsetPx": [
+                0.9,
+                0
+              ]
+            },
+            "kid_sky_fair_front_car_west": {
+              "offsetPx": [
+                0,
+                0.7
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit"
         }
       ]
     },

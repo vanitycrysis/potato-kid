@@ -128,19 +128,23 @@ export const tier5 = {
   }),
 
   /** Coast up to the lookout, linger for the view, then roll into the station.
-   * The cars travel in opposed pairs and stay upright as the rim turns. */
+   * Lift the whole stand just enough for the low car to clear the eyes.
+   * Opposite cars match. Swap pairs on leaving the stop so the last frame is the exact resting pose. */
   sky_fair: bake(2.5, (t, i) => {
     const turn = keys([[0, 0], [4, 22.5, 'in'], [8, 67.5, 'linear'], [12, 90, 'out'],
       [17, 90], [21, 112.5, 'in'], [25, 157.5, 'linear'], [29, 180, 'out']])(i);
-    const parts = { [part('sky_fair', 'front_rim')]: { about: [181, 61.5], rot: turn } };
+    const rotation = turn > 90 ? turn - 180 : turn;
+    const parts = { [part('sky_fair', 'front_rim')]: { about: [187, 57], rot: rotation } };
+    const angle = rotation * Math.PI / 180;
     ['north', 'east', 'south', 'west'].forEach((name, n) => {
       const a = (n - 1) * Math.PI / 2;
-      const b = a + turn * Math.PI / 180;
+      const b = a + angle;
       parts[part('sky_fair', 'front_car_' + name)] = {
-        x: 38 * (Math.cos(b) - Math.cos(a)), y: 26 * (Math.sin(b) - Math.sin(a)),
+        x: 35.1 * (Math.cos(b) - Math.cos(a)), y: 28.55 * (Math.sin(b) - Math.sin(a)),
       };
     });
-    return { parts };
+    const lift = keys([[0, 0], [6, 6], [23, 6], [29, 0]])(i);
+    return lift ? { parts, hands: { hand_right: [0, -lift] } } : { parts };
   }),
 
   /** Test the handle with two little tugs before setting out. */
