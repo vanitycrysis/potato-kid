@@ -1,8 +1,8 @@
 {
   "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
-  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail"],
-  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town"],
-  "released": { "builder": ["kid_builder_front_brick"] },
+  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail", "sprout", "forge", "crystal", "blizzard", "cocoa", "builder", "steam"],
+  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo"],
+  "released": {},
   "joined": {
     "terrarium": [["kid_terrarium_front_plant", "kid_terrarium_front_jar"]],
     "snowglobe": [["kid_snowglobe_front_dome", "kid_snowglobe_front_left"], ["kid_snowglobe_front_dome", "kid_snowglobe_front_top"], ["kid_snowglobe_front_dome", "kid_snowglobe_front_right"]],
@@ -34,7 +34,15 @@
     "rescue_station": [["kid_rescue_station_back_posts", "kid_rescue_station_front_roof"], ["kid_rescue_station_back_posts", "kid_rescue_station_back_base"], ["kid_rescue_station_front_roof", "kid_rescue_station_front_ring"]],
     "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],
     "botanical_garden": [["kid_botanical_garden_back_trellis", "kid_botanical_garden_front_planter"]],
-    "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
+    "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]],
+    "steam": [["kid_steam_front_billow", "kid_steam_front_pail"]],
+    "builder": [["kid_builder_front_upper", "kid_builder_front_lower"]],
+    "cocoa": [["kid_cocoa_front_handle", "kid_cocoa_front_mug"], ["kid_cocoa_front_mug", "kid_cocoa_front_left"], ["kid_cocoa_front_mug", "kid_cocoa_front_right"]],
+    "blizzard": [["kid_blizzard_back_tail", "kid_blizzard_front_scarf"]],
+    "crystal": [["kid_crystal_front_cord_left", "kid_crystal_front_gem"], ["kid_crystal_front_cord_right", "kid_crystal_front_gem"]],
+    "sprout": [["kid_sprout_front_leaf_left", "kid_sprout_front_leaf_right"]]
   },
-  "under": { "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]] }
+  "under": {
+    "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
+  }
 }

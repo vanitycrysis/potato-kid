@@ -1460,29 +1460,29 @@
       "collection": "special",
       "tier": 5,
       "tierAuthority": "D-066; unchanged",
-      "concept": "Offset double discs and a short curling string above.",
+      "concept": "Two offset yo-yo discs with a loose loop of string trailing from the axle.",
       "frames": {
         "stand": {
           "asset": "kid_body_wildyoyo_stand",
           "boundsPx": [
-            46,
-            21,
+            22,
+            32,
             235,
-            218
+            213
           ]
         }
       },
       "faceAnchorPx": [
-        128,
-        116
+        104,
+        136
       ],
-      "faceScale": 1,
-      "faceClearance": "All twelve approved face rasters remain on opaque body fill with 3 source px clearance from body ink; see wild-visual-check.json.",
+      "faceScale": 0.94,
+      "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
       "lifetimeBoundsPx": [
-        46,
-        18,
+        21,
+        29,
         235,
-        218
+        213
       ],
       "clips": [
         "idle",

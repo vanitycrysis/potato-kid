@@ -18,6 +18,7 @@ import { DropTargets, type GardenTargetArt, type HomeView } from './dropTargets'
 import type { HomeState } from './homeTarget';
 import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
+import { marksDepth } from './marksDepth';
 import { KidRigView } from './rigView';
 
 /** Everything the scene needs from ChatGPT/Codex's art (D-036: the engine draws none itself). */
@@ -154,6 +155,8 @@ export class MapScene {
   /** Rare marks and sleeves, beneath every kid (GUI_MVP §16.1-16.2). */
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
+  /** The kids' places this frame, for `placeMarks`; reused. */
+  private readonly standing: Container[] = [];
   /** Kids whose costume is still loading, each with the token of the load that will draw it. */
   private readonly pendingViews = new Map<number, object>();
   /**
@@ -882,7 +885,8 @@ export class MapScene {
     view.root.position.set(kid.x, kid.y);
     this.views.set(kid.id, view);
     setPoint(this.prev, kid.id, kid.x, kid.y);
-    this.kidLayer.addChild(view.root);
+    view.under.visible = false;
+    this.kidLayer.addChild(view.under, view.root);
     for (const fn of this.shownListeners) fn(kid.id);
     return view;
   }
@@ -913,8 +917,23 @@ export class MapScene {
     this.views.delete(kidId);
     this.prev.delete(kidId);
     view.root.eventMode = 'none';
+    view.under.visible = false;
     this.ghosts.push({ type, view, from: { x: from.x, y: from.y }, to, t: 0, waited: 0, cue });
     view.updateGhost(from.x, from.y, 0);
+  }
+
+  /** Puts the marks behind each kid (a sleeper's z's) under the kids they rise past. */
+  private placeMarks(): void {
+    const standing = this.standing;
+    standing.length = 0;
+    for (const view of this.views.values()) standing.push(view.root);
+    for (const view of this.views.values()) {
+      view.under.visible = view.marksUnder;
+      if (!view.under.visible) continue;
+      view.under.position.copyFrom(view.root.position);
+      // A z ends about 1.2 kid boxes above the feet, at any size of kid.
+      view.under.zIndex = marksDepth(view.root, standing, view.under.scale.y * this.art.rig.canvas[1] * 1.25);
+    }
   }
 
   /** Moves the fusion ghosts together and ends the ones whose moment is over. */
@@ -1342,6 +1361,7 @@ export class MapScene {
       const at = drawn.get(k.id) ?? k;
       view.update(at.x, at.y, k.activity, false, dt);
     }
+    this.placeMarks();
     this.boil?.update(this.camera.position.x, this.camera.position.y, this.camera.scale.x, this.clock);
     // Rares follow where their kid is drawn, held or not.
     this.marked.length = 0;

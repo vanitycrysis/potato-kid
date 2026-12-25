@@ -469,6 +469,8 @@ ChatGPT/Codex adapted the owner's choices, Mushroom 07b and Sail 02b, into origi
 
 After the first batch 7 review, ChatGPT/Codex restored the sketched Lighthouse beam and Stone colours, adjusted Glassblower's pipe and animated a lift and tilt, and redrew Tea's cup, handle and tag. The project scripts exported the revised original artwork and motion.
 
+ChatGPT/Codex adjusted the two existing sleep marks to fade in behind the kid above its costume. Wild kids use a shorter rise to clear the face of a nearby sleeper. The project scripts baked and exported both clips. No new artwork was added.
+
 ## ART-AUDIT batch 8 (2026-12-24)
 
 ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Box, Paper Fan, Puppet Theatre, Rainbow, Rubber Duck, Toy Train and Wind-up Key from the eight sketches Claude selected. All use the game's shared faces and existing effect marks. The descriptions for Fossil, Music Box, Puppet Theatre, Rubber Duck and Toy Train now match the drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.
@@ -476,6 +478,12 @@ ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Bo
 ## ART-AUDIT batch 10 (2026-12-24)
 
 ChatGPT/Codex corrected six original wild SVGs. Storybook has one turned page corner, Cushion has fabric points and a side seam, and Spool has a loose thread curling from its windings. Pocket Watch has a closed bow on the crown, Ring Planet's ring passes in front of the globe, and Paper Town has connected roof folds and two windows. The shared faces, face placements and habits are unchanged. The project scripts exported the sprites and sidecars. No external artwork was used.
+
+## ART-AUDIT batch 9 (2026-12-24)
+
+ChatGPT/Codex drew the costumes for Blizzard, Cocoa, Crystal, Forge and Sprout and the wild body for Yo-Yo from the original sketches Claude selected. The five costumes use the existing potato bodies. All six use the shared faces. ChatGPT/Codex authored six habits and revised the descriptions for Blizzard, Cocoa and Crystal. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+ChatGPT/Codex drew Builder and Steam from the two additional batch 9 sketches selected by Claude. Both costumes use original SVG and the existing potato bodies and faces. ChatGPT/Codex authored the brick stacking and rising steam habits and revised Steam's description. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
 
 ## TEMPLATE-REDRAW batch 11 (2026-12-24)
 

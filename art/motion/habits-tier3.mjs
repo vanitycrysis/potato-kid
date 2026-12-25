@@ -1,8 +1,8 @@
 // Habits of the tier 3 kids (and Lantern, the first of tier 4), D-099. See habits.mjs for how
 // habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD } from './habit-kit.mjs';
-import { bake, clamp01, keys, sin } from './lib.mjs';
+import { flutter, fly, hop, mark, MID, part, shake, span, stretch, HEAD, TORSO } from './habit-kit.mjs';
+import { bake, clamp01, keys } from './lib.mjs';
 
 export const tier3 = {
   /** A tiny take-off. The cape fills, then lags behind as the feet touch down. */
@@ -103,16 +103,18 @@ export const tier3 = {
     };
   }),
 
-  /** The marshmallow squashes, springs up and settles after a smaller second bounce. */
-  cocoa: bake(2.4, (t, i) => {
-    const squash = keys([[0, 0], [4, 1], [6, -0.5], [11, 1], [13, -0.3], [16, 0.5], [19, 0]])(i);
+  /** Swirl the mug once. The two marshmallows dip down and bob back in turn. */
+  cocoa: bake(2.5, (t, i) => {
+    const swirl = keys([[0, 0], [4, -0.5], [9, 1], [16, -1], [21, 0.36], [26, 0]])(i);
+    const dip = start => keys([[start, 0], [start + 4, 1], [start + 8, -0.2], [start + 13, 0]])(i);
+    const bob = (x, k) => ({ about: [x, 166], x: 4 * swirl, rot: 12 * k, sy: 1 - 0.52 * k, y: 2 * k });
     return {
-      ...stretch(1 - 0.035 * squash),
+      x: 2 * swirl,
       parts: {
-        [part('cocoa', 'front_marshmallow')]: {
-          about: [128, 61], sx: 1 + 0.2 * squash, sy: 1 - 0.25 * squash,
-          y: hop(i, 5, 6, 12) + hop(i, 12, 4, 7), rot: 7 * squash,
-        },
+        [part('cocoa', 'front_handle')]: { x: 3 * swirl },
+        [part('cocoa', 'front_mug')]: { x: 4 * swirl },
+        [part('cocoa', 'front_left')]: bob(116, dip(5)),
+        [part('cocoa', 'front_right')]: bob(149, dip(12)),
       },
     };
   }),
@@ -175,17 +177,22 @@ export const tier3 = {
     return pose;
   }),
 
-  /** Crystal Kid: turns a little to the light, and three facets flash one after another. */
-  crystal: bake(2.6, (t) => ({
-    rot: keys([[0, 0], [0.5, -3, 'inOut'], [1.3, 3, 'inOut'], [2.1, 0, 'inOut']])(t),
-    pivotY: MID,
-    parts: { [part('crystal', 'front_cluster')]: { sx: 1 + 0.03 * sin(t * 1.5), sy: 1 + 0.03 * sin(t * 1.5), about: 'centre' } },
-    marks: [
-      fly('spark', HEAD, t, 0.4, 0.55, -22, -30, -2, -4, { s0: 0.3, s1: 0.6 }),
-      fly('spark', HEAD, t, 0.9, 0.55, 4, -46, 0, -6, { s0: 0.3, s1: 0.7 }),
-      fly('spark', HEAD, t, 1.4, 0.55, 26, -26, 2, -4, { s0: 0.3, s1: 0.6 }),
-    ],
-  })),
+  /** Turn into the light and let a glint travel across the swinging pendant. */
+  crystal: bake(2.5, (t, i) => {
+    const gem = part('crystal', 'front_gem');
+    const turn = keys([[0, 0], [5, -0.55], [13, 1], [19, 0.9], [26, 0]])(i);
+    const swing = keys([[0, 0], [6, 6], [14, -9], [19, 3], [24, -2], [29, 0]])(i);
+    const pose = {
+      rot: 4 * turn, pivotY: MID,
+      parts: { [gem]: { about: [128, 164], rot: swing, x: turn * 4 } },
+    };
+    const k = span(i, 7, 11);
+    if (k >= 0) {
+      const [, x, y] = onPart(pose, gem, 95 + 66 * k, 177);
+      pose.marks = [mark('spark', TORSO, x - 0.8 * turn, y + (x + 4) * Math.sin(turn * 4 * Math.PI / 180), { s: 0.72 * Math.sin(k * Math.PI), rot: k * 95 })];
+    }
+    return pose;
+  }),
 
   /** Test the hammer's weight with a short lift, then inspect the polished edge. */
   blacksmith: bake(2.4, (t, i) => {

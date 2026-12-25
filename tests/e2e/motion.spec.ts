@@ -264,4 +264,28 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
     expect(lean.body).toBe('kid_body_round_step_left');
     expect(errors).toEqual([]);
   });
+
+  test('a sleeper\'s z\'s go under the kid standing close behind it, never over its face (D-045)', async ({ page }) => {
+    const errors = await boot(page, '?seed=3&debug=1&calm=1');
+    const drawn = await page.evaluate(async () => {
+      const pk = window.__PK__!;
+      // The pair from Codex's review of PR #153: as close as two kids stand, and Rainbow's face is low.
+      const sleeper = pk.debugAdd!('plain', 1300, 3300, { body: 'tall', scale: 1 });
+      const behind = pk.debugAdd!('rainbow', 1314.06, 3143.2, { scale: 1 });
+      const alone = pk.debugAdd!('plain', 1900, 3300, { body: 'round', scale: 1 });
+      for (const id of [sleeper, alone]) pk.debugPose!(id, 'sleep', 17.5 / 12);
+      while (![sleeper, behind, alone].every((id) => pk.drawnOf!(id))) await new Promise((r) => requestAnimationFrame(() => r(null)));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+      return [sleeper, behind, alone].map((id) => pk.drawnOf!(id)!);
+    });
+    const [sleeper, behind, alone] = drawn as [(typeof drawn)[0], (typeof drawn)[0], (typeof drawn)[0]];
+    expect(sleeper.marks).toBe(2);
+    expect(sleeper.underDepth).not.toBeNull();
+    expect(sleeper.underDepth!).toBeLessThan(behind.depth);
+    expect(behind.depth).toBeLessThan(sleeper.depth);
+    // Nobody behind it: right behind the kid itself, in front of anything further back.
+    expect(alone.depth - alone.underDepth!).toBeLessThan(1);
+    expect(behind.underDepth).toBeNull();
+    expect(errors).toEqual([]);
+  });
 });
