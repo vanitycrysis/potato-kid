@@ -49,6 +49,7 @@ TypeScript (strict), PixiJS v8 for the map, a DOM overlay for the UI, Vite to bu
 - **Saves:** bump `SAVE_SCHEMA` and add a migration for any change to what is saved, even one an old save needs no change for (an older build must refuse a newer save). Unreadable storage is never treated as empty (D-029).
 - **Random streams:** `rng` (game outcomes), `spawnRng` (what the Garden makes), `cosmetic` (looks, rests). Keep cosmetic choices on the cosmetic stream so they never change outcomes.
 - **Test hooks:** with `?debug=1` the app exposes `window.__PK__` (add a kid, pose it, give Materials, skip time). They are declared at the top of `src/main.ts`. `?calm=1` stops wandering and starting kids. The hooks ship in the production bundle; removing them from release builds is open work.
+- **Line boil** (D-112, `src/render/boil.ts`): one filter on the container that holds the farming kids and the kid layer (`drawnKids` in `scene.ts`), so it costs one screen-sized pass however many kids there are. A new layer of kids belongs inside that container.
 - **Texture budget:** decoded textures stay under 32 MiB (D-034). Costume textures load when a type first appears and are released after it leaves (`TextureStore`); `src/render/budget.test.ts` checks the worst case.
 - **The two largest files** are `src/sim/game.ts` and `src/render/scene.ts` (about 1,850 lines each). Splitting them is approved (D-101) and not done: `visits.ts` is the model for moving planting, farming and feeding out of `game.ts`; input handling can leave `scene.ts` for a module of its own.
 

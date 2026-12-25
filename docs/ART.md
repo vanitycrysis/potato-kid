@@ -70,7 +70,7 @@ The checker is a floor under the review, not the review. It cannot judge whether
 
 ## Animation (motion v1, D-105)
 
-Animation is authored data. Nothing is animated in engine code.
+Animation is authored data. Nothing is animated in engine code, with one exception: the line boil (D-112, `src/render/boil.ts`), a filter that makes every kid's lines shift a little seven times a second. It needs nothing from a drawing. Review sheets are captured with it off.
 
 - A clip is written in `art/motion/` as a function of time that returns a pose. `bake` samples it at 12 frames a second into a frame list. `scripts/build-motion.mjs` writes all of them to `kid_motion_v1.json`.
 - The map lays that file over the rig (`mapRig` in `src/content/artData.ts`): a clip of the same name replaces Codex's. The Dex, cards and the new-kid popup keep `kidRig`, Codex's frame-swap clips.

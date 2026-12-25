@@ -68,7 +68,7 @@ A DOM overlay over the Pixi map (D-022), in the notebook look with Patrick Hand:
 
 ## How kids move (motion v1, D-105)
 
-Kids waddle, breathe, look about, sit, sleep with z's, and greet a kid resting nearby with a fast arm wiggle. Picked up, they dangle; put down, they squash with a puff of dust. In a fusion the two parents hop together into a puff and the child stretches up out of it. Every kid has a habit of its own that it does now and then (D-099). Marks such as z's and dust show only when zoomed in enough (D-100). Reduced motion keeps kids still. See `docs/ART.md`.
+Kids waddle, breathe, look about, sit, sleep with z's, and greet a kid resting nearby with a fast arm wiggle. Picked up, they dangle; put down, they squash with a puff of dust. In a fusion the two parents hop together into a puff and the child stretches up out of it. Every kid has a habit of its own that it does now and then (D-099). Marks such as z's and dust show only when zoomed in enough (D-100). Their outlines gently redraw themselves seven times a second (line boil, D-112). Reduced motion keeps kids and outlines still. See `docs/ART.md`.
 
 ## Where the project stands
 
