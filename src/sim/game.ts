@@ -21,6 +21,10 @@ import {
   type Site,
   type World,
 } from './world';
+import { findKid, type SimContext, wearOffAway } from './context';
+import { Farming } from './farming';
+import { feed } from './feeding';
+import { Planting } from './planting';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
 
 /** Player input, applied at the start of the next sim step. */
@@ -389,13 +393,7 @@ export interface GameOptions {
   sites?: Site[];
 }
 
-/**
- * Whether a kid's happiness counts in planting (D-056): a food's does, a decoration's small one
- * doesn't (D-090). Previews, cards and the seed all ask this.
- */
-export function plantsHappy(kid: { happy?: { small?: true } }): boolean {
-  return !!kid.happy && !kid.happy.small;
-}
+export { plantsHappy } from './planting';
 
 export class Game {
   readonly state: GameState;
@@ -410,14 +408,15 @@ export class Game {
   private readonly looks: LookTable;
   private readonly spawnAt: { x: number; y: number };
   private readonly ambient: Ambient | undefined;
-  private readonly fieldBays: Obstacle[];
   readonly sites: Site[];
   /** Visits of kids held now, to put back if the press ends as a tap (D-090). */
   private readonly lifted = new Map<number, { visit: Visit; x: number; y: number }>();
   /** A due Garden spawn found no free spot near the outlet (shown as "Waiting for room"). */
   private blocked = false;
-  /** Ready plots that couldn't sprout in the last step, and why. */
-  private readonly plotWaits = new Map<number, PlotWaiting>();
+  /** What planting, farming and feeding work with: this game's state and the few things they ask of it. */
+  private readonly ctx: SimContext;
+  private readonly planting: Planting;
+  private readonly farming: Farming;
 
   constructor(
     private readonly content: Content,
@@ -436,7 +435,6 @@ export class Game {
     this.rares = new Set(content.kids.filter((k) => k.rare).map((k) => k.id));
     this.spawnAt = options.spawnAt;
     this.ambient = options.ambient;
-    this.fieldBays = options.fieldBays ?? [];
     this.sites = options.sites ?? [];
     this.looks = options.looks ?? {
       bodies: [{ id: DEFAULT_LOOK.body, weight: 1, box: defaultBox(content.balance.body.radius) }],
@@ -465,9 +463,24 @@ export class Game {
       milestonesPaid: 0,
       accountedUntil: options.now ?? 0,
     };
+    this.ctx = {
+      content,
+      state: this.state,
+      rng: this.rng,
+      spawnRng: this.spawnRng,
+      capacity: () => this.capacity,
+      isRecipe: (a, b) => this.recipes.has(pairKey(a.type, b.type)),
+      lookWithBox: (look, type) => this.lookWithBox(look, type),
+      spotAtOutlet: (box) => this.freeSpot(box, this.spawnAt.x, this.spawnAt.y),
+      newbornFits: (type) => this.freeSpot(this.typed(type, this.peekLook()).box, this.spawnAt.x, this.spawnAt.y) !== null,
+      sproutAtOutlet: (type, events) => this.spawnAtOutlet(() => type, 'sprout', events, type),
+      rollSpawnType: () => this.rollSpawnType(),
+    };
+    this.planting = new Planting(this.ctx);
+    this.farming = new Farming(this.ctx, options.fieldBays ?? []);
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
-      for (let i = 0; i < saved.fields.length; i++) this.addBay(i);
+      for (let i = 0; i < saved.fields.length; i++) this.farming.addBay(i);
       this.restore(saved);
       return;
     }
@@ -517,7 +530,7 @@ export class Game {
       const v = visitOf(kid);
       if (v && !slotOf(this.sites, v)) kid.activity = { kind: 'walk' };
       if (docked(kid) || isFree(this.state.world, kid.box, kid.x, kid.y, kid.id)) continue;
-      const spot = clearSpotFor(this.state.world, kid, this.content.balance.body.touchSlack, (a, b) => this.recipes.has(pairKey(a.type, b.type)));
+      const spot = clearSpotFor(this.state.world, kid, this.content.balance.body.touchSlack, this.ctx.isRecipe);
       if (spot) [kid.x, kid.y] = [spot.x, spot.y];
     }
     this.rng.setState(copy.rngState);
@@ -668,8 +681,8 @@ export class Game {
       kid.happy.left -= dt;
       if (kid.happy.left <= 0) delete kid.happy;
     }
-    this.wearOffPlanted(dt);
-    this.advanceFields(dt, events);
+    wearOffAway(this.state, dt);
+    this.farming.advance(dt, events);
     // Visits first (D-090): walking to, sitting at and leaving decorations.
     stepVisits(world, this.sites, this.content.balance.wander.speed, this.content.balance.decorations, dt, this.rng, (kid, x, y) => blockedByScenery(world, kid.box, x, y), (kid) => this.cheer(kid));
     stepWander(
@@ -684,7 +697,7 @@ export class Game {
     this.resolveFusions(events);
     separate(world);
     // Started seeds grow; a ready one waits for the player's tap (D-088).
-    this.advancePlots(dt);
+    this.planting.advance(dt);
     this.advanceSpawn(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
@@ -725,10 +738,10 @@ export class Game {
         if (kid.happy.left <= 0) delete kid.happy;
       }
     }
-    this.wearOffPlanted(away);
+    wearOffAway(this.state, away);
     // Fields keep growing while away, for the credited time (D-069).
     const food: Record<string, number> = {};
-    for (const e of this.advanceFields(away, [])) if (e.type === 'harvested') food[e.food] = (food[e.food] ?? 0) + e.bites;
+    for (const e of this.farming.advance(away, [])) if (e.type === 'harvested') food[e.food] = (food[e.food] ?? 0) + e.bites;
     const admit = (kid: Kid, at: number) => {
       kid.grace = 0; // it has been around for a while
       spawned.push(kid);
@@ -736,7 +749,7 @@ export class Game {
       materials += this.incomeOfKid(kid) * Math.max(0, away - at);
     };
     // Started seeds keep growing (D-061); a ripe one waits for the player's tap (D-088).
-    this.advancePlots(away);
+    this.planting.advance(away);
     // First spawn when the current interval completes; a banked spawn (progress at the
     // interval) is due at once. The interval is read per spawn: the tutorial can end
     // partway through (D-052). Nothing leaves the map offline, so once it's full the Garden
@@ -764,14 +777,13 @@ export class Game {
     // from where they arrived, and no recipe pair is left touching (no fusions offline).
     if (away > 0) {
       for (const kid of s.world.kids) kid.grace = Math.max(0, kid.grace - away);
-      const recipes = this.recipes;
       wanderOffline(
         s.world,
         this.content.balance.wander,
         this.content.balance.body.touchSlack,
         this.rng,
         (kid) => away - (arrived.get(kid.id) ?? 0),
-        (a, b) => recipes.has(pairKey(a.type, b.type)),
+        this.ctx.isRecipe,
       );
     }
     this.syncRngState();
@@ -795,7 +807,7 @@ export class Game {
         continue;
       }
       if (c.type === 'feed') {
-        this.feed(c, events);
+        feed(this.ctx, c, events);
         continue;
       }
       if (c.type === 'name') {
@@ -803,42 +815,35 @@ export class Game {
         continue;
       }
       if (c.type === 'startGrowing') {
-        const seed = this.state.plots[c.plot]?.seed;
-        const reason: RejectReason | null = !seed || seed.sprout ? 'plotsBusy' : seed.planted.length < this.content.balance.planting.minKids ? 'tooFewKids' : null;
-        if (reason || !seed) {
-          events.push({ type: 'rejected', command: 'startGrowing', reason: reason ?? 'plotsBusy' });
-          continue;
-        }
-        seed.sprout = this.rollSprout(seed.planted);
-        events.push({ type: 'growing', plot: c.plot });
+        this.planting.start(c.plot, events);
         continue;
       }
       if (c.type === 'plant') {
-        this.plant(c, events);
+        this.planting.plant(c, events);
         continue;
       }
       if (c.type === 'harvest') {
-        this.harvest(c.plot, events);
+        this.planting.harvest(c.plot, events);
         continue;
       }
       if (c.type === 'unplant' || c.type === 'emptyPlot') {
-        this.unplant(c, events);
+        this.planting.unplant(c, events);
         continue;
       }
       if (c.type === 'unlockField') {
-        this.unlockField(events);
+        this.farming.unlock(events);
         continue;
       }
       if (c.type === 'setFieldFood') {
-        this.setFieldFood(c, events);
+        this.farming.setFood(c, events);
         continue;
       }
       if (c.type === 'farm') {
-        this.farm(c, events);
+        this.farming.farm(c, events);
         continue;
       }
       if (c.type === 'unfarm' || c.type === 'emptyField') {
-        this.unfarm(c, events);
+        this.farming.unfarm(c, events);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);
@@ -883,7 +888,7 @@ export class Game {
         continue;
       }
       if (c.type === 'cancelDrag' && c.safe) {
-        const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, (a, b) => this.recipes.has(pairKey(a.type, b.type)));
+        const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, this.ctx.isRecipe);
         if (spot) [kid.x, kid.y] = [spot.x, spot.y];
         kid.grace = Math.max(kid.grace, this.content.balance.spawn.newbornGraceSeconds);
       }
@@ -1053,388 +1058,51 @@ export class Game {
     }
   }
 
-  /**
-   * Spawn timer (plan §3): progress accumulates; at the interval a kid spawns if there is
-   * room. When the map is full, or no free spot exists, progress holds at the interval:
-   * one spawn is banked and fires as soon as there is room.
-   */
-  /**
-   * Started seeds grow; a ready one waits, as long as it takes, for the player to tap it
-   * (D-088). A plot no longer ready forgets why its last tap was refused, and so does one
-   * whose kid would now find a clear spot: it says so without coming up (§27.6; Codex
-   * review, #115).
-   */
-  private advancePlots(dt: number): void {
-    const grow = this.content.balance.planting.growSeconds;
-    this.state.plots.forEach((plot, i) => {
-      if (plot.seed?.sprout) plot.seed.grown = Math.min(grow, plot.seed.grown + dt);
-      if (!this.plotReady(plot)) this.plotWaits.delete(i);
-      else if (this.plotWaits.has(i) && this.freeSpot(this.typed(plot.seed!.sprout!.type, this.peekLook()).box, this.spawnAt.x, this.spawnAt.y)) this.plotWaits.delete(i);
-    });
-  }
+  // --- planting and farming, which have their own modules ---------------------------------
 
   /** A started seed that has grown its full time: its kid comes up when the plot is tapped (D-088). */
   plotReady(plot: Plot): boolean {
-    return !!plot.seed?.sprout && plot.seed.grown >= this.content.balance.planting.growSeconds;
-  }
-
-  /**
-   * The player taps a ready plot (D-088): its kid comes up at the Garden outlet. A full map
-   * doesn't stop it (D-084): a map of kids that can't fuse would otherwise be stuck for good.
-   * Without a clear spot by the Garden it is refused, and the plot says why until it works.
-   */
-  private harvest(index: number, events: GameEvent[]): void {
-    const reject = (reason: RejectReason) => void events.push({ type: 'rejected', command: 'harvest', reason });
-    const plot = this.state.plots[index];
-    if (!plot?.seed) return reject('gone');
-    if (!this.plotReady(plot)) return reject('notReady');
-    if (!this.sproutFrom(index, events)) {
-      this.plotWaits.set(index, 'noRoom');
-      return reject('noRoom');
-    }
-    this.plotWaits.delete(index);
-  }
-
-  /** A ready plot's kid comes up at the outlet; the plot empties. Null if no spot. */
-  private sproutFrom(index: number, events: GameEvent[]): Kid | null {
-    const plot = this.state.plots[index]!;
-    const sprout = plot.seed!.sprout!;
-    const kid = this.spawnAtOutlet(() => sprout.type, 'sprout', events, sprout.type);
-    if (!kid) return null;
-    plot.seed = null;
-    for (const e of events) if (e.type === 'spawned' && e.kid === kid) e.plot = index;
-    return kid;
+    return this.planting.ready(plot);
   }
 
   /** Why plot `i` is ready but its last tap brought nothing up; null if it isn't waiting. */
   plotWaiting(i: number): PlotWaiting | null {
-    return this.plotWaits.get(i) ?? null;
+    return this.planting.waiting(i);
+  }
+
+  /** The plot a dragged kid goes into: the one still filling with room, else the lowest empty; null if none. */
+  plotForDrop(): number | null {
+    return this.planting.plotForDrop();
   }
 
   /** Materials to unlock the next plot, or null when every plot is unlocked. */
+  get plotUnlockCost(): number | null {
+    return this.planting.unlockCost;
+  }
+
+  /** The chances a seed of these kids sprouts a special (D-063) and a rare (D-062). */
+  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[]): { special: number; rare: number } {
+    return this.planting.oddsFor(planted);
+  }
+
   /** The next field's price (D-069), or null at the most fields. */
   get fieldUnlockCost(): number | null {
-    const fm = this.content.balance.farming;
-    const n = this.state.fields.length;
-    return n >= fm.maxFields ? null : (fm.unlockPrices[n] ?? null);
-  }
-
-  get plotUnlockCost(): number | null {
-    const p = this.content.balance.planting;
-    const n = this.state.plots.length;
-    if (n >= p.maxPlots) return null;
-    return Math.ceil(p.unlockCostBase * p.unlockCostGrowth ** (n - p.startPlots));
-  }
-
-  /**
-   * The chances a seed of these kids sprouts a special (D-063) and a rare (D-062) (D-061):
-   * from the floor (minKids kids, all below tier 3) to the ceiling (maxKids kids of tier 5
-   * or above), at x = the average of a count factor and a tier factor, each clamped to 0..1.
-   */
-  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[]): { special: number; rare: number } {
-    const p = this.content.balance.planting;
-    const n = planted.length;
-    // A kid happy when added counts one tier higher; the curve's caps still hold (D-056, §15.3).
-    const tierOf = (k: KidId | Pick<PlantedKid, 'type' | 'happy'>) => (typeof k === 'string' ? (this.tiers.get(k) ?? 1) : (this.tiers.get(k.type) ?? 1) + (k.happy ? 1 : 0));
-    const meanTier = n ? planted.reduce((t, k) => t + tierOf(k), 0) / n : 1;
-    const clamp = (v: number) => Math.min(1, Math.max(0, v));
-    const x = (clamp((n - p.minKids) / Math.max(1, p.maxKids - p.minKids)) + clamp((meanTier - 2) / 3)) / 2;
-    const at = ([lo, hi]: readonly [number, number]) => lo + (hi - lo) * x;
-    return { special: at(p.specialOdds), rare: at(p.rareOdds) };
-  }
-
-  /**
-   * What a seed sprouts (D-061): a random Garden kid; a special (D-063) at its chance, and,
-   * independently, a rare kid (D-072) at its own. If both hit, the rare wins: the rarer roll.
-   * A roll with no kids of its kind in the content gives nothing. Both chances are always
-   * rolled, then the type, on the spawn stream, so saves replay it.
-   */
-  private rollSprout(kids: readonly PlantedKid[]): Sprout {
-    const odds = this.oddsFor(kids);
-    const specials = this.content.kids.filter((k) => k.special);
-    const rares = this.content.kids.filter((k) => k.rare);
-    const special = this.spawnRng.next() < odds.special && specials.length > 0;
-    const rare = this.spawnRng.next() < odds.rare && rares.length > 0;
-    const pick = <T>(list: readonly T[]) => list[Math.floor(this.spawnRng.next() * list.length)]!;
-    return { type: rare ? pick(rares).id : special ? pick(specials).id : this.rollSpawnType() };
-  }
-
-  /**
-   * Planting (D-061), all or none. Refused if a kid is gone (`gone`), if no plot takes kids
-   * (`plotFull` when filled plots only wait to be started, else `plotsBusy`), or if the plot is
-   * growing (`plotsBusy`) or lacks the spaces (`plotFull`). Refused kids are put down clear of
-   * recipe partners, with a newborn's grace: a refusal never fuses (GUI_MVP §15.1; Codex
-   * review, PR #72).
-   */
-  private plant(c: Extract<Command, { type: 'plant' }>, events: GameEvent[]): void {
-    const world = this.state.world;
-    const max = this.content.balance.planting.maxKids;
-    const kids = c.kidIds.map((id) => world.kids.find((k) => k.id === id));
-    const plot = c.plot ?? this.plotForDrop();
-    const target = plot === null ? undefined : this.state.plots[plot];
-    const filled = target?.seed?.planted.length ?? 0;
-    const reason: RejectReason | null = kids.some((k) => !k)
-      ? 'gone'
-      : new Set(c.kidIds).size !== c.kidIds.length || c.kidIds.length === 0
-        ? 'gone'
-        : plot === null || !target
-          ? this.state.plots.some((p) => p.seed && !p.seed.sprout) ? 'plotFull' : 'plotsBusy'
-          : target.seed?.sprout
-            ? 'plotsBusy'
-            : filled + c.kidIds.length > max
-              ? 'plotFull'
-              : null;
-    if (reason || plot === null || !target) {
-      const recipes = this.recipes;
-      for (const kid of kids) {
-        if (!kid) continue;
-        kid.held = false;
-        const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, (a, b) => recipes.has(pairKey(a.type, b.type)));
-        if (spot) [kid.x, kid.y] = [spot.x, spot.y];
-        // "Release to keep this kid": it can't fuse for a newborn's grace either, so a
-        // partner walking up later this step can't take it (Codex review, PR #72).
-        kid.grace = Math.max(kid.grace, this.content.balance.spawn.newbornGraceSeconds);
-      }
-      events.push({ type: 'rejected', command: 'plant', reason: reason ?? 'plotsBusy' });
-      return;
-    }
-    for (const kid of kids as Kid[]) {
-      world.kids.splice(world.kids.indexOf(kid), 1);
-      // Whether it was happy stays with the seed for good (D-056). Its name and what is left
-      // of its happiness come back with it if it is taken out (D-074).
-      const snapshot: PlantedKid = {
-        id: kid.id,
-        type: kid.type,
-        look: { ...kid.look },
-        ...(kid.name ? { name: kid.name } : {}),
-        // A decoration's small happiness doesn't count, and doesn't come along (D-090).
-        ...(plantsHappy(kid) ? { happy: true, happiness: { ...kid.happy! } } : {}),
-      };
-      if (target.seed) target.seed.planted.push(snapshot);
-      else target.seed = { planted: [snapshot], sprout: null, grown: 0 };
-      events.push({ type: 'planted', kid, plot, count: target.seed.planted.length });
-    }
-  }
-
-  /**
-   * Taking kids back out of a plot (D-074), all or none: one kid from a plot still filling
-   * (`unplant`), or every kid in a filling or growing plot (`emptyPlot`), which loses the
-   * growing time. Refused if the plot or kid is gone (`gone`), if the plot is growing and only
-   * one kid was asked for (`plotsBusy`), if its sprout is ready (`ready`), if the map hasn't
-   * room for them all (`full`), or if a kid finds no free spot by the Garden or none clear of
-   * recipe partners (`noRoom`). They come back by the Garden outlet with their id, look, name
-   * and remaining happiness, clear of recipe partners and with a newborn's grace, so they never
-   * fuse on the way back.
-   */
-  private unplant(c: Extract<Command, { type: 'unplant' | 'emptyPlot' }>, events: GameEvent[]): void {
-    const reject = (reason: RejectReason): void => {
-      events.push({ type: 'rejected', command: c.type, reason });
-    };
-    const seed = this.state.plots[c.plot]?.seed;
-    if (!seed) return reject('gone');
-    if (seed.sprout && seed.grown >= this.content.balance.planting.growSeconds) return reject('ready');
-    if (c.type === 'unplant' && seed.sprout) return reject('plotsBusy');
-    const leaving = c.type === 'unplant' ? seed.planted.filter((k) => k.id === c.kidId) : [...seed.planted];
-    if (leaving.length === 0) return reject('gone');
-    const back = this.returnToMap(leaving);
-    if (typeof back === 'string') return reject(back);
-    const ids = new Set(leaving.map((k) => k.id));
-    seed.planted = seed.planted.filter((k) => !ids.has(k.id));
-    if (seed.planted.length === 0) this.state.plots[c.plot]!.seed = null;
-    const left = this.state.plots[c.plot]!.seed?.planted.length ?? 0;
-    for (const kid of back) events.push({ type: 'unplanted', kid, plot: c.plot, count: left });
-  }
-
-  /**
-   * Kids back to the map from a plot or a field (D-069, D-074), all or none: room on the map
-   * for every one (`full`), and a free spot by the Garden outlet clear of recipe partners for
-   * each (`noRoom`), else nothing changes. They come back as they went in: id, look, name and
-   * what is left of their happiness, with a newborn's grace, so they never fuse on the way.
-   */
-  private returnToMap(leaving: readonly Omit<PlantedKid, 'happy'>[]): Kid[] | 'full' | 'noRoom' {
-    const world = this.state.world;
-    if (world.kids.length + leaving.length > this.capacity) return 'full';
-    const back: Kid[] = [];
-    // All or none: the ones already placed go back where they were.
-    const rollBack = (): 'noRoom' => {
-      for (const b of back) world.kids.splice(world.kids.indexOf(b), 1);
-      return 'noRoom';
-    };
-    for (const k of leaving) {
-      const look = this.lookWithBox(k.look, k.type);
-      const p = this.freeSpot(look.box, this.spawnAt.x, this.spawnAt.y);
-      if (!p) return rollBack();
-      const kid = addKid(world, k.type, p.x, p.y, this.rng, this.content.balance.spawn.newbornGraceSeconds, look.box, { body: look.body, face: look.face, scale: look.scale }, k.id);
-      if (k.name) kid.name = k.name;
-      if (k.happiness) kid.happy = { ...k.happiness };
-      // Clear of recipe partners, those already on the map and those coming back with it:
-      // coming back never fuses a kid, now or once its grace ends. With no such spot, none
-      // comes back (Codex review, PR #82).
-      back.push(kid);
-      const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, (x, y) => this.recipes.has(pairKey(x.type, y.type)));
-      if (!spot) return rollBack();
-      [kid.x, kid.y] = [spot.x, spot.y];
-    }
-    return back;
-  }
-
-  /** Planted and farming kids' happiness keeps counting down (D-069, D-074); `happy`, for the odds, stays. */
-  private wearOffPlanted(dt: number): void {
-    const kept = [...this.state.plots.flatMap((p) => p.seed?.planted ?? []), ...this.state.fields.flatMap((f) => f.workers)];
-    for (const k of kept) {
-      if (!k.happiness) continue;
-      k.happiness.left -= dt;
-      if (k.happiness.left <= 0) delete k.happiness;
-    }
-  }
-
-  // --- food fields (D-069, GUI_MVP §22) --------------------------------------------------
-
-  /** Field `i`'s bay becomes scenery (it is bought). */
-  private addBay(i: number): void {
-    const bay = this.fieldBays[i];
-    if (bay && !this.state.world.obstacles.includes(bay)) this.state.world.obstacles.push(bay);
-  }
-
-  /**
-   * The next field, for Materials. Kids standing in its bay move to the nearest spot clear
-   * of scenery, other kids and recipe partners, never fusing; if one has nowhere to go,
-   * nothing is bought and nobody moves (`noRoom`, GUI_MVP §22.2 as Claude decided).
-   */
-  private unlockField(events: GameEvent[]): void {
-    const reject = (reason: RejectReason): void => {
-      events.push({ type: 'rejected', command: 'unlockField', reason });
-    };
-    const fm = this.content.balance.farming;
-    const n = this.state.fields.length;
-    if (n >= fm.maxFields) return reject('maxLevel');
-    const price = fm.unlockPrices[n]!;
-    if (this.state.materials < price) return reject('cost');
-    const world = this.state.world;
-    const bay = this.fieldBays[n];
-    const moved: { kid: Kid; x: number; y: number }[] = [];
-    if (bay) {
-      world.obstacles.push(bay);
-      for (const kid of world.kids) {
-        // A kid in a decoration sits inside its obstacles: it stays (Codex review round 3, #121).
-        if (docked(kid) || isFree(world, kid.box, kid.x, kid.y, kid.id)) continue;
-        const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, (a, b) => this.recipes.has(pairKey(a.type, b.type)));
-        if (!spot) {
-          for (const m of moved) [m.kid.x, m.kid.y] = [m.x, m.y];
-          world.obstacles.splice(world.obstacles.indexOf(bay), 1);
-          return reject('noRoom');
-        }
-        moved.push({ kid, x: kid.x, y: kid.y });
-        [kid.x, kid.y] = [spot.x, spot.y];
-      }
-    }
-    // Moved kids get a newborn's grace, as from a refused planting: a partner walking up in
-    // this same step can't take them (Codex review, #90).
-    for (const m of moved) m.kid.grace = Math.max(m.kid.grace, this.content.balance.spawn.newbornGraceSeconds);
-    this.state.materials -= price;
-    this.state.fields.push({ food: null, workers: [], progress: 0 });
-    events.push({ type: 'fieldUnlocked', fields: this.state.fields.length });
-  }
-
-  /**
-   * A field's food. The same food changes nothing (`unchanged`). A change loses the progress
-   * toward the next bite (whole bites are already in the pantry), and kids who hate the new
-   * food go back to the map, all or none (`full`, `noRoom`): if they can't, nothing changes.
-   */
-  private setFieldFood(c: Extract<Command, { type: 'setFieldFood' }>, events: GameEvent[]): void {
-    const reject = (reason: RejectReason): void => {
-      events.push({ type: 'rejected', command: 'setFieldFood', reason });
-    };
-    const field = this.state.fields[c.field];
-    if (!field) return reject('gone');
-    if (!this.content.balance.feeding.foods.some((f) => f.id === c.food)) return reject('invalid');
-    if (field.food === c.food) return reject('unchanged');
-    // The change confirms what was reviewed, or nothing (§22.3).
-    if (c.from !== undefined && field.food !== c.from) return reject('changed');
-    if (c.kidIds && (c.kidIds.length !== field.workers.length || field.workers.some((k) => !c.kidIds!.includes(k.id)))) return reject('changed');
-    const haters = field.workers.filter((k) => this.content.personality[k.type]?.hatedFood === c.food);
-    let back: Kid[] = [];
-    if (haters.length) {
-      const r = this.returnToMap(haters);
-      if (typeof r === 'string') return reject(r);
-      back = r;
-      const ids = new Set(haters.map((k) => k.id));
-      field.workers = field.workers.filter((k) => !ids.has(k.id));
-    }
-    field.food = c.food;
-    field.progress = 0;
-    for (const kid of back) events.push({ type: 'unfarmed', kid, field: c.field, count: field.workers.length });
-    events.push({ type: 'fieldFood', field: c.field, food: c.food });
-  }
-
-  /**
-   * Kids start farming (D-069), all or none: each on the map (`gone`), the field bought
-   * (`gone`) with a food (`noCrop`), none hating it (`hated`), and places for all (`fieldFull`).
-   * They leave the map, earn nothing while farming, and keep their name and happiness.
-   */
-  private farm(c: Extract<Command, { type: 'farm' }>, events: GameEvent[]): void {
-    const world = this.state.world;
-    const field = this.state.fields[c.field];
-    const kids = c.kidIds.map((id) => world.kids.find((k) => k.id === id));
-    const reason: RejectReason | null =
-      !field || kids.some((k) => !k) || new Set(c.kidIds).size !== c.kidIds.length || c.kidIds.length === 0
-        ? 'gone'
-        : c.food !== undefined && field.food !== c.food
-          ? 'changed'
-          : field.food === null
-          ? 'noCrop'
-          : kids.some((k) => this.content.personality[k!.type]?.hatedFood === field.food)
-            ? 'hated'
-            : field.workers.length + c.kidIds.length > this.content.balance.farming.kidsPerField
-              ? 'fieldFull'
-              : null;
-    if (reason || !field) {
-      // A kid held over the field lands where it was let go, clear of its partners (as a
-      // refused planting).
-      for (const kid of kids) {
-        if (!kid?.held) continue;
-        kid.held = false;
-        const spot = clearSpotFor(world, kid, this.content.balance.body.touchSlack, (a, b) => this.recipes.has(pairKey(a.type, b.type)));
-        if (spot) [kid.x, kid.y] = [spot.x, spot.y];
-        kid.grace = Math.max(kid.grace, this.content.balance.spawn.newbornGraceSeconds);
-      }
-      events.push({ type: 'rejected', command: 'farm', reason: reason ?? 'gone' });
-      return;
-    }
-    for (const kid of kids as Kid[]) {
-      world.kids.splice(world.kids.indexOf(kid), 1);
-      field.workers.push({
-        id: kid.id,
-        type: kid.type,
-        look: { ...kid.look },
-        ...(kid.name ? { name: kid.name } : {}),
-        ...(kid.happy ? { happiness: { ...kid.happy } } : {}),
-      });
-      events.push({ type: 'farming', kid, field: c.field, count: field.workers.length });
-    }
-  }
-
-  /** One farming kid, or all of them, back to the map, all or none (`full`, `noRoom`). The field keeps its food and progress. */
-  private unfarm(c: Extract<Command, { type: 'unfarm' | 'emptyField' }>, events: GameEvent[]): void {
-    const reject = (reason: RejectReason): void => {
-      events.push({ type: 'rejected', command: c.type, reason });
-    };
-    const field = this.state.fields[c.field];
-    if (!field) return reject('gone');
-    const leaving = c.type === 'unfarm' ? field.workers.filter((k) => k.id === c.kidId) : [...field.workers];
-    if (leaving.length === 0) return reject('gone');
-    // Take all back returns the roster that was reviewed, or nobody (§22.5).
-    if (c.type === 'emptyField' && c.kidIds && (c.kidIds.length !== leaving.length || leaving.some((k) => !c.kidIds!.includes(k.id)))) return reject('changed');
-    const back = this.returnToMap(leaving);
-    if (typeof back === 'string') return reject(back);
-    const ids = new Set(leaving.map((k) => k.id));
-    field.workers = field.workers.filter((k) => !ids.has(k.id));
-    for (const kid of back) events.push({ type: 'unfarmed', kid, field: c.field, count: field.workers.length });
+    return this.farming.unlockCost;
   }
 
   /** Kids a field takes (D-069). */
   get kidsPerField(): number {
     return this.content.balance.farming.kidsPerField;
+  }
+
+  /** How many bites a second one kid of `type` grows of `food`: faster on its favourite (D-069). */
+  farmRate(type: KidId, food: string): number {
+    return this.farming.rateOf(type, food);
+  }
+
+  /** How many bites a second a field grows: each kid's rate, faster on its favourite (D-069). */
+  fieldRate(i: number): number {
+    return this.farming.fieldRate(i);
   }
 
   /** A type's favourite and hated foods (D-058). */
@@ -1459,50 +1127,6 @@ export class Game {
   ownedOrdinal(type: KidId, id: number): number {
     const ids = [...this.state.world.kids, ...this.state.fields.flatMap((f) => f.workers)].filter((k) => k.type === type && k.id <= id);
     return ids.length || 1;
-  }
-
-  /** How many bites a second one kid of `type` grows of `food`: faster on its favourite (D-069). */
-  farmRate(type: KidId, food: string): number {
-    const fm = this.content.balance.farming;
-    return (this.content.personality[type]?.favouriteFood === food ? fm.favouriteFactor : 1) / fm.biteSeconds;
-  }
-
-  /** How many bites a second a field grows: each kid's rate, faster on its favourite (D-069). */
-  fieldRate(i: number): number {
-    const field = this.state.fields[i];
-    if (!field?.food) return 0;
-    let rate = 0;
-    for (const k of field.workers) rate += this.farmRate(k.type, field.food);
-    return rate;
-  }
-
-  /** Fields grow for `dt` seconds; whole bites go to the pantry (D-069). Returns the harvests. */
-  private advanceFields(dt: number, events: GameEvent[]): GameEvent[] {
-    const out: GameEvent[] = [];
-    this.state.fields.forEach((field, i) => {
-      const rate = this.fieldRate(i);
-      if (!field.food || rate <= 0) return;
-      field.progress += rate * dt;
-      const bites = Math.floor(field.progress + 1e-9);
-      if (bites <= 0) return;
-      field.progress = Math.max(0, field.progress - bites);
-      this.state.pantry[field.food] = (this.state.pantry[field.food] ?? 0) + bites;
-      const e: GameEvent = { type: 'harvested', field: i, food: field.food, bites };
-      events.push(e);
-      out.push(e);
-    });
-    return out;
-  }
-
-  /** A kid on the map, or one farming (it keeps its card: Feed and Name, GUI_MVP §22.6). */
-  private findKid(id: number): { live: Kid } | { worker: Omit<PlantedKid, 'happy'> } | null {
-    const live = this.state.world.kids.find((k) => k.id === id);
-    if (live) return { live };
-    for (const f of this.state.fields) {
-      const worker = f.workers.find((k) => k.id === id);
-      if (worker) return { worker };
-    }
-    return null;
   }
 
   /** A kid's box in the current art, by its look and type (a farming kid's, for its marks and hits). */
@@ -1536,34 +1160,6 @@ export class Game {
   }
 
   /**
-   * One bite (D-056). Refused if the kid is gone, the food unknown (`invalid`), hated
-   * (`hated`, nothing spent) or unaffordable. Accepted, the kid is happy from now: a
-   * favourite for longer and more, and a new bite replaces the old happiness, never adds.
-   */
-  private feed(c: Extract<Command, { type: 'feed' }>, events: GameEvent[]): void {
-    const reject = (reason: RejectReason): void => {
-      events.push({ type: 'rejected', command: 'feed', reason });
-    };
-    const found = this.findKid(c.kidId);
-    if (!found) return reject('gone');
-    const type = 'live' in found ? found.live.type : found.worker.type;
-    const f = this.content.balance.feeding;
-    const food = f.foods.find((x) => x.id === c.food);
-    if (!food) return reject('invalid');
-    const likes = this.content.personality[type];
-    if (likes?.hatedFood === food.id) return reject('hated');
-    // A bite comes from the pantry (D-069).
-    if ((this.state.pantry[food.id] ?? 0) < 1) return reject('noFood');
-    this.state.pantry[food.id]! -= 1;
-    const favourite = likes?.favouriteFood === food.id;
-    const happy = { left: favourite ? f.favouriteSeconds : f.happySeconds, favourite };
-    // A farming kid's happiness counts down in its field; its income boost waits for the map.
-    if ('live' in found) found.live.happy = happy;
-    else found.worker.happiness = happy;
-    events.push({ type: 'fed', kid: 'live' in found ? found.live : found.worker, food: food.id, favourite });
-  }
-
-  /**
    * A name (D-057): normalized and checked (GUI_MVP §18.2), then charged; the same name is
    * refused, never charged. `null` clears a name for free.
    */
@@ -1572,7 +1168,7 @@ export class Game {
       events.push({ type: 'rejected', command: 'name', reason });
     };
     // On the map or farming: a farming kid keeps its card (GUI_MVP §22.6).
-    const found = this.findKid(c.kidId);
+    const found = findKid(this.state, c.kidId);
     if (!found) return reject('gone');
     const kid = 'live' in found ? found.live : found.worker;
     if (c.name === null) {
@@ -1591,16 +1187,6 @@ export class Game {
     events.push({ type: 'named', kid, name: check.name });
   }
 
-  /** The plot a dragged kid goes into: the one still filling with room, else the lowest empty; null if none. */
-  plotForDrop(): number | null {
-    const max = this.content.balance.planting.maxKids;
-    const filling = this.state.plots.findIndex((p) => p.seed && !p.seed.sprout && p.seed.planted.length < max);
-    if (filling >= 0) return filling;
-    const empty = this.state.plots.findIndex((p) => !p.seed);
-    return empty >= 0 ? empty : null;
-  }
-
-  /** Seconds a seed takes to grow. */
   /** A planting-only special type (D-063). */
   isSpecial(type: KidId): boolean {
     return this.specials.has(type);
@@ -1611,10 +1197,16 @@ export class Game {
     return this.rares.has(type);
   }
 
+  /** Seconds a seed takes to grow. */
   get growSeconds(): number {
     return this.content.balance.planting.growSeconds;
   }
 
+  /**
+   * Spawn timer (plan §3): progress accumulates; at the interval a kid spawns if there is
+   * room. When the map is full, or no free spot exists, progress holds at the interval:
+   * one spawn is banked and fires as soon as there is room.
+   */
   private advanceSpawn(dt: number, events: GameEvent[]): void {
     const s = this.state;
     const raw = s.spawnProgress + dt;
