@@ -2,6 +2,7 @@ import { Container, Sprite, type Texture } from 'pixi.js';
 import { activityEffects, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildData, type WildFrame } from '../content/artData';
 import type { Activity, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
+import { heldLook } from './look';
 
 const DEG = Math.PI / 180;
 const OPEN = 'open';
@@ -65,6 +66,7 @@ export class KidRigView {
   private marksUsed = 0;
   /** Where this frame's body puts each attachment, for marks anchored to one. */
   private anchors: Record<string, Vec2> = {};
+  private readonly look: Vec2 = [0, 0];
   /** Whether marks are drawn: the scene turns them off when zoomed out (rig.marksMinZoom). */
   marksShown = true;
   private readonly picker: ClipPicker;
@@ -446,7 +448,7 @@ export class KidRigView {
     const bf = body.frames[frame.bodyFrame ?? 'stand'] ?? body.frames.stand!;
     this.body.texture = this.tex(bf.asset);
     for (const name in bf.attachments) this.anchors[name] = bf.attachments[name]!.position;
-    setAttachment(this.faceAttach, bf.attachments.face_centre, glance ? [look[0] + glance, look[1]] : offsets.face_centre);
+    setAttachment(this.faceAttach, bf.attachments.face_centre, heldLook(look, glance, body.lookMin?.[this.kid.look.face], this.look));
 
     const deltas = frame.componentTransforms ?? NO_TRANSFORMS;
     for (const p of this.parts) {

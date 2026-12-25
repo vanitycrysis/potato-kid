@@ -1,6 +1,7 @@
 import { kidWild, type Attachment, type ClipFrame, type ComponentTransform, type KidRig, type Vec2, type WildData, type WildFrame } from '../content/artData';
 import type { KidId } from '../content/types';
 import { assetUrl, trimOf } from '../render/art';
+import { heldLook } from '../render/look';
 import { frameAt } from '../render/rigView';
 
 // A kid portrait that can play a clip (the new-kid popup's wave, D-087, GUI_MVP §27.4): the
@@ -236,7 +237,7 @@ export class AnimatedPortrait {
     const face = this.rig.faces[this.faceId]!;
     const state = frame.faceState && frame.faceState !== 'inherit' ? frame.faceState : OPEN;
     setImage(this.face, face.states[state] ?? face.states[OPEN]!);
-    this.faceAttach.style.transform = attachment(bf.attachments.face_centre, offsets.face_centre);
+    this.faceAttach.style.transform = attachment(bf.attachments.face_centre, heldLook(offsets.face_centre ?? [0, 0], 0, body.lookMin?.[this.faceId], [0, 0]));
     const deltas = frame.componentTransforms ?? {};
     for (const p of this.parts) {
       p.attach.style.transform = attachment(bf.attachments[p.attachTo], offsets[p.attachTo]);

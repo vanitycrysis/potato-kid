@@ -55,7 +55,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Cover 
 |---|---|
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
-| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined. `-- --all` also reports the drawing rules for the older costumes |
+| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. `-- --all` also reports the drawing rules for the older costumes |
 | `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names. A wild kid's sketch is its whole body; the script adds the game's face and shows today's kid beside it. It refuses a body for an ordinary kid |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
@@ -94,6 +94,8 @@ Animation is authored data. Nothing is animated in engine code, with one excepti
 ### The margin
 
 Motion carries a kid a little outside its lifetime box, so every box grows by `MARGIN` (6 px left and right, 12 above, 4 below, in source px). The clips a kid lives in must stay inside box plus margin, and `npm run art:kids` checks every kid's real drawings in every frame. The short event clips (`spawn`, `pick_up`, `held`, `drop`, the fusion clips) may pass it for a moment.
+
+Where a face sits very close to the outline, the body's `lookMin` in `kid_rig_v2.json` holds back how far it may move left and up (today only the wide face on the bean body). The engine, the Dex portraits and `art:kids` all keep to it, so a habit needs no weaker glance for that one pair.
 
 ### Marks (D-100)
 
