@@ -18,6 +18,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #139 LONG-RUNS | How long sessions work (D-111) | merged |
 | #140 DEX-MILESTONES | Milestones at 75, 87 and all 99 kids; a save already past one is paid it on loading | merged |
 | #141 LINE-BOIL | The kids' outlines gently redraw themselves, with the motion study's numbers (D-112) | merged |
+| #143 ART-AUDIT touch-up | Teapot's spout is green and starts behind the body, so it no longer reads as an arm. Lifeguard's touch-up failed its review and is dropped | merged |
 | #142 TEMPLATE-RULE | The template rule and what follows from it (D-113 to D-117); `npm run art:sketches` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
@@ -27,8 +28,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
 1. **Batch 7** (D-115). The owner chose from the new sketches. **To build as sketched:** Baker 10, Lighthouse 09, Glassblower 16, Stone 01, Tea 15, Wind 11. **To sketch again and show the owner first:** Mushroom 07 (cap lifted on a tiny stem, solid underside) and Sail 02 (a better boat). Prompt: `.review/kit/batch-7-build-prompt.md`. The approved pieces are in `.review/sketches7/approved-round1/`, the sheet in `art/review/sketches/`.
-2. **Teapot's green spout** (a batch 6 touch-up): passed its art review, on `chatgpt/batch6-touchups`. Lifeguard's touch-up failed it and is dropped.
-3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 

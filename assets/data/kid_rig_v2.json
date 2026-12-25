@@ -5419,13 +5419,13 @@
           }
         },
         {
-          "asset": "kid_teapot_front_spout",
+          "asset": "kid_teapot_back_spout",
           "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
+          "layer": "back",
+          "attachTo": "ground",
           "sourcePivot": [
             128,
-            166
+            224
           ],
           "fitByBody": {
             "round": [
@@ -5433,16 +5433,16 @@
               1
             ],
             "tall": [
-              0.96,
-              1
+              0.917,
+              1.06
             ],
             "squat": [
-              1.04,
-              1
+              1.069,
+              0.99
             ],
             "bean": [
-              1,
-              1
+              1.02,
+              0.97
             ]
           }
         }

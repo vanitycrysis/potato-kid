@@ -71,17 +71,17 @@ export const tier4 = {
 
   /** The lid rattles, then two drops fall from the lip. */
   teapot: bake(2.75, (t, i) => {
-    const spout = part('teapot', 'front_spout');
+    const spout = part('teapot', 'back_spout');
     const tip = frame => {
       const boil = frame > 3 && frame < 14 ? flutter(frame / 12) : 0;
       return {
-        rot: keys([[0, 0], [14, 0], [20, -9], [26, -9], [32, 0]])(frame),
+        rot: keys([[0, 0], [14, 0], [20, -6], [26, -6], [32, 0]])(frame),
         pivotY: MID,
         parts: { [part('teapot', 'front_lid')]: { y: -3 * Math.max(0, boil), rot: 4 * boil } },
       };
     };
     const pose = tip(i);
-    pose.marks = [20, 23].map(start => cast('drop', onPart(tip(start), spout, 29, 126), i - start, 9,
+    pose.marks = [20, 23].map(start => cast('drop', onPart(tip(start), spout, 23, 77), i - start, 9,
       -16, 55, { size: 0.51, grow: -0.16, arc: 6 }));
     return pose;
   }),
