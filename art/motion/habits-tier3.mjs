@@ -145,16 +145,17 @@ export const tier3 = {
     return pose;
   }),
 
-  /** Mushroom Kid: the cap squashes down like a spring and pops up, letting go a puff of spores. */
-  mushroom: bake(2.2, (t) => {
-    const cap = keys([[0, 1], [0.35, 0.8, 'inOut'], [0.5, 1.14, 'out'], [0.75, 0.95, 'inOut'], [1.0, 1.03], [1.3, 1, 'inOut']])(t);
+  /** The stem springs up and tips the cap to puff spores from under its left rim. */
+  mushroom: bake(2.5, (t, i) => {
+    const spring = keys([[0, 0], [6, -0.42], [10, 1, 'out'], [15, 0.65], [19, -0.16], [23, 0.07], [28, 0]])(i);
+    const tilt = keys([[0, 0], [7, -2], [11, 8, 'out'], [16, 5], [20, -2], [25, 0.6], [29, 0]])(i);
     return {
-      ...stretch(keys([[0, 1], [0.35, 0.94, 'inOut'], [0.5, 1.04, 'out'], [0.8, 0.99], [1.2, 1]])(t)),
-      parts: { [part('mushroom', 'front_cap')]: { sy: cap, sx: 2 - cap }, [part('mushroom', 'front_bib')]: { y: keys([[0, 0], [0.35, 2], [0.5, -1.5], [1.0, 0]])(t) } },
-      marks: [
-        fly('dust', HEAD, t, 0.5, 0.8, -52, 6, -26, -14, { s0: 0.35, s1: 0.35 }),
-        fly('dust', HEAD, t, 0.55, 0.8, 54, 4, 26, -16, { s0: 0.35, s1: 0.35 }),
-      ],
+      face: i === 9 || i === 10 ? 'blink' : 'inherit',
+      parts: {
+        [part('mushroom', 'front_stem')]: { about: [124, 74], sy: 1 + 0.4 * spring },
+        [part('mushroom', 'front_cap')]: { about: [124, 54], y: -8 * spring, rot: tilt },
+      },
+      marks: [fly('dust', HEAD, t, 0.75, 1, -70, -6, -25, 20, { s0: 0.22, s1: 0.46, arc: -6, rot: -22, behind: true })],
     };
   }),
 

@@ -4049,58 +4049,30 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sail_back_sail",
+          "asset": "kid_sail_front_boat",
           "status": "final",
-          "layer": "back",
+          "layer": "front",
           "attachTo": "head_top",
           "sourcePivot": [
             128,
-            55
+            50
           ],
           "fitByBody": {
             "round": [
-              1,
-              1
+              1.14,
+              1.09
             ],
             "tall": [
-              0.92,
-              0.84
+              1.02,
+              0.91
             ],
             "squat": [
-              1.08,
-              0.94
+              1.2,
+              1.18
             ],
             "bean": [
-              1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_sail_front_rope",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
+              1.14,
+              1.12
             ]
           }
         }
@@ -4631,6 +4603,34 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_mushroom_front_stem",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.96
+            ],
+            "tall": [
+              0.92,
+              0.8
+            ],
+            "squat": [
+              1.06,
+              1.04
+            ],
+            "bean": [
+              1,
+              0.98
+            ]
+          }
+        },
+        {
           "asset": "kid_mushroom_front_cap",
           "status": "final",
           "layer": "front",
@@ -4642,47 +4642,19 @@
           "fitByBody": {
             "round": [
               1,
-              1
+              0.96
             ],
             "tall": [
               0.92,
-              0.84
+              0.8
             ],
             "squat": [
-              1.08,
-              0.94
+              1.06,
+              1.04
             ],
             "bean": [
               1,
-              1
-            ]
-          }
-        },
-        {
-          "asset": "kid_mushroom_front_bib",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.86,
-              0.93
-            ],
-            "squat": [
-              1.08,
-              0.9
-            ],
-            "bean": [
-              1,
-              1
+              0.98
             ]
           }
         }

@@ -462,3 +462,7 @@ After Claude's art review of batch 6 (PR #137), ChatGPT/Codex redrew Teapot's sp
 ## ART-AUDIT batch 7, first six kids (2026-12-24)
 
 ChatGPT/Codex adapted the owner-approved sketches for Baker, Lighthouse, Glassblower, Stone, Tea and Wind into original SVG pieces on the shared Potato Kid rig. ChatGPT/Codex wrote their six habits and revised five descriptions. Tea kept its existing text. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+## ART-AUDIT batch 7, Mushroom and Sail (2026-12-24)
+
+ChatGPT/Codex adapted the owner's choices, Mushroom 07b and Sail 02b, into original SVG pieces for the shared Potato Kid rig. ChatGPT/Codex animated the springing cap and the boat riding a wave and revised both descriptions. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.

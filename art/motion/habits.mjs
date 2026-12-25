@@ -187,19 +187,16 @@ export const habits = {
     };
   }),
 
-  /** Sail Kid: the sail takes the wind and carries the kid up on its toes. */
-  sail: bake(2.4, (t) => {
-    const fill = keys([[0, 0], [0.4, -0.3, 'out'], [0.8, 1, 'out'], [1.6, 0.9], [2.1, 0, 'inOut']])(t);
+  /** The boat rides over one wave, bow first. The kid looks ahead of it. */
+  sail: bake(2.5, (t, i) => {
+    const glide = keys([[0, 0], [6, -7], [16, 15], [20, 12], [28, 0]])(i);
+    const lift = keys([[0, 0], [5, 0.5], [12, -4], [17, 0.4], [22, -0.8], [28, 0]])(i);
+    const pitch = keys([[0, 0], [5, 3], [10, -11], [17, 7], [22, -2], [26, 0.5], [29, 0]])(i);
     return {
-      rot: 4 * fill,
-      pivotY: MID,
-      y: -3 * Math.max(0, fill),
-      ...stretch(1 + 0.03 * fill),
+      faceX: keys([[0, 0], [4, 0], [10, 4], [18, 4], [25, 0]])(i),
       parts: {
-        [part('sail', 'back_sail')]: { sx: 1 + 0.14 * fill, rot: 3 * fill + (fill > 0.5 ? 1.5 * sin(t * 4) : 0) },
-        [part('sail', 'front_rope')]: { rot: -2 * fill },
+        [part('sail', 'front_boat')]: { about: [130, 70], x: glide, y: lift, rot: pitch },
       },
-      marks: [fly('tick', HEAD, t, 0.6, 0.4, -100, -20, 46, 0, { s0: 1.1, behind: true }), fly('tick', HEAD, t, 0.85, 0.4, -106, 12, 50, 0, { s0: 0.9, behind: true })],
     };
   }),
 
