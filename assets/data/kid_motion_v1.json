@@ -32783,10 +32783,10 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.7,
+              0.5,
               0
             ],
-            "rotationDeg": -0.5
+            "rotationDeg": -0.3
           }
         },
         {
@@ -32794,10 +32794,10 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              3,
+              2,
               0
             ],
-            "rotationDeg": -2
+            "rotationDeg": -1.3
           }
         },
         {
@@ -32805,10 +32805,10 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              6.7,
+              4.4,
               0
             ],
-            "rotationDeg": -4.5
+            "rotationDeg": -3
           }
         },
         {
@@ -32816,10 +32816,10 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              10.4,
+              6.9,
               0
             ],
-            "rotationDeg": -7
+            "rotationDeg": -4.7
           }
         },
         {
@@ -32827,10 +32827,10 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              12.6,
+              8.4,
               0
             ],
-            "rotationDeg": -8.5
+            "rotationDeg": -5.7
           }
         },
         {
@@ -32838,20 +32838,20 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -99.1,
-                -23.3
+                -110.6,
+                -137.8
               ],
               "scale": 0.51,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32860,20 +32860,20 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -100.9,
-                -19.6
+                -112.3,
+                -134
               ],
               "scale": 0.492,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32882,20 +32882,20 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -102.7,
-                -15.2
+                -114.1,
+                -129.7
               ],
               "scale": 0.474,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32904,29 +32904,29 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -104.4,
-                -10.3
+                -115.9,
+                -124.8
               ],
               "scale": 0.457,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -99.1,
-                -23.3
+                -110.6,
+                -137.8
               ],
               "scale": 0.51,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32935,29 +32935,29 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -106.2,
-                -4.8
+                -117.7,
+                -119.2
               ],
               "scale": 0.439,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -100.9,
-                -19.6
+                -112.3,
+                -134
               ],
               "scale": 0.492,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32966,29 +32966,29 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -108,
-                1.3
+                -119.4,
+                -113.1
               ],
               "scale": 0.421,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -102.7,
-                -15.2
+                -114.1,
+                -129.7
               ],
               "scale": 0.474,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -32997,29 +32997,29 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              13.3,
+              8.9,
               0
             ],
-            "rotationDeg": -9
+            "rotationDeg": -6
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -109.8,
-                8
+                -121.2,
+                -106.4
               ],
               "scale": 0.403,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -104.4,
-                -10.3
+                -115.9,
+                -124.8
               ],
               "scale": 0.457,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -33028,30 +33028,30 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              12.6,
+              8.4,
               0
             ],
-            "rotationDeg": -8.5
+            "rotationDeg": -5.7
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -111.6,
-                15.3
+                -123,
+                -99.1
               ],
               "scale": 0.386,
               "opacity": 0.667,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -106.2,
-                -4.8
+                -117.7,
+                -119.2
               ],
               "scale": 0.439,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -33060,30 +33060,30 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              10.4,
+              6.9,
               0
             ],
-            "rotationDeg": -7
+            "rotationDeg": -4.7
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -113.3,
-                23.2
+                -124.8,
+                -91.2
               ],
               "scale": 0.368,
               "opacity": 0.333,
-              "anchor": "torso"
+              "anchor": "ground"
             },
             {
               "asset": "fx_mark_drop",
               "at": [
-                -108,
-                1.3
+                -119.4,
+                -113.1
               ],
               "scale": 0.421,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -33092,20 +33092,20 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              6.7,
+              4.4,
               0
             ],
-            "rotationDeg": -4.5
+            "rotationDeg": -3
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -109.8,
-                8
+                -121.2,
+                -106.4
               ],
               "scale": 0.403,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -33114,21 +33114,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              3,
+              2,
               0
             ],
-            "rotationDeg": -2
+            "rotationDeg": -1.3
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -111.6,
-                15.3
+                -123,
+                -99.1
               ],
               "scale": 0.386,
               "opacity": 0.667,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
@@ -33137,21 +33137,21 @@
           "faceState": "inherit",
           "rig": {
             "offsetPx": [
-              0.7,
+              0.5,
               0
             ],
-            "rotationDeg": -0.5
+            "rotationDeg": -0.3
           },
           "marks": [
             {
               "asset": "fx_mark_drop",
               "at": [
-                -113.3,
-                23.2
+                -124.8,
+                -91.2
               ],
               "scale": 0.368,
               "opacity": 0.333,
-              "anchor": "torso"
+              "anchor": "ground"
             }
           ]
         },
