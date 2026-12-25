@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Lifeguard Kid - four canvas bands on a life ring</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#fff1d5" fill-rule="evenodd" d="M235 124 A107 107 0 1 1 21 124 A107 107 0 1 1 235 124 Z M209 124 A81 72 0 1 1 47 124 A81 72 0 1 1 209 124 Z"/>
-    <path fill="#bd655b" stroke-width="5" d="M96 22 A107 107 0 0 1 160 22 L150 55 A81 72 0 0 0 106 55 Z M230 92 A107 107 0 0 1 230 156 L205 146 A81 72 0 0 0 205 102 Z M160 226 A107 107 0 0 1 96 226 L106 193 A81 72 0 0 0 150 193 Z M26 156 A107 107 0 0 1 26 92 L51 102 A81 72 0 0 0 51 146 Z"/>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 127 48) translate(127 48)">
+      <path d="M-57 0a57 29 0 1 1 114 0a57 29 0 1 1 -114 0 M-28.5 0a28.5 13.34 0 1 0 57 0a28.5 13.34 0 1 0 -57 0" fill="#fff1d5"/>
+      <path d="M-20 -27Q0 -29 20 -27L10 -12Q0 -13 -10 -12Z" fill="#bd655b" stroke-width="4.5"/>
+      <path d="M53 -10Q57 0 53 10L27 5Q29 0 27 -5Z" fill="#bd655b" stroke-width="4.5"/>
+      <path d="M20 27Q0 29 -20 27L-10 12Q0 13 10 12Z" fill="#bd655b" stroke-width="4.5"/>
+      <path d="M-53 10Q-57 0 -53 -10L-27 -5Q-28 0 -27 5Z" fill="#bd655b" stroke-width="4.5"/>
+    </g>
   </g>
 </svg>

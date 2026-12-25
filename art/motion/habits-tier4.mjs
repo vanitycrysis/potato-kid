@@ -16,12 +16,21 @@ export const tier4 = {
     };
   }),
 
-  /** The seedling by the glass stretches into a patch of sun. */
+  /** A glint crosses the roof. Each seedling turns towards it in turn. */
   greenhouse: bake(2.5, (t, i) => {
-    const growth = keys([[0, 0], [5, -0.17], [13, 1, 'out'], [17, 0.9], [21, 1], [29, 0]])(i);
+    const panes = part('greenhouse', 'front_panes');
+    const track = keys([[0, 0], [5, -1], [9, -1], [19, 1], [22, 1], [29, 0]]);
+    const turn = keys([[0, 0], [6, -12], [14, 7], [18, 2], [21, 4], [26, 0]]);
+    const plant = (x, angle) => ({ about: [x, 66], rot: angle, sy: 1 - 0.013 * Math.abs(angle) });
+    const light = span(i, 4, 18);
     return {
-      faceX: -4 * growth,
-      parts: { [part('greenhouse', 'front_plant')]: { about: [59, 201], sy: 1 + 0.36 * growth, rot: 1 * growth } },
+      faceX: 4 * track(i), faceY: -3 * Math.abs(track(i)),
+      parts: {
+        [part('greenhouse', 'front_west')]: plant(98, turn(i)),
+        [part('greenhouse', 'front_east')]: plant(156, turn(i - 3)),
+      },
+      marks: [light >= 0 && mark('spark', ...onPart({}, panes, 88 + 80 * light, 32 - 7 * sin(light / 2)),
+        { s: 0.76 * sin(light / 2), rot: 95 * light, a: Math.min(1, light * 5, (1 - light) * 5) })],
     };
   }),
 
@@ -56,16 +65,18 @@ export const tier4 = {
     return pose;
   }),
 
-  /** The toadstool pushes up through the moss. The leaves bob beside it. */
+  /** A bead of dew collects under the cork and falls onto the springy leaves. */
   terrarium: bake(2.5, (t, i) => {
-    const pop = keys([[0, 1], [6, 0.48], [11, 1.12, 'out'], [16, 0.91], [22, 1]])(i);
-    const lean = keys([[0, 0], [7, 5], [13, -4], [19, 2], [27, 0]])(i);
+    const jar = part('terrarium', 'front_jar');
+    const dew = keys([[0, 0], [9, 0.32], [13, 0.32], [15, 0]])(i);
+    const fall = keys([[0, 37], [9, 42], [14, 57, 'in']])(i);
+    const dip = keys([[0, 0], [13, 0], [16, 1, 'out'], [20, -0.25], [24, 0.13], [29, 0]])(i);
     return {
-      faceX: -3 * (1 - pop), faceY: 3 * (1 - pop),
+      faceY: 3 * dip - 9 * dew, face: i === 15 || i === 16 ? 'blink' : 'inherit',
       parts: {
-        [part('terrarium', 'front_mushroom')]: { about: [62, 213], sy: pop },
-        [part('terrarium', 'front_leaves')]: { about: [192, 204], rot: lean, sy: 0.55 + 0.45 * pop },
+        [part('terrarium', 'front_plant')]: { about: [128, 68], sx: 1 + 0.12 * dip, sy: 1 - 0.33 * dip },
       },
+      marks: [dew > 0 && mark('drop', ...onPart({}, jar, 128, fall), { s: dew })],
     };
   }),
 
@@ -132,16 +143,19 @@ export const tier4 = {
     };
   }),
 
-  /** The loose snow flies up inside the glass, then drifts down behind the kid. */
-  snowglobe: bake(3, (t, i) => {
-    const tilt = keys([[0, 0], [4, -2], [7, 3], [10, -2], [13, 1], [17, 0]])(i);
-    const lift = keys([[4, 0], [11, 1, 'out'], [32, 0]])(i);
+  /** A brisk shake sends three flakes up the glass. Each takes its own way down. */
+  snowglobe: bake(2.5, (t, i) => {
+    const tilt = keys([[0, 0], [4, -2], [7, 4], [10, -3], [13, 1], [17, 0]])(i);
+    const drift = (start, end, dx, dy) => {
+      const lift = keys([[start, 0], [start + 5, 1, 'out'], [end, 0]])(i);
+      return { x: lift * (dx + 3 * sin((i - start) / 10)), y: -dy * lift };
+    };
     return {
-      rot: tilt, pivotY: MID, face: i > 5 && i < 10 ? 'blink' : 'inherit',
+      rot: tilt, pivotY: MID, face: i >= 6 && i <= 8 ? 'blink' : 'inherit',
       parts: {
-        [part('snowglobe', 'back_snow')]: {
-          about: [128, 120], sx: 1 + 0.24 * lift, x: 7 * lift * sin((i - 7) / 13), y: -68 * lift, rot: 3 * lift * sin(i / 18),
-        },
+        [part('snowglobe', 'front_left')]: drift(4, 25, 11, 13),
+        [part('snowglobe', 'front_top')]: drift(6, 22, -7, 2),
+        [part('snowglobe', 'front_right')]: drift(7, 29, -4, 13),
       },
     };
   }),
@@ -200,17 +214,14 @@ export const tier4 = {
     };
   }),
 
-  /** Scan one shore, then the other, rolling the ring as the gaze leads. */
+  /** Check both ends of the beach. The eyes lead each shift of weight. */
   lifeguard: bake(2.5, (t, i) => {
-    const scan = keys([[0, 0], [6, -1], [10, -1], [18, 1], [22, 1], [27, 0]]);
+    const scan = keys([[0, 0], [4, -1], [9, -1], [15, 1], [21, 1], [26, 0]]);
+    const lean = scan(i - 3);
     return {
-      faceX: 5 * scan(i),
-      parts: {
-        [part('lifeguard', 'front_buoy')]: { about: [128, 124], rot: 13 * scan(i - 2) },
-        [part('lifeguard', 'back_canvas')]: { about: [128, 124], rot: 11 * scan(i - 2) },
-        [part('lifeguard', 'front_straps')]: { about: [128, 124], rot: 11 * scan(i - 2) },
-        [part('lifeguard', 'front_bands')]: { about: [128, 124], rot: 11 * scan(i - 2) },
-      },
+      face: i === 11 || i === 12 ? 'blink' : 'inherit',
+      faceX: 7 * scan(i), faceY: -3 * Math.abs(scan(i)),
+      pivotY: MID, rot: 4 * lean, x: 6 * lean,
     };
   }),
 

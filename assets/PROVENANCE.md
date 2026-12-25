@@ -476,3 +476,7 @@ ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Bo
 ## ART-AUDIT batch 10 (2026-12-24)
 
 ChatGPT/Codex corrected six original wild SVGs. Storybook has one turned page corner, Cushion has fabric points and a side seam, and Spool has a loose thread curling from its windings. Pocket Watch has a closed bow on the crown, Ring Planet's ring passes in front of the globe, and Paper Town has connected roof folds and two windows. The shared faces, face placements and habits are unchanged. The project scripts exported the sprites and sidecars. No external artwork was used.
+
+## TEMPLATE-REDRAW batch 11 (2026-12-24)
+
+ChatGPT/Codex drew the costumes and authored the habits for Greenhouse, Lantern, Lifeguard, Snowglobe, Terrarium and Water from the six original sketches Claude selected. They use the shared potato bodies, faces and effect marks. The descriptions for Snowglobe, Terrarium and Water now match their drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.
