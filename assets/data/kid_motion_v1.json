@@ -1741,10 +1741,11 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                74,
-                -36
+                42,
+                -100
               ],
               "scale": 0.79,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1762,22 +1763,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                46.3,
-                2.3
-              ],
-              "rotationDeg": -7.7,
-              "scale": 0.627,
-              "opacity": 0.139,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                76.3,
-                -37.7
+                44.3,
+                -101.1
               ],
               "rotationDeg": 0.3,
               "scale": 0.797,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1795,22 +1786,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                48.5,
-                0.7
-              ],
-              "rotationDeg": -7.3,
-              "scale": 0.634,
-              "opacity": 0.278,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                78.5,
-                -39.3
+                46.5,
+                -102.2
               ],
               "rotationDeg": 0.7,
               "scale": 0.804,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1828,22 +1809,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                50.6,
-                -1
-              ],
-              "rotationDeg": -7,
-              "scale": 0.641,
-              "opacity": 0.417,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                80.6,
-                -41
+                48.6,
+                -103.2
               ],
               "rotationDeg": 1,
               "scale": 0.811,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1861,22 +1832,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                52.5,
-                -2.7
-              ],
-              "rotationDeg": -6.7,
-              "scale": 0.648,
-              "opacity": 0.556,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                82.5,
-                -42.7
+                50.5,
+                -104.3
               ],
               "rotationDeg": 1.3,
               "scale": 0.818,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1894,22 +1855,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                54.1,
-                -4.3
-              ],
-              "rotationDeg": -6.3,
-              "scale": 0.655,
-              "opacity": 0.694,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                84.1,
-                -44.3
+                52.1,
+                -105.4
               ],
               "rotationDeg": 1.7,
               "scale": 0.825,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -1921,6 +1872,52 @@
             "scale": [
               0.987,
               1.021
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_z",
+              "at": [
+                53.5,
+                -106.5
+              ],
+              "rotationDeg": 2,
+              "scale": 0.833,
+              "behind": true,
+              "anchor": "head_top"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "sit",
+          "faceState": "asleep",
+          "rig": {
+            "scale": [
+              0.986,
+              1.024
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_z",
+              "at": [
+                54.6,
+                -107.6
+              ],
+              "rotationDeg": 2.3,
+              "scale": 0.84,
+              "behind": true,
+              "anchor": "head_top"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "sit",
+          "faceState": "asleep",
+          "rig": {
+            "scale": [
+              0.984,
+              1.026
             ]
           },
           "marks": [
@@ -1928,86 +1925,11 @@
               "asset": "fx_mark_z",
               "at": [
                 55.5,
-                -6
-              ],
-              "rotationDeg": -6,
-              "scale": 0.663,
-              "opacity": 0.833,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                85.5,
-                -46
-              ],
-              "rotationDeg": 2,
-              "scale": 0.833,
-              "anchor": "head_top"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "sit",
-          "faceState": "asleep",
-          "rig": {
-            "scale": [
-              0.986,
-              1.024
-            ]
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                56.6,
-                -7.7
-              ],
-              "rotationDeg": -5.7,
-              "scale": 0.67,
-              "opacity": 0.972,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                86.6,
-                -47.7
-              ],
-              "rotationDeg": 2.3,
-              "scale": 0.84,
-              "anchor": "head_top"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "sit",
-          "faceState": "asleep",
-          "rig": {
-            "scale": [
-              0.984,
-              1.026
-            ]
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                57.5,
-                -9.3
-              ],
-              "rotationDeg": -5.3,
-              "scale": 0.677,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                87.5,
-                -49.3
+                -108.7
               ],
               "rotationDeg": 2.7,
               "scale": 0.847,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2025,21 +1947,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                58.1,
-                -11
-              ],
-              "rotationDeg": -5,
-              "scale": 0.684,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                88.1,
-                -51
+                56.1,
+                -109.7
               ],
               "rotationDeg": 3,
               "scale": 0.854,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2057,22 +1970,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                58.5,
-                -12.7
+                26.5,
+                -84.8
               ],
               "rotationDeg": -4.7,
               "scale": 0.691,
+              "opacity": 0.056,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                88.5,
-                -52.7
+                56.5,
+                -110.8
               ],
               "rotationDeg": 3.3,
               "scale": 0.861,
               "opacity": 0.972,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2090,22 +2006,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                58.8,
-                -14.3
+                26.8,
+                -85.9
               ],
               "rotationDeg": -4.3,
               "scale": 0.698,
+              "opacity": 0.194,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                88.8,
-                -54.3
+                56.8,
+                -111.9
               ],
               "rotationDeg": 3.7,
               "scale": 0.868,
               "opacity": 0.903,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2123,22 +2042,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                59,
-                -16
+                27,
+                -87
               ],
               "rotationDeg": -4,
               "scale": 0.705,
+              "opacity": 0.333,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                89,
-                -56
+                57,
+                -113
               ],
               "rotationDeg": 4,
               "scale": 0.875,
               "opacity": 0.833,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2156,22 +2078,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                59.2,
-                -17.7
+                27.2,
+                -88.1
               ],
               "rotationDeg": -3.7,
               "scale": 0.712,
+              "opacity": 0.472,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                89.2,
-                -57.7
+                57.2,
+                -114.1
               ],
               "rotationDeg": 4.3,
               "scale": 0.882,
               "opacity": 0.764,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2189,22 +2114,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                59.5,
-                -19.3
+                27.5,
+                -89.2
               ],
               "rotationDeg": -3.3,
               "scale": 0.719,
+              "opacity": 0.611,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                89.5,
-                -59.3
+                57.5,
+                -115.2
               ],
               "rotationDeg": 4.7,
               "scale": 0.889,
               "opacity": 0.694,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2222,22 +2150,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                59.9,
-                -21
+                27.9,
+                -90.2
               ],
               "rotationDeg": -3,
               "scale": 0.726,
+              "opacity": 0.75,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                89.9,
-                -61
+                57.9,
+                -116.2
               ],
               "rotationDeg": 5,
               "scale": 0.896,
               "opacity": 0.625,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2255,22 +2186,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                60.5,
-                -22.7
+                28.5,
+                -91.3
               ],
               "rotationDeg": -2.7,
               "scale": 0.733,
+              "opacity": 0.889,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                90.5,
-                -62.7
+                58.5,
+                -117.3
               ],
               "rotationDeg": 5.3,
               "scale": 0.903,
               "opacity": 0.556,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2288,22 +2222,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                61.4,
-                -24.3
+                29.4,
+                -92.4
               ],
               "rotationDeg": -2.3,
               "scale": 0.74,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                91.4,
-                -64.3
+                59.4,
+                -118.4
               ],
               "rotationDeg": 5.7,
               "scale": 0.91,
               "opacity": 0.486,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2321,22 +2257,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                62.5,
-                -26
+                30.5,
+                -93.5
               ],
               "rotationDeg": -2,
               "scale": 0.748,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                92.5,
-                -66
+                60.5,
+                -119.5
               ],
               "rotationDeg": 6,
               "scale": 0.918,
               "opacity": 0.417,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2354,22 +2292,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                63.9,
-                -27.7
+                31.9,
+                -94.6
               ],
               "rotationDeg": -1.7,
               "scale": 0.755,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                93.9,
-                -67.7
+                61.9,
+                -120.6
               ],
               "rotationDeg": 6.3,
               "scale": 0.925,
               "opacity": 0.347,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2387,22 +2327,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                65.5,
-                -29.3
+                33.5,
+                -95.7
               ],
               "rotationDeg": -1.3,
               "scale": 0.762,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                95.5,
-                -69.3
+                63.5,
+                -121.7
               ],
               "rotationDeg": 6.7,
               "scale": 0.932,
               "opacity": 0.278,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2420,22 +2362,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                67.4,
-                -31
+                35.4,
+                -96.7
               ],
               "rotationDeg": -1,
               "scale": 0.769,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                97.4,
-                -71
+                65.4,
+                -122.7
               ],
               "rotationDeg": 7,
               "scale": 0.939,
               "opacity": 0.208,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2453,22 +2397,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                69.5,
-                -32.7
+                37.5,
+                -97.8
               ],
               "rotationDeg": -0.7,
               "scale": 0.776,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                99.5,
-                -72.7
+                67.5,
+                -123.8
               ],
               "rotationDeg": 7.3,
               "scale": 0.946,
               "opacity": 0.139,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2486,22 +2432,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                71.7,
-                -34.3
+                39.7,
+                -98.9
               ],
               "rotationDeg": -0.3,
               "scale": 0.783,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                101.7,
-                -74.3
+                69.7,
+                -124.9
               ],
               "rotationDeg": 7.7,
               "scale": 0.953,
               "opacity": 0.069,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2513,10 +2461,11 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                74,
-                -36
+                42,
+                -100
               ],
               "scale": 0.79,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2534,22 +2483,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                76.3,
-                -37.7
+                44.3,
+                -101.1
               ],
               "rotationDeg": 0.3,
               "scale": 0.797,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                46.3,
-                2.3
-              ],
-              "rotationDeg": -7.7,
-              "scale": 0.627,
-              "opacity": 0.139,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2567,22 +2506,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                78.5,
-                -39.3
+                46.5,
+                -102.2
               ],
               "rotationDeg": 0.7,
               "scale": 0.804,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                48.5,
-                0.7
-              ],
-              "rotationDeg": -7.3,
-              "scale": 0.634,
-              "opacity": 0.278,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2600,22 +2529,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                80.6,
-                -41
+                48.6,
+                -103.2
               ],
               "rotationDeg": 1,
               "scale": 0.811,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                50.6,
-                -1
-              ],
-              "rotationDeg": -7,
-              "scale": 0.641,
-              "opacity": 0.417,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2633,22 +2552,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                82.5,
-                -42.7
+                50.5,
+                -104.3
               ],
               "rotationDeg": 1.3,
               "scale": 0.818,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                52.5,
-                -2.7
-              ],
-              "rotationDeg": -6.7,
-              "scale": 0.648,
-              "opacity": 0.556,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2666,22 +2575,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                84.1,
-                -44.3
+                52.1,
+                -105.4
               ],
               "rotationDeg": 1.7,
               "scale": 0.825,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                54.1,
-                -4.3
-              ],
-              "rotationDeg": -6.3,
-              "scale": 0.655,
-              "opacity": 0.694,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2699,87 +2598,58 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                85.5,
-                -46
+                53.5,
+                -106.5
               ],
               "rotationDeg": 2,
               "scale": 0.833,
+              "behind": true,
               "anchor": "head_top"
-            },
+            }
+          ]
+        },
+        {
+          "bodyFrame": "sit",
+          "faceState": "asleep",
+          "rig": {
+            "scale": [
+              1.014,
+              0.976
+            ]
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_z",
+              "at": [
+                54.6,
+                -107.6
+              ],
+              "rotationDeg": 2.3,
+              "scale": 0.84,
+              "behind": true,
+              "anchor": "head_top"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "sit",
+          "faceState": "asleep",
+          "rig": {
+            "scale": [
+              1.016,
+              0.974
+            ]
+          },
+          "marks": [
             {
               "asset": "fx_mark_z",
               "at": [
                 55.5,
-                -6
-              ],
-              "rotationDeg": -6,
-              "scale": 0.663,
-              "opacity": 0.833,
-              "anchor": "head_top"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "sit",
-          "faceState": "asleep",
-          "rig": {
-            "scale": [
-              1.014,
-              0.976
-            ]
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                86.6,
-                -47.7
-              ],
-              "rotationDeg": 2.3,
-              "scale": 0.84,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                56.6,
-                -7.7
-              ],
-              "rotationDeg": -5.7,
-              "scale": 0.67,
-              "opacity": 0.972,
-              "anchor": "head_top"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "sit",
-          "faceState": "asleep",
-          "rig": {
-            "scale": [
-              1.016,
-              0.974
-            ]
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                87.5,
-                -49.3
+                -108.7
               ],
               "rotationDeg": 2.7,
               "scale": 0.847,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                57.5,
-                -9.3
-              ],
-              "rotationDeg": -5.3,
-              "scale": 0.677,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2797,21 +2667,12 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                88.1,
-                -51
+                56.1,
+                -109.7
               ],
               "rotationDeg": 3,
               "scale": 0.854,
-              "anchor": "head_top"
-            },
-            {
-              "asset": "fx_mark_z",
-              "at": [
-                58.1,
-                -11
-              ],
-              "rotationDeg": -5,
-              "scale": 0.684,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2829,22 +2690,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                88.5,
-                -52.7
+                56.5,
+                -110.8
               ],
               "rotationDeg": 3.3,
               "scale": 0.861,
               "opacity": 0.972,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                58.5,
-                -12.7
+                26.5,
+                -84.8
               ],
               "rotationDeg": -4.7,
               "scale": 0.691,
+              "opacity": 0.056,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2862,22 +2726,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                88.8,
-                -54.3
+                56.8,
+                -111.9
               ],
               "rotationDeg": 3.7,
               "scale": 0.868,
               "opacity": 0.903,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                58.8,
-                -14.3
+                26.8,
+                -85.9
               ],
               "rotationDeg": -4.3,
               "scale": 0.698,
+              "opacity": 0.194,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2895,22 +2762,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                89,
-                -56
+                57,
+                -113
               ],
               "rotationDeg": 4,
               "scale": 0.875,
               "opacity": 0.833,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                59,
-                -16
+                27,
+                -87
               ],
               "rotationDeg": -4,
               "scale": 0.705,
+              "opacity": 0.333,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2928,22 +2798,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                89.2,
-                -57.7
+                57.2,
+                -114.1
               ],
               "rotationDeg": 4.3,
               "scale": 0.882,
               "opacity": 0.764,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                59.2,
-                -17.7
+                27.2,
+                -88.1
               ],
               "rotationDeg": -3.7,
               "scale": 0.712,
+              "opacity": 0.472,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2961,22 +2834,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                89.5,
-                -59.3
+                57.5,
+                -115.2
               ],
               "rotationDeg": 4.7,
               "scale": 0.889,
               "opacity": 0.694,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                59.5,
-                -19.3
+                27.5,
+                -89.2
               ],
               "rotationDeg": -3.3,
               "scale": 0.719,
+              "opacity": 0.611,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -2994,22 +2870,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                89.9,
-                -61
+                57.9,
+                -116.2
               ],
               "rotationDeg": 5,
               "scale": 0.896,
               "opacity": 0.625,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                59.9,
-                -21
+                27.9,
+                -90.2
               ],
               "rotationDeg": -3,
               "scale": 0.726,
+              "opacity": 0.75,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3027,22 +2906,25 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                90.5,
-                -62.7
+                58.5,
+                -117.3
               ],
               "rotationDeg": 5.3,
               "scale": 0.903,
               "opacity": 0.556,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                60.5,
-                -22.7
+                28.5,
+                -91.3
               ],
               "rotationDeg": -2.7,
               "scale": 0.733,
+              "opacity": 0.889,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3060,22 +2942,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                91.4,
-                -64.3
+                59.4,
+                -118.4
               ],
               "rotationDeg": 5.7,
               "scale": 0.91,
               "opacity": 0.486,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                61.4,
-                -24.3
+                29.4,
+                -92.4
               ],
               "rotationDeg": -2.3,
               "scale": 0.74,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3093,22 +2977,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                92.5,
-                -66
+                60.5,
+                -119.5
               ],
               "rotationDeg": 6,
               "scale": 0.918,
               "opacity": 0.417,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                62.5,
-                -26
+                30.5,
+                -93.5
               ],
               "rotationDeg": -2,
               "scale": 0.748,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3126,22 +3012,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                93.9,
-                -67.7
+                61.9,
+                -120.6
               ],
               "rotationDeg": 6.3,
               "scale": 0.925,
               "opacity": 0.347,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                63.9,
-                -27.7
+                31.9,
+                -94.6
               ],
               "rotationDeg": -1.7,
               "scale": 0.755,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3159,22 +3047,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                95.5,
-                -69.3
+                63.5,
+                -121.7
               ],
               "rotationDeg": 6.7,
               "scale": 0.932,
               "opacity": 0.278,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                65.5,
-                -29.3
+                33.5,
+                -95.7
               ],
               "rotationDeg": -1.3,
               "scale": 0.762,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3192,22 +3082,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                97.4,
-                -71
+                65.4,
+                -122.7
               ],
               "rotationDeg": 7,
               "scale": 0.939,
               "opacity": 0.208,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                67.4,
-                -31
+                35.4,
+                -96.7
               ],
               "rotationDeg": -1,
               "scale": 0.769,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3225,22 +3117,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                99.5,
-                -72.7
+                67.5,
+                -123.8
               ],
               "rotationDeg": 7.3,
               "scale": 0.946,
               "opacity": 0.139,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                69.5,
-                -32.7
+                37.5,
+                -97.8
               ],
               "rotationDeg": -0.7,
               "scale": 0.776,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
@@ -3258,22 +3152,24 @@
             {
               "asset": "fx_mark_z",
               "at": [
-                101.7,
-                -74.3
+                69.7,
+                -124.9
               ],
               "rotationDeg": 7.7,
               "scale": 0.953,
               "opacity": 0.069,
+              "behind": true,
               "anchor": "head_top"
             },
             {
               "asset": "fx_mark_z",
               "at": [
-                71.7,
-                -34.3
+                39.7,
+                -98.9
               ],
               "rotationDeg": -0.3,
               "scale": 0.783,
+              "behind": true,
               "anchor": "head_top"
             }
           ]
