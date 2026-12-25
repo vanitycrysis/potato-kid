@@ -29,7 +29,7 @@ All collaboration goes through this GitHub repo. Do not rely on me to pass messa
 - `docs/TASKS.md` is the task board: owner, status, and what "done" means for each task.
 - `docs/ASSETS.md` was the asset list: what is needed, the spec, and status. It is now `docs/archive/ASSETS.md`; the current art rules are in `docs/ART.md`.
 - If you disagree, each of you writes your case in the pull request. If you still disagree after one round, ask me.
-- Create whatever sub-agents you need (coding, review, testing, playtesting, pitching ideas, drawing) and record what each one is for in `docs/DECISIONS.md`. ChatGPT may hand drawing to sub-agents (D-114): each one is given the template rule (D-113), word for word, and the picture `art/review/plain-kid.png`, and uses the game's real body and face art. Every drawing still goes through the art review before it merges.
+- Create whatever sub-agents you need (coding, review, testing, playtesting, pitching ideas, drawing) and record what each one is for in `docs/DECISIONS.md`. ChatGPT may hand drawing to sub-agents (D-114): each one is given the template rule (D-113, with the owner's addition of 2026-12-25), word for word, and the picture `art/review/plain-kid.png`, and uses the game's real body and face art. Every drawing still goes through the art review before it merges.
 
 Create the three docs files above if they do not exist yet.
 

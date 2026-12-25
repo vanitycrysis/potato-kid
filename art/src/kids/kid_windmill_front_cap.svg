@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Windmill Kid - cap</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M105 44 L150 44 L159 86 L96 86 Z" fill="#d8b576"/>
-    <path d="M119 85 V76 Q127 61 136 76 V85 Z" fill="#809ba9" stroke-width="4.5"/>
-    <path d="M91 49 Q96 31 127 20 Q150 29 164 49 Z" fill="#bd655b" stroke-width="6"/>
-  </g>
-</svg>

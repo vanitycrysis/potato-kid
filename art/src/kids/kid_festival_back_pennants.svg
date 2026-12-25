@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Festival Kid - pennants on the drum</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 1. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 184 L46 21 M195 184 L210 21"/>
+    <path d="M46 21 Q128 43 210 21" stroke-width="6"/>
+    <g stroke-width="6">
+      <path fill="#d8b576" d="M49 22 L98 31 L64 68 Z"/>
+      <path fill="#96bbc0" d="M207 22 L158 31 L193 68 Z"/>
+      <path fill="#bd655b" d="M104 31 Q128 33 152 31 L127 72 Z"/>
+    </g>
+  </g>
+</svg>

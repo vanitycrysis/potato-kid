@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Winter Market Kid - snow</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M47 39 Q50 23 71 26 Q89 9 108 22 C119 14 143 13 155 23 Q190 14 206 40 Q189 46 175 41 Q170 58 161 40 Q139 36 125 44 Q91 36 84 44 Q72 67 67 42 Z" fill="#d3e4e8" stroke-width="6"/>
+  <title>Winter Market Kid - drift on the awning</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d3e4e8" stroke-width="6" d="M41 46 Q37 27 60 28 Q82 9 115 23 Q146 11 163 23 Q202 15 215 42 Q218 55 193 51 L156 48 Q131 64 111 49 L88 50 Q81 75 69 50 Q44 55 41 46 Z"/>
   </g>
 </svg>

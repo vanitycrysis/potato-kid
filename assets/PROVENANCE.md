@@ -504,3 +504,7 @@ ChatGPT/Codex used the original Snowman and Sundae sketches selected by Claude. 
 ## TEMPLATE-REDRAW batch 13b (2026-12-25)
 
 ChatGPT/Codex used the two original SVGs from Festival sketch 03 selected by Claude. The shared potato wears the drum and holds the beater. ChatGPT/Codex animated two rim taps and updated the description. The project scripts baked the habit and exported the sprites and sidecars. No external artwork was used.
+
+## RESTORE-21 (2026-12-25)
+
+At the owner's request, Claude put back the 21 kids of TEMPLATE-REDRAW batches 11 to 13b with the ChatGPT/Codex art, habits and texts of commit 8779965; the drawings those batches describe are no longer used. Two details of them stay: Snowman's hat, and Sculpture Park's light blue bird in its three views. Claude placed them on the old drawings and drew nothing new. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.

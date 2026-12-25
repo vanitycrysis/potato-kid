@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Ice Sculptor Kid - ice</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M65 31 L113 19 L148 29 L136 46 L158 44 L157 76 L94 81 L65 67 Z" fill="#96bbc0" stroke-width="6.5"/>
-    <path d="M65 31 L94 41 L146 30 L138 46 L158 44 L157 76 L94 81 L94 41" fill="#d3e4e8" stroke-width="5"/>
-    <path d="M105 63 L118 49 M121 67 L129 58" stroke="#ece6f1" stroke-width="5"/>
+  <title>Ice Sculptor Kid - a little fir carved from one end</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d3e4e8" d="M22 226 V136 L33 122 H23 L34 104 H26 L39 65 L53 104 H45 L54 130 H45 L55 159 H46 V175 H208 L217 189 V226 Z"/>
+    <path stroke="none" fill="#96bbc0" d="M25 137 L35 124 L35 177 H62 L52 190 V223 H25 Z M39 82 L48 101 H41 L49 127 H41 L50 156 H39 Z"/>
+    <path stroke-width="5" d="M22 189 H217 M64 175 L52 189 V226"/>
+    <path stroke="#ffffff" stroke-width="7" d="M99 199 L83 217 M119 199 L109 211"/>
   </g>
 </svg>

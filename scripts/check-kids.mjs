@@ -26,6 +26,8 @@
 //           Checked for every kid, always.
 //   face    nothing in front covers or crowds the eyes and smirk, on any face, with the face
 //           where it rests and where a glance moves it (D-045)
+//   approved  a kid the owner approved is still exactly as approved: drawings, placement, habit
+//           and text match its fingerprint in art/kid_checks.json (D-121). Always checked.
 // Usage: npm run art:kids [-- --types wizard,bee] [--all]
 // Without --types it checks the kids listed as `checked` in art/kid_checks.json; --all checks
 // the whole roster and only reports (older costumes predate the grip rule).
@@ -33,6 +35,7 @@
 // What it cannot judge: whether a grip looks convincing, or how a costume reads. It is a
 // floor under the review, not the review (Codex's art review, PR #127).
 import { chromium } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -69,6 +72,19 @@ const files = new Map();
     else if (e.endsWith('.svg')) files.set(e.slice(0, -4), readFileSync(p, 'utf8'));
   }
 })(join(ROOT, 'art/src'));
+
+// The owner's rule (D-121): never replace a kid they approved without asking them first. Each
+// approved kid's fingerprint covers what the player sees and reads.
+const clips = JSON.parse(readFileSync(join(ROOT, 'art/data/kid_motion_v1.json'), 'utf8')).clips;
+const texts = JSON.parse(readFileSync(join(ROOT, 'art/data/personality_v1.json'), 'utf8')).types;
+const changed = Object.entries(checks.approved ?? {}).flatMap(([t, was]) => {
+  const parts = rig.costumes[t]?.components ?? [];
+  if (!parts.length || !clips[`habit_${t}`] || !texts[t]) throw new Error(`art/kid_checks.json: approved kid ${t} is not complete`);
+  const all = [parts, parts.map((c) => (files.get(c.asset) ?? '').replaceAll('\r', '')), clips[`habit_${t}`], texts[t]];
+  const now = createHash('sha256').update(JSON.stringify(all)).digest('hex').slice(0, 12);
+  return now === was ? [] : [`approved ${t}: no longer as the owner approved it (now ${now}). Put it back, or ask the owner first (D-121)`];
+});
+for (const line of changed) console.log(line);
 
 // The arms are the body frame's path drawn with relative strokes (`q` or `l`); feet use `Q`.
 // The right arm is its second stroke. A frame may wrap its paths in a translate group.
@@ -390,6 +406,8 @@ const report = await page.evaluate(
           }
           for (const [a, b] of pairs) {
             if (!moves(part(a)) && !moves(part(b))) continue;
+            // A view of a turning part that is folded away (scale 0) is not there to come loose.
+            if ([a, b].some((p) => f.componentTransforms?.[p]?.scale?.includes(0))) continue;
             const area = shared(at(part(a), f, true), at(part(b), f, true));
             if (area < rules.joinArea) lost.push([`${a} + ${b}`, `frame ${i} on ${bodyId}: ${area.toFixed(1)} px² joined`]);
           }
@@ -584,4 +602,4 @@ for (const g of groups.values()) {
 // Under --all the older costumes' drawing problems are only reported; a motion problem always fails.
 const failing = [...groups.values()].filter((g) => g.rule === 'motion' || g.rule === 'marks' || g.rule === 'cover' || g.rule === 'edge' || g.rule === 'hold' || !all || checks.checked.includes(g.where.split(' / ')[0]));
 console.log(`\n${types.length + wildTypes.length} kid(s) checked in every body and pose: ${groups.size === 0 ? 'no problems' : `${groups.size} problem(s)`}.`);
-if (failing.length) process.exit(1);
+if (failing.length || changed.length) process.exit(1);

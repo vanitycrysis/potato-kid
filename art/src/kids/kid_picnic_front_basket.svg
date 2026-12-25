@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Picnic Kid - wicker hamper</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 6. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d8b576" d="M26 179 H230 L215 218 Q210 231 196 231 H60 Q46 231 41 218 Z"/>
+    <path stroke="#d19871" stroke-width="9" d="M57 202 L62 221 M89 200 L91 221 M119 200 V221 M151 200 V221 M170 202 V221 M193 201 L190 221"/>
+    <path fill="#efd6a0" d="M29 173 H227 Q235 173 235 183 Q235 193 227 193 H29 Q21 193 21 183 Q21 173 29 173 Z"/>
+  </g>
+</svg>

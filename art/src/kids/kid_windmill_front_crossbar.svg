@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Windmill Kid - crossbar</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="translate(127 50)">
-      <g transform="scale(1 1)"><path d="M0 -4 L42 -34 L54 -19 L16 -5 L12 -6 L2 4 Z" fill="#ece6f1" stroke-width="5.5"/><path d="M31 -26 L39 -14" fill="none" stroke-width="4"/></g>
-      <g transform="scale(-1 -1)"><path d="M0 -4 L42 -34 L54 -19 L16 -5 L12 -6 L2 4 Z" fill="#ece6f1" stroke-width="5.5"/><path d="M31 -26 L39 -14" fill="none" stroke-width="4"/></g>
+  <title>Windmill Kid - rising pair of sails</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(128 56) rotate(-22)" stroke-width="6.5">
+      <path d="M-64 0 H64"/>
+      <path fill="#fff1d5" d="M23 -9 L66 -13 Q70 -13 70 -9 L70 10 Q70 13 66 13 L23 9 Z M-23 9 L-66 13 Q-70 13 -70 9 L-70 -10 Q-70 -13 -66 -13 L-23 -9 Z"/>
+      <path stroke-width="4.5" d="M49 -11 V11 M-49 -11 V11"/>
     </g>
   </g>
 </svg>

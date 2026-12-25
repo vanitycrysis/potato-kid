@@ -20,7 +20,7 @@
       "hobbies": "Arranging seats in a circle, then squeezing in one more."
     },
     "water": {
-      "description": "Under that curling wave is a dedicated puddle inspector. No puddle is too small for a second visit, especially after a bit of rain.",
+      "description": "Under that droplet hood is a dedicated puddle inspector. No puddle is too small for a second visit, especially after a bit of rain.",
       "favouriteFood": "cheese",
       "likes": "ripples and the hollow plink of a falling drop.",
       "hatedFood": "toast",
@@ -140,7 +140,7 @@
       "hobbies": "Inventing important titles for ordinary acts of kindness."
     },
     "sundae": {
-      "description": "The glass is fancy and the plans are simple. This kid knows the nicest shaded seats and is happy to spend all day trying them.",
+      "description": "The scoop cap is fancy; the plans are simple. This kid knows the nicest shaded seats and is happy to spend all day trying them.",
       "favouriteFood": "berries",
       "likes": "little umbrellas and the shady end of a bench.",
       "hatedFood": "mushroom",
@@ -316,7 +316,7 @@
       "hobbies": "Drawing the same little branch each day to spot what has changed."
     },
     "terrarium": {
-      "description": "There's a path through the moss inside this corked jar. It takes all morning to get from one leaf to the far side of the other.",
+      "description": "There's a path through the moss inside this corked jar. It takes all morning to get from the mushroom to the far side of the leaf.",
       "favouriteFood": "mushroom",
       "likes": "little landscapes and beads of dew on glass.",
       "hatedFood": "toast",
@@ -324,7 +324,7 @@
       "hobbies": "Arranging miniature paths that lead to equally miniature nowhere-in-particulars."
     },
     "teapot": {
-      "description": "A generous host with a green teapot and a precise routine. Makes room for a visitor by moving everything one inch over.",
+      "description": "A generous host with a green spout and a precise routine. Makes room for a visitor by moving everything one inch over.",
       "favouriteFood": "cheese",
       "likes": "matching saucers and one more place at the table.",
       "hatedFood": "berries",
@@ -348,7 +348,7 @@
       "hobbies": "Making doodles that loop back to where they began."
     },
     "soup": {
-      "description": "Balances a red pot of soup and a ladle with the air of someone expecting company. Sets out an extra bowl even on a quiet day.",
+      "description": "Carries a wide bowl of soup and a ladle with the air of someone expecting company. Sets out an extra bowl even on a quiet day.",
       "favouriteFood": "soup",
       "likes": "round bowls and a table with space for everyone.",
       "hatedFood": "apple",
@@ -356,7 +356,7 @@
       "hobbies": "Counting bowls, then checking whether one more will fit."
     },
     "snowglobe": {
-      "description": "This kid balances a little glass globe with a winter all its own. Finds it soothing when every speck settles in its own time.",
+      "description": "This kid lives inside a little glass globe with a winter all its own. Finds it soothing when every speck settles in its own time.",
       "favouriteFood": "berries",
       "likes": "tiny scenery and flakes drifting slowly downward.",
       "hatedFood": "toast",
@@ -364,7 +364,7 @@
       "hobbies": "Drawing miniature scenes with more detail than the page can hold."
     },
     "ice_sculptor": {
-      "description": "A block of ice catches the light. After each chip this kid steps back to see if there's room for one more sparkling edge.",
+      "description": "A little fir is taking shape at one end of the ice. After each chip this kid steps back to see if there's room for one more branch.",
       "favouriteFood": "cocoa",
       "likes": "cool shade and edges that catch a pale glint.",
       "hatedFood": "cheese",
@@ -388,7 +388,7 @@
       "hobbies": "Drawing round shapes that never quite manage to be circles."
     },
     "steamboat": {
-      "description": "A little paddle steamer chugs along on this kid's head. Every trip is scheduled, though departure is often after lunch.",
+      "description": "A big paddle wheel turns beside this kid and a funnel puffs overhead. Every trip is scheduled, though departure is often after lunch.",
       "favouriteFood": "corn",
       "likes": "gentle chugging rhythms and a timetable with snack breaks.",
       "hatedFood": "berry_jam",
@@ -420,7 +420,7 @@
       "hobbies": "Keeping little swatches of every evening colour the pencils can manage."
     },
     "festival": {
-      "description": "Drum overhead and beater at the ready, this kid celebrates small occasions thoroughly. A newly sharpened pencil counts.",
+      "description": "Bunting overhead and drum at the ready, this kid celebrates small occasions thoroughly. A newly sharpened pencil counts.",
       "favouriteFood": "berries",
       "likes": "bright pennants and a reason to gather round.",
       "hatedFood": "soup",
@@ -436,7 +436,7 @@
       "hobbies": "Plotting patterns of bright dots, then inventing names for the patterns."
     },
     "botanical_garden": {
-      "description": "A patient note-taker brings along a broad, split leaf. Every leaf deserves a label, though some labels need smaller writing.",
+      "description": "A flowering vine arches over a patient note-taker. Every leaf deserves a label, though some labels need smaller writing.",
       "favouriteFood": "carrot",
       "likes": "leaf shapes and labels written in a careful hand.",
       "hatedFood": "toast",
@@ -484,15 +484,15 @@
       "hobbies": "Designing tickets for imaginary rides, including a very slow one."
     },
     "rescue_station": {
-      "description": "A red first-aid case goes along on every outing. This kid packs a plaster for each knee, plus a spare for the friend who tripped too.",
+      "description": "A little roof and a life ring go along on every outing. This kid always brings somewhere to rest, plus a spare snack bag.",
       "favouriteFood": "carrot",
       "likes": "easy-to-pack snacks and a comfy place to pause.",
       "hatedFood": "berries",
       "hates": "squashed supplies and bags with no room left for a spare.",
-      "hobbies": "Packing a rest-stop kit and checking that the plasters are within reach."
+      "hobbies": "Packing a rest-stop kit and checking that the ring is within reach."
     },
     "sculpture_park": {
-      "description": "This kid can hold a pose for hours. The stone dove on top turns to see who is coming. Together they are called Staying Put.",
+      "description": "This kid can hold a pose for hours on a stone pedestal. The dove turns to see who is coming. Together they are called Staying Put.",
       "favouriteFood": "mushroom",
       "likes": "curving shapes and a bench at just the right distance.",
       "hatedFood": "apple",

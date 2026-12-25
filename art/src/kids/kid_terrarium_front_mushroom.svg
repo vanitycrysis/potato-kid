@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Terrarium Kid - spotted toadstool</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fff1d5" stroke-width="5" d="M51 183 L55 220 H79 L68 182 Z"/>
+    <path fill="#bd655b" stroke-width="6" d="M32 188 Q32 164 50 163 C65 160 82 171 88 181 Q88 185 60 189 Q32 194 32 188 Z"/>
+    <path stroke="#fff1d5" stroke-width="8" d="M44 182 h1 M53 174 h1 M70 178 h1"/>
+  </g>
+</svg>

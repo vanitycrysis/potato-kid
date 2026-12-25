@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Steamboat Kid - hull</title>
-  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M93 59 L88 21 L108 21 L115 59 Z" fill="#bd655b" stroke-width="6"/>
-    <path d="M83 26 L82 17 H111 V26 Z" fill="#1a1a1a" stroke-width="4"/>
-    <path d="M128 57 V34 H176 V57 Z" fill="#ece6f1" stroke-width="6"/>
-    <path d="M48 50 L165 50 L213 40 Q197 70 176 74 L65 74 Z" fill="#809ba9"/>
+  <title>Steamboat Kid - swept bow</title>
+  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 5. Claude review pending.</desc>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#809ba9" d="M21 176 H174 L234 134 Q231 206 190 224 H40 Z"/>
+    <path stroke="#d3e4e8" stroke-width="8" d="M132 200 H176 L211 174"/>
   </g>
 </svg>
