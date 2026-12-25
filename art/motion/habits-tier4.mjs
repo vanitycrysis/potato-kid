@@ -89,7 +89,7 @@ export const tier4 = {
     };
     const watch = keys([[0, 0], [10, 1], [21, 1], [28, 0]])(i);
     return {
-      ...pour(i), faceX: -6 * watch, faceY: -3 * watch * sin(i / 30),
+      ...pour(i), faceX: -3 * watch,
       marks: [12, 17].map((start, n) => cast('drop', onPart(pour(start), pot, 73, 34),
         i - start, 10, -30, 54, { size: n === 1 ? 0.33 : 0.46, arc: 14, angle: 55, spin: -58 })),
     };
