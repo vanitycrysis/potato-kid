@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:release": "tsc --noEmit && vite build --mode release",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -13,7 +14,7 @@
     "test:watch": "vitest",
     "pree2e": "npm run build",
     "e2e": "playwright test",
-    "android": "npm run build && cap sync android",
+    "android": "npm run build:release && cap sync android",
     "art:export": "node scripts/export-art.mjs",
     "art:check": "node scripts/export-art.mjs --check-only",
     "art:kids": "node scripts/check-kids.mjs",
