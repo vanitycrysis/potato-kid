@@ -13,7 +13,6 @@
     "lighthouse": [["kid_lighthouse_front_beam", "kid_lighthouse_front_beacon"]],
     "weather_vane": [["kid_weather_vane_front_mount", "kid_weather_vane_front_arrow"]],
     "balloon": [["kid_balloon_front_ribbon", "kid_balloon_front_balloon"]],
-    "picnic": [["kid_picnic_back_handle", "kid_picnic_front_basket"], ["kid_picnic_front_basket", "kid_picnic_front_cloth"]],
     "steamboat": [["kid_steamboat_front_hull", "kid_steamboat_front_wheel"], ["kid_steamboat_front_hull", "kid_steamboat_front_funnel"]],
     "bonsai": [["kid_bonsai_front_tree", "kid_bonsai_front_tray"]],
     "winter_market": [["kid_winter_market_back_posts", "kid_winter_market_front_counter"], ["kid_winter_market_back_posts", "kid_winter_market_front_awning"], ["kid_winter_market_front_awning", "kid_winter_market_front_snow"]],

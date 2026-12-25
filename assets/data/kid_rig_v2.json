@@ -3502,86 +3502,30 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_picnic_back_handle",
-          "status": "final",
-          "layer": "back",
-          "attachTo": "ground",
-          "sourcePivot": [
-            128,
-            224
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.92,
-              1.015
-            ],
-            "squat": [
-              1.07,
-              0.925
-            ],
-            "bean": [
-              1.028,
-              0.99
-            ]
-          }
-        },
-        {
-          "asset": "kid_picnic_front_basket",
+          "asset": "kid_picnic_front_willow",
           "status": "final",
           "layer": "front",
-          "attachTo": "ground",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            224
+            199,
+            173
           ],
           "fitByBody": {
             "round": [
-              1,
-              1
+              0.987,
+              0.987
             ],
             "tall": [
-              0.92,
-              1.02
+              1.09,
+              1.09
             ],
             "squat": [
-              1.07,
-              0.81
+              0.91,
+              0.91
             ],
             "bean": [
-              1.028,
-              0.93
-            ]
-          }
-        },
-        {
-          "asset": "kid_picnic_front_cloth",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "ground",
-          "sourcePivot": [
-            128,
-            224
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.92,
-              1.02
-            ],
-            "squat": [
-              1.07,
-              0.81
-            ],
-            "bean": [
-              1.028,
-              0.93
+              0.97,
+              0.97
             ]
           }
         }
@@ -4943,35 +4887,7 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_teapot_back_handle",
-          "status": "final",
-          "layer": "back",
-          "attachTo": "ground",
-          "sourcePivot": [
-            128,
-            224
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              0.936,
-              1.02
-            ],
-            "squat": [
-              1.064,
-              0.925
-            ],
-            "bean": [
-              1.029,
-              0.975
-            ]
-          }
-        },
-        {
-          "asset": "kid_teapot_front_lid",
+          "asset": "kid_teapot_front_pot",
           "status": "final",
           "layer": "front",
           "attachTo": "head_top",
@@ -4985,44 +4901,16 @@
               1
             ],
             "tall": [
-              0.94,
-              0.84
+              0.8,
+              0.8
             ],
             "squat": [
-              1.07,
+              1,
               1
             ],
             "bean": [
               1,
-              0.99
-            ]
-          }
-        },
-        {
-          "asset": "kid_teapot_back_spout",
-          "status": "final",
-          "layer": "back",
-          "attachTo": "ground",
-          "sourcePivot": [
-            128,
-            224
-          ],
-          "fitByBody": {
-            "round": [
-              1,
               1
-            ],
-            "tall": [
-              0.917,
-              1.06
-            ],
-            "squat": [
-              1.069,
-              0.99
-            ],
-            "bean": [
-              1.02,
-              0.97
             ]
           }
         }

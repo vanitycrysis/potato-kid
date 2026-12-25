@@ -1,18 +1,17 @@
 // Habits of the tier 4 kids, D-099 (Lantern is with tier 3; Bee, Sleepy and Umbrella are in
 // habits.mjs). See habits.mjs for how habits are written.
 import { cast, onPart } from './placement.mjs';
-import { flutter, fly, mark, MID, part, span, stretch, HEAD } from './habit-kit.mjs';
+import { fly, mark, MID, part, span, stretch, HEAD } from './habit-kit.mjs';
 import { bake, keys, sin } from './lib.mjs';
 
 export const tier4 = {
-  /** The cloth flips up in a breeze, then flaps once on the way down. */
-  picnic: bake(2.25, (t, i) => {
-    const flap = keys([[0, 0], [4, -0.07], [9, 1, 'out'], [12, 0.77], [15, 0.92], [20, 0, 'in'], [22, 0.17], [26, 0]])(i);
+  /** Test the weight of the packed basket with a single swing from the wrist. */
+  picnic: bake(2.5, (t, i) => {
+    const swing = keys([[0, 0], [5, -3], [11, 13], [17, -4], [22, 3], [26, -1], [29, 0]])(i);
+    const look = keys([[0, 0], [6, 1], [20, 1], [28, 0]])(i);
     return {
-      faceX: -4 * flap, faceY: 3 * flap,
-      parts: {
-        [part('picnic', 'front_cloth')]: { about: [119, 173], sy: 1 - 0.65 * flap, sx: 1 + 0.07 * flap },
-      },
+      faceX: 3 * look, faceY: 3 * look,
+      parts: { [part('picnic', 'front_willow')]: { about: [196, 161], rot: swing } },
     };
   }),
 
@@ -80,21 +79,20 @@ export const tier4 = {
     };
   }),
 
-  /** The lid rattles, then two drops fall from the lip. */
-  teapot: bake(2.75, (t, i) => {
-    const spout = part('teapot', 'back_spout');
-    const tip = frame => {
-      const boil = frame > 3 && frame < 14 ? flutter(frame / 12) : 0;
-      return {
-        rot: keys([[0, 0], [14, 0], [20, -6], [26, -6], [32, 0]])(frame),
-        pivotY: MID,
-        parts: { [part('teapot', 'front_lid')]: { y: -3 * Math.max(0, boil), rot: 4 * boil } },
-      };
+  /** Balance the pot on its belly, tip out a measured pour, then ease it upright. */
+  teapot: bake(2.5, (t, i) => {
+    const pot = part('teapot', 'front_pot');
+    const tilt = keys([[0, 0], [5, 4], [12, -32, 'out'], [18, -32], [24, 3], [29, 0]]);
+    const pour = frame => {
+      const rot = tilt(frame);
+      return { parts: { [pot]: { about: [128, 71], rot, x: rot * 0.48, y: rot * 0.14 } } };
     };
-    const pose = tip(i);
-    pose.marks = [20, 23].map(start => cast('drop', onPart(tip(start), spout, 23, 77), i - start, 9,
-      -16, 55, { size: 0.51, grow: -0.16, arc: 6 }));
-    return pose;
+    const watch = keys([[0, 0], [10, 1], [21, 1], [28, 0]])(i);
+    return {
+      ...pour(i), faceX: -6 * watch, faceY: -3 * watch * sin(i / 30),
+      marks: [12, 17].map((start, n) => cast('drop', onPart(pour(start), pot, 73, 34),
+        i - start, 10, -30, 54, { size: n === 1 ? 0.33 : 0.46, arc: 14, angle: 55, spin: -58 })),
+    };
   }),
 
   /** Three nibbles at the bite in the drawing, each shedding a biscuit crumb. */
