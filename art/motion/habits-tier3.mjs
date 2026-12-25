@@ -255,12 +255,9 @@ export const tier3 = {
   lantern: bake(2.5, (t, i) => {
     const staff = part('lantern', 'front_staff');
     const reach = keys([[0, 0], [5, -0.18], [12, 1, 'out'], [17, 0.91], [24, -0.08], [29, 0]])(i);
-    const pose = {
+    return {
       faceX: reach * 5, faceY: -3 * reach,
       parts: { [staff]: { about: [211, 164], rot: 4.6 * reach } },
     };
-    const glow = span(i, 9, 12);
-    return { ...pose, marks: [glow >= 0 && mark('spark', ...onPart(pose, staff, 177, 64),
-      { s: 0.72 * sin(glow / 2), rot: 75 * glow })] };
   }),
 };

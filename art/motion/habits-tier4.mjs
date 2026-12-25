@@ -125,17 +125,17 @@ export const tier4 = {
     };
   }),
 
-  /** Swirl the ladle in the broth, then bring a spoonful up to the rim. */
+  /** Follow the ladle around the pot, dipping it along the near rim. */
   soup: bake(2.5, (t, i) => {
-    const stir = span(i, 2, 14);
-    const turn = stir < 0 ? 0 : sin(stir);
-    const dip = stir < 0 ? 0 : 1 - sin(stir + 0.25);
-    const lift = keys([[16, 0], [21, 1, 'out'], [24, 1], [29, 0]])(i);
+    const turn = keys([[0, 0], [4, 0.07], [23, 0.94, 'linear'], [29, 1]])(i);
+    const across = sin(turn + 0.25);
+    const dip = sin(turn);
+    const watch = keys([[0, 0], [4, 1], [23, 1], [29, 0]])(i);
     return {
-      ...stretch(1 + 0.026 * lift),
+      faceX: 2 * across * watch,
       parts: {
-        [part('soup', 'front_ladle')]: {
-          about: [167, 158], x: -7 * turn + 3 * lift, y: 2.5 * dip - 4 * lift, rot: 6 * turn + 2 * lift,
+        [part('soup', 'front_stirrer')]: {
+          about: [142, 42], x: 19 * (across - 1), y: 3.5 * dip, rot: -9 * dip,
         },
       },
     };
@@ -218,7 +218,7 @@ export const tier4 = {
     const lean = scan(i - 3);
     return {
       face: i === 11 || i === 12 ? 'blink' : 'inherit',
-      faceX: 7 * scan(i), faceY: -3 * Math.abs(scan(i)),
+      faceX: 3 * scan(i),
       pivotY: MID, rot: 4 * lean, x: 6 * lean,
     };
   }),

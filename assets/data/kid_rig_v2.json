@@ -4986,13 +4986,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_soup_front_broth",
+          "asset": "kid_soup_front_stockpot",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
@@ -5000,27 +5000,27 @@
               1
             ],
             "tall": [
-              0.9,
-              1.08
+              0.86,
+              0.86
             ],
             "squat": [
-              1.09,
-              0.75
+              1,
+              1
             ],
             "bean": [
-              1.05,
-              0.91
+              1,
+              1
             ]
           }
         },
         {
-          "asset": "kid_soup_front_ladle",
+          "asset": "kid_soup_front_stirrer",
           "status": "final",
           "layer": "front",
-          "attachTo": "torso",
+          "attachTo": "head_top",
           "sourcePivot": [
             128,
-            166
+            55
           ],
           "fitByBody": {
             "round": [
@@ -5028,44 +5028,16 @@
               1
             ],
             "tall": [
-              0.9,
-              1.08
+              0.86,
+              0.86
             ],
             "squat": [
-              1.09,
-              0.9
-            ],
-            "bean": [
-              1.05,
-              0.91
-            ]
-          }
-        },
-        {
-          "asset": "kid_soup_front_bowl",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "torso",
-          "sourcePivot": [
-            128,
-            166
-          ],
-          "fitByBody": {
-            "round": [
               1,
               1
             ],
-            "tall": [
-              0.9,
-              1.08
-            ],
-            "squat": [
-              1.09,
-              0.75
-            ],
             "bean": [
-              1.05,
-              0.91
+              1,
+              1
             ]
           }
         }
