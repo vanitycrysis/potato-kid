@@ -1,5 +1,5 @@
 import { uiData } from '../content/artData';
-import type { HomeView } from '../render/scene';
+import type { HomeView } from '../render/dropTargets';
 import { el, icon } from './dom';
 
 // The planting overlay (D-061, docs/archive/GUI_MVP.md §15.1, Codex's design; it began as Send

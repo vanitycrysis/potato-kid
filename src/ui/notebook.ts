@@ -1,4 +1,5 @@
-import { ZOOM_MAX, ZOOM_MIN, type MapScene } from '../render/scene';
+import type { MapScene } from '../render/scene';
+import { ZOOM_MAX, ZOOM_MIN } from '../render/mapCamera';
 import type { SettingsStore } from '../save/settings';
 import type { BuildingSheets, SheetRestore } from './buildings';
 import { el, icon } from './dom';
