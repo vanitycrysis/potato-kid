@@ -36,6 +36,8 @@ One spec file per area, with shared helpers in `tests/e2e/helpers.ts` (`boot`, `
 
 ## Writing an end-to-end test
 
+**The line boil is off** with `?debug=1` or `?calm=1`, so pictures repeat and CI's software renderer is spared a pass a frame; `&boil=1` turns it on (`line-boil.spec.ts`).
+
 **Where kids stand.** With `?debug=1&calm=1` nothing wanders and no kid starts on the map; `debugAdd(type, x, y, look)` places one. Scenery moves a kid as it is placed if its box does not fit, sometimes onto a recipe partner, which then fuses.
 
 - A patch of the map is clear of scenery: x from 1100 to about 2000, y from 2800 to about 4400. A 5 × 4 grid at 216 × 260 fits anywhere in it. Stand grids and crowds there, and check that every kid is where it was put.

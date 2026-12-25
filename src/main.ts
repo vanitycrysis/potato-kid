@@ -113,6 +113,8 @@ declare global {
       /** The new-kid popup up now (D-087), and how many arrivals wait, the one up included. */
       arrival: () => { source: string; type: string; isNew: boolean; sentence: string; body: string; layout: string; sprite: number; scale: number; savedScale: number; clipTime: number | null; waiting: number } | null;
       layers: () => string[];
+      /** Which drawing of the boiling outlines shows (D-108), or null while they are still. */
+      boil: () => number | null;
       /** The stored player settings (GUI_MVP §11). */
       settings: () => Settings;
       /** Only with `?debug=1`: costume types currently loaded (ROSTER-SCALE). */
@@ -171,6 +173,9 @@ async function boot(): Promise<void> {
   // Test-only `?calm=1`: no starting kids and no wandering, so e2e drags are deterministic
   // even on CI's slow software renderer.
   const gameContent = params.get('calm') === '1' ? calmed(content) : content;
+  // The line boil (D-108) is off in tests and captures unless asked for (`boil=1`): it would make
+  // every picture different, and it costs CI's software renderer a screen-sized pass a frame.
+  const boil = params.has('boil') ? params.get('boil') === '1' : params.get('debug') !== '1' && params.get('calm') !== '1';
 
   // Load before building the world (plan §4): nothing is written until this resolves.
   const storage = new PreferencesStorage();
@@ -205,6 +210,7 @@ async function boot(): Promise<void> {
       decorations: decorationData,
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      boil,
       home: homeArt(),
       planting: gate4Data?.planting,
     },
@@ -309,6 +315,7 @@ async function boot(): Promise<void> {
     lessons: () => structuredClone(scene.game.state.lessons),
     lessonShown: () => hud.lessonShown,
     layers: () => scene.layerNames,
+    boil: () => scene.boilShown,
     plots: () =>
       scene.game.state.plots.map((p, i) => {
         const seed = p.seed;

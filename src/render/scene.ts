@@ -1,4 +1,4 @@
-import { Application, Container, FederatedPointerEvent, Graphics } from 'pixi.js';
+import { Application, Container, FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
 import type { FarmData, KidRig, MapData, PlantingArt, WildData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import { Game, type Ambient, type Command, type GameEvent, type LookTable, type OfflineReport, type PersistedState } from '../sim/game';
@@ -9,6 +9,7 @@ import { dropSlot } from '../sim/visits';
 import { rectAt, resolveDrawn, touching } from '../sim/space';
 import type { TextureStore } from './art';
 import { buildMap } from './mapView';
+import { BoilFilter, boilVariant } from './boil';
 import { kidUnder } from './dropTarget';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
@@ -45,6 +46,8 @@ export interface SceneArt {
   /** Codex's food fields (farm_v1): how bought fields are drawn (GUI_MVP §22.1). */
   farm?: FarmData | undefined;
   reducedMotion: boolean;
+  /** Whether the kids' outlines boil (D-108); reduced motion always stills them. */
+  boil: boolean;
   /** The Garden's drop target (GUI_MVP §15.1, from Send home's §13): Codex's tokens and its ink. */
   home?: {
     target: HomeSpec;
@@ -186,6 +189,9 @@ export class MapScene {
   private readonly shownListeners = new Set<(kidId: number) => void>();
   private readonly camera = new Container();
   private readonly kidLayer = new Container({ sortableChildren: true });
+  /** Every kid, working or on the map: what the line boil redraws (D-108), in one pass. */
+  private readonly drawnKids = new Container({ label: 'drawnKids' });
+  private readonly boil: BoilFilter | null;
   /** Rare marks and sleeves, beneath every kid (GUI_MVP §16.1-16.2). */
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
@@ -353,7 +359,15 @@ export class MapScene {
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
     // The preference can change while the game is open: the rare layer follows it at once.
     const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-    motion?.addEventListener('change', (e) => (this.rareLayer.reducedMotion = e.matches));
+    this.boil = art.boil ? new BoilFilter(art.rig.worldCanvasSize / art.rig.canvas[0]) : null;
+    const still = (reduced: boolean) => {
+      this.rareLayer.reducedMotion = reduced;
+      if (this.boil) this.drawnKids.filters = reduced ? [] : [this.boil];
+    };
+    still(art.reducedMotion);
+    motion?.addEventListener('change', (e) => still(e.matches));
+    // A fixed area (cut to the screen when drawn), so Pixi doesn't measure every kid each frame.
+    this.drawnKids.filterArea = new Rectangle(-this.worldWidth, -this.worldHeight, 3 * this.worldWidth, 3 * this.worldHeight);
     this.camera.addChild(
       buildMap(art.map, art.textures.map),
       ...(this.plotsView ? [this.plotsView.root] : []),
@@ -361,10 +375,10 @@ export class MapScene {
       ...(this.decorationsView ? [this.decorationsView.back] : []),
       this.homeLayer,
       this.rareLayer.root,
-      // Farming kids cover the marks behind them, as kids on the map do (§16; Codex review, #90).
-      ...(this.fieldsView ? [this.fieldsView.workers] : []),
-      this.kidLayer,
+      this.drawnKids,
     );
+    // Farming kids cover the marks behind them, as kids on the map do (§16; Codex review, #90).
+    this.drawnKids.addChild(...(this.fieldsView ? [this.fieldsView.workers] : []), this.kidLayer);
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -1725,6 +1739,7 @@ export class MapScene {
       const at = drawn.get(k.id) ?? k;
       view.update(at.x, at.y, k.activity, false, dt);
     }
+    this.boil?.update(this.camera.position.x, this.camera.position.y, this.camera.scale.x, this.clock);
     // Rares follow where their kid is drawn, held or not.
     const rares: RareKid[] = [];
     for (const k of kids) {
@@ -1756,7 +1771,12 @@ export class MapScene {
 
   /** Test hook: the world's layers, bottom first, by label (unlabelled ones as ''). */
   get layerNames(): string[] {
-    return this.camera.children.map((c) => c.label ?? '');
+    return this.camera.children.flatMap((c) => (c === this.drawnKids ? c.children : [c])).map((c) => c.label ?? '');
+  }
+
+  /** Test hook: which drawing of the boiling outlines shows, or null while they are still. */
+  get boilShown(): number | null {
+    return this.boil && this.drawnKids.filters?.length ? boilVariant(this.clock) : null;
   }
 
   /** Test hook: the rares drawn now. */
