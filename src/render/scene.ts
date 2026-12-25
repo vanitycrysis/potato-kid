@@ -220,6 +220,9 @@ export class MapScene {
   private readonly markedPool: RareKid[] = [];
   /** Costumes in use now (`releaseUnused`). */
   private readonly present = new Set<KidId>();
+  /** Types with a kid in the middle of its habit, this frame and the last: they need their extra body frames. */
+  private posing = new Set<KidId>();
+  private posingBefore = new Set<KidId>();
   /** Where a held kid can be let go besides the map: the Garden and the bought fields. */
   readonly targets: DropTargets;
   private readonly homeListeners = new Set<(v: HomeView) => void>();
@@ -590,7 +593,16 @@ export class MapScene {
     // their costumes: the app can sleep mid-fusion and wake past the limit (Codex review, PR #128).
     const present = this.present;
     present.clear();
-    for (const k of this.game.state.world.kids) present.add(k.type);
+    const posing = this.posingBefore;
+    this.posingBefore = this.posing;
+    this.posing = posing;
+    posing.clear();
+    for (const k of this.game.state.world.kids) {
+      present.add(k.type);
+      if (k.activity.kind === 'habit' || this.posed.has(k.id)) posing.add(k.type);
+    }
+    // As a habit begins: the frames may have gone to make room for others'.
+    for (const type of posing) if (!this.posingBefore.has(type)) this.art.textures.wantPoses(type, posing);
     for (const f of this.game.state.fields) for (const w of f.workers) present.add(w.type);
     for (const g of this.ghosts) present.add(g.type);
     for (const type of this.art.textures.loadedTypes) {
@@ -869,6 +881,8 @@ export class MapScene {
 
   private createView(kid: Kid): KidRigView {
     const view = new KidRigView(kid, this.art.rig, this.art.textures.map, this.art.reducedMotion, this.art.wild);
+    // Ahead of its first habit, so it starts with them.
+    this.art.textures.wantPoses(kid.type, this.posing);
     view.root.eventMode = 'static';
     view.root.cursor = 'grab';
     view.root.on('pointerdown', (e) => {

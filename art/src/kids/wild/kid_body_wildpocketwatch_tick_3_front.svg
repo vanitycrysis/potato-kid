@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>pocketwatch tick 3 front</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(111.6 33.5) rotate(2)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(81 35.3) rotate(-9)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(50.9 41.5) rotate(-14)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(25.8 56.8) rotate(-49)">
+<ellipse cx="0" cy="0" rx="16" ry="8" fill="none" stroke-width="5"/>
+</g>
+<path d="M113 171 L107.0 174.1" fill="none" stroke-width="4"/>
+</g>
+</svg>

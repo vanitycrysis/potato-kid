@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Paper Town Kid body</title>
+  <title>paper town 13a</title>
   <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M25 195 L25 86 L57 54 L82 81 L96 52 L129 24 L165 55 L176 81 L202 60 L232 87 L232 198 L200 184 L129 209 L56 186 Z" fill="#fff1d5"/>
-    <path d="M25 104 L57 73 L82 95 L106 61 L129 43 L154 64 L176 95 L202 79 L232 106 M82 95 V81 M176 95 V81" stroke-width="5"/>
-    <path d="M57 54 V73 M202 60 V79" stroke-width="5"/>
-    <path d="M43 145 H69 V171 H43 Z M56 145 V171 M43 158 H69 M187 145 H213 V171 H187 Z M200 145 V171 M187 158 H213" stroke-width="4"/>
+    <path d="M34 95 V39 H49 L49 95 Z M209 102 V49 H224 L224 103 Z" fill="#d19871" stroke-width="6"/>
+    <path d="M26 197 V80 L62 49 L98 74 L130 25 L167 73 L196 55 L230 87 V197 L194 181 L129 209 L63 182 Z" fill="#bd655b"/>
+    <path d="M26 197 V96 L62 65 L98 90 L130 41 L167 89 L196 71 L230 103 V197 L194 181 L129 209 L63 182 Z" fill="#fff1d5" stroke-width="6"/>
+    <path d="M26 197 V164 L63 149 L129 174 L194 147 L230 162 V197 L194 181 L129 209 L63 182 Z" fill="#96bbc0" stroke="none"/>
+    <path d="M26 197 V164 L63 149 V182 Z M129 174 L194 147 V181 L129 209 Z" fill="#809ba9" stroke="none"/>
+    <path d="M26 160 V197 L63 182 L129 209 L194 181 L230 197 V159"/>
+    <path d="M63 182 V151 M129 208 V175 M194 181 V148" stroke-width="4"/>
+    <path d="M76 155 L101 165 V190 L76 180 Z M155 165 L180 155 V179 L155 190 Z" fill="#efd6a0" stroke-width="4"/>
+    <path d="M88 160 V185 M76 167 L101 177 M167 160 V185 M155 177 L180 167" stroke-width="4"/>
+    <circle cx="131" cy="77" r="13" fill="#fff1d5" stroke-width="5"/>
+    <path d="M131 69 V77 L137 80" stroke-width="4"/>
+    <path d="M62 49 V65 M98 74 V90 M167 73 V89 M196 55 V71" stroke-width="5"/>
+    <path d=""/>
+    <path d="M201 184 V160 L218 167 V191 Z" fill="#bd655b" stroke-width="4"/>
+    <circle cx="207" cy="174" r="2.5" fill="#fff1d5" stroke="none"/>
+    <path d="M42 164 V187" stroke-width="5"/>
+    <path d="M25 168 L42 130 L59 168 Z" fill="#a5b58a" stroke-width="5"/>
   </g>
 </svg>

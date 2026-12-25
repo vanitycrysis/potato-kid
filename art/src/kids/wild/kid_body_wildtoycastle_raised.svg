@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>toycastle raised</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 111 L77 53 L102 53 L102 66 L118 66 L118 53 L137 53 L137 66 L153 66 L153 53 H178 V110 Z" fill="#96bbc0"/>
+    <path d="M127 54 V24" stroke-width="5"/>
+    <path d="M127 24 Q144 17 162 19 L153 27 L164 35 Q143 36 127 42 Z" fill="#bd655b" stroke-width="5"/>
+    <path d="M34 110 L34 66 H78 V114 M174 110 V60 H219 V110" fill="#fff1d5"/>
+    <path d="M25 65 Q46 48 59 26 Q71 49 88 66 Z M164 60 Q182 44 194 24 Q210 44 228 60 Z" fill="#bd655b"/>
+    <path d="M41 59 Q55 44 59 39 L58 59 Z M180 53 Q191 43 195 37 L195 53 Z" fill="#d79a8c" stroke="none"/>
+    <path d="M51 98 V82 A6 6 0 0 1 63 82 V98 Z M190 92 V76 A6 6 0 0 1 202 76 V92 Z" fill="#1a1a1a" stroke="none"/>
+    <path d="M32 200 L31 96 L90 96 V82 H111 V96 H144 V82 H165 V95 H225 L223 201 Z" fill="#efd6a0"/>
+    <path d="M32 178 H223 V201 H32 Z" fill="#d19871" stroke-width="5"/>
+    <path d="M99 188 L99 182 A29 24 0 0 1 157 182 V188 Z" fill="#809ba9" stroke-width="6"/>
+    <path d="M36 144 H56 V157 H36 Z M205 124 H221 V138 H205 Z M195 148 H220 V161 H195 Z" fill="#d19871" stroke="none"/>
+  </g>
+</svg>

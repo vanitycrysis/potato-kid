@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - fall 2</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 209 L43 164 H177 L166 184 L232 200 V209Z" fill="#fff1d5" stroke-width="5"/>
+    <path d="M155 167 H190 V181 H155Z" fill="#d3e4e8" stroke-width="4"/>
+    <path d="M155 175 H183 V187 H155Z" fill="#d3e4e8" stroke-width="4"/>
+    <path d="M53 200 L49 160 H171 L162 179 L232 200Z" fill="#d3e4e8" stroke="none"/>
+    <path d="M53 200 L49 160 H76 L81 200Z" fill="#96bbc0" stroke="none"/>
+    <path d="M154 160 H171 L162 179 L232 200 H213 L145 179Z" fill="#bd655b" stroke="none"/>
+    <path d="M154 160 L145 179 L213 200" stroke-width="4"/>
+    <path d="M53 200 L49 160 H171 L162 179 L232 200Z" stroke-width="5"/>
+  </g>
+</svg>

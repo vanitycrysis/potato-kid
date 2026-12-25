@@ -516,7 +516,7 @@
       "hobbies": "Laying out tiny patterns, then moving just one piece to see what changes."
     },
     "gift": {
-      "description": "Carries a parcel as though every afternoon were a birthday. Saves the best wrapping paper, even when the gift inside was only a pebble.",
+      "description": "Wears a big bow as though every afternoon were a birthday. Saves the best wrapping paper, even when the gift inside was only a pebble.",
       "favouriteFood": "berries",
       "likes": "little servings arranged like presents and birthdays remembered early.",
       "hatedFood": "berry_jam",
@@ -532,7 +532,7 @@
       "hobbies": "Folding birds from saved paper and comparing their shadows."
     },
     "puzzle": {
-      "description": "Keeps a chunky jigsaw piece close by and enjoys the moment when something finally fits. A tidy drawer is nearly as satisfying as a puzzle.",
+      "description": "A chunky wooden jigsaw piece who enjoys the moment when something finally fits. A tidy drawer is nearly as satisfying as a puzzle.",
       "favouriteFood": "cheese",
       "likes": "neat little cubes and drawers that close on the first try.",
       "hatedFood": "apple",
@@ -540,23 +540,23 @@
       "hobbies": "Sorting puzzle pieces by their tabs, with a separate pile for maybes."
     },
     "rubber_duck": {
-      "description": "Paddles over to every puddle, including the ones too small for floating. Those puddles still deserve a very short duck visit.",
+      "description": "Brings a little bath along on visits to puddles too small for floating. Those puddles still deserve a very short duck visit.",
       "favouriteFood": "corn",
       "likes": "small golden morsels and puddles with room for a visitor.",
       "hatedFood": "cracker",
       "hates": "dry crumbs scattered over a freshly cleaned duck.",
-      "hobbies": "Testing puddles for floating, then drying its little flat bottom."
+      "hobbies": "Testing how far a bubble can sail from the bath before it pops."
     },
     "handbell": {
-      "description": "Keeps a polished handbell ready for visitors. Plans to ring it just once, but sometimes gives it a quiet second ring to check the first.",
+      "description": "A polished brass bell who plans to ring just once for visitors. Sometimes gives a quiet second ring to check the first.",
       "favouriteFood": "cocoa",
       "likes": "a warm cup after visitors leave and one clear ringing note.",
       "hatedFood": "toast",
       "hates": "crunching that interrupts a very quiet listening break.",
-      "hobbies": "Polishing the bell and comparing the sound in different corners."
+      "hobbies": "Polishing the brass and comparing the sound in different corners."
     },
     "fossil": {
-      "description": "Protects a spiral fossil and wonders what its very slow afternoon was like. Takes it on outings so it can enjoy a change of view.",
+      "description": "Often wonders where the little fish in the shale was going all those years ago. Takes it on outings so it can enjoy a change of view.",
       "favouriteFood": "mushroom",
       "likes": "earthy snacks and stones with a long story to tell.",
       "hatedFood": "carrot",
@@ -564,19 +564,19 @@
       "hobbies": "Sorting stones by texture and inventing peaceful prehistoric afternoons."
     },
     "pocket_watch": {
-      "description": "Carries a pocket watch but always leaves spare time for wandering. Finishing a walk a little late usually means there was something to see.",
+      "description": "A pocket watch who always leaves spare time for wandering. Finishing a walk a little late usually means there was something to see.",
       "favouriteFood": "apple",
       "likes": "a snack that travels well and a little time left over.",
       "hatedFood": "carrot",
       "hates": "snack preparation that takes longer than the whole break.",
-      "hobbies": "Timing very short walks, then taking them again without the watch."
+      "hobbies": "Timing very short walks, then taking them again just for fun."
     },
     "storybook": {
-      "description": "Keeps a fat storybook open at the part where everyone gets home. The bookmark stays there until a visitor is ready to hear the ending.",
+      "description": "One ribbon marks the part where everyone gets home. The other saves a place for a visitor who fell asleep before the ending.",
       "favouriteFood": "cocoa",
       "likes": "warm mugs and stories with a comfortable place to stop.",
       "hatedFood": "apple",
-      "hates": "juicy fingerprints on a favourite page.",
+      "hates": "juicy fingerprints on a freshly polished clasp.",
       "hobbies": "Choosing a bedtime story, with a shorter backup for sleepy visitors."
     },
     "yo_yo": {
@@ -644,7 +644,7 @@
       "hobbies": "Rehearsing a small hello and a bow, with a long pause for applause."
     },
     "toy_castle": {
-      "description": "Keeps the gate of a wooden toy castle open for imaginary guests. There is room inside for a grand visit, provided everyone travels lightly.",
+      "description": "Keeps the drawbridge down for imaginary guests. There is room inside for a grand visit, provided everyone travels lightly.",
       "favouriteFood": "mushroom",
       "likes": "earthy picnic bites and little guests who remember to knock.",
       "hatedFood": "soup",
@@ -652,12 +652,12 @@
       "hobbies": "Arranging pebble guests and finding a place for every one to stay."
     },
     "paper_town": {
-      "description": "Unfolds a pocket paper town and checks that every house has a front path. Folds it away carefully so the whole place can travel together.",
+      "description": "A row of paper houses that folds up for the night. Even the clock tower gets to lie down, though it is always the first one up.",
       "favouriteFood": "pickle",
       "likes": "a crisp snack pause and paths leading right up to the door.",
       "hatedFood": "corn",
       "hates": "small loose morsels rolling into the folds between houses.",
-      "hobbies": "Unfolding the town and tracing a different short walk through it."
+      "hobbies": "Planning little walks from the clock tower to the red door."
     },
     "treasure_chest": {
       "description": "Keeps a chestful of smooth pebbles under lock and key. Every pebble has a story, although some stories are simply where it was found.",
@@ -705,7 +705,7 @@
       "likes": "cool plates and being invited to the last snack break.",
       "hatedFood": "berry_jam",
       "hates": "warm cupboards and a table that wobbles back.",
-      "hobbies": "Practising a grand entrance without leaving the saucer."
+      "hobbies": "Practising a grand entrance without leaving the glass stand."
     },
     "cushion": {
       "description": "A plump pillow who has strong opinions about comfortable corners. Finds a nice spot, then keeps half of it free for a possible visitor.",

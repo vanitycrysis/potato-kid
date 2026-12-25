@@ -1,5 +1,5 @@
 import { Assets, Rectangle, Texture } from 'pixi.js';
-import { trimData, wildAssets, type KidRig, type WildData } from '../content/artData';
+import { trimData, wildPoses, wildStand, type KidRig, type WildData } from '../content/artData';
 import type { KidId } from '../content/types';
 
 // Every exported runtime PNG (kids, buildings, FX, map tiles and decor), keyed by asset
@@ -49,10 +49,20 @@ const pixiLoader: TextureLoader = {
 };
 
 /**
+ * Decoded bytes the wild kids' extra body frames (D-123) may take together, out of the 32 MiB
+ * for everything (`budget.test.ts`). They are for a habit now and then, so they don't stay
+ * loaded for every kid on a full map.
+ */
+export const POSE_BYTES = 3 * 1024 * 1024;
+/** A type's extra body frames load, count and go under this key, apart from its costume. */
+const posesOf = (type: KidId) => `${type}#poses`;
+
+/**
  * Runtime textures (ROSTER-SCALE, D-046). Shared art (bodies, faces, effects, map) stays
  * resident; a kid type's costume components load when the first kid of that type needs
  * drawing and are released when none is left, so memory follows what is on the map, not
- * the size of the roster. Cropped exports are rebuilt with Pixi's orig/trim rects, so
+ * the size of the roster. A wild kid's extra body frames have a store of their own, capped at
+ * `POSE_BYTES`: those wanted longest ago go first. Cropped exports are rebuilt with Pixi's orig/trim rects, so
  * anchors and pivots still refer to the authored canvas.
  */
 export class TextureStore {
@@ -74,6 +84,8 @@ export class TextureStore {
    */
   private readonly chain = new Map<string, Promise<void>>();
   private readonly costumeAssets: Map<KidId, string[]>;
+  /** The types whose extra body frames are loaded or loading, wanted longest ago first, and their bytes. */
+  private readonly posed = new Map<KidId, number>();
 
   constructor(
     private readonly rig: KidRig,
@@ -83,7 +95,11 @@ export class TextureStore {
     wild?: WildData,
   ) {
     this.costumeAssets = new Map(Object.entries(rig.costumes).map(([type, c]) => [type, c.components.map((x) => x.asset)]));
-    for (const [type, t] of Object.entries(wild?.types ?? {})) this.costumeAssets.set(type, wildAssets(t.frames));
+    for (const [type, t] of Object.entries(wild?.types ?? {})) {
+      this.costumeAssets.set(type, wildStand(t.frames));
+      const poses = wildPoses(t.frames);
+      if (poses.length) this.costumeAssets.set(posesOf(type), poses);
+    }
   }
 
   /** Loads every non-costume asset: the shared art that is always on screen. */
@@ -122,8 +138,49 @@ export class TextureStore {
     return p;
   }
 
+  /**
+   * Loads a wild kid's extra body frames, if it has any, making room by freeing those of types
+   * that are not `busy` (no kid of theirs shows one). Without room, or until they have loaded,
+   * the kid shows its stand.
+   */
+  wantPoses(type: KidId, busy: ReadonlySet<KidId>): void {
+    const key = posesOf(type);
+    const assets = this.costumeAssets.get(key);
+    if (!assets) return;
+    const need = this.posed.get(type) ?? assets.reduce((s, a) => s + textureBytes(a, [256, 256]), 0);
+    let kept = 0;
+    let idle = 0;
+    for (const [t, b] of this.posed) {
+      if (t === type) continue;
+      if (busy.has(t)) kept += b;
+      else idle += b;
+    }
+    if (kept + need > POSE_BYTES) return;
+    for (const [t, b] of this.posed) {
+      if (kept + idle + need <= POSE_BYTES) break;
+      if (t === type || busy.has(t)) continue;
+      idle -= b;
+      this.releasePoses(t);
+    }
+    // Wanted last.
+    this.posed.delete(type);
+    this.posed.set(type, need);
+    // A failed load is tried again the next time a kid wants them.
+    this.ensure(key).catch(() => {});
+  }
+
+  /** The types whose extra body frames are loaded or loading. */
+  get posedTypes(): KidId[] {
+    return [...this.posed.keys()];
+  }
+
+  private releasePoses(type: KidId): void {
+    if (this.posed.delete(type)) this.release(posesOf(type));
+  }
+
   /** Frees a type's costume textures (no kid of that type is drawn any more). */
   release(type: KidId): void {
+    this.releasePoses(type);
     // Any load still in flight for this type is now stale and frees itself when it lands.
     this.generation.set(type, (this.generation.get(type) ?? 0) + 1);
     this.typeLoads.delete(type);
@@ -138,7 +195,7 @@ export class TextureStore {
 
   /** Types whose costumes are loaded, partly loaded or loading. */
   get loadedTypes(): KidId[] {
-    return [...new Set([...this.typeLoads.keys(), ...[...this.owned].filter(([, set]) => set.size > 0).map(([t]) => t)])];
+    return [...new Set([...this.typeLoads.keys(), ...[...this.owned].filter(([, set]) => set.size > 0).map(([t]) => t)])].filter((t) => !t.endsWith('#poses'));
   }
 
   private loadCostume(type: KidId, name: string, gen: number): Promise<void> {

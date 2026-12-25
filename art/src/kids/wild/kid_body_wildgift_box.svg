@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>gift box</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#96bbc0" d="M29 83 L224 82 L223 197 Q223 208 211 208 L41 207 Q29 207 29 195 Z"/>
+    <g fill="#fff1d5" stroke="none">
+    <circle cx="52" cy="194" r="6"/><circle cx="90" cy="194" r="6"/><circle cx="128" cy="194" r="6"/><circle cx="166" cy="194" r="6"/>
+    </g>
+    <path fill="#bd655b" stroke-width="5.5" d="M29 158 Q124 162 223 158 V181 Q129 184 29 180 Z"/>
+    <path fill="#bd655b" stroke-width="5.5" d="M180 85 L207 84 L207 207 L180 208 Z"/>
+    <path fill="#d3e4e8" d="M28 77 Q27 68 37 68 L218 67 Q229 67 229 77 L229 91 Q229 98 222 98 L34 97 Q27 97 27 91 Z"/>
+    <g fill="#96bbc0" stroke="none">
+    <circle cx="48" cy="83" r="6"/><circle cx="84" cy="83" r="6"/><circle cx="120" cy="83" r="6"/><circle cx="156" cy="83" r="6"/>
+    </g>
+    <path fill="#bd655b" stroke-width="5.5" d="M180 68 H207 V98 H180 Z"/>
+    <path fill="#bd655b" d="M173 66 C154 39 111 16 95 31 C82 44 86 61 97 66 Q122 75 173 66 Z M173 63 C175 30 202 19 215 27 C234 39 221 61 208 65 Q188 71 173 63 Z"/>
+    <path fill="#d79a8c" stroke-width="4.5" d="M96 65 C90 44 134 52 164 67 Q113 73 96 65 Z M182 64 Q207 39 217 49 Q224 69 182 64 Z"/>
+    <path fill="#bd655b" stroke-width="6" d="M166 51 Q182 46 190 53 Q196 60 193 73 Q181 80 166 74 Q159 65 166 51 Z"/>
+  </g>
+</svg>

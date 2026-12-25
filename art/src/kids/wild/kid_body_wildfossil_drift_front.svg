@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>fossil drift front</title>
+  <g stroke="#1a1a1a" fill="none" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+<clipPath id="area"><path d="M96 34 H205 V119 H174 V108 H96Z"/></clipPath>
+<g clip-path="url(#area)">
+    <path fill="#809ba9" d="M28 146 Q24 136 29 120 L39 68 L80 30 Q85 25 103 25 L176 30 Q187 30 194 37 L219 66 L230 125 Q232 137 226 145 L199 167 L53 169Z"/>
+    <path fill="#d3e4e8" stroke="none" d="M49 77 L91 31 L171 35 Q187 35 196 52 L209 76 L213 137 L193 163 L56 164 L35 144Z"/>
+    <path fill="#96bbc0" stroke="none" d="M44 85 C94 21 140 36 165 57 L196 47 L198 102 L165 90 Q88 122 44 85Z"/>
+    <path fill="#fff1d5" stroke-width="6" d="M164 79 L197 61 L190 83 L194 103 L166 90Z"/>
+    <path d="M91 76 Q129 73 168 84" stroke-width="7.5"/>
+    <path d="M113 53 Q96 76 112 99 M133 56 Q116 78 132 98 M151 64 Q137 79 148 96" stroke-width="6"/>
+    <path fill="#efd6a0" stroke-width="6" d="M48 80 Q60 59 90 56 Q99 79 90 98 Q60 93 48 80Z"/>
+</g>
+  </g>
+</svg>

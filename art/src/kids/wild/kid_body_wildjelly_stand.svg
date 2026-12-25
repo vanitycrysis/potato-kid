@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Jelly Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><path d="M52 188 Q39 190 38 172 L55 68 Q58 43 80 42 Q104 21 127 42 Q153 20 177 44 Q196 46 201 74 L218 174 Q216 202 198 186 Q176 207 156 190 Q134 207 112 190 Q90 208 72 190 Q61 203 52 188 Z" fill="#c5b1d4" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 60 L64 88 M128 49 L128 79 M181 65 L189 87" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>jelly body sketch</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M106 169 Q116 187 93 194 C78 198 80 207 92 208 Q125 210 165 208 C177 207 176 197 163 194 Q141 187 151 169Z" fill="#96bbc0" stroke-width="6"/>
+<path d="M102 196 Q127 199 152 196" fill="none" stroke-width="4" stroke="#d3e4e8"/>
+<path d="M26 142 Q124 130 230 142 C228 164 209 177 169 181 Q121 185 76 180 Q32 174 26 142Z" fill="#d3e4e8"/>
+<path d="M47 162 Q121 181 209 162" fill="none" stroke-width="5" stroke="#96bbc0"/>
+<path d="M40 136 L54 77 Q57 60 75 60 Q88 46 107 55 Q127 41 148 55 Q169 47 182 61 Q201 62 203 82 L216 135 Q220 155 197 151 Q181 167 164 153 Q148 170 128 157 Q108 170 91 153 Q73 166 58 151 Q38 153 40 136Z" fill="#d79a8c" stroke="none"/>
+<path d="M41 126 Q47 134 62 131 Q72 141 92 135 Q107 144 128 137 Q146 145 164 135 Q179 142 194 131 Q207 134 215 126 L216 135 Q220 155 197 151 Q181 167 164 153 Q148 170 128 157 Q108 170 91 153 Q73 166 58 151 Q38 153 40 136Z" fill="#bd655b" stroke="none"/>
+<path d="M42 118 Q48 126 62 121 Q74 131 93 126 Q108 135 128 130 Q147 135 163 126 Q181 132 193 121 Q205 127 214 117 L215 127 Q207 137 194 132 Q179 143 164 136 Q146 146 128 139 Q107 145 92 136 Q72 142 62 132 Q47 136 41 128Z" fill="#efd6a0" stroke="none"/>
+<path d="M54 76 Q58 59 75 60 Q54 77 52 121 Q47 124 43 118Z" fill="#bd655b" stroke="none"/>
+<path d="M74 62 Q67 72 66 79 M62 128 L58 151 M92 134 L91 153" fill="none" stroke-width="5"/>
+<path d="M82 65 Q78 68 77 73" fill="none" stroke-width="6" stroke="#fff1d5"/>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M54 76 Q58 59 75 60 Q54 77 52 121 Q47 124 43 118Z" fill="#bd655b" stroke="none"/>
+<path d="M74 62 Q67 72 66 79 M62 128 L58 151 M92 134 L91 153" fill="none" stroke-width="5"/>
+<path d="M82 65 Q78 68 77 73" fill="none" stroke-width="6" stroke="#fff1d5"/>
+</g>
+<path d="M128 139 V157" fill="none" stroke-width="5"/>
+<path d="M40 136 L54 77 Q57 60 75 60 Q88 46 107 55 Q127 41 148 55 Q169 47 182 61 Q201 62 203 82 L216 135 Q220 155 197 151 Q181 167 164 153 Q148 170 128 157 Q108 170 91 153 Q73 166 58 151 Q38 153 40 136Z" fill="none"/>
+<path d="M87 57 Q85 46 101 39 Q104 28 126 25 Q123 33 138 36 Q155 39 153 50 C164 65 126 72 113 63 Q92 69 87 57Z" fill="#fff1d5" stroke-width="6"/>
+<path d="M100 40 Q120 47 136 39 M113 63 Q107 55 128 51" fill="none" stroke-width="4"/>
+<path d="M142 57 Q137 42 151 39 Q168 36 176 48 Q182 61 156 72 Q148 73 142 57Z" fill="#bd655b" stroke-width="5"/>
+<path d="M151 45 Q139 41 141 30 Q149 29 158 37 Q158 26 169 24 Q173 35 166 41 Q179 38 183 48 Q175 54 161 47Z" fill="#a5b58a" stroke-width="4"/>
+<path d="M151 55 l1 2 M164 55 l-1 1 M157 63 l0 0" fill="none" stroke-width="4" stroke="#efd6a0"/>
+</g>
+</svg>

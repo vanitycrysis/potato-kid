@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>storybook cover</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 50 Q31 33 52 33 H219 L221 191 Q221 197 215 197 L50 198 Q30 198 30 177 Z" fill="#bd655b"/>
+    <path d="M53 152 L213 151 V185 L51 185 Q32 185 32 168 Q32 153 53 152 Z" fill="#fff1d5" stroke-width="5"/>
+    <path d="M67 173 H197" stroke-width="4"/>
+    <path d="M31 47 Q30 25 52 25 H220 L220 162 H51 Q39 162 31 174 Z" fill="#809ba9"/>
+    <path d="M31 47 Q30 25 52 25 L52 162 Q40 162 31 174 Z" fill="#bd655b" stroke-width="5"/>
+    <path d="M31 57 L52 52 V69 L31 74 Z M31 129 L52 124 V141 L31 146 Z" fill="#d8b576" stroke-width="5"/>
+    <path d="M179 25 H220 V62 Q185 61 179 25 Z M220 126 V162 H180 Q185 129 220 126 Z" fill="#d8b576" stroke-width="5"/>
+    <circle cx="205" cy="40" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <circle cx="205" cy="147" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <path d="M229 69 L229 92 H185 Q170 91 170 80 Q170 69 185 69 Z" fill="#d8b576" stroke-width="6"/>
+    <circle cx="184" cy="80" r="4" fill="#1a1a1a" stroke="none"/>
+    <path d="M132 38 C101 35 99 79 126 80 Q144 82 149 65 C126 71 120 50 132 38 Z" fill="#efd6a0" stroke-width="5"/>
+    <path d="M84 44 L88 54 L98 58 L88 61 L84 72 L80 61 L70 58 L80 54 Z M154 38 L157 45 L165 48 L157 51 L154 59 L151 51 L143 48 L151 45 Z" fill="#fff1d5" stroke="none"/>
+    <path d="M78 138 L83 144 L96 146 L83 149 L78 155 L74 149 L62 146 L74 144 Z M157 138 L161 144 L173 146 L161 149 L157 155 L152 149 L140 146 L152 144 Z" fill="#efd6a0" stroke="none"/>
+  </g>
+</svg>

@@ -1,7 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Cushion Kid body</title>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M49 60 L40 37 L75 49 Q125 32 183 50 L218 40 L207 65 Q229 125 205 179 L216 208 L181 197 Q124 215 73 196 L39 205 L49 179 Q27 116 49 60 Z" fill="#b8caa2"/>
-    <path d="M57 72 Q40 121 58 175" stroke-width="4.5"/>
-  </g>
+<title>cushion body sketch</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 66 Q37 50 37 36 Q53 36 70 45 C95 30 155 28 187 45 Q207 33 219 35 Q220 53 212 66 Q235 114 211 162 Q220 181 218 190 Q203 192 183 182 Q126 205 73 182 Q53 193 37 190 Q35 179 44 161 Q21 113 44 66Z" fill="#d8b576"/>
+<path d="M50 52 Q65 62 75 56 Q129 31 183 56 Q192 61 206 50 Q200 63 205 75 Q224 118 203 155 Q199 162 205 177 Q192 170 180 173 Q127 195 76 172 Q65 171 51 177 Q58 166 52 153 Q31 109 52 72 Q57 62 50 52Z" fill="#d79a8c" stroke-width="4.5"/>
+<path d="M54 76 C85 36 178 34 204 77 Q200 65 206 50 Q192 61 183 56 Q129 31 75 56 Q65 62 50 52 Q57 62 54 76Z" fill="#bd655b" stroke="none"/>
+<path d="M47 131 Q66 143 84 146 Q98 156 127 148 Q158 157 171 145 Q197 141 211 128 Q202 151 203 166 L205 177 Q192 170 180 173 Q127 195 76 172 Q65 171 51 177 Q58 166 52 153Z" fill="#bd655b" stroke="none"/>
+<path d="M50 52 Q65 62 75 56 Q129 31 183 56 Q192 61 206 50 Q200 63 205 75 Q224 118 203 155 Q199 162 205 177 Q192 170 180 173 Q127 195 76 172 Q65 171 51 177 Q58 166 52 153 Q31 109 52 72 Q57 62 50 52Z" fill="none" stroke-width="4.5"/>
+<g transform="translate(80 75)">
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<g transform="translate(128 65)">
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<g transform="translate(176 75)">
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<g transform="translate(80 152)">
+<path d="M-7 2 Q-13 5 -17 2 Q-14 -2 -6 -2 M7 -2 Q13 -6 18 -3 Q13 1 7 2Z" fill="#d79a8c" stroke="none"/>
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<g transform="translate(128 160)">
+<path d="M-7 2 Q-13 5 -17 2 Q-14 -2 -6 -2 M7 -2 Q13 -6 18 -3 Q13 1 7 2Z" fill="#d79a8c" stroke="none"/>
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<g transform="translate(176 152)">
+<path d="M-7 2 Q-13 5 -17 2 Q-14 -2 -6 -2 M7 -2 Q13 -6 18 -3 Q13 1 7 2Z" fill="#d79a8c" stroke="none"/>
+<path d="M-6 3 Q-13 2 -18 -5 Q-9 -3 -4 -6 M5 -5 Q11 -2 16 5 Q11 2 5 5Z" fill="#bd655b" stroke="none"/>
+<circle cx="0" cy="0" r="7" fill="#d8b576" stroke-width="4"/>
+</g>
+<path d="M38 40 Q25 46 25 64 L38 67 Q46 53 38 40Z" fill="#efd6a0" stroke-width="5"/>
+<path d="M35 50 Q31 57 31 62 M39 51 L36 63" fill="none" stroke-width="4" stroke="#d19871"/>
+<circle cx="39" cy="37" r="9" fill="#d8b576" stroke-width="5"/>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M38 40 Q25 46 25 64 L38 67 Q46 53 38 40Z" fill="#efd6a0" stroke-width="5"/>
+<path d="M35 50 Q31 57 31 62 M39 51 L36 63" fill="none" stroke-width="4" stroke="#d19871"/>
+<circle cx="39" cy="37" r="9" fill="#d8b576" stroke-width="5"/>
+</g>
+<path d="M33 180 Q38 175 43 182 Q51 192 50 205 Q37 211 25 204 Q25 190 33 180Z" fill="#efd6a0" stroke-width="5"/>
+<path d="M36 189 L34 204 M42 191 L43 204" fill="none" stroke-width="4" stroke="#d19871"/>
+<circle cx="38" cy="181" r="8" fill="#d8b576" stroke-width="5"/>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M33 180 Q38 175 43 182 Q51 192 50 205 Q37 211 25 204 Q25 190 33 180Z" fill="#efd6a0" stroke-width="5"/>
+<path d="M36 189 L34 204 M42 191 L43 204" fill="none" stroke-width="4" stroke="#d19871"/>
+<circle cx="38" cy="181" r="8" fill="#d8b576" stroke-width="5"/>
+</g>
+</g>
 </svg>

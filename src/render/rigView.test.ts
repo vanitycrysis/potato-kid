@@ -1,7 +1,7 @@
 import 'pixi.js/events';
 import { Container, EventBoundary, Texture, TextureSource, updateRenderGroupTransforms } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import { activityEffects, kidRig, kidWild, wildAssets, type EventEffect, type KidRig, type WildData } from '../content/artData';
+import { activityEffects, kidRig, kidWild, mapRig, wildAssets, wildPoses, type EventEffect, type KidRig, type WildData } from '../content/artData';
 import type { Kid } from '../sim/world';
 import { KidRigView } from './rigView';
 
@@ -118,10 +118,48 @@ describe('a wild kid (kid_wild_v1, D-072/D-073)', () => {
       [stand.asset, null, true],
       [stand.asset, null, true],
     ]);
+    // Its frames not loaded (yet, or for want of room): it stands, and nothing breaks.
+    for (const a of [front, flat]) tex.delete(a);
+    const again = () => {
+      view.update(0, 0, { kind: 'walk' }, false, 0.05);
+      view.update(0, 0, { kind: 'habit', left: 0.5 }, false, 0.001);
+    };
+    again();
+    for (const left of [0.4, 0.3]) {
+      view.update(0, 0, { kind: 'habit', left }, false, 1 / 12);
+      expect(view.drawn).toMatchObject({ body: stand.asset, overFace: null, faceShown: true, poseMissing: true });
+    }
+    for (const a of [front, flat]) tex.set(a, new Texture({ source: new TextureSource({ width: 256, height: 256 }) }));
     // Interrupted while folded up, it is itself again at once.
-    view.update(0, 0, { kind: 'habit', left: 0.3 }, false, 0);
+    again();
+    view.update(0, 0, { kind: 'habit', left: 0.4 }, false, 1 / 12);
+    expect(view.drawn.overFace).toBe(front);
     view.update(0, 0, { kind: 'walk' }, false, 0.05);
     expect(view.drawn).toMatchObject({ body: stand.asset, overFace: null, faceShown: true });
+  });
+
+  it('stands upright where it is while its habit’s frames aren’t loaded: no turn, shift or mark of theirs (Codex review, #162)', () => {
+    const habit = mapRig!.habits!.paper_town!;
+    const clip = mapRig!.clips[habit]!;
+    const town = wild.types.paper_town!;
+    const town1 = { ...blimp, type: 'paper_town' };
+    const play = (tex: Map<string, Texture>) => {
+      const view = new KidRigView(town1, mapRig!, tex, false, wild);
+      return clip.frames.map((_, i) => {
+        view.updatePosed(0, 0, habit, (i + 0.5) / clip.fps);
+        return { ...view.drawn };
+      });
+    };
+    const all = textures();
+    const loaded = play(all);
+    // With its frames it does turn: it falls over.
+    expect(loaded.some((d) => Math.abs(d.rotation) > 80)).toBe(true);
+    expect(loaded.some((d) => d.poseMissing)).toBe(false);
+    const few = new Map(all);
+    for (const n of wildPoses(town.frames)) few.delete(n);
+    const without = play(few).filter((d) => d.poseMissing);
+    expect(without.length).toBeGreaterThan(20);
+    for (const d of without) expect(d).toMatchObject({ body: town.frames.stand!.asset, faceShown: true, overFace: null, offset: [0, 0], scale: [1, 1], rotation: 0, faceAt: town.faceAnchorPx, marks: 0 });
   });
 
   it('walks with the sidecar’s bob; reduced motion stands still', () => {

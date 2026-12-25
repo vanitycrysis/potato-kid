@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>windupkey flick</title>
+<g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="92" y="99" width="133" height="35" rx="5" fill="#96bbc0"/>
+<path d="M118 106 H213" fill="none" stroke-width="5" stroke="#d3e4e8"/>
+<rect x="197" y="88" width="33" height="57" rx="6" fill="#809ba9"/>
+<rect x="204" y="101" width="19" height="22" rx="2" fill="#1a1a1a" stroke="none"/>
+<path d="M118 38 Q152 27 176 26 Q206 23 228 42 L210 46 L218 66 Q202 54 175 53 Q151 51 112 65Z" fill="#bd655b" stroke-width="6"/>
+<path d="M30 115 C16 69.8 45 25.2 83 28 C116 29.9 130 50.8 135 79.3 Q143 93 163 97 L163 136 Q139 139 135 154.4 C129 191.4 102 206.7 76 204.8 Q14 196.2 30 115Z M52 63.2 C56 41.3 94 37.5 107 61.3 Q119 85 87 85 Q47 85 52 63.2Z M53 172.4 C42 149.7 60 142 86 143 Q115 142 105 166.8 C96 190.5 65 191.4 53 172.4Z" fill="#efd6a0" fill-rule="evenodd"/>
+<path d="M39 81.2 Q36 48 71 37.5 M39 146.8 Q34 188.6 74 194.3 M118 167.7 Q128 147.8 131 141" fill="none" stroke-width="5" stroke="#d8b576"/>
+<rect x="155" y="89" width="13" height="55" rx="5" fill="#d19871" stroke-width="6"/>
+<path d="M173 119 H192" fill="none" stroke-width="4" stroke="#809ba9"/>
+<path d="M97 71.7 C69 52.7 98 25.2 127 36.6 L142 51.8 Q113 47 106 77.4 Q100 76.5 97 71.7Z" fill="#d79a8c" stroke-width="5"/>
+<path d="M97 58.4 Q101 46.1 118 44.1" fill="none" stroke-width="4" stroke="#bd655b"/>
+<path d="M126 48 Q150 61 170 39 L164 57 L182 65 Q148 80 119 55Z" fill="#d79a8c" stroke-width="5"/>
+<path d="M116 45.1 Q126 32.8 142 41.3 L147 57.5 Q135 66 123 61.3Z" fill="#bd655b" stroke-width="5"/>
+</g>
+</svg>

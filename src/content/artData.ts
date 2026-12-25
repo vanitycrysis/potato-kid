@@ -315,7 +315,18 @@ export function wildFrameOf(frames: Record<string, WildBodyFrame>, name: string 
 
 /** Every drawing a wild kid's frames use. */
 export function wildAssets(frames: Record<string, WildBodyFrame>): string[] {
-  return Object.values(frames).flatMap((f) => (f.front ? [f.asset, f.front] : [f.asset]));
+  return Object.values(frames).flatMap(drawingsOf);
+}
+
+const drawingsOf = (f: WildBodyFrame) => (f.front ? [f.asset, f.front] : [f.asset]);
+
+/** What a wild kid is always drawn with, its stand, and what only its habit's own frames need. */
+export function wildStand(frames: Record<string, WildBodyFrame>): string[] {
+  return frames.stand ? drawingsOf(frames.stand) : [];
+}
+export function wildPoses(frames: Record<string, WildBodyFrame>): string[] {
+  const stand = new Set(wildStand(frames));
+  return [...new Set(wildAssets(frames))].filter((a) => !stand.has(a));
 }
 
 /**

@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content } from '../content';
-import { kidRig, trimData } from '../content/artData';
+import { kidRig, kidWild, trimData, wildAssets, wildPoses, wildStand } from '../content/artData';
+import { POSE_BYTES } from './art';
 
 // ROSTER-SCALE texture budget (D-034: decoded textures under 32 MiB, D-046: ~500 types).
 // Sizes come from the exported PNGs' own headers, so this measures what the game loads.
@@ -25,8 +26,13 @@ function size(file: string): [number, number] {
 const files = [...pngs('assets/sprites'), ...pngs('assets/maps')];
 const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f))]));
 const rig = kidRig!;
-const costumeBytes = (type: string) => (rig.costumes[type]?.components ?? []).reduce((s, c) => s + (bytes.get(c.asset) ?? 0), 0);
-const costumeAssets = new Set(Object.values(rig.costumes).flatMap((c) => c.components.map((x) => x.asset)));
+const wild = kidWild!.types;
+const total = (assets: string[]) => [...new Set(assets)].reduce((s, a) => s + (bytes.get(a) ?? 0), 0);
+/** What a type loads when it first appears, as TextureStore does: a wild kid's stand, else its costume. */
+const costumeBytes = (type: string) => total(wild[type] ? wildStand(wild[type].frames) : (rig.costumes[type]?.components ?? []).map((c) => c.asset));
+// Loaded with their type or, a costume a wild body replaced, never: not part of what is always there.
+const costumeAssets = new Set([...Object.values(rig.costumes).flatMap((c) => c.components.map((x) => x.asset)), ...Object.values(wild).flatMap((t) => wildAssets(t.frames))]);
+const types = content.kids.map((k) => k.id);
 
 describe('texture budget (ROSTER-SCALE)', () => {
   it('cropped exports match trim.json exactly', () => {
@@ -37,25 +43,30 @@ describe('texture budget (ROSTER-SCALE)', () => {
     }
   });
 
-  it('shared art plus the worst-case costumes at maximum capacity fit in 32 MiB', () => {
+  it('shared art, the worst-case costumes on a full map with full fields, and the poses’ store fit in 32 MiB', () => {
     const shared = [...bytes].filter(([n]) => !costumeAssets.has(n)).reduce((s, [, b]) => s + b, 0);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);
     // Every kid a different type, and the heaviest types at that: the most a full map can need.
-    const worst = Object.keys(rig.costumes)
-      .map(costumeBytes)
-      .sort((x, y) => y - x)
-      .slice(0, maxCapacity)
-      .reduce((s, x) => s + x, 0);
-    const total = shared + worst;
-    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${maxCapacity} heaviest costumes ${(worst / MiB).toFixed(2)} MiB = ${(total / MiB).toFixed(2)} MiB`);
-    expect(total).toBeLessThan(BUDGET);
+    // Kids in the fields make room on it for others (Codex review, #162); the Garden's kinds stay
+    // loaded whether or not one is there; the wild kids' extra frames share one capped store.
+    const residents = maxCapacity + b.farming.maxFields * b.farming.kidsPerField;
+    const garden = Object.keys(b.spawnWeights);
+    const heaviest = types.filter((t) => !garden.includes(t)).map(costumeBytes).sort((x, y) => y - x).slice(0, residents);
+    const worst = [...garden.map(costumeBytes), ...heaviest].reduce((s, x) => s + x, 0);
+    const all = shared + worst + POSE_BYTES;
+    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${residents} heaviest costumes and the Garden's ${(worst / MiB).toFixed(2)} MiB + poses ${(POSE_BYTES / MiB).toFixed(2)} MiB = ${(all / MiB).toFixed(2)} MiB`);
+    expect(all).toBeLessThan(BUDGET);
+  });
+
+  it('any two kids’ extra frames fit in their store together', () => {
+    const poses = Object.values(wild).map((t) => total(wildPoses(t.frames))).sort((x, y) => y - x);
+    expect(poses[0]! + poses[1]!).toBeLessThan(POSE_BYTES);
   });
 
   it('the average costume leaves room for the full ~500 roster to be loaded lazily', () => {
     // Not all at once: this just checks a costume stays small enough that the per-type
     // loading above, not the roster size, is what bounds memory.
-    const types = Object.keys(rig.costumes);
     const mean = types.reduce((s, t) => s + costumeBytes(t), 0) / types.length;
     expect(mean).toBeLessThan(0.25 * MiB);
   });

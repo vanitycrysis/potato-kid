@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Paper Town Kid - fold 6 front</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61.5 60 L98 80 L102 73 V98 L61.5 73Z" fill="#bd655b" stroke-width="5"/>
+    <path d="M159 68 L167 79 L195 67 V83 L159 98Z" fill="#bd655b" stroke-width="5"/>
+    <path d="M78 99 V49 L94 48 V100Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M61.5 60 L102 88 V202 L61.5 193" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M61.5 64 L99 90 V101 L61.5 76" fill="#96bbc0" stroke="none"/>
+    <path d="M178 102 V60 L163 59 V101Z" fill="#d3e4e8" stroke-width="5"/>
+    <path d="M195 67 L156 92 V202 L195 193" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M195 71 L159 94 V104 L195 83" fill="#96bbc0" stroke="none"/>
+    <path d="M61.5 60 V193 M195 67 V193" stroke-width="4"/>
+  </g>
+</svg>
