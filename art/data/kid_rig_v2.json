@@ -8236,39 +8236,6 @@
         }
       ]
     },
-    "accordion": {
-      "status": "final",
-      "components": [
-        {
-          "asset": "kid_accordion_front_bellows",
-          "status": "final",
-          "layer": "front",
-          "attachTo": "hand_right",
-          "sourcePivot": [
-            202,
-            168
-          ],
-          "fitByBody": {
-            "round": [
-              1,
-              1
-            ],
-            "tall": [
-              1,
-              1
-            ],
-            "squat": [
-              0.82,
-              0.94
-            ],
-            "bean": [
-              1,
-              1
-            ]
-          }
-        }
-      ]
-    },
     "storybook": {
       "status": "final",
       "components": [

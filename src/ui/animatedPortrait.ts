@@ -1,4 +1,4 @@
-import { kidWild, type Attachment, type ClipFrame, type ComponentTransform, type KidRig, type Vec2, type WildData, type WildFrame } from '../content/artData';
+import { kidWild, wildFrameOf, type Attachment, type ClipFrame, type ComponentTransform, type KidRig, type Vec2, type WildData, type WildFrame } from '../content/artData';
 import type { KidId } from '../content/types';
 import { assetUrl, trimOf } from '../render/art';
 import { heldLook } from '../render/look';
@@ -260,7 +260,7 @@ export class AnimatedPortrait {
         ms -= x.durationMs;
       }
     }
-    setImage(this.body, (t.frames[f.frame] ?? t.frames.stand)!.asset);
+    setImage(this.body, wildFrameOf(t.frames, f.frame).asset);
     this.rigEl.style.transform = `translate(${f.offsetPx[0]}px, ${f.offsetPx[1]}px)`;
     this.rigEl.style.opacity = String(f.opacity);
     const face = this.rig.faces[this.faceId]!;

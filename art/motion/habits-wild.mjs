@@ -103,20 +103,6 @@ export const wildHabits = {
     };
   }),
 
-  /** Accordion Kid: draws itself in, lets itself out, and in again; three notes come of it. */
-  accordion: bake(2.6, (t) => {
-    const bellows = keys([[0, 1], [0.5, 0.82, 'inOut'], [1.0, 1.05, 'inOut'], [1.5, 0.86, 'inOut'], [2.0, 1.02, 'inOut'], [2.4, 1, 'inOut']])(t);
-    return {
-      sx: bellows,
-      sy: 1 + (1 - bellows) * 0.25,
-      marks: [
-        fly('note', HEAD, t, 0.5, 0.8, -30, -14, -18, -34, { s0: 0.6, s1: 0.2, rot: -12 }),
-        fly('note', HEAD, t, 1.0, 0.8, 30, -16, 18, -34, { s0: 0.6, s1: 0.2, rot: 12 }),
-        fly('note', HEAD, t, 1.5, 0.8, 0, -22, 0, -36, { s0: 0.6, s1: 0.2 }),
-      ],
-    };
-  }),
-
   /** Storybook Kid: turns two pages of itself, and a star slips out from between them. */
   storybook: bake(2.8, (t) => {
     const page = pulse(t, 0.3, 0.6) + pulse(t, 1.1, 0.6);

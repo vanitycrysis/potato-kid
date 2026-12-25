@@ -1,5 +1,5 @@
 import { Container, Sprite, type Texture } from 'pixi.js';
-import { activityEffects, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildData, type WildFrame } from '../content/artData';
+import { activityEffects, wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
 import type { Activity, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
 import { heldLook } from './look';
@@ -54,6 +54,8 @@ export class KidRigView {
   private readonly body = new Sprite();
   private readonly faceAttach = new Container();
   private readonly face = new Sprite();
+  /** What a wild kid's body frame draws over its face (`WildBodyFrame.front`), made on first use. */
+  private wildFront: Sprite | null = null;
   private readonly parts: { attachTo: string; asset: string; attach: Container; delta: Container; sprite: Sprite; pivot: Vec2; fit: Vec2 }[] = [];
   private readonly shadow: Sprite;
   private readonly fxBehind = new Container();
@@ -186,11 +188,13 @@ export class KidRigView {
   }
 
   /** What is drawn now, for tests: body and face assets, the clip's offset, the face's place, costume parts, and how deep the kid and the marks behind it are. */
-  get drawn(): { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
+  get drawn(): { body: string; face: string; faceShown: boolean; overFace: string | null; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
     const name = (t: Texture) => [...this.textures].find(([, v]) => v === t)?.[0] ?? '';
     return {
       body: name(this.body.texture),
       face: name(this.face.texture),
+      faceShown: this.faceAttach.visible,
+      overFace: this.wildFront?.visible ? name(this.wildFront.texture) : null,
       offset: [this.rigC.position.x, this.rigC.position.y],
       scale: [this.rigC.scale.x, this.rigC.scale.y],
       rotation: this.rigC.rotation / DEG,
@@ -402,7 +406,7 @@ export class KidRigView {
   /** Draws a wild frame: its body, the clip's offset for body and face together, the face's state. */
   private applyWild(f: WildFrame, blinkFace: string | undefined, opacity?: number): void {
     const t = this.wildType!;
-    this.body.texture = this.tex((t.frames[f.frame] ?? t.frames.stand)!.asset);
+    this.drawWildBody(wildFrameOf(t.frames, f.frame));
     this.rigC.position.set(f.offsetPx[0], f.offsetPx[1]);
     this.rigC.rotation = 0;
     this.rigC.scale.set(1, 1);
@@ -436,9 +440,10 @@ export class KidRigView {
     this.face.texture = this.tex(face.states[faceState] ?? face.states[OPEN]!);
     const look = offsets.face_centre ?? ZERO;
     if (this.wildType) {
-      // A wild kid plays a motion clip on its one body: the rig transform, the face's state and
-      // its glance (scaled as its face is). Body frames, attachments and costume parts don't apply.
-      this.body.texture = this.tex(this.wildType.frames.stand!.asset);
+      // A wild kid plays a motion clip on its own body: the rig transform, the face's state and its
+      // glance (scaled as its face is). A body frame shows only if this kid has one of that name;
+      // attachments and costume parts don't apply.
+      this.drawWildBody(wildFrameOf(this.wildType.frames, frame.bodyFrame));
       this.anchors = this.wildAnchors;
       const k = this.wildType.faceScale;
       this.faceAttach.position.set(this.wildType.faceAnchorPx[0] + (look[0] + glance) * k, this.wildType.faceAnchorPx[1] + look[1] * k);
@@ -455,6 +460,17 @@ export class KidRigView {
       setAttachment(p.attach, bf.attachments[p.attachTo], offsets[p.attachTo]);
       setDelta(p.delta, deltas[p.asset], p.pivot, p.fit);
     }
+  }
+
+  /** A wild kid's drawing for this frame: its body, whether its face shows, and what covers the face. */
+  private drawWildBody(f: WildBodyFrame): void {
+    this.body.texture = this.tex(f.asset);
+    this.faceAttach.visible = f.face !== false;
+    if (f.front) {
+      if (!this.wildFront) this.canvas.addChild((this.wildFront = new Sprite()));
+      this.wildFront.texture = this.tex(f.front);
+    }
+    if (this.wildFront) this.wildFront.visible = f.front !== undefined;
   }
 
   /** Shows this frame's motion marks (D-100), or none; hidden while the scene has them off. */

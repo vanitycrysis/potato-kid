@@ -1,7 +1,7 @@
 import 'pixi.js/events';
 import { Container, EventBoundary, Texture, TextureSource, updateRenderGroupTransforms } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import { activityEffects, kidRig, kidWild, type EventEffect } from '../content/artData';
+import { activityEffects, kidRig, kidWild, wildAssets, type EventEffect, type KidRig, type WildData } from '../content/artData';
 import type { Kid } from '../sim/world';
 import { KidRigView } from './rigView';
 
@@ -17,7 +17,7 @@ function textures(): Map<string, Texture> {
     if (name === 'shadow') size.set(rig.effects.shadow.asset, rig.effects.shadow.canvas);
     else for (const f of (e as EventEffect).frames) size.set(f.asset, (e as EventEffect).canvas);
   }
-  for (const t of Object.values(kidWild!.types)) for (const f of Object.values(t.frames)) size.set(f.asset, kidCanvas);
+  for (const t of Object.values(kidWild!.types)) for (const a of wildAssets(t.frames)) size.set(a, kidCanvas);
   for (const fx of Object.values(activityEffects)) size.set(fx.asset, fx.canvas);
   const out = new Map<string, Texture>();
   for (const [asset, [w, h]] of size) out.set(asset, new Texture({ source: new TextureSource({ width: w, height: h }) }));
@@ -82,6 +82,46 @@ describe('a wild kid (kid_wild_v1, D-072/D-073)', () => {
     const plain = new KidRigView(kid, rig, textures(), false, wild);
     plain.update(0, 0, { kind: 'pause', left: 5 }, false, 0);
     expect(plain.drawn.body).not.toBe(d.body);
+  });
+
+  it('shows a habit’s own body frames: paper over the face, no face at all, and the stand again (D-123)', () => {
+    const own = wild.types.blimp!;
+    const stand = own.frames.stand!;
+    const [half, flat, front] = ['kid_plain_test_half', 'kid_plain_test_flat', 'kid_plain_test_front'];
+    const folding: WildData = {
+      ...wild,
+      types: { ...wild.types, blimp: { ...own, frames: { stand, fold: { asset: half, front, boundsPx: stand.boundsPx }, flat: { asset: flat, face: false, boundsPx: stand.boundsPx } } } },
+    };
+    const poses = ['stand', 'fold', 'flat', 'fold', 'sit', 'stand'];
+    const folds: KidRig = {
+      ...rig,
+      habits: { blimp: 'habit_blimp' },
+      clips: { ...rig.clips, habit_blimp: { fps: 12, loop: false, motion: true, frames: poses.map((bodyFrame) => ({ bodyFrame, faceState: 'inherit' })) } },
+    };
+    const tex = textures();
+    for (const a of [half, flat, front]) tex.set(a, new Texture({ source: new TextureSource({ width: 256, height: 256 }) }));
+    const view = new KidRigView(blimp, folds, tex, false, folding);
+    const seen = poses.map((_, i) => {
+      view.update(0, 0, { kind: 'habit', left: 0.5 - i / 12 }, false, i === 0 ? 0.001 : 1 / 12);
+      const d = view.drawn;
+      // Whatever the paper does, the face is where it belongs, at its own size.
+      expect(d.faceAt).toEqual(own.faceAnchorPx);
+      expect(d.scale).toEqual([1, 1]);
+      return [d.body, d.overFace, d.faceShown];
+    });
+    // `sit` is a frame of the shared bodies, not this kid's: it stands.
+    expect(seen).toEqual([
+      [stand.asset, null, true],
+      [half, front, true],
+      [flat, null, false],
+      [half, front, true],
+      [stand.asset, null, true],
+      [stand.asset, null, true],
+    ]);
+    // Interrupted while folded up, it is itself again at once.
+    view.update(0, 0, { kind: 'habit', left: 0.3 }, false, 0);
+    view.update(0, 0, { kind: 'walk' }, false, 0.05);
+    expect(view.drawn).toMatchObject({ body: stand.asset, overFace: null, faceShown: true });
   });
 
   it('walks with the sidecar’s bob; reduced motion stands still', () => {

@@ -1,5 +1,5 @@
 import { Assets, Rectangle, Texture } from 'pixi.js';
-import { trimData, type KidRig, type WildData } from '../content/artData';
+import { trimData, wildAssets, type KidRig, type WildData } from '../content/artData';
 import type { KidId } from '../content/types';
 
 // Every exported runtime PNG (kids, buildings, FX, map tiles and decor), keyed by asset
@@ -83,7 +83,7 @@ export class TextureStore {
     wild?: WildData,
   ) {
     this.costumeAssets = new Map(Object.entries(rig.costumes).map(([type, c]) => [type, c.components.map((x) => x.asset)]));
-    for (const [type, t] of Object.entries(wild?.types ?? {})) this.costumeAssets.set(type, Object.values(t.frames).map((f) => f.asset));
+    for (const [type, t] of Object.entries(wild?.types ?? {})) this.costumeAssets.set(type, wildAssets(t.frames));
   }
 
   /** Loads every non-costume asset: the shared art that is always on screen. */
