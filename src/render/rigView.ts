@@ -238,7 +238,7 @@ export class KidRigView {
     // Blink: a face-only secondary clip, only where the rig allows it to run concurrently.
     this.apply(frame, canBlink ? this.blink(dt) : undefined, glance);
     // Under reduced motion `frame` is the clip's still frame, which carries no marks.
-    this.drawMarks(frame.marks);
+    this.drawMarks(this.poseMissing ? undefined : frame.marks);
     this.shadow.alpha = held ? this.rig.effects.shadow.heldOpacity : 1;
     this.drawEffects(dt);
   }
@@ -255,7 +255,7 @@ export class KidRigView {
     if (!clip || (this.wildType && !clip.motion)) return;
     const frame = frameAt(clip, t, false);
     this.apply(frame, undefined, 0);
-    this.drawMarks(frame.marks);
+    this.drawMarks(this.poseMissing ? undefined : frame.marks);
     // With what the event plays over it: a fusion's child comes up out of the puff.
     this.showEffects(this.effects.at(clipName === 'fusion_child' ? 'fusion' : clipName, t));
     this.shadow.alpha = 1;
@@ -426,6 +426,12 @@ export class KidRigView {
   }
 
   private apply(frame: ClipFrame, blinkFace: string | undefined, glance = 0): void {
+    const own = this.wildType ? wildFrameOf(this.wildType.frames, frame.bodyFrame) : null;
+    // The extra frames come and go with the texture store's room for them. Without this one the kid
+    // simply stands: its turns, shifts and marks are the folded drawing's, and would tip the whole
+    // kid out of its box (Codex review, #162).
+    this.poseMissing = own !== null && !this.hasDrawings(own);
+    if (this.poseMissing) frame = frame.faceState ? { faceState: frame.faceState } : {};
     const rig = frame.rig ?? NO_RIG;
     const off = rig.offsetPx ?? ZERO;
     this.rigC.position.set(off[0], off[1]);
@@ -442,16 +448,14 @@ export class KidRigView {
     const face = this.rig.faces[this.kid.look.face]!;
     this.face.texture = this.tex(face.states[faceState] ?? face.states[OPEN]!);
     const look = offsets.face_centre ?? ZERO;
-    if (this.wildType) {
+    if (this.wildType && own) {
       // A wild kid plays a motion clip on its own body: the rig transform, the face's state and its
       // glance (scaled as its face is). A body frame shows only if this kid has one of that name;
       // attachments and costume parts don't apply.
-      this.drawWildBody(wildFrameOf(this.wildType.frames, frame.bodyFrame));
+      this.drawWildBody(this.poseMissing ? this.wildType.frames.stand! : own);
       this.anchors = this.wildAnchors;
       const k = this.wildType.faceScale;
-      // On the stand in a pose's place, the face stays where the stand has it.
-      const [lx, ly] = this.poseMissing ? ZERO : look;
-      this.faceAttach.position.set(this.wildType.faceAnchorPx[0] + (lx + glance) * k, this.wildType.faceAnchorPx[1] + ly * k);
+      this.faceAttach.position.set(this.wildType.faceAnchorPx[0] + (look[0] + glance) * k, this.wildType.faceAnchorPx[1] + look[1] * k);
       return;
     }
     const body = this.rig.bodies[this.kid.look.body]!;
@@ -467,18 +471,18 @@ export class KidRigView {
     }
   }
 
+  private hasDrawings(f: WildBodyFrame): boolean {
+    return this.textures.has(f.asset) && (f.front === undefined || this.textures.has(f.front));
+  }
+
   /** A wild kid's drawing for this frame: its body, whether its face shows, and what covers the face. */
-  private drawWildBody(wanted: WildBodyFrame): void {
-    // The extra frames come and go with the texture store's room for them; the stand is always there.
-    this.poseMissing = !this.textures.has(wanted.asset) || (wanted.front !== undefined && !this.textures.has(wanted.front));
-    const f = this.poseMissing ? this.wildType!.frames.stand! : wanted;
+  private drawWildBody(f: WildBodyFrame): void {
     this.body.texture = this.tex(f.asset);
     this.faceAttach.visible = f.face !== false;
     if (f.front) {
       if (!this.wildFront) this.canvas.addChild((this.wildFront = new Sprite()));
       this.wildFront.texture = this.tex(f.front);
-    }
-    else if (this.wildFront) this.wildFront.texture = Texture.EMPTY; // never a freed one
+    } else if (this.wildFront) this.wildFront.texture = Texture.EMPTY; // never a freed one
     if (this.wildFront) this.wildFront.visible = f.front !== undefined;
   }
 
