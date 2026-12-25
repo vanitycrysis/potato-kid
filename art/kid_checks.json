@@ -4,6 +4,7 @@
   "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo", "jelly", "flying_saucer", "gift", "puzzle", "handbell", "accordion", "acorn", "postcard", "toy_castle"],
   "released": {},
   "joined": {
+    "sundae": [["kid_sundae_front_glass", "kid_sundae_front_cherry"]],
     "terrarium": [["kid_terrarium_front_plant", "kid_terrarium_front_jar"]],
     "snowglobe": [["kid_snowglobe_front_dome", "kid_snowglobe_front_left"], ["kid_snowglobe_front_dome", "kid_snowglobe_front_top"], ["kid_snowglobe_front_dome", "kid_snowglobe_front_right"]],
     "greenhouse": [["kid_greenhouse_front_panes", "kid_greenhouse_front_tray"], ["kid_greenhouse_front_west", "kid_greenhouse_front_tray"], ["kid_greenhouse_front_east", "kid_greenhouse_front_tray"]],
@@ -30,7 +31,6 @@
     "soup": [["kid_soup_front_stockpot", "kid_soup_front_stirrer"]],
     "windmill": [["kid_windmill_front_hub", "kid_windmill_front_cap"], ["kid_windmill_front_hub", "kid_windmill_front_sails"], ["kid_windmill_front_hub", "kid_windmill_front_crossbar"]],
     "moon_garden": [["kid_moon_garden_front_crescent", "kid_moon_garden_front_flower"]],
-    "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]],
     "steam": [["kid_steam_front_billow", "kid_steam_front_pail"]],
     "builder": [["kid_builder_front_upper", "kid_builder_front_lower"]],
@@ -43,5 +43,5 @@
   "under": {
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
   },
-  "mounted": { "sky_fair": ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north", "kid_sky_fair_front_car_east", "kid_sky_fair_front_car_south", "kid_sky_fair_front_car_west"] }
+  "mounted": { "sundae": ["kid_sundae_front_cherry"], "sky_fair": ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north", "kid_sky_fair_front_car_east", "kid_sky_fair_front_car_south", "kid_sky_fair_front_car_west"] }
 }

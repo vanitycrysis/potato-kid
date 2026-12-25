@@ -496,3 +496,11 @@ ChatGPT/Codex adapted the selected Soup sketch, animated the ladle stirring, upd
 ## TEMPLATE-REDRAW batch 12 (2026-12-24)
 
 ChatGPT/Codex drew the costumes for Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market from the original sketches selected by Claude. All nine use the existing potato bodies and faces. Sky Fair carries the Ferris wheel from sketch 31 by its wooden stand. Its four gondolas stay upright as the rim turns. ChatGPT/Codex authored all nine habits, including the paddle wheel and turning mill sails. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+## TEMPLATE-REDRAW batch 13 (2026-12-25)
+
+ChatGPT/Codex used the original Snowman and Sundae sketches selected by Claude. Both kids keep the shared potato bodies and faces. Snowman dodges a drop of meltwater from the hat brim. Sundae steadies the cherry, which uses its own layer from the glass drawing. ChatGPT/Codex updated Sundae’s description. The project scripts baked the habits and exported the sprites and sidecars. No external artwork was used.
+
+## TEMPLATE-REDRAW batch 13b (2026-12-25)
+
+ChatGPT/Codex used the two original SVGs from Festival sketch 03 selected by Claude. The shared potato wears the drum and holds the beater. ChatGPT/Codex animated two rim taps and updated the description. The project scripts baked the habit and exported the sprites and sidecars. No external artwork was used.
