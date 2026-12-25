@@ -468,3 +468,5 @@ ChatGPT/Codex adapted the owner-approved sketches for Baker, Lighthouse, Glassbl
 ChatGPT/Codex adapted the owner's choices, Mushroom 07b and Sail 02b, into original SVG pieces for the shared Potato Kid rig. ChatGPT/Codex animated the springing cap and the boat riding a wave and revised both descriptions. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
 
 After the first batch 7 review, ChatGPT/Codex restored the sketched Lighthouse beam and Stone colours, adjusted Glassblower's pipe and animated a lift and tilt, and redrew Tea's cup, handle and tag. The project scripts exported the revised original artwork and motion.
+
+ChatGPT/Codex adjusted the shared sleep motion so the two existing z marks rise from above the crown behind the kid and its costume. The project scripts baked and exported the clip. No new artwork was added.
