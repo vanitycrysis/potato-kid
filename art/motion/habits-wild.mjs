@@ -1,7 +1,7 @@
 // Habits of the wild kids, D-099: the twenty specials and the rares (Star is in habits.mjs).
 // Wild habits can move the whole rig or select a drawing from the kid's own frames.
 import { cast, project } from './placement.mjs';
-import { fly, mark, MID, span, HEAD, TORSO } from './habit-kit.mjs';
+import { fly, mark, MID, span, TORSO } from './habit-kit.mjs';
 import { bake, clamp01, keys, sin, steps } from './lib.mjs';
 
 export const wildHabits = {
