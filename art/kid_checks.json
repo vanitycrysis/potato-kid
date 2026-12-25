@@ -1,5 +1,5 @@
 {
-  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Every kid is listed since 2026-12-24; a new one is added with its art. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose. mounted: hand props that ride on another part of the same prop (a wheel on its stand) and need not touch the arm; joined pairs must lead to a part that does. approved: kids the owner approved (D-115, D-118, D-121), each with the fingerprint of its drawings, placement, habit and text. Never change one, or its fingerprint, without asking the owner first. They may enclose or hide the body (D-113).",
+  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Every kid is listed since 2026-12-24; a new one is added with its art. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose. mounted: hand props that ride on another part of the same prop (a wheel on its stand) and need not touch the arm; joined pairs must lead to a part that does. approved: kids the owner approved (D-115, D-118, D-121, D-123), each with the fingerprint of its drawings, placement, habit and text. Never change one, or its fingerprint, without asking the owner first. They may enclose or hide the body (D-113).",
   "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail", "sprout", "forge", "crystal", "blizzard", "cocoa", "builder", "steam", "plain", "fire", "snow", "snowman", "sundae", "raincloud", "flower", "cactus"],
   "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo", "jelly", "flying_saucer", "gift", "puzzle", "handbell", "acorn", "postcard", "toy_castle"],
   "approved": {
@@ -31,7 +31,19 @@
     "tea": "431893dbb559",
     "wind": "4d23943b2b7c",
     "mushroom": "ca60c170543e",
-    "sail": "0a9ca547a8dc"
+    "sail": "0a9ca547a8dc",
+    "jelly": "a82546c80bc1",
+    "cushion": "483345b9de7e",
+    "wind_up_key": "bc5aec732862",
+    "gift": "80b0987f7430",
+    "puzzle": "b49ae4542fe9",
+    "rubber_duck": "541a7f1e9e48",
+    "handbell": "0816d7db7c5e",
+    "fossil": "ef456c041d47",
+    "pocket_watch": "851327b67863",
+    "storybook": "51af8c73f086",
+    "toy_castle": "3899d4688cbe",
+    "paper_town": "31957382f573"
   },
   "released": {},
   "joined": {
