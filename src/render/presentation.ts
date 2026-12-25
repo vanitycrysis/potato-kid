@@ -28,6 +28,8 @@ export interface EffectFrame {
   opacity: number;
 }
 
+const NO_EFFECTS: readonly EffectFrame[] = [];
+
 export function clipLength(rig: KidRig, name: string): number {
   const c = rig.clips[name];
   return c ? c.frames.length / c.fps : 0;
@@ -45,6 +47,8 @@ export class ClipPicker {
   private released = false;
   private activityKind = '';
   private activityT = 0;
+  /** What `advance` returned last, reused for the next: read it before advancing again. */
+  private readonly pick: ClipPick = { name: '', clip: undefined, time: 0, reverse: false };
 
   /** `habit`: this kid's own habit clip (D-099), if the rig has one for its type. */
   constructor(
@@ -95,7 +99,7 @@ export class ClipPicker {
     const clips = this.rig.clips;
     if (this.oneShot && (!held || this.oneShot.name === 'pick_up')) {
       const { name, t } = this.oneShot;
-      return { name, clip: clips[name], time: t, reverse: false };
+      return this.show(name, clips[name], t, false);
     }
     if (held) {
       // Its clock runs only while it shows, so the dangle starts from rest when the pick-up
@@ -112,18 +116,27 @@ export class ClipPicker {
     return this.oneShot?.name;
   }
 
+  private show(name: string, clip: Clip | undefined, time: number, reverse: boolean): ClipPick {
+    const p = this.pick;
+    p.name = name;
+    p.clip = clip;
+    p.time = time;
+    p.reverse = reverse;
+    return p;
+  }
+
   private activityClip(a: Activity): ClipPick {
     const clips = this.rig.clips;
     const t = this.activityT;
     switch (a.kind) {
       case 'walk':
-        return { name: 'walk', clip: clips.walk, time: t, reverse: false };
+        return this.show('walk', clips.walk, t, false);
       case 'pause':
-        return { name: 'idle', clip: clips.idle, time: t, reverse: false };
+        return this.show('idle', clips.idle, t, false);
       case 'look':
-        return { name: 'look_around', clip: clips.look_around, time: t, reverse: false };
+        return this.show('look_around', clips.look_around, t, false);
       case 'wave':
-        return { name: 'wave', clip: clips.wave, time: t, reverse: false };
+        return this.show('wave', clips.wave, t, false);
       // Its own habit (D-099); a kid without one just stands.
       case 'habit': {
         const clip = this.habit ? clips[this.habit] : undefined;
@@ -131,22 +144,22 @@ export class ClipPicker {
       }
       // On its way to, into or out of a decoration it walks; in its slot the scene draws it (D-090).
       case 'visit':
-        return { name: 'walk', clip: clips.walk, time: t, reverse: false };
+        return this.show('walk', clips.walk, t, false);
       case 'sit': {
         const down = clipLength(this.rig, 'sit_down');
         const elapsed = a.total - a.left;
-        if (elapsed < down) return { name: 'sit_down', clip: clips.sit_down, time: elapsed, reverse: false };
+        if (elapsed < down) return this.show('sit_down', clips.sit_down, elapsed, false);
         // No stand-up drawing exists: the authored sit-down plays backwards (spec fallback).
-        if (a.left < down) return { name: 'sit_down', clip: clips.sit_down, time: down - a.left, reverse: true };
-        return { name: 'seated', clip: clips.seated, time: elapsed - down, reverse: false };
+        if (a.left < down) return this.show('sit_down', clips.sit_down, down - a.left, true);
+        return this.show('seated', clips.seated, elapsed - down, false);
       }
       case 'sleep': {
         const down = clipLength(this.rig, 'sit_down');
         const wake = clipLength(this.rig, 'wake');
         const elapsed = a.total - a.left;
-        if (elapsed < down) return { name: 'sit_down', clip: clips.sit_down, time: elapsed, reverse: false };
-        if (a.left < wake) return { name: 'wake', clip: clips.wake, time: wake - a.left, reverse: false };
-        return { name: 'sleep', clip: clips.sleep, time: elapsed - down, reverse: false };
+        if (elapsed < down) return this.show('sit_down', clips.sit_down, elapsed, false);
+        if (a.left < wake) return this.show('wake', clips.wake, wake - a.left, false);
+        return this.show('sleep', clips.sleep, elapsed - down, false);
       }
     }
   }
@@ -182,7 +195,8 @@ export class EffectTracks {
   }
 
   /** Advances by `dt` seconds and returns the frames to draw now. */
-  advance(dt: number): EffectFrame[] {
+  advance(dt: number): readonly EffectFrame[] {
+    if (this.tracks.size === 0) return NO_EFFECTS;
     const out: EffectFrame[] = [];
     for (const [name, t] of this.tracks) {
       const clip = this.rig.clips[name]!;
@@ -202,7 +216,7 @@ export class EffectTracks {
   }
 
   /** The frame an effect clip shows `t` seconds in, for a kid held on a pose (review captures). */
-  at(clipName: string, t: number): EffectFrame[] {
+  at(clipName: string, t: number): readonly EffectFrame[] {
     const still = new EffectTracks(this.rig);
     still.start(clipName);
     still.advance(t);

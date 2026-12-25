@@ -119,7 +119,7 @@ jobs:
           cache: gradle
       # ubuntu-latest ships the Android SDK (ANDROID_HOME); Gradle fetches any missing platform.
       - run: npm ci
-      - run: npm run build
+      - run: npm run build:release
       - run: npx cap sync android
       # One fixed key for every test build (D-110): Android installs a build over the last one,
       # keeping the save, only when both carry the same signature. A fork's pull request gets no

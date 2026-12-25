@@ -18,8 +18,12 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | #139 LONG-RUNS | How long sessions work (D-111) | merged |
 | #140 DEX-MILESTONES | Milestones at 75, 87 and all 99 kids; a save already past one is paid it on loading | merged |
 | #141 LINE-BOIL | The kids' outlines gently redraw themselves, with the motion study's numbers (D-112) | merged |
-| ART-AUDIT touch-up | Teapot's spout is green and starts behind the body, so it no longer reads as an arm. Lifeguard's touch-up failed its review and is dropped | merged |
+| #143 ART-AUDIT touch-up | Teapot's spout is green and starts behind the body, so it no longer reads as an arm. Lifeguard's touch-up failed its review and is dropped | merged |
 | #142 TEMPLATE-RULE | The template rule and what follows from it (D-113 to D-117); `npm run art:sketches` | merged |
+| FRAME-ALLOC | The kid loop reuses its memory: 27 KB a frame with 44 kids, before 193 KB | merged |
+| DEBUG-HOOKS | Release builds (APK, Pages) leave out the test hooks: `npm run build:release` | merged |
+| SPLIT-GAME | Planting, farming and feeding have modules of their own, out of `game.ts` | merged |
+| SPLIT-SCENE | The camera and the drop targets have modules of their own, out of `scene.ts` | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
@@ -28,13 +32,12 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
 1. **Batch 7** (D-115). The owner chose from the new sketches. **To build as sketched:** Baker 10, Lighthouse 09, Glassblower 16, Stone 01, Tea 15, Wind 11. **To sketch again and show the owner first:** Mushroom 07 (cap lifted on a tiny stem, solid underside) and Sail 02 (a better boat). Prompt: `.review/kit/batch-7-build-prompt.md`. The approved pieces are in `.review/sketches7/approved-round1/`, the sheet in `art/review/sketches/`.
-2. **Teapot's green spout** (a batch 6 touch-up): passed its art review, on `chatgpt/batch6-touchups`. Lifeguard's touch-up failed it and is dropped.
-3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
 1. **ART-AUDIT**, batches 8 to 10 after that (`ART_AUDIT.md`, section 3). **Batch 8's sketch sheet goes to the owner before anything is built** (D-117): 30 kids are left, batch 7 included. Work as in `WORKFLOW.md`, "One art batch". `../potato-kid-review-84` has its `node_modules` and is ready for the `art-reviewer`.
-2. **Engineering whenever Codex is busy or limited** (D-111). FRAME-ALLOC is next, then DEBUG-HOOKS, SPLIT-GAME, SPLIT-SCENE.
+2. **Engineering whenever Codex is busy or limited** (D-111). The D-101 list is done but for SHIMMER, which waits for a look on the S26 Ultra.
 3. **Gate 4** and the open questions are in `TASKS.md`, "With the owner".
 
 ## The kit

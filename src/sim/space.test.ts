@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from './rng';
-import { intersects, rectAt, resolveDrawn } from './space';
+import { DrawnPositions, intersects, type Point, rectAt } from './space';
+import type { Kid, Obstacle } from './world';
 import { addKid, createWorld, defaultBox } from './world';
 
-describe('resolveDrawn (render-time separation, D-043)', () => {
+/** One frame on fresh memory, with `prev` as the interpolated positions. */
+const resolveDrawn = (kids: Kid[], prev: Map<number, Point>, fixed: Map<number, Point>, obstacles: Obstacle[] = []) => new DrawnPositions().resolve(kids, prev, 0, fixed, obstacles);
+
+describe('DrawnPositions (render-time separation, D-043)', () => {
   it('draws kids whose interpolated boxes would overlap at their non-overlapping sim positions', () => {
     const world = createWorld({ minX: 0, minY: 0, maxX: 2000, maxY: 2000 });
     const a = addKid(world, 'plain', 500, 500, createRng(1), 0, defaultBox(60));
@@ -45,6 +49,33 @@ describe('resolveDrawn (render-time separation, D-043)', () => {
     // Its interpolated midpoint would cut into the obstacle box.
     const out = resolveDrawn(world.kids, new Map([[k.id, { x: 670, y: 690 }]]), new Map(), [obstacle]);
     expect(out.get(k.id)).toEqual({ x: 600, y: 640 });
+  });
+
+  it('interpolates by alpha, and keeps the same points from frame to frame (FRAME-ALLOC)', () => {
+    const world = createWorld({ minX: 0, minY: 0, maxX: 2000, maxY: 2000 });
+    const a = addKid(world, 'plain', 300, 300, createRng(1), 0, defaultBox(60));
+    const b = addKid(world, 'fire', 900, 900, createRng(2), 0, defaultBox(60));
+    const drawn = new DrawnPositions();
+    const prev = new Map([[a.id, { x: 290, y: 300 }]]);
+    const out = drawn.resolve(world.kids, prev, 0.25, new Map());
+    const point = out.get(a.id)!;
+    expect(point).toEqual({ x: 292.5, y: 300 });
+    drawn.resolve(world.kids, prev, 0.5, new Map());
+    expect(out.get(a.id)).toBe(point);
+    expect(point).toEqual({ x: 295, y: 300 });
+    expect(prev.get(a.id)).toEqual({ x: 290, y: 300 });
+    // Nothing of a frame carries into the next: a kid snapped or fixed once moves freely again.
+    drawn.resolve(world.kids, prev, 0, new Map([[a.id, { x: 500, y: 500 }]]));
+    expect(point).toEqual({ x: 500, y: 500 });
+    drawn.resolve(world.kids, prev, 0, new Map());
+    expect(point).toEqual({ x: 290, y: 300 });
+    // A held kid and one that is gone are not drawn here.
+    a.held = true;
+    drawn.resolve(world.kids, prev, 0, new Map());
+    expect([...out.keys()]).toEqual([b.id]);
+    a.held = false;
+    drawn.resolve([a], prev, 0, new Map());
+    expect([...out.keys()]).toEqual([a.id]);
   });
 });
 

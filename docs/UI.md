@@ -53,7 +53,7 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | Kid portraits in the DOM | `portrait.ts` | §7 "Portrait contract" |
 | Number and time display | `format.ts` | §3 "Number display" |
 
-On the map itself (Pixi, `src/render/`): plots (`plotsView.ts`), fields (`fieldsView.ts`), decorations (`decorationsView.ts`), the rare sparkle and the Happy sun (`rareView.ts`), the planting target (`homeTarget.ts`), kids (`rigView.ts`).
+On the map itself (Pixi, `src/render/`): plots (`plotsView.ts`), fields (`fieldsView.ts`), decorations (`decorationsView.ts`), the rare sparkle and the Happy sun (`rareView.ts`), the planting and field targets (`dropTargets.ts`, one target's rules in `homeTarget.ts`), kids (`rigView.ts`).
 
 ## Rules that hold everywhere
 

@@ -20,14 +20,31 @@ function fontLicence(): Plugin {
   };
 }
 
-export default defineConfig({
+/** `vite build --mode release`: the build players get, without the test hooks (`src/testHooks.ts`). */
+const RELEASE = 'release';
+
+/** Fails a release build that still carries the test hooks. */
+function noTestHooks(): Plugin {
+  return {
+    name: 'no-test-hooks',
+    apply: (_config, { mode }) => mode === RELEASE,
+    generateBundle(_options, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'chunk' && file.code.includes('__PK__')) this.error(`${file.fileName} carries the test hooks`);
+      }
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  define: { __TEST_HOOKS__: JSON.stringify(mode !== RELEASE) },
   // Relative base so the same build works on GitHub Pages (sub-path) and inside Capacitor.
   base: './',
   // The app ships inside the APK and loads from local files, so one ~0.5 MB chunk (mostly
   // PixiJS) costs no network time; the default 500 kB advisory doesn't apply here.
   build: { target: 'es2022', chunkSizeWarningLimit: 1024 },
-  plugins: [fontLicence()],
+  plugins: [fontLicence(), noTestHooks()],
   test: {
     include: ['src/**/*.test.ts'],
   },
-});
+}));

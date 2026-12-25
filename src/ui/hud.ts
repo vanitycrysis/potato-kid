@@ -263,7 +263,7 @@ export class Hud {
         bottom: tray.getBoundingClientRect().top - 8,
       };
     });
-    scene.homeFits = (t, h) => home.fits(t, h);
+    scene.targets.fits = (t, h) => home.fits(t, h);
     scene.listenHome((v) => home.render(v));
     // The recipe window beside the finger while a held kid is over a partner (D-083, §25).
     const recipe = new RecipePreview(
