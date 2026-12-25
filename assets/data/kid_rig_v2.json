@@ -3244,7 +3244,7 @@
           "attachTo": "hand_right",
           "sourcePivot": [
             196,
-            165
+            173
           ],
           "fitByBody": {
             "round": [
@@ -3272,7 +3272,7 @@
           "attachTo": "hand_right",
           "sourcePivot": [
             199,
-            165
+            173
           ],
           "fitByBody": {
             "round": [
