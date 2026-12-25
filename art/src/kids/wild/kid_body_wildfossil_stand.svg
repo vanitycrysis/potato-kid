@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Fossil Kid body</title><desc>Original ChatGPT vector, wild-art-2. Body only; renderer adds the unchanged D-045 face. Claude round 2 review pending.</desc><path d="M46 72 L65 40 L113 29 L171 34 L204 60 L219 107 L214 160 L181 192 L134 207 L78 193 L39 159 L28 109 Z" fill="#cbd0cb" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 76 Q91 30 146 49 Q171 56 157 79 Q137 96 117 76 Q111 62 130 61" fill="none" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 68 L64 77 M66 48 L76 61 M90 36 L94 51 M116 34 L116 46 M147 40 L141 50 M167 54 L155 61 M177 77 L163 76 M39 104 L52 109 M43 137 L56 133 M55 164 L68 155 M79 184 L87 172 M108 196 L112 182 M141 196 L139 183 M174 183 L165 172 M197 161 L184 155 M210 133 L196 132 M210 106 L196 110" fill="none" stroke="#1a1a1a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Fossil Kid - A worn stone with a ribbed ammonite nestled in a shallow hollow.</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M40 186 Q31 171 26 151 Q24 143 29 130 L38 81 L73 42 Q88 29 108 28 L156 25 Q177 23 188 46 L215 75 Q226 108 230 141 Q233 152 226 162 L199 195 Q189 206 169 207 L79 209 Q54 209 40 186 Z" fill="#ece6f1"/>
+    <path d="M49 106 Q64 54 114 39 Q186 28 195 81 Q200 124 150 132 Q122 135 110 124 L94 131 Q54 124 49 106 Z" fill="#bbb2cc" stroke="none"/>
+    <path d="M59 103 C61 65 96 43 129 43 C183 43 202 97 161 116 Q133 130 108 108 Q103 120 94 119 Z" fill="#d8b576"/>
+    <path d="M108 108 C83 78 139 53 150 82 Q159 105 129 99" stroke-width="6"/>
+    <path d="M66 79 Q84 75 102 97 M91 53 Q111 57 111 79 M131 43 Q146 55 140 72 M174 65 Q174 83 151 87" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Wind-Up Key Kid body</title><desc>Original ChatGPT vector, wild-art-2. Body only; renderer adds the unchanged D-045 face. Claude round 2 review pending.</desc><path d="M110 151 L110 216 Q110 221 116 221 L140 221 Q146 221 146 216 L146 151 L162 146 Q200 164 218 140 Q229 123 219 106 Q229 91 218 64 Q202 46 177 56 L128 84 L79 56 Q53 46 37 67 Q27 91 37 106 Q26 126 43 143 Q60 160 93 146 Z M52 69 Q64 60 79 70 L94 82 Q98 91 84 91 L59 88 Q44 83 52 69 Z M204 69 Q192 60 177 70 L162 82 Q158 91 172 91 L197 88 Q212 83 204 69 Z" fill="#e2bf77" fill-rule="evenodd" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Wind-Up Key Kid - A brass winding key lying on its side, with two open loops and a square socket.</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M25.5 116 C27 100 25 90 26 71 C26 39 55 24 85 24 C132 24 155 48 154 95 L204 95 L204 136 L154 136 C155 179 134 209 88 209 C51 209 26 193 26 163 Q26 147 25.5 116 Z M47 60 C50 33 124 33 130 59 Q134 73 89 76 Q44 74 47 60 Z M47 174 Q44 158 89 154 Q135 157 130 174 C126 201 49 201 47 174 Z" fill="#efd6a0" fill-rule="evenodd"/>
+    <path d="M189 92 Q189 87 194 87 L225 87 Q231 87 231 91 L230 140 Q230 145 225 145 L194 145 Q189 145 189 140 Z" fill="#d8b576"/>
+    <path d="M199 105 L221 105 L221 127 L199 127 Z" fill="#1a1a1a" stroke="none"/>
+  </g>
+</svg>

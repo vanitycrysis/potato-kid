@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>Music Box Kid body</title><desc>Original ChatGPT vector, wild-art-1. Body only; renderer adds the unchanged D-045 face. Claude review pending.</desc><ellipse cx="119" cy="182" rx="78" ry="31" fill="#d3a47d" stroke="#1a1a1a" stroke-width="7.5"/><rect x="41" y="69" width="156" height="114" rx="15" fill="#d3a47d" stroke="#1a1a1a" stroke-width="7.5"/><ellipse cx="119" cy="66" rx="78" ry="28" fill="#e2bf77" stroke="#1a1a1a" stroke-width="7.5"/><path d="M116 47 L116 70 Q99 76 98 66 Q98 57 116 59 M116 47 L139 42" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M199 109 L225 109 L225 163 L212 163" fill="none" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="205" y="154" width="26" height="22" rx="8" fill="#9fbdc9" stroke="#1a1a1a" stroke-width="7.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Music Box Kid - An open rose music box with a golden note on a spindle and a side crank.</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M39 132 L32 52 Q30 27 53 27 L155 25 Q178 23 178 43 L173 133 Z" fill="#d19871"/>
+    <path d="M52 123 L48 49 Q48 42 57 42 L154 40 Q162 40 162 50 L160 122 Z" fill="#bbb2cc" stroke-width="5"/>
+    <path d="M184 163 L205 163 L205 110 L219 109 L219 170 Q219 179 211 179 L184 179 Z" fill="#96bbc0" stroke-width="6"/>
+    <circle cx="191" cy="171" r="12" fill="#d8b576" stroke-width="6"/>
+    <path d="M194 106 Q194 96 204 96 L221 96 Q231 96 231 107 Q231 119 221 119 L204 119 Q194 119 194 106 Z" fill="#d8b576" stroke-width="6"/>
+    <path d="M26 141 L39 109 L173 109 L186 141 Z" fill="#54566a"/>
+    <path d="M84 99 L99 99 L99 126 L84 126 Z" fill="#efd6a0" stroke-width="6"/>
+    <path d="M100 52 Q135 51 144 81 Q128 71 115 73 L115 90 C114 114 64 112 67 91 Q69 77 100 80 Z" fill="#d8b576" stroke-width="6"/>
+    <path d="M26 137 Q106 140 186 136 L185 190 Q185 208 170 208 L44 209 Q27 208 27 193 Z" fill="#d79a8c"/>
+  </g>
+</svg>

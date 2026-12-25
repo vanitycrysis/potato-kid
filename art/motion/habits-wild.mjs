@@ -45,13 +45,25 @@ export const wildHabits = {
     marks: [fly('tick', HEAD, t, 1.56, 0.25, -44, -4, -16, -10, { s0: 0.8, rot: 30 }), fly('tick', HEAD, t, 1.56, 0.25, 44, -4, 16, -10, { s0: 0.8, rot: -30 })],
   })),
 
-  /** Rubber Duck Kid: gets a squeeze from nowhere, squeaks, and bobs as if the bath were moving. */
-  rubber_duck: bake(2.6, (t) => ({
-    ...stretch(keys([[0, 1], [0.35, 0.9, 'inOut'], [0.5, 1.06, 'out'], [0.75, 0.98], [1.0, 1, 'inOut']])(t)),
-    rot: 3.5 * sin((t - 1) / 0.8) * (t > 1 && t < 2.6 ? 1 - (t - 1) / 1.6 : 0),
-    pivotY: MID,
-    marks: [fly('note', HEAD, t, 0.5, 0.8, 26, -20, 14, -34, { s0: 0.6, s1: 0.2, rot: 15 })],
-  })),
+  /** A squeeze blows a single bubble. Rock back as it rises past the bill. */
+  rubber_duck: bake(2.75, (t, i) => {
+    const duck = frame => {
+      const squeeze = keys([[1, 0], [7, 1], [10, -0.3, 'out'], [14, 0.12], [17, 0]])(frame);
+      const bob = keys([[7, 0], [12, 1], [19, -0.58], [25, 0.22], [31, 0]])(frame);
+      return {
+        sx: 1 + 0.045 * squeeze, sy: 1 - 0.18 * squeeze, rot: 5 * bob, pivotY: MID,
+        y: -3 * Math.abs(bob), face: frame === 7 || frame === 8 ? 'blink' : 'inherit',
+      };
+    };
+    const pose = duck(i);
+    const k = span(i, 7, 20);
+    if (k >= 0) {
+      const [, x, y] = project(duck(Math.min(i, 10)), 26, 103);
+      pose.marks = [mark('bubble', undefined, x - 10 * sin(k), y - 96 * k,
+        { s: 0.32 + 0.84 * k, a: Math.min(1, (1 - k) * 5) })];
+    }
+    return pose;
+  }),
 
   /** Handbell Kid: rings itself, four swings dying away, and two notes ring out. */
   handbell: bake(2.6, (t) => ({
@@ -65,14 +77,20 @@ export const wildHabits = {
     ],
   })),
 
-  /** Fossil Kid: stirs after a very long sleep, shedding a little dust, and settles heavily. */
-  fossil: bake(3, (t) => ({
-    rot: keys([[0, 0], [0.8, -3, 'inOut'], [1.6, 3, 'inOut'], [2.2, 0, 'inOut']])(t),
-    pivotY: 40,
-    ...stretch(keys([[0, 1], [2.2, 1], [2.32, 0.95, 'in'], [2.6, 1.01, 'out'], [2.8, 1]])(t)),
-    face: steps([[0, 'inherit'], [2 / 12, 'blink'], [4 / 12, 'asleep'], [8 / 12, 'blink'], [10 / 12, 'inherit']])(t),
-    marks: [fly('dust', HEAD, t, 0.9, 0.9, -84, 14, -8, 54, { s0: 0.3, s1: 0.1 }), fly('dust', HEAD, t, 1.7, 0.9, 86, 12, 8, 56, { s0: 0.3, s1: 0.1 }), fly('tick', TORSO, t, 2.32, 0.25, -84, 60, -16, 0, { s0: 0.7 }), fly('tick', TORSO, t, 2.32, 0.25, 84, 60, 16, 0, { s0: 0.7 })],
-  })),
+  /** The stone pries one edge up, pauses, then thumps down in a puff of dust. */
+  fossil: bake(3, (t, i) => {
+    const tilt = keys([[0, 0], [4, -1.5], [15, 7], [20, 7], [23, 0, 'in'], [26, -1.5], [31, 0]])(i);
+    const thud = keys([[22, 0], [23, 1], [26, -0.25], [30, 0]])(i);
+    const squash = k => ({ sy: 1 - 0.055 * k, sx: 1 + 0.025 * k });
+    const pose = {
+      rot: tilt, pivotY: 58, y: -0.8 * Math.abs(tilt),
+      ...squash(thud),
+      face: steps([[0, 'inherit'], [20, 'blink'], [22, 'asleep'], [24, 'blink'], [25, 'inherit']])(i),
+    };
+    pose.marks = [0, 1].map(n => cast('dust', project(squash(1), 59 + 126 * n, 204),
+      i - 23, 10, n ? 49 : -40, -15, { size: 0.32, grow: 0.64, arc: 7 }));
+    return pose;
+  }),
 
   /** Pocket Watch Kid: ticks. Six crisp little turns, left and right, one each third of a second. */
   pocket_watch: bake(2.4, (t) => {
@@ -143,15 +161,22 @@ export const wildHabits = {
     };
   }),
 
-  /** Music Box Kid: plays its tune, rocking in waltz time, the notes going up by turns. */
-  music_box: bake(3.2, (t) => {
-    const on = keys([[0, 0], [0.4, 1, 'out'], [2.6, 1], [3.2, 0, 'inOut']])(t);
-    return {
-      rot: 3.5 * on * sin(t / 1.2),
-      pivotY: MID,
-      ...stretch(1 + 0.015 * on * sin(t / 0.4)),
-      marks: [0, 1, 2, 3].map((i) => fly('note', HEAD, t, 0.5 + i * 0.55, 0.9, (i % 2 ? 26 : -26), -16, (i % 2 ? 14 : -14), -36, { s0: 0.55, s1: 0.2, rot: i % 2 ? 12 : -12 })),
+  /** Lean into the crank, then listen as the last note slowly floats off. */
+  music_box: bake(3, (t, i) => {
+    const play = frame => {
+      const lean = keys([[0, 0], [6, 3], [10, -3.5], [14, 2], [20, -2.5], [28, 0.8], [34, 0]])(frame);
+      return { rot: lean, pivotY: MID, y: -1.2 * Math.abs(lean) };
     };
+    const pose = play(i);
+    pose.face = i >= 19 && i <= 26 ? 'asleep' : 'inherit';
+    pose.marks = [10, 19].map((start, n) => {
+      const k = span(i, start, n ? 15 : 10);
+      if (k <= 0) return null;
+      const [, x, y] = project(play(start), 144, 78);
+      return mark('note', undefined, x + (n ? 98 : 80) * (2 * k - k * k), y - 74 * k,
+        { s: 0.38 + 0.48 * k, rot: 18 * k, a: Math.min(1, k * 3, (1 - k) * 4) });
+    });
+    return pose;
   }),
 
   /** A row of stars draws itself across the slate. One quick shake wipes it clean. */
@@ -196,28 +221,36 @@ export const wildHabits = {
     return pose;
   }),
 
-  /** Three chuffs from the short gold chimney, trailing back over the roof. */
-  toy_train: bake(2.8, (t, i) => {
-    const beats = [5, 11, 17];
+  /** Three chuffs slow to a station stop. The last puff hangs over the cab. */
+  toy_train: bake(3, (t, i) => {
+    const beats = [5, 11, 20];
     const engine = frame => {
       const chug = Math.max(0, ...beats.map(start => 1 - Math.abs(frame - start) / 2));
-      return { x: -3 * chug, ...stretch(1 - 0.035 * chug) };
+      return {
+        x: keys([[0, 0], [4, -5], [19, 5], [23, 1], [27, 0]])(frame),
+        sy: 1 - 0.055 * chug,
+      };
     };
     const pose = engine(i);
-    pose.marks = beats.map(start => cast('dust', project(engine(start), 71.5, 32), i - start, 13, 61, -45,
-      { size: 0.52, grow: 0.57, arc: 11 }));
+    pose.marks = beats.map((start, n) => cast('dust', project(engine(start), 178, 29),
+      i - start, 11 + n * 2, -88, -44, { size: 0.45, grow: 0.65, arc: 17 }));
     return pose;
   }),
 
-  /** Puppet Theatre Kid: takes a bow, low and slow, to two sparks of applause. */
-  puppet_theatre: bake(2.8, (t) => ({
-    rot: keys([[0, 0], [0.3, -1, 'out'], [0.9, 3, 'inOut'], [1.5, 3], [2.1, 0, 'inOut']])(t),
-    pivotY: MID,
-    y: keys([[0, 0], [0.9, -2, 'inOut'], [1.5, -2], [2.1, 0, 'inOut']])(t),
-    ...stretch(keys([[0, 1], [0.9, 0.96, 'inOut'], [1.5, 0.96], [2.1, 1.02, 'inOut'], [2.5, 1]])(t)),
-    face: t > 0.9 && t < 1.6 ? 'asleep' : 'inherit',
-    marks: [fly('spark', HEAD, t, 1.7, 0.6, -50, -10, -10, -24, { s0: 0.35, s1: 0.5 }), fly('spark', HEAD, t, 1.95, 0.6, 54, -14, 10, -24, { s0: 0.35, s1: 0.5 })],
-  })),
+  /** Lift the booth for a hello, bow from the footboard and wait for applause. */
+  puppet_theatre: bake(3, (t, i) => {
+    const bow = keys([[0, 0], [6, -0.22], [14, 1], [20, 1], [26, -0.18], [30, 0]])(i);
+    const pose = {
+      sy: 1 - 0.19 * bow, sx: 1 + 0.032 * bow, rot: 1.4 * bow, pivotY: 15,
+      face: i >= 12 && i <= 21 ? 'asleep' : 'inherit',
+    };
+    pose.marks = [25, 28].map((start, n) => {
+      const k = span(i, start, 7);
+      return k >= 0 && mark('spark', ...project(pose, n ? 228 + 12 * k : 28 - 12 * k, 136 - 48 * k),
+        { s: 0.7 + k * 0.25, a: 1 - k * k, rot: k * 70 });
+    });
+    return pose;
+  }),
 
   /** Toy Castle Kid: draws itself up tall, as if on guard, holds it, and stands easy. */
   toy_castle: bake(2.8, (t) => {
@@ -262,12 +295,19 @@ export const wildHabits = {
 
   // === Rares =====================================================================================
 
-  /** Rainbow Kid: swings slowly from one end of its arc to the other, a spark at each foot. */
-  rainbow: bake(3, (t) => ({
-    rot: keys([[0, 0], [0.8, -4, 'inOut'], [1.9, 4, 'inOut'], [2.7, 0, 'inOut']])(t),
-    pivotY: 30,
-    marks: [fly('spark', TORSO, t, 0.9, 0.6, -84, 40, -6, -10, { s0: 0.3, s1: 0.5 }), fly('spark', TORSO, t, 2.0, 0.6, 84, 40, 6, -10, { s0: 0.3, s1: 0.5 })],
-  })),
+  /** The cloud lofts a glint over the arch and cushions its landing. */
+  rainbow: bake(3, (t, i) => {
+    const k = span(i, 5, 22);
+    const squash = keys([[0, 0], [5, 1], [13, -0.55], [22, 0], [27, 1], [31, -0.2], [35, 0]])(i);
+    const pose = { sy: 1 - 0.07 * squash, sx: 1 + 0.04 * squash };
+    if (k >= 0) {
+      const x = 128 - 75 * Math.cos(Math.PI * k);
+      const y = 139 - 94 * sin(k / 2);
+      pose.marks = [mark('spark', ...project(pose, x, y),
+        { s: 0.5 + 0.55 * sin(k / 2), rot: k * 180, a: Math.min(1, k * 8, (1 - k) * 8) })];
+    }
+    return pose;
+  }),
 
   /** The nose rises first. The tail catches up as the airship floats past. */
   blimp: bake(3, (t, i) => ({
@@ -288,14 +328,17 @@ export const wildHabits = {
     };
   }),
 
-  /** Paper Fan Kid: snaps shut and open three times, sending a breeze off to one side. */
-  paper_fan: bake(2.6, (t) => {
-    const shut = pulse(t, 0.3, 0.35) + pulse(t, 0.8, 0.35) + pulse(t, 1.3, 0.35);
-    return {
-      sx: 1 - 0.28 * shut,
-      sy: 1 + 0.03 * shut,
-      marks: [0.5, 1.0, 1.5].map((t0, i) => fly('tick', TORSO, t, t0, 0.35, 80, -30 + i * 14, 40, 0, { s0: 0.9, s1: 0.3 })),
-    };
+  /** Close over the pin, flick open and send a leaf tumbling off the last fold. */
+  paper_fan: bake(2.5, (t, i) => {
+    const sweep = frame => ({
+      sx: keys([[1, 1], [9, 0.55], [12, 1, 'out'], [16, 0.9], [22, 1]])(frame),
+      rot: keys([[0, 0], [9, -8], [12, 3], [16, -2.5], [24, 0]])(frame),
+      pivotY: 28,
+    });
+    const pose = sweep(i);
+    pose.marks = [cast('leaf', project(sweep(12), 207, 66), i - 12, 16, 33, -31,
+      { size: 0.85, grow: -0.32, arc: 32, spin: 300 })];
+    return pose;
   }),
 
   /** Jelly Kid: wobbles. A poke from nowhere sets it going and it takes its time to stop. */
@@ -346,17 +389,20 @@ export const wildHabits = {
     return pose;
   }),
 
-  /** Each tooth clicks on the very frame that advances it. */
-  wind_up_key: bake(3, (t, i) => {
-    const teeth = [7, 10, 13, 16, 19];
-    const clicks = teeth.filter(start => i >= start).length;
-    const release = clamp01((i - 22) / 7);
-    const pose = {
-      rot: clicks * 1.6 * (1 - release) * Math.cos(release * 12), pivotY: MID,
-      ...stretch(1 - 0.008 * clicks * (1 - release) + 0.03 * sin(release / 2)),
+  /** Three ratchet clicks wind the key. Hold the tension, then spring back. */
+  wind_up_key: bake(2.75, (t, i) => {
+    const teeth = [6, 11, 16];
+    const turn = frame => {
+      const angle = keys([[1, 0], [5, -1.5], [6, 3], [10, 2], [11, 6], [15, 5], [16, 9],
+        [20, 9], [23, -4, 'out'], [26, 2], [29, -0.7], [32, 0]])(frame);
+      return { rot: angle, pivotY: 109, y: angle * 0.58 };
     };
-    pose.marks = teeth.map(start => cast('tick', project(pose, 205, 37), i - start, 2, 8, -8,
-      { size: 0.75, angle: -52 }));
+    const pose = turn(i);
+    pose.marks = teeth.map((start, n) => {
+      const side = n === 1 ? 1 : -1;
+      return cast('tick', project(turn(start), 143, 116 + side * 64), i - start, 4, 31, side * 17,
+        { angle: side * 32, size: 0.38, grow: 0.7 });
+    });
     return pose;
   }),
 };
