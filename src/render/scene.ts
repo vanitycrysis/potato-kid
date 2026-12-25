@@ -2,11 +2,11 @@ import { Application, Container, FederatedPointerEvent, Graphics, Rectangle } fr
 import type { FarmData, KidRig, MapData, PlantingArt, WildData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import { Game, type Ambient, type Command, type GameEvent, type LookTable, type OfflineReport, type PersistedState } from '../sim/game';
-import { STEP, type Kid, type Obstacle, type Site } from '../sim/world';
+import { STEP, type Box, type Kid, type Obstacle, type Site } from '../sim/world';
 import type { DecorationData } from '../content/artData';
 import { DecorationsView } from './decorationsView';
 import { dropSlot } from '../sim/visits';
-import { rectAt, resolveDrawn, touching } from '../sim/space';
+import { DrawnPositions, rectAt, setPoint, touching } from '../sim/space';
 import type { TextureStore } from './art';
 import { buildMap } from './mapView';
 import { BoilFilter, boilVariant } from './boil';
@@ -280,8 +280,17 @@ export class MapScene {
    */
   private readonly placing = new Map<number, { x: number; y: number }>();
   private acc = 0;
-  /** Where each kid was drawn last frame, for render-time separation of held/placed previews. */
-  private readonly drawn = new Map<number, { x: number; y: number }>();
+  private readonly positions = new DrawnPositions();
+  /**
+   * Where each kid was drawn last frame, for render-time separation of held/placed previews.
+   * Its points move with their kids: copy one to keep it.
+   */
+  private readonly drawn = this.positions.at;
+  /** This frame's marked kids (rare, special, happy): the entries are reused, frame after frame. */
+  private readonly marked: RareKid[] = [];
+  private readonly markedPool: RareKid[] = [];
+  /** Costumes in use now (`releaseUnused`). */
+  private readonly present = new Set<KidId>();
   /** Send home (D-048): the Garden target, its tether layer, and kids on their way out. */
   private readonly home: HomeTarget | null;
   private readonly homeLayer = new Graphics();
@@ -637,7 +646,7 @@ export class MapScene {
     const report = this.game.reconcile(now);
     // Kids wandered while away (D-053): they are found where they are, never seen sliding
     // there from where they were left.
-    for (const k of this.game.state.world.kids) this.prev.set(k.id, { x: k.x, y: k.y });
+    for (const k of this.game.state.world.kids) setPoint(this.prev, k.id, k.x, k.y);
     // Garden arrivals and sprouts alike need a view (Codex review, PR #72).
     for (const kid of report.spawned) this.addView(kid);
     this.app.ticker.start();
@@ -653,7 +662,11 @@ export class MapScene {
   private releaseUnused(now: number): void {
     // Kids on the map, kids farming (D-069) and a fusion's parents still on screen all need
     // their costumes: the app can sleep mid-fusion and wake past the limit (Codex review, PR #128).
-    const present = new Set([...this.game.state.world.kids, ...this.game.state.fields.flatMap((f) => f.workers), ...this.ghosts].map((k) => k.type));
+    const present = this.present;
+    present.clear();
+    for (const k of this.game.state.world.kids) present.add(k.type);
+    for (const f of this.game.state.fields) for (const w of f.workers) present.add(w.type);
+    for (const g of this.ghosts) present.add(g.type);
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);
@@ -1051,7 +1064,7 @@ export class MapScene {
       this.startDrag(kid.id, e);
     });
     this.views.set(kid.id, view);
-    this.prev.set(kid.id, { x: kid.x, y: kid.y });
+    setPoint(this.prev, kid.id, kid.x, kid.y);
     this.kidLayer.addChild(view.root);
     for (const fn of this.shownListeners) fn(kid.id);
     return view;
@@ -1298,13 +1311,14 @@ export class MapScene {
     const spot = visible ?? this.drag.spot;
     const kid = held;
     const slack = this.game.touchSlack;
+    // In the sim's order: it tries the pairs as they come.
     const seen = kid
-      ? [...this.drawn].filter(([id, at]) => {
-          const other = this.game.state.world.kids.find((k) => k.id === id);
-          return id !== kidId && !!other && touching(rectAt(kid.box, spot.x, spot.y), rectAt(other.box, at.x, at.y), slack);
+      ? this.game.state.world.kids.filter((other) => {
+          const at = this.drawn.get(other.id);
+          return other.id !== kidId && !!at && touching(rectAt(kid.box, spot.x, spot.y), rectAt(other.box, at.x, at.y), slack);
         })
       : [];
-    this.finishDrag({ type: 'drop', kidId, x: spot.x, y: spot.y, touching: seen.map(([id]) => id), ...(target === undefined ? {} : { target }) });
+    this.finishDrag({ type: 'drop', kidId, x: spot.x, y: spot.y, touching: seen.map((k) => k.id), ...(target === undefined ? {} : { target }) });
   }
 
   /**
@@ -1690,15 +1704,8 @@ export class MapScene {
     // This frame's drawn positions first (interpolated, overlap-free), then the held kid
     // resolves against exactly those (Codex review, PR #14), then everything is drawn.
     const kids = this.game.state.world.kids;
-    const interpolated = new Map<number, { x: number; y: number }>();
-    for (const k of kids) {
-      const p = this.prev.get(k.id) ?? k;
-      interpolated.set(k.id, { x: p.x + (k.x - p.x) * alpha, y: p.y + (k.y - p.y) * alpha });
-    }
     // The game's scenery, bought fields' bays included.
-    const drawn = resolveDrawn(kids, interpolated, this.placing, this.game.state.world.obstacles);
-    this.drawn.clear();
-    for (const [id, pos] of drawn) this.drawn.set(id, pos);
+    const drawn = this.positions.resolve(kids, this.prev, alpha, this.placing, this.game.state.world.obstacles);
     if (this.drag) {
       this.resolveHeld();
       this.drag.target = this.dropTargetAt(this.camera.toLocal(this.dragScreen));
@@ -1741,33 +1748,50 @@ export class MapScene {
     }
     this.boil?.update(this.camera.position.x, this.camera.position.y, this.camera.scale.x, this.clock);
     // Rares follow where their kid is drawn, held or not.
-    const rares: RareKid[] = [];
+    this.marked.length = 0;
     for (const k of kids) {
       const special = this.game.isSpecial(k.type);
       const rare = this.game.isRare(k.type);
       if (!rare && !special && !k.happy) continue;
       if (!this.views.has(k.id)) continue;
       const at = this.drag?.kidId === k.id ? this.drag.spot : (drawn.get(k.id) ?? k);
-      rares.push({ id: k.id, rare, special, x: at.x, y: at.y, box: k.box, scale: k.look.scale, happy: !!k.happy });
+      this.mark(k.id, rare, special, at, k.box, k.look.scale, !!k.happy);
     }
     // Farming kids keep their marks where they stand: the happy sun, a rare's sparkle (§22.6;
     // Codex review, #90).
-    const alive = new Set(kids.map((k) => k.id));
     for (const f of this.game.state.fields) {
       for (const w of f.workers) {
-        alive.add(w.id);
         const special = this.game.isSpecial(w.type);
         const rare = this.game.isRare(w.type);
         if (!rare && !special && !w.happiness) continue;
         const at = this.fieldsView?.feetOf(w.id);
         if (!at) continue;
-        rares.push({ id: w.id, rare, special, x: at.x, y: at.y, box: this.game.boxOf(w.look, w.type), scale: w.look.scale, happy: !!w.happiness });
+        this.mark(w.id, rare, special, at, this.game.boxOf(w.look, w.type), w.look.scale, !!w.happiness);
       }
     }
-    this.rareLayer.update(rares, this.cam.zoom, this.clock, alive);
+    this.rareLayer.update(this.marked, this.cam.zoom, this.clock, this.isAlive);
     this.updateGhosts(dt);
     for (const fn of this.frameListeners) fn();
   }
+
+  /** Adds a kid to this frame's `marked`. */
+  private mark(id: number, rare: boolean, special: boolean, at: { x: number; y: number }, box: Box, scale: number, happy: boolean): void {
+    const i = this.marked.length;
+    const m = (this.markedPool[i] ??= { id, rare, special, x: 0, y: 0, box, scale, happy });
+    m.id = id;
+    m.rare = rare;
+    m.special = special;
+    m.x = at.x;
+    m.y = at.y;
+    m.box = box;
+    m.scale = scale;
+    m.happy = happy;
+    this.marked.push(m);
+  }
+
+  /** Whether kid `id` is on the map or farming. */
+  private readonly isAlive = (id: number): boolean =>
+    this.game.state.world.kids.some((k) => k.id === id) || this.game.state.fields.some((f) => f.workers.some((w) => w.id === id));
 
   /** Test hook: the world's layers, bottom first, by label (unlabelled ones as ''). */
   get layerNames(): string[] {
@@ -1786,11 +1810,11 @@ export class MapScene {
 
   /** One fixed sim step with the queued commands (dt 0 applies commands without time passing). */
   private stepOnce(dt: number = STEP): void {
-    for (const k of this.game.state.world.kids) this.prev.set(k.id, { x: k.x, y: k.y });
+    for (const k of this.game.state.world.kids) setPoint(this.prev, k.id, k.x, k.y);
     const events = this.game.step(this.pending.splice(0), dt);
     // Placed kids interpolate from where they were put down, so a kid that had to
     // slide off an occupied spot (D-039) visibly slides instead of teleporting.
-    for (const [id, at] of this.placing) this.prev.set(id, at);
+    for (const [id, at] of this.placing) setPoint(this.prev, id, at.x, at.y);
     this.placing.clear();
     for (const e of events) this.handle(e);
     if (events.length) for (const fn of this.stepListeners) fn(events);

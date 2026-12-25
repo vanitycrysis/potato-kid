@@ -102,6 +102,8 @@ export interface RareKid {
 }
 
 interface Item {
+  /** The update that last drew it. */
+  seen: number;
   sleeve: Sprite | null;
   happy: Sprite | null;
 }
@@ -109,6 +111,7 @@ interface Item {
 export class RareLayer {
   readonly root = new Container();
   private readonly items = new Map<number, Item>();
+  private updates = 0;
   /**
    * Newborns still bursting: kid id → foreground ms its burst began, or null while its view
    * is still loading (a costume not yet resident): the burst starts when it appears (Codex
@@ -137,23 +140,23 @@ export class RareLayer {
 
   /**
    * Draws every rare and bursting newborn among `kids` (those drawn now); `now` is foreground
-   * ms. `alive`: every kid in the world, drawn or not, so a newborn still loading keeps its
-   * burst for when it appears.
+   * ms. `alive`: whether a kid is in the world, drawn or not, so a newborn still loading keeps
+   * its burst for when it appears.
    */
-  update(kids: readonly RareKid[], zoom: number, now: number, alive: ReadonlySet<number>): void {
-    const seen = new Set<number>();
+  update(kids: readonly RareKid[], zoom: number, now: number, alive: (id: number) => boolean): void {
+    this.updates++;
     for (const k of kids) {
       if (this.births.get(k.id) === null) this.births.set(k.id, now);
       const birth = this.births.get(k.id) ?? undefined;
       const burst = birth === undefined ? null : burstAt(now - birth, this.reducedMotion, k.rare);
       if (birth !== undefined && !burst) this.births.delete(k.id);
       if (!k.rare && !burst && !k.happy) continue;
-      seen.add(k.id);
       let item = this.items.get(k.id);
       if (!item) {
-        item = { sleeve: null, happy: null };
+        item = { sleeve: null, happy: null, seen: 0 };
         this.items.set(k.id, item);
       }
+      item.seen = this.updates;
       // Happy: a still sun at the top right (D-092), at the kid's size, no motion.
       if (k.happy) {
         item.happy ??= this.sprite('fx_happy', SUN_CENTRE);
@@ -183,12 +186,12 @@ export class RareLayer {
 
     }
     for (const [id, item] of this.items) {
-      if (seen.has(id)) continue;
+      if (item.seen === this.updates) continue;
       item.sleeve?.destroy();
       item.happy?.destroy();
       this.items.delete(id);
     }
-    for (const id of this.births.keys()) if (!alive.has(id)) this.births.delete(id);
+    for (const id of this.births.keys()) if (!alive(id)) this.births.delete(id);
   }
 
   /** Test hook: what each drawn rare shows. */

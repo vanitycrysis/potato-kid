@@ -5,6 +5,13 @@ import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './pres
 
 const DEG = Math.PI / 180;
 const OPEN = 'open';
+/** Shared defaults, so a frame without a value allocates nothing. Never written to. */
+const ZERO: Vec2 = [0, 0];
+const ONE: Vec2 = [1, 1];
+const NO_RIG: NonNullable<ClipFrame['rig']> = {};
+const NO_OFFSETS: NonNullable<ClipFrame['attachmentOffsets']> = {};
+const NO_TRANSFORMS: NonNullable<ClipFrame['componentTransforms']> = {};
+const NO_MARKS: MarkFrame[] = [];
 /** How far a greeting kid's face shifts toward the kid it greets, in source px. */
 const GLANCE_PX = 4;
 /** A wild kid's frame when its clip has none of its own: the stand, still (kid_wild_v1 fallbackTiming). */
@@ -396,22 +403,22 @@ export class KidRigView {
   }
 
   private apply(frame: ClipFrame, blinkFace: string | undefined, glance = 0): void {
-    const rig = frame.rig ?? {};
-    const off = rig.offsetPx ?? [0, 0];
+    const rig = frame.rig ?? NO_RIG;
+    const off = rig.offsetPx ?? ZERO;
     this.rigC.position.set(off[0], off[1]);
     this.rigC.rotation = (rig.rotationDeg ?? 0) * DEG;
-    const sc = rig.scale ?? [1, 1];
+    const sc = rig.scale ?? ONE;
     this.rigC.scale.set(sc[0], sc[1]);
     // Clip opacity fades the kid's own layers only; effect opacity is independent (effects spec).
     this.rigC.alpha = rig.opacity ?? 1;
 
-    const offsets = frame.attachmentOffsets ?? {};
+    const offsets = frame.attachmentOffsets ?? NO_OFFSETS;
     // Explicit states (sleep, wake) override the blink scheduler; "inherit" lets it blink.
     const explicit = frame.faceState && frame.faceState !== 'inherit' ? frame.faceState : undefined;
     const faceState = explicit ?? blinkFace ?? OPEN;
     const face = this.rig.faces[this.kid.look.face]!;
     this.face.texture = this.tex(face.states[faceState] ?? face.states[OPEN]!);
-    const look = offsets.face_centre ?? [0, 0];
+    const look = offsets.face_centre ?? ZERO;
     if (this.wildType) {
       // A wild kid plays a motion clip on its one body: the rig transform, the face's state and
       // its glance (scaled as its face is). Body frames, attachments and costume parts don't apply.
@@ -427,7 +434,7 @@ export class KidRigView {
     for (const name in bf.attachments) this.anchors[name] = bf.attachments[name]!.position;
     setAttachment(this.faceAttach, bf.attachments.face_centre, glance ? [look[0] + glance, look[1]] : offsets.face_centre);
 
-    const deltas = frame.componentTransforms ?? {};
+    const deltas = frame.componentTransforms ?? NO_TRANSFORMS;
     for (const p of this.parts) {
       setAttachment(p.attach, bf.attachments[p.attachTo], offsets[p.attachTo]);
       setDelta(p.delta, deltas[p.asset], p.pivot, p.fit);
@@ -436,7 +443,7 @@ export class KidRigView {
 
   /** Shows this frame's motion marks (D-100), or none; hidden while the scene has them off. */
   private drawMarks(marks: MarkFrame[] | undefined): void {
-    const list = this.marksShown && marks ? marks : [];
+    const list = this.marksShown && marks ? marks : NO_MARKS;
     for (let i = 0; i < list.length; i++) {
       const m = list[i]!;
       let s = this.markPool[i];
@@ -448,7 +455,7 @@ export class KidRigView {
       const parent = m.behind ? this.marksBehind : this.marksAbove;
       if (s.parent !== parent) parent.addChild(s);
       s.texture = this.tex(m.asset);
-      const from: Vec2 = (m.anchor ? this.anchors[m.anchor] : undefined) ?? [0, 0];
+      const from: Vec2 = (m.anchor ? this.anchors[m.anchor] : undefined) ?? ZERO;
       s.position.set(from[0] + m.at[0], from[1] + m.at[1]);
       s.rotation = (m.rotationDeg ?? 0) * DEG;
       s.scale.set(m.scale ?? 1);
@@ -463,7 +470,8 @@ export class KidRigView {
     this.showEffects(this.effects.advance(dt));
   }
 
-  private showEffects(frames: EffectFrame[]): void {
+  private showEffects(frames: readonly EffectFrame[]): void {
+    if (frames.length === 0 && this.fxSprites.size === 0) return;
     const live = new Set<string>();
     for (const f of frames) {
       live.add(f.effect);
@@ -510,11 +518,11 @@ export function frameAt(clip: Clip, time: number, reverse: boolean): ClipFrame {
 }
 
 function setAttachment(c: Container, a: Attachment | undefined, offset: Vec2 | undefined): void {
-  const p = a?.position ?? [0, 0];
-  const o = offset ?? [0, 0];
+  const p = a?.position ?? ZERO;
+  const o = offset ?? ZERO;
   c.position.set(p[0] + o[0], p[1] + o[1]);
   c.rotation = (a?.rotationDeg ?? 0) * DEG; // clockwise degrees in data, radians here
-  const s = a?.scale ?? [1, 1];
+  const s = a?.scale ?? ONE;
   c.scale.set(s[0], s[1]);
 }
 
@@ -524,11 +532,11 @@ function setAttachment(c: Container, a: Attachment | undefined, offset: Vec2 | u
  * pivot, scaled by the part's fit for this body.
  */
 function setDelta(c: Container, t: ComponentTransform | undefined, sourcePivot: Vec2, fit: Vec2): void {
-  const o = t?.offsetPx ?? [0, 0];
-  const about: Vec2 = t?.pivotPx ? [(t.pivotPx[0] - sourcePivot[0]) * fit[0], (t.pivotPx[1] - sourcePivot[1]) * fit[1]] : [0, 0];
+  const o = t?.offsetPx ?? ZERO;
+  const about: Vec2 = t?.pivotPx ? [(t.pivotPx[0] - sourcePivot[0]) * fit[0], (t.pivotPx[1] - sourcePivot[1]) * fit[1]] : ZERO;
   c.pivot.set(about[0], about[1]);
   c.position.set(o[0] + about[0], o[1] + about[1]);
   c.rotation = (t?.rotationDeg ?? 0) * DEG;
-  const s = t?.scale ?? [1, 1];
+  const s = t?.scale ?? ONE;
   c.scale.set(s[0], s[1]);
 }
