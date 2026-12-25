@@ -12,8 +12,9 @@ You are given: a worktree of your own, checked out at the branch or commit to re
 1. Read `docs/ART.md` ("The rules a drawing must meet", "Limits that shape a costume", "Review") and the rows for these kids in `docs/ART_AUDIT.md`.
 2. Run `npm run art:kids`. Build, then capture every kid with `review.spec` and its habit with `motion.spec` (`docs/ART.md`, "Tools"). Check the number of captures made, not only the exit code.
 3. Open every sheet as an image: large and at game size, in colour and grey, all four bodies, every pose and frame. Before reading a kid's name in the sheet, ask what it looks like.
-4. Judge each kid against D-045, D-097, D-098 and D-109. After round 1, also say whether each earlier finding is fixed.
-5. Write the full review to `findings.md` in the review folder: a verdict per kid (accept or fix), and for each fix the drawing, the pose or frame, what is wrong, and what would be right.
+4. **The template rule first (D-113).** Open `art/review/plain-kid.png` beside every ordinary kid. In every pose: is it the same potato body, with the same stubby arms, the same stubby legs and the same face, all plainly there? Does it wear or hold the thing, or has it become the thing? A kid that is enclosed by its costume, or whose arms, legs or outline are gone, is a **fix**, however well it reads. Only specials and rares are exempt. In sketches, the body and the face must be the game's own.
+5. Judge each kid against D-045, D-097, D-098 and D-109. After round 1, also say whether each earlier finding is fixed.
+6. Write the full review to `findings.md` in the review folder: a verdict per kid (accept or fix), and for each fix the drawing, the pose or frame, what is wrong, and what would be right.
 
 Change nothing in the project: write only inside the review folder. Do not commit, push or run Codex.
 

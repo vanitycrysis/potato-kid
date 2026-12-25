@@ -8,6 +8,7 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 
 | Rule | What it means | Decision |
 |---|---|---|
+| **The template rule** | Every ordinary kid is the plain kid below with something added: same potato body, same stubby arms, same stubby legs, same face. It wears or holds the thing; it never becomes the thing, and nothing encloses the body or stands in for it. Only specials and rares are exempt | D-113 |
 | The face is fixed | Two dot eyes and the small smirk, with blink and asleep states. Nothing else on a kid may read as a facial feature: no brows, nose, cheeks, teeth, ears. A stroke near the eyes reads as a brow, and two arcs with a curl between them read as a face, so check marks and effects for this too | D-045 |
 | The face is clear | Nothing in front covers or crowds the eyes or smirk, on any of the four faces, in any pose | D-045 |
 | No stem | No stroke on top of the head | D-097 |
@@ -17,6 +18,10 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 | It reads small | A kid is judged at about 55 CSS px, in colour and in grey. One large shape reads; small props do not | D-044 |
 
 `npm run art:kids` checks the measurable ones. The review checks the rest.
+
+The plain kid, as the game draws it: four bodies across, four faces down. Cover an ordinary kid's costume, and one of these must be left.
+
+![The plain kid on its four bodies with its four faces](../art/review/plain-kid.png)
 
 ## Style
 
@@ -50,6 +55,7 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
 | `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined. `-- --all` also reports the drawing rules for the older costumes |
+| `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
 | `PK_REVIEW=<ids> npx playwright test -c playwright.preview.config.ts review.spec` | Captures those kids through the engine, every body with every face, colour and grey, into `.review/` |
@@ -105,10 +111,10 @@ Four costumes are one drawing with their stand, so the part that should spin can
 ## Review
 
 1. **Codex** checks its own drawings large and at game size, on all four bodies and in every pose, and every animation frame by frame. `npm run art:kids` must pass.
-2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, and kids that do not read as their name (D-098, D-109). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
+2. **Claude** reviews the art critically, through a fresh `art-reviewer` subagent each round (`docs/WORKFLOW.md`, "Long runs"): it opens the rendered sheets and checks for loose props, stray lines, objects whose construction makes no sense, kids that do not read as their name (D-098, D-109), and ordinary kids that are no longer the plain kid with something added (D-113). Codex fixes and Claude reviews again until it is clean. The reviews go on the pull request.
 3. **The owner** sees it after that.
 
-A prompt that worked is in the history of PR #127: name the decisions to judge against, list the files, say what changed since the last round, and ask for a verdict per kid.
+A prompt that worked is in the history of PR #127: name the decisions to judge against, quote the template rule (D-113) word for word, list the files, say what changed since the last round, and ask for a verdict per kid.
 
 ## Known gaps
 
