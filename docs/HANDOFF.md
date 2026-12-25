@@ -42,12 +42,13 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
-## Where it stands (2026-12-24, evening)
+## Where it stands (2026-12-25, evening)
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
-2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
+1. **MOCKUPS-1** (D-124): Codex draws mockups for the garden map, then for the UI. Each part gets a fresh review, goes to the owner's folder and is told to the owner as it is ready. Pick no direction and build nothing. If Codex hits its usage limit, resume at the reset (`task --resume-last`) in `../potato-kid-sketches`.
+2. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
+3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
 
