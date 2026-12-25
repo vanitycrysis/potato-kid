@@ -1,7 +1,7 @@
 {
   "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
   "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail"],
-  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key"],
+  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town"],
   "released": { "builder": ["kid_builder_front_brick"] },
   "joined": {
     "mushroom": [["kid_mushroom_front_stem", "kid_mushroom_front_cap"]],

@@ -474,3 +474,7 @@ ChatGPT/Codex adjusted the two existing sleep marks to fade in behind the kid ab
 ## ART-AUDIT batch 8 (2026-12-24)
 
 ChatGPT/Codex drew original wild bodies and authored habits for Fossil, Music Box, Paper Fan, Puppet Theatre, Rainbow, Rubber Duck, Toy Train and Wind-up Key from the eight sketches Claude selected. All use the game's shared faces and existing effect marks. The descriptions for Fossil, Music Box, Puppet Theatre, Rubber Duck and Toy Train now match the drawings. The project scripts baked the clips and exported the sprites and sidecars. No external artwork was used.
+
+## ART-AUDIT batch 10 (2026-12-24)
+
+ChatGPT/Codex corrected six original wild SVGs. Storybook has one turned page corner, Cushion has fabric points and a side seam, and Spool has a loose thread curling from its windings. Pocket Watch has a closed bow on the crown, Ring Planet's ring passes in front of the globe, and Paper Town has connected roof folds and two windows. The shared faces, face placements and habits are unchanged. The project scripts exported the sprites and sidecars. No external artwork was used.
