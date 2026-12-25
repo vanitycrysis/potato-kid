@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Rescue Station Kid - case</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(9 199 166)">
+      <rect x="169" y="166" width="64" height="30" rx="6" fill="#bd655b" stroke-width="6.5"/>
+      <path d="M197 169 H205 V177 H213 V185 H205 V193 H197 V185 H189 V177 H197 Z" fill="#fff" stroke="none"/>
+    </g>
+  </g>
+</svg>

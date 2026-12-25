@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Sky Fair Kid - sky liner</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 4. Claude review pending.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path fill-rule="evenodd" fill="#fff1d5" stroke="none" d="M38 115 a90 90 0 1 0 180 0 a90 90 0 1 0 -180 0 M59 113 H72 V104 H78 V98 H115 V104 H176 V108 H184 V113 H197 V158 H184 V167 H153 V180 H103 V167 H72 V158 H59 Z"/>
-    <path fill="#d3e4e8" d="M42 102 Q53 76 86 66 Q111 55 128 62 C146 66 186 68 214 105 Q202 25 128 25 Q54 25 42 102Z" stroke="none"/>
-    <path d="M42 102 Q53 76 86 66 Q111 55 128 62 C146 66 186 68 214 105"/>
-  </g>
-</svg>

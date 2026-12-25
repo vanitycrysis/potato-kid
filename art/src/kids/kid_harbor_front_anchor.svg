@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>Harbor Kid - swinging anchor</title>
-  <desc>Original Potato Kid vector by ChatGPT, ART-AUDIT 2. Claude review pending.</desc>
-  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#d3e4e8" stroke-width="5" d="M204 160 L204 166 L193 166 Q185 170 193 175 L204 175 L204 199 Q192 197 187 184 Q181 178 179 185 Q181 204 209 211 Q235 205 236 185 Q233 178 228 184 Q224 196 214 199 L214 175 L225 175 Q232 171 225 166 L214 166 L214 160 C226 153 219 140 209 140 C197 140 192 154 204 160 Z"/>
-    <circle fill="#1a1a1a" stroke="none" cx="209" cy="151" r="4"/>
+  <title>Harbor Kid - anchor</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="215" cy="51" r="18" fill="#809ba9" stroke-width="6"/>
+    <circle cx="215" cy="51" r="7" fill="#ece6f1" stroke-width="4"/>
+    <path d="M209 66 L221 66 L217 173 Q225 167 225 151 L218 151 L230 132 L235 156 L231 154 Q231 180 209 192 Q181 189 166 175 L156 181 L157 161 L179 165 L173 170 Q188 177 206 175 Z" fill="#809ba9" stroke-width="6"/>
+    <path d="M194 77 L232 80 L231 92 L193 89 Z" fill="#d8b576" stroke-width="6"/>
   </g>
 </svg>
