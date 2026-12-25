@@ -40,7 +40,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## Economy
 
 - **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, names and Compendium respawns.
-- **Potatokens** start at 3. One for each new recipe, and 2 to 12 at Dex milestones (5, 10, 16, 25, 36, 44, 52 and 64 kids). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
+- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87 and all 99 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
 - **Buildings** (Materials, no timers):
 
 | Building | Does | Levels | Price |

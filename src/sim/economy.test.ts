@@ -255,6 +255,24 @@ describe('Potatoken rewards', () => {
     g.step([]);
     expect(g.state.potatokens).toBe(paid);
   });
+
+  it('reach the whole roster: the last Dex milestone is every kid', () => {
+    expect(e.dexMilestones.at(-1)!.kids).toBe(content.kids.length);
+  });
+
+  it('pay a save the milestones added since it passed them, once, even with a full Dex', () => {
+    const saved = structuredClone(game().state);
+    saved.discoveredKids = content.kids.map((k) => k.id);
+    saved.milestonesPaid = e.dexMilestones.length - 2;
+    saved.potatokens = 0;
+    const g = new Game(content, { bounds, spawnAt: garden }, 1, saved);
+    const owed = e.dexMilestones.slice(-2).map((m) => ({ type: 'earned', potatokens: m.potatokens, reason: 'milestone' }));
+    expect(g.step([]).filter((x) => x.type === 'earned')).toEqual(owed);
+    const paid = g.state.potatokens;
+    expect(paid).toBe(e.dexMilestones.at(-1)!.potatokens + e.dexMilestones.at(-2)!.potatokens);
+    expect(g.step([]).some((x) => x.type === 'earned')).toBe(false);
+    expect(g.state.potatokens).toBe(paid);
+  });
 });
 
 describe('balance validation', () => {
