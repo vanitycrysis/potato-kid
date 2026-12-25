@@ -41,7 +41,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **Snowman and Sundae**, on `chatgpt/redraw-13` (worktree `../potato-kid-sketches`, prompt `.review/kit/sketches-13-prompt.md`): the last two ordinary kids that break the template rule. The sheet of all kids showed them. Then no kid art is left on the list; all 99 are on the permanent check (`art/kid_checks.json`).
+1. **Snowman, Sundae and Festival**, on `chatgpt/redraw-13` (worktree `../potato-kid-sketches`, prompts `.review/kit/*13*`): the last three ordinary kids that break the template rule; a reviewer held all 68 against it. Snowman and Sundae are built and accepted; Festival is sketched, then built. Then no kid art is left on the list; all 99 are on the permanent check (`art/kid_checks.json`).
 2. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
 ## What to do next
