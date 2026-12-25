@@ -487,4 +487,4 @@ ChatGPT/Codex drew Builder and Steam from the two additional batch 9 sketches se
 
 ## TEMPLATE-REDRAW batch 12 (2026-12-24)
 
-ChatGPT/Codex drew the costumes for Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market from the original sketches selected by Claude. All nine use the existing potato bodies and faces. ChatGPT/Codex authored the nine habits, including the upright Ferris wheel cars, paddle wheel and turning mill sails. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+ChatGPT/Codex drew the costumes for Botanical Garden, Harbor, Ice Sculptor, Rescue Station, Sculpture Park, Sky Fair, Steamboat, Windmill and Winter Market from the original sketches selected by Claude. All nine use the existing potato bodies and faces. Sky Fair carries the Ferris wheel from sketch 31 by its wooden stand. Its four gondolas stay upright as the rim turns. ChatGPT/Codex authored all nine habits, including the paddle wheel and turning mill sails. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.

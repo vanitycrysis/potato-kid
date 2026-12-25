@@ -1,8 +1,9 @@
 {
-  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
+  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose. mounted: hand props that ride on another part of the same prop (a wheel on its stand) and need not touch the arm; joined pairs must lead to a part that does.",
   "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail", "sprout", "forge", "crystal", "blizzard", "cocoa", "builder", "steam"],
   "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo"],
   "released": {},
+  "mounted": { "sky_fair": ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north", "kid_sky_fair_front_car_east", "kid_sky_fair_front_car_south", "kid_sky_fair_front_car_west"] },
   "joined": {
     "ice_sculptor": [["kid_ice_sculptor_front_ice", "kid_ice_sculptor_front_chisel"]],
     "mushroom": [["kid_mushroom_front_stem", "kid_mushroom_front_cap"]],
@@ -22,7 +23,7 @@
     "mosaic": [["kid_mosaic_front_tiles", "kid_mosaic_front_sun"]],
     "aurora": [["kid_aurora_back_sky", "kid_aurora_back_west"], ["kid_aurora_back_sky", "kid_aurora_back_centre"], ["kid_aurora_back_sky", "kid_aurora_back_east"], ["kid_aurora_back_sky", "kid_aurora_back_ribbon"]],
     "sculpture_park": [["kid_sculpture_park_front_dove", "kid_sculpture_park_front_plinth"], ["kid_sculpture_park_front_turn", "kid_sculpture_park_front_plinth"], ["kid_sculpture_park_front_front", "kid_sculpture_park_front_plinth"]],
-    "sky_fair": [["kid_sky_fair_front_wheel", "kid_sky_fair_front_stand"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_top"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_right"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_bottom"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_left"]],
+    "sky_fair": [["kid_sky_fair_front_rim", "kid_sky_fair_front_trestle"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_east"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_south"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_west"]],
     "pinwheel": [["kid_pinwheel_front_stick", "kid_pinwheel_front_blades"]],
     "water": [["kid_water_back_lining", "kid_water_front_pool"]],
     "hero": [["kid_hero_back_cape", "kid_hero_front_clasp"]],

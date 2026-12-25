@@ -128,16 +128,16 @@ export const tier5 = {
   }),
 
   /** Coast up to the lookout, linger for the view, then roll into the station.
-   * The level cars tuck 3 px closer to the rim at the bottom to clear the crooked face. */
-  sky_fair: bake(3, (t, i) => {
-    const turn = keys([[0, 0], [5, 22.5, 'in'], [10, 67.5, 'linear'], [15, 90, 'out'],
-      [20, 90], [25, 112.5, 'in'], [30, 157.5, 'linear'], [35, 180, 'out']])(i);
-    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 47], rot: turn } };
-    ['top', 'right', 'bottom', 'left'].forEach((name, n) => {
+   * The cars travel in opposed pairs and stay upright as the rim turns. */
+  sky_fair: bake(2.5, (t, i) => {
+    const turn = keys([[0, 0], [4, 22.5, 'in'], [8, 67.5, 'linear'], [12, 90, 'out'],
+      [17, 90], [21, 112.5, 'in'], [25, 157.5, 'linear'], [29, 180, 'out']])(i);
+    const parts = { [part('sky_fair', 'front_rim')]: { about: [181, 61.5], rot: turn } };
+    ['north', 'east', 'south', 'west'].forEach((name, n) => {
       const a = (n - 1) * Math.PI / 2;
       const b = a + turn * Math.PI / 180;
-      parts[part('sky_fair', 'front_' + name)] = {
-        x: 31 * (Math.cos(b) - Math.cos(a)), y: 29.5 * (Math.sin(b) - Math.sin(a)),
+      parts[part('sky_fair', 'front_car_' + name)] = {
+        x: 38 * (Math.cos(b) - Math.cos(a)), y: 26 * (Math.sin(b) - Math.sin(a)),
       };
     });
     return { parts };

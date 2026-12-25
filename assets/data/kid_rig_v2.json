@@ -7110,13 +7110,13 @@
       "status": "final",
       "components": [
         {
-          "asset": "kid_sky_fair_front_stand",
+          "asset": "kid_sky_fair_front_trestle",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -7138,13 +7138,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_wheel",
+          "asset": "kid_sky_fair_front_rim",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -7166,13 +7166,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_top",
+          "asset": "kid_sky_fair_front_car_north",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -7194,13 +7194,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_right",
+          "asset": "kid_sky_fair_front_car_east",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -7222,13 +7222,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_bottom",
+          "asset": "kid_sky_fair_front_car_south",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [
@@ -7250,13 +7250,13 @@
           }
         },
         {
-          "asset": "kid_sky_fair_front_left",
+          "asset": "kid_sky_fair_front_car_west",
           "status": "final",
           "layer": "front",
-          "attachTo": "head_top",
+          "attachTo": "hand_right",
           "sourcePivot": [
-            128,
-            44
+            199,
+            172
           ],
           "fitByBody": {
             "round": [

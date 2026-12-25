@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Sky Fair Kid - car north</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(181 35.5)">
+      <path d="M-10 0 C-9 -10 9 -10 10 0" fill="#ece6f1" stroke-width="4"/>
+      <path d="M-13 -1 H13 L10 6 Q7 9 0 9 Q-7 9 -10 6 Z" fill="#809ba9" stroke-width="4.5"/>
+    </g>
+  </g>
+</svg>
