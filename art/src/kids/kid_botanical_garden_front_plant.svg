@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Botanical Garden Kid - plant</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M206 148 Q210 112 181 70 L192 63 Q216 103 213 148 Z" fill="#a5b58a" stroke-width="5"/>
+    <path d="M196 81 Q180 96 147 82 L169 67 L140 71 Q125 46 139 29 Q167 22 190 32 L184 50 L201 39 Q219 48 211 76 L191 59 Z" fill="#a5b58a" stroke-width="6.5"/>
+    <path d="M152 41 Q178 51 199 81" fill="none" stroke-width="5"/>
+    <g transform="rotate(4 226 128)"><path d="M222 147 L222 126 L229 126 L229 147 Z" fill="#d8b576" stroke-width="4"/><path d="M218 107 L233 107 L233 130 L218 130 Z" fill="#ece6f1" stroke-width="5"/><path d="M223 117 H228" fill="none" stroke-width="4"/></g>
+    <path d="M205 152 L208 183 L229 183 L233 152 Z" fill="#d19871" stroke-width="6"/>
+    <path d="M204 143 L234 143 L234 158 L204 158 Z" fill="#bd655b" stroke-width="6"/>
+  </g>
+</svg>

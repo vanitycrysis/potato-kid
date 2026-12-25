@@ -51,19 +51,15 @@ export const tier5 = {
     return pose;
   }),
 
-  /** Stretch up and bloom along the arch, from the crown to the right post. */
-  botanical_garden: bake(3, (t, i) => {
-    const arch = part('botanical_garden', 'back_trellis');
-    const rise = keys([[0, 0], [4, -0.55], [11, 1, 'out'], [24, 1], [34, 0]])(i);
-    const pose = {
-      sy: 1 + 0.025 * rise,
-      parts: { [arch]: { y: -4 * rise } },
+  /** Turn the specimen aside to read its tag, then fan the blade open. */
+  botanical_garden: bake(2.5, (t, i) => {
+    const show = keys([[0, 0], [7, -1], [10, -1], [16, 0.26, 'out'], [21, -0.08], [29, 0]])(i);
+    return {
+      faceX: keys([[0, 0], [6, 4], [11, 4], [18, 0]])(i),
+      parts: {
+        [part('botanical_garden', 'front_plant')]: { about: [211, 154], sx: 1 + 0.22 * show, rot: -5 * show, y: 6 * show },
+      },
     };
-    pose.marks = [[7, 123, 28], [12, 181, 31], [17, 214, 68]].map(([start, x, y], n) => {
-      const s = keys([[start, 0], [start + 5, 0.9, 'back'], [24 + n, 0.9], [31 + n, 0]])(i);
-      return s > 0.2 && mark('bloom', ...onPart(pose, arch, x, y), { s, rot: n * 24 - 20 * s });
-    });
-    return pose;
   }),
 
   /** Rock the crescent to sleep. The flower nods a beat behind it. */
@@ -96,108 +92,106 @@ export const tier5 = {
     };
   }),
 
-  /** The snow slips to one end. A quick heave sends the loose flakes over the eaves. */
-  winter_market: bake(2.25, (t, i) => {
+  /** Snow slides down the awning. A quick shake scatters two flakes off the edge. */
+  winter_market: bake(2.5, (t, i) => {
     const snow = part('winter_market', 'front_snow');
     const stall = (frame) => {
-      const slip = keys([[0, 0], [8, 1], [10, 1], [13, -0.4], [18, 0]])(frame);
+      const slip = keys([[0, 0], [10, 1, 'in'], [12, 1], [15, -0.32], [19, 0.1], [24, 0]])(frame);
       return {
-        sy: 1 - 0.05 * slip, x: shake(frame / 12, 0.85, 0.65, 2, 3),
-        parts: { [snow]: { about: [128, 45], x: 11 * slip, rot: 4 * slip } },
+        sy: 1 - 0.04 * slip, x: shake(frame / 12, 1, 0.65, 2, 3),
+        parts: { [snow]: { about: [128, 41], x: 13 * slip, rot: 4 * slip } },
       };
     };
     const pose = stall(i);
-    pose.marks = [0, 3].map((delay, n) =>
-      cast('snow', onPart(stall(11 + delay), snow, 201 - 12 * n, 34), i - 11 - delay, 12, 46, 61,
-        { size: 0.76 - 0.16 * n, arc: 51, spin: 105 }));
+    pose.marks = [12, 15].map((start, n) =>
+      cast('snow', onPart(stall(start), snow, 203 - 2 * n, 36), i - start, 13, 38 + 11 * n, 68,
+        { size: 0.72 - 0.17 * n, arc: 47 + 5 * n, spin: 105 }));
     return pose;
   }),
 
-  /** A swell lifts the water against the piles. The anchor swings on its pin. */
-  harbor: bake(3, (t, i) => {
-    const swell = keys([[0, 0], [5, -0.24], [13, 1], [22, -0.16], [28, 0.18], [35, 0]])(i);
-    const swing = keys([[0, 0], [6, -4], [15, 22], [24, -4], [30, 4], [35, 0]])(i);
+  /** Heave up a wet anchor. The last drops fall from the two flukes in turn. */
+  harbor: bake(2.75, (t, i) => {
+    const anchor = part('harbor', 'front_anchor');
+    const haul = frame => {
+      const lift = keys([[0, 0], [6, -0.28], [14, 1, 'out'], [20, 0.9], [27, -0.1], [32, 0]])(frame);
+      return {
+        sy: 1 + 0.024 * lift, faceY: -2 * lift,
+        parts: { [anchor]: { y: -12 * lift, about: [208, 159], rot: -2.5 * lift } },
+      };
+    };
     return {
+      ...haul(i),
+      marks: [[13, 166, 177], [18, 230, 163]].map(([start, x, y]) =>
+        cast('drop', onPart(haul(start), anchor, x, y), i - start, 10, 0, 62,
+          { size: 0.48, grow: 0.18, arc: 13 })),
+    };
+  }),
+
+  /** Coast up to the lookout, linger for the view, then roll into the station.
+   * Lift the whole stand just enough for the low car to clear the eyes.
+   * Opposite cars match. Swap pairs on leaving the stop so the last frame is the exact resting pose. */
+  sky_fair: bake(2.5, (t, i) => {
+    const turn = keys([[0, 0], [4, 22.5, 'in'], [8, 67.5, 'linear'], [12, 90, 'out'],
+      [17, 90], [21, 112.5, 'in'], [25, 157.5, 'linear'], [29, 180, 'out']])(i);
+    const rotation = turn > 90 ? turn - 180 : turn;
+    const parts = { [part('sky_fair', 'front_rim')]: { about: [187, 57], rot: rotation } };
+    const angle = rotation * Math.PI / 180;
+    ['north', 'east', 'south', 'west'].forEach((name, n) => {
+      const a = (n - 1) * Math.PI / 2;
+      const b = a + angle;
+      parts[part('sky_fair', 'front_car_' + name)] = {
+        x: 35.1 * (Math.cos(b) - Math.cos(a)), y: 28.55 * (Math.sin(b) - Math.sin(a)),
+      };
+    });
+    const lift = keys([[0, 0], [6, 6], [23, 6], [29, 0]])(i);
+    return lift ? { parts, hands: { hand_right: [0, -lift] } } : { parts };
+  }),
+
+  /** Test the handle with two little tugs before setting out. */
+  rescue_station: bake(2.25, (t, i) => {
+    const tug = keys([[0, 0], [5, -0.28], [8, 1, 'out'], [12, -0.2], [15, 0.8, 'out'], [21, -0.09], [26, 0]])(i);
+    const lift = { about: [206, 155], rot: -8 * tug, y: -1.5 * tug };
+    return {
+      faceX: 3 * tug, faceY: 2 * tug,
       parts: {
-        [part('harbor', 'front_water')]: { about: [128, 225], sy: 1 + 0.3 * swell },
-        [part('harbor', 'front_anchor')]: { about: [209, 151], rot: swing },
+        [part('rescue_station', 'front_case')]: lift,
       },
     };
   }),
 
-  /** Four level cars on a Ferris wheel. Slow down for the last view from the top.
-   * The hanger pins follow the rim, slightly inset vertically for clearance over the platform. */
-  sky_fair: bake(3, (t, i) => {
-    const turn = keys([[0, 0], [3, 19.3, 'in'], [24, 289.3, 'linear'], [28, 315, 'out'],
-      [29, 315], [35, 360]])(i);
-    const parts = { [part('sky_fair', 'front_wheel')]: { about: [128, 115], rot: turn } };
-    ['rose', 'gold', 'blue', 'red'].forEach((colour, n) => {
-      const a = (n + 0.5) * Math.PI / 2;
-      const b = a + turn * Math.PI / 180;
-      parts[part('sky_fair', 'front_' + colour)] = {
-        x: 89 * (Math.sin(b) - Math.sin(a)), y: 85 * (Math.cos(a) - Math.cos(b)),
+  /** The kid freezes. The stone dove turns to greet a visitor, then turns back.
+   * Park the two unused views behind the top block of the plinth. */
+  sculpture_park: bake(2.75, (t, i) => {
+    const yaw = keys([[0, 0], [2, 0], [8, 90], [9, 90], [15, 180], [20, 180], [30, 0]])(i);
+    const angle = Math.min(yaw, 180 - yaw);
+    const side = yaw > 90 ? -1 : 1;
+    const view = angle < 33 ? 'dove' : angle < 74 ? 'turn' : 'front';
+    const parts = {};
+    for (const name of ['dove', 'turn', 'front']) {
+      const profile = name === 'dove';
+      const active = name === view;
+      const scale = (active ? 1 : 0.15) * (profile ? 1 : 2);
+      parts[part('sculpture_park', 'front_' + name)] = {
+        about: [128, 65], y: profile || !active ? 0 : -11,
+        sx: active ? side * scale * (profile ? 1 - angle / 250 : 1) : scale, sy: scale,
       };
-    });
+    }
     return { parts };
   }),
 
-  /** Sound the alarm. The mounted ring winds back and snaps through a quarter turn. */
-  rescue_station: bake(2.5, (t, i) => {
-    const ring = part('rescue_station', 'front_ring');
-    const alert = keys([[0, 0], [5, -1], [10, 1, 'out'], [17, 0.65], [26, 0]])(i);
-    const turn = keys([[0, 0], [5, -16], [12, 103], [16, 84], [20, 92], [25, 90]])(i);
-    const pose = {
-      sy: 1 + 0.026 * alert,
-      parts: { [ring]: { rot: turn } },
-    };
-    const [anchor, x, y] = onPart(pose, ring, 128, 55);
-    const k = Math.max(span(i, 9, 6), span(i, 17, 6));
-    if (k >= 0) {
-      pose.marks = [-1, 1].map(side =>
-        mark('tick', anchor, x + side * (59 + 26 * k), y - 23 - 6 * k,
-          { s: 0.74 + 0.2 * k, rot: -side * 21, a: 1 - k * k }));
-    }
-    return pose;
-  }),
-
-  /** The statue holds still. Its dove turns to look the other way, then back.
-   * Three drawings share the point just inside the post. At rest the two
-   * foreshortened views sit under the post at one eighth their display size. */
-  sculpture_park: bake(2.75, (t, i) => {
-    const yaw = keys([[0, 0], [2, 0], [7, 90], [8, 90], [13, 180], [18, 180], [30, 0]])(i);
-    const side = yaw > 90 ? -1 : 1;
-    const angle = Math.min(yaw, 180 - yaw);
-    const profile = angle < 32;
-    const quarter = !profile && angle < 76;
-    const end = !profile && !quarter;
-    const width = Math.cos(angle * Math.PI / 180);
-    return {
-      parts: {
-        [part('sculpture_park', 'front_bird')]: {
-          about: [128, 66], sx: profile ? side * width : 0.125, sy: profile ? 1 : 0.125,
-        },
-        [part('sculpture_park', 'front_quarter')]: {
-          about: [128, 146], sx: quarter ? side * (6.4 + 2.4 * width) : 1, sy: quarter ? 8 : 1,
-        },
-        [part('sculpture_park', 'front_breast')]: {
-          about: [128, 146], sx: end ? 8 : 1, sy: end ? 8 : 1,
-        },
-      },
-    };
-  }),
-
-  /** The rotor is seen from below. Project both spars onto the same ellipse,
-   * a quarter turn apart, so they share one axle and clear the face. */
+  /** A breeze gathers, holds and dies away. Project the spar tips on an ellipse
+   * so that the blades sweep past the door without dipping into the face. */
   windmill: bake(3, (t, i) => {
-    const turn = keys([[0, 0], [2, -4], [7, 28.5, 'in'], [30, 327.5, 'linear'], [35, 360, 'out']])(i);
+    const turn = keys([[0, 0], [9, 30, 'in'], [27, 152, 'linear'], [35, 180, 'out']])(i);
     const pair = (sign) => {
       const rad = Math.PI / 180;
-      const tilt = 22 * rad; // Angle of the two drawn spars at rest.
+      const tilt = 29 * rad;
       const angle = (turn + sign * 45) * rad;
       const x = Math.SQRT2 * Math.cos(tilt) * Math.cos(angle);
       const y = Math.SQRT2 * Math.sin(tilt) * Math.sin(angle);
       const s = Math.hypot(x, y);
-      return { about: [128, 56], rot: Math.atan2(y, x) / rad - sign * tilt / rad, sx: s, sy: s };
+      const bearing = Math.atan2(y, x) + (angle > Math.PI ? 2 * Math.PI : 0);
+      return { about: [127, 50], rot: (bearing - sign * tilt) / rad, sx: s, sy: s };
     };
     return {
       parts: {

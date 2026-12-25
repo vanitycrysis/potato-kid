@@ -2,6 +2,8 @@
 // sources the way the engine composes them (docs/ART.md):
 //   bounds  nothing outside the body's lifetime box (D-043)
 //   grip    a prop in the right hand overlaps the right arm (D-098)
+//           A part listed as `mounted` rides on another instead (a wheel on its stand): it need
+//           not touch the arm, but `joined` pairs must lead from it to a part the hand holds.
 //   join    parts of one object listed as `joined` in art/kid_checks.json overlap (D-098)
 //   under   for a pair listed as `under`, the first part's tip is covered by the second
 //           (an umbrella's shaft must not poke through its canopy, or stand beside it)
@@ -44,6 +46,16 @@ const arg = (name) => {
   return i < 0 ? undefined : process.argv[i + 1];
 };
 const all = process.argv.includes('--all');
+// A mounted part is excused from the grip rules only while joined pairs, which are checked in
+// every pose and frame, tie it to a part of the same prop that is not.
+for (const [t, parts] of Object.entries(checks.mounted ?? {})) {
+  const inHand = new Set((rig.costumes[t]?.components ?? []).filter((c) => c.attachTo === 'hand_right').map((c) => c.asset));
+  for (const p of parts) {
+    const seen = new Set([p]);
+    for (const at of seen) for (const pair of checks.joined?.[t] ?? []) if (pair.includes(at)) for (const q of pair) if (inHand.has(q)) seen.add(q);
+    if (!inHand.has(p) || ![...seen].some((q) => !parts.includes(q))) throw new Error(`art/kid_checks.json: ${t}'s mounted ${p} is not joined to a part the hand holds`);
+  }
+}
 const wild = JSON.parse(readFileSync(join(ROOT, 'art/data/kid_wild_v1.json'), 'utf8'));
 const named = arg('--types')?.split(',');
 const types = (named ?? (all ? Object.keys(rig.costumes) : checks.checked)).filter((t) => !wild.types[t]);
@@ -188,7 +200,7 @@ const report = await page.evaluate(
               if (c.layer === 'front') front[y * S + x] = 1;
             }
             if (over > 0) out.push({ rule: 'bounds', where, part: c.asset, by: over / K });
-            if (c.attachTo === 'hand_right') {
+            if (c.attachTo === 'hand_right' && !rules.mounted[type]?.includes(c.asset)) {
               const area = shared(m, arm);
               if (area >= rules.gripArea) continue;
               // How far apart they are, in source px: 0 means they touch, but too little to hold.
@@ -370,7 +382,7 @@ const report = await page.evaluate(
           const pose = f.bodyFrame ?? 'stand';
           const arm = armMask(bodyId, pose);
           for (const c of costume.components) {
-            if (c.attachTo !== 'hand_right' || !moves(c) || rules.released[type]?.includes(c.asset)) continue;
+            if (c.attachTo !== 'hand_right' || !moves(c) || rules.released[type]?.includes(c.asset) || rules.mounted[type]?.includes(c.asset)) continue;
             const rest = (still[`${c.asset}/${pose}`] ??= shared(at(c, f, false), arm));
             const area = shared(at(c, f, true), arm);
             // Half a px² for the edge pixels a small turn moves.
@@ -549,6 +561,7 @@ const report = await page.evaluate(
       joined: checks.joined ?? {},
       under: checks.under ?? {},
       released: checks.released ?? {},
+      mounted: checks.mounted ?? {},
     },
   },
 );

@@ -1,7 +1,7 @@
 {
-  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Costumes drawn before D-098 are checked with --all and only reported. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose.",
-  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail", "sprout", "forge", "crystal", "blizzard", "cocoa", "builder", "steam"],
-  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo"],
+  "note": "Kids whose art must pass every rule of scripts/check-kids.mjs in every pose. Every kid is listed since 2026-12-24; a new one is added with its art. joined: pairs of parts of one object that must overlap. under: pairs where the tip of the first part must lie under the second. checkedWild: wild kids (their own body). released: hand props a habit lets go of on purpose. mounted: hand props that ride on another part of the same prop (a wheel on its stand) and need not touch the arm; joined pairs must lead to a part that does.",
+  "checked": ["bee", "sleepy", "umbrella", "wizard", "pretzel", "bouquet", "botanical_garden", "festival", "rescue_station", "moon_garden", "windmill", "soup", "kiln", "patisserie", "harbor", "observatory", "kite", "water", "firefighter", "gardener", "blacksmith", "chef", "potter", "captain", "hero", "pinwheel", "sky_fair", "sculpture_park", "whistle", "aurora", "mosaic", "winter_market", "bonsai", "ice_sculptor", "steamboat", "snowglobe", "terrarium", "lantern", "picnic", "greenhouse", "balloon", "weather_vane", "lifeguard", "teapot", "cookie", "baker", "lighthouse", "glassblower", "stone", "tea", "wind", "mushroom", "sail", "sprout", "forge", "crystal", "blizzard", "cocoa", "builder", "steam", "plain", "fire", "snow", "snowman", "sundae", "raincloud", "flower", "cactus"],
+  "checkedWild": ["star", "marble_run", "magic_slate", "seashell", "origami", "treasure_chest", "blimp", "fossil", "music_box", "paper_fan", "puppet_theatre", "rainbow", "rubber_duck", "toy_train", "wind_up_key", "storybook", "cushion", "spool", "pocket_watch", "ring_planet", "paper_town", "yo_yo", "jelly", "flying_saucer", "gift", "puzzle", "handbell", "accordion", "acorn", "postcard", "toy_castle"],
   "released": {},
   "joined": {
     "terrarium": [["kid_terrarium_front_plant", "kid_terrarium_front_jar"]],
@@ -13,36 +13,35 @@
     "lighthouse": [["kid_lighthouse_front_beam", "kid_lighthouse_front_beacon"]],
     "weather_vane": [["kid_weather_vane_front_mount", "kid_weather_vane_front_arrow"]],
     "balloon": [["kid_balloon_front_ribbon", "kid_balloon_front_balloon"]],
-    "steamboat": [["kid_steamboat_front_hull", "kid_steamboat_front_wheel"], ["kid_steamboat_front_hull", "kid_steamboat_front_funnel"]],
+    "steamboat": [["kid_steamboat_front_hull", "kid_steamboat_front_steam"], ["kid_steamboat_front_hull", "kid_steamboat_front_paddle"]],
     "bonsai": [["kid_bonsai_front_tree", "kid_bonsai_front_tray"]],
-    "winter_market": [["kid_winter_market_back_posts", "kid_winter_market_front_counter"], ["kid_winter_market_back_posts", "kid_winter_market_front_awning"], ["kid_winter_market_front_awning", "kid_winter_market_front_snow"]],
+    "winter_market": [["kid_winter_market_front_awning", "kid_winter_market_front_snow"]],
     "mosaic": [["kid_mosaic_front_tiles", "kid_mosaic_front_sun"]],
     "aurora": [["kid_aurora_back_sky", "kid_aurora_back_west"], ["kid_aurora_back_sky", "kid_aurora_back_centre"], ["kid_aurora_back_sky", "kid_aurora_back_east"], ["kid_aurora_back_sky", "kid_aurora_back_ribbon"]],
-    "sculpture_park": [["kid_sculpture_park_front_bird", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_quarter", "kid_sculpture_park_front_post"], ["kid_sculpture_park_front_breast", "kid_sculpture_park_front_post"]],
-    "sky_fair": [["kid_sky_fair_front_wheel", "kid_sky_fair_front_frame"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_rose"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_gold"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_blue"], ["kid_sky_fair_front_wheel", "kid_sky_fair_front_red"]],
+    "sculpture_park": [["kid_sculpture_park_front_dove", "kid_sculpture_park_front_plinth"], ["kid_sculpture_park_front_turn", "kid_sculpture_park_front_plinth"], ["kid_sculpture_park_front_front", "kid_sculpture_park_front_plinth"]],
+    "sky_fair": [["kid_sky_fair_front_rim", "kid_sky_fair_front_trestle"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_east"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_south"], ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_west"]],
     "pinwheel": [["kid_pinwheel_front_stick", "kid_pinwheel_front_blades"]],
     "hero": [["kid_hero_back_cape", "kid_hero_front_clasp"]],
     "firefighter": [["kid_firefighter_back_hose", "kid_firefighter_front_nozzle"]],
-    "harbor": [["kid_harbor_front_dock", "kid_harbor_front_anchor"], ["kid_harbor_front_dock", "kid_harbor_front_water"]],
     "kite": [["kid_kite_front_kite", "kid_kite_front_line"], ["kid_kite_front_line", "kid_kite_front_spool"]],
     "observatory": [["kid_observatory_front_dome", "kid_observatory_front_telescope"]],
     "patisserie": [["kid_patisserie_front_cake", "kid_patisserie_front_cream"], ["kid_patisserie_front_cake", "kid_patisserie_front_berry"]],
     "kiln": [["kid_kiln_front_arch", "kid_kiln_front_fire"], ["kid_kiln_front_arch", "kid_kiln_front_pot"]],
     "soup": [["kid_soup_front_stockpot", "kid_soup_front_stirrer"]],
-    "windmill": [["kid_windmill_front_tower", "kid_windmill_front_hub"], ["kid_windmill_front_hub", "kid_windmill_front_sails"], ["kid_windmill_front_hub", "kid_windmill_front_crossbar"]],
+    "windmill": [["kid_windmill_front_hub", "kid_windmill_front_cap"], ["kid_windmill_front_hub", "kid_windmill_front_sails"], ["kid_windmill_front_hub", "kid_windmill_front_crossbar"]],
     "moon_garden": [["kid_moon_garden_front_crescent", "kid_moon_garden_front_flower"]],
-    "rescue_station": [["kid_rescue_station_back_posts", "kid_rescue_station_front_roof"], ["kid_rescue_station_back_posts", "kid_rescue_station_back_base"], ["kid_rescue_station_front_roof", "kid_rescue_station_front_ring"]],
     "festival": [["kid_festival_back_pennants", "kid_festival_front_drum"]],
-    "botanical_garden": [["kid_botanical_garden_back_trellis", "kid_botanical_garden_front_planter"]],
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]],
     "steam": [["kid_steam_front_billow", "kid_steam_front_pail"]],
     "builder": [["kid_builder_front_upper", "kid_builder_front_lower"]],
     "cocoa": [["kid_cocoa_front_handle", "kid_cocoa_front_mug"], ["kid_cocoa_front_mug", "kid_cocoa_front_left"], ["kid_cocoa_front_mug", "kid_cocoa_front_right"]],
     "blizzard": [["kid_blizzard_back_tail", "kid_blizzard_front_scarf"]],
     "crystal": [["kid_crystal_front_cord_left", "kid_crystal_front_gem"], ["kid_crystal_front_cord_right", "kid_crystal_front_gem"]],
-    "sprout": [["kid_sprout_front_leaf_left", "kid_sprout_front_leaf_right"]]
+    "sprout": [["kid_sprout_front_leaf_left", "kid_sprout_front_leaf_right"]],
+    "ice_sculptor": [["kid_ice_sculptor_front_ice", "kid_ice_sculptor_front_chisel"]]
   },
   "under": {
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
-  }
+  },
+  "mounted": { "sky_fair": ["kid_sky_fair_front_rim", "kid_sky_fair_front_car_north", "kid_sky_fair_front_car_east", "kid_sky_fair_front_car_south", "kid_sky_fair_front_car_west"] }
 }

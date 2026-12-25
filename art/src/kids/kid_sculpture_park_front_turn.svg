@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Sculpture Park Kid - turn</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M103 52 L84 47 L88 35 L111 40 Q123 31 135 36 C144 16 160 21 161 32 L174 37 L158 41 Q151 60 130 60 Q112 60 103 52 Z" fill="#d3e4e8" stroke-width="6"/>
+    <path d="M116 50 Q94 43 84 17 Q116 16 132 41" fill="#d3e4e8" stroke-width="5.5"/>
+  </g>
+</svg>

@@ -55,7 +55,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Cover 
 |---|---|
 | `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
 | `npm run art:check` | The contract only, writing nothing |
-| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. `-- --all` also reports the drawing rules for the older costumes |
+| `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. Every kid is listed; a new one is added with its art |
 | `npm run art:sketches -- <folder>` | A sheet of costume sketches (D-113). The folder holds only the costume pieces and `ideas.json`; the script puts them on the game's own body and face, beside the plain kid. `grey.png` has numbers only, for the blind reading; `colour.png` has the names. A wild kid's sketch is its whole body; the script adds the game's face and shows today's kid beside it. It refuses a body for an ordinary kid |
 | `npm run motion:build` | Bakes `art/motion/*.mjs` into `art/data/kid_motion_v1.json`. Run `art:export` after it |
 | `npm run motion:check` | Fails if the baked file is out of date |
@@ -121,5 +121,5 @@ A prompt that worked is in the history of PR #127: name the decisions to judge a
 
 ## Known gaps
 
-- `docs/ART_AUDIT.md`: 54 kids to redraw and 24 to correct, in batches. It covers the older costumes `npm run art:kids -- --all` still reports (54 problems) and the weak tier 4 and 5 costumes (D-101).
+- `docs/ART_AUDIT.md`: the audit that led to the redraw of 77 kids in ten batches. Finished on 2026-12-24.
 - Outline shimmer when zoomed out: see `docs/RENDERING.md`.

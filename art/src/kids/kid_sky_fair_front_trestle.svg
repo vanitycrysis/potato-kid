@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Sky Fair sketch - stand</title>
+  <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M191 56 L206 59 L221 92 L237 179 H228 L215 109 L211 179 H201 L209 94 Z" fill="#d8b576" stroke-width="5"/>
+    <path d="M204 155 H231 L234 166 H203 Z" fill="#809ba9" stroke-width="5"/>
+  </g>
+</svg>

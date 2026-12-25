@@ -158,18 +158,18 @@ export const tier4 = {
     };
   }),
 
-  /** Draw back, score the ice, then check the new edge. */
+  /** Set the edge, cut a single facet and follow the light across it. */
   ice_sculptor: bake(2.25, (t, i) => {
     const chisel = part('ice_sculptor', 'front_chisel');
     const ice = part('ice_sculptor', 'front_ice');
-    const cut = keys([[0, 0], [7, 1], [9, 1], [11, -0.5, 'in'], [14, 0.3], [23, 0]])(i);
+    const cut = keys([[0, 0], [6, 1], [8, 1], [11, -0.82, 'in'], [14, -0.55], [22, 0]])(i);
     const pose = {
       face: i === 11 ? 'blink' : 'inherit',
-      parts: { [chisel]: { rot: 10 * cut, y: -5 * cut } },
+      parts: { [chisel]: { about: [134, 53], x: 8 * cut, y: -4 * cut, rot: 11 * cut } },
     };
-    const k = span(i, 12, 11);
-    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 126 - 50 * k, 207 - 2 * k),
-      { s: 0.54 * sin(k / 2), rot: 90 * k })];
+    const k = span(i, 11, 12);
+    pose.marks = [k >= 0 && mark('spark', ...onPart(pose, ice, 127 - 28 * k, 56 + 15 * k),
+      { s: 0.82 * sin(k / 2), rot: 90 * k })];
     return pose;
   }),
 
@@ -192,23 +192,16 @@ export const tier4 = {
     };
   }),
 
-  /** A hesitant paddle stroke catches, then two chuffs carry the boat forward. */
+  /** The paddles bite twice. A puff rolls out of the stack on each power stroke. */
   steamboat: bake(2.5, (t, i) => {
-    const funnel = part('steamboat', 'front_funnel');
-    const sail = (frame) => ({
-      x: keys([[0, 0], [5, -3], [18, 3], [29, 0]])(frame),
-      rot: keys([[0, 0], [5, 1], [10, -2], [16, 1], [21, -1.5], [29, 0]])(frame),
-      pivotY: MID,
-      parts: {
-        [part('steamboat', 'front_wheel')]: {
-          about: [83, 197], rot: keys([[0, 0], [4, -12], [10, 44, 'in'], [21, 181, 'linear'], [29, 240, 'out']])(frame),
-        },
-      },
-    });
+    const turn = keys([[0, 0], [5, 34, 'in'], [10, 99, 'linear'], [14, 120, 'out'],
+      [18, 146, 'in'], [24, 211, 'linear'], [29, 240, 'out']])(i);
+    const puff = keys([[0, 0], [4, -0.7], [8, 1, 'out'], [15, -1], [20, 1, 'out'], [29, 0]])(i);
     return {
-      ...sail(i),
-      marks: [6, 15].map(start => cast('dust', onPart(sail(start), funnel, 38, 48), i - start, 12,
-        -12, -36, { size: 0.44, grow: 0.59 })),
+      parts: {
+        [part('steamboat', 'front_steam')]: { about: [94, 24], sx: 1 + 0.15 * puff, sy: 1 + 0.22 * puff, rot: 6 * puff },
+        [part('steamboat', 'front_paddle')]: { about: [142, 57], rot: turn },
+      },
     };
   }),
 
