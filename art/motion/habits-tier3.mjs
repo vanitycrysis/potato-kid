@@ -70,12 +70,13 @@ export const tier3 = {
     };
   }),
 
-  /** Turn the vase on the pipe to check its profile, then turn it back. */
+  /** Lift the vase and tip it towards the light for a closer look. */
   glassblower: bake(2.4, (t, i) => {
-    const turn = keys([[0, 0], [4, -0.07], [12, 1], [16, 1], [24, -0.03], [27, 0]])(i);
+    const lift = keys([[0, 0], [4, -0.12], [11, 1, 'out'], [17, 1], [24, -0.06], [28, 0]])(i);
+    const tilt = keys([[0, 0], [6, -0.6], [14, 4.8], [17, 4.8], [24, -0.4], [28, 0]])(i);
     return {
-      faceX: 3 * turn, faceY: -2 * turn,
-      parts: { [part('glassblower', 'front_pipe')]: { about: [210, 160], sx: 1 - 0.24 * turn, rot: 4 * turn } },
+      faceX: 3 * lift, faceY: -2 * lift,
+      parts: { [part('glassblower', 'front_pipe')]: { about: [214, 158], y: -9 * lift, rot: tilt } },
     };
   }),
 

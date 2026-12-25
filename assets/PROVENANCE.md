@@ -466,3 +466,5 @@ ChatGPT/Codex adapted the owner-approved sketches for Baker, Lighthouse, Glassbl
 ## ART-AUDIT batch 7, Mushroom and Sail (2026-12-24)
 
 ChatGPT/Codex adapted the owner's choices, Mushroom 07b and Sail 02b, into original SVG pieces for the shared Potato Kid rig. ChatGPT/Codex animated the springing cap and the boat riding a wave and revised both descriptions. The project scripts baked the motion and exported the sprites and sidecars. No external artwork was used.
+
+After the first batch 7 review, ChatGPT/Codex restored the sketched Lighthouse beam and Stone colours, adjusted Glassblower's pipe and animated a lift and tilt, and redrew Tea's cup, handle and tag. The project scripts exported the revised original artwork and motion.

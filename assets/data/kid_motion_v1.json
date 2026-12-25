@@ -17890,13 +17890,9 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "scale": [
-                1.002,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
+              "offsetPx": [
+                0,
+                0.1
               ]
             }
           }
@@ -17906,20 +17902,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              -0.1,
+              -0.2,
               0.1
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                0.5
+              ],
               "rotationDeg": -0.1,
-              "scale": [
-                1.008,
-                1
-              ],
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -17929,43 +17925,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              -0.2,
-              0.1
+              -0.3,
+              0.2
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": -0.2,
-              "scale": [
-                1.015,
-                1
+              "offsetPx": [
+                0,
+                0.9
               ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              -0.2,
-              0.1
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
               "rotationDeg": -0.3,
-              "scale": [
-                1.017,
-                1
-              ],
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -17975,20 +17948,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              -0.1,
-              0.1
+              -0.4,
+              0.2
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": -0.1,
-              "scale": [
-                1.009,
-                1
+              "offsetPx": [
+                0,
+                1.1
               ],
+              "rotationDeg": -0.5,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -17998,20 +17971,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              0.2,
-              -0.1
+              0.5,
+              -0.4
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 0.3,
-              "scale": [
-                0.985,
-                1
+              "offsetPx": [
+                0,
+                -1.6
               ],
+              "rotationDeg": -0.6,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18021,43 +17994,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              0.7,
-              -0.5
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 0.9,
-              "scale": [
-                0.945,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              1.4,
+              1.3,
               -0.9
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 1.9,
-              "scale": [
-                0.888,
-                1
+              "offsetPx": [
+                0,
+                -3.9
               ],
+              "rotationDeg": -0.6,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18067,20 +18017,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              2.1,
-              -1.4
+              1.9,
+              -1.3
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 2.8,
-              "scale": [
-                0.832,
-                1
+              "offsetPx": [
+                0,
+                -5.7
               ],
+              "rotationDeg": -0.4,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18090,20 +18040,227 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              2.6,
-              -1.7
+              2.4,
+              -1.6
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 3.5,
-              "scale": [
-                0.792,
-                1
+              "offsetPx": [
+                0,
+                -7.1
               ],
+              "rotationDeg": 0.1,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              2.7,
+              -1.8
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -8.2
+              ],
+              "rotationDeg": 0.9,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              2.9,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -8.8
+              ],
+              "rotationDeg": 2.1,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 3.3,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.1,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.6,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              3,
+              -2
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -9
+              ],
+              "rotationDeg": 4.8,
+              "pivotPx": [
+                214,
+                158
               ]
             }
           }
@@ -18119,14 +18276,14 @@
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 3.9,
-              "scale": [
-                0.768,
-                1
+              "offsetPx": [
+                0,
+                -8.6
               ],
+              "rotationDeg": 4.6,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18136,158 +18293,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              3,
-              -2
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 4,
-              "scale": [
-                0.76,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              3,
-              -2
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 4,
-              "scale": [
-                0.76,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              3,
-              -2
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 4,
-              "scale": [
-                0.76,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              3,
-              -2
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 4,
-              "scale": [
-                0.76,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              3,
-              -2
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 4,
-              "scale": [
-                0.76,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              2.9,
-              -1.9
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 3.9,
-              "scale": [
-                0.768,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              2.6,
+              2.5,
               -1.7
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 3.5,
-              "scale": [
-                0.791,
-                1
+              "offsetPx": [
+                0,
+                -7.4
               ],
+              "rotationDeg": 4,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18297,20 +18316,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              2.1,
-              -1.4
+              1.8,
+              -1.2
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 2.8,
-              "scale": [
-                0.83,
-                1
+              "offsetPx": [
+                0,
+                -5.5
               ],
+              "rotationDeg": 2.9,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18320,43 +18339,20 @@
           "faceState": "inherit",
           "attachmentOffsets": {
             "face_centre": [
-              1.5,
-              -1
+              1,
+              -0.7
             ]
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": 1.9,
-              "scale": [
-                0.884,
-                1
+              "offsetPx": [
+                0,
+                -3
               ],
+              "rotationDeg": 1.5,
               "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              0.8,
-              -0.5
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": 1,
-              "scale": [
-                0.938,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18372,53 +18368,14 @@
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                -1
+              ],
               "rotationDeg": 0.4,
-              "scale": [
-                0.976,
-                1
-              ],
               "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "scale": [
-                0.999,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "attachmentOffsets": {
-            "face_centre": [
-              -0.1,
-              0.1
-            ]
-          },
-          "componentTransforms": {
-            "kid_glassblower_front_pipe": {
-              "rotationDeg": -0.1,
-              "scale": [
-                1.007,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
+                214,
+                158
               ]
             }
           }
@@ -18434,14 +18391,83 @@
           },
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "rotationDeg": -0.1,
-              "scale": [
-                1.006,
-                1
+              "offsetPx": [
+                0,
+                0.2
               ],
+              "rotationDeg": -0.2,
               "pivotPx": [
-                210,
-                160
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              -0.2,
+              0.1
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                0.5
+              ],
+              "rotationDeg": -0.4,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              -0.2,
+              0.1
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                0.5
+              ],
+              "rotationDeg": -0.4,
+              "pivotPx": [
+                214,
+                158
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "attachmentOffsets": {
+            "face_centre": [
+              -0.1,
+              0.1
+            ]
+          },
+          "componentTransforms": {
+            "kid_glassblower_front_pipe": {
+              "offsetPx": [
+                0,
+                0.3
+              ],
+              "rotationDeg": -0.2,
+              "pivotPx": [
+                214,
+                158
               ]
             }
           }
@@ -18451,20 +18477,12 @@
           "faceState": "inherit",
           "componentTransforms": {
             "kid_glassblower_front_pipe": {
-              "scale": [
-                1.002,
-                1
-              ],
-              "pivotPx": [
-                210,
-                160
+              "offsetPx": [
+                0,
+                0.1
               ]
             }
           }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",
