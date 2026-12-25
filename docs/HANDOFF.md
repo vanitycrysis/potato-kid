@@ -32,6 +32,7 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | ART-AUDIT | Batch 9: Blizzard, Cocoa, Crystal, Forge, Sprout, Yo-Yo, Builder and Steam. The list is finished (77 done). `art/review/redraws/batch-9.png` | merged |
 | SLEEP-Z | The sleeping "z" marks rise from behind the kid, and under any kid standing close behind it | merged |
 | TEMPLATE-REDRAW | First half: Water, Lifeguard, Lantern, Greenhouse, Picnic, Snowglobe, Terrarium, Soup and Teapot as the plain kid wearing or holding its thing. `art/review/redraws/template-1.png` | merged |
+| EYE-EDGE | No glance pushes an eye into the outline: `art:kids` checks it, and `lookMin` in the rig holds back the wide face on the bean body | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
