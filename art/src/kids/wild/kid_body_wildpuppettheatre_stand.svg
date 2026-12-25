@@ -3,8 +3,7 @@
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M33 135 L223 135 L223 200 Q223 209 211 209 L43 208 Q33 208 33 198 Z" fill="#efd6a0"/>
     <path d="M33 34 L223 34 L223 143 L33 143 Z" fill="#54566a"/>
-    <path d="M103 133 L100 117 Q71 111 81 98 Q88 94 104 103 Q96 90 106 81 C81 62 97 43 111 56 Q120 64 124 76 C129 46 150 44 160 59 Q164 70 149 66 L140 81 Q155 87 149 102 Q155 98 159 88 C174 72 192 106 156 116 L154 134 Z" fill="#fff1d5" stroke-width="6"/>
-    <path d="M99 118 L156 117 L158 138 L97 138 Z" fill="#d79a8c" stroke-width="5"/>
+    <path d="M103 146 L98 126 Q76 119 81 107 Q86 100 103 110 Q95 94 111 85 C88 52 113 43 124 80 C139 42 163 55 140 84 Q155 91 148 108 Q157 106 161 96 C173 76 193 110 155 123 L153 146 Z" fill="#fff1d5"/>
     <path d="M33 36 L83 36 Q79 78 56 94 Q73 109 73 139 L33 139 Z M173 36 L223 36 L223 139 L184 139 Q184 111 200 94 Q177 80 173 36 Z" fill="#d79a8c" fill-rule="evenodd"/>
     <path d="M37 88 H56 L51 94 L57 102 H37 Z M200 88 H219 V102 H199 L205 94 Z" fill="#d8b576" stroke="none" fill-rule="evenodd"/>
     <path d="M25 44 L26 29 Q122 23 230 28 L231 44 Q195 51 167 39 Q123 46 89 39 Q56 52 25 44 Z" fill="#bd655b"/>

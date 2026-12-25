@@ -241,7 +241,7 @@ export const wildHabits = {
   puppet_theatre: bake(3, (t, i) => {
     const bow = keys([[0, 0], [6, -0.22], [14, 1], [20, 1], [26, -0.18], [30, 0]])(i);
     const pose = {
-      sy: 1 - 0.19 * bow, sx: 1 + 0.032 * bow, rot: 1.4 * bow, pivotY: 15,
+      sy: 1 - 0.14 * bow, sx: 1 + 0.022 * bow, rot: 1.4 * bow, pivotY: 15,
       face: i >= 12 && i <= 21 ? 'asleep' : 'inherit',
     };
     pose.marks = [25, 28].map((start, n) => {
@@ -400,7 +400,7 @@ export const wildHabits = {
     const pose = turn(i);
     pose.marks = teeth.map((start, n) => {
       const side = n === 1 ? 1 : -1;
-      return cast('tick', project(turn(start), 143, 116 + side * 64), i - start, 4, 31, side * 17,
+      return cast('tick', project(turn(start), 140, side < 0 ? 52 : 183), i - start, 4, 31, side * 17,
         { angle: side * 32, size: 0.38, grow: 0.7 });
     });
     return pose;

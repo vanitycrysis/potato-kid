@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>Wind-Up Key Kid - A brass winding key lying on its side, with two open loops and a square socket.</title>
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M25.5 116 C27 100 25 90 26 71 C26 39 55 24 85 24 C132 24 155 48 154 95 L204 95 L204 136 L154 136 C155 179 134 209 88 209 C51 209 26 193 26 163 Q26 147 25.5 116 Z M47 60 C50 33 124 33 130 59 Q134 73 89 76 Q44 74 47 60 Z M47 174 Q44 158 89 154 Q135 157 130 174 C126 201 49 201 47 174 Z" fill="#efd6a0" fill-rule="evenodd"/>
+    <path d="M40 116 C9 82 27 24 81 24 C127 24 149 54 158 95 L204 95 L204 138 L158 138 C148 186 126 209 81 209 C25 208 10 149 40 116 Z M60 58 C60 30 102 30 102 58 C102 86 60 86 60 58 Z M60 175 C60 147 102 147 102 175 C102 203 60 203 60 175 Z" fill="#efd6a0" fill-rule="evenodd"/>
     <path d="M189 92 Q189 87 194 87 L225 87 Q231 87 231 91 L230 140 Q230 145 225 145 L194 145 Q189 145 189 140 Z" fill="#d8b576"/>
     <path d="M199 105 L221 105 L221 127 L199 127 Z" fill="#1a1a1a" stroke="none"/>
   </g>

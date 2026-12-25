@@ -1003,8 +1003,8 @@
         }
       },
       "faceAnchorPx": [
-        92,
-        111
+        105,
+        114
       ],
       "faceScale": 0.78,
       "faceClearance": "All twelve shared faces checked at rest and glancing 5 px left and right.",
