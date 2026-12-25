@@ -2011,6 +2011,12 @@
     },
     "bean": {
       "status": "final",
+      "lookMin": {
+        "wide": [
+          -2,
+          -1
+        ]
+      },
       "boundsPx": [
         12,
         14,

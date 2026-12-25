@@ -19,6 +19,9 @@
 //           has in that pose unmoved), and `joined` parts still overlap (D-098). Checked for
 //           every kid, always. `released` in art/kid_checks.json: props a habit lets go of on
 //           purpose (Builder tosses its brick).
+//   edge    in every clip frame that moves the face, the eyes and the smirk keep clear of the
+//           ink of the body they are on (D-045): a glance must not push an eye into the outline.
+//           Checked for every kid, always.
 //   face    nothing in front covers or crowds the eyes and smirk, on any face, with the face
 //           where it rests and where a glance moves it (D-045)
 // Usage: npm run art:kids [-- --types wizard,bee] [--all]
@@ -382,6 +385,62 @@ const report = await page.evaluate(
       }
       return lost;
     };
+    // The ink of each body drawing: its dark pixels, as opposed to its fill.
+    const inks = {};
+    const inkOf = (asset) => (inks[asset] ??= (() => {
+      ctx.setTransform(K, 0, 0, K, 0, 0);
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.drawImage(images[asset], 0, 0, 256, 256);
+      const { data } = ctx.getImageData(0, 0, S, S);
+      const m = new Uint8Array(S * S);
+      for (let i = 0; i < m.length; i++) m[i] = data[i * 4 + 3] > 128 && data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2] < 200 ? 1 : 0;
+      return m;
+    })());
+    /** Source px between a face and the ink of the body it is on, up to `rules.edgeReach`. */
+    const gaps = {};
+    const edgeGap = (bodyAsset, faceAsset, at, pivot, look) => {
+      const key = [bodyAsset, faceAsset, ...look].join('|');
+      if (gaps[key] !== undefined) return gaps[key];
+      const ink = inkOf(bodyAsset);
+      const f = mask(place(faceAsset, at, pivot, [1, 1], look));
+      const n = rules.edgeReach * K;
+      let best = n * n;
+      for (let i = 0; i < f.length; i++) {
+        if (!f[i]) continue;
+        const x = i % S;
+        const y = (i - x) / S;
+        for (let dy = -n; dy <= n; dy++) for (let dx = -n; dx <= n; dx++) {
+          const d = dx * dx + dy * dy;
+          if (d < best && x + dx >= 0 && x + dx < S && y + dy >= 0 && y + dy < S && ink[(y + dy) * S + x + dx]) best = d;
+        }
+      }
+      return (gaps[key] = Math.sqrt(best) / K);
+    };
+    /** The frame of `clip` that brings a face closest to its body's ink, closer than allowed, or null. */
+    const faceOnEdge = (clip, own) => {
+      let worstOf = null;
+      for (const [i, f] of clip.frames.entries()) {
+        const moved = f.attachmentOffsets?.face_centre;
+        if (!moved || (!moved[0] && !moved[1])) continue;
+        for (const bodyId of own ? ['own body'] : Object.keys(rig.bodies)) {
+          const pose = own ? own.frames[f.bodyFrame ?? 'stand'] ?? own.frames.stand : rig.bodies[bodyId].frames[f.bodyFrame ?? 'stand'];
+          const at = own ? { position: own.faceAnchorPx, scale: [own.faceScale, own.faceScale] } : pose.attachments.face_centre;
+          const k = own ? own.faceScale : 1;
+          for (const [faceId, face] of Object.entries(rig.faces)) {
+            // As the engine holds it back (src/render/look.ts).
+            const min = own ? undefined : rig.bodies[bodyId].lookMin?.[faceId];
+            const look = min ? [Math.max(moved[0], min[0]), Math.max(moved[1], min[1])] : moved;
+            const asset = face.states[f.faceState] ?? face.states.open;
+            const gap = edgeGap(pose.asset, asset, at, face.sourcePivot, [look[0] * k, look[1] * k]);
+            // A face that sits closer than that at rest is the drawing's business: only hold it there.
+            const rest = edgeGap(pose.asset, asset, at, face.sourcePivot, [0, 0]);
+            if (gap < Math.min(rules.edgeGap, rest) && (!worstOf || gap < worstOf.gap)) worstOf = { gap, note: `frame ${i}: the ${faceId} face ${gap.toFixed(1)} px from the outline${own ? '' : ` on ${bodyId}`}, ${rest.toFixed(1)} at rest` };
+          }
+        }
+      }
+      return worstOf?.note ?? null;
+    };
+    const edgeSeen = new Set();
     for (const [type, clipNames, margin, everyClip] of motionKids) {
       const costume = rig.costumes[type];
       const own = wildAll[type];
@@ -399,6 +458,13 @@ const report = await page.evaluate(
       for (const clipName of everyClip) {
         const hit = markOnFace(motionClips[clipName], own, own ? ['own body'] : Object.keys(rig.bodies));
         if (hit) out.push({ rule: 'marks', where: `${type} / ${clipName}`, part: clipName, by: 0, note: hit });
+      }
+      for (const clipName of everyClip) {
+        // The potato kids share their bodies: a shared clip needs one look.
+        if (!own && edgeSeen.has(clipName)) continue;
+        if (!own) edgeSeen.add(clipName);
+        const hit = faceOnEdge(motionClips[clipName], own);
+        if (hit) out.push({ rule: 'edge', where: `${type} / ${clipName}`, part: clipName, by: 0, note: hit });
       }
       for (const clipName of clipNames) {
         const clip = motionClips[clipName];
@@ -477,6 +543,9 @@ const report = await page.evaluate(
       // gives it (motion v1's look_around: 5 px).
       faceMargin: 3,
       faceShifts: [0, -5, 5],
+      // Clear source px between a moved face and its body's ink, and how far to look for ink.
+      edgeGap: 2,
+      edgeReach: 6,
       joined: checks.joined ?? {},
       under: checks.under ?? {},
       released: checks.released ?? {},
@@ -491,15 +560,15 @@ for (const p of report) {
   const key = `${p.rule}|${p.where.split(' / ')[0]}|${p.part}`;
   const g = groups.get(key) ?? { ...p, count: 0, wheres: [] };
   g.count++;
-  g.wheres.push(`${p.rule === 'motion' || p.rule === 'marks' || p.rule === 'cover' || p.rule === 'hold' ? '' : p.where.split(' / ').slice(1).join('/')}${p.by ? ` ${p.by}px` : ''}${p.note ? ` (${p.note})` : ''}`.trim());
+  g.wheres.push(`${p.rule === 'motion' || p.rule === 'marks' || p.rule === 'cover' || p.rule === 'edge' || p.rule === 'hold' ? '' : p.where.split(' / ').slice(1).join('/')}${p.by ? ` ${p.by}px` : ''}${p.note ? ` (${p.note})` : ''}`.trim());
   if (p.by >= g.by) Object.assign(g, { by: p.by, where: p.where });
   groups.set(key, g);
 }
-const said = { bounds: 'outside the lifetime box', grip: 'is not held by the right arm', face: 'crowds the face', join: 'do not join', under: 'shows', wild: 'is not wholly on the body', motion: 'leaves the lifetime box and its motion margin', marks: 'puts a mark across the face', cover: 'moves a part onto the face', hold: 'comes loose' };
+const said = { bounds: 'outside the lifetime box', grip: 'is not held by the right arm', face: 'crowds the face', join: 'do not join', under: 'shows', wild: 'is not wholly on the body', motion: 'leaves the lifetime box and its motion margin', marks: 'puts a mark across the face', cover: 'moves a part onto the face', edge: 'pushes the face into the outline', hold: 'comes loose' };
 for (const g of groups.values()) {
   console.log(`${g.rule.padEnd(6)} ${g.where.split(' / ')[0]}: ${g.part} ${said[g.rule]} in ${g.count} pose(s)${g.by ? `, worst ${g.by} px` : ''}: ${g.wheres.slice(0, 8).join(', ')}${g.wheres.length > 8 ? ', …' : ''}`);
 }
 // Under --all the older costumes' drawing problems are only reported; a motion problem always fails.
-const failing = [...groups.values()].filter((g) => g.rule === 'motion' || g.rule === 'marks' || g.rule === 'cover' || g.rule === 'hold' || !all || checks.checked.includes(g.where.split(' / ')[0]));
+const failing = [...groups.values()].filter((g) => g.rule === 'motion' || g.rule === 'marks' || g.rule === 'cover' || g.rule === 'edge' || g.rule === 'hold' || !all || checks.checked.includes(g.where.split(' / ')[0]));
 console.log(`\n${types.length + wildTypes.length} kid(s) checked in every body and pose: ${groups.size === 0 ? 'no problems' : `${groups.size} problem(s)`}.`);
 if (failing.length) process.exit(1);

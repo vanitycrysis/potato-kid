@@ -22,6 +22,11 @@ export interface BodyFrame {
 
 export interface Body {
   boundsPx: BoundsPx;
+  /**
+   * How far left and up a clip or a glance may move this face on this body: [least x, least y]
+   * in px. Only where the face sits so close to the outline that an eye would run into it.
+   */
+  lookMin?: Record<string, Vec2>;
   frames: Record<string, BodyFrame>;
 }
 
