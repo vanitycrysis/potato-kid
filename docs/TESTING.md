@@ -44,7 +44,7 @@ One spec file per area, with shared helpers in `tests/e2e/helpers.ts` (`boot`, `
 - `boot` centres the camera on (996, 2828), beside the Garden. Re-centre with `centerOn` when the test stands kids elsewhere.
 - Boxes come from the art. When the art's boxes change (the motion margin made them wider), tests that pack kids tightly near scenery are the ones that break.
 
-**Timing.** CI runs about three times slower than a desktop, and the sim steps on its own 10 Hz clock, not every frame.
+**Timing.** CI runs about three times slower than a desktop, and the sim steps on its own 10 Hz clock, not every frame. A unit test about cost counts the work, never the time (`findFreeSpot cost` in `space.test.ts`); a long simulation sets its own time limit.
 
 - Anything timed against a short window (a 220 ms tap, a half-second clip, a fusion's ghosts) is sampled inside the page, in a `requestAnimationFrame` loop within one `page.evaluate`. Clicks and waits from the test runner stretch.
 - Wait for the state to change (`expect.poll` on `kids()`), never for "two frames".
