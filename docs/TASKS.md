@@ -29,7 +29,7 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 | SPLIT-GAME | Claude | D-101: move planting, farming and feeding out of `src/sim/game.ts` (about 1,850 lines), as `visits.ts` was | todo | No behaviour change; unit and end-to-end suites pass; reviewed by Codex |
 | SPLIT-SCENE | Claude | D-101: move map input (drag, tap, pinch, pan) out of `src/render/scene.ts` (about 1,870 lines) into a module of its own | todo | As above |
 | FRAME-ALLOC | Claude | D-101: `MapScene.frame` built a map, a set and an object per kid every frame. It reuses them now, as do each kid's clip pick, effects and defaults | **done** | With 44 kids a frame allocates 27 KB, before 193 KB; most of what is left is the name labels and PixiJS. On a PC without a frame limit: 1595 fps, before 863 |
-| DEBUG-HOOKS | Claude | The `?debug=1` hooks ship in the release bundle | todo | A release build without them, and the end-to-end suite still running against a build with them |
+| DEBUG-HOOKS | Claude | The `?debug=1` hooks shipped in the release bundle. They are in `src/testHooks.ts` now, and `npm run build:release` leaves them and the test parameters out; the APK and Pages use it | **done** | A release build that still carries the hooks fails; the end-to-end suite runs against `npm run build`, which has them |
 | MOTION-SIZE | Claude | The baked motion file adds about 630 KB to the bundle before compression | later | Only if the APK size or load time shows it |
 | TROPHY-MAP | Both | D-064: a second map to display special kids, bought at an absurd price | later (after gate 4) | — |
 | EXPEDITIONS | — | D-065: sending kids out to gather | parked (owner idea) | — |
