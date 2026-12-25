@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <g stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M176 158 C194 139 218 135 218 154 C218 171 194 179 174 178 L177 171 Q204 170 206 151 Q194 151 177 166Z" fill="#96bbc0" stroke-width="5"/>
-    <path d="M121 158 C122 189 180 189 181 158Z" fill="#96bbc0"/>
-    <ellipse cx="151" cy="158" rx="30" ry="7" fill="#d19871" stroke-width="5"/>
-    <path d="M140 158 Q112 149 109 169" fill="none" stroke-width="4"/>
-    <path d="M100 170 L109 165 118 171 116 181 98 178Z" fill="#a5b58a" stroke-width="5"/>
+    <path d="M178 169 C213 148 212 181 179 183" fill="none"/>
+    <path d="M119 162 Q121 185 140 192 Q156 196 170 188 Q182 180 183 162Z" fill="#d3e4e8"/>
+    <ellipse cx="151" cy="162" rx="32" ry="8" fill="#d19871" stroke-width="5"/>
+    <path d="M143 161 C130 160 131 169 127 173" fill="none" stroke-width="4"/>
+    <path d="M117 175 L127 169 136 178 132 192 113 188Z" fill="#a5b58a" stroke-width="5"/>
   </g>
 </svg>
