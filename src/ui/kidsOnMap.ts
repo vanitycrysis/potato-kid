@@ -75,7 +75,7 @@ export class KidsOnMap {
     this.last = { launcher, options };
     const title = choosing ? 'Which kid?' : 'Kids on map';
     if (options.back) this.sheets.asPage(options.back);
-    const sheet = this.sheets.open({ key: choosing ? 'which-kid' : 'kids-on-map', icon: 'icon_kids', title, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: choosing ? 'which-kid' : 'kids-on-map', title, requestedHeight: 794, update: () => update() }, launcher);
     const kids = (): Entry[] => {
       const s = this.scene.game.state;
       const onMap: Entry[] = s.world.kids.filter((k) => !options.ids || options.ids.includes(k.id)).map((k) => ({ id: k.id, type: k.type, look: k.look, name: k.name, field: null }));

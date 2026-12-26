@@ -216,9 +216,8 @@ export class KidCard {
     this.sheet = this.sheets.open(
       {
         key: 'kid',
-        icon: 'icon_kids',
         title: this.displayName(),
-        requestedHeight: 624,
+        requestedHeight: 794,
         update: () => this.update(),
         onEscape: () => {
           if (this.view === 'card') return false;

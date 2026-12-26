@@ -84,8 +84,8 @@ export class BuildingSheets {
     this.sheets.asPage(back);
     this.open('garden', launcher);
     this.fieldsBack = back;
+    this.plots?.select('fields');
     const h = document.querySelector<HTMLElement>('.sheet[role=dialog] #garden-fields');
-    h?.scrollIntoView({ block: 'start' });
     h?.focus({ preventScroll: true });
   }
 
@@ -111,9 +111,8 @@ export class BuildingSheets {
     const sheet = this.sheets.open(
       {
         key: building,
-        icon: `icon_${building}`,
         title: spec.title,
-        requestedHeight: building === 'capacity' ? 440 : 624,
+        requestedHeight: building === 'capacity' ? 672 : 786,
         update: () => this.controller?.update(),
         onEscape: () => this.plots?.escape() ?? false,
         onClose: (replaced) => {

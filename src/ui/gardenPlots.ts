@@ -44,7 +44,10 @@ interface PlotInfo {
  * §8): the open plot's detail or picker, and the picker's unsent draft.
  */
 export interface PlotsSnapshot {
-  view: { kind: 'detail' | 'picker'; plot: number };
+  /** The part of the Garden it was on. */
+  tab: GardenTab;
+  /** Null: no plot was open. */
+  view: { kind: 'detail' | 'picker'; plot: number } | null;
   picker?: { draft: number[]; filter: 'all' | 'rares' | 'specials'; query: string };
 }
 
@@ -74,10 +77,21 @@ function takeOutRefusal(p: { type: 'unplant' } | { type: 'emptyPlot'; count: num
   }
 }
 
+/** The Garden's parts, each behind its tab. */
+export type GardenTab = 'arrivals' | 'plots' | 'fields' | 'rate';
+
+interface Overview {
+  nodes: HTMLElement[];
+  strip: HTMLElement;
+  showTab(): void;
+  update(): void;
+}
+
 export class GardenPlots {
   private view: { kind: 'overview' } | { kind: 'detail'; plot: number } | { kind: 'picker'; plot: number } = { kind: 'overview' };
   private pending: Pending | null = null;
-  private overview: { nodes: HTMLElement[]; update(): void };
+  private overview: Overview;
+  private tab: GardenTab = 'plots';
   private current: { update(): void; escape(): boolean; snapshot?(): PlotsSnapshot['picker']; restore?(s: NonNullable<PlotsSnapshot['picker']>): void } | null = null;
   /** A note for a plot's detail, carried across a view change (an accepted Add, a refusal). */
   /** `harvest`: a refused Harvest sprout, which lasts only while the plot still waits for room. */
@@ -147,6 +161,15 @@ export class GardenPlots {
     return this.view.kind === 'overview';
   }
 
+  /** Shows one of the Garden's parts, from its start. */
+  select(tab: GardenTab): void {
+    if (this.tab === tab) return;
+    this.tab = tab;
+    this.overview.showTab();
+    this.overview.update();
+    this.sheet.scrollTo(0);
+  }
+
   update(): void {
     if (this.view.kind === 'overview') this.overview.update();
     else this.current?.update();
@@ -161,14 +184,16 @@ export class GardenPlots {
   }
 
   /** Where the plots are now, unless on the overview (which the sheet's scroll restores). */
-  snapshot(): PlotsSnapshot | null {
-    if (this.view.kind === 'overview') return null;
+  snapshot(): PlotsSnapshot {
+    if (this.view.kind === 'overview') return { tab: this.tab, view: null };
     const picker = this.current?.snapshot?.();
-    return { view: { kind: this.view.kind, plot: this.view.plot }, ...(picker ? { picker } : {}) };
+    return { tab: this.tab, view: { kind: this.view.kind, plot: this.view.plot }, ...(picker ? { picker } : {}) };
   }
 
   /** Back where a snapshot was: the same plot's view, and the picker's draft (kids still on the map). */
   restore(s: PlotsSnapshot): void {
+    this.select(s.tab);
+    if (!s.view) return;
     if (this.info(s.view.plot).state === 'locked') return;
     this.show({ kind: s.view.kind, plot: s.view.plot });
     if (s.picker) this.current?.restore?.(s.picker);
@@ -200,6 +225,8 @@ export class GardenPlots {
     if (view.kind === 'overview') {
       this.current = null;
       this.sheet.setTitle('Garden');
+      this.sheet.setBack(null);
+      this.sheet.bar.replaceChildren(this.overview.strip);
       this.sheet.body.replaceChildren(...this.overview.nodes);
       this.overview.update();
       // Back to the plots: focus the plot that was open, or the Plots heading.
@@ -209,6 +236,7 @@ export class GardenPlots {
       }
       return;
     }
+    this.sheet.bar.replaceChildren();
     this.current = view.kind === 'detail' ? this.detail(view.plot) : this.picker(view.plot);
     this.current.update();
     this.sheet.scrollTo(0);
@@ -371,26 +399,38 @@ export class GardenPlots {
     return b;
   }
 
-  private buildOverview(spawnRate: HTMLElement[]): { nodes: HTMLElement[]; update(): void } {
+  private buildOverview(spawnRate: HTMLElement[]): Overview {
     const rateHeading = el('h3', 'sheet-section garden-section-heading', 'Spawn rate');
     rateHeading.id = 'garden-spawn-rate';
     rateHeading.tabIndex = -1;
     const plotsHeading = el('h3', 'sheet-section garden-section-heading', 'Plots');
     plotsHeading.id = 'garden-plots';
     plotsHeading.tabIndex = -1;
-    const jump = (to: HTMLElement) => () => {
-      to.scrollIntoView({ block: 'start' });
-      to.focus({ preventScroll: true });
-    };
-    const links = el(
-      'nav',
-      'garden-links',
-      this.button('Arrivals', 'garden-link', jump(this.arrivals.heading)),
-      this.button('Plots', 'garden-link', jump(plotsHeading)),
-      ...(this.fields ? [this.button('Fields', 'garden-link', jump(this.fields.heading))] : []),
-      this.button('Spawn rate', 'garden-link', jump(rateHeading)),
-    );
-    links.setAttribute('aria-label', 'Garden sections');
+    // One part at a time, by its raised tab (D-126). The next kid and Spawn now stay over the
+    // plots, where the wait shows.
+    const strip = el('div', 'garden-tabs');
+    strip.setAttribute('role', 'tablist');
+    strip.setAttribute('aria-label', 'Garden sections');
+    const labels: Record<GardenTab, string> = { arrivals: 'Arrivals', plots: 'Plots', fields: 'Fields', rate: 'Spawn rate' };
+    const order = (Object.keys(labels) as GardenTab[]).filter((t) => t !== 'fields' || this.fields);
+    const tabs = order.map((t, i) => {
+      const b = el('button', 'page-tab', labels[t]);
+      b.type = 'button';
+      b.id = `garden-tab-${t}`;
+      b.dataset.tab = t;
+      b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => this.select(t));
+      b.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        const to = e.key === 'Home' ? 0 : e.key === 'End' ? order.length - 1 : step ? (i + step + order.length) % order.length : -1;
+        if (to < 0) return;
+        e.preventDefault();
+        this.select(order[to]!);
+        tabs[to]!.focus();
+      });
+      return b;
+    });
+    strip.append(...tabs);
     const helpers = el(
       'div',
       'garden-plot-helpers',
@@ -417,18 +457,29 @@ export class GardenPlots {
     status.hidden = true;
     const more = el('section', 'garden-more', moreHeading, nowNext, cost, holding, shortfall, maxed, unlock, status);
 
-    // Arrivals first, then the plots, then the spawn rate (GUI_MVP §19.2).
-    const nodes = [
-      links,
-      this.arrivals.node,
-      el('section', 'garden-plots', plotsHeading, helpers, ...rows.map((r) => r.node)),
-      more,
-      ...(this.fields ? [this.fields.node] : []),
-      el('section', 'garden-rate', rateHeading, ...spawnRate),
-    ];
+    const plots = el('section', 'garden-plots', plotsHeading, helpers, ...rows.map((r) => r.node));
+    const rate = el('section', 'garden-rate', rateHeading, ...spawnRate);
+    const nodes = [this.arrivals.node, plots, more, ...(this.fields ? [this.fields.node] : []), rate];
+    const on: Record<GardenTab, HTMLElement[]> = {
+      arrivals: [this.arrivals.node],
+      plots: [this.arrivals.node, plots, more],
+      fields: this.fields ? [this.fields.node] : [],
+      rate: [rate],
+    };
+    const showTab = () => {
+      for (const b of tabs) {
+        const chosen = b.dataset.tab === this.tab;
+        b.setAttribute('aria-selected', String(chosen));
+        b.tabIndex = chosen ? 0 : -1;
+      }
+      for (const n of nodes) n.hidden = !on[this.tab].includes(n);
+    };
+    showTab();
     let shown = '';
     return {
       nodes,
+      strip,
+      showTab,
       update: () => {
         this.arrivals.update();
         this.fields?.update();
@@ -484,7 +535,7 @@ export class GardenPlots {
     const actions = el('div', 'plot-actions', add, review);
     const lockIcon = icon('icon_lock', '', 'ui-icon-24');
     const lockHelp = el('p', 'sheet-helper', 'Unlock the next plot below.');
-    const node = el('div', 'plot-row ui-surface', el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, harvest, view, lockHelp);
+    const node = el('div', 'plot-row ui-surface', el('span', 'plot-picture'), el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, harvest, view, lockHelp);
     let shape = '';
     // Null until first drawn: an empty plot's key is '' too, and still needs its spaces.
     let slotsFor: string | null = null;
@@ -598,12 +649,12 @@ export class GardenPlots {
     const body = this.sheet.body;
     const footer = this.sheet.footer;
     const max = this.planting.maxKids;
-    const back = this.button('Back to plots', 'plot-back', () => this.show({ kind: 'overview' }, true));
+    const back = this.sheet.setBack({ label: 'Back to plots', run: () => this.show({ kind: 'overview' }, true) });
     // The sheet's own title names the plot; focus goes there when the body is rebuilt.
     const heading = () => this.sheet.body.closest('.sheet')?.querySelector<HTMLElement>('.sheet-title');
     const note = this.noteBox();
     const content = el('div', 'plot-detail');
-    body.replaceChildren(back, note.node, content);
+    body.replaceChildren(note.node, content);
     /** The Start growing review is open, for this exact plot (its kids when opened). */
     let review: string | null = null;
     /** An Empty or Cancel review is open, for this exact plot as it was then (§§21.1-21.2). */
@@ -938,7 +989,7 @@ export class GardenPlots {
     };
     for (const k of [...live()].sort((a, b) => a.id - b.id)) number(k.id, k.type);
 
-    const back = this.button('Back to plots', 'plot-back', () => this.show({ kind: 'overview' }, true));
+    const back = this.sheet.setBack({ label: 'Back to plots', run: () => this.show({ kind: 'overview' }, true) });
     const helpers = el(
       'div',
       'picker-helpers',
@@ -972,7 +1023,7 @@ export class GardenPlots {
     const empty = el('p', 'sheet-body-text picker-empty');
     const blocked = el('div', 'plot-note is-warning picker-blocked');
     blocked.setAttribute('role', 'status');
-    body.replaceChildren(back, helpers, searchLabel, search, filterGroup, limitNote, blocked, list, empty);
+    body.replaceChildren(helpers, searchLabel, search, filterGroup, limitNote, blocked, list, empty);
 
     const lines = el('div', 'picker-lines');
     const notices = el('div', 'picker-notices');

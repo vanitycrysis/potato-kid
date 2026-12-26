@@ -18,13 +18,8 @@
 
 .ui-surface {
   box-sizing: border-box;
-  border: 8px solid transparent;
-  border-image: var(--ui-panel) 8 fill / 8px stretch;
   color: var(--ui-ink);
   font-family: var(--ui-font);
-}
-.ui-tray {
-  border-image-source: var(--ui-tray);
 }
 .ui-icon {
   width: 28px;
@@ -61,23 +56,16 @@
   padding: 0;
   display: inline-grid;
   place-items: center;
-  border: 8px solid transparent;
-  border-image: var(--ui-button) 8 fill / 8px stretch;
   background: none;
   color: var(--ui-ink);
   font-family: var(--ui-font);
   pointer-events: auto;
 }
-.ui-primary {
-  border-image-source: var(--ui-button-primary);
-}
 .ui-button:active:not(:disabled):not(.is-disabled) {
-  border-image-source: var(--ui-button-pressed);
 }
 /* Disabled: dashed surface and secondary ink, never whole-element opacity (§1). */
 .ui-button:disabled,
 .ui-button.is-disabled {
-  border-image: var(--ui-button-disabled) 8 fill / 8px round;
   color: var(--ui-disabled);
 }
 
@@ -274,7 +262,6 @@
   right: var(--ui-mr);
   width: auto;
   transform: none;
-  border-width: 8px;
 }
 :root[data-hud-fit='window'] .tray {
   /* A vertical scroll window starts at its first control, so all three can be reached. */
@@ -321,7 +308,6 @@
   left: clamp(var(--ui-ml), calc(50% - 78px), calc(100% - var(--ui-mr) - 156px));
   width: 156px;
   min-height: 52px;
-  border-width: 4px 8px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -429,8 +415,6 @@
   width: 100%;
   min-height: 96px;
   padding: 0 8px;
-  border: 8px solid transparent;
-  border-image: var(--ui-toast) 8 fill / 8px stretch;
   font-family: var(--ui-font);
   color: var(--ui-ink);
 }
@@ -559,8 +543,6 @@
   gap: 16px;
   min-height: 80px;
   padding: 4px 16px 4px 8px;
-  border: 8px solid transparent;
-  border-image: var(--ui-banner-problem) 8 fill / 8px stretch;
   font-family: var(--ui-font);
   color: var(--ui-ink);
   pointer-events: auto;
@@ -569,7 +551,6 @@
 .banner-recovery {
   min-height: 104px;
   padding-right: 60px;
-  border-image-source: var(--ui-banner-recovery);
 }
 .banner-text {
   display: flex;
@@ -687,8 +668,6 @@
   min-height: 80px;
   max-width: min(320px, calc(100vw - var(--ui-ml) - var(--ui-mr)));
   padding: 0 8px;
-  border: 8px solid transparent;
-  border-image: var(--ui-toast) 8 fill / 8px stretch;
   font-family: var(--ui-font);
   color: var(--ui-ink);
   pointer-events: none;
@@ -1038,8 +1017,6 @@
   z-index: 30;
   box-sizing: border-box;
   pointer-events: none;
-  border: 8px solid transparent;
-  border-image: var(--ui-toast) 8 fill / 8px stretch;
   font-family: var(--ui-font);
   color: var(--ui-ink);
 }

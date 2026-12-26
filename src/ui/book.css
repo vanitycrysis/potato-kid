@@ -1,0 +1,345 @@
+/*
+ * Field notes (D-126): the look of every menu, from Astra's approved drawings
+ * (art/field-notes/framea.py: head, panel, card, btn, bar, tabs, hud, tray). Colours are its
+ * palette, set as --ui-* by hud.ts from ui_v2.json; layout stays in hud.css and sheets.css.
+ */
+:root {
+  /* A page: its three tones under the paper's grain. */
+  --page: var(--ui-grain) 0 0 / 412px 900px, linear-gradient(var(--ui-pageTop), var(--ui-page) 50%, var(--ui-pageFoot));
+  /* Astra's soft ends: a cubic ease out. */
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* --- Panels: loose notes on the garden (a name, a lesson, a new kid) ------------------ */
+.name-bubble,
+.tutorial-card,
+.lesson-note,
+.arrival,
+.readonly-notice,
+.toast,
+.home-label,
+.recipe-window,
+.recipe-rail,
+.name-tip,
+.banner,
+.sheet[data-look='panel'] {
+  border: 2px solid var(--ui-ink);
+  border-radius: 13px;
+  background: var(--page);
+  box-shadow:
+    2px 5px 0 0 var(--ui-green),
+    2px 5px 0 2px var(--ui-ink);
+  /* The stitched line inside the edge. */
+  outline: 1px dashed var(--ui-panelStitch);
+  outline-offset: -8px;
+}
+.recipe-rail,
+.name-tip {
+  outline: none;
+  border-radius: 10px;
+  box-shadow: 1px 3px 0 0 var(--ui-ink);
+}
+
+/* --- Cards on a page ------------------------------------------------------------------- */
+.ui-surface {
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 8px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+}
+.ui-surface.is-now {
+  background: var(--ui-sage);
+}
+
+/* --- The bound book: stitched green cover, stacked pages, brass rings ------------------- */
+.sheet {
+  border: 2px solid var(--ui-ink);
+  border-radius: 17px;
+  background: var(--ui-green);
+  box-shadow: 1px 4px 0 1px var(--ui-greenDark);
+  isolation: isolate;
+  /* The page starts 13 px in; words clear the rings on the left. */
+  padding: 12px 25px 20px 36px;
+}
+/* The page and the edges of those under it, inside the cover's stitching. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8px 18px 14px 11px;
+  border: 1.3px solid var(--ui-pageEdge);
+  border-radius: 8px;
+  background: var(--page);
+  box-shadow:
+    2px 3px 0 -0.6px var(--ui-stack1),
+    3px 3px 0 0.6px var(--ui-pageEdge),
+    5px 6px 0 -0.6px var(--ui-stack2),
+    6px 6px 0 0.6px var(--ui-pageEdge);
+  outline: 1.3px dashed var(--ui-stitch);
+  outline-offset: 5px;
+}
+.sheet::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 20px;
+  bottom: 24px;
+  width: 32px;
+  background: var(--ui-ring) 0 0 / 32px 66px repeat-y;
+  pointer-events: none;
+}
+/* A loose note as a sheet (Welcome back), and layouts that scroll as one: no binding. */
+.sheet[data-look='panel']::before,
+.sheet[data-look='panel']::after,
+.sheet[data-tight='true']::before,
+.sheet[data-tight='true']::after {
+  display: none;
+}
+.sheet[data-look='panel'] {
+  padding: 16px 24px 22px;
+}
+.sheet[data-tight='true'] {
+  padding: 0 12px 8px;
+  border: 8px solid var(--ui-green);
+  background: var(--page);
+}
+.sheet-scrim,
+.arrival-scrim,
+.tutorial-scrim {
+  background: color-mix(in srgb, var(--ui-scrim) 48%, transparent);
+}
+
+/* The page's head: Back, the title with its red pencil line, a level or a line of words. */
+.sheet-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 0 9px;
+  font-size: 36px;
+  line-height: 38px;
+  -webkit-text-stroke: 0.65px currentColor;
+}
+.sheet-title::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 0;
+  bottom: 2px;
+  height: 5px;
+  background: var(--ui-red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3.2Q46 .4 99 2.4' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3.2Q46 .4 99 2.4' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+.sheet-subtitle {
+  color: var(--ui-muted);
+}
+.sheet[data-look='panel'] .sheet-title {
+  margin: 16px auto 0;
+}
+.sheet[data-look='panel'] .sheet-title::after {
+  display: none;
+}
+
+/* --- Buttons ----------------------------------------------------------------------------
+   A face on a darker base, both drawn behind the words; a press moves all of it. */
+.ui-button {
+  --face: var(--ui-small);
+  --base: var(--ui-secondBase);
+  --edge: var(--ui-muted);
+  position: relative;
+  isolation: isolate;
+  padding: 5px 10px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  -webkit-text-stroke: 0.3px currentColor;
+  transition: transform 120ms var(--ease-out);
+}
+.ui-button::before,
+.ui-button::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 1.7px solid var(--edge);
+  border-radius: inherit;
+}
+.ui-button::before {
+  inset: 0;
+  top: 6px;
+  background: var(--base);
+}
+.ui-button::after {
+  inset: 0 0 4px;
+  background: var(--face);
+}
+.ui-button.sheet-action:not(.ui-primary),
+.ui-button.is-second {
+  --face: var(--ui-second);
+}
+.ui-button.ui-primary {
+  --face: linear-gradient(var(--ui-greenLight), var(--ui-green));
+  --base: var(--ui-greenDark);
+  --edge: var(--ui-greenDark);
+  color: var(--ui-white);
+}
+.ui-button.ui-primary::after {
+  outline: 1px dashed var(--ui-buttonStitch);
+  outline-offset: -6px;
+}
+.ui-button:disabled,
+.ui-button.is-disabled {
+  --face: var(--ui-off);
+  --base: var(--ui-offBase);
+  --edge: var(--ui-muted);
+  color: var(--ui-muted);
+}
+.ui-button.ui-primary:disabled::after,
+.ui-button.ui-primary.is-disabled::after {
+  outline: none;
+}
+/* 97 % and 4 px down in 120 ms, and back. The base reaches past the edge meanwhile, so a finger
+   on the rim still lifts on the button it pressed. */
+.ui-button:active:not(:disabled):not(.is-disabled) {
+  transform: translateY(4px) scale(0.972);
+}
+.ui-button:active:not(:disabled):not(.is-disabled)::before {
+  outline: 8px solid transparent;
+}
+.ui-button.is-selected,
+.ui-button[aria-pressed='true'] {
+  --face: var(--ui-green);
+  --base: var(--ui-greenDark);
+  --edge: var(--ui-greenDark);
+  color: var(--ui-white);
+}
+
+/* Bare marks: Close and Back carry no box. */
+.ui-button.sheet-close,
+.ui-button.name-bubble-close,
+.ui-button.lesson-close,
+.ui-button.tutorial-close,
+.ui-button.arrival-close,
+.ui-button.banner-close,
+.ui-button.card-close,
+.ui-button.sheet-page-back,
+.ui-button.ui-link {
+  padding: 0;
+}
+.ui-button.sheet-close::before,
+.ui-button.sheet-close::after,
+.ui-button.name-bubble-close::before,
+.ui-button.name-bubble-close::after,
+.ui-button.lesson-close::before,
+.ui-button.lesson-close::after,
+.ui-button.tutorial-close::before,
+.ui-button.tutorial-close::after,
+.ui-button.arrival-close::before,
+.ui-button.arrival-close::after,
+.ui-button.banner-close::before,
+.ui-button.banner-close::after,
+.ui-button.card-close::before,
+.ui-button.card-close::after,
+.ui-button.sheet-page-back::before,
+.ui-button.sheet-page-back::after,
+.ui-button.ui-link::before,
+.ui-button.ui-link::after {
+  display: none;
+}
+.ui-button.ui-link {
+  color: var(--ui-green);
+  font-size: 19px;
+  line-height: 24px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.ui-button.ui-link:disabled,
+.ui-button.ui-link.is-disabled {
+  color: var(--ui-muted);
+  text-decoration: none;
+}
+.ui-button:focus-visible,
+.hud-stat:focus-visible,
+.tray-cell:focus-visible {
+  outline: 3px solid var(--ui-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ui-ink);
+}
+
+/* --- Rails (time, growth, volume) ------------------------------------------------------- */
+.hud-track,
+.plot-rail,
+.ui-rail {
+  box-sizing: border-box;
+  height: 8px;
+  border: 1px solid var(--ui-railEdge);
+  border-radius: 4px;
+  background: var(--ui-rail);
+}
+.hud-bar,
+.plot-rail-fill,
+.ui-rail > * {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ui-green);
+  opacity: 1;
+}
+
+/* --- HUD chips and the tray -------------------------------------------------------------- */
+.hud-stat.ui-surface {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.hud-stat::before,
+.hud-stat::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 1.9px solid var(--ui-ink);
+  border-radius: 12px;
+}
+.hud-stat::before {
+  inset: 4px 0 -4px;
+  background: var(--ui-greenDark);
+}
+.hud-stat::after {
+  inset: 0;
+  background: linear-gradient(var(--ui-white), var(--ui-chipFoot));
+}
+.hud-stat[aria-expanded='true']::after {
+  background: var(--ui-sage);
+}
+.tray {
+  border: 2px solid var(--ui-ink);
+  border-radius: 18px;
+  background: var(--ui-green);
+  box-shadow: 0 5px 0 0 var(--ui-greenDark), 0 5px 0 1.5px var(--ui-ink);
+  outline: 1.3px dashed var(--ui-stitch);
+  outline-offset: -7px;
+}
+.tray-cell {
+  border: 1.7px solid var(--ui-ink);
+  border-radius: 11px;
+  background: var(--ui-paper);
+  transition: transform 120ms var(--ease-out);
+}
+.tray-cell:active:not(:disabled) {
+  transform: translateY(3px) scale(0.972);
+}
+.tray-cell.is-selected {
+  background: var(--ui-second);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .tray-cell {
+    transition: none;
+  }
+}

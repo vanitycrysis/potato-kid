@@ -84,4 +84,16 @@ write('ui_book_ring', ring, (-1, 0, 32, 66))
 write('ui_book_grain', ns['r'](0, 0, 412, 900, 'url(#grain)'), (0, 0, 412, 900))
 write('ui_book_flower', ns['pressed'](0, 0, 1), (-30, -102, 64, 108))
 write('ui_book_tape', ns['tape'](0, 0, 62, -4), (-34, -11, 68, 22))
-print(len(ICONS) + 7 + 4, 'pictures')
+# What a card shows: a plot's box as it stands, and the Capacity page's fence.
+box = ns['sh']('M-46 1L-40 23Q0 41 40 23L46 1Z', 'd99a68') + ns['ln']('M-32 10L-29 24M-13 13L-12 28M12 13L11 28M31 10L28 24', ns['M'], 1.8) + ns['e'](0, 1, 46, 15, 'ffd5a0', ns['I'], 2.3) + ns['e'](0, 3, 39, 10, '916047', ns['I'], 2)
+rakes = ns['ln']('M-29 0Q0 -5 29 0M-34 4Q0 -1 34 4M-28 8Q0 4 28 8', 'b9855f', 1.3)
+write('ui_plot_empty', box + rakes, (-50, -46, 100, 84))
+write('ui_plot_filling', box + rakes + ns['spr'](-5, 3, .4), (-50, -46, 100, 84))
+write('ui_plot_growing', ns['plotArt'](0, 0, 1, False), (-50, -46, 100, 84))
+write('ui_plot_ready', ns['plotArt'](0, 0), (-50, -46, 100, 84))
+for done in (False, True):
+    art = ns['vignette'](0, 0, 1, 'done' if done else 'after')
+    # The kids on it are the game's own, drawn live.
+    art = re.sub(r'<g[^>]*id="resident\d+".*', '</g>', art, flags=re.S)
+    write('ui_fence_full' if done else 'ui_fence', art, (-150, -82, 300, 140))
+print(len(ICONS) + 7 + 4 + 6, 'pictures')

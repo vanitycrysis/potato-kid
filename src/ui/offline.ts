@@ -11,7 +11,7 @@ import type { Sheets } from './sheet';
  * `newKinds`: kinds first found while away, each already shown in its own popup (§27.5).
  */
 export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0): void {
-  const s = sheets.open({ key: 'offline', icon: 'icon_timer', title: 'Welcome back', requestedHeight: 480, onClose }, null);
+  const s = sheets.open({ key: 'offline', title: 'Welcome back', look: 'panel', requestedHeight: 560, onClose }, null);
   s.setSubtitle('Your garden kept growing.');
 
   const stat = (iconName: string, label: string, value: string, exact?: string) => {

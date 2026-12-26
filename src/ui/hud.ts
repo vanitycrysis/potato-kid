@@ -28,6 +28,7 @@ import { openOfflineSummary } from './offline';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
 import './hud.css';
+import './book.css';
 // Patrick Hand (D-031), chosen by Codex, bundled locally under the SIL OFL (assets/PROVENANCE.md).
 import fontUrl from '../../assets/fonts/patrick-hand/PatrickHand-Regular.ttf?url';
 
@@ -414,23 +415,23 @@ export class Hud {
 
   // --- tokens and controls --------------------------------------------------
 
-  /** Colours and type from ui_v2.json; surfaces as nine-slice border images (never stretched). */
+  /** Colours and type from ui_v2.json, and the pictures the style sheets lay on the book (D-126). */
   private applyTokens(): void {
     const s = document.documentElement.style;
     for (const [k, v] of Object.entries(uiData?.palette ?? {})) s.setProperty(`--ui-${k}`, v);
     const surfaces: [string, string][] = [
-      ['panel', 'ui_panel'],
-      ['tray', 'ui_tray'],
-      ['toast', 'ui_toast'],
-      ['button', 'ui_button_normal'],
-      ['button-pressed', 'ui_button_pressed'],
-      ['button-disabled', 'ui_button_disabled'],
-      ['button-primary', 'ui_button_primary'],
-      ['button-selected', 'ui_button_selected'],
-      ['banner-problem', 'ui_banner_problem'],
-      ['banner-recovery', 'ui_banner_recovery'],
-      ['spawn-full', 'ui_spawn_full'],
-      ['slider-thumb', 'ui_slider_thumb'],
+      ['ring', 'ui_book_ring'],
+      ['grain', 'ui_book_grain'],
+      ['flower', 'ui_book_flower'],
+      ['tape', 'ui_book_tape'],
+      ['next', 'icon_next'],
+      ['back', 'icon_back'],
+      ['plot-empty', 'ui_plot_empty'],
+      ['plot-filling', 'ui_plot_filling'],
+      ['plot-growing', 'ui_plot_growing'],
+      ['plot-ready', 'ui_plot_ready'],
+      ['fence', 'ui_fence'],
+      ['fence-full', 'ui_fence_full'],
     ];
     for (const [k, name] of surfaces) s.setProperty(`--ui-${k}`, `url("${ui(name)}")`);
     // The font loads under the family name Codex's token gives, from the bundled file;
@@ -495,7 +496,7 @@ export class Hud {
       shown = text;
       lines.replaceChildren(...now.lines.map((l) => el('p', 'sheet-body-text', l)));
     };
-    const sheet = this.sheets.open({ key: 'stathelp', icon: glyph, title: content.title, requestedHeight: 480, update: () => render() }, trigger);
+    const sheet = this.sheets.open({ key: 'stathelp', title: content.title, requestedHeight: 480, update: () => render() }, trigger);
     sheet.body.append(lines);
     render();
     sheet.scrollTo(scrollTop);

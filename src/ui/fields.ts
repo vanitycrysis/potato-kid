@@ -291,7 +291,7 @@ export class FieldSheets {
   openField(i: number, launcher: HTMLElement | null, options: { gardenBack?: { label: string; run: () => void } | null; review?: boolean; scrollTop?: number; focus?: string } = {}): void {
     const gardenBack = options.gardenBack === undefined ? this.fieldsBack() : options.gardenBack;
     this.sheets.asPage({ label: 'Back to fields', run: () => this.openGardenFields(launcher, gardenBack ?? undefined) });
-    const sheet = this.sheets.open({ key: 'field', icon: 'icon_fields', title: `Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field', title: `Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     /** This page's way back to itself, from its own pages: where it was, focus on `focus` (§22.2). */
     const self = (focus?: string) => {
       const scrollTop = this.sheets.snapshot()?.scrollTop ?? 0;
@@ -463,7 +463,7 @@ export class FieldSheets {
   /** `toField`: back to the field's page; `restore`: the food under review and scroll, as they were. */
   private openChooseFood(i: number, launcher: HTMLElement | null, toField: () => void, restore: { proposing?: string | null; scrollTop?: number } = {}): void {
     this.sheets.asPage({ label: 'Back to field', run: toField });
-    const sheet = this.sheets.open({ key: 'field-food', icon: 'icon_fields', title: `Food for Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field-food', title: `Food for Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     this.page = { key: 'field-food', field: i, restore: (scrollTop) => this.openChooseFood(i, launcher, toField, { proposing, scrollTop }) };
     sheet.setSubtitle('One food per field.');
     const note = this.noteBox();
@@ -575,7 +575,7 @@ export class FieldSheets {
   /** `toField`: back to the field's page; `restore`: the selections, search and scroll, as they were. */
   private openPicker(i: number, launcher: HTMLElement | null, toField: () => void, restore: { draft?: number[]; search?: string; scrollTop?: number } = {}): void {
     this.sheets.asPage({ label: 'Back to field', run: toField });
-    const sheet = this.sheets.open({ key: 'field-pick', icon: 'icon_fields', title: `Pick kids for Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field-pick', title: `Pick kids for Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     const draft: number[] = [...(restore.draft ?? [])];
     /** The food these kids are picked for: a change freezes the draft (§22.4). */
     const food = this.game.state.fields[i]?.food ?? null;
@@ -700,7 +700,7 @@ export class FieldSheets {
   /** The Pantry, with its way back; `scrollTop`: where it was, coming back from View fields. */
   openPantry(launcher: HTMLElement | null, back: { label: string; run: () => void }, scrollTop = 0): void {
     this.sheets.asPage(back);
-    const sheet = this.sheets.open({ key: 'pantry', icon: 'icon_pantry', title: 'Pantry', requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'pantry', title: 'Pantry', requestedHeight: 778, update: () => update() }, launcher);
     this.page = { key: 'pantry', field: -1, restore: (scroll) => this.openPantry(launcher, back, scroll) };
     sheet.setSubtitle('Food grown in your fields.');
     // View fields keeps the way back here, and this page's own way back (§22.6).

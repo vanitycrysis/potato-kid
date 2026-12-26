@@ -120,9 +120,8 @@ export class Dex {
     const sheet = this.sheets.open(
       {
         key: 'dex',
-        icon: 'icon_dex',
         title: 'Potato-Dex',
-        requestedHeight: 624,
+        requestedHeight: 794,
         update: () => this.update(),
         onEscape: () => false,
         onClose: () => this.closed(),
