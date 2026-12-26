@@ -25,6 +25,7 @@ import { KidsOnMap } from './kidsOnMap';
 import { PlantingNotes } from './plantingNotes';
 import { el, icon, tierLabel, ui } from './dom';
 import { NOTEBOOK_KEYS, Notebook } from './notebook';
+import { openMilestone } from './milestone';
 import { openOfflineSummary } from './offline';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
@@ -394,6 +395,11 @@ export class Hud {
     this.popup.add(m);
   }
 
+  /** Test hook: a milestone reached with the kids found so far. */
+  debugMilestone(potatokens: number): void {
+    this.onStep([{ type: 'earned', potatokens, reason: 'milestone' }]);
+  }
+
   /** Debug: treat `type` as found already (tests of the new-recipe card). */
   debugKnow(type: KidId): void {
     this.known.add(type);
@@ -435,6 +441,7 @@ export class Hud {
       ['rays-rare', 'ui_rays_rare'],
       ['receipt', 'ui_receipt'],
       ['next', 'icon_next'],
+      ['tick', 'icon_check'],
       ['back', 'icon_back'],
       ['plot-empty', 'ui_plot_empty'],
       ['plot-filling', 'ui_plot_filling'],
@@ -515,11 +522,12 @@ export class Hud {
   private statContent(key: 'materials' | 'potatokens' | 'kids'): BubbleContent {
     const g = this.scene.game;
     const s = g.state;
-    if (key === 'materials') return { title: 'Materials', value: `${formatExact(s.materials)} Materials`, lines: ['Kids on the map earn these. Spend them on buildings, plots, fields, names or Compendium returns.'] };
-    if (key === 'potatokens') return { title: 'Potatokens', value: `${formatExact(s.potatokens)} Potatokens`, lines: ['Spend these on instant Garden spawns or Compendium returns. Each action shows its cost before you spend.'] };
+    if (key === 'materials') return { title: 'Materials', glyph: 'icon_materials', value: `${formatExact(s.materials)} Materials`, lines: ['Kids on the map earn these. Spend them on buildings, plots, fields, names or Compendium returns.'] };
+    if (key === 'potatokens') return { title: 'Potatokens', glyph: 'icon_potatokens', value: `${formatExact(s.potatokens)} Potatokens`, lines: ['Spend these on instant Garden spawns or Compendium returns. Each action shows its cost before you spend.'] };
     const onMap = s.world.kids.length;
     return {
       title: 'Kids on map',
+      glyph: 'icon_kids',
       value: `${onMap} / ${g.capacity} on the map`,
       lines: ['Plot kids and farming kids are counted in their own pages. Capacity upgrades add map space.', ...(onMap >= g.capacity ? ['The map is full. Make room for another kid.'] : [])],
     };
@@ -860,6 +868,12 @@ export class Hud {
     }
     const at = this.queue.findIndex((c) => c.notBefore <= now);
     const next = this.queue[at];
+    // A milestone is a note of its own over the garden (D-126), once its turn comes.
+    if (next?.item.kind === 'milestone' && this.options.arrivals) {
+      this.queue.splice(at, 1);
+      openMilestone(this.sheets, kidRig!, this.scene.game.state.discoveredKids, next.item.kids, next.item.potatokens);
+      return;
+    }
     next?.refresh?.();
     if (!next || !this.fits(next.node)) return;
     this.queue.splice(at, 1);

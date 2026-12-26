@@ -203,7 +203,7 @@ export class LessonNotes {
     const title = el('h2', 'lesson-title', item.title);
     title.id = 'lesson-title';
     this.note.setAttribute('aria-labelledby', title.id);
-    const close = el('button', 'ui-button lesson-close', '×');
+    const close = el('button', 'ui-button lesson-close', icon('icon_close', '', 'ui-icon-28'));
     close.type = 'button';
     close.setAttribute('aria-label', t.actions.close);
     close.addEventListener('click', () => this.acknowledge(false));

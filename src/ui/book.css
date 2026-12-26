@@ -10,6 +10,17 @@
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
+/* --- Cards on a page ------------------------------------------------------------------- */
+.ui-surface {
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 8px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+}
+.ui-surface.is-now {
+  background: var(--ui-sage);
+}
+
 /* --- Panels: loose notes on the garden (a name, a lesson, a new kid) ------------------ */
 .name-bubble,
 .tutorial-card,
@@ -41,17 +52,6 @@
   box-shadow: 1px 3px 0 0 var(--ui-ink);
 }
 
-/* --- Cards on a page ------------------------------------------------------------------- */
-.ui-surface {
-  border: 1.3px solid var(--ui-cardEdge);
-  border-radius: 8px;
-  background: var(--ui-white);
-  box-shadow: 1px 3px 0 var(--ui-cardShade);
-}
-.ui-surface.is-now {
-  background: var(--ui-sage);
-}
-
 /* --- The bound book: stitched green cover, stacked pages, brass rings ------------------- */
 .sheet {
   border: 2px solid var(--ui-ink);
@@ -64,7 +64,7 @@
   font-size: 18px;
   line-height: 24px;
   /* The page starts 13 px in; words clear the rings on the left. */
-  padding: 11px 25px 28px 34px;
+  padding: 11px 31px 28px 34px;
 }
 /* The page and the edges of those under it, inside the cover's stitching. */
 .sheet::before {
@@ -349,6 +349,8 @@
   border: 0;
   border-radius: 10px;
   background: none;
+  font-size: 20px;
+  line-height: 24px;
   -webkit-text-stroke: 0.3px currentColor;
   transition: transform 120ms var(--ease-out);
 }
@@ -2479,6 +2481,536 @@ button.dex-tile:active {
 }
 .is-stage[data-kind='rare'] .ui-button.arrival-continue {
   margin: 22px 8px 2px;
+}
+
+/* --- Loose notes: news under the HUD, tips above the tray, the introduction, the way back in --------------- */
+.toast {
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 18px 13px;
+}
+.toast > img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.toast > .portrait {
+  flex: none;
+}
+.card-heading,
+.card-name {
+  font-size: 20px;
+  line-height: 24px;
+}
+.toast-reward .card-heading:not(:last-child) {
+  color: var(--ui-green);
+  font-size: 18px;
+  line-height: 22px;
+}
+.card-name {
+  font-size: 24px;
+  line-height: 28px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.card-line {
+  color: var(--ui-muted);
+  font-size: 17px;
+}
+.toast-button {
+  background: var(--page);
+}
+.toast-button::after {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  background: var(--ui-next) center / contain no-repeat;
+}
+.ui-button.card-close {
+  top: 6px;
+  right: 6px;
+}
+.lesson-note {
+  width: min(372px, calc(100vw - var(--ui-ml) - var(--ui-mr)));
+  min-height: 0;
+  padding: 14px 24px 22px;
+  gap: 6px;
+}
+.lesson-head {
+  gap: 10px;
+  min-height: 67px;
+  padding-right: 34px;
+}
+.ui-button.lesson-where {
+  --face: none;
+  width: 67px;
+  height: 67px;
+  margin-left: -8px;
+}
+.ui-button.lesson-where::before,
+.ui-button.lesson-where::after {
+  display: none;
+}
+.lesson-where > img {
+  width: 62px;
+  height: 62px;
+}
+.lesson-title,
+.lessons-lesson-title {
+  font-size: 22px;
+  line-height: 26px;
+  -webkit-text-stroke: 0.45px currentColor;
+}
+.ui-button.lesson-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.lesson-body,
+.lesson-route {
+  font-size: 20px;
+  line-height: 25px;
+}
+.lesson-route {
+  color: var(--ui-muted);
+  font-size: 18px;
+  line-height: 23px;
+}
+.lesson-route-label {
+  color: var(--ui-green);
+  font-weight: 400;
+}
+.lesson-footer {
+  margin-top: 12px;
+}
+.ui-button.lesson-ok {
+  min-width: 178px;
+  min-height: 52px;
+  font-size: 22px;
+}
+.tutorial-spot {
+  border: 3.5px solid var(--ui-yellow);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1.5px var(--ui-ink),
+    inset 0 0 0 1.5px var(--ui-ink);
+}
+.tutorial-card {
+  width: min(372px, 100%);
+  padding: 12px 24px 18px;
+}
+.tutorial-step {
+  color: var(--ui-green);
+  font-size: 18px;
+}
+.ui-button.tutorial-close {
+  margin-right: -12px;
+}
+.tutorial-title {
+  font-size: 30px;
+  line-height: 36px;
+  -webkit-text-stroke: 0.5px currentColor;
+}
+.tutorial-text {
+  font-size: 20px;
+  line-height: 25px;
+}
+.tutorial-hint,
+.tutorial-label {
+  color: var(--ui-muted);
+  font-size: 17px;
+}
+.tutorial-footer .ui-button {
+  min-height: 48px;
+  font-size: 20px;
+}
+.tutorial-next,
+.tutorial-finish {
+  min-width: 128px;
+}
+.banner {
+  padding: 12px 18px 14px;
+}
+.banner-title {
+  color: var(--ui-danger);
+  font-size: 20px;
+  line-height: 25px;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+.banner-body {
+  font-size: 17px;
+  line-height: 21px;
+}
+/* Welcome back: what the garden did, a line each between two rules. */
+.sheet[data-key='offline'] .sheet-title {
+  font-size: 36px;
+  line-height: 42px;
+}
+.sheet[data-key='offline'] .sheet-subtitle {
+  color: var(--ui-muted);
+  font-size: 20px;
+  line-height: 26px;
+}
+.sheet[data-key='offline'] .sheet-body {
+  text-align: center;
+}
+.sheet[data-key='offline'] .sheet-section {
+  margin: 0;
+  color: var(--ui-green);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 26px;
+  -webkit-text-stroke: 0;
+}
+.sheet[data-key='offline'] .stats {
+  gap: 0;
+  margin: 12px 0;
+  padding: 6px 0;
+  border: solid var(--ui-line);
+  border-width: 1.4px 0;
+  text-align: left;
+}
+.sheet[data-key='offline'] .stats + .offline-food-lines {
+  margin-top: 0;
+}
+.sheet[data-key='offline'] .stat-row {
+  gap: 13px;
+  min-height: 72px;
+}
+.stat-row > img {
+  width: 56px;
+  height: 56px;
+}
+.stat-label {
+  font-size: 20px;
+  line-height: 24px;
+}
+.stat-exact {
+  color: var(--ui-muted);
+  font-size: 17px;
+}
+.stat-value {
+  color: var(--ui-green);
+  font-size: 30px;
+  line-height: 34px;
+  -webkit-text-stroke: 0.5px currentColor;
+}
+.offline-food-lines .stat-row {
+  min-height: 52px;
+}
+.offline-food-lines .stat-row > img {
+  width: 42px;
+  height: 42px;
+  margin: 0 7px;
+}
+.offline-food-lines .stat-value {
+  font-size: 22px;
+}
+.sheet[data-key='offline'] .sheet-body-text:last-child {
+  color: var(--ui-muted);
+  font-size: 18px;
+}
+
+.sheet[data-key='milestone'] .sheet-subtitle {
+  color: var(--ui-green);
+  font-size: 22px;
+  line-height: 28px;
+}
+.milestone-kids {
+  display: grid;
+  grid-template-columns: repeat(5, 57px);
+  justify-content: center;
+  gap: 18px 7px;
+  margin: 24px 0 0;
+}
+.milestone-kid {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 73px;
+  border: 1.4px solid var(--ui-line);
+  border-radius: 5px;
+  background: var(--ui-paper);
+}
+.milestone-tick {
+  position: absolute;
+  right: -3px;
+  bottom: -6px;
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  padding: 3px;
+  border: 1.4px solid var(--ui-ink);
+  border-radius: 50%;
+  background: var(--ui-yellow);
+}
+.milestone-award {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 34px 0 26px;
+  color: var(--ui-green);
+  font-size: 25px;
+  line-height: 32px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.milestone-coin {
+  width: 74px;
+  height: 74px;
+}
+
+/* --- The name of a stat: its mark, then how much of it there is ------------------------------ */
+.name-bubble {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 6px 14px;
+}
+.name-bubble > .ui-icon {
+  width: 44px;
+  height: 44px;
+}
+.name-bubble-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.name-bubble-value {
+  padding-right: 34px;
+  font-size: 22px;
+  line-height: 26px;
+}
+.name-bubble-lines {
+  grid-column: 1 / -1;
+}
+
+/* --- Smaller pages ------------------------------------------------------------------------- */
+.icon-guide-row {
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1.4px solid var(--ui-line);
+}
+.icon-guide-row > .ui-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+.icon-guide-title {
+  color: var(--ui-green);
+  font-size: 20px;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.icon-guide-line {
+  font-size: 17px;
+  line-height: 21px;
+}
+.sheet[data-key='mapview'] .sheet-body {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-content: start;
+  gap: 16px 10px;
+}
+.mapview-level {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  text-align: center;
+}
+.ui-button.mapview-button {
+  grid-column: span 2;
+  width: auto;
+  min-height: 52px;
+  margin: 0;
+  font-size: 18px;
+}
+.mapview-button.is-wide {
+  grid-column: span 3;
+}
+.field-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.field-head .field-food {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.field-head .field-food > .ui-icon-32 {
+  width: 54px;
+  height: 54px;
+}
+.field-head .feed-name {
+  font-size: 24px;
+  line-height: 28px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.field-head > .ui-button.plot-action-full {
+  flex: none;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  padding-inline: 16px;
+  font-size: 18px;
+}
+.field-kids-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.field-kids-head > * {
+  margin: 0;
+}
+.field-kids-head > h4 {
+  color: var(--ui-green);
+  font-size: 22px;
+  line-height: 28px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.field-rules {
+  display: flex;
+  flex-direction: column;
+}
+.field-rules > .sheet-helper {
+  margin: 0;
+  font-size: 17px;
+  line-height: 21px;
+}
+.field-worker {
+  padding: 12px 14px 16px;
+}
+.field-worker .plot-confirm-actions > .ui-button {
+  flex: 1 1 100px;
+  font-size: 18px;
+}
+.field-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field-foot > .ui-button.plot-action-full {
+  margin: 0;
+  font-size: 18px;
+}
+.picker-helpers {
+  gap: 3px;
+}
+.picker-helpers > .sheet-helper {
+  font-size: 16px;
+  line-height: 19px;
+}
+.picker-row {
+  min-height: 78px;
+  padding: 8px 12px 10px;
+}
+.picker-row.is-selected {
+  outline: 2.5px solid var(--ui-green);
+  outline-offset: -2.5px;
+  background: var(--ui-sage);
+}
+.picker-row-name {
+  font-size: 20px;
+}
+.picker-check {
+  appearance: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1.7px solid var(--ui-ink);
+  border-radius: 7px;
+  background: var(--ui-white);
+}
+.picker-check:checked {
+  background: var(--ui-tick) center / 19px no-repeat var(--ui-yellow);
+}
+.picker-check:focus-visible {
+  outline: 3px solid var(--ui-yellow);
+  outline-offset: 2px;
+}
+.picker-lines {
+  padding-top: 8px;
+  border-top: 1.4px solid var(--ui-line);
+}
+.picker-line:not(:first-child) {
+  color: var(--ui-muted);
+}
+
+/* --- Rosters, foods to choose, and the Compendium's cards ------------------------------------ */
+.plot-kids > .plot-kid {
+  min-height: 68px;
+  padding: 4px 0;
+  border-bottom: 1.4px solid var(--ui-line);
+}
+.plot-kids > .plot-kid:last-child {
+  border-bottom: 0;
+}
+.plot-kids {
+  gap: 0;
+}
+.field-roster {
+  gap: 10px;
+}
+.sheet .dex-home-confirm-title {
+  color: var(--ui-green);
+  font-size: 22px;
+  line-height: 28px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.feed-row.is-selected {
+  outline: 2.5px solid var(--ui-green);
+  outline-offset: -1px;
+  border-radius: 8px;
+  background: var(--ui-sage);
+}
+.feed-row:has(.field-choose) {
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 10px;
+  box-shadow: none;
+}
+.feed-row:has(.field-choose) > img {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.ui-button.field-choose {
+  flex-basis: 118px;
+}
+.comp-list {
+  gap: 12px;
+}
+.comp-card {
+  padding: 10px 14px 16px;
+}
+.comp-name {
+  font-size: 22px;
+  line-height: 26px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.ui-button.comp-buy {
+  font-size: 18px;
+  line-height: 22px;
+}
+.comp-buy > :last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coin-flight {
+  position: fixed;
+  z-index: 60;
+  width: 38px;
+  height: 38px;
+  margin: -19px;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

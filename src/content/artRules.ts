@@ -243,7 +243,13 @@ export function rigCoverage(rig: KidRig, kids: KidDef[], delivered: Set<string>,
 }
 
 /** Palette tokens the engine and `hud.css` read from ui_v2.json (typography is checked too). */
-export const UI_PALETTE_KEYS = ['world', 'ink', 'sage', 'sceneryInk', 'disabled'] as const;
+// prettier-ignore
+export const UI_PALETTE_KEYS = [
+  'world', 'ink', 'muted', 'disabled', 'sceneryInk', 'paper', 'pageTop', 'page', 'pageFoot', 'white', 'chipFoot', 'sage', 'tintYellow', 'tintPink',
+  'tintBlue', 'green', 'greenLight', 'greenDark', 'stitch', 'buttonStitch', 'red', 'danger', 'yellow', 'line', 'cardEdge', 'cardShade', 'panelStitch',
+  'pageEdge', 'stack1', 'stack2', 'second', 'small', 'secondBase', 'off', 'offBase', 'rail', 'railEdge', 'corner', 'unknown', 'photo', 'photoShade',
+  'sun', 'orbit', 'firefly', 'fireflySmall', 'bookmark2', 'bookmark3', 'bookmarkShelf', 'scrim',
+] as const;
 
 /**
  * GUI token coverage (D-036): every colour and the type on screen come from Codex's

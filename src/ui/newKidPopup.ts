@@ -6,7 +6,7 @@ import { AnimatedPortrait } from './animatedPortrait';
 import { bodyBox } from '../content/artRules';
 import { wildBox, withSleeve } from './portrait';
 import { el, icon, tierLabel } from './dom';
-import { Q } from './motion';
+import { flyTo, Q } from './motion';
 import { enter, leave, trimmings, type Kind } from './newKidShow';
 
 // The new-kid popup (D-087, D-088, docs/archive/GUI_MVP.md §27.4-27.5, Codex's design): a large
@@ -324,6 +324,8 @@ export class NewKidPopup {
     if (!this.open) return;
     const queue = this.queue();
     const shown = this.open.meeting;
+    const award = this.open.dialog.querySelector<HTMLImageElement>('.arrival-award > img');
+    if (award) flyTo(award, document.querySelector('.hud-potatokens img'));
     this.unmount();
     if (queue[0] === shown) queue.shift();
     this.persist();

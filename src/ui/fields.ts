@@ -355,7 +355,19 @@ export class FieldSheets {
       this.sheets.close();
     });
     const body = () => sheet.body;
-    sheet.body.append(note.node, foodLine, changeFood, kidsHeading, count, ...rules, rate, rail, assign, roster, takeAll, reviewBox, pantry, find);
+    sheet.body.append(
+      note.node,
+      el('div', 'ui-surface field-head', foodLine, changeFood),
+      rate,
+      rail,
+      el('div', 'field-kids-head', kidsHeading, count),
+      el('div', 'field-rules', ...rules),
+      roster,
+      assign,
+      takeAll,
+      reviewBox,
+      el('div', 'field-foot', pantry, find),
+    );
 
     let review = options.review ?? false;
     /** The roster the review shows: Take all back returns exactly these, or nobody (§22.5). */
@@ -436,7 +448,7 @@ export class FieldSheets {
         }
       }
       // Live: the count, the rate, the next bite, the room, and what can be pressed now.
-      const c = `${f.workers.length} / ${this.fm.kidsPerField} kids farming`;
+      const c = `${f.workers.length} / ${this.fm.kidsPerField}`;
       if (count.textContent !== c) count.textContent = c;
       const perHour = this.game.fieldRate(i) * 3600;
       const r = !f.food ? 'Choose a food to start.' : f.workers.length === 0 ? 'Paused · Assign a kid to keep farming.' : `${perHour % 1 === 0 ? perHour : perHour.toFixed(1)} ${perHour === 1 ? 'bite' : 'bites'} per hour · Next bite in ${formatDuration(Math.ceil((1 - f.progress) / this.game.fieldRate(i)))}`;

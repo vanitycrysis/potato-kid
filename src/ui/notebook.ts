@@ -147,7 +147,7 @@ export class Notebook {
    */
   openMapView(launcher: HTMLElement | null, scrollTop = 0): void {
     const at = this.scene.bandCentre();
-    const sheet = this.sheets.open({ key: 'mapview', title: 'Map view', requestedHeight: 620, update: () => render() }, launcher);
+    const sheet = this.sheets.open({ key: 'mapview', title: 'Map view', requestedHeight: 420, update: () => render() }, launcher);
     sheet.setSubtitle('Pinch the map with two fingers.');
     const level = el('p', 'sheet-section mapview-level');
     level.setAttribute('aria-live', 'polite');
@@ -172,6 +172,7 @@ export class Notebook {
       this.sheets.close();
     });
     const done = button('Done', () => this.sheets.close());
+    for (const b of [find, done]) b.classList.add('is-wide');
     sheet.body.append(level, out, reset, zin, find, done, far, near);
     sheet.scrollTo(scrollTop);
     let shown = '';

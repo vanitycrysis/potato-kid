@@ -11,7 +11,7 @@ export interface SheetSpec {
   /** Which sheet (the tray cell that opened it shows as selected). */
   key: string;
   title: string;
-  /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx). */
+  /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx); a panel is as tall as what it says, up to it. */
   requestedHeight: number;
   /** A loose note instead of the bound book (Welcome back). */
   look?: 'panel';
@@ -226,6 +226,7 @@ export class Sheets {
     const watch = new ResizeObserver(() => this.place());
     watch.observe(bar);
     watch.observe(footer);
+    if (spec.look === 'panel') new MutationObserver(() => this.place()).observe(body, { childList: true });
     this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null };
     this.announcedRoot = undefined;
     this.place();
@@ -335,12 +336,16 @@ export class Sheets {
     const ml = Math.max(8, inset.left);
     const mr = Math.max(8, inset.right);
     const ua = h - st - sb - this.bannerSpace();
-    const height = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
+    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
+    const panel = c.spec.look === 'panel';
+    // A loose note ends where its words do, and lies a little below the middle of the garden.
+    const height = panel ? this.wanted(c, most) : most;
+    const lift = panel && !compact ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : 0;
     const width = Math.min(600, w - ml - mr);
     c.sheet.style.width = `${width}px`;
     c.sheet.style.height = `${Math.max(0, height)}px`;
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
-    c.sheet.style.bottom = `${sb + hidden}px`;
+    c.sheet.style.bottom = `${sb + hidden + lift}px`;
     c.sheet.dataset.compact = String(compact);
     this.fitBar(c);
     // Lists watching for visibility must re-target before the next intersection check, or
@@ -350,6 +355,16 @@ export class Sheets {
       this.announcedRoot = root;
       c.sheet.dispatchEvent(new Event(SCROLLER_CHANGE));
     }
+  }
+
+  /** How tall a panel is with all of its body in view, at most `most`. */
+  private wanted(c: { sheet: HTMLElement; body: HTMLElement }, most: number): number {
+    c.sheet.style.height = `${Math.max(0, most)}px`;
+    // Its words' own height: the body's box is stretched to fill the sheet.
+    const last = c.body.lastElementChild;
+    if (!last) return most;
+    const end = last.getBoundingClientRect().bottom + c.body.scrollTop + parseFloat(getComputedStyle(last).marginBottom);
+    return Math.min(most, Math.ceil(most - (c.body.getBoundingClientRect().bottom - end)));
   }
 
   /**

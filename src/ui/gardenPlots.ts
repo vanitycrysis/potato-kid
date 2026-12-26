@@ -6,6 +6,7 @@ import type { Arrivals } from './arrivals';
 import { el, icon, tierName } from './dom';
 import { refusalText } from './feedback';
 import { formatDuration, formatExact, formatTimeLeft } from './format';
+import { A, play, Q, turnTab } from './motion';
 import { chance, oddsLines, type PlantingNotes } from './plantingNotes';
 import { kindMark } from './plotRoute';
 import { portrait } from './portrait';
@@ -164,10 +165,13 @@ export class GardenPlots {
   /** Shows one of the Garden's parts, from its start. */
   select(tab: GardenTab): void {
     if (this.tab === tab) return;
+    const from = document.getElementById(`garden-tab-${this.tab}`);
     this.tab = tab;
     this.overview.showTab();
     this.overview.update();
     this.sheet.scrollTo(0);
+    const to = document.getElementById(`garden-tab-${tab}`);
+    if (to) turnTab(from, to, this.overview.nodes.filter((n) => !n.hidden));
   }
 
   update(): void {
@@ -531,7 +535,8 @@ export class GardenPlots {
     const harvest = this.harvestButton(i, 'plot-action-full plot-harvest ui-primary');
     const actions = el('div', 'plot-actions', add, review);
     const lockIcon = icon('icon_lock', '', 'ui-icon-24');
-    const node = el('div', 'plot-row ui-surface', el('span', 'plot-picture'), el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, view, harvest);
+    const picture = el('span', 'plot-picture');
+    const node = el('div', 'plot-row ui-surface', picture, el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, view, harvest);
     let shape = '';
     // Null until first drawn: an empty plot's key is '' too, and still needs its spaces.
     let slotsFor: string | null = null;
@@ -543,6 +548,8 @@ export class GardenPlots {
         const started = p.state === 'growing' || p.state === 'ready';
         const s = `${p.state}`;
         if (s !== shape) {
+          // Ripe while it is looked at: the plant springs up.
+          if (shape === 'growing' && p.state === 'ready') play(picture, 320, (u) => ({ scale: 0.45 + 0.55 * Q(u, 0, 320) + 0.11 * A(u, 0, 320), rotate: `${-11 * A(u, 0, 320)}deg` }));
           shape = s;
           node.dataset.state = p.state;
           lockIcon.hidden = !locked;
@@ -991,7 +998,7 @@ export class GardenPlots {
     };
     for (const k of [...live()].sort((a, b) => a.id - b.id)) number(k.id, k.type);
 
-    const back = this.sheet.setBack({ label: 'Back to plots', run: () => this.show({ kind: 'overview' }, true) });
+    this.sheet.setBack({ label: 'Back to plots', run: () => this.show({ kind: 'overview' }, true) });
     const helpers = el(
       'div',
       'picker-helpers',
