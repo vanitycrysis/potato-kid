@@ -114,12 +114,18 @@ export class Sheets {
     /** Height taken by a persistent banner (+ its 8 px gap), which the sheet must not cover. */
     private readonly bannerSpace: () => number,
     private readonly reducedMotion: boolean,
+    private readonly pageTurn = true,
   ) {
     window.addEventListener('resize', () => this.place());
     // A soft keyboard may shrink only the visual viewport: the sheet follows it, so its
     // lower controls stay above the keyboard (GUI_MVP §2; Codex review, PR #41).
     window.visualViewport?.addEventListener('resize', () => this.place());
     window.visualViewport?.addEventListener('scroll', () => this.place());
+  }
+
+  /** Whether the open book's pages turn: not under reduced motion, nor while it is still on its way up. */
+  get turns(): boolean {
+    return this.pageTurn && !this.reducedMotion && this.current?.opening?.playState !== 'running';
   }
 
   get isOpen(): boolean {
