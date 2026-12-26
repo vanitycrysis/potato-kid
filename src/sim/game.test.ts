@@ -3,8 +3,8 @@ import { content } from '../content';
 import type { Content } from '../content/types';
 import { Game, type GameEvent } from './game';
 import { createRng } from './rng';
-import { addKid, defaultBox, type Kid } from './world';
-import { gaps, kidRect } from './space';
+import { addKid, createWorld, defaultBox, type Kid } from './world';
+import { FOOT, gaps, isFree, kidRect, standsIn } from './space';
 
 const bounds = { minX: 0, minY: 0, maxX: 1000, maxY: 1000 };
 const garden = { x: 500, y: 200 };
@@ -286,19 +286,14 @@ describe('no overlap (D-039, D-043 boxes)', () => {
 });
 
 describe('scenery obstacles (map v2)', () => {
-  const obstacle = { box: { minX: 400, minY: 400, maxX: 600, maxY: 600 }, circle: { x: 500, y: 600, r: 100 } };
+  const obstacle = { box: { minX: 400, minY: 400, maxX: 600, maxY: 600 } };
 
   it('kids never spawn or land inside scenery', () => {
     const game = new Game(testContent({ intervalSeconds: 1, capacity: 20 }), { bounds, spawnAt: { x: 500, y: 520 }, obstacles: [obstacle] }, 3);
     for (let s = 0; s < 200; s++) game.step([]);
     expect(game.state.world.kids.length).toBeGreaterThan(5);
     for (const k of game.state.world.kids) {
-      const r = kidRect(k);
-      const g = gaps(r, obstacle.box);
-      expect(Math.max(g.dx, g.dy)).toBeGreaterThanOrEqual(-1e-6);
-      const nx = Math.min(r.maxX, Math.max(r.minX, 500));
-      const ny = Math.min(r.maxY, Math.max(r.minY, 600));
-      expect(Math.hypot(nx - 500, ny - 600)).toBeGreaterThanOrEqual(100 - 1e-6);
+      expect(standsIn(obstacle, k.x, k.y)).toBe(false);
     }
   });
 
@@ -310,15 +305,26 @@ describe('scenery obstacles (map v2)', () => {
     for (let s = 0; s < 2000; s++) {
       game.step([]);
       for (const k of game.state.world.kids) {
-        const g = gaps(kidRect(k), obstacle.box);
-        expect(Math.max(g.dx, g.dy)).toBeGreaterThanOrEqual(-1e-6);
+        expect(standsIn(obstacle, k.x, k.y)).toBe(false);
       }
     }
+  });
+
+  it('only their feet are stopped: a kid may stand close behind a tree, its body over it (D-125)', () => {
+    const world = createWorld(bounds, [obstacle]);
+    const box = { left: -60, top: -120, right: 60, bottom: 0 };
+    // Just behind and just before its ground, and close beside it.
+    expect(isFree(world, box, 500, 400)).toBe(true);
+    expect(isFree(world, box, 500, 420)).toBe(false);
+    expect(isFree(world, box, 500, 600 + FOOT.depth)).toBe(true);
+    expect(isFree(world, box, 500, 600 + FOOT.depth - 5)).toBe(false);
+    expect(isFree(world, box, 600 + FOOT.half, 500)).toBe(true);
+    expect(isFree(world, box, 600 + FOOT.half - 5, 500)).toBe(false);
   });
 });
 
 describe('a save from another map (D-071)', () => {
-  const obstacle = { box: { minX: 400, minY: 400, maxX: 600, maxY: 600 }, circle: { x: 500, y: 600, r: 100 } };
+  const obstacle = { box: { minX: 400, minY: 400, maxX: 600, maxY: 600 } };
 
   it('a loaded kid standing in scenery, or in another kid, moves to a free spot clear of its partners', () => {
     const c = testContent({ tutorialSpawns: 0, startingKids: 0 });
@@ -338,7 +344,7 @@ describe('a save from another map (D-071)', () => {
     const at = (id: number) => kids.find((k) => k.id === id)!;
     // Out of the rock, and touching no other kid's box.
     for (const k of kids) {
-      expect(Math.max(gaps(kidRect(k), obstacle.box).dx, gaps(kidRect(k), obstacle.box).dy)).toBeGreaterThanOrEqual(-1e-6);
+      expect(standsIn(obstacle, k.x, k.y)).toBe(false);
       for (const o of kids) if (o !== k) expect(Math.max(gaps(kidRect(k), kidRect(o)).dx, gaps(kidRect(k), kidRect(o)).dy)).toBeGreaterThanOrEqual(-1e-6);
     }
     // The plain landed clear of the water: nothing fuses after loading.

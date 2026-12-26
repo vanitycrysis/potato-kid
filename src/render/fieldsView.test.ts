@@ -4,9 +4,8 @@ import { assignPads, fieldAt, fieldRect } from './fieldsView';
 
 const site = (x: number) => ({
   worldGround: [x, 1000] as [number, number],
-  sourcePivot: [256, 400] as [number, number],
   scale: 1,
-  reserveRelative: [-216, -464, 216, 104] as [number, number, number, number],
+  bed: [-216, -464, 216, 104] as [number, number, number, number],
   workerFeetRelative: [
     [-108, -275],
     [108, -275],

@@ -15,18 +15,11 @@ const checkOnly = process.argv.includes('--check-only');
 /** Where each asset family is exported, and its contract. */
 const FAMILIES = [
   { prefix: 'kid_', dir: 'assets/sprites/kids', size: [256, 256], padding: 8, opaque: false },
-  { prefix: 'building_', dir: 'assets/sprites/buildings', size: [512, 512], padding: 8, opaque: false },
   { prefix: 'fx_shadow', dir: 'assets/sprites/fx', size: [128, 64], padding: 0, opaque: false },
   // Part B round 2: shared celebration/orbit canvases surround a 256px kid.
   { prefix: 'fx_fusion_', dir: 'assets/sprites/fx', size: [320, 320], padding: 8, opaque: false },
   { prefix: 'fx_discovery_', dir: 'assets/sprites/fx', size: [320, 320], padding: 8, opaque: false },
   { prefix: 'fx_', dir: 'assets/sprites/fx', size: [256, 256], padding: 8, opaque: false },
-  // Scrolling map v2 (D-040, ASSETS.md): opaque seamless ground tiles, transparent path
-  // decals that meet the tile edges, small decor and larger landmarks.
-  { prefix: 'ground_', dir: 'assets/maps/tiles', size: [256, 256], padding: 0, opaque: true },
-  { prefix: 'path_', dir: 'assets/maps/tiles', size: [256, 256], padding: 0, opaque: false },
-  { prefix: 'decor_', dir: 'assets/maps/decor', size: [256, 256], padding: 8, opaque: false },
-  { prefix: 'landmark_', dir: 'assets/maps/decor', size: [512, 512], padding: 8, opaque: false },
   // GUI is native DOM SVG (ASSETS.md v2): validated and copied as SVG, never rasterized.
   { prefix: 'icon_', dir: 'assets/ui', copySvg: true },
   { prefix: 'badge_', dir: 'assets/ui', copySvg: true },
@@ -37,13 +30,14 @@ const FAMILIES = [
   { prefix: 'android_splash', dir: 'art/exports/android', size: [1152, 1152], padding: 0, opaque: false },
 ];
 const NAME = /^[a-z0-9]+(_[a-z0-9]+)*$/;
-/** Superseded sources kept in art/src for history but never exported (D-040: no single map plate). */
-const HISTORICAL = new Set(['map_garden']);
+/** Drawn by `npm run map:build` from art/applebrook (D-125), which owns the map: sidecars may name them. */
+const FROM_MAP = new Set(['fx_plant_plot', 'fx_plant_ready']);
+const MAP_DATA = 'applebrook_v1.json';
 /** Authored sidecars (ChatGPT): validated and copied to assets/data, never hand-maintained output. */
 const DATA_SRC = join(ROOT, 'art/data');
 const DATA_OUT = 'assets/data';
 /** Any string in a sidecar that looks like an asset ID must name a delivered source. */
-const ASSET_REF = /^(kid|fx|ground|path|decor|landmark|building|icon|ui|badge)_[a-z0-9_]+$/;
+const ASSET_REF = /^(kid|fx|icon|ui|badge)_[a-z0-9_]+$/;
 /** Generated files from the previous run, so removed or renamed sources don't leave stale PNGs. */
 const MANIFEST = join(ROOT, 'art/.export-manifest.json');
 /**
@@ -51,9 +45,9 @@ const MANIFEST = join(ROOT, 'art/.export-manifest.json');
  * 1 px clear margin, so edges filter cleanly) and the crop is recorded in a generated
  * `assets/data/trim.json` as [x, y, w, h, canvasW, canvasH]. The engine rebuilds each
  * texture with Pixi's orig/trim rects, so every pivot and anchor still refers to the
- * authored canvas; only the decoded memory shrinks. Tiles and paths stay full size.
+ * authored canvas; only the decoded memory shrinks.
  */
-const TRIM_PREFIXES = ['kid_', 'fx_', 'decor_', 'landmark_', 'building_'];
+const TRIM_PREFIXES = ['kid_', 'fx_'];
 const TRIM_OUT = join(ROOT, 'assets/data/trim.json');
 const trims = {};
 
@@ -128,11 +122,10 @@ function kidNameProblem(name) {
   return null;
 }
 
-const sourceNames = new Set(svgs.map((f) => basename(f, '.svg')).filter((n) => !HISTORICAL.has(n)));
+const sourceNames = new Set(svgs.map((f) => basename(f, '.svg')));
 
 for (const file of svgs) {
   const name = basename(file, '.svg');
-  if (HISTORICAL.has(name)) continue;
   const fam = familyOf(name);
   if (!NAME.test(name)) problems.push(`${name}: name must be lowercase snake_case`);
   if (!fam) {
@@ -261,7 +254,7 @@ pending.push({
 
 // Authored sidecars: parse, check every asset reference resolves to a delivered source,
 // and check the rig's clips only use body frames every body actually has.
-const dataFiles = existsSync(DATA_SRC) ? readdirSync(DATA_SRC).filter((f) => f.endsWith('.json')) : [];
+const dataFiles = existsSync(DATA_SRC) ? readdirSync(DATA_SRC).filter((f) => f.endsWith('.json') && f !== MAP_DATA) : [];
 for (const f of dataFiles) {
   const label = `art/data/${f}`;
   let json;
@@ -274,7 +267,7 @@ for (const f of dataFiles) {
   const missing = new Set();
   const walk = (v) => {
     if (typeof v === 'string') {
-      if (ASSET_REF.test(v) && !sourceNames.has(v)) missing.add(v);
+      if (ASSET_REF.test(v) && !sourceNames.has(v) && !FROM_MAP.has(v)) missing.add(v);
     } else if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };

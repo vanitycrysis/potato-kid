@@ -2,6 +2,8 @@ import { Container, Sprite, Texture } from 'pixi.js';
 import { activityEffects, wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
 import type { Activity, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
+import { BOIL } from './boil';
+import { InkSprite } from './ink';
 import { heldLook } from './look';
 
 const DEG = Math.PI / 180;
@@ -51,14 +53,14 @@ export class KidRigView {
   private readonly canvas = new Container();
   /** The farming stamp, made on the first landing (D-089). */
   private stamp: Sprite | null = null;
-  private readonly body = new Sprite();
+  private readonly body = new InkSprite();
   private readonly faceAttach = new Container();
-  private readonly face = new Sprite();
+  private readonly face = new InkSprite();
   /** What a wild kid's body frame draws over its face (`WildBodyFrame.front`), made on first use. */
-  private wildFront: Sprite | null = null;
+  private wildFront: InkSprite | null = null;
   /** The clip asks for a body frame that isn't loaded: the stand shows instead. */
   private poseMissing = false;
-  private readonly parts: { attachTo: string; asset: string; attach: Container; delta: Container; sprite: Sprite; pivot: Vec2; fit: Vec2 }[] = [];
+  private readonly parts: { attachTo: string; asset: string; attach: Container; delta: Container; sprite: InkSprite; pivot: Vec2; fit: Vec2 }[] = [];
   private readonly shadow: Sprite;
   private readonly fxBehind = new Container();
   private readonly fxAbove = new Container();
@@ -106,7 +108,7 @@ export class KidRigView {
     // A wild body replaces every shared body and costume layer: no legacy prop over it.
     const costume = this.wildType ? undefined : rig.costumes[kid.type];
     const face = rig.faces[kid.look.face]!;
-    this.face.anchor.set(face.sourcePivot[0] / rig.canvas[0], face.sourcePivot[1] / rig.canvas[1]);
+    this.face.setAnchor(face.sourcePivot[0] / rig.canvas[0], face.sourcePivot[1] / rig.canvas[1]);
     this.faceAttach.addChild(this.face);
     if (this.wildType) {
       this.faceAttach.position.set(this.wildType.faceAnchorPx[0], this.wildType.faceAnchorPx[1]);
@@ -114,8 +116,8 @@ export class KidRigView {
     }
 
     const makePart = (c: NonNullable<typeof costume>['components'][number]) => {
-      const sprite = new Sprite(this.tex(c.asset));
-      sprite.anchor.set(c.sourcePivot[0] / rig.canvas[0], c.sourcePivot[1] / rig.canvas[1]);
+      const sprite = new InkSprite(this.tex(c.asset));
+      sprite.setAnchor(c.sourcePivot[0] / rig.canvas[0], c.sourcePivot[1] / rig.canvas[1]);
       const fit = c.fitByBody[kid.look.body] ?? [1, 1];
       sprite.scale.set(fit[0], fit[1]);
       const delta = new Container();
@@ -212,8 +214,7 @@ export class KidRigView {
 
   /** Position comes from the sim (already interpolated or resolved); `dt` is real seconds. */
   update(x: number, y: number, activity: Activity, held: boolean, dt: number): void {
-    this.root.position.set(x, y);
-    this.root.zIndex = held ? 1e6 : y;
+    this.place(x, y, held ? 1e6 : y);
 
     const { clip, name, time, reverse } = this.picker.advance(activity, held, dt);
     this.lastClip = name;
@@ -248,8 +249,7 @@ export class KidRigView {
    * A wild kid shows a motion clip on its own body; any other clip it has no drawing for.
    */
   updatePosed(x: number, y: number, clipName: string, t: number): void {
-    this.root.position.set(x, y);
-    this.root.zIndex = y;
+    this.place(x, y, y);
     this.lastClip = clipName;
     const clip = this.rig.clips[clipName];
     if (!clip || (this.wildType && !clip.motion)) return;
@@ -266,8 +266,7 @@ export class KidRigView {
    * in the sim, it plays the clip once from `t` seconds while the scene slides it to its partner.
    */
   updateGhost(x: number, y: number, t: number): void {
-    this.root.position.set(x, y);
-    this.root.zIndex = y;
+    this.place(x, y, y);
     this.lastClip = 'fusion_parent';
     const clip = this.rig.clips.fusion_parent;
     if (clip) this.apply(frameAt(clip, t, false), undefined, 0);
@@ -282,8 +281,7 @@ export class KidRigView {
    * blinks as usual. Reduced motion: standing, blinking only, no stamp. `ms`: the field's clock.
    */
   updateFarming(x: number, y: number, ms: number, dt: number): void {
-    this.root.position.set(x, y);
-    this.root.zIndex = y;
+    this.place(x, y, y);
     this.lastClip = 'farming';
     this.shadow.alpha = 1;
     const clip = this.rig.clips[FARM_CLIP];
@@ -304,11 +302,10 @@ export class KidRigView {
    * A kid in a decoration's slot (D-090, Codex's kid_activity_v1): fixed there, it plays the
    * slot's clip (`decoration_sitting`, `decoration_splash`) in a loop phased by its id, sorting
    * at `depth` between the decoration's back and front. A wild kid uses its own bob. Reduced
-   * motion: the clip's still frame. Returns the frame index shown (-1: still), for the splash.
+   * motion: the clip's still frame. `at`: seconds into the clip, when something else keeps its time.
    */
-  updateVisiting(x: number, y: number, clipName: string, depth: number, ms: number, dt: number): number {
-    this.root.position.set(x, y);
-    this.root.zIndex = depth;
+  updateVisiting(x: number, y: number, clipName: string, depth: number, ms: number, dt: number, at?: number): void {
+    this.place(x, y, depth);
     this.shadow.alpha = 1;
     this.showStamp(false);
     // A one-shot under way (the drop that seated it) and any effect (a discovery) play out
@@ -318,16 +315,50 @@ export class KidRigView {
     this.lastClip = clipName;
     const clip = this.rig.clips[clipName];
     const period = clip ? clip.frames.length / clip.fps : 0;
-    const t = period > 0 ? (((ms / 1000 + ((this.kid.id * 1301) % 1500) / 1000) % period) + period) % period : 0;
-    const index = !this.reducedMotion && clip ? Math.floor(t * clip.fps) % clip.frames.length : -1;
+    const t = at ?? (period > 0 ? (((ms / 1000 + ((this.kid.id * 1301) % 1500) / 1000) % period) + period) % period : 0);
     if (this.wildType) {
       this.applyWild(this.wildFrame(clipName, t), this.blink(dt));
-      return index;
+      return;
     }
     const frame = this.reducedMotion || !clip ? this.staticFrame(clipName) : frameAt(clip, t, false);
     this.apply(frame, this.blink(dt));
     this.drawMarks(undefined);
-    return index;
+  }
+
+  /** Its ground point and depth; upright and its own size until a swing says otherwise. */
+  private place(x: number, y: number, depth: number): void {
+    this.root.position.set(x, y);
+    this.root.zIndex = depth;
+    this.root.rotation = 0;
+    this.root.scale.set(1);
+  }
+
+  /** Carries it along with what it sits on (the swing), after its frame has placed it. */
+  carry(m: { x: number; y: number; k: number; lean: number }): void {
+    this.root.position.set(this.root.x + m.x, this.root.y + m.y);
+    this.root.rotation = m.lean;
+    this.root.scale.set(m.k);
+  }
+
+  /** Shows redraw `n` of its outlines (line boil, D-108), each kid in its own turn; null: as drawn. */
+  boil(n: number | null): void {
+    const v = n === null ? -1 : (n + this.kid.id) % BOIL.variants;
+    this.body.redraw(v);
+    this.face.redraw(v);
+    this.wildFront?.redraw(v);
+    for (const p of this.parts) p.sprite.redraw(v);
+  }
+
+  /** The middle of its face as it is drawn now, about its ground, in world units. */
+  get faceAt(): { x: number; y: number } {
+    // Through all that carries it: a pose turns, lifts and stretches the drawing about its ground,
+    // and a swing leans the whole kid (Codex review, #165).
+    const at = { x: this.faceAttach.x, y: this.faceAttach.y };
+    for (const c of [this.canvas, this.rigC, this.scaled, this.root]) {
+      c.updateLocalTransform();
+      c.localTransform.apply(at, at);
+    }
+    return { x: at.x - this.root.x, y: at.y - this.root.y };
   }
 
   /** Source px to world units for this kid (its rig scale and its look's). */
@@ -417,7 +448,7 @@ export class KidRigView {
     const explicit = f.faceState && f.faceState !== 'inherit' ? f.faceState : undefined;
     const faceState = explicit ?? blinkFace ?? OPEN;
     const face = this.rig.faces[this.kid.look.face]!;
-    this.face.texture = this.tex(face.states[faceState] ?? face.states[OPEN]!);
+    this.face.show(this.tex(face.states[faceState] ?? face.states[OPEN]!));
   }
 
   private staticFrame(name: string): ClipFrame {
@@ -446,7 +477,7 @@ export class KidRigView {
     const explicit = frame.faceState && frame.faceState !== 'inherit' ? frame.faceState : undefined;
     const faceState = explicit ?? blinkFace ?? OPEN;
     const face = this.rig.faces[this.kid.look.face]!;
-    this.face.texture = this.tex(face.states[faceState] ?? face.states[OPEN]!);
+    this.face.show(this.tex(face.states[faceState] ?? face.states[OPEN]!));
     const look = offsets.face_centre ?? ZERO;
     if (this.wildType && own) {
       // A wild kid plays a motion clip on its own body: the rig transform, the face's state and its
@@ -460,7 +491,7 @@ export class KidRigView {
     }
     const body = this.rig.bodies[this.kid.look.body]!;
     const bf = body.frames[frame.bodyFrame ?? 'stand'] ?? body.frames.stand!;
-    this.body.texture = this.tex(bf.asset);
+    this.body.show(this.tex(bf.asset));
     for (const name in bf.attachments) this.anchors[name] = bf.attachments[name]!.position;
     setAttachment(this.faceAttach, bf.attachments.face_centre, heldLook(look, glance, body.lookMin?.[this.kid.look.face], this.look));
 
@@ -477,12 +508,12 @@ export class KidRigView {
 
   /** A wild kid's drawing for this frame: its body, whether its face shows, and what covers the face. */
   private drawWildBody(f: WildBodyFrame): void {
-    this.body.texture = this.tex(f.asset);
+    this.body.show(this.tex(f.asset));
     this.faceAttach.visible = f.face !== false;
     if (f.front) {
-      if (!this.wildFront) this.canvas.addChild((this.wildFront = new Sprite()));
-      this.wildFront.texture = this.tex(f.front);
-    } else if (this.wildFront) this.wildFront.texture = Texture.EMPTY; // never a freed one
+      if (!this.wildFront) this.canvas.addChild((this.wildFront = new InkSprite()));
+      this.wildFront.show(this.tex(f.front));
+    } else if (this.wildFront) this.wildFront.show(Texture.EMPTY); // never a freed one
     if (this.wildFront) this.wildFront.visible = f.front !== undefined;
   }
 

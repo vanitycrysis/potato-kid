@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../content';
-import type { DecorationData, MapData } from '../content/artData';
-import { decorationData } from '../content/artData';
-import { decorationObstacles, decorationSites } from '../content/artRules';
+import { mapData } from '../content/artData';
+import { mapSites, siteObstacles } from '../content/artRules';
 import type { Content } from '../content/types';
 import { validateState } from '../save/record';
 import { Game, plantsHappy, type GameEvent } from './game';
@@ -11,10 +10,9 @@ import { isFree } from './space';
 import { addKid, defaultBox, type Kid } from './world';
 
 const bounds = { minX: 0, minY: 0, maxX: 2000, maxY: 2000 };
-/** One bench (Codex's definition) at (1000, 1000), as map v5 would place it. */
-const map = { activityDecorations: { sceneryOverrideIds: [], instances: [{ id: 'bench', definition: 'bench', worldGround: [1000, 1000] }] } } as unknown as MapData;
-const data = decorationData as DecorationData;
-const sites = decorationSites(map, data);
+/** One bench at (1000, 1000), as Applebrook would place it. */
+const map = { decorations: [{ definition: 'bench', x: 1000, y: 1000, scale: 1 }], play: mapData!.play };
+const sites = mapSites(map);
 const [left, right] = sites[0]!.slots;
 
 function testContent(over: Partial<Content['balance']['decorations']> = {}, wander: Partial<Content['balance']['wander']> = {}): Content {
@@ -26,7 +24,7 @@ function testContent(over: Partial<Content['balance']['decorations']> = {}, wand
 }
 
 function game(c = testContent()): Game {
-  return new Game(c, { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: decorationObstacles(map, data), sites }, 1);
+  return new Game(c, { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: siteObstacles(map), sites }, 1);
 }
 
 function place(g: Game, type: string, x: number, y: number): Kid {
@@ -157,7 +155,7 @@ describe('decorations kids use (D-090)', () => {
     const g = game();
     const kid = place(g, 'plain', 300, 1600);
     dropAt(g, kid, { x: left!.x, y: left!.y });
-    const loaded = new Game(testContent(), { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: decorationObstacles(map, data), sites }, 1, g.persisted());
+    const loaded = new Game(testContent(), { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: siteObstacles(map), sites }, 1, g.persisted());
     const k = loaded.state.world.kids.find((x) => x.id === kid.id)!;
     expect(k.activity).toMatchObject({ kind: 'visit', slot: 'left', phase: 'stay' });
     expect([k.x, k.y]).toEqual([left!.x, left!.y]);
@@ -223,7 +221,7 @@ describe('decorations kids use (D-090)', () => {
 
   it('buying a food field leaves a seated kid where it sits (Codex review round 3, #121)', () => {
     const c = testContent();
-    const g = new Game(c, { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: decorationObstacles(map, data), sites, fieldBays: [{ box: { minX: 1700, minY: 1700, maxX: 1900, maxY: 1900 }, circle: { x: 1800, y: 1800, r: 0 } }] }, 1);
+    const g = new Game(c, { bounds, spawnAt: { x: 1000, y: 1900 }, obstacles: siteObstacles(map), sites, fieldBays: [{ box: { minX: 1700, minY: 1700, maxX: 1900, maxY: 1900 } }] }, 1);
     const kid = place(g, 'plain', 300, 1600);
     dropAt(g, kid, { x: left!.x, y: left!.y });
     g.state.materials = 1e9;

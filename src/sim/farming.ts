@@ -1,8 +1,6 @@
 import type { KidId } from '../content/types';
-import { giveGrace, letDown, moveClear, returnToMap, type SimContext } from './context';
+import { letDown, returnToMap, takeGround, type SimContext } from './context';
 import type { Command, GameEvent, RejectReason } from './game';
-import { isFree } from './space';
-import { docked } from './visits';
 import type { Kid, Obstacle } from './world';
 
 // Food fields (D-069, GUI_MVP §22): bought one by one, each grows the food the player chose
@@ -35,26 +33,8 @@ export class Farming {
     if (n >= fm.maxFields) return reject('maxLevel');
     const price = fm.unlockPrices[n]!;
     if (this.ctx.state.materials < price) return reject('cost');
-    const world = this.ctx.state.world;
     const bay = this.bays[n];
-    const moved: { kid: Kid; x: number; y: number }[] = [];
-    if (bay) {
-      world.obstacles.push(bay);
-      for (const kid of world.kids) {
-        // A kid in a decoration sits inside its obstacles: it stays (Codex review round 3, #121).
-        if (docked(kid) || isFree(world, kid.box, kid.x, kid.y, kid.id)) continue;
-        const [x, y] = [kid.x, kid.y];
-        if (!moveClear(this.ctx, kid)) {
-          for (const m of moved) [m.kid.x, m.kid.y] = [m.x, m.y];
-          world.obstacles.splice(world.obstacles.indexOf(bay), 1);
-          return reject('noRoom');
-        }
-        moved.push({ kid, x, y });
-      }
-    }
-    // Moved kids get a newborn's grace, as from a refused planting: a partner walking up in
-    // this same step can't take them (Codex review, #90).
-    for (const m of moved) giveGrace(this.ctx, m.kid);
+    if (bay && !takeGround(this.ctx, bay)) return reject('noRoom');
     this.ctx.state.materials -= price;
     this.ctx.state.fields.push({ food: null, workers: [], progress: 0 });
     events.push({ type: 'fieldUnlocked', fields: this.ctx.state.fields.length });

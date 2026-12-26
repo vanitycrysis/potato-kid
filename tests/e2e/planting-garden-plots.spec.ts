@@ -7,7 +7,7 @@ test.describe("Planting, the Garden's plots (GUI_MVP §15.3-15.4)", () => {
 
   /** The Garden open on its overview, with Tier 1 kids of these types on the map. */
   async function garden(page: Page, kids: string[] = []): Promise<number[]> {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     const ids = await page.evaluate((types) => types.map((t, i) => window.__PK__!.debugAdd!(t, 756 + (i % 4) * 300, 3228 + Math.floor(i / 4) * 300)), kids);
     await page.locator('[data-nav=garden]').click();
     return ids;
@@ -102,7 +102,7 @@ test.describe("Planting, the Garden's plots (GUI_MVP §15.3-15.4)", () => {
     await expect(rows.nth(1).locator('input')).toBeEnabled();
     await expect(sheet(page).locator('.picker-add')).toHaveText('Add 2 kids');
     // Fire Kid (the first chosen) fuses away: unchecked, said once, nothing chosen instead.
-    await page.evaluate(() => window.__PK__!.debugAdd!('water', 756, 2928));
+    await page.evaluate(() => window.__PK__!.debugAdd!('water', 756, 3228));
     await expect(sheet(page).locator('.picker-blocked')).toContainText('The map changed. Check these kids and try Add again.');
     await expect(sheet(page).locator('.picker-add')).toHaveText('Add 1 kid');
     await expect(rows.locator('input:checked')).toHaveCount(1);
@@ -334,7 +334,7 @@ test.describe("Planting, the Garden's plots (GUI_MVP §15.3-15.4)", () => {
   });
 
   test('a plot that ripens while away waits for a tap, and the return summary says so; one with no planting has no such row (§15.5, D-088)', async ({ page }) => {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     await page.evaluate(() => window.__PK__!.debugAway!(60_000));
     const summary = page.getByRole('dialog', { name: 'Welcome back' });
     await expect(summary).toBeVisible();

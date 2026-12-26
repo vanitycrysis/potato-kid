@@ -17,7 +17,7 @@ test.describe('line boil (D-108)', () => {
     const id = await page.evaluate(() => {
       const pk = window.__PK__!;
       pk.debugHoldSteps!(true);
-      const kid = pk.debugAdd!('plain', 996, 2900, { body: 'round', face: 'classic', scale: 1 });
+      const kid = pk.debugAdd!('plain', 1536, 2900, { body: 'round', face: 'classic', scale: 1 });
       pk.debugPose!(kid, 'idle', 0);
       return kid;
     });

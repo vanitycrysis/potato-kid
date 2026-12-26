@@ -2,7 +2,7 @@
 // ART_AUDIO_PLAN.md). These are art data: Claude only reads them, never edits them.
 // `npm run art:export` validates and copies them from art/data to assets/data.
 
-import { wildWithMotion, withFarmRelocations, withMotion } from './artRules';
+import { mapFarm, wildWithMotion, withMotion } from './artRules';
 
 export type Vec2 = [number, number];
 /** Absolute source-canvas box: [left, top, right, bottom] in pixels. */
@@ -166,50 +166,81 @@ export interface KidRig {
   meetSeconds?: number;
 }
 
-export interface MapInstance {
-  id: string;
-  asset: string;
-  worldGround: Vec2;
-  sourcePivot: Vec2;
-  scale: number;
-  rotationDeg: number;
-  exclusionRadiusWorld: number;
-  drawOrder: number;
-  boundsPx: BoundsPx;
+/** Where a drawing goes: [a, b, c, d, x, y], as in SVG's `matrix()`. */
+export type Placed = [number, number, number, number, number, number];
+/** A drawing on the ground: which part, where, its colour (null: as drawn) and its opacity. */
+export type GroundMark = [number, Placed, string | null, number];
+/** [left, top, right, bottom], about a ground point unless it says otherwise. */
+export type Sides = [number, number, number, number];
+
+/** Something standing on the map, sorted with the kids by its ground y. */
+export interface MapThing {
+  kind: string;
+  x: number;
+  y: number;
+  /** What of it is solid, about its ground. */
+  solid: Sides[];
+  /** Its drawings, back to front: the part, and its matrix about the ground. */
+  parts: [number, Placed][];
+  /** It grows behind a field's bed: under every kid, and under the bed once there is one. */
+  low?: true;
 }
 
-/** One of Codex's decorations kids can use (D-090, `decorations_v1.json`), about its ground. */
-export interface DecorationDef {
+/** How kids use a decoration (D-090): its solid ground, its drop target, and its seats. */
+export interface MapSeats {
   name: string;
-  capacity: number;
-  footprintRelative: [number, number, number, number];
-  collision: { solidRectsRelative: [number, number, number, number][]; ordinaryKidClearance: number; silhouetteBoxRelative: [number, number, number, number] };
-  layers: { asset: string; sourcePivot: Vec2; scale: number; rotationDeg: number; drawOrder: number }[];
-  slots: { id: string; groundRelative: Vec2; approachGroundRelative: Vec2; dockPathRelative: Vec2[]; drawOrder: number; clip: string }[];
-  dropTargetRelative: [number, number, number, number];
+  solid: Sides;
+  drop: Sides;
+  clip: string;
+  seats: Vec2[];
+  /** How far below its seat, seen on the map, a kid starts from. */
+  up: number;
+  /** How far above a seated kid's ground the water comes, where it stands in some. */
+  water?: number;
 }
 
-export interface DecorationData {
-  definitions: Record<string, DecorationDef>;
-}
-
-/** Where map v5 puts the decorations, and the scenery they replace or clear (D-090). */
-export interface MapActivities {
-  sceneryOverrideIds: string[];
-  instances: { id: string; definition: string; worldGround: Vec2 }[];
-}
-
+/**
+ * Applebrook (D-125), compiled from Astra's drawing code by `art/applebrook/compile.py` and
+ * `npm run map:build`: its drawings share one sheet (`atlas`), and this says where each one goes.
+ */
 export interface MapData {
-  activityDecorations?: MapActivities;
-  worldSize: Vec2;
-  tileSize: number;
-  groundCells: { col: number; row: number; asset: string }[];
-  pathGridOrigin: Vec2;
-  pathCells: { col: number; row: number; asset: string; rotationDeg: number }[];
-  instances: MapInstance[];
-  exclusions: { kidSceneryGapWorld: number };
-  camera: { initialCentre: Vec2 };
-  garden: { worldGround: Vec2; spawnOutlet: Vec2 };
+  world: Vec2;
+  garden: { x: number; y: number; scale: number };
+  fields: { x: number; y: number; scale: number }[];
+  plots: { x: number; y: number; scale: number }[];
+  decorations: { definition: string; x: number; y: number; scale: number }[];
+  /** The middle of the brook, top to bottom, and how far the brook's strip reaches either side. */
+  water: Vec2[];
+  brookHalf: number;
+  shadows: [Placed, number][];
+  /** The shadows of what comes or changes while playing, about its own ground point. */
+  under: Record<'plot' | 'field' | 'cottage', [Placed, number][]>;
+  flat: GroundMark[];
+  /** How many of `flat`, from the first, lie under the brook. */
+  sunk: number;
+  /** What lies on the water: glints that come and go, and lilies that bob. */
+  glints: GroundMark[];
+  lilies: GroundMark[];
+  objects: MapThing[];
+  names: string[];
+  /** Each part's place on the sheet [x, y, w, h], its corner about its own origin, and sheet px per unit. */
+  atlas: { size: Vec2; frames: Record<string, [number, number, number, number, number, number, number]> };
+  /** What each standing part covers: cells of `cell` units from its top left, so many to a row, a bit each. */
+  shapes: { cell: number; of: Record<string, [number, string]> };
+  play: {
+    outlet: Vec2;
+    camera: Vec2;
+    cottage: Sides;
+    /** The ground a field takes, and a plot, about their own ground at scale 1. */
+    bay: Sides;
+    /** A field's ground with the room its four farming kids need, in world units about its own. */
+    farm: Sides;
+    tub: Sides;
+    seats: Record<string, MapSeats>;
+    /** Closed ground, in world units: the wood's edge, the brook, and pockets with no way out. */
+    edges: Sides[];
+    closed: Sides[];
+  };
 }
 
 export interface UiData {
@@ -282,7 +313,7 @@ export const kidMotion = pick<MotionData>('kid_motion_v1.json');
  */
 export const mapRig = withMotion(kidRig, kidMotion);
 
-/** The activity effects (kid_activity_v1): a farming stamp, a splash, on certain clip frames. */
+/** The activity effects (kid_activity_v1): a farming stamp, on certain clip frames. */
 export const activityEffects = kidActivity?.effects ?? {};
 
 /** One wild clip frame (kid_wild_v1, D-072/D-073): the stand body, bobbed; the face's state. */
@@ -369,67 +400,33 @@ export const kidWild: WildData | undefined = rawWild && {
 };
 /** Wild kids as the map and the sim use them: their lifetime boxes grown by the motion margin. */
 export const mapWild = wildWithMotion(kidWild, kidMotion);
-// The map at half its area (D-076), with its fields (farm_v2) and, from v5, its decorations
-// (D-090): the scenery they replace or clear is left out, never drawn twice (Codex's overlay).
-const v5 = pick<MapData>('map_garden_v5.json');
-const rawMap = v5
-  ? { ...v5, instances: v5.instances.filter((i) => !(v5.activityDecorations?.sceneryOverrideIds ?? []).includes(i.id)) }
-  : pick<MapData>('map_garden_v4.json');
-export const decorationData = pick<DecorationData>('decorations_v1.json');
+/** The map (D-125). */
+export const mapData = pick<MapData>('applebrook_v1.json');
 
-/** One of Codex's four field sites (farm_v2, GUI_MVP §22.1): the bed, its pads, crops and target. */
+/** One of the four food fields (GUI_MVP §22.1), about its ground: its bed, pads, crops and target. */
 export interface FarmField {
   worldGround: Vec2;
-  sourcePivot: Vec2;
   scale: number;
-  /** The bay the field takes, about its ground: scenery once bought. */
-  reserveRelative: [number, number, number, number];
-  /** Working kids' feet, about the ground: rear left, rear right, front left, front right. */
+  /** The bed as drawn: what a tap on the field hits. */
+  bed: Sides;
+  /** Working kids' feet: rear left, rear right, front left, front right. */
   workerFeetRelative: Vec2[];
   /** Which pad each newcomer takes, in order (indexes into `workerFeetRelative`). */
   workerAdmissionPadOrder: number[];
-  /** Where the two crop stamps stand, about the ground. */
+  /** Where the crops stand. */
   cropGroundsRelative: Vec2[];
-  /** The drop target for assigning by drag, about the ground (§22.4). */
-  dragRelative: [number, number, number, number];
+  /** The drop target for assigning by drag (§22.4). */
+  dragRelative: Sides;
 }
 
-/** Codex's food fields (farm_v2): the sites, the scenery they push aside, and how they're drawn. */
 export interface FarmData {
   fields: FarmField[];
-  sceneryRelocations: { instanceId: string; from: Vec2; to: Vec2 }[];
   findFieldsCentre: Vec2;
-  render: {
-    fieldAsset: string;
-    cropAssets: Record<string, string>;
-    cropSourcePivot: Vec2;
-    cropScale: number;
-  };
 }
-export const farmData = pick<FarmData>('farm_v2.json');
 
-/** The map as the game has it: Codex's farm relocations applied (GUI_MVP §22.1). */
-export const mapData = rawMap && withFarmRelocations(rawMap, farmData);
+/** The food fields, as the map places them. */
+export const farmData = mapData && mapFarm(mapData);
 export const uiData = pick<UiData>('ui_v2.json');
 
-/** Codex's planting tokens (GUI_MVP §15, `gate4_v2.json` → planting). */
-export interface PlantingArt {
-  gardenId: string;
-  plotOffsetsWorld: [number, number][];
-  plotCanvasScale: number;
-  sourcePivot: [number, number];
-  /** The soil and stage art's bounds in source px [left, top, right, bottom] (§15.2). */
-  composedSourceBounds: [number, number, number, number];
-  /** Soil, always drawn. */
-  empty: string;
-  /** Growing stages by progress, then the ready sign (`from: 1`). */
-  stages: { from: number; to?: number; asset: string }[];
-  waitingAsset: string;
-  fillingAsset: string;
-  filledSlotAsset: string;
-  filledSlotSourceCentre: [number, number];
-  fillingSlotCentresSource: [number, number][];
-}
-export const gate4Data = pick<{ planting?: PlantingArt; [key: string]: unknown }>('gate4_v2.json');
 /** Generated by art:export (ROSTER-SCALE): cropped exports, [x, y, w, h, canvasW, canvasH]. */
 export const trimData = pick<Record<string, [number, number, number, number, number, number]>>('trim.json');

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../content';
+import { mapData } from '../content/artData';
+import { mapObstacles, mapOptions, mapSites } from '../content/artRules';
 import { Game, type PersistedState } from '../sim/game';
+import { isFree } from '../sim/space';
 import { SaveManager } from './manager';
 import { migrations } from './migrations';
 import { decode, encode, SAVE_SCHEMA, validateState } from './record';
@@ -806,6 +809,54 @@ describe('schema 15: Accordion Kid leaves the game (D-123)', () => {
     expect(content.kids.some((k) => k.id === 'accordion')).toBe(false);
     expect(content.kids).toHaveLength(98);
     expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(98);
+  });
+});
+
+describe('schema 16: Applebrook (D-125)', () => {
+  const sites = mapSites(mapData!);
+  const load = async (state: unknown) => {
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(15, 4, 1, state as PersistedState));
+    return (await new SaveManager(storage, content).load()).state!;
+  };
+  const visit = (site: number, slot: string, phase: string, leg: number) => ({ kind: 'visit', site, slot, phase, left: 20, leg });
+
+  it('kids stay where they were beside the Garden; one sitting sits on the same decoration, where it is now', async () => {
+    const old = newGame().persisted();
+    const base = old.world.kids[0]!;
+    const activities = [visit(0, 'left', 'stay', 2), visit(3, 'left', 'stay', 2), visit(3, 'right', 'stay', 2), visit(4, 'right', 'approach', 0), visit(5, 'left', 'leave', 1), { kind: 'sit', left: 5, total: 9 }];
+    old.world.kids = activities.map((activity, i) => ({ ...structuredClone(base), id: i + 1, x: 700 + i * 200, y: 3000, activity })) as never;
+    old.world.nextKidId = 10;
+    const now = await load(old);
+    expect(validateState(now, content)).toEqual([]);
+    const seat = (site: number, slot: string) => sites[site]!.slots.find((s) => s.id === slot)!;
+    const [a, b, ...rest] = now.world.kids;
+    expect([a!.x, a!.y, a!.activity]).toEqual([seat(0, 'left').x, seat(0, 'left').y, { ...visit(0, 'left', 'stay', 1) }]);
+    expect([b!.x, b!.y, b!.activity]).toEqual([seat(3, 'left').x, seat(3, 'left').y, { ...visit(3, 'left', 'stay', 1) }]);
+    // No longer a place, on its way, or leaving: it walks on from where it is.
+    expect(rest.slice(0, 3).map((k) => [k.x, k.y, k.activity])).toEqual([2, 3, 4].map((i) => [700 + i * 200, 3000, { kind: 'walk' }]));
+    expect(rest[3]).toEqual(old.world.kids[5]);
+  });
+
+  it('knows every seat of the shipped map as it is', async () => {
+    const old = newGame().persisted();
+    const base = old.world.kids[0]!;
+    // The swing came with this map: no older save has a kid on it.
+    const seats = sites.slice(0, 6).flatMap((s, site) => s.slots.map((q) => ({ site, q })));
+    old.world.kids = seats.map(({ site, q }, i) => ({ ...structuredClone(base), id: i + 1, x: 100, y: 100, activity: visit(site, q.id, 'stay', 2) })) as never;
+    old.world.nextKidId = 20;
+    const now = await load(old);
+    expect(now.world.kids.map((k) => [k.x, k.y])).toEqual(seats.map(({ q }) => [q.x, q.y]));
+  });
+
+  it('a kid left where a tree now stands is moved to free ground beside it', async () => {
+    const old = newGame().persisted();
+    const tree = mapObstacles(mapData!).find((o) => o.site === undefined && o.box.minX > 900 && o.box.maxX < 2200 && o.box.minY > 2600)!;
+    old.world.kids = [{ ...old.world.kids[0]!, x: (tree.box.minX + tree.box.maxX) / 2, y: (tree.box.minY + tree.box.maxY) / 2, activity: { kind: 'walk' } }];
+    const g = new Game(structuredClone(content), { ...options, ...mapOptions(mapData!) }, 5, await load(old));
+    const k = g.state.world.kids[0]!;
+    expect(isFree(g.state.world, k.box, k.x, k.y, k.id)).toBe(true);
+    expect(Math.hypot(k.x - old.world.kids[0]!.x, k.y - old.world.kids[0]!.y)).toBeLessThan(400);
   });
 });
 

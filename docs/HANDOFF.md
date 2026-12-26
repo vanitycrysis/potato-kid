@@ -1,4 +1,4 @@
-# Handoff (2026-12-24)
+# Handoff (2026-12-25)
 
 For the next session. **To start:** read `CLAUDE.md`, `docs/README.md` (the reading order), then this page.
 
@@ -39,14 +39,27 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | STAR-LINE | Star without the line on its forehead (owner, D-122) | merged |
 | ACCORDION-OUT | Accordion Kid is out of the game; a save's Accordions become other specials and keep their names (schema 15, D-123). The roster is 98. Wild kids may have more body frames, with a layer over the face | merged |
 | RICH-KIDS | The owner's 12 designs for high-tier kids, with new habits; Paper Town folds up like paper (D-122, D-123) | merged |
+| #165 APPLEBROOK | The new garden map, from repeatable pieces: crops for all 12 foods, seven decorations, a cottage kids come out of (D-125, D-127). Save schema 16 | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
+
+## Resume here
+
+**1. APPLEBROOK** (#165) is in. The owner looks at it on the S26 Ultra: the look, and how smoothly it runs. Until they approve the mock-ups the map has no birds, and plain Empty and Filling plots.
+
+**2. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`) is next: work in progress, no pull request yet. What is done and what is left stands in that branch's copy of this page.
+
+**3. Page turn**: Astra's last fix is accepted by a fresh reviewer (`../potato-kid-review-84/.review/page-turn-r4/findings.md`). It waits for the owner; then `page-turn.mjs` goes into `src/ui/dex.ts`.
+
+**4. Waiting for the owner**: the page turn's video; birds and bending motion; plots A (little sprouts) or B (seed markers, Astra's advice). None of these goes in before they answer.
+
+`.review/` folders are not tracked: they are on this computer only, keep them.
 
 ## Where it stands (2026-12-25, evening)
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **MOCKUPS-1** (D-124): the mockups for the map and the UI are done and with the owner, in `.review/mockups-1/` of `potato-kid-claude`, sources in the same folder of `../potato-kid-sketches`. Wait for the choice; build nothing before it. Known before building: the maps are far larger than the texture budget allows as one picture, so they must be built from repeatable pieces (the lists are in the artist's reports), and frame rate and kids behind trees need a test on the phone.
+1. **FIELD-NOTES** (D-125, D-126): the owner chose map A and UI A. The map (APPLEBROOK) is in the game. With 48 kids on a computer slowed four times a frame takes 6.4 ms, the old map 8.5 ms in the same test; how it runs on the S26 Ultra is still to be seen. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` (not tracked: keep them). Beside it **MOCKUPS-2**: birds, plots, bending motion and the page turn go to the owner before they go in. The owner has the page turn's video since the evening of 2026-12-25. Once approved: birds and plot markers into `src/render/plotsView.ts` and a view of their own, the numbers of `motion-a.mjs` into `src/render/breeze.ts`.
 2. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 

@@ -1,15 +1,17 @@
-import { Application, Container, FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
-import type { FarmData, KidRig, MapData, PlantingArt, WildData } from '../content/artData';
+import { type Application, Container, type FederatedPointerEvent, Graphics } from 'pixi.js';
+import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
+import type { MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
 import { Game, type Ambient, type Command, type GameEvent, type LookTable, type OfflineReport, type PersistedState } from '../sim/game';
-import { STEP, type Box, type Kid, type Obstacle, type Site } from '../sim/world';
-import type { DecorationData } from '../content/artData';
+import { STEP, type Box, type Kid } from '../sim/world';
 import { DecorationsView } from './decorationsView';
 import { dropSlot } from '../sim/visits';
-import { DrawnPositions, rectAt, setPoint, touching } from '../sim/space';
+import { DrawnPositions, gaps, intersects, kidRect, rectAt, setPoint, touching } from '../sim/space';
 import type { TextureStore } from './art';
-import { buildMap } from './mapView';
-import { BoilFilter, boilVariant } from './boil';
+import { ease } from './breeze';
+import { COTTAGE_FRONT, MapView } from './mapView';
+import type { Hidden } from './scenery';
+import { boilVariant } from './boil';
 import { kidUnder } from './dropTarget';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
@@ -31,12 +33,8 @@ export interface SceneArt {
   textures: TextureStore;
   looks: LookTable;
   ambient: Ambient;
-  obstacles: Obstacle[];
-  /** Each food field's bay, in field order: scenery once bought (GUI_MVP §22.1). */
-  fieldBays?: Obstacle[];
-  /** Decorations kids use (D-090): where they are, and how they are drawn. */
-  sites?: Site[];
-  decorations?: DecorationData | undefined;
+  /** What of the map the sim needs (`mapOptions`): its size, scenery, grounds and decorations. */
+  place: MapOptions;
   /** Codex's food fields (farm_v1): how bought fields are drawn (GUI_MVP §22.1). */
   farm?: FarmData | undefined;
   reducedMotion: boolean;
@@ -44,8 +42,6 @@ export interface SceneArt {
   boil: boolean;
   /** The Garden's drop target (GUI_MVP §15.1, from Send home's §13): Codex's tokens and its ink. */
   home?: GardenTargetArt | undefined;
-  /** Planting (D-061, GUI_MVP §15): Codex's plot art and its placement. */
-  planting?: PlantingArt | undefined;
 }
 
 /** A screen box, CSS px. */
@@ -121,6 +117,11 @@ interface Drag {
 const GHOST_REACH = 0.4;
 /** Seconds a fusion's parents stand waiting for a child whose costume is still loading. */
 const GHOST_WAIT = 1;
+/** An arriving kid: seconds the door takes first, seconds of walking, and how far off it may be going. */
+const ARRIVE_WAIT = 0.74;
+const ARRIVE_WALK = 1.25;
+const ARRIVE_REACH = 700;
+const WALKING: Kid['activity'] = { kind: 'walk' };
 
 export class MapScene {
   readonly game: Game;
@@ -149,12 +150,19 @@ export class MapScene {
   private readonly shownListeners = new Set<(kidId: number) => void>();
   private readonly camera = new Container();
   private readonly kidLayer = new Container({ sortableChildren: true });
-  /** Every kid, working or on the map: what the line boil redraws (D-108), in one pass. */
-  private readonly drawnKids = new Container({ label: 'drawnKids' });
-  private readonly boil: BoilFilter | null;
+  /** Reduced motion now: no wind, no water, no line boil. */
+  private still: boolean;
+  private readonly mapView: MapView;
+  /**
+   * Kids on their way out of the cottage: how long, and the doorway they still show through. Only
+   * the picture walks: in the game the kid is already where it is going.
+   */
+  private readonly arriving = new Map<number, { t: number; door: Graphics; k: number }>();
   /** Rare marks and sleeves, beneath every kid (GUI_MVP §16.1-16.2). */
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
+  /** Where every drawn kid but the held one stands, for what fades over them; reused. */
+  private readonly behind: Hidden[] = [];
   /** The kids' places this frame, for `placeMarks`; reused. */
   private readonly standing: Container[] = [];
   /** Kids whose costume is still loading, each with the token of the load that will draw it. */
@@ -168,10 +176,9 @@ export class MapScene {
   private readonly absentSince = new Map<KidId, number>();
   /** Types kept loaded however long they are absent: the Garden spawns them all the time. */
   private readonly resident: Set<KidId>;
-  /** The plots on the map, if the art has them. */
-  private readonly plotsView: PlotsView | null;
+  private readonly plotsView: PlotsView;
   private readonly fieldsView: FieldsView | null;
-  private readonly decorationsView: DecorationsView | null;
+  private readonly decorationsView: DecorationsView;
   /** Test-only (`?debug=1`): no sim steps while set, so a frame shows what waits to be applied. */
   debugHoldSteps = false;
   private readonly prev = new Map<number, Prev>();
@@ -200,8 +207,6 @@ export class MapScene {
   private readonly kidChoiceListeners = new Set<(kidIds: number[]) => void>();
   /** How a kid press resolved: a drag (from the moment it is one) or a tap (Codex review). */
   private readonly gestureListeners = new Set<(kind: 'drag' | 'tap') => void>();
-  /** The Garden's ground point, which the plots sit around. */
-  private readonly gardenGround: { x: number; y: number };
   /**
    * Kids released by the player whose drop/cancel the sim hasn't applied yet,
    * with where to keep drawing them meanwhile. Without this a released kid would
@@ -244,19 +249,14 @@ export class MapScene {
     /** A loaded save (plan §4) to continue instead of starting a new map. */
     saved?: PersistedState,
   ) {
-    const [w, h] = art.map.worldSize;
+    const [w, h] = art.map.world;
     this.worldWidth = w;
     this.worldHeight = h;
     this.cam = new MapCamera(this.camera, () => app.screen, { width: w, height: h });
-    const [sx, sy] = art.map.garden.spawnOutlet;
     this.game = new Game(
       content,
       {
-        bounds: { minX: 0, minY: 0, maxX: w, maxY: h },
-        spawnAt: { x: sx, y: sy },
-        obstacles: art.obstacles,
-        fieldBays: art.fieldBays ?? [],
-        sites: art.sites ?? [],
+        ...art.place,
         looks: art.looks,
         ambient: art.ambient,
         // A new game is accounted up to now (plan §3), never from the epoch.
@@ -266,60 +266,40 @@ export class MapScene {
       saved,
     );
     this.resident = new Set(Object.keys(content.balance.spawnWeights));
-    const [gx, gy] = art.map.garden.worldGround;
-    this.gardenGround = { x: gx, y: gy };
     this.targets = new DropTargets({
       game: this.game,
       camera: this.camera,
       cam: this.cam,
       screen: () => app.screen,
-      ground: this.gardenGround,
+      ground: { x: art.map.garden.x, y: art.map.garden.y },
       garden: art.home,
       farm: art.farm,
       held: () => (this.drag ? { kidId: this.drag.kidId, spot: this.drag.spot, finger: this.dragScreen, interrupted: !!this.drag.interrupted } : null),
       inputPaused: () => this.inputPaused,
     });
-    // Plots sit on the ground after the Garden and below kids (GUI_MVP §15.2); no input.
-    this.plotsView = art.planting ? new PlotsView(art.planting, { x: gx, y: gy }, art.textures.map) : null;
-    if (this.plotsView) this.plotsView.root.eventMode = 'none';
+    // The map, and what stands on it among the kids (D-125). Nothing of it takes a press.
+    this.mapView = new MapView(art.map, art.textures.map, this.kidLayer);
+    const { sheet } = this.mapView;
+    this.plotsView = new PlotsView(art.map.plots, sheet, this.kidLayer, this.mapView.ground.under, (c) => this.mapView.scenery.addCover(c));
     // Bought fields, their crops and their working kids (D-069). A costume still loading is
     // asked for; the kid is drawn once it's ready.
     this.fieldsView = art.farm
-      ? new FieldsView(art.farm, art.rig, art.textures.map, art.reducedMotion, (type) => {
+      ? new FieldsView(art.farm, sheet, this.kidLayer, art.rig, art.textures.map, art.reducedMotion, (type) => {
           if (art.textures.ready(type)) return true;
           void art.textures.ensure(type).catch(() => {});
           return false;
-        }, (look, type) => this.game.boxOf(look, type), art.wild)
+        }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
-    if (this.fieldsView) {
-      this.fieldsView.root.eventMode = 'none';
-      this.fieldsView.workers.eventMode = 'none';
-    }
-    // Decorations kids use (D-090): back layers under the kids, fronts sorted with them.
-    this.decorationsView = art.decorations ? new DecorationsView(art.map, art.decorations, art.textures.map, this.kidLayer) : null;
+    this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
     // The preference can change while the game is open: the rare layer follows it at once.
     const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-    this.boil = art.boil ? new BoilFilter(art.rig.worldCanvasSize / art.rig.canvas[0]) : null;
-    const still = (reduced: boolean) => {
-      this.rareLayer.reducedMotion = reduced;
-      if (this.boil) this.drawnKids.filters = reduced ? [] : [this.boil];
-    };
-    still(art.reducedMotion);
-    motion?.addEventListener('change', (e) => still(e.matches));
-    // A fixed area (cut to the screen when drawn), so Pixi doesn't measure every kid each frame.
-    this.drawnKids.filterArea = new Rectangle(-this.worldWidth, -this.worldHeight, 3 * this.worldWidth, 3 * this.worldHeight);
-    this.camera.addChild(
-      buildMap(art.map, art.textures.map),
-      ...(this.plotsView ? [this.plotsView.root] : []),
-      ...(this.fieldsView ? [this.fieldsView.root] : []),
-      ...(this.decorationsView ? [this.decorationsView.back] : []),
-      this.targets.layer,
-      this.rareLayer.root,
-      this.drawnKids,
-    );
-    // Farming kids cover the marks behind them, as kids on the map do (§16; Codex review, #90).
-    this.drawnKids.addChild(...(this.fieldsView ? [this.fieldsView.workers] : []), this.kidLayer);
+    this.still = art.reducedMotion;
+    motion?.addEventListener('change', (e) => {
+      this.still = e.matches;
+      this.rareLayer.reducedMotion = e.matches;
+    });
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.targets.layer, this.rareLayer.root, this.kidLayer);
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -365,7 +345,7 @@ export class MapScene {
     );
 
     this.layout();
-    this.centerOn(art.map.camera.initialCentre[0], art.map.camera.initialCentre[1]);
+    this.centerOn(art.map.play.camera[0], art.map.play.camera[1]);
     app.renderer.on('resize', () => this.layout());
     app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
@@ -478,16 +458,13 @@ export class MapScene {
     const { width, height } = this.app.screen;
     const exclusions: { left: number; top: number; right: number; bottom: number }[] = [];
     // Every ready plot's checked sign (§27.6), as drawn at this zoom (Codex review round 2, #114).
-    if (this.plotsView) {
-      this.game.state.plots.forEach((plot, i) => {
-        if (!this.game.plotReady(plot)) return;
-        const r = readySignRect(this.art.planting!, this.gardenGround, i, this.cam.zoom);
-        if (!r) return;
-        const a = this.camera.toGlobal({ x: r.left, y: r.top });
-        const b = this.camera.toGlobal({ x: r.right, y: r.bottom });
-        exclusions.push({ left: a.x, top: a.y, right: b.x, bottom: b.y });
-      });
-    }
+    this.game.state.plots.forEach((plot, i) => {
+      if (!this.game.plotReady(plot)) return;
+      const r = readySignRect(this.plotsView.signSides, this.art.map.plots[i]!, this.cam.zoom);
+      const a = this.camera.toGlobal({ x: r.left, y: r.top });
+      const b = this.camera.toGlobal({ x: r.right, y: r.bottom });
+      exclusions.push({ left: a.x, top: a.y, right: b.x, bottom: b.y });
+    });
     // The partner mark while a held kid is over a partner (D-083): its whole outline.
     if (this.partnerMark.getLocalBounds().width > 0) {
       const r = this.partnerMark.getBounds();
@@ -520,13 +497,13 @@ export class MapScene {
   }
 
   /** Test hook: what each plot shows on the map, as asset names. */
-  get plotsShown(): string[][] {
-    return this.plotsView?.shown() ?? [];
+  get plotsShown(): string[] {
+    return this.plotsView.shown();
   }
 
   /** Test hook: each plot's ripe glow and its ready sign's width in CSS px (§27.6). */
   get plotsReady(): { glow: boolean; signCss: number | null }[] {
-    return this.plotsView?.ready(this.cam.zoom) ?? [];
+    return this.plotsView.ready(this.cam.zoom);
   }
 
   /** Whether a kid is drawn now, or still exists waiting for its costume. */
@@ -573,6 +550,8 @@ export class MapScene {
   /** Back from a suspension at wall-clock `now`: offline catch-up once, then tick again. */
   resume(now: number): OfflineReport {
     const report = this.game.reconcile(now);
+    // Nobody is still on the way out of the cottage: they are where the game has them (Codex review, #165).
+    for (const id of [...this.arriving.keys()]) this.arrived(id);
     // Kids wandered while away (D-053): they are found where they are, never seen sliding
     // there from where they were left.
     for (const k of this.game.state.world.kids) setPoint(this.prev, k.id, k.x, k.y);
@@ -624,10 +603,10 @@ export class MapScene {
     return this.art.farm?.findFieldsCentre;
   }
 
-  /** Where "Find this field" centres the view: its soil and kids (ground y − 208, §22.2). */
+  /** Where "Find this field" centres the view: its bed and kids (§22.2). */
   fieldSite(i: number): { x: number; y: number } | undefined {
     const f = this.art.farm?.fields[i];
-    return f && { x: f.worldGround[0], y: f.worldGround[1] - 208 };
+    return f && { x: f.worldGround[0], y: f.worldGround[1] - 118 };
   }
 
   /** Test hook: what each bought field shows (D-069). */
@@ -747,7 +726,7 @@ export class MapScene {
    * fusions use the drawn box.
    */
   private smallKidsAt(p: { x: number; y: number }): number[] {
-    if (this.plotsView && plotAt(this.art.planting!, this.gardenGround, this.game.state.plots.length, p, this.cam.zoom, 0, (i) => this.game.plotReady(this.game.state.plots[i]!)) !== null) return [];
+    if (this.plotAt(p, 0) !== null) return [];
     // A bought field's own bed (and its farming kids) comes before any pickup halo (§20.1).
     if (this.art.farm && fieldAt(this.art.farm, this.game.state.fields.length, p, this.cam.zoom, 0) !== null) return [];
     const min = TAP_TARGET / this.cam.zoom;
@@ -764,6 +743,11 @@ export class MapScene {
       hits.push({ id: k.id, d: Math.hypot(p.x - cx, p.y - cy) });
     }
     return hits.sort((a, b) => a.d - b.d || a.id - b.id).map((h) => h.id);
+  }
+
+  /** The unlocked plot at world point `p`, its target at least `min` CSS px each way. */
+  private plotAt(p: { x: number; y: number }, min: number): number | null {
+    return plotAt(this.art.map.plots, this.plotsView.signSides, this.game.state.plots.length, p, this.cam.zoom, min, (i) => this.game.plotReady(this.game.state.plots[i]!));
   }
 
   // --- Pinch-zoom (D-071) ---------------------------------------------------
@@ -785,10 +769,7 @@ export class MapScene {
 
   /** The Garden as Find Garden frames it: its building's drawn top down to its outlet (§20.1). */
   get gardenFrame(): { x: number; top: number; bottom: number } {
-    const g = this.art.map.garden;
-    const building = this.art.map.instances.find((i) => i.asset === 'building_garden');
-    const [gx, gy] = g.worldGround;
-    return { x: gx, top: building ? gy + (building.boundsPx[1] - building.sourcePivot[1]) * building.scale : gy, bottom: g.spawnOutlet[1] };
+    return { x: this.art.map.garden.x, top: this.mapView.cottage.top, bottom: this.art.map.play.outlet[1] };
   }
 
   /**
@@ -906,6 +887,7 @@ export class MapScene {
   }
 
   private removeView(kidId: number): void {
+    this.arrived(kidId);
     this.pendingViews.delete(kidId);
     this.drawn.delete(kidId);
     this.views.get(kidId)?.destroy();
@@ -925,6 +907,7 @@ export class MapScene {
       this.removeView(kidId);
       return;
     }
+    this.arrived(kidId);
     const from = this.drawn.get(kidId) ?? { x: view.root.position.x, y: view.root.position.y };
     this.pendingViews.delete(kidId);
     this.drawn.delete(kidId);
@@ -934,6 +917,99 @@ export class MapScene {
     view.under.visible = false;
     this.ghosts.push({ type, view, from: { x: from.x, y: from.y }, to, t: 0, waited: 0, cue });
     view.updateGhost(from.x, from.y, 0);
+  }
+
+  /** A kid comes out of the cottage: the door opens, and it walks to where it is in the game. */
+  private arrive(view: KidRigView, kid: Kid): void {
+    // Its spot must lie before the door for a walk out to make sense (a full lawn can push it far),
+    // with nobody on the way: kids never overlap (D-039), so then it just appears there.
+    const { x, y } = this.art.map.garden;
+    if (this.still || kid.y < y + 60 || Math.hypot(kid.x - x, kid.y - y) > ARRIVE_REACH || !this.wayOutFree(kid)) {
+      view.play('spawn');
+      return;
+    }
+    // As much of it as is drawn, hat and arms too, has to come through the door. Measured before
+    // the doorway masks it: a mask counts in its bounds.
+    // Its first frame is drawn before that: until then its parts aren't in their places.
+    view.update(kid.x, kid.y, kid.activity, false, 0);
+    const b = view.root.getLocalBounds();
+    const k = this.mapView.cottage.fit({ left: b.minX, right: b.maxX, top: b.minY });
+    const door = new Graphics();
+    door.eventMode = 'none';
+    this.mapView.cottage.doorway(door);
+    this.kidLayer.addChild(door);
+    view.root.mask = door;
+    this.arriving.set(kid.id, { t: 0, door, k });
+  }
+
+  /** Where a kid on its way out to `to` is, `u` (0 to 1) of the way through its walk. */
+  private wayOut(to: { x: number; y: number }, u: number): { x: number; y: number } {
+    // It sets off softly and slows as it gets there; the first of it is straight out of the door.
+    const k = ease(u);
+    const { x, y } = this.art.map.garden;
+    return { x: x + (to.x - x) * k * k, y: y - 14 + (to.y - y + 14) * k };
+  }
+
+  /** Whether no kid stands on a newborn's way out, nor can wander onto it meanwhile. */
+  private wayOutFree(kid: Kid): boolean {
+    const room = this.game.wanderSpeed * (ARRIVE_WAIT + ARRIVE_WALK);
+    const others = this.game.state.world.kids.filter((k) => k.id !== kid.id && !k.held);
+    for (let i = 0; i <= 12; i++) {
+      const at = this.wayOut(kid, i / 12);
+      if (others.some((k) => {
+        const { dx, dy } = gaps(rectAt(kid.box, at.x, at.y), kidRect(k));
+        return dx < room && dy < room;
+      })) return false;
+    }
+    return true;
+  }
+
+  /** Whether another kid (one the player just put down) is where an arriving one is drawn. */
+  private metOnTheWay(kid: Kid, at: { x: number; y: number }, drawn: ReadonlyMap<number, { x: number; y: number }>): boolean {
+    const mine = rectAt(kid.box, at.x, at.y);
+    return this.game.state.world.kids.some((k) => {
+      if (k.id === kid.id || k.id === this.drag?.kidId || this.arriving.has(k.id)) return false;
+      const p = drawn.get(k.id) ?? k;
+      return intersects(mine, rectAt(k.box, p.x, p.y));
+    });
+  }
+
+  /** The kid is out, or was picked up on its way. */
+  private arrived(kidId: number): void {
+    const a = this.arriving.get(kidId);
+    if (!a) return;
+    this.arriving.delete(kidId);
+    const view = this.views.get(kidId);
+    if (view) {
+      view.root.mask = null;
+      view.root.tint = 0xffffff;
+    }
+    a.door.destroy();
+  }
+
+  /** Where an arriving kid is drawn on its way to `to`. */
+  private walkOut(a: { t: number; door: Graphics; k: number }, to: { x: number; y: number }, view: KidRigView, dt: number): void {
+    a.t += dt;
+    const { y } = this.art.map.garden;
+    const u = Math.min(1, Math.max(0, (a.t - ARRIVE_WAIT) / ARRIVE_WALK));
+    const at = this.wayOut(to, u);
+    this.mapView.cottage.openFor(at.y < y + 70 ? 0.25 : 0);
+    // Its feet are over the sill, and it is no wider than the door: nothing more to hide.
+    if (at.y > y - 6 && view.root.mask) {
+      view.root.mask = null;
+      // No longer a mask, it would be drawn as the white shape it is.
+      a.door.visible = false;
+    }
+    view.update(at.x, at.y, WALKING, false, dt);
+    // It stands behind the door until that is open, then steps out over the sill, a little nearer.
+    const out = ease((a.t - ARRIVE_WAIT) / 0.34);
+    // Small in the doorway, it comes up to its size as it steps nearer.
+    view.carry({ x: 0, y: 0, k: a.k + (1 - a.k) * ease((at.y - y + 6) / 62), lean: 0 });
+    view.root.zIndex = out > 0 ? Math.max(at.y, y + COTTAGE_FRONT + 1) : y + COTTAGE_FRONT / 2;
+    // Out of the warm dark of the house.
+    const lit = ease((a.t - ARRIVE_WAIT / 2) / 0.89);
+    const part = (dark: number) => Math.round(dark + (255 - dark) * lit);
+    view.root.tint = (part(184) << 16) | (part(145) << 8) | part(117);
   }
 
   /** Puts the marks behind each kid (a sleeper's z's) under the kids they rise past. */
@@ -990,6 +1066,9 @@ export class MapScene {
     // spot is where it really is: cancelling must return it there (Codex review, PR #5).
     const start = this.placing.get(kidId) ?? { x: kid.x, y: kid.y };
     this.placing.delete(kidId);
+    this.arrived(kidId);
+    const pressed = this.views.get(kidId);
+    if (pressed) pressed.root.tint = 0xffffff;
     this.drag = { kidId, pointerId: e.pointerId, startX: start.x, startY: start.y, x: w.x, y: w.y - HOLD_LIFT, spot: start };
     // A new gesture starts with no dwell (§13.1), on the Garden or any field (Codex review, #90).
     this.targets.reset();
@@ -1035,7 +1114,7 @@ export class MapScene {
         }
         // Rechecked at release, where the finger is now (§15.2).
         const at = this.toWorld(e);
-        const plot = this.plotsView ? plotAt(this.art.planting!, this.gardenGround, this.game.state.plots.length, at, this.cam.zoom, 44, (i) => this.game.plotReady(this.game.state.plots[i]!)) : null;
+        const plot = this.plotAt(at, 44);
         if (plot !== null) {
           for (const fn of this.plotTapListeners) fn(plot);
           return;
@@ -1339,17 +1418,32 @@ export class MapScene {
       this.drag.target = this.dropTargetAt(this.camera.toLocal(this.dragScreen));
     }
     this.updateRecipe();
-    this.plotsView?.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom);
-    this.fieldsView?.update(this.game.state.fields, dt);
+    // The wind and the water (null: reduced motion holds them still), and the outlines' redraw.
+    const wind = this.still ? null : this.clock / 1000;
+    const boil = this.art.boil && !this.still ? boilVariant(this.clock) : null;
+    this.plotsView.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom, wind);
+    this.fieldsView?.update(this.game.state.fields, dt, wind, boil);
+    this.decorationsView.update(wind, dt, (site) => {
+      const rider = kids.find((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay' && this.drag?.kidId !== k.id);
+      if (!rider) return null;
+      const others = kids
+        .filter((k) => k !== rider)
+        .map((k) => {
+          const inHand = this.drag?.kidId === k.id ? this.drag.spot : null;
+          const at = inHand ?? drawn.get(k.id) ?? k;
+          return { x: at.x, y: at.y, box: k.box, held: inHand !== null };
+        });
+      return { rider, others };
+    });
     const home = this.targets.update(this.clock);
     if (home) for (const fn of this.homeListeners) fn(home);
-    this.decorationsView?.hideSplashes();
     // Motion marks only when the player is zoomed in enough to read them (D-100).
     const marks = this.cam.factor >= (this.art.rig.marksMinZoom ?? 0);
     for (const k of kids) {
       const view = this.views.get(k.id);
       if (!view) continue;
       view.marksShown = marks;
+      view.boil(boil);
       const pose = this.posed.get(k.id);
       if (pose) {
         const at = drawn.get(k.id) ?? k;
@@ -1364,19 +1458,37 @@ export class MapScene {
       const v = k.activity.kind === 'visit' && k.activity.phase === 'stay' ? k.activity : null;
       const site = v ? this.game.sites[v.site] : undefined;
       const order = site && v ? site.slots.findIndex((s) => s.id === v.slot) : -1;
-      if (v && site && order >= 0 && this.decorationsView) {
+      if (v && site && order >= 0) {
         const slot = site.slots[order]!;
-        const frame = view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt);
-        this.decorationsView.splash(v.site, slot.id, k.x, k.y, view.sourceScale, DecorationsView.splashFrames(slot.clip).includes(frame));
+        const water = this.art.map.play.seats[this.art.map.decorations[v.site]!.definition]!.water;
+        const wet = water === undefined ? null : this.decorationsView.bathe(v.site, order, k.id, k.x, k.y, water, view.root, wind);
+        // Its hands are on the water while it hits it: the clip's second frame.
+        view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt, wet ? (wet.hit > 0.31 ? 0.15 : 0) : undefined);
+        const ride = wet ? { x: 0, y: wet.bob, k: 1, lean: 0 } : this.decorationsView.ride(v.site);
+        if (ride) view.carry(ride);
         continue;
       }
       // Only the dragged kid is drawn held: one just let go is released from that moment,
       // even before the sim applies its drop (Codex review, PR #24).
       const at = drawn.get(k.id) ?? k;
+      const arriving = this.arriving.get(k.id);
+      if (arriving) {
+        this.walkOut(arriving, at, view, dt);
+        // Someone was put down on its way: it is at its place at once, as with no way out.
+        const met = this.metOnTheWay(k, view.root.position, drawn);
+        if (met || arriving.t >= ARRIVE_WAIT + ARRIVE_WALK) this.arrived(k.id);
+        if (!met) {
+          // A tap, a drop and a halo find it where it is seen, not where it is going (Codex review, #165).
+          drawn.set(k.id, { x: view.root.x, y: view.root.y });
+          continue;
+        }
+        view.play('spawn');
+      }
       view.update(at.x, at.y, k.activity, false, dt);
     }
+    this.decorationsView.settle();
     this.placeMarks();
-    this.boil?.update(this.camera.position.x, this.camera.position.y, this.camera.scale.x, this.clock);
+    this.updateMap(wind, dt);
     // Rares follow where their kid is drawn, held or not.
     this.marked.length = 0;
     for (const k of kids) {
@@ -1385,7 +1497,9 @@ export class MapScene {
       if (!rare && !special && !k.happy) continue;
       if (!this.views.has(k.id)) continue;
       const at = this.drag?.kidId === k.id ? this.drag.spot : (drawn.get(k.id) ?? k);
-      this.mark(k.id, rare, special, at, k.box, k.look.scale, !!k.happy);
+      // On its way out of the cottage, or on the swing, its marks go where it is drawn.
+      const moved = this.arriving.has(k.id) || k.activity.kind === 'visit' ? this.views.get(k.id)!.root : null;
+      this.mark(k.id, rare, special, moved?.position ?? at, k.box, k.look.scale, !!k.happy, moved?.rotation, moved?.scale.x);
     }
     // Farming kids keep their marks where they stand: the happy sun, a rare's sparkle (§22.6;
     // Codex review, #90).
@@ -1404,10 +1518,35 @@ export class MapScene {
     for (const fn of this.frameListeners) fn();
   }
 
+  /** The map's own frame: the wind, the water, the cottage, and what fades over a kid behind it. */
+  private updateMap(wind: number | null, dt: number): void {
+    const { width, height } = this.app.screen;
+    const z = this.cam.zoom;
+    const view = { left: this.cam.x, top: this.cam.y, right: this.cam.x + width / z, bottom: this.cam.y + height / z };
+    const behind = this.behind;
+    behind.length = 0;
+    // A kid in the doorway isn't behind the cottage: nothing fades for it.
+    const add = (x: number, y: number, face: { x: number; y: number }, site: number | null) => behind.push({ x, y, faceX: x + face.x, faceY: y + face.y, site });
+    for (const k of this.game.state.world.kids) {
+      const v = this.views.get(k.id);
+      if (!v || this.drag?.kidId === k.id || this.arriving.has(k.id)) continue;
+      const seat = k.activity.kind === 'visit' && k.activity.phase === 'stay' ? k.activity.site : null;
+      add(v.root.x, v.root.y, v.faceAt, seat);
+    }
+    for (const f of this.game.state.fields) {
+      for (const w of f.workers) {
+        const at = this.fieldsView?.feetOf(w.id);
+        const face = this.fieldsView?.faceOf(w.id);
+        if (at && face) add(at.x, at.y, face, null);
+      }
+    }
+    this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
+  }
+
   /** Adds a kid to this frame's `marked`. */
-  private mark(id: number, rare: boolean, special: boolean, at: { x: number; y: number }, box: Box, scale: number, happy: boolean): void {
+  private mark(id: number, rare: boolean, special: boolean, at: { x: number; y: number }, box: Box, scale: number, happy: boolean, lean = 0, grown = 1): void {
     const i = this.marked.length;
-    const m = (this.markedPool[i] ??= { id, rare, special, x: 0, y: 0, box, scale, happy });
+    const m = (this.markedPool[i] ??= { id, rare, special, x: 0, y: 0, box, scale, happy, lean, grown });
     m.id = id;
     m.rare = rare;
     m.special = special;
@@ -1416,6 +1555,8 @@ export class MapScene {
     m.box = box;
     m.scale = scale;
     m.happy = happy;
+    m.lean = lean;
+    m.grown = grown;
     this.marked.push(m);
   }
 
@@ -1425,12 +1566,17 @@ export class MapScene {
 
   /** Test hook: the world's layers, bottom first, by label (unlabelled ones as ''). */
   get layerNames(): string[] {
-    return this.camera.children.flatMap((c) => (c === this.drawnKids ? c.children : [c])).map((c) => c.label ?? '');
+    return this.camera.children.map((c) => c.label ?? '');
   }
 
   /** Test hook: which drawing of the boiling outlines shows, or null while they are still. */
   get boilShown(): number | null {
-    return this.boil && this.drawnKids.filters?.length ? boilVariant(this.clock) : null;
+    return this.art.boil && !this.still ? boilVariant(this.clock) : null;
+  }
+
+  /** Test hook: how many things are faded over a kid now, how open the cottage's door is, and how large a kid in it is drawn. */
+  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null } {
+    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null };
   }
 
   /** Test hook: the rares drawn now. */
@@ -1489,7 +1635,7 @@ export class MapScene {
   private handle(e: GameEvent): void {
     switch (e.type) {
       case 'spawned':
-        this.addView(e.kid, (v) => v.play('spawn'));
+        this.addView(e.kid, (v) => (e.source === 'sprout' ? v.play('spawn') : this.arrive(v, e.kid)));
         // A rare or special newborn's burst, once it is on the map (GUI_MVP §15.5).
         if (e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
         break;

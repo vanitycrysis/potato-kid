@@ -42,7 +42,7 @@ export const LESSON_POINTER: Record<string, string> = {
 };
 
 // Two lessons' pictograms are the plot's own map art (§27.2: `fx_plant_ready`, `fx_plant_plot`).
-const fxUrls = import.meta.glob('../../assets/sprites/fx/fx_plant_*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const fxUrls = import.meta.glob('../../assets/ui/map/fx_plant_*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 /** A lesson's pictograms, decorative: GUI icons, or the plot's map art drawn the same size. */
 export function lessonIcons(item: LessonItem, cls: string): HTMLElement[] {

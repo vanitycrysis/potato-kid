@@ -467,6 +467,105 @@ test('Spawn now spends a Potatoken and brings a kid; when broke it sends nothing
   expect(errors).toEqual([]);
 });
 
+test('a kid walks out of the cottage: the lawn stays drawn, and the cottage never fades for it (D-125)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.centerOn(1536, 2600));
+  await page.locator('[data-nav=garden]').click();
+  // Every frame of the way out: the colour of the ground before the door, and what is faded.
+  const seen = page.evaluate(
+    () =>
+      new Promise<{ frames: number; pale: number; faded: number; door: number; size: number }>((done) => {
+        const pk = window.__PK__!;
+        const map = document.querySelector('canvas')!;
+        const dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })!;
+        const out = { frames: 0, pale: 0, faded: 0, door: 0, size: 0 };
+        const began = performance.now();
+        const look = () => {
+          const { arriving, faded, door, inDoor } = pk.map();
+          if (arriving) {
+            out.size = inDoor!;
+            const at = pk.worldToScreen(1330, 2600);
+            const k = map.width / map.clientWidth;
+            dot.drawImage(map, at.x * k, at.y * k, 1, 1, 0, 0, 1, 1);
+            const [r, , b, drawn] = dot.getImageData(0, 0, 1, 1).data;
+            if (drawn === 255) out.frames++;
+            if (r! > 245 && b! > 235) out.pale++;
+            out.faded = Math.max(out.faded, faded);
+            out.door = Math.max(out.door, door);
+          }
+          if ((out.frames && !arriving) || performance.now() - began > 15000) done(out);
+          else next();
+        };
+        // Asked for between frames, so it runs after the game has drawn: the canvas is empty before.
+        const next = () => setTimeout(() => requestAnimationFrame(look));
+        next();
+      }),
+  );
+  await page.locator('.arrivals-spawn').click();
+  const out = await seen;
+  expect(out.frames).toBeGreaterThan(5);
+  expect(out.door).toBe(1);
+  expect(out.pale).toBe(0);
+  // It fills the small cottage's door, not a speck in it: any kid is over a third of its size there.
+  expect(out.size).toBeGreaterThan(0.34);
+  expect(out.size).toBeLessThan(0.78);
+  expect(out.faded).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a kid on its way out of the cottage is tapped where it is seen (Codex review, #165)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.centerOn(1536, 2600));
+  await page.locator('[data-nav=garden]').click();
+  const apart = page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const pk = window.__PK__!;
+        const began = performance.now();
+        let far = -1;
+        const look = () => {
+          const k = pk.kids().at(-1);
+          if (pk.map().arriving && k) {
+            // Where the kid is drawn, and where the game has it: apart until it is out.
+            const seen = pk.screenPointOf(k.id)!;
+            const goal = pk.worldToScreen(k.x, k.y);
+            far = Math.max(far, Math.hypot(seen.x - goal.x, seen.y - goal.y));
+          } else if (far >= 0) return done(far);
+          if (performance.now() - began > 15000) return done(far);
+          requestAnimationFrame(look);
+        };
+        look();
+      }),
+  );
+  await page.locator('.arrivals-spawn').click();
+  expect(await apart).toBeGreaterThan(20);
+});
+
+test('coming back to the game, nobody is still on the way out of the cottage (Codex review, #165)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.locator('[data-nav=garden]').click();
+  await page.locator('.arrivals-spawn').click();
+  await page.waitForFunction(() => window.__PK__!.map().arriving === 1);
+  expect(await page.evaluate(async () => (await window.__PK__!.debugAway!(60_000), window.__PK__!.map().arriving))).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('a kid in front of the cottage: the newborn does not walk through it (D-039, D-125)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.centerOn(1536, 2600);
+    pk.debugAdd!('plain', 1536, 2475);
+  });
+  await page.locator('[data-nav=garden]').click();
+  const before = await page.evaluate(() => window.__PK__!.kids().length);
+  await page.locator('.arrivals-spawn').click();
+  // It walks out in the step it is born, for two seconds, or not at all.
+  const walked = await page.waitForFunction((n) => (window.__PK__!.kids().length > n ? { arriving: window.__PK__!.map().arriving } : null), before);
+  expect(await walked.jsonValue()).toEqual({ arriving: 0 });
+  expect(errors).toEqual([]);
+});
+
 test('a save from a newer app freezes the game and asks for an update (GUI_MVP §10)', async ({ page }) => {
   await page.addInitScript(() => {
     // A slot written by a future schema: the save manager must go read-only, never write.

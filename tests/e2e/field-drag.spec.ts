@@ -1,23 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boot } from './helpers';
+import { boot, fieldOf } from './helpers';
 
 test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () => {
-  /** Field 1's drop target's middle, in world units (Codex's dragRelative about its ground, 1166, 3588 in farm_v2). */
-  const TARGET = { x: 1166, y: 3588 - 112 };
+  const FIELD = fieldOf(0);
+  /** Field 1's drop target's middle, in world units. */
+  const TARGET = FIELD.middle;
 
   /** A bought field growing `food`, the camera on it, and a kid of `type` beside it. */
   async function setup(page: Page, food: string, type = 'plain'): Promise<number> {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     const id = await page.evaluate(
-      ([food, type]) => {
+      ([food, type, f]) => {
         const pk = window.__PK__!;
         pk.debugGive!({ materials: 5000 });
         pk.debugCommand!({ type: 'unlockField' });
         pk.debugCommand!({ type: 'setFieldFood', field: 0, food });
-        pk.centerOn(1166, 3548);
-        return pk.debugAdd!(type, 1576, 3548);
+        pk.centerOn(f.x, f.y - 40);
+        return pk.debugAdd!(type, f.right + 200, f.y - 40);
       },
-      [food, type] as const,
+      [food, type, FIELD] as const,
     );
     await page.waitForTimeout(300);
     return id;
@@ -51,7 +52,7 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
     const id = await setup(page, 'apple');
     await pick(page, id);
     // Beside the field (the Garden's target is off screen): its entry label shows.
-    await moveTo(page, { x: 1526, y: 3498 });
+    await moveTo(page, { x: FIELD.right + 150, y: FIELD.y - 90 });
     await expect(label(page)).toContainText('Farm Apple in Field 1');
     await moveTo(page, TARGET);
     await expect(label(page)).toContainText(/Keep holding…|Release to start farming/);
@@ -210,20 +211,20 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
   test('held over a field at the screen edge, the map holds still and the field arms (Codex review, #90)', async ({ page }) => {
     await setup(page, 'apple');
     // A kid left of the field, which stays on screen when the field moves to the right edge.
-    const id = await page.evaluate(() => window.__PK__!.debugAdd!('plain', 826, 3498));
+    const id = await page.evaluate((f) => window.__PK__!.debugAdd!('plain', f.left - 124, f.y - 90), FIELD);
     // Field 1's target ends just inside the right edge: a finger there is in the edge zone.
     const size = page.viewportSize()!;
-    await page.evaluate((w) => {
+    await page.evaluate(([w, f]) => {
       const pk = window.__PK__!;
       const a = pk.worldToScreen(0, 0);
       const b = pk.worldToScreen(100, 0);
       const perUnit = (b.x - a.x) / 100;
-      // Put the target's right side (x 1366) 6 px inside the right edge: setup centred x 1166.
-      const right = pk.worldToScreen(1366, 3476);
-      pk.centerOn(1166 + (right.x - (w - 6)) / perUnit, 3548);
-    }, size.width);
+      // Put the target's right side 6 px inside the right edge: setup centred the field.
+      const right = pk.worldToScreen(f.right, f.middle.y);
+      pk.centerOn(f.x + (right.x - (w - 6)) / perUnit, f.y - 40);
+    }, [size.width, FIELD] as const);
     await page.waitForTimeout(200);
-    const edge = await page.evaluate(() => window.__PK__!.worldToScreen(1366, 3476));
+    const edge = await page.evaluate((f) => window.__PK__!.worldToScreen(f.right, f.middle.y), FIELD);
     const before = await page.evaluate(() => window.__PK__!.worldToScreen(0, 0));
     await pick(page, id);
     await page.mouse.move(edge.x - 12, edge.y, { steps: 6 });

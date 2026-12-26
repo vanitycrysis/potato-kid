@@ -2,7 +2,9 @@ import type { Content, KidId } from '../content/types';
 import type { GameEvent, GameState, PlantedKid } from './game';
 import { clearSpotFor } from './offlineWander';
 import type { Rng } from './rng';
-import { addKid, type Box, type Kid, type Look } from './world';
+import { isFree } from './space';
+import { docked } from './visits';
+import { addKid, type Box, type Kid, type Look, type Obstacle } from './world';
 
 /** What planting, farming and feeding share with the game: its state, and the few things they ask of it. */
 export interface SimContext {
@@ -31,6 +33,32 @@ export function moveClear(ctx: SimContext, kid: Kid): boolean {
   const spot = clearSpotFor(ctx.state.world, kid, ctx.content.balance.body.touchSlack, ctx.isRecipe);
   if (!spot) return false;
   [kid.x, kid.y] = [spot.x, spot.y];
+  return true;
+}
+
+/**
+ * A bought field or plot takes its ground (GUI_MVP §22.2, D-125). Kids standing there move to the
+ * nearest spot clear of scenery, other kids and recipe partners, never fusing; if one has nowhere
+ * to go, nobody moves, the ground stays as it was, and this is false.
+ */
+export function takeGround(ctx: SimContext, ground: Obstacle): boolean {
+  const world = ctx.state.world;
+  const moved: { kid: Kid; x: number; y: number }[] = [];
+  world.obstacles.push(ground);
+  for (const kid of world.kids) {
+    // A kid in a decoration sits inside its obstacles: it stays (Codex review round 3, #121).
+    if (docked(kid) || isFree(world, kid.box, kid.x, kid.y, kid.id)) continue;
+    const [x, y] = [kid.x, kid.y];
+    if (!moveClear(ctx, kid)) {
+      for (const m of moved) [m.kid.x, m.kid.y] = [m.x, m.y];
+      world.obstacles.splice(world.obstacles.indexOf(ground), 1);
+      return false;
+    }
+    moved.push({ kid, x, y });
+  }
+  // Moved kids get a newborn's grace, as from a refused planting: a partner walking up in this
+  // same step can't take them (Codex review, #90).
+  for (const m of moved) giveGrace(ctx, m.kid);
   return true;
 }
 

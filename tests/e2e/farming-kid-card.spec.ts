@@ -1,22 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boot } from './helpers';
+import { boot, fieldOf } from './helpers';
 
 test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
+  const FIELD = fieldOf(0);
+
   /** Field 1 grows `food`; a Potato Kid farms it; `pantry` stocked; the camera on the field. */
   async function setup(page: Page, food = 'apple', pantry: Record<string, number> = { apple: 3 }): Promise<number> {
     await boot(page, '?seed=3&debug=1&calm=1');
     const id = await page.evaluate(
-      ([food, pantry]) => {
+      ([food, pantry, f]) => {
         const pk = window.__PK__!;
         pk.debugGive!({ materials: 5000, pantry });
         pk.debugCommand!({ type: 'unlockField' });
         pk.debugCommand!({ type: 'setFieldFood', field: 0, food });
-        const id = pk.debugAdd!('plain', 1576, 3548);
+        const id = pk.debugAdd!('plain', f.x + 410, f.y + 200);
         pk.debugCommand!({ type: 'farm', field: 0, kidIds: [id] });
-        pk.centerOn(1166, 3498);
+        pk.centerOn(f.x, f.y - 90);
         return id;
       },
-      [food, pantry] as const,
+      [food, pantry, FIELD] as const,
     );
     await expect.poll(() => page.evaluate(() => window.__PK__!.fields()[0]?.kids.length ?? -1)).toBe(1);
     // Drawn in its field only: no map figure left behind.
@@ -56,11 +58,10 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     expect(await page.evaluate(() => window.__PK__!.pantry().apple)).toBe(2);
     await page.getByRole('dialog').getByRole('button', { name: 'Back', exact: true }).click();
     await expect(card.locator('.kid-card-happy')).toContainText('Happy income applies after this kid returns to the map. Farming still earns no Materials.');
-    // Field soil under the marks; farming kids over them, as map kids are (Codex review, #90).
+    // Field soil under the marks; farming kids over them, among the map's kids (Codex review, #90).
     const layers = await page.evaluate(() => window.__PK__!.layers());
     expect(layers.indexOf('fieldBeds')).toBeLessThan(layers.indexOf('rareMarks'));
-    expect(layers.indexOf('rareMarks')).toBeLessThan(layers.indexOf('fieldWorkers'));
-    expect(layers.indexOf('fieldWorkers')).toBeLessThan(layers.indexOf('kids'));
+    expect(layers.indexOf('rareMarks')).toBeLessThan(layers.indexOf('kids'));
     // Its happy sun shows in the field, where it stands (Codex review, #90).
     const id = await page.evaluate(() => window.__PK__!.fields()[0]!.kids[0]!.id);
     await expect.poll(() => page.evaluate((i) => window.__PK__!.rares().some((r) => r.id === i && r.happy), id)).toBe(true);
@@ -237,7 +238,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await expect(page.getByRole('dialog', { name: 'Garden' })).toBeVisible();
     await page.keyboard.press('Escape');
     // Tap Field 1's soil on the map.
-    const soil = await page.evaluate(() => window.__PK__!.worldToScreen(1076, 3348));
+    const soil = await page.evaluate((f) => window.__PK__!.worldToScreen(f.x + 120, f.top + 40), FIELD);
     await page.mouse.click(soil.x, soil.y);
     await expect(page.getByRole('dialog', { name: 'Field 1' })).toBeVisible();
     await page.getByRole('button', { name: 'Back to fields' }).click();

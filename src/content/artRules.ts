@@ -1,7 +1,7 @@
 import { activityEffects } from './artData';
-import type { Ambient, LookTable } from '../sim/game';
+import type { Ambient, GameOptions, LookTable } from '../sim/game';
 import type { Obstacle, Site } from '../sim/world';
-import type { BoundsPx, DecorationData, EventEffect, FarmData, KidRig, MapData, MapInstance, MotionData, UiData, WildData } from './artData';
+import type { BoundsPx, EventEffect, FarmData, FarmField, KidRig, MapData, MotionData, Sides, UiData, WildData } from './artData';
 import type { KidDef } from './types';
 
 // Pure derivations from ChatGPT/Codex's art data into what the simulation needs.
@@ -92,71 +92,91 @@ export function ambientFrom(rig: KidRig, chance: number): Ambient {
   };
 }
 
+const boxOf = ([l, t, r, b]: Sides, x = 0, y = 0, k = 1): Obstacle => ({ box: { minX: x + l * k, minY: y + t * k, maxX: x + r * k, maxY: y + b * k } });
+
 /**
- * Scenery exclusions (map v2): the instance's silhouette box transformed around its
- * pivot, inflated by the kid–scenery gap, plus its ground-reserve circle + gap.
+ * What a kid can't stand in on the map (D-125): everything's own footprint, the cottage, the brook
+ * and the wood's edge, the pockets with no way out, and the decorations. Bought plots and fields
+ * add theirs (`plotGrounds`, `fieldGrounds`).
  */
-export function obstaclesFrom(map: MapData): Obstacle[] {
-  const gap = map.exclusions.kidSceneryGapWorld;
-  return map.instances.map((i) => {
-    const r = worldBox(i);
+export function mapObstacles(map: MapData): Obstacle[] {
+  return [
+    ...map.objects.flatMap((o) => o.solid.map((s) => boxOf(s, o.x, o.y))),
+    boxOf(map.play.cottage, map.garden.x, map.garden.y),
+    ...[...map.play.edges, ...map.play.closed].map((s) => boxOf(s)),
+    ...siteObstacles(map),
+  ];
+}
+
+/** The decorations' own ground; `site` marks whose it is, so a visitor may cross it (D-090). */
+export function siteObstacles(map: Pick<MapData, 'decorations' | 'play'>): Obstacle[] {
+  return map.decorations.map((d, site) => ({ ...boxOf(map.play.seats[d.definition]!.solid, d.x, d.y), site }));
+}
+
+/** What the sim needs of a map: its size, where kids come out, its scenery, grounds and decorations. */
+export function mapOptions(map: MapData): MapOptions {
+  return {
+    bounds: { minX: 0, minY: 0, maxX: map.world[0], maxY: map.world[1] },
+    spawnAt: { x: map.play.outlet[0], y: map.play.outlet[1] },
+    obstacles: mapObstacles(map),
+    fieldBays: fieldGrounds(map),
+    plotGrounds: plotGrounds(map),
+    sites: mapSites(map),
+  };
+}
+export type MapOptions = Required<Pick<GameOptions, 'bounds' | 'spawnAt' | 'obstacles' | 'fieldBays' | 'plotGrounds' | 'sites'>>;
+
+/** Each planting plot's ground, in plot order: scenery once the plot is unlocked. */
+export function plotGrounds(map: MapData): Obstacle[] {
+  return map.plots.map((p) => boxOf(map.play.tub, p.x, p.y, p.scale));
+}
+
+/**
+ * Each food field's ground, in field order (GUI_MVP §22.1): scenery once the field is bought. It
+ * reaches past the bed, so no kid passing by overlaps one that farms there (D-039).
+ */
+export function fieldGrounds(map: MapData): Obstacle[] {
+  return map.fields.map((f) => boxOf(map.play.farm, f.x, f.y));
+}
+
+/** The map's decorations kids can use (D-090), in world coordinates; a save counts them in this order. */
+export function mapSites(map: Pick<MapData, 'decorations' | 'play'>): Site[] {
+  return map.decorations.map((d) => {
+    const s = map.play.seats[d.definition]!;
     return {
-      box: { minX: r.minX - gap, minY: r.minY - gap, maxX: r.maxX + gap, maxY: r.maxY + gap },
-      circle: { x: i.worldGround[0], y: i.worldGround[1], r: i.exclusionRadiusWorld + gap },
+      id: d.definition,
+      name: s.name,
+      drop: boxOf(s.drop, d.x, d.y).box,
+      slots: s.seats.map(([x, y], i) => {
+        const seat = { x: d.x + x, y: d.y + y };
+        const approach = { x: seat.x, y: d.y + s.up };
+        return { id: i ? 'right' : 'left', ...seat, approach, path: [approach, seat], clip: s.clip };
+      }),
     };
   });
 }
 
 /**
- * The map with Codex's farm relocations applied (GUI_MVP §22.1): scenery that stood on the
- * four field sites moves to free lawn, once, whether or not a field is bought.
+ * The food fields as they are used (GUI_MVP §22): two rows of three crops, as Astra planted them
+ * (`harvestRows`), and four pads among them, the front two taken first. A function declaration:
+ * artData calls it while this module is still loading.
  */
-export function withFarmRelocations(map: MapData, farm: FarmData | undefined): MapData {
-  if (!farm) return map;
-  const moved = new Map(farm.sceneryRelocations.map((r) => [r.instanceId, r]));
-  return {
-    ...map,
-    instances: map.instances.map((i) => {
-      const r = moved.get(i.id);
-      return r && i.worldGround[0] === r.from[0] && i.worldGround[1] === r.from[1] ? { ...i, worldGround: r.to } : i;
-    }),
-  };
-}
-
-/**
- * Each food field's bay, in field order (GUI_MVP §22.1): its reserve about its ground, plus the
- * map's kid-to-scenery gap. A bought field is scenery: kids don't wander, spawn or land in it.
- */
-export function fieldBaysFrom(farm: FarmData, map: MapData): Obstacle[] {
-  const gap = map.exclusions.kidSceneryGapWorld;
-  return farm.fields.map((f) => {
-    const [x, y] = f.worldGround;
-    const [l, t, r, b] = f.reserveRelative;
-    return { box: { minX: x + l - gap, minY: y + t - gap, maxX: x + r + gap, maxY: y + b + gap }, circle: { x, y, r: 0 } };
+export function mapFarm(map: MapData): FarmData {
+  const [l, t, r, b] = map.play.bay;
+  const fields = map.fields.map((f): FarmField => {
+    const k = f.scale;
+    return {
+      worldGround: [f.x, f.y],
+      scale: k,
+      bed: [l * k, t * k, r * k, b],
+      workerFeetRelative: [[-98, -210], [98, -210], [-98, -20], [98, -20]],
+      workerAdmissionPadOrder: [2, 3, 0, 1],
+      cropGroundsRelative: [[-113, -186], [0, -186], [111, -186], [-130, -88], [-2, -88], [127, -88]].map(([x, y]) => [x! * k, y! * k]),
+      dragRelative: [l * k, t * k, r * k, b],
+    };
   });
-}
-
-/** World AABB of an instance's boundsPx (1 source px = 1 world unit × scale), rotation included. */
-export function worldBox(i: MapInstance): { minX: number; minY: number; maxX: number; maxY: number } {
-  const [l, t, r, b] = i.boundsPx;
-  const [px, py] = i.sourcePivot;
-  const a = (i.rotationDeg * Math.PI) / 180;
-  const cos = Math.cos(a);
-  const sin = Math.sin(a);
-  const xs: number[] = [];
-  const ys: number[] = [];
-  for (const [cx, cy] of [
-    [l, t],
-    [r, t],
-    [l, b],
-    [r, b],
-  ] as const) {
-    const dx = (cx - px) * i.scale;
-    const dy = (cy - py) * i.scale;
-    xs.push(i.worldGround[0] + dx * cos - dy * sin);
-    ys.push(i.worldGround[1] + dx * sin + dy * cos);
-  }
-  return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) };
+  const mid = (v: number[]) => (Math.min(...v) + Math.max(...v)) / 2;
+  return { fields, findFieldsCentre: [mid(map.fields.map((f) => f.x)), mid(map.fields.map((f) => f.y - 118))] };
 }
 
 /**
@@ -217,7 +237,7 @@ export function rigCoverage(rig: KidRig, kids: KidDef[], delivered: Set<string>,
   for (const [name, fx] of Object.entries(rig.effects)) {
     if (name !== 'shadow') for (const f of (fx as EventEffect).frames ?? []) need(`effect "${name}"`, f.asset);
   }
-  // The activity extension's effects (kid_activity_v1: the farming stamp, the splash).
+  // The activity extension's effects (kid_activity_v1: the farming stamp).
   for (const [name, fx] of Object.entries(activityEffects)) need(`activity effect "${name}"`, fx.asset);
   return problems;
 }
@@ -235,43 +255,4 @@ export function uiPaletteCoverage(ui: UiData | undefined): string[] {
   const type = ui.typography as { family?: unknown; fallback?: unknown } | undefined;
   if (typeof type?.family !== 'string' || typeof type.fallback !== 'string') problems.push('ui_v2.json typography needs "family" and "fallback"');
   return problems;
-}
-
-/** The map's decorations kids can use (D-090), in world coordinates, in the map's order. */
-export function decorationSites(map: MapData, data: DecorationData | undefined): Site[] {
-  if (!data) return [];
-  return (map.activityDecorations?.instances ?? []).flatMap((i) => {
-    const d = data.definitions[i.definition];
-    if (!d) return [];
-    const [x, y] = i.worldGround;
-    const at = ([dx, dy]: readonly number[]) => ({ x: x + dx!, y: y + dy! });
-    const [l, t, r, b] = d.dropTargetRelative;
-    return [
-      {
-        id: i.id,
-        name: d.name,
-        drop: { minX: x + l, minY: y + t, maxX: x + r, maxY: y + b },
-        slots: d.slots.map((s) => ({ id: s.id, ...at(s.groundRelative), approach: at(s.approachGroundRelative), path: s.dockPathRelative.map(at), clip: s.clip })),
-      },
-    ];
-  });
-}
-
-/**
- * What ordinary walkers keep clear of at each decoration (D-090): its solid rects and silhouette
- * box, each with its clearance. `site` marks them, so a reserved visitor may cross its own.
- */
-export function decorationObstacles(map: MapData, data: DecorationData | undefined): Obstacle[] {
-  if (!data) return [];
-  return (map.activityDecorations?.instances ?? []).flatMap((i, site) => {
-    const d = data.definitions[i.definition];
-    if (!d) return [];
-    const [x, y] = i.worldGround;
-    const gap = d.collision.ordinaryKidClearance;
-    return [...d.collision.solidRectsRelative, d.collision.silhouetteBoxRelative].map(([l, t, r, b]) => ({
-      box: { minX: x + l - gap, minY: y + t - gap, maxX: x + r + gap, maxY: y + b + gap },
-      circle: { x, y, r: 0 },
-      site,
-    }));
-  });
 }

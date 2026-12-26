@@ -15,6 +15,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
       pk.centerOn(1256, 3028);
       return out;
     });
+    // Drawn once their art has loaded, however slow the machine is.
+    await page.waitForFunction(() => window.__PK__!.rares().length >= 2);
     await page.waitForTimeout(300);
     return ids;
   }
@@ -44,7 +46,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push([r.sleeveAlpha, r.sleeveScale]);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);
@@ -145,7 +148,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push(r.sleeveAlpha);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);
@@ -194,7 +198,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push(r.sleeveAlpha);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);

@@ -2,9 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { boot, frames } from './helpers';
 
 test.describe('decorations kids use (D-090)', () => {
-  // Map v5's southeast bench and southwest bird bath (Codex's decorations_v1 slots).
-  const BENCH = { x: 2392, y: 3960, left: { x: 2284, y: 3905 }, right: { x: 2500, y: 3905 } };
-  const BATH = { x: 680, y: 3960, left: { x: 572, y: 3920 } };
+  // Applebrook's bench and bird bath, and their places (applebrook_v1).
+  const BENCH = { x: 781, y: 2433, left: { x: 683, y: 2389 }, right: { x: 879, y: 2389 } };
+  const BATH = { x: 2380, y: 3391, left: { x: 2380, y: 3275 } };
   const kid = (page: Page, id: number) => page.evaluate((i) => window.__PK__!.kids().find((k) => k.id === i)!, id);
 
   /** Drags kid `id` with the finger ending on world point `w`, and lets go. */
