@@ -8,7 +8,7 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 
 | ID | Task | Status | Done when |
 |---|---|---|---|
-| GATE-4 | Approve the MVP. Four rounds of feedback are built (D-050 to D-095). The build of 2026-12-25 carries everything since: all redraws, motion v1, the line boil | **with the owner** | Explicit approval before polish |
+| GATE-4 | Approve the MVP. Four rounds of feedback are built (D-050 to D-095). The build of 2026-12-26 (`-b`) carries everything since: all redraws, motion v1, the line boil, the new map, Field notes, the page turn and the robins. The owner's approval of the mockups (D-128) is not this one | **with the owner** | Explicit approval before polish |
 | O-005 | Rewarded ad (D-102): which ad network, and a daily limit? | **open question** | The owner answers |
 | O-006 | The Dex icon's potato has two ticks on top. Remove them, as the stem was (D-097)? | **open question** | The owner answers |
 | O-007 | Three favourite and three least favourite kids, one sentence each on why (Codex's own request, 2026-12-24). All are on one sheet, `art/review/all-kids.png` | **asked** | The owner answers; it guides the kids still to draw |
