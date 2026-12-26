@@ -94,6 +94,8 @@ export class Sheets {
     launcher: HTMLElement | null;
     watch: ResizeObserver;
     opening: Animation | null;
+    /** How far below its place it starts, px: measured at rest. */
+    way: number;
   } | null = null;
   /** True while `open` replaces a sheet, so its onClose knows it wasn't dismissed. */
   private replacing = false;
@@ -227,7 +229,7 @@ export class Sheets {
     watch.observe(bar);
     watch.observe(footer);
     if (spec.look === 'panel') new MutationObserver(() => this.place()).observe(body, { childList: true });
-    this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null };
+    this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null, way: 0 };
     this.announcedRoot = undefined;
     this.place();
     // A page replaces its parent in place: the shell doesn't open again.
@@ -411,9 +413,11 @@ export class Sheets {
   }
 
   /** Moves the book with `up` (0: out of sight below, 1: in place), and dims the garden with it. */
-  private slide(c: { scrim: HTMLElement; sheet: HTMLElement }, ms: number, up: (u: number) => number, stay: boolean, lift: (u: number) => number = () => 0): Animation | null {
+  private slide(c: { scrim: HTMLElement; sheet: HTMLElement; opening: Animation | null; way: number }, ms: number, up: (u: number) => number, stay: boolean, lift: (u: number) => number = () => 0): Animation | null {
     if (document.documentElement.dataset.hudFit === 'page') return null;
-    const way = window.innerHeight - c.sheet.getBoundingClientRect().top + 20;
+    // Turned round on its way up, it goes the way it came: where it is now is not its place (Codex review, #166).
+    if (c.opening?.playState !== 'running') c.way = window.innerHeight - c.sheet.getBoundingClientRect().top + 20;
+    const way = c.way;
     c.sheet.style.transformOrigin = '50% 98%';
     const fill = stay ? 'both' : 'backwards';
     play(c.scrim, ms, (u) => ({ opacity: up(u) }), { fill });

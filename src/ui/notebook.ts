@@ -61,15 +61,20 @@ export class Notebook {
     // A read-only save can't change its buildings: their rows are unavailable, with the
     // reason announced (GUI_MVP §10); Map view and Settings stay.
     const locked = (key: Row) => this.readOnly() && (key === 'capacity' || key === 'bias' || key === 'compendium');
-    const sheet = this.sheets.open({ key: 'notebook', title: 'Notebook', requestedHeight: 732 }, launcher);
+    // What the pantry holds, as the fields fill it (Codex review, #166).
+    const stored = el('span', 'notebook-note');
+    const update = () => {
+      const bites = Object.values(this.scene.game.state.pantry).reduce((sum, n) => sum + n, 0);
+      const text = `${formatExact(bites)} ${bites === 1 ? 'bite' : 'bites'} stored`;
+      if (stored.textContent !== text) stored.textContent = text;
+    };
+    update();
+    const sheet = this.sheets.open({ key: 'notebook', title: 'Notebook', requestedHeight: 732, update }, launcher);
     sheet.setSubtitle('Tools for your garden.');
     const rows = ROWS.map((r) => {
       const b = el('button', `notebook-row is-${r.as}`, icon(r.icon, '', 'notebook-icon'), el('span', 'notebook-label', r.label));
       b.type = 'button';
-      if (r.as === 'wide') {
-        const bites = Object.values(this.scene.game.state.pantry).reduce((sum, n) => sum + n, 0);
-        b.append(el('span', 'notebook-note', `${formatExact(bites)} ${bites === 1 ? 'bite' : 'bites'} stored`));
-      }
+      if (r.as === 'wide') b.append(stored);
       if (r.as !== 'card') b.append(icon('icon_next', '', 'notebook-next'));
       b.dataset.row = r.key;
       if (locked(r.key)) {

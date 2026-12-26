@@ -1545,6 +1545,11 @@ export class MapScene {
       }
     }
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
+    // The lit door goes out for a kid coming through it, too (D-045; Codex review, #166).
+    for (const id of this.arriving.keys()) {
+      const v = this.views.get(id);
+      if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
+    }
     this.night.update(width, height, dt, behind);
   }
 
