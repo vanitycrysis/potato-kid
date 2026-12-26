@@ -4,7 +4,7 @@
 
 ## Where the game is
 
-The MVP's features are all built, and most of the polish that was planned for later is already in: the new map, Field notes, motion, the page turn. There are 98 kids and 62 recipes. What it has never had is a player other than the owner, and it cannot be put in a store yet.
+The MVP's features are all built, and most of the polish that was planned for later is already in: the new map, Field notes, motion, the page turn. There are 98 kids and 62 recipes. As far as these pages show, only the owner has played it, and it cannot be put in a store yet.
 
 ## The aim
 
@@ -35,5 +35,5 @@ Not planned: expeditions (D-065) and starting over for a bonus ("prestige"). Bot
 
 1. Approval of the MVP, when the playing is done.
 2. A yes or a change to this plan: above all, whether **testers** are the aim, or **more kids first**.
-3. For step 4: a Google Play developer account. A new personal account must run a closed test with 12 testers for 14 days before it may publish; check the rule again when we get there.
+3. For step 4: a Google Play developer account. A personal account made after 13 November 2023 must first run a closed test in which at least 12 testers stay for 14 days in a row ([Google's rule](https://support.google.com/googleplay/android-developer/answer/14151465), read on 2026-12-26).
 4. For step 3, if they like: three favourite and three least favourite kids (O-007), which would guide the new ones.
