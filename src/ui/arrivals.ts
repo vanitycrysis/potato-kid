@@ -20,7 +20,7 @@ export class Arrivals {
   private readonly timer = icon('icon_timer', '', 'ui-icon arrivals-timer');
   private readonly track = el('div', 'hud-track arrivals-track');
   private readonly bar = el('div', 'hud-bar');
-  private readonly spawn = el('button', 'ui-button ui-primary arrivals-spawn');
+  private readonly spawn = el('button', 'ui-button arrivals-spawn');
   private readonly spawnCost = el('span', 'hud-spawn-cost');
   private readonly reason = el('p', 'sheet-helper arrivals-reason');
   /** An instant spawn sent and not yet answered: one at a time. */

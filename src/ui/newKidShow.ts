@@ -111,13 +111,13 @@ export function trimmings(kind: Kind): { behind: HTMLElement; before: HTMLElemen
 const px = (y: number) => `0 ${y}px`;
 
 /** The entrance, once: every part settles where the style sheet has it. Skipped under reduced motion. */
-export function enter(kind: Kind, dialog: HTMLElement, scrim: HTMLElement): void {
+export function enter(kind: Kind, dialog: HTMLElement, scrim: HTMLElement | null): void {
   const each = (cls: string, ms: number, at: (u: number, i: number) => Keyframe) => dialog.querySelectorAll<HTMLElement>(cls).forEach((n, i) => play(n, ms, (u) => at(u, i)));
   const fade = (cls: string, a: number, b: number) => each(cls, b, (u) => ({ opacity: Q(u, a, b) }));
   /** Not there at all until `a`. */
   const appear = (cls: string, a: number) => each(cls, a + 1, (u) => ({ opacity: u < a ? 0 : 1 }));
   if (kind === 'new') {
-    play(scrim, 280, (u) => ({ opacity: Q(u, 0, 280) }));
+    if (scrim) play(scrim, 280, (u) => ({ opacity: Q(u, 0, 280) }));
     play(dialog, 280, (u) => ({ translate: px(772 * (1 - Q(u, 0, 280))), rotate: `${6 * (1 - Q(u, 0, 280))}deg` }));
     each('.arrival-tape', 400, (u) => ({ translate: px(-54 * (1 - Q(u, 240, 400))), rotate: `${22 * (1 - Q(u, 240, 400))}deg`, opacity: F(u, 235, 245) }));
     each('.arrival-sprite', 400, (u) => ({ scale: Q(u, 120, 400), translate: px(46 * (1 - Q(u, 120, 400)) - 18 * A(u, 120, 400)) }));
@@ -130,7 +130,7 @@ export function enter(kind: Kind, dialog: HTMLElement, scrim: HTMLElement): void
     return;
   }
   if (kind === 'special') {
-    play(scrim, 320, (u) => ({ opacity: Q(u, 0, 320) }));
+    if (scrim) play(scrim, 320, (u) => ({ opacity: Q(u, 0, 320) }));
     play(dialog, 320, (u) => ({ translate: px(818 * (1 - Q(u, 0, 320))), rotate: `${-7 * (1 - Q(u, 0, 320))}deg` }));
     each('.arrival-rays', 1200, (u) => ({ rotate: `${-44 * (1 - Q(u, 100, 1200))}deg` }));
     each('.arrival-sprite', 640, (u) => ({ scale: Q(u, 200, 640) + 0.085 * A(u, 200, 640), translate: px(88 * (1 - Q(u, 200, 640)) - 65 * A(u, 200, 640)) }));
@@ -164,6 +164,13 @@ export function enter(kind: Kind, dialog: HTMLElement, scrim: HTMLElement): void
   each('.arrival-status', 1480, (u) => ({ scale: 1.75 - 0.75 * Q(u, 1200, 1400) - 0.08 * A(u, 1320, 1480), opacity: u < 1200 ? 0 : 1 }));
   each('.arrival-award', 1620, (u) => ({ scale: Q(u, 1360, 1620) + 0.09 * A(u, 1360, 1620) }));
   each('.arrival-continue .action-label', 1800, (u) => ({ opacity: Q(u, 1560, 1800) }));
+}
+
+/** The dark over the garden lifts. */
+export function lift(scrim: HTMLElement): void {
+  const gone = play(scrim, 200, (u) => ({ opacity: 1 - Q(u, 0, 200) }), { fill: 'both' });
+  if (gone) gone.onfinish = gone.oncancel = () => scrim.remove();
+  else scrim.remove();
 }
 
 /** The note goes: a picture of itself, out of reach, that fades. */

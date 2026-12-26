@@ -17,7 +17,7 @@ export function openMilestone(sheets: Sheets, rig: KidRig, met: readonly KidId[]
   const coin = icon('icon_potatokens', '', 'milestone-coin');
   const s = sheets.open({ key: 'milestone', title: 'Dex milestone', look: 'panel', requestedHeight: 620, onClose: () => flyTo(coin, document.querySelector('.hud-potatokens img')) }, null);
   s.setSubtitle(`${formatExact(kids)} kids discovered`);
-  const stickers = met.slice(0, kids).slice(-STICKERS).map((type) => el('div', 'milestone-kid', portrait(rig, type, 56), icon('icon_check', '', 'milestone-tick')));
+  const stickers = met.slice(0, kids).slice(-STICKERS).map((type) => el('div', 'milestone-kid', portrait(rig, type, 62), icon('icon_check', '', 'milestone-tick')));
   const wall = el('div', 'milestone-kids', ...stickers);
   // The number above says it; the pictures are for the eye.
   wall.setAttribute('aria-hidden', 'true');

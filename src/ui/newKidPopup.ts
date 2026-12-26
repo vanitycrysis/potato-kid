@@ -7,7 +7,7 @@ import { bodyBox } from '../content/artRules';
 import { wildBox, withSleeve } from './portrait';
 import { el, icon, tierLabel } from './dom';
 import { flyTo, Q } from './motion';
-import { enter, leave, trimmings, type Kind } from './newKidShow';
+import { enter, leave, lift, trimmings, type Kind } from './newKidShow';
 
 // The new-kid popup (D-087, D-088, docs/archive/GUI_MVP.md §27.4-27.5, Codex's design): a large
 // waving sprite and one line when a kind of kid arrives for the first time, from the Garden,
@@ -41,6 +41,8 @@ export function pickLine(source: MeetSource, last: number | null, random: () => 
 
 /** The popup's greeting (§27.4): the wave, then 2.5 s still, again while it is open. */
 const GREETING_IDLE_S = 2.5;
+/** How long the garden stays dark for the next of a run whose kid isn't drawn yet. */
+const DIM_WAIT_MS = 600;
 /** The first wave waits for the entrance (D-126): the kid is there, then it waves. */
 const FIRST_WAVE_S: Record<Kind, number> = { new: 0.48, special: 1.1, rare: 1.3 };
 /** The kid's picture on the designed note, px on Astra's 412 px wide drawing. */
@@ -88,6 +90,9 @@ export class NewKidPopup {
   private last = 0;
   private dark = 0;
   private readonly listeners = new Set<() => void>();
+  /** The dark over the garden between two of a run, and when it was left there. */
+  private dim: HTMLElement | null = null;
+  private dimAt = 0;
   /**
    * Where focus goes when the last of a run of popups is acknowledged: the control that had
    * it when the first opened (§27.4). Undefined between runs.
@@ -154,6 +159,7 @@ export class NewKidPopup {
     const dt = this.last ? Math.min(0.25, (now - this.last) / 1000) : 0;
     this.last = now;
     this.dusk(dt);
+    if (this.dim && !this.open && (!canShow || !this.queue()[0] || now - this.dimAt > DIM_WAIT_MS)) this.brighten();
     if (this.open) {
       const o = this.open;
       if (document.hidden) return;
@@ -174,6 +180,12 @@ export class NewKidPopup {
     const next = this.queue()[0];
     if (!next || !canShow || !ready(next)) return;
     this.mount(next);
+  }
+
+  /** The dark the last note left for the next lifts: none came. */
+  private brighten(): void {
+    if (this.dim) lift(this.dim);
+    this.dim = null;
   }
 
   /** Night falls in 600 ms while a Rare is met, and lifts in 280 ms after. */
@@ -314,6 +326,11 @@ export class NewKidPopup {
     // The first of a run remembers what had focus; the rest keep that (§27.4).
     if (this.restoreTo === undefined) this.restoreTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     document.body.append(scrim, dialog);
+    // One of a run: the garden stayed dark since the last one. A Rare has the night instead.
+    const wasDim = !!this.dim && kind !== 'rare';
+    if (wasDim) this.dim!.remove();
+    else this.brighten();
+    this.dim = null;
     // The page-mode layout (§3.1) puts it in the page's flow, in place of the HUD and tray.
     document.documentElement.dataset.arrivalOpen = 'true';
     if (document.documentElement.dataset.hudFit === 'page') dialog.scrollIntoView({ block: 'start' });
@@ -323,7 +340,7 @@ export class NewKidPopup {
     this.open = { meeting: m, scrim, dialog, sprite, art, idle: GREETING_IDLE_S - FIRST_WAVE_S[kind], reduced, layout, kind };
     this.scaleToFit();
     title.focus({ preventScroll: true });
-    if (layout.mode === 'portrait') enter(kind, dialog, scrim);
+    if (layout.mode === 'portrait') enter(kind, dialog, wasDim ? null : scrim);
   }
 
   private acknowledge(): void {
@@ -332,7 +349,7 @@ export class NewKidPopup {
     const shown = this.open.meeting;
     const award = this.open.dialog.querySelector<HTMLImageElement>('.arrival-award > img');
     if (award) flyTo(award, document.querySelector('.hud-potatokens img'));
-    this.unmount();
+    this.unmount(queue.length > 1);
     if (queue[0] === shown) queue.shift();
     this.persist();
     if (queue.length > 0) return;
@@ -343,10 +360,16 @@ export class NewKidPopup {
     for (const fn of this.listeners) fn();
   }
 
-  private unmount(): void {
+  /** `more`: another waits, and the garden stays dark for it. */
+  private unmount(more: boolean): void {
     const o = this.open!;
     delete document.documentElement.dataset.arrivalOpen;
-    o.scrim.remove();
+    // It takes no input from here on.
+    o.scrim.classList.add('is-leaving');
+    if (more && o.kind !== 'rare') {
+      this.dim = o.scrim;
+      this.dimAt = this.last;
+    } else lift(o.scrim);
     if (o.layout.mode === 'portrait' && !this.reducedMotion()) leave(o.dialog);
     else o.dialog.remove();
     for (const b of this.background()) b.inert = false;

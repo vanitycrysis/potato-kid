@@ -42,7 +42,7 @@
     2px 5px 0 0 var(--ui-green),
     2px 5px 0 2px var(--ui-ink);
   /* The stitched line inside the edge. */
-  outline: 1px dashed var(--ui-panelStitch);
+  outline: 1.4px dashed var(--ui-panelStitch);
   outline-offset: -8px;
 }
 .recipe-rail,
@@ -64,14 +64,17 @@
   font-size: 18px;
   line-height: 24px;
   /* The page starts 13 px in; words clear the rings on the left. */
-  padding: 11px 31px 28px 34px;
+  padding: 11px 25px 29px 34px;
+  /* The cover's stitches, 5 px in: clear of the page and the edges of those under it. */
+  outline: 1.7px dashed var(--ui-stitch);
+  outline-offset: -6.7px;
 }
-/* The page and the edges of those under it, inside the cover's stitching. */
+/* The page and the edges of those under it. */
 .sheet::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 8px 18px 14px 11px;
+  inset: 8px 12px 15px 11px;
   border: 1.3px solid var(--ui-pageEdge);
   border-radius: 8px;
   background: var(--page);
@@ -80,15 +83,13 @@
     3px 3px 0 0.6px var(--ui-pageEdge),
     5px 6px 0 -0.6px var(--ui-stack2),
     6px 6px 0 0.6px var(--ui-pageEdge);
-  outline: 1.3px dashed var(--ui-stitch);
-  outline-offset: 5px;
 }
 .sheet::after {
   content: '';
   position: absolute;
   left: -6px;
   top: 20px;
-  bottom: 24px;
+  bottom: -8px;
   width: 32px;
   /* As many whole rings as there is room for. */
   background: var(--ui-ring) 0 0 / 32px 66px no-repeat round;
@@ -109,6 +110,7 @@
 .sheet[data-tight='true'],
 :root[data-hud-fit='page'] .sheet {
   padding: 0 12px 8px;
+  outline: none;
   border: 8px solid var(--ui-green);
   background: var(--page);
 }
@@ -376,7 +378,7 @@
   inset: 0 0 4px;
   background: var(--face);
 }
-.ui-button.sheet-action:not(.ui-primary),
+.ui-button.sheet-action:not(.ui-primary, :disabled, .is-disabled),
 .ui-button.ui-second {
   --face: var(--ui-second);
 }
@@ -387,7 +389,7 @@
   color: var(--ui-white);
 }
 .ui-button.ui-primary::after {
-  outline: 1px dashed var(--ui-buttonStitch);
+  outline: 1.4px dashed var(--ui-buttonStitch);
   outline-offset: -6px;
 }
 .ui-button:disabled,
@@ -574,6 +576,35 @@
 }
 .tray-cell:active:not(:disabled) {
   transform: translateY(3px) scale(0.972);
+}
+/* Six characters still stand beside their mark. */
+@media (max-width: 400px) {
+  .hud {
+    gap: 8px;
+    padding: 0 2px;
+    font-size: 23px;
+  }
+  .hud-stat.ui-surface {
+    gap: 0 2px;
+    padding: 0 6px 0 4px;
+  }
+  .hud-stat img {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 350px) {
+  .hud {
+    gap: 6px;
+    font-size: 20px;
+  }
+  .hud-stat.ui-surface {
+    padding: 0 4px 0 3px;
+  }
+  .hud-stat img {
+    width: 28px;
+    height: 28px;
+  }
 }
 @media (max-width: 240px) {
   .tray {
@@ -986,19 +1017,19 @@
   grid-row: 2 / span 3;
   align-self: start;
   width: 125px;
-  min-height: 70px;
+  min-height: 76px;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-rows: 48px 22px;
+  grid-template-rows: 48px 28px;
   align-items: center;
   justify-items: center;
 }
 .ui-button.arrivals-spawn::before {
-  bottom: 22px;
+  bottom: 28px;
 }
 .ui-button.arrivals-spawn::after {
-  bottom: 26px;
+  bottom: 32px;
 }
 .hud-spawn-label {
   margin-top: -4px;
@@ -1006,6 +1037,7 @@
   line-height: 24px;
 }
 .hud-spawn-price {
+  align-self: end;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1113,8 +1145,8 @@
   padding-top: 8px;
 }
 .plot-row:is([data-state='empty'], [data-state='filling']) > .plot-picture {
-  height: 66px;
-  background-size: 100% auto;
+  height: 94px;
+  margin: -14px 0 -4px;
 }
 /* Ripe: a green card, and Harvest the one big button. */
 .plot-row[data-state='ready'] {
@@ -1174,6 +1206,7 @@
 .plot-row[data-state='locked'] {
   flex: 0 1 auto;
   display: block;
+  align-self: center;
   margin-top: 4px;
   padding: 0;
   border: 0;
@@ -1296,8 +1329,8 @@
 }
 @media (max-width: 380px) {
   .field-row[data-state='next'] {
-    grid-template: 'picture title' auto 'picture price' auto 'unlock unlock' 50px 'short short' auto / 38px 1fr;
-    row-gap: 2px;
+    grid-template: 'picture title' auto 'picture price' auto 'unlock unlock' 56px 'short short' auto / 38px 1fr;
+    row-gap: 4px;
   }
   .field-row[data-state='next'] > .field-row-price {
     justify-self: start;
@@ -1364,6 +1397,20 @@
   height: 140px;
   margin: -22px 0 22px;
   transform: scale(1.08);
+}
+/* The last level's arch stands higher than the fence: clear of the title, air under it. */
+.fence.is-full {
+  margin: 14px 0 2px;
+}
+@media (max-width: 400px) {
+  .fence {
+    zoom: 0.86;
+  }
+}
+@media (max-width: 350px) {
+  .fence {
+    zoom: 0.74;
+  }
 }
 .sheet[data-key='capacity']:not([data-tight='true']) .sheet-footer {
   padding-bottom: 12px;
@@ -1470,6 +1517,19 @@
   line-height: 24px;
 }
 
+@media (max-width: 400px) {
+  .compare {
+    background-size: 26px;
+    padding: 10px 6px;
+  }
+  .compare-label {
+    font-size: 17px;
+  }
+  .compare-value {
+    font-size: 27px;
+    line-height: 34px;
+  }
+}
 .garden-rate .compare {
   background-size: 24px;
   padding: 10px 4px;
@@ -1478,6 +1538,16 @@
   font-size: 20px;
   line-height: 28px;
   white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .garden-rate .compare-value {
+    font-size: 18px;
+  }
+}
+@media (max-width: 350px) {
+  .garden-rate .compare-value {
+    font-size: 15.5px;
+  }
 }
 
 /* --- The Potato-Dex ------------------------------------------------------------------------------- */
@@ -1510,6 +1580,32 @@
 }
 .sheet[data-key='dex'] .sheet-header {
   flex-wrap: nowrap;
+  gap: 0 12px;
+}
+.sheet[data-key='dex'] .sheet-title {
+  flex: none;
+  white-space: nowrap;
+}
+/* The Compendium's level has a line of its own: the name of the book never breaks. */
+.sheet[data-key='dex'] .sheet-header:has(.sheet-subtitle:not(:empty)) {
+  flex-wrap: wrap;
+}
+.sheet[data-key='dex'] .sheet-subtitle {
+  order: 1;
+  flex: 0 0 100%;
+}
+@media (max-width: 390px) {
+  .sheet[data-key='dex'] .sheet-title {
+    font-size: 29px;
+  }
+}
+@media (max-width: 350px) {
+  .sheet[data-key='dex'] .sheet-title {
+    font-size: 26px;
+  }
+  .sheet[data-key='dex'] .sheet-header {
+    flex-wrap: wrap;
+  }
 }
 .sheet-page-nav + .sheet-header .sheet-actions {
   display: none;
@@ -1535,7 +1631,7 @@
   padding-top: 6px;
 }
 .sheet[data-key='dex'] {
-  padding-bottom: 20px;
+  padding-bottom: 21px;
 }
 .dex-segments {
   margin: 0 0 0;
@@ -1666,17 +1762,18 @@ button.dex-tile:active {
 .sheet[data-key='dex'] > .sheet-shelf {
   position: relative;
   flex: none;
-  height: 60px;
-  margin: 0 -12px -8px -21px;
+  height: 57px;
+  margin: 0 -11.7px -4.7px -21.7px;
   border-top: 1.6px solid #867046;
-  background: linear-gradient(#f7ebce 8px, var(--ui-bookmarkShelf) 8px);
+  border-radius: 0 0 6.7px 6.7px;
+  background: var(--ui-bookmarkShelf);
 }
 .sheet[data-key='dex'] > .sheet-shelf[hidden] {
   display: none;
 }
 .dex-tabs {
   position: absolute;
-  inset: 3px 8px auto 24px;
+  inset: -1.6px 8px auto 24px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -1721,7 +1818,7 @@ button.dex-tile:active {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 7px), 0 100%);
 }
 .dex-tab::after {
-  inset: 0 1.7px 2px;
+  inset: 1.7px 1.7px 2px;
   background: var(--cloth);
 }
 .dex-tab-word::before {
@@ -1882,7 +1979,7 @@ button.dex-tile:active {
   border-radius: 10px;
   background: linear-gradient(var(--ui-greenLight), var(--ui-green));
   box-shadow: 0 4px 0 var(--ui-greenDark);
-  outline: 1px dashed var(--ui-buttonStitch);
+  outline: 1.4px dashed var(--ui-buttonStitch);
   outline-offset: -6px;
   color: var(--ui-white);
   font-size: 20px;
@@ -2150,6 +2247,30 @@ button.dex-tile:active {
 .pantry-row .feed-stock {
   font-size: 17px;
 }
+@media (max-width: 400px) {
+  .pantry-row {
+    gap: 4px;
+  }
+  .pantry-row .feed-name {
+    font-size: 17px;
+  }
+  .pantry-row .feed-stock {
+    font-size: 15px;
+  }
+  .pantry-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 350px) {
+  .pantry-icon {
+    width: 31px;
+    height: 31px;
+  }
+  .pantry-row .feed-name {
+    font-size: 16px;
+  }
+}
 .pantry-row.is-stocked .feed-stock {
   color: var(--ui-green);
 }
@@ -2380,10 +2501,11 @@ button.dex-tile:active {
 }
 .is-stage .arrival-sprite {
   position: absolute;
-  left: 50%;
-  top: 177px;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
+  /* No size of its own but its width: the kid stands on its middle, where its entrance grows. */
+  inset: 177px 0 auto;
+  height: 0;
+  display: grid;
+  place-content: center;
 }
 .is-stage[data-kind='special'] .arrival-sprite {
   top: 217px;
@@ -2591,6 +2713,19 @@ button.dex-tile:active {
   color: var(--ui-muted);
   font-size: 17px;
 }
+.toast .tier {
+  margin-top: 5px;
+}
+.recipe-window {
+  gap: 2px;
+  padding: 14px 16px 16px;
+}
+.recipe-window .recipe-equation {
+  gap: 7px;
+}
+.arrival-scrim.is-leaving {
+  pointer-events: none;
+}
 .toast-button {
   background: var(--page);
 }
@@ -2705,7 +2840,16 @@ button.dex-tile:active {
   min-width: 128px;
 }
 .banner {
-  padding: 12px 18px 14px;
+  min-height: 0;
+  padding: 14px 20px 18px;
+}
+.banner-recovery {
+  padding-right: 60px;
+}
+.ui-button.banner-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
 }
 :root[data-compact='true'] .banner {
   padding: 6px 18px 8px;
@@ -2802,14 +2946,25 @@ button.dex-tile:active {
   gap: 18px 7px;
   margin: 24px 0 0;
 }
+@media (max-width: 411px) {
+  .milestone-kids {
+    zoom: 0.92;
+  }
+}
+@media (max-width: 350px) {
+  .milestone-kids {
+    zoom: 0.74;
+  }
+}
 .milestone-kid {
   position: relative;
   display: grid;
   place-items: center;
   height: 73px;
-  border: 1.4px solid var(--ui-line);
+  border: 1.4px solid var(--ui-cardEdge);
   border-radius: 5px;
-  background: var(--ui-paper);
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
 }
 .milestone-tick {
   position: absolute;
@@ -3047,6 +3202,9 @@ button.dex-tile:active {
   border-radius: 8px;
   background: var(--ui-sage);
 }
+.feed-row:has(.field-choose):not(.is-selected) {
+  border-radius: 0;
+}
 .feed-row:has(.field-choose) {
   align-items: center;
   gap: 12px;
@@ -3057,9 +3215,6 @@ button.dex-tile:active {
   width: 44px;
   height: 44px;
   margin: 0;
-}
-.ui-button.field-choose {
-  flex-basis: 118px;
 }
 .comp-list {
   gap: 12px;
@@ -3089,6 +3244,66 @@ button.dex-tile:active {
   height: 38px;
   margin: -19px;
   pointer-events: none;
+}
+
+/* --- Narrow phones (360 px) ---------------------------------------------------------------- */
+@media (max-width: 400px) {
+  .feed-row:has(.field-choose) {
+    grid-template-columns: 44px minmax(0, 1fr) 100px;
+    column-gap: 9px;
+    padding-inline: 6px;
+  }
+}
+
+/* --- The narrowest phones (320 px): what stands side by side elsewhere --------------------- */
+@media (max-width: 350px) {
+  .garden-arrivals {
+    grid-template-columns: 26px minmax(0, 1fr) 98px;
+    gap: 0 6px;
+  }
+  .ui-button.arrivals-spawn {
+    width: 98px;
+  }
+  .arrivals-timer {
+    width: 26px;
+    height: 26px;
+  }
+  .arrivals-next {
+    font-size: 16px;
+  }
+  .plot-row[data-state='growing'] {
+    grid-template-columns: 62px minmax(0, 1fr) 24px;
+    column-gap: 8px;
+  }
+  .plot-row[data-state='growing'] > .plot-picture {
+    width: 62px;
+  }
+  .plot-row[data-state='growing'] > .plot-row-status {
+    font-size: 16px;
+  }
+  .field-head {
+    flex-wrap: wrap;
+  }
+  .field-head > .ui-button.plot-action-full {
+    flex: 1 1 100%;
+  }
+  .sheet[data-key='notebook'] .sheet-header::after {
+    right: 44px;
+    width: 58px;
+    height: 72px;
+    background-size: 44px 14px, contain;
+    background-position: 12px 55px, center;
+  }
+  .notebook-row.is-card {
+    font-size: 19px;
+  }
+  .feed-row:has(.field-choose) {
+    grid-template-columns: 36px minmax(0, 1fr) 82px;
+  }
+  .feed-row:has(.field-choose) > img {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

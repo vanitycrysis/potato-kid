@@ -51,6 +51,7 @@ export class Fence {
     if (key === this.shown) return;
     this.shown = key;
     this.art.innerHTML = full ? fullSvg : fenceSvg;
+    this.node.classList.toggle('is-full', full);
     if (level === 1) for (let i = FIRST_POSTS; i < POSTS; i++) this.post(i)?.remove();
     for (const k of this.kids) k.remove();
     this.kids.length = 0;

@@ -1,6 +1,6 @@
 import { uiData } from '../content/artData';
 import type { LessonId, Lessons } from '../sim/game';
-import { el, icon } from './dom';
+import { el, icon, ui } from './dom';
 import { markSeen } from './lessons';
 
 // The automatic lessons on screen (D-086, docs/archive/GUI_MVP.md §27.3, Codex's design and copy): a
@@ -41,16 +41,16 @@ export const LESSON_POINTER: Record<string, string> = {
   'Potatokens HUD': '.hud-potatokens',
 };
 
-// Two lessons' pictograms are the plot's own map art (§27.2: `fx_plant_ready`, `fx_plant_plot`).
-const fxUrls = import.meta.glob('../../assets/ui/map/fx_plant_*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+// Two lessons' pictograms are a plot (§27.2), as the Garden's page draws it.
+const PLOTS: Record<string, string> = { fx_plant_ready: 'ui_plot_ready', fx_plant_plot: 'ui_plot_empty' };
 
-/** A lesson's pictograms, decorative: GUI icons, or the plot's map art drawn the same size. */
+/** A lesson's pictograms, decorative: GUI icons, or the Garden's plot drawn the same size. */
 export function lessonIcons(item: LessonItem, cls: string): HTMLElement[] {
   return item.icons.map((name) => {
-    const fx = name.startsWith('fx_') ? Object.entries(fxUrls).find(([p]) => p.endsWith(`/${name}.png`))?.[1] : undefined;
+    const fx = PLOTS[name];
     if (!fx) return icon(name, '', cls);
     const img = el('img', `${cls} lesson-fx`);
-    img.src = fx;
+    img.src = ui(fx);
     img.dataset.icon = name;
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');

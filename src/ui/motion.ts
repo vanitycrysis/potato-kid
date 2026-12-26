@@ -30,6 +30,10 @@ export function play(node: Element, ms: number, at: (u: number) => Keyframe, opt
 export function turnTab(from: HTMLElement | null, to: HTMLElement, page: readonly HTMLElement[]): void {
   // Cloth: it snaps up through the middle.
   const raised = (v: number) => (v > 0.5 ? 0.82 + 0.18 * v : 0.22 * v);
+  // Its word takes the cloth's colours as the cloth passes, never pale on paper.
+  const [lit, dim] = [getComputedStyle(to).color, from ? getComputedStyle(from).color : ''];
+  if (from) play(from, 140, (u) => ({ color: 1 - F(u, 0, 140) ** 2 > 0.5 ? lit : dim }));
+  if (from) play(to, 200, (u) => ({ color: Q(u, 20, 200) > 0.5 ? lit : dim }));
   for (const pseudoElement of ['::before', '::after']) {
     if (from) play(from, 140, (u) => ({ opacity: 1, transformOrigin: '50% 100%', transform: `scaleY(${raised(1 - F(u, 0, 140) ** 2)})` }), { pseudoElement });
     play(to, 200, (u) => ({ transformOrigin: '50% 100%', transform: `scaleY(${raised(Q(u, 20, 200))})` }), { pseudoElement });

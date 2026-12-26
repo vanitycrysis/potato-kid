@@ -464,6 +464,58 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     });
   }
 
+  test('a kid grows on the middle line of its note (look review, #166)', async ({ page }) => {
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    for (const kind of ['plain', 'gift', 'star']) {
+      await page.evaluate((t) => window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' }), kind);
+      await expect(popup(page)).toHaveCount(1);
+      // Its entrance, held at one moment after another, on the note where that comes to rest.
+      const off = await popup(page).evaluate((note) => {
+        for (const a of note.getAnimations()) a.finish();
+        const kid = note.querySelector('.arrival-sprite')!;
+        const middle = note.getBoundingClientRect().x + note.getBoundingClientRect().width / 2;
+        const out: number[] = [];
+        for (const a of kid.getAnimations()) {
+          a.pause();
+          for (let t = 210; t <= 1100; t += 60) {
+            a.currentTime = Math.min(t, Number(a.effect!.getComputedTiming().duration) - 1);
+            const r = kid.firstElementChild!.getBoundingClientRect();
+            out.push(Math.abs(r.x + r.width / 2 - middle));
+          }
+          a.finish();
+        }
+        return out;
+      });
+      expect(off.length).toBeGreaterThan(5);
+      expect(Math.max(...off)).toBeLessThan(1.5);
+      await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+      await expect(popup(page)).toHaveCount(0);
+    }
+  });
+
+  test('the garden stays dark from one of a run to the next, and lightens after the last (look review, #166)', async ({ page }) => {
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    await page.evaluate(() => {
+      for (const t of ['plain', 'gift']) window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' });
+    });
+    await expect(popup(page)).toHaveCount(1);
+    await page.waitForTimeout(700);
+    const darkest = await page.evaluate(async () => {
+      const seen: number[] = [];
+      document.querySelector<HTMLElement>('.arrival:not(.is-leaving) .arrival-continue')!.click();
+      for (const end = performance.now() + 700; performance.now() < end; ) {
+        seen.push(Math.max(0, ...[...document.querySelectorAll('.arrival-scrim')].map((n) => Number(getComputedStyle(n).opacity))));
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      }
+      return Math.min(...seen);
+    });
+    expect(darkest).toBeGreaterThan(0.99);
+    await expect(popup(page)).toContainText('Gift Kid');
+    await expect(page.locator('.arrival-scrim')).toHaveCount(1);
+    await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+    await expect(page.locator('.arrival-scrim')).toHaveCount(0);
+  });
+
   test('reduced motion: the tray does not slide out of a night (Codex review, #166)', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
