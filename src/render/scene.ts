@@ -1423,7 +1423,12 @@ export class MapScene {
     const boil = this.art.boil && !this.still ? boilVariant(this.clock) : null;
     this.plotsView.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom, wind);
     this.fieldsView?.update(this.game.state.fields, dt, wind, boil);
-    this.decorationsView.update(wind, dt, (site) => kids.some((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay'));
+    this.decorationsView.update(wind, dt, (site) => {
+      const rider = kids.find((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay' && this.drag?.kidId !== k.id);
+      if (!rider) return null;
+      const others = kids.filter((k) => k !== rider && !k.held && this.drag?.kidId !== k.id).map((k) => ({ ...(drawn.get(k.id) ?? { x: k.x, y: k.y }), box: k.box }));
+      return { rider, others };
+    });
     const home = this.targets.update(this.clock);
     if (home) for (const fn of this.homeListeners) fn(home);
     // Motion marks only when the player is zoomed in enough to read them (D-100).
