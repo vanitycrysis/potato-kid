@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HomeTarget } from './homeTarget';
 
-const spec = { rectRelativeWorld: [-128, -320, 128, -64] as [number, number, number, number], dwellMs: 400, minimumProjectedSidePx: 44 };
+const spec = { rectRelativeWorld: [-128, -320, 128, -64] as [number, number, number, number], dwellMs: 400 };
 const garden = { x: 1080, y: 620 };
 
 describe('Send home target (GUI_MVP §13.1)', () => {

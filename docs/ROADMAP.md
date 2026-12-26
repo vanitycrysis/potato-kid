@@ -1,0 +1,39 @@
+# The next phase (proposal, 2026-12-26)
+
+**For the owner to approve or change. Nothing here has started.** It begins when the MVP is approved (gate 4, `PROJECT_BRIEF.md`). It builds on decisions already made: about 500 kids in the long run, in waves (D-046, D-081), the trophy map (D-064) and the rewarded ad (D-102).
+
+## Where the game is
+
+The MVP's features are all built, and most of the polish that was planned for later is already in: the new map, Field notes, motion, the page turn. There are 98 kids and 62 recipes. What it has never had is a player other than the owner, and it cannot be put in a store yet.
+
+## The aim
+
+**Let people who have never seen the game play it for two weeks, and give them enough to find in that time.**
+
+## The steps
+
+| | Step | What it is | Done when |
+|---|---|---|---|
+| 0 | **Finish the playtest** | The owner's notes from playing, in small rounds, one build for each | The owner approves the MVP |
+| 1 | **Smooth on the phone** | Measure frame time, heat and battery on the S26 Ultra with a full map, find the short hitch about 13 seconds after the start, and settle the outlines (LINE-BOIL, SHIMMER) | No visible hitch in ten minutes of play on the device |
+| 2 | **Pacing** | Run the simulator again for the first hour, day and two weeks, beside what the owner really had after the same time. Fix where a player waits with nothing to do | Something new to do or find in every session of the first two weeks |
+| 3 | **Content, wave 1** | About 40 new kids with recipes (98 → about 140), most of them low and middle tiers, where a new player looks first. In batches of eight, sketches to the owner first if they like. Accordion's place (NEW-SPECIAL) is in it | All are in the game, on the permanent art check |
+| 4 | **Ready for testers** | The app's icon, name and start screen; a version number that goes up; saves that survive a new phone; a way to send a problem report; a privacy page; the store's own forms and pictures | A closed test on Google Play that friends can install |
+| 5 | **The closed test** | Two weeks with 12 or more people. Their questions and what they got stuck on decide wave 2 | The owner has a short report |
+
+Steps 1 and 2 come first because they can change what the rest should be. Codex can draw step 3 while Claude does 1, 2 and 4, so they overlap.
+
+## After that, in this order
+
+1. **Trophy map** (D-064): the long goal for dedicated players. It needs a design and a price, and it is worth more once people own specials to show.
+2. **Rewarded ad** (D-102): only when there are players; it needs the owner's ad account.
+3. **Content, wave 2**, and small seasonal kids if the testers ask for more to find.
+
+Not planned: expeditions (D-065) and starting over for a bonus ("prestige"). Both change what the game is, so they should wait for what testers say.
+
+## What is needed from the owner
+
+1. Approval of the MVP, when the playing is done.
+2. A yes or a change to this plan: above all, whether **testers** are the aim, or **more kids first**.
+3. For step 4: a Google Play developer account. A new personal account must run a closed test with 12 testers for 14 days before it may publish; check the rule again when we get there.
+4. For step 3, if they like: three favourite and three least favourite kids (O-007), which would guide the new ones.

@@ -41,6 +41,34 @@ test.describe('decorations kids use (D-090)', () => {
     await expect.poll(() => page.evaluate((i) => window.__PK__!.presentationOf(i)?.clip, id!)).toBe('decoration_sitting');
   });
 
+  test('nothing fades when a kid is put on the bench; it does over one behind something (owner, D-129)', async ({ page }) => {
+    const [id] = await nearBench(page, ['plain']);
+    // Held over its seat until nothing is faded any more over where it stood before.
+    const k = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id!);
+    await page.mouse.move(k.x, k.y - 20);
+    await page.mouse.down();
+    const p = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), BENCH.left);
+    await page.mouse.move(p.x, p.y, { steps: 12 });
+    await expect.poll(() => page.evaluate(() => window.__PK__!.map().faded)).toBe(0);
+    await page.evaluate(() => {
+      const w = window as unknown as { most: number };
+      w.most = 0;
+      const look = () => {
+        w.most = Math.max(w.most, window.__PK__!.map().faded);
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    const most = () => page.evaluate(() => (window as unknown as { most: number }).most);
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    expect((await kid(page, id!)).activity).toBe('visit');
+    expect(await most()).toBe(0);
+    // Behind the flowers to the left, where it stood at first.
+    await page.evaluate((b) => window.__PK__!.debugAdd!('plain', b.x - 300, b.y + 420), BENCH);
+    await expect.poll(most).toBeGreaterThan(0);
+  });
+
   test('a full bench is just ground: the third kid lands beside it; picked up, a sitter frees its slot', async ({ page }) => {
     // Five drags, where the other tests have one or two: CI's software renderer ran out of the
     // default 30 s during the last of them, twice on `main`.

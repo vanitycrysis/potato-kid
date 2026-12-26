@@ -1,27 +1,29 @@
 import type { Container } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import type { FarmData } from '../content/artData';
+import { farmData, mapData, type FarmData } from '../content/artData';
+import { mapSites } from '../content/artRules';
 import type { Game } from '../sim/game';
-import { DropTargets, type GardenTargetArt, type HeldKid } from './dropTargets';
+import { DropTargets, plotDropBox, type HeldKid } from './dropTargets';
 import type { MapCamera } from './mapCamera';
 
 const DWELL = 400;
-const GARDEN = { x: 200, y: 200 };
+/** Over the first plot's soil. */
+const PLOT = { x: 200, y: 230 };
+const PLOT_2 = { x: 200, y: 730 };
 const FIELD = { x: 600, y: 200 };
 
-/** A 1000 × 1000 screen showing the world one to one, with a Garden, one bought field and a held kid. */
+/** A 1000 × 1000 screen showing the world one to one, with two plots of three unlocked, one bought field and a held kid. */
 function setup() {
   const field = { food: 'corn' as string | null, workers: [] as number[] };
-  const state = { world: { kids: [{ id: 7, type: 'plain', box: { left: -40, top: -90, right: 40, bottom: 0 } }] }, plots: [] as { seed: { sprout: boolean } }[], fields: [field] };
+  const state = { world: { kids: [{ id: 7, type: 'plain', box: { left: -40, top: -90, right: 40, bottom: 0 } }] }, plots: [{ seed: null }, { seed: null }] as { seed: { planted: number[]; sprout: string | null } | null; ready?: boolean }[], fields: [field] };
   const game = {
     state,
     kidsPerField: 2,
-    plot: 0 as number | null,
     hates: null as string | null,
     likes: () => ({ hatedFood: game.hates, favouriteFood: null }),
     foodName: (f: string) => f,
     kidName: () => 'Plain Kid',
-    plotForDrop: () => game.plot,
+    plotReady: (p: { ready?: boolean }) => !!p.ready,
   };
   const view = { key: 'still' };
   const now = { held: { kidId: 7, spot: { x: 500, y: 600 }, finger: { x: 500, y: 600 }, interrupted: false } as HeldKid | null, paused: false };
@@ -30,8 +32,9 @@ function setup() {
     camera: { toGlobal: (p: object) => ({ ...p }), toLocal: (p: object) => ({ ...p }) } as unknown as Container,
     cam: { zoom: 1, insets: { top: 50, bottom: 50 }, key: () => view.key } as unknown as MapCamera,
     screen: () => ({ width: 1000, height: 1000 }),
-    ground: GARDEN,
-    garden: { target: { rectRelativeWorld: [-60, -60, 60, 60], dwellMs: DWELL, minimumProjectedSidePx: 44 }, tether: { strokePx: 2, dashPx: [4, 4], stopBeforeKidBoxPx: 8 }, ink: '#1a1a1a' } as GardenTargetArt,
+    plots: [250, 750, 750].map((y, k) => ({ x: k === 2 ? 800 : 200, y, scale: 0.5 })),
+    plotKids: 5,
+    dwellMs: DWELL,
     farm: { fields: [{ worldGround: [FIELD.x, FIELD.y], dragRelative: [-60, -60, 60, 60] }] } as unknown as FarmData,
     held: () => now.held,
     inputPaused: () => now.paused,
@@ -43,25 +46,52 @@ function setup() {
     targets.update(from);
     return targets.update(to);
   };
-  return { targets, game, field, view, now, rest };
+  return { targets, game, state, field, view, now, rest };
 }
 
 describe('DropTargets', () => {
-  it('a kid held over the Garden long enough is planted; let go sooner it is an ordinary drop', () => {
-    const { targets, rest } = setup();
-    expect(rest(GARDEN, 0, DWELL - 1)?.state).toBe('waiting');
-    expect(targets.release(GARDEN, DWELL - 1)).toBeNull();
-    expect(targets.update(DWELL)?.state).toBe('ready');
-    expect(targets.release(GARDEN, DWELL)).toEqual({ to: 'garden' });
-    expect(targets.state).toBe('hidden');
+  it('a kid held over a plot long enough goes into that plot; let go sooner it stays on the map', () => {
+    for (const [at, plot] of [[PLOT, 0], [PLOT_2, 1]] as const) {
+      const { targets, rest } = setup();
+      expect(rest(at, 0, DWELL - 1)).toMatchObject({ state: 'waiting', plot: { index: plot, count: 0, kind: 'ok' } });
+      expect(targets.release(at, DWELL - 1)).toEqual({ to: 'map' });
+      expect(targets.update(DWELL).state).toBe('ready');
+      expect(targets.release(at, DWELL)).toEqual({ to: 'plot', plot });
+      expect(targets.state).toBe('hidden');
+    }
   });
 
-  it('with every plot busy the Garden never arms, holds the map, and still takes the release', () => {
-    const { targets, game, rest } = setup();
-    game.plot = null;
-    expect(rest(GARDEN, 0, DWELL * 2)).toMatchObject({ state: 'shown', plot: null, busy: 'growing' });
-    expect(targets.holdsMap(GARDEN)).toBe(true);
-    expect(targets.release(GARDEN, DWELL * 2)).toEqual({ to: 'garden' });
+  it('nothing shows away from the plots and fields, however long the kid is held (owner, D-129)', () => {
+    const { targets, now, rest } = setup();
+    for (const p of [{ x: 500, y: 600 }, { x: 200, y: 400 }, { x: 400, y: 200 }, { x: 800, y: 730 }]) {
+      const seen = rest(p, 0, DWELL * 3);
+      expect(seen).toMatchObject({ state: 'hidden', point: null });
+      expect(seen.plot ?? seen.field).toBeUndefined();
+      expect(targets.covers(p)).toBe(false);
+      expect(targets.release(p, DWELL * 3)).toBeNull();
+    }
+    // Over one, then off it again: gone at once.
+    expect(rest(PLOT, 5000, 5100).state).toBe('waiting');
+    now.held!.finger = { x: 500, y: 600 };
+    expect(targets.update(5110).state).toBe('hidden');
+  });
+
+  it('a plot that takes no kid says why, never arms, holds the map, and keeps the kid', () => {
+    const plots = { full: { seed: { planted: [1, 2, 3, 4, 5], sprout: null } }, growing: { seed: { planted: [1, 2, 3], sprout: 'plain' } }, ready: { seed: { planted: [1, 2, 3], sprout: 'plain' }, ready: true } };
+    for (const [kind, plot] of Object.entries(plots)) {
+      const { targets, state, rest } = setup();
+      state.plots[0] = plot;
+      expect(rest(PLOT, 0, DWELL * 2)).toMatchObject({ state: 'shown', plot: { index: 0, kind } });
+      expect(targets.holdsMap(PLOT)).toBe(true);
+      expect(targets.release(PLOT, DWELL * 2)).toEqual({ to: 'map' });
+    }
+  });
+
+  it('a plot that is unlocked during the game takes kids too', () => {
+    const { state, rest } = setup();
+    expect(rest({ x: 800, y: 730 }, 0, 100).state).toBe('hidden');
+    state.plots.push({ seed: null });
+    expect(rest({ x: 800, y: 730 }, 200, 300)).toMatchObject({ state: 'waiting', plot: { index: 2 } });
   });
 
   it('a field takes a kid held over it long enough, and otherwise keeps it on the map', () => {
@@ -92,26 +122,45 @@ describe('DropTargets', () => {
     food.field.food = 'carrot';
     expect(food.targets.release(FIELD, DWELL)).toEqual({ to: 'map' });
     const view = setup();
-    view.rest(GARDEN, 0, DWELL);
+    view.rest(PLOT, 0, DWELL);
     view.view.key = 'moved';
-    expect(view.targets.release(GARDEN, DWELL)).toBeNull();
+    expect(view.targets.release(PLOT, DWELL)).toEqual({ to: 'map' });
+    const plot = setup();
+    plot.rest(PLOT, 0, DWELL);
+    plot.state.plots[0] = { seed: { planted: [1], sprout: null } };
+    expect(plot.targets.release(PLOT, DWELL)).toEqual({ to: 'map' });
   });
 
-  it('nothing is offered without a held kid, under a sheet, or without room for the label', () => {
+  it('nothing arms without a held kid, under a sheet, or without room for the label', () => {
     for (const change of [(s: ReturnType<typeof setup>) => (s.now.held = null), (s: ReturnType<typeof setup>) => (s.now.paused = true), (s: ReturnType<typeof setup>) => (s.targets.fits = () => false)]) {
       const s = setup();
+      s.now.held!.finger = PLOT;
       change(s);
-      expect(s.targets.update(0)?.state).toBe('hidden');
-      expect(s.targets.covers(GARDEN)).toBe(false);
+      s.targets.update(0);
+      expect(s.targets.update(DWELL).state).toBe('hidden');
+      expect(s.targets.release(PLOT, DWELL)).toEqual({ to: 'map' });
     }
   });
 
-  it('a second finger stops the fields for the rest of the drag, not the Garden', () => {
+  it('a second finger stops every place for the rest of the drag', () => {
     const { targets, now, rest } = setup();
     now.held!.interrupted = true;
-    rest(FIELD, 0, DWELL);
-    expect(targets.release(FIELD, DWELL)).toEqual({ to: 'map' });
-    rest(GARDEN, 1000, 1000 + DWELL);
-    expect(targets.release(GARDEN, 1000 + DWELL)).toEqual({ to: 'garden' });
+    for (const p of [FIELD, PLOT]) {
+      rest(p, 0, DWELL);
+      expect(targets.release(p, DWELL)).toEqual({ to: 'map' });
+    }
+  });
+});
+
+describe("Applebrook's places to let a kid go", () => {
+  it('no plot, field or decoration reaches into another', () => {
+    const map = mapData!;
+    const boxes = [
+      ...map.plots.map((p, i) => ({ name: `plot ${i + 1}`, ...plotDropBox(p) })),
+      ...farmData!.fields.map((f, i) => ({ name: `field ${i + 1}`, minX: f.worldGround[0] + f.dragRelative[0], minY: f.worldGround[1] + f.dragRelative[1], maxX: f.worldGround[0] + f.dragRelative[2], maxY: f.worldGround[1] + f.dragRelative[3] })),
+      ...mapSites(map).map((s) => ({ name: s.id, ...s.drop })),
+    ];
+    const meeting = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.minX < b.maxX && b.minX < a.maxX && a.minY < b.maxY && b.minY < a.maxY).map((b) => `${a.name} and ${b.name}`));
+    expect(meeting).toEqual([]);
   });
 });

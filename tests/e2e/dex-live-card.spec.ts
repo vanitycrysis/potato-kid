@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boot } from './helpers';
+import { boot, soilOf } from './helpers';
 
 test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => {
   const dialog = (page: Page) => page.getByRole('dialog', { name: 'Potato-Dex' });
@@ -217,7 +217,7 @@ test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => 
       const id = await page.evaluate((px) => window.__PK__!.debugAdd!('fire', px, 2728), x);
       await page.waitForTimeout(200);
       const k = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
-      const t = await page.evaluate(() => window.__PK__!.worldToScreen(1536, 2156));
+      const t = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), soilOf(0));
       await page.mouse.move(k.x, k.y - 20);
       await page.mouse.down();
       await page.mouse.move(t.x, t.y, { steps: 8 });

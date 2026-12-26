@@ -454,6 +454,31 @@
   flex: none;
   overflow: hidden;
 }
+/* On its page a kid performs (D-129): a jump or a sleeper's "z" may rise past its picture. */
+.portrait.is-acting {
+  overflow: visible;
+}
+.portrait-marks img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.portrait-marks {
+  pointer-events: none;
+}
+.kid-stage {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kid-stage:disabled {
+  cursor: default;
+}
 .portrait-canvas,
 .portrait-layer,
 .portrait-source,

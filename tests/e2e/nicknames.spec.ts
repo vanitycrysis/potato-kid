@@ -89,13 +89,13 @@ test.describe('Nicknames on the map (D-091, GUI_MVP §27.7)', () => {
     expect(clipped).toBe(false);
   });
 
-  test('while a kid is held over the Garden, its drop target and label are things no pill may cover (Codex review round 4, #114)', async ({ page }) => {
+  test('while a kid is held over a plot, its drop target and label are things no pill may cover (Codex review round 4, #114)', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.evaluate(() => window.__PK__!.centerOn(1536, 2488));
     const id = await page.evaluate(() => window.__PK__!.debugAdd!('fire', 1216, 2728));
     await page.waitForTimeout(200);
     const k = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
-    const t = await page.evaluate(() => window.__PK__!.worldToScreen(1536, 2156));
+    const t = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), soilOf(0));
     await page.mouse.move(k.x, k.y - 20);
     await page.mouse.down();
     await page.mouse.move(t.x, t.y, { steps: 6 });

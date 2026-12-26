@@ -1,9 +1,10 @@
-import { kidRig, kidWild } from '../content/artData';
+import { kidRig, kidWild, mapRig, mapWild } from '../content/artData';
 import type { Content, FoodDef, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import type { Field, GameEvent, RejectReason } from '../sim/game';
 import { checkName, graphemes, normalizeName } from '../sim/names';
 import type { Kid } from '../sim/world';
+import { ActingPortrait, onStage } from './actingPortrait';
 import type { BuildingSheets } from './buildings';
 import { el, icon, tierLabel } from './dom';
 import { refusalText } from './feedback';
@@ -424,9 +425,13 @@ export class KidCard {
     // Special (D-063) or rare (D-072): planting-only kinds, marked alike.
     const kind = kindMark(def);
     const status = this.statusBox();
-    // A rare kid's portrait moves in its sleeve (D-094).
-    const face = portrait(kidRig!, type, CARD_PX, seen.look, undefined, { sleeve: false });
-    const pic = el('div', 'kid-top-picture', def?.rare ? besideFacts(withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type))) : face);
+    // It does here what it does on the map, and a tap shows the next thing (owner, D-129). A rare
+    // kid's portrait moves in its sleeve (D-094).
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const acting = new ActingPortrait(mapRig!, type, CARD_PX, { body: seen.look.body, face: seen.look.face }, still, mapWild);
+    const face = acting.face.node;
+    const shown = def?.rare ? besideFacts(withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type))) : face;
+    const pic = el('div', 'kid-top-picture', onStage(acting, shown, `${this.displayName()}: show another animation`, still));
     // A tier with no badge art is plain text; no invented glyph (§18.1). Special and Rare by name (D-082).
     const tier = tierLabel(def ?? { tier: 1 });
     const where = el('p', 'sheet-body-text kid-card-where');

@@ -55,11 +55,11 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | How each icon names itself (tap a stat for its name) | `nameBubble.ts` | §23.2 |
 | The modal sheet shell: one sheet at a time, focus, Back, scrim | `sheet.ts` | §2 |
 | Garden sheet: who is on the map, the next arrival, Spawn now, the plots | `arrivals.ts`, `gardenPlots.ts` | §4, §15, §19.2, §21 |
-| Planting: the overlay while dragging onto a plot; one kid into a plot by tapping; success notes | `homeOverlay.ts`, `plotRoute.ts`, `plantingNotes.ts` | §15, §21 |
+| Planting: the popup while a kid is held over a plot or a field, and only then (D-129); one kid into a plot by tapping; success notes | `homeOverlay.ts`, `plotRoute.ts`, `plantingNotes.ts` | §15, §21 |
 | Notebook: Capacity, Spawn bias, Compendium, Map view, Settings | `notebook.ts`, `buildings.ts` | §4 to §6, §23.3 |
 | Food fields, their kids and the pantry | `fields.ts` | §22 |
 | Potato-Dex: Kids (Ordinary, Specials, Rares), Recipes, Compendium tab; a kid's detail and its live copies | `dex.ts`, `dexHome.ts`, `kidsOnMap.ts` | §7, §16.4, §15.6 |
-| Kid card: personality, feeding from the pantry, naming | `kidCard.ts` | §17, §18, §22.6 |
+| Kid card: the kid performing its animations, a tap for the next (D-129); personality, feeding from the pantry, naming | `kidCard.ts`, `actingPortrait.ts` | §17, §18, §22.6 |
 | The recipe window while a kid is held over a partner | `recipePreview.ts` | §25 |
 | Feedback cards (a new recipe, Potatokens, refusals) | `feedback.ts` | §9 |
 | Nicknames under kids on the map | `nameplates.ts` | §27.7 |
