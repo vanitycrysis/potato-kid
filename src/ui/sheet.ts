@@ -1,19 +1,20 @@
-import { uiData } from '../content/artData';
 import type { MapScene } from '../render/scene';
 import { el, icon } from './dom';
+import { A, F, play, Q } from './motion';
 import './sheets.css';
 
-// The modal sheet shell (docs/archive/GUI_MVP.md §2): one sheet at a time over a 0.24 ink scrim,
-// sized and placed by Codex's rules, with a fixed header and optional footer around a
-// scrolling body. Every visual decision is Codex's (D-036); this file implements it.
+// The modal sheet shell (docs/archive/GUI_MVP.md §2; its look is Field notes, D-126): one bound
+// book at a time over the dimmed garden, with a fixed head and optional footer around a scrolling
+// page. Every visual decision is Codex's (D-036); this file implements it.
 
 export interface SheetSpec {
   /** Which sheet (the tray cell that opened it shows as selected). */
   key: string;
-  icon: string;
   title: string;
-  /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx). */
+  /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx); a panel is as tall as what it says, up to it. */
   requestedHeight: number;
+  /** A loose note instead of the bound book (Welcome back). */
+  look?: 'panel';
   /** Called every frame while open, so live values (balances, levels) stay current. */
   update?: () => void;
   /** Escape: the sheet's own step back (e.g. closing an inline confirmation). True if handled. */
@@ -24,10 +25,19 @@ export interface SheetSpec {
 
 export interface OpenSheet {
   readonly key: string;
+  /**
+   * The way back above the title, for a view inside this sheet; null puts back the page's own.
+   * Returns its button.
+   */
+  setBack(back: { label: string; run: () => void } | null): HTMLButtonElement | null;
+  /** Controls beside the title (the Dex's kids and search). */
+  readonly actions: HTMLElement;
   /** A fixed region between the header and the scrolling body (Compendium toolbar). */
   readonly bar: HTMLElement;
   readonly body: HTMLElement;
   readonly footer: HTMLElement;
+  /** The foot of the page, under any footer (the Dex's bookmarks). */
+  readonly shelf: HTMLElement;
   /** A view inside the sheet names itself (a Garden plot, GUI_MVP §15.4). */
   setTitle(text: string): void;
   setSubtitle(text: string): void;
@@ -48,10 +58,17 @@ export interface SheetSnapshot {
  */
 export const SCROLLER_CHANGE = 'scrollerchange';
 
+/** The HUD's row and the gap under it, which a sheet leaves in view. */
+const HUD_ROOM = 60;
+
 /** Least body height beside a fixed bar: one 44 px control and its label (GUI_MVP §§2, 6). */
 const BODY_MIN = 22 + 4 + 44 + 16;
 
-const motion = () => (uiData?.mvp as { motion?: { openMs: number; closeMs: number; sheetTranslatePx: number } } | undefined)?.motion;
+/** The book comes up from below, tilted, and settles; it leaves faster the same way (motion-ui.md). */
+const OPEN_MS = 320;
+const CLOSE_MS = 280;
+const TILT = -4;
+const SETTLE_PX = 7;
 
 /** The device's safe-area insets in CSS px, measured (CSS env() can't be read directly). */
 function safeInsets(): { top: number; bottom: number; left: number; right: number } {
@@ -76,6 +93,9 @@ export class Sheets {
     footer: HTMLElement;
     launcher: HTMLElement | null;
     watch: ResizeObserver;
+    opening: Animation | null;
+    /** How far below its place it starts, px: measured at rest. */
+    way: number;
   } | null = null;
   /** True while `open` replaces a sheet, so its onClose knows it wasn't dismissed. */
   private replacing = false;
@@ -164,23 +184,35 @@ export class Sheets {
     title.id = titleId;
     title.tabIndex = -1;
     const subtitle = el('p', 'sheet-subtitle');
-    const close = el('button', 'ui-button sheet-close', icon('icon_close', '', 'ui-icon-24'));
+    const close = el('button', 'ui-button sheet-close', icon('icon_close', '', 'ui-icon-28'));
     close.type = 'button';
     close.setAttribute('aria-label', `Close ${spec.title}`);
     close.addEventListener('click', () => this.close());
-    const header = el('header', 'sheet-header', icon(spec.icon, '', 'ui-icon-28 sheet-icon'), title, subtitle, close);
+    const actions = el('div', 'sheet-actions');
+    const header = el('header', 'sheet-header', title, subtitle, actions, close);
     const bar = el('div', 'sheet-bar');
     const body = el('div', 'sheet-body');
     const footer = el('footer', 'sheet-footer');
-    const sheet = el('section', 'sheet ui-surface', header, bar, body, footer);
+    const shelf = el('div', 'sheet-shelf');
+    const sheet = el('section', 'sheet', header, bar, body, footer, shelf);
     sheet.dataset.key = spec.key;
-    // A page's way back sits above whatever its sheet puts in its bar and body.
-    if (page?.back) {
-      const back = el('button', 'ui-button sheet-page-back', page.back.label);
-      back.type = 'button';
-      back.addEventListener('click', page.back.run);
-      sheet.insertBefore(el('div', 'sheet-page-nav', back), bar);
-    }
+    if (spec.look) sheet.dataset.look = spec.look;
+    // The way back sits above the title: the page's own, or a view's inside it.
+    const nav = el('div', 'sheet-page-nav');
+    const setBack = (to: { label: string; run: () => void } | null): HTMLButtonElement | null => {
+      const way = to ?? page?.back ?? null;
+      if (!way) {
+        nav.remove();
+        return null;
+      }
+      const b = el('button', 'ui-button sheet-page-back', icon('icon_back', '', 'ui-icon-24'), way.label);
+      b.type = 'button';
+      b.addEventListener('click', way.run);
+      nav.replaceChildren(b);
+      if (!nav.isConnected) sheet.prepend(nav);
+      return b;
+    };
+    setBack(null);
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-labelledby', titleId);
@@ -196,24 +228,33 @@ export class Sheets {
     const watch = new ResizeObserver(() => this.place());
     watch.observe(bar);
     watch.observe(footer);
-    this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch };
+    if (spec.look === 'panel') new MutationObserver(() => this.place()).observe(body, { childList: true });
+    this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null, way: 0 };
     this.announcedRoot = undefined;
     this.place();
     // A page replaces its parent in place: the shell doesn't open again.
-    if (!page) this.animate(true);
+    if (!page) this.comeUp();
     title.focus({ preventScroll: true });
     const current = this.current;
     return {
       key: spec.key,
+      setBack,
+      actions,
       bar,
       body,
       footer,
+      shelf,
       setTitle: (t) => {
         if (title.textContent === t) return;
         title.textContent = t;
         close.setAttribute('aria-label', `Close ${t}`);
       },
-      setSubtitle: (t) => (subtitle.textContent = t),
+      setSubtitle: (t) => {
+        if (subtitle.textContent === t) return;
+        subtitle.textContent = t;
+        // A level stands beside the title; a line of words goes under it.
+        subtitle.classList.toggle('is-line', /[.!?]$/.test(t));
+      },
       scrollTo: (top) => {
         this.place();
         this.scroller(current).scrollTop = top;
@@ -242,27 +283,24 @@ export class Sheets {
     document.removeEventListener('keydown', this.onKey, true);
     for (const b of this.background()) b.inert = false;
     this.scene.inputPaused = false;
-    const m = motion();
     const remove = () => {
       c.scrim.remove();
       c.sheet.remove();
     };
-    // While it fades out, the closed sheet takes no input: a touch right after closing
+    // While it leaves, the closed sheet takes no input: a touch right after closing
     // reaches the world, not the vanishing scrim.
     for (const t of [c.scrim, c.sheet]) t.style.pointerEvents = 'none';
     c.sheet.inert = true;
     // Nor is it a dialog any more: assistive tech (and tests) see only the open one.
     c.sheet.removeAttribute('role');
     c.sheet.setAttribute('aria-hidden', 'true');
-    if (this.reducedMotion || !m || this.swapping || instant) remove();
-    else {
-      c.scrim.style.transition = `opacity ${m.closeMs}ms ease-in`;
-      c.sheet.style.transition = `transform ${m.closeMs}ms ease-in, opacity ${m.closeMs}ms ease-in`;
-      c.scrim.style.opacity = '0';
-      c.sheet.style.opacity = '0';
-      c.sheet.style.transform = `translateY(${m.sheetTranslatePx}px)`;
-      window.setTimeout(remove, m.closeMs);
-    }
+    // Closed while still coming up, it turns round where it is.
+    const up = c.opening?.playState === 'running' ? Q(Number(c.opening.currentTime), 0, OPEN_MS) : 1;
+    const leave = this.reducedMotion || this.swapping || instant ? null : this.slide(c, CLOSE_MS, (u) => up * (1 - F(u, 0, CLOSE_MS) ** 2), true);
+    if (leave) {
+      leave.onfinish = remove;
+      leave.oncancel = remove;
+    } else remove();
     c.spec.onClose?.(this.replacing);
     if (restoreFocus) c.launcher?.focus({ preventScroll: true });
   }
@@ -280,9 +318,9 @@ export class Sheets {
   }
 
   /**
-   * Geometry (GUI_MVP §2): width min(600, W − ML − MR), centred, bottom at H − SB; height
-   * min(requested, ⌊0.8 × UA⌋) in portrait, min(requested, UA − 16) when compact, where UA
-   * is the usable height minus any persistent banner.
+   * Geometry (GUI_MVP §2, D-126): width min(600, W − ML − MR), centred, 12 px above the bottom
+   * (or the safe area); as tall as Astra drew it, but clear of the HUD (or, on a short screen, of
+   * the top edge) and of any persistent banner.
    */
   place(): void {
     const c = this.current;
@@ -296,16 +334,22 @@ export class Sheets {
     const hidden = vv ? Math.max(0, window.innerHeight - vv.offsetTop - vv.height) : 0;
     const compact = h <= 520;
     const st = Math.max(compact ? 8 : 24, inset.top);
-    const sb = Math.max(compact ? 8 : 24, inset.bottom);
+    const sb = Math.max(compact ? 8 : 12, inset.bottom);
     const ml = Math.max(8, inset.left);
     const mr = Math.max(8, inset.right);
     const ua = h - st - sb - this.bannerSpace();
-    const height = compact ? Math.min(c.spec.requestedHeight, ua - 16) : Math.min(c.spec.requestedHeight, Math.floor(0.8 * ua));
-    const width = Math.min(600, w - ml - mr);
+    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
+    const panel = c.spec.look === 'panel';
+    const room = w - ml - mr;
+    // It is a little narrower than the book where there is room, before its words are counted.
+    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : Math.min(600, room);
     c.sheet.style.width = `${width}px`;
+    // A loose note ends where its words do, and lies a little below the middle of the garden.
+    const height = panel ? this.wanted(c, most) : most;
+    const lift = panel && !compact ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : 0;
     c.sheet.style.height = `${Math.max(0, height)}px`;
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
-    c.sheet.style.bottom = `${sb + hidden}px`;
+    c.sheet.style.bottom = `${sb + hidden + lift}px`;
     c.sheet.dataset.compact = String(compact);
     this.fitBar(c);
     // Lists watching for visibility must re-target before the next intersection check, or
@@ -315,6 +359,18 @@ export class Sheets {
       this.announcedRoot = root;
       c.sheet.dispatchEvent(new Event(SCROLLER_CHANGE));
     }
+  }
+
+  /** How tall a panel is with all of its body in view, at most `most`. */
+  private wanted(c: { sheet: HTMLElement; body: HTMLElement }, most: number): number {
+    c.sheet.style.height = `${Math.max(0, most)}px`;
+    // Its words' own height: the body's box is stretched to fill the sheet.
+    const last = c.body.lastElementChild as HTMLElement | null;
+    if (!last) return most;
+    // By its layout, not where it is drawn: it may be on its way in.
+    const top = last.offsetParent === c.body ? 0 : c.body.offsetTop;
+    const end = last.offsetTop - top + last.offsetHeight + parseFloat(getComputedStyle(last).marginBottom);
+    return Math.min(most, Math.ceil(most - (c.body.offsetHeight - end)));
   }
 
   /**
@@ -332,8 +388,9 @@ export class Sheets {
     const footer = c.sheet.querySelector<HTMLElement>(':scope > .sheet-footer');
     c.sheet.dataset.tight = 'false';
     c.sheet.dataset.flow = 'false';
-    // A Notebook page's way back takes height above the body too (Codex review round 5, PR #87).
-    const pageNav = c.sheet.querySelector(':scope > .sheet-page-nav') !== null;
+    // A page's way back takes height above the body too (Codex review round 5, PR #87), and so
+    // do bookmarks at its foot.
+    const pageNav = c.sheet.querySelector(':scope > .sheet-page-nav, :scope > .sheet-shelf:not(:empty)') !== null;
     // A header that leaves the body too little room crowds it as well: a stat help sheet's
     // wrapped title and value on a tiny screen (Codex review, #105).
     const crowded = pageNav || c.bar.childElementCount > 0 || (footer?.childElementCount ?? 0) > 0 || (header?.offsetHeight ?? 0) + BODY_MIN > c.sheet.clientHeight;
@@ -348,20 +405,23 @@ export class Sheets {
     if (tight !== was) (tight ? c.sheet : c.body).scrollTop = scroll;
   }
 
-  private animate(opening: boolean): void {
+  /** The book comes up over the garden and settles. */
+  private comeUp(): void {
     const c = this.current;
-    const m = motion();
-    if (!c || !opening || this.reducedMotion || !m) return;
-    c.scrim.style.opacity = '0';
-    c.sheet.style.opacity = '0';
-    c.sheet.style.transform = `translateY(${m.sheetTranslatePx}px)`;
-    requestAnimationFrame(() => {
-      c.scrim.style.transition = `opacity ${m.openMs}ms ease-out`;
-      c.sheet.style.transition = `transform ${m.openMs}ms ease-out, opacity ${m.openMs}ms ease-out`;
-      c.scrim.style.opacity = '1';
-      c.sheet.style.opacity = '1';
-      c.sheet.style.transform = 'none';
-    });
+    if (!c || this.reducedMotion) return;
+    c.opening = this.slide(c, OPEN_MS, (u) => Q(u, 0, OPEN_MS), false, (u) => SETTLE_PX * A(u, OPEN_MS / 2, OPEN_MS));
+  }
+
+  /** Moves the book with `up` (0: out of sight below, 1: in place), and dims the garden with it. */
+  private slide(c: { scrim: HTMLElement; sheet: HTMLElement; opening: Animation | null; way: number }, ms: number, up: (u: number) => number, stay: boolean, lift: (u: number) => number = () => 0): Animation | null {
+    if (document.documentElement.dataset.hudFit === 'page') return null;
+    // Turned round on its way up, it goes the way it came: where it is now is not its place (Codex review, #166).
+    if (c.opening?.playState !== 'running') c.way = window.innerHeight - c.sheet.getBoundingClientRect().top + 20;
+    const way = c.way;
+    c.sheet.style.transformOrigin = '50% 98%';
+    const fill = stay ? 'both' : 'backwards';
+    play(c.scrim, ms, (u) => ({ opacity: up(u) }), { fill });
+    return play(c.sheet, ms, (u) => ({ transform: `translateY(${way * (1 - up(u)) - lift(u)}px) rotate(${TILT * (1 - up(u))}deg)` }), { fill });
   }
 
   /** Escape closes; Tab stays inside the sheet (focus trap). */

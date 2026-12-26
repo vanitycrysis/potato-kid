@@ -290,3 +290,15 @@ export class LazyPortraits {
     return this.waiting.size;
   }
 }
+
+/**
+ * A Rare in its whole sleeve, small enough to leave a page's facts their place beside it
+ * (Codex review, #166): its sparkles neither cover them nor hang over the page's edge.
+ */
+export function besideFacts(wrap: HTMLElement): HTMLElement {
+  const px = (k: 'width' | 'marginLeft' | 'marginRight') => parseFloat(wrap.style[k]) || 0;
+  // How much it may take is the style sheet's, so a turned phone has it right at once.
+  wrap.classList.add('is-beside-facts');
+  wrap.style.setProperty('--sleeve', String(px('width') + px('marginLeft') + px('marginRight')));
+  return wrap;
+}

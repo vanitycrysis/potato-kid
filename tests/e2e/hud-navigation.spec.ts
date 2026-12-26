@@ -124,7 +124,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
       await page.getByRole('dialog', { name: 'Welcome back' }).getByRole('button', { name: 'Back to the garden' }).click();
       await expect(page.getByRole('dialog', { name: title })).toBeVisible();
       await page.getByRole('button', { name: 'Back to Notebook' }).click();
-      await expect(page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: row, exact: true })).toBeFocused();
+      await expect(page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: new RegExp(`^${row}`) })).toBeFocused();
       await page.keyboard.press('Escape');
     }
   });
@@ -188,7 +188,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
       for (let i = n; i < 12; i++) window.__PK__!.debugAdd!('plain', 656 + (i % 6) * 280, 3228 + Math.floor(i / 6) * 300);
     }, n);
     await expect(pop).toHaveAttribute('aria-label', 'Kids on map: 12 of 12. About map space');
-    await expect(pop.locator('img')).toHaveAttribute('src', /icon%20kids/);
+    await expect(pop.locator('img')).toHaveAttribute('src', /icon_kids|icon%20kids/);
     await expect(pop).toContainText('12/12');
     await pop.click();
     await expect(bubble.locator('.name-bubble-value')).toHaveText('12 / 12 on the map');
@@ -247,7 +247,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await expect(page.locator('.hud-materials')).toBeFocused();
   });
 
-  test('enlarged text stacks a chip’s glyph over its count, keeping three equal chips in one row (Codex review, #105)', async ({ page }) => {
+  test('enlarged text stacks a chip’s glyph over its count, keeping three chips in one row (Codex review, #105)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.evaluate(() => window.__PK__!.debugGive!({ materials: 123456789 }));
@@ -255,7 +255,8 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await frames(page, 3);
     const chips = await page.locator('.hud-stat').evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect()).map((r) => ({ top: r.top, width: r.width, height: r.height })));
     expect(new Set(chips.map((c) => Math.round(c.top))).size).toBe(1);
-    expect(Math.max(...chips.map((c) => c.width)) - Math.min(...chips.map((c) => c.width))).toBeLessThan(1);
+    // Wide enough for its own words; none pushes another off the screen.
+    expect(await page.locator('.hud-stat').evaluateAll((cs) => cs.every((c) => c.scrollWidth <= c.clientWidth + 1 && c.getBoundingClientRect().right <= innerWidth))).toBe(true);
     expect(Math.max(...chips.map((c) => c.height))).toBeGreaterThan(44);
   });
 
@@ -389,7 +390,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
   });
 
   test('a count too wide for its chip even stacked takes the full-width scroll windows (Codex review round 5, #105)', async ({ page }) => {
-    await page.setViewportSize({ width: 300, height: 900 });
+    await page.setViewportSize({ width: 260, height: 900 });
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.addStyleTag({ content: '.hud { font-size: 32px !important; line-height: 38px !important; }' });
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.hudFit)).toBe('usual');
@@ -497,10 +498,10 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     for (const [key, name] of [['garden', 'Garden'], ['dex', 'Potato-Dex'], ['notebook', 'Notebook']] as const) {
       await expect(page.locator(`[data-nav=${key}]`)).toHaveAttribute('aria-label', name);
       const box = (await page.locator(`[data-nav=${key}]`).boundingBox())!;
-      expect([Math.round(box.width), Math.round(box.height)]).toEqual([44, 44]);
+      expect([Math.round(box.width), Math.round(box.height)]).toEqual([54, 52]);
     }
     const tray = (await page.locator('.tray').boundingBox())!;
-    expect([Math.round(tray.width), Math.round(tray.height)]).toEqual([156, 52]);
+    expect([Math.round(tray.width), Math.round(tray.height)]).toEqual([212, 64]);
     expect(Math.round(tray.x + tray.width / 2)).toBe(195);
     // A touch hold names Potato-Dex, above the tray, and its release opens nothing.
     const dex = page.locator('[data-nav=dex]');
@@ -583,34 +584,34 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
   test('uneven side insets: the centred tray stays inside the safe area (Codex review round 9, #105)', async ({ page }) => {
     await page.setViewportSize({ width: 240, height: 700 });
     await boot(page, '?seed=3&debug=1&calm=1');
-    // Stand in a 64 px left and 8 px right inset: 168 px of safe width, room for the 156 px tray.
+    // Stand in a 64 px left and 8 px right inset: 168 px of safe width, so the tray shrinks to it.
     await page.addStyleTag({ content: ':root { --ui-ml: 64px !important; --ui-mr: 8px !important; }' });
     await page.setViewportSize({ width: 241, height: 700 });
     await page.setViewportSize({ width: 240, height: 700 });
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.hudFit)).toBe('usual');
     const tray = (await page.locator('.tray').boundingBox())!;
-    expect(Math.round(tray.width)).toBe(156);
+    expect(Math.round(tray.width)).toBe(168);
     expect(tray.x).toBeGreaterThanOrEqual(64 - 0.5);
     expect(tray.x + tray.width).toBeLessThanOrEqual(240 - 8 + 0.5);
     const garden = (await page.locator('[data-nav=garden]').boundingBox())!;
     expect(garden.x).toBeGreaterThanOrEqual(64 - 0.5);
   });
 
-  test('390 x 844: the world band is 684 px tall, 81 % of the screen (§23.1)', async ({ page }) => {
+  test('390 x 844: the world band is 672 px tall, 80 % of the screen (D-126)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await boot(page, '?seed=3&debug=1&calm=1');
     const hud = (await page.locator('.hud').boundingBox())!;
     const tray = (await page.locator('.tray').boundingBox())!;
     expect(Math.round(hud.height)).toBe(44);
     const band = tray.y - 8 - (hud.y + hud.height + 8);
-    expect(Math.round(band)).toBe(684);
+    expect(Math.round(band)).toBe(672);
   });
 
   test('the Notebook has an Icon guide naming every HUD and tray icon (§23.3)', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.locator('[data-nav=notebook]').click();
     const rows = await page.getByRole('dialog', { name: 'Notebook' }).locator('.notebook-row').allTextContents();
-    expect(rows).toEqual(['Pantry', 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
+    expect(rows).toEqual([expect.stringMatching(/^Pantry\d+ bites stored$/), 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
     await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Icon guide', exact: true }).click();
     const guide = page.getByRole('dialog', { name: 'Icon guide' });
     await expect(guide.locator('.icon-guide-title')).toHaveText(['Materials', 'Potatokens', 'Kids on map', 'Garden', 'Potato-Dex', 'Notebook']);
@@ -619,7 +620,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await expect(page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Icon guide', exact: true })).toBeFocused();
   });
 
-  test('the Garden opens on Arrivals, then Plots, then Spawn rate', async ({ page }) => {
+  test('the Garden’s sections are Arrivals, Plots, Fields and Spawn rate', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.locator('[data-nav=garden]').click();
     const order = await page.evaluate(() =>
@@ -627,7 +628,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     );
     expect(order.indexOf('garden-arrivals')).toBeLessThan(order.indexOf('garden-plots'));
     expect(order.indexOf('garden-plots')).toBeLessThan(order.indexOf('garden-rate'));
-    await expect(page.getByRole('navigation', { name: 'Garden sections' }).getByRole('button')).toHaveText(['Arrivals', 'Plots', 'Fields', 'Spawn rate']);
+    await expect(page.getByRole('tablist', { name: 'Garden sections' }).getByRole('tab')).toHaveText(['Arrivals', 'Plots', 'Fields', 'Spawn rate']);
     await expect(page.locator('[data-nav=garden]')).toHaveClass(/is-selected/);
   });
 
@@ -636,7 +637,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await page.locator('[data-nav=notebook]').click();
     const nb = page.getByRole('dialog', { name: 'Notebook' });
     await expect(nb).toContainText('Tools for your garden.');
-    await expect(nb.locator('.notebook-row')).toHaveText(['Pantry', 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
+    await expect(nb.locator('.notebook-row')).toHaveText([/^Pantry/, 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
     for (const [row, title] of [
       ['Pantry', 'Pantry'],
       ['Capacity', 'Capacity'],
@@ -645,14 +646,14 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
       ['Map view', 'Map view'],
       ['Settings', 'Settings'],
     ] as const) {
-      await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: row, exact: true }).click();
+      await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: new RegExp(`^${row}`) }).click();
       // A page swaps in at once: the Notebook doesn't linger fading out (§19.2).
       expect(await page.locator('.sheet').count()).toBe(1);
       await expect(page.getByRole('dialog', { name: title })).toBeVisible();
       await expect(page.locator('[data-nav=notebook]')).toHaveClass(/is-selected/);
       await page.getByRole('button', { name: 'Back to Notebook' }).click();
       expect(await page.locator('.sheet').count()).toBe(1);
-      await expect(page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: row, exact: true })).toBeFocused();
+      await expect(page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: new RegExp(`^${row}`) })).toBeFocused();
     }
     // Closing returns focus to the Notebook control.
     await page.keyboard.press('Escape');

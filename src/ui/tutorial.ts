@@ -200,7 +200,7 @@ export class Tutorial {
     // One announcement per page: the heading, focused, names the page.
     title.setAttribute('aria-label', `${header}: ${p.title}`);
     this.card.setAttribute('aria-labelledby', title.id);
-    const close = el('button', 'ui-button tutorial-close', '×');
+    const close = el('button', 'ui-button tutorial-close', icon('icon_close', '', 'ui-icon-28'));
     close.type = 'button';
     close.setAttribute('aria-label', t.actions.close);
     close.addEventListener('click', () => this.skip());

@@ -6,7 +6,8 @@ import type { GameEvent, OfflineReport, Recap } from '../sim/game';
 import { feedbackFor, refusalText, type FeedbackItem } from './feedback';
 import { Nameplates } from './nameplates';
 import { NewKidPopup } from './newKidPopup';
-import { formatCount, formatDuration, formatExact } from './format';
+import { nightFilter } from './newKidShow';
+import { formatCount, formatDuration, formatExact, tokens } from './format';
 import { Arrivals } from './arrivals';
 import { BuildingSheets } from './buildings';
 import { FieldSheets } from './fields';
@@ -22,12 +23,14 @@ import type { PlotsSnapshot } from './gardenPlots';
 import { KidCard, type CardSnapshot } from './kidCard';
 import { KidsOnMap } from './kidsOnMap';
 import { PlantingNotes } from './plantingNotes';
-import { el, icon, tierBadge, tierName, tierShort, ui } from './dom';
+import { el, icon, tierLabel, ui } from './dom';
 import { NOTEBOOK_KEYS, Notebook } from './notebook';
+import { openMilestone } from './milestone';
 import { openOfflineSummary } from './offline';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
 import './hud.css';
+import './book.css';
 // Patrick Hand (D-031), chosen by Codex, bundled locally under the SIL OFL (assets/PROVENANCE.md).
 import fontUrl from '../../assets/fonts/patrick-hand/PatrickHand-Regular.ttf?url';
 
@@ -183,6 +186,7 @@ export class Hud {
       (paused) => (scene.inputPaused = paused),
       () => this.trayCells.get('garden') ?? null,
       () => this.persist(),
+      (dark) => this.nightfall(dark),
     );
     this.tutorial = new Tutorial(
       scene,
@@ -391,6 +395,11 @@ export class Hud {
     this.popup.add(m);
   }
 
+  /** Test hook: a milestone reached with the kids found so far. */
+  debugMilestone(potatokens: number): void {
+    this.onStep([{ type: 'earned', potatokens, reason: 'milestone' }]);
+  }
+
   /** Debug: treat `type` as found already (tests of the new-recipe card). */
   debugKnow(type: KidId): void {
     this.known.add(type);
@@ -414,23 +423,32 @@ export class Hud {
 
   // --- tokens and controls --------------------------------------------------
 
-  /** Colours and type from ui_v2.json; surfaces as nine-slice border images (never stretched). */
+  /** Colours and type from ui_v2.json, and the pictures the style sheets lay on the book (D-126). */
   private applyTokens(): void {
     const s = document.documentElement.style;
     for (const [k, v] of Object.entries(uiData?.palette ?? {})) s.setProperty(`--ui-${k}`, v);
     const surfaces: [string, string][] = [
-      ['panel', 'ui_panel'],
-      ['tray', 'ui_tray'],
-      ['toast', 'ui_toast'],
-      ['button', 'ui_button_normal'],
-      ['button-pressed', 'ui_button_pressed'],
-      ['button-disabled', 'ui_button_disabled'],
-      ['button-primary', 'ui_button_primary'],
-      ['button-selected', 'ui_button_selected'],
-      ['banner-problem', 'ui_banner_problem'],
-      ['banner-recovery', 'ui_banner_recovery'],
-      ['spawn-full', 'ui_spawn_full'],
-      ['slider-thumb', 'ui_slider_thumb'],
+      ['ring', 'ui_book_ring'],
+      ['grain', 'ui_book_grain'],
+      ['flower', 'ui_book_flower'],
+      ['tape', 'ui_book_tape'],
+      ['new-stamp', 'ui_new_stamp'],
+      ['new-card', 'ui_new_card'],
+      ['ribbon-special', 'ui_ribbon_special'],
+      ['ribbon-rare', 'ui_ribbon_rare'],
+      ['branch', 'ui_branch'],
+      ['rays-special', 'ui_rays_special'],
+      ['rays-rare', 'ui_rays_rare'],
+      ['receipt', 'ui_receipt'],
+      ['next', 'icon_next'],
+      ['tick', 'icon_check'],
+      ['back', 'icon_back'],
+      ['plot-empty', 'ui_plot_empty'],
+      ['plot-filling', 'ui_plot_filling'],
+      ['plot-growing', 'ui_plot_growing'],
+      ['plot-ready', 'ui_plot_ready'],
+      ['fence', 'ui_fence'],
+      ['fence-full', 'ui_fence_full'],
     ];
     for (const [k, name] of surfaces) s.setProperty(`--ui-${k}`, `url("${ui(name)}")`);
     // The font loads under the family name Codex's token gives, from the bundled file;
@@ -484,7 +502,6 @@ export class Hud {
   private statHelp(key: string, trigger: HTMLElement | null, content: BubbleContent, scrollTop = 0): void {
     const stat = key as 'materials' | 'potatokens' | 'kids';
     this.helpKey = stat;
-    const glyph = stat === 'materials' ? 'icon_materials' : stat === 'potatokens' ? 'icon_potatokens' : 'icon_kids';
     const lines = el('div', 'stat-help-lines');
     let shown = '';
     const render = () => {
@@ -495,7 +512,7 @@ export class Hud {
       shown = text;
       lines.replaceChildren(...now.lines.map((l) => el('p', 'sheet-body-text', l)));
     };
-    const sheet = this.sheets.open({ key: 'stathelp', icon: glyph, title: content.title, requestedHeight: 480, update: () => render() }, trigger);
+    const sheet = this.sheets.open({ key: 'stathelp', title: content.title, requestedHeight: 480, update: () => render() }, trigger);
     sheet.body.append(lines);
     render();
     sheet.scrollTo(scrollTop);
@@ -505,11 +522,12 @@ export class Hud {
   private statContent(key: 'materials' | 'potatokens' | 'kids'): BubbleContent {
     const g = this.scene.game;
     const s = g.state;
-    if (key === 'materials') return { title: 'Materials', value: `${formatExact(s.materials)} Materials`, lines: ['Kids on the map earn these. Spend them on buildings, plots, fields, names or Compendium returns.'] };
-    if (key === 'potatokens') return { title: 'Potatokens', value: `${formatExact(s.potatokens)} Potatokens`, lines: ['Spend these on instant Garden spawns or Compendium returns. Each action shows its cost before you spend.'] };
+    if (key === 'materials') return { title: 'Materials', glyph: 'icon_materials', value: `${formatExact(s.materials)} Materials`, lines: ['Kids on the map earn these. Spend them on buildings, plots, fields, names or Compendium returns.'] };
+    if (key === 'potatokens') return { title: 'Potatokens', glyph: 'icon_potatokens', value: `${formatExact(s.potatokens)} Potatokens`, lines: ['Spend these on instant Garden spawns or Compendium returns. Each action shows its cost before you spend.'] };
     const onMap = s.world.kids.length;
     return {
       title: 'Kids on map',
+      glyph: 'icon_kids',
       value: `${onMap} / ${g.capacity} on the map`,
       lines: ['Plot kids and farming kids are counted in their own pages. Capacity upgrades add map space.', ...(onMap >= g.capacity ? ['The map is full. Make room for another kid.'] : [])],
     };
@@ -675,7 +693,12 @@ export class Hud {
     const safe = this.top.getBoundingClientRect().width;
     // A count wider than its chip, even with the glyph stacked above it, doesn't fit either
     // (enlarged text, a long amount; Codex review, #105).
-    const overflows = [...this.stats.values()].some((c) => c.scrollWidth > c.clientWidth + 1);
+    // Measured by its words: centred in the chip, they spill out at both sides alike.
+    const words = document.createRange();
+    const overflows = [...this.stats.values()].some((c) => {
+      words.selectNodeContents(c.lastElementChild ?? c);
+      return c.scrollWidth > c.clientWidth + 1 || words.getBoundingClientRect().width > c.clientWidth - 4;
+    });
     const narrow = safe < 156 || (safe - 16) / 3 < 44 || overflows;
     if (!narrow && band() >= PLAY_BAND) return;
     root.dataset.hudFit = 'window';
@@ -756,6 +779,13 @@ export class Hud {
     const sheet = this.sheets.openKey;
     const selected = sheet === null ? null : NOTEBOOK_KEYS.has(sheet) ? 'notebook' : sheet === 'dex' || sheet === 'kid' ? 'dex' : sheet === 'garden' ? 'garden' : null;
     for (const [key, cell] of this.trayCells) cell.classList.toggle('is-selected', selected === key);
+  }
+
+  /** Night over the garden, and the HUD with it, while a Rare is met (D-126). */
+  private nightfall(dark: number): void {
+    this.scene.night.set(dark);
+    this.top.style.filter = dark > 0 ? nightFilter(dark) : '';
+    document.documentElement.classList.toggle('is-night', dark > 0);
   }
 
   // --- feedback ---------------------------------------------------------------------
@@ -843,6 +873,12 @@ export class Hud {
     }
     const at = this.queue.findIndex((c) => c.notBefore <= now);
     const next = this.queue[at];
+    // A milestone is a note of its own over the garden (D-126), once its turn comes.
+    if (next?.item.kind === 'milestone' && this.options.arrivals) {
+      this.queue.splice(at, 1);
+      openMilestone(this.sheets, kidRig!, this.scene.game.state.discoveredKids, next.item.kids, next.item.potatokens);
+      return;
+    }
     next?.refresh?.();
     if (!next || !this.fits(next.node)) return;
     this.queue.splice(at, 1);
@@ -887,9 +923,7 @@ export class Hud {
 
   private tier(type: KidId): HTMLElement {
     const def = this.content.kids.find((k) => k.id === type) ?? { tier: 1 };
-    const mark = el('span', 'tier', ...tierBadge(def, 'ui-icon-20'), tierShort(def));
-    mark.setAttribute('aria-label', tierName(def));
-    return mark;
+    return tierLabel(def);
   }
 
   private coinLine(text: string): HTMLElement {
@@ -903,8 +937,8 @@ export class Hud {
         // A new recipe for a kind already found (a new kind is a popup, D-087).
         const heading = 'New recipe found';
         const lines: Node[] = [el('span', 'card-heading', heading), el('span', 'card-name', this.name(item.childType)), this.tier(item.childType)];
-        if (item.potatokens > 0) lines.push(this.coinLine(`+${formatExact(item.potatokens)} Potatokens`));
-        if (item.milestone > 0) lines.push(el('span', 'card-line', `Dex milestone · +${formatExact(item.milestone)} Potatokens`));
+        if (item.potatokens > 0) lines.push(this.coinLine(`+${tokens(item.potatokens)}`));
+        if (item.milestone > 0) lines.push(el('span', 'card-line', `Dex milestone · +${tokens(item.milestone)}`));
         // The whole card opens this kid in the Potato-Dex (GUI_MVP §9).
         const card = el('button', 'toast toast-reward toast-button', portrait(kidRig!, item.childType, 56), el('div', 'card-text', ...lines));
         card.type = 'button';
@@ -921,12 +955,12 @@ export class Hud {
             'div',
             'card-text',
             el('span', 'card-heading', 'Dex milestone'),
-            el('span', 'card-name', `+${formatExact(item.potatokens)} Potatokens earned`),
+            el('span', 'card-name', `+${tokens(item.potatokens)} earned`),
             el('span', 'card-line', `${item.kids} kids discovered`),
           ),
         );
       case 'recipeReward':
-        return el('div', 'toast toast-reward', icon('icon_potatokens', '', 'ui-icon-28'), el('span', 'card-heading', `Recipe found · +${formatExact(item.potatokens)} Potatokens`));
+        return el('div', 'toast toast-reward', icon('icon_potatokens', '', 'ui-icon-28'), el('span', 'card-heading', `Recipe found · +${tokens(item.potatokens)}`));
       case 'arrival':
         return el('div', 'toast toast-short', icon('icon_spawn', '', 'ui-icon-28'), el('span', 'card-heading', item.count === 1 ? 'Kid arrived at the Garden.' : `${item.count} kids arrived at the Garden.`));
       case 'refusal':

@@ -5,7 +5,9 @@ import { LINES, type MeetSource } from '../content/arrivalLines';
 import { AnimatedPortrait } from './animatedPortrait';
 import { bodyBox } from '../content/artRules';
 import { wildBox, withSleeve } from './portrait';
-import { el, icon, tierBadge, tierName } from './dom';
+import { el, icon, tierLabel } from './dom';
+import { flyTo, Q } from './motion';
+import { enter, leave, lift, trimmings, type Kind } from './newKidShow';
 
 // The new-kid popup (D-087, D-088, docs/archive/GUI_MVP.md §27.4-27.5, Codex's design): a large
 // waving sprite and one line when a kind of kid arrives for the first time, from the Garden,
@@ -39,25 +41,39 @@ export function pickLine(source: MeetSource, last: number | null, random: () => 
 
 /** The popup's greeting (§27.4): the wave, then 2.5 s still, again while it is open. */
 const GREETING_IDLE_S = 2.5;
+/** How long the garden stays dark for the next of a run whose kid isn't drawn yet. */
+const DIM_WAIT_MS = 600;
+/** The first wave waits for the entrance (D-126): the kid is there, then it waves. */
+const FIRST_WAVE_S: Record<Kind, number> = { new: 0.48, special: 1.1, rare: 1.3 };
+/** The kid's picture on the designed note, px on Astra's 412 px wide drawing. */
+const STAGE_SPRITE: Record<Kind, number> = { new: 170, special: 268, rare: 360 };
+const STAGE_WIDTH = 412;
+/** Continue's height on it. */
+const CONTINUE_HEIGHT = 52;
+/** Smaller than this the note's words are too small to read: the plain column is used. */
+const STAGE_MIN_SCALE = 0.72;
 /** A compact panel needs this much width (§27.4); narrower, the single-column page is used. */
 const COMPACT_MIN_WIDTH = 520;
 
 /** How the panel is laid out (§27.4): portrait, compact (sprite left), or the single-column fallback. */
 export type Layout = { mode: 'portrait' | 'compact' | 'fallback'; sprite: number };
 
-function layoutNow(): Layout {
+function plainColumn(): Layout {
+  return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(Math.min(360, safeWidth()) - 48))) };
+}
+
+function layoutNow(kind: Kind): Layout {
   const w = safeWidth() + 16;
   const h = window.innerHeight;
-  // The portrait panel needs its 256 sprite inside its content (360 less its 16 px padding and
-  // 8 px border each side); a narrower screen gets the single column, its sprite no wider
-  // than the content either.
-  const content = Math.min(360, w - 16) - 48;
-  if (h > 520 && content >= 256) return { mode: 'portrait', sprite: 256 };
-  if (h > 520) return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(content))) };
+  // The designed note (D-126) is drawn 412 px wide and scaled to the screen; where that would
+  // make it too small, or the whole page scrolls, a plain single column.
+  const page = document.documentElement.dataset.hudFit === 'page';
+  if (h > 520 && !page && w / STAGE_WIDTH >= STAGE_MIN_SCALE) return { mode: 'portrait', sprite: STAGE_SPRITE[kind] };
+  if (h > 520) return plainColumn();
   // The compact panels by the height left below any banner, within the safe insets (§27.4):
   // 280 high with a 192 sprite, else 224 with a 128 one, else the single column.
   const room = safeHeight();
-  if (w - 16 < COMPACT_MIN_WIDTH || room < 224) return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(content))) };
+  if (w - 16 < COMPACT_MIN_WIDTH || room < 224) return plainColumn();
   return { mode: 'compact', sprite: room < 280 ? 128 : 192 };
 }
 
@@ -72,10 +88,14 @@ function safeHeight(): number {
 }
 
 export class NewKidPopup {
-  private open: { meeting: Meeting; scrim: HTMLElement; dialog: HTMLElement; sprite: AnimatedPortrait; art: HTMLElement; idle: number; reduced: boolean; layout: Layout } | null = null;
+  private open: { meeting: Meeting; scrim: HTMLElement; dialog: HTMLElement; sprite: AnimatedPortrait; art: HTMLElement; idle: number; reduced: boolean; layout: Layout; kind: Kind } | null = null;
   private readonly lastLine: Partial<Record<MeetSource, number>> = {};
   private last = 0;
+  private dark = 0;
   private readonly listeners = new Set<() => void>();
+  /** The dark over the garden between two of a run, and when it was left there. */
+  private dim: HTMLElement | null = null;
+  private dimAt = 0;
   /**
    * Where focus goes when the last of a run of popups is acknowledged: the control that had
    * it when the first opened (§27.4). Undefined between runs.
@@ -95,6 +115,8 @@ export class NewKidPopup {
     private readonly fallbackFocus: () => HTMLElement | null,
     /** Saves the game: an acknowledgement is kept before the next popup (§27.5). */
     private readonly persist: () => void = () => {},
+    /** How dark the garden is, 0 to 1: night falls for a Rare, and lifts after it (D-126). */
+    private readonly night: (dark: number) => void = () => {},
     private readonly rig: KidRig | undefined = kidRig,
   ) {
     window.addEventListener('resize', () => this.relayout());
@@ -139,6 +161,8 @@ export class NewKidPopup {
   tick(now: number, canShow: boolean, ready: (m: Meeting) => boolean): void {
     const dt = this.last ? Math.min(0.25, (now - this.last) / 1000) : 0;
     this.last = now;
+    this.dusk(dt);
+    if (this.dim && !this.open && (!canShow || !this.queue()[0] || now - this.dimAt > DIM_WAIT_MS)) this.brighten();
     if (this.open) {
       const o = this.open;
       if (document.hidden) return;
@@ -161,6 +185,21 @@ export class NewKidPopup {
     this.mount(next);
   }
 
+  /** The dark the last note left for the next lifts: none came. */
+  private brighten(): void {
+    if (this.dim) lift(this.dim);
+    this.dim = null;
+  }
+
+  /** Night falls in 600 ms while a Rare is met, and lifts in 280 ms after. */
+  private dusk(dt: number): void {
+    const rare = this.open?.kind === 'rare';
+    if (this.dark === (rare ? 1 : 0)) return;
+    const at = this.reducedMotion() ? (rare ? 1 : 0) : this.dark + (rare ? dt / 0.6 : -dt / 0.28);
+    this.dark = Math.min(1, Math.max(0, at));
+    this.night(rare ? Q(this.dark, 0, 1) : this.dark * this.dark * (3 - 2 * this.dark));
+  }
+
   /**
    * A new screen size, rotation or banner (the HUD calls this when its banners change): the
    * same arrival, laid out again, its line kept.
@@ -169,20 +208,42 @@ export class NewKidPopup {
     const o = this.open;
     if (!o) return;
     // `forced`: a test's layout, laid out in the page with no viewport change.
-    const layout = forced ?? layoutNow();
-    if (layout.mode === o.layout.mode && layout.sprite === o.layout.sprite) return;
+    const layout = forced ?? layoutNow(o.kind);
+    if (layout.mode === o.layout.mode && layout.sprite === o.layout.sprite) return this.scaleToFit();
     o.layout = layout;
+    o.dialog.classList.toggle('is-stage', layout.mode === 'portrait');
     o.dialog.classList.toggle('is-compact', layout.mode === 'compact');
     o.dialog.classList.toggle('is-fallback', layout.mode === 'fallback');
     o.dialog.classList.toggle('is-short', layout.mode === 'compact' && layout.sprite < 192);
+    if (layout.mode !== 'portrait') o.dialog.style.removeProperty('--fit');
     // The same portrait, resized: a greeting under way goes on where it was (§27.4).
     o.sprite.resize(layout.sprite);
-    o.art.replaceChildren(this.dressed(o.meeting, o.sprite, layout.sprite));
+    o.art.replaceChildren(this.dressed(o.meeting, o.sprite, layout));
+    this.scaleToFit();
   }
 
-  /** A Rare's portrait moves in its sleeve, as everywhere else (D-094, §27.7). */
-  private dressed(m: Meeting, sprite: AnimatedPortrait, size: number): HTMLElement {
-    if (!this.rig || !this.content.kids.find((k) => k.id === m.type)?.rare) return sprite.node;
+  /** The designed note as large as fits between the banners and the screen's edges, at most as drawn. */
+  private scaleToFit(): void {
+    const o = this.open;
+    if (!o) return;
+    const s = o.dialog.style;
+    s.removeProperty('--fit');
+    if (o.layout.mode !== 'portrait') return;
+    const wide = Math.min(1, (safeWidth() + 16) / STAGE_WIDTH);
+    const [room, tall] = [safeHeight() - 8, Math.max(1, o.dialog.offsetHeight)];
+    let k = Math.min(wide, room / tall);
+    // Drawn that small, Continue stays 44 px high (Codex review, #166): that much is not scaled.
+    if (k < 44 / CONTINUE_HEIGHT) k = Math.min(wide, (room - 44) / Math.max(1, tall - CONTINUE_HEIGHT));
+    // Too short for its words to be read (Codex review, #166): the plain column, which scrolls.
+    if (k < STAGE_MIN_SCALE) return this.relayout(plainColumn());
+    s.setProperty('--fit', String(k));
+  }
+
+  /** A Rare's portrait moves in its sleeve in the plain layouts, as everywhere else (D-094, §27.7). */
+  private dressed(m: Meeting, sprite: AnimatedPortrait, layout: Layout): HTMLElement {
+    const size = layout.sprite;
+    // On the designed note its orbit and the night stand for the sleeve (D-126).
+    if (!this.rig || layout.mode === 'portrait' || !this.content.kids.find((k) => k.id === m.type)?.rare) return sprite.node;
     // Its box at scale 1, as the kid card measures it: a wild kind's own, else its body's.
     const own = kidWild?.types[m.type];
     const body = this.rig.bodies[m.look.body] ?? this.rig.bodies.round!;
@@ -203,12 +264,13 @@ export class NewKidPopup {
   private mount(m: Meeting): void {
     const def = this.content.kids.find((k) => k.id === m.type);
     const name = def?.name ?? m.type;
-    const sentence = LINES[m.source][m.line]!.replace('{name}', name);
-    const layout = layoutNow();
+    const [before, after] = LINES[m.source][m.line]!.split('{name}') as [string, string];
+    const kind: Kind = def?.rare ? 'rare' : def?.special ? 'special' : 'new';
+    const layout = layoutNow(kind);
     const reduced = this.reducedMotion();
     const sprite = new AnimatedPortrait(this.rig!, m.type, layout.sprite, m.look, reduced);
 
-    const scrim = el('div', 'arrival-scrim');
+    const scrim = el('div', `arrival-scrim${kind === 'rare' ? ' is-clear' : ''}`);
     let pressed = false;
     scrim.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
@@ -219,29 +281,33 @@ export class NewKidPopup {
       pressed = false;
     });
     const last = this.queue().length === 1;
-    const status = el('p', 'arrival-status', m.isNew ? 'New!' : 'From your plot');
+    // "New!" is a stamp: its letters are drawn, its word is for screen readers.
+    const status = m.isNew ? el('p', 'arrival-status is-new', el('span', 'arrival-status-word', 'New!')) : el('p', 'arrival-status', 'From your plot');
     status.id = 'arrival-status';
     const close = el('button', 'ui-button arrival-close', icon('icon_close', '', 'ui-icon-24'));
     close.type = 'button';
     close.setAttribute('aria-label', last ? 'Close arrival' : 'Continue to next arrival');
     close.addEventListener('click', () => this.acknowledge());
-    const title = el('h2', 'arrival-sentence', sentence);
+    const title = el('h2', 'arrival-sentence', before, el('span', 'arrival-name', name), el('span', 'arrival-line', after));
+    if (name.length > 17) title.classList.add('is-long');
     title.id = 'arrival-sentence';
     title.tabIndex = -1;
-    const category = el('p', 'arrival-category', ...(def ? tierBadge(def, 'ui-icon-24') : []), def ? tierName(def) : '');
+    const category = el('p', 'arrival-category', def ? tierLabel(def) : '');
     category.id = 'arrival-category';
-    const parts: HTMLElement[] = [title, category];
+    const parts: HTMLElement[] = [category, title];
     if (m.potatokens > 0) {
-      const award = el('p', 'arrival-award', icon('icon_potatokens', '', 'ui-icon-20'), `+${m.potatokens} ${m.potatokens === 1 ? 'Potatoken' : 'Potatokens'}`);
+      const award = el('p', 'arrival-award', icon('icon_potatokens', '', 'ui-icon-32'), `+${m.potatokens} ${m.potatokens === 1 ? 'Potatoken' : 'Potatokens'}`);
       award.id = 'arrival-award';
       parts.push(award);
     }
-    const go = el('button', 'ui-button ui-primary arrival-continue', 'Continue');
+    const go = el('button', 'ui-button ui-primary arrival-continue', el('span', 'action-label', 'Continue'));
     go.type = 'button';
     go.addEventListener('click', () => this.acknowledge());
-    const art = el('div', 'arrival-sprite', this.dressed(m, sprite, layout.sprite));
+    const art = el('div', 'arrival-sprite', this.dressed(m, sprite, layout));
+    const trim = trimmings(kind);
     const text = el('div', 'arrival-text', ...parts, go);
-    const dialog = el('section', `arrival ui-surface${layout.mode === 'compact' ? ' is-compact' : ''}${layout.mode === 'compact' && layout.sprite < 192 ? ' is-short' : ''}${layout.mode === 'fallback' ? ' is-fallback' : ''}`, el('header', 'arrival-header', status, close), art, text);
+    const dialog = el('section', `arrival${layout.mode === 'portrait' ? ' is-stage' : ''}${layout.mode === 'compact' ? ' is-compact' : ''}${layout.mode === 'compact' && layout.sprite < 192 ? ' is-short' : ''}${layout.mode === 'fallback' ? ' is-fallback' : ''}`, trim.behind, el('header', 'arrival-header', status, close), art, trim.before, text);
+    dialog.dataset.kind = kind;
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'arrival-sentence');
@@ -266,22 +332,30 @@ export class NewKidPopup {
     // The first of a run remembers what had focus; the rest keep that (§27.4).
     if (this.restoreTo === undefined) this.restoreTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     document.body.append(scrim, dialog);
+    // One of a run: the garden stayed dark since the last one. A Rare has the night instead.
+    const wasDim = !!this.dim && kind !== 'rare';
+    if (wasDim) this.dim!.remove();
+    else this.brighten();
+    this.dim = null;
     // The page-mode layout (§3.1) puts it in the page's flow, in place of the HUD and tray.
     document.documentElement.dataset.arrivalOpen = 'true';
     if (document.documentElement.dataset.hudFit === 'page') dialog.scrollIntoView({ block: 'start' });
     for (const b of this.background()) b.inert = true;
     this.pauseInput(true);
-    this.open = { meeting: m, scrim, dialog, sprite, art, idle: 0, reduced, layout };
+    // Its first wave comes with the end of the entrance.
+    this.open = { meeting: m, scrim, dialog, sprite, art, idle: GREETING_IDLE_S - FIRST_WAVE_S[kind], reduced, layout, kind };
+    this.scaleToFit();
     title.focus({ preventScroll: true });
-    // The greeting starts on mount (§27.4).
-    sprite.play('wave');
+    if (this.open.layout.mode === 'portrait') enter(kind, dialog, wasDim ? null : scrim);
   }
 
   private acknowledge(): void {
     if (!this.open) return;
     const queue = this.queue();
     const shown = this.open.meeting;
-    this.unmount();
+    const award = this.open.dialog.querySelector<HTMLImageElement>('.arrival-award > img');
+    if (award) flyTo(award, document.querySelector('.hud-potatokens img'));
+    this.unmount(queue.length > 1);
     if (queue[0] === shown) queue.shift();
     this.persist();
     if (queue.length > 0) return;
@@ -292,11 +366,18 @@ export class NewKidPopup {
     for (const fn of this.listeners) fn();
   }
 
-  private unmount(): void {
+  /** `more`: another waits, and the garden stays dark for it. */
+  private unmount(more: boolean): void {
     const o = this.open!;
     delete document.documentElement.dataset.arrivalOpen;
-    o.scrim.remove();
-    o.dialog.remove();
+    // It takes no input from here on.
+    o.scrim.classList.add('is-leaving');
+    if (more && o.kind !== 'rare') {
+      this.dim = o.scrim;
+      this.dimAt = this.last;
+    } else lift(o.scrim);
+    if (o.layout.mode === 'portrait' && !this.reducedMotion()) leave(o.dialog);
+    else o.dialog.remove();
     for (const b of this.background()) b.inert = false;
     this.pauseInput(false);
     this.open = null;

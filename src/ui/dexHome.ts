@@ -20,7 +20,7 @@ export function homeSection(type: KidId, content: Content, scene: MapScene, open
   const typeName = content.kids.find((k) => k.id === type)?.name ?? type;
   const heading = el('h3', 'sheet-section dex-home-heading');
   heading.tabIndex = -1;
-  const helper = el('p', 'sheet-helper');
+  const helper = el('p', 'sheet-helper', 'None on your map.');
   const rows = el('div', 'dex-home-rows');
   const root = el('section', 'dex-home', heading, helper, rows);
 
@@ -42,6 +42,7 @@ export function homeSection(type: KidId, content: Content, scene: MapScene, open
       'ui-button dex-home-row',
       portrait(kidRig!, type, 48, kid.look),
       el('span', 'dex-home-row-text', title, sub),
+      el('span', 'dex-home-row-go', 'Open its card'),
     );
     row.type = 'button';
     // The card shows the number this row shows (Codex review, FEED-NAME).
@@ -52,7 +53,7 @@ export function homeSection(type: KidId, content: Content, scene: MapScene, open
       if (name === shown) return;
       shown = name;
       title.textContent = name ?? `Kid ${ordinal}`;
-      sub.textContent = name ? `${typeName} · Kid ${ordinal}` : 'Open its card';
+      sub.textContent = name ? `Kid ${ordinal}` : '';
       row.setAttribute('aria-label', `${name ? `${name}, ` : ''}${typeName}, kid ${ordinal} on your map`);
     };
     set(kid.name);
@@ -69,7 +70,7 @@ export function homeSection(type: KidId, content: Content, scene: MapScene, open
     if (key !== shown) {
       shown = key;
       heading.textContent = `On your map · ${ids.length}`;
-      helper.textContent = ids.length ? 'Open a kid’s card to feed, name or plant it.' : 'None on your map.';
+      helper.hidden = ids.length > 0;
       for (const [id, r] of rowFor) {
         if (ids.includes(id)) continue;
         // Focus on a row that leaves goes to the section heading, never the page (Codex

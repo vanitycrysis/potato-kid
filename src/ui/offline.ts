@@ -11,7 +11,7 @@ import type { Sheets } from './sheet';
  * `newKinds`: kinds first found while away, each already shown in its own popup (§27.5).
  */
 export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0): void {
-  const s = sheets.open({ key: 'offline', icon: 'icon_timer', title: 'Welcome back', requestedHeight: 480, onClose }, null);
+  const s = sheets.open({ key: 'offline', title: 'Welcome back', look: 'panel', requestedHeight: 720, onClose }, null);
   s.setSubtitle('Your garden kept growing.');
 
   const stat = (iconName: string, label: string, value: string, exact?: string) => {
@@ -38,7 +38,7 @@ export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonl
       stat('icon_materials', 'Materials earned', `+${materials}`, materials === exact ? undefined : `(${exact} Materials)`),
       stat('icon_kids', 'Kids arrived', formatExact(report.arrived)),
       // The new kinds among them were met one by one before this summary (D-087, §27.5).
-      ...(newKinds > 0 ? [stat('icon_discovery', 'New kinds', `${formatExact(newKinds)} · Shown above`)] : []),
+      ...(newKinds > 0 ? [stat('icon_discovery', 'New kinds', formatExact(newKinds), 'Shown before this')] : []),
       stat('icon_potatokens', 'Milestone Potatokens', `+${formatExact(report.potatokens)}`),
     ),
     // Planting (§27.6): plots ready for a tap (D-088), only when there are some.

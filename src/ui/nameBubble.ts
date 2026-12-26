@@ -1,4 +1,4 @@
-import { el } from './dom';
+import { el, icon } from './dom';
 
 // How every icon names itself (D-077, docs/archive/GUI_MVP.md §23.2, Codex's design). A HUD stat opens
 // a name bubble on one tap: its name, full value and what it's for. An icon-only control shows
@@ -9,6 +9,8 @@ type Box = { left: number; top: number; right: number; bottom: number };
 
 export interface BubbleContent {
   title: string;
+  /** The stat's own mark, beside its amount. */
+  glyph: string;
   value: string;
   lines: string[];
 }
@@ -21,9 +23,10 @@ const SLOP = 8;
 export class NameBubble {
   readonly root = el('div', 'name-bubble ui-surface ui-toast');
   private readonly title = el('p', 'name-bubble-title');
+  private mark = icon('icon_materials', '', 'ui-icon');
   private readonly value = el('p', 'name-bubble-value');
   private readonly lines = el('div', 'name-bubble-lines');
-  private readonly close = el('button', 'ui-button name-bubble-close', '×');
+  private readonly close = el('button', 'ui-button name-bubble-close', icon('icon_close', '', 'ui-icon-28'));
   private trigger: HTMLElement | null = null;
   private key: string | null = null;
 
@@ -48,7 +51,7 @@ export class NameBubble {
       tip.style.left = `${Math.max(8, Math.min(window.innerWidth - 8 - w, r.right - w))}px`;
       tip.style.top = `${r.bottom + 4}px`;
     });
-    this.root.append(this.title, this.value, this.lines, this.close);
+    this.root.append(this.title, this.mark, this.value, this.lines, this.close);
     document.body.append(this.root);
     // A tap anywhere else closes it; on the world it does only that, never a pickup or pan.
     document.addEventListener(
@@ -96,6 +99,11 @@ export class NameBubble {
   update(key: string, content: BubbleContent): void {
     if (this.key !== key) return;
     this.title.textContent = content.title;
+    if (this.mark.dataset.icon !== content.glyph) {
+      const mark = icon(content.glyph, '', 'ui-icon');
+      this.mark.replaceWith(mark);
+      this.mark = mark;
+    }
     this.value.textContent = content.value;
     this.lines.replaceChildren(...content.lines.map((l) => el('p', 'name-bubble-line', l)));
     this.place();

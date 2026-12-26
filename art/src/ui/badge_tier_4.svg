@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>badge tier 4</title>
-  <desc>Original Potato Kid v2 authored vector sample. Status: final. Revision: v2-slice-1.</desc>
-  <path d="M32 8 Q35 27 55 32 Q36 35 32 56 Q29 36 8 32 Q28 29 32 8 Z" fill="#d8b576" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -14 32 30" width="32" height="30" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(0.9 0.9)"><path d="M-15 -13L15 -13V6L0 16L-15 6Z" fill="#ed8059" stroke="#332f26" stroke-width="1.8"/><path transform="translate(-3.75 5.5) scale(0.02000 -0.02000)" d="M252 221Q216 215 150 215Q84 215 60 237Q36 259 36 332.5Q36 406 47 494Q58 582 71.5 623.5Q85 665 125 665Q152 665 156 642Q156 636 156 623Q156 610 150 586Q126 410 126 335Q126 317 127 305Q145 301 175.5 301Q206 301 253 307Q255 328 255 363.5Q255 399 256 423Q257 447 263 457Q269 467 297.5 467Q326 467 333.5 457Q341 447 341 429.5Q341 412 338 356.5Q335 301 335 44Q335 -1 291 -1Q289 -1 287 -1Q250 -1 250 60V115Z" fill="#332f26" stroke="#332f26" stroke-width="28"/></g></svg>

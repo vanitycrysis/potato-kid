@@ -4,6 +4,7 @@ import { butterfly, ease, lanternSwing } from './breeze';
 import { Ground } from './ground';
 import { Bending, coverOf, FADED, reshape, Scenery, type Cover, type Hidden } from './scenery';
 import { Sheet } from './sheet';
+import type { Lamp } from './night';
 
 /** The cottage's drawing by Garden level, and how the level stretches it: [part, across, up]. */
 const COTTAGES = [
@@ -13,6 +14,13 @@ const COTTAGES = [
 ] as const;
 /** The roof's sprout on the level 5 cottage, and the door's hinge and arch. */
 const ROOF = { x: -5, y: -279, scale: 0.82 };
+/** Its lit windows: middles and radii, on the drawing. The roof's is there from level 5. */
+const PANES = [
+  { x: -102, y: -82, r: 22, from: 0 },
+  { x: 104, y: -82, r: 22, from: 0 },
+  { x: 0, y: -83, r: 19, from: 0 },
+  { x: 0, y: -171, r: 22, from: 5 },
+];
 const DOOR = { hinge: -49, half: 50, top: -128, step: -10 };
 /** Seconds the door takes to open or shut. */
 export const DOOR_SECONDS = 0.7;
@@ -65,6 +73,17 @@ export class Cottage {
   /** The house's drawn top, in world units. */
   get top(): number {
     return this.at.y + (this.part ? this.sheet.bounds(this.part).top : -329) * this.at.scale;
+  }
+
+  /** Its windows, and a glow over the whole of it, for the night (night.ts). */
+  lamps(): Lamp[] {
+    const [k, a, u] = [this.at.scale, this.across, this.up];
+    const { x, y } = this.at;
+    const tall = this.part !== 'cottage_1';
+    return [
+      { x, y: y - 45 * k * u, pane: null, glow: { across: 240 * k * a, up: 122 * k * u } },
+      ...PANES.filter((p) => tall || p.from === 0).map((p) => ({ x: x + p.x * k * a, y: y + p.y * k * u, pane: { across: p.r * k * a, up: p.r * k * u }, glow: { across: 92 * k * a, up: 88 * k * u }, ground: y })),
+    ];
   }
 
   /** What of it can hide a kid behind it: the house as it is drawn now, so it grows with it. */
@@ -162,7 +181,7 @@ export class MapView {
   /** Every kid's face this frame. */
   private readonly faces: Hidden[] = [];
   private readonly fliers: { node: Container; wings: Sprite[]; x: number; y: number; t: number }[];
-  private readonly lamp: { node: Sprite; x: number } | null = null;
+  private readonly lamp: { node: Sprite; x: number; glass: { x: number; y: number }; scale: number } | null = null;
 
   constructor(map: MapData, textures: ReadonlyMap<string, Texture>, kidLayer: Container) {
     const tex = (name: string) => {
@@ -186,7 +205,7 @@ export class MapView {
       node.addChild(this.sheet.sprite('lantern'), lamp);
       kidLayer.addChild(node);
       this.scenery.addCover(coverOf(this.sheet, [node], lantern.x, lantern.y, [{ name: 'lantern', at: [a, 0, 0, d, 0, 0] }, { name: 'lantern_lamp', at: [a, 0, 0, d, 50 * a, -223 * d] }]));
-      this.lamp = { node: lamp, x: lantern.x };
+      this.lamp = { node: lamp, x: lantern.x, glass: { x: lantern.x + 50 * a, y: lantern.y - 158 * d }, scale: d };
     }
     this.fliers = BUTTERFLIES.map(({ x, y, t }) => {
       const node = new Container({ eventMode: 'none' });
@@ -195,6 +214,17 @@ export class MapView {
       kidLayer.addChild(node);
       return { node, wings, x, y, t };
     });
+  }
+
+  /** What is lit at night: the cottage's windows, the lantern, and its pool on the ground. */
+  lamps(): Lamp[] {
+    const lamps = this.cottage.lamps();
+    if (this.lamp) {
+      const { glass, scale, x } = this.lamp;
+      lamps.push({ ...glass, pane: null, glow: { across: 172 * scale, up: 188 * scale } }, { ...glass, pane: null, glow: { across: 70 * scale, up: 80 * scale } });
+      lamps.push({ x: x + 20 * scale, y: glass.y + 170 * scale, pane: null, glow: { across: 152 * scale, up: 72 * scale } });
+    }
+    return lamps;
   }
 
   /** One frame. `t`: seconds of wind and water, or null to hold everything still (reduced motion). */

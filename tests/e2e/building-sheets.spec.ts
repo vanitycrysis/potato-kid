@@ -7,7 +7,8 @@ test.describe('building sheets (GUI_MVP §§2, 4, 5)', () => {
   test('the Garden upgrades in place, and an unaffordable upgrade sends nothing', async ({ page }) => {
     const errors = await boot(page, '?seed=3&debug=1&calm=1');
     await garden(page).click();
-    const action = page.locator('.sheet-action');
+    await page.getByRole('dialog').getByRole('tab', { name: 'Spawn rate' }).click();
+    const action = page.locator('.garden-upgrade');
     await expect(action).toHaveAttribute('aria-disabled', 'true');
     await action.click({ force: true }); // a deliberate tap on the disabled control
     await page.waitForTimeout(300);
@@ -71,9 +72,9 @@ test.describe('building sheets (GUI_MVP §§2, 4, 5)', () => {
     await page.waitForTimeout(200);
     await garden(page).click();
     await expect(page.locator('.sheet')).toBeVisible();
-    // A press on the scrim over a kid closes the sheet and does not pick the kid up.
+    // A press on the scrim, above the sheet, closes it and does not pick a kid up.
     const p = await page.evaluate((k) => window.__PK__!.screenPointOf(k)!, id);
-    await page.mouse.click(p.x, p.y - 400);
+    await page.mouse.click(p.x, 8);
     await expect(page.locator('.sheet')).toHaveCount(0);
     await expect(garden(page)).toBeFocused();
     await garden(page).click();
@@ -152,7 +153,8 @@ test.describe('building sheets (GUI_MVP §§2, 4, 5)', () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.hudFit)).toBe('page');
     await page.locator('[data-nav=garden]').scrollIntoViewIfNeeded();
     await page.locator('[data-nav=garden]').click();
-    const action = page.locator('.sheet-action');
+    await page.getByRole('dialog').getByRole('tab', { name: 'Spawn rate' }).click();
+    const action = page.locator('.garden-upgrade');
     await action.scrollIntoViewIfNeeded();
     await expect(action).toBeInViewport();
     expect(await page.locator('.sheet-body').evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThan(100);
@@ -164,8 +166,9 @@ test.describe('building sheets (GUI_MVP §§2, 4, 5)', () => {
     const cost = price('garden', 1);
     await page.evaluate((m) => window.__PK__!.debugGive!({ materials: m }), cost);
     await garden(page).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Spawn rate' }).click();
     await page.evaluate((m) => {
-      (document.querySelector('.sheet-action') as HTMLButtonElement).click();
+      (document.querySelector('.garden-upgrade') as HTMLButtonElement).click();
       window.__PK__!.debugGive!({ materials: -m });
     }, cost);
     await expect(page.locator('.garden-rate .sheet-status')).toContainText('Not enough Materials.');

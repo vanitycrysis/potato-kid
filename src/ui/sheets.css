@@ -287,11 +287,6 @@
   width: 24px;
   height: 24px;
 }
-.ui-button.seed-card.is-selected,
-.ui-button.seed-none.is-selected,
-.tray-cell.is-selected {
-  border-image-source: var(--ui-button-selected);
-}
 .seed-group {
   display: flex;
   flex-direction: column;
@@ -398,9 +393,6 @@
   align-items: center;
   justify-content: center;
 }
-.ui-button.comp-buy.is-full {
-  border-image-source: var(--ui-spawn-full);
-}
 .comp-arrived {
   grid-column: 1 / -1;
   display: flex;
@@ -463,9 +455,6 @@
   width: 52px;
   min-height: 44px;
   font-size: 16px;
-}
-.ui-button.settings-choice.is-selected {
-  border-image-source: var(--ui-button-selected);
 }
 .settings-section {
   min-height: 104px;
@@ -579,9 +568,6 @@
   font-size: 16px;
   line-height: 20px;
 }
-.ui-button.dex-tab.is-selected {
-  border-image-source: var(--ui-button-selected);
-}
 .dex-tab-bar {
   display: flex;
   flex-direction: column;
@@ -615,9 +601,6 @@
   min-height: 44px;
   white-space: normal;
 }
-.ui-button.dex-segment[aria-pressed='true'] {
-  border-image-source: var(--ui-button-selected);
-}
 
 /* Kids grid: 148 px cards, 8 px gaps; a long name grows its whole row equally. */
 .dex-grid {
@@ -648,10 +631,6 @@
   justify-content: flex-start;
   font-family: var(--ui-font);
   color: var(--ui-ink);
-}
-.dex-unknown {
-  border: 8px solid transparent;
-  border-image: var(--ui-button) 8 fill / 8px stretch;
 }
 .dex-tile-name {
   min-height: 44px;
@@ -776,9 +755,6 @@
   gap: 16px;
   padding: 4px 8px;
   text-align: left;
-}
-.ui-button.dex-home-row.is-selected {
-  border-image-source: var(--ui-button-selected);
 }
 .dex-home-row-text {
   flex: 1;
@@ -1070,9 +1046,6 @@
 .ui-button.picker-filter {
   min-height: 44px;
   font-size: 16px;
-}
-.ui-button.picker-filter.is-selected {
-  border-image-source: var(--ui-button-selected);
 }
 .picker-row {
   min-height: 88px;

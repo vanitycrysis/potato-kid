@@ -20,7 +20,7 @@ test.describe('A kid near the top of the screen opens its card by touch (owner b
   }
 
   test('a tap above the card\'s top edge: the click that follows lands on the scrim and must not close the card', async ({ page }) => {
-    const feet = await kidWithFeetAt(page, 160);
+    const feet = await kidWithFeetAt(page, 106);
     await page.touchscreen.tap(feet.x, feet.y - 30);
     const card = page.getByRole('dialog');
     await expect(card.locator('.sheet-title')).toHaveText('Fire Kid');

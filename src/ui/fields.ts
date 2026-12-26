@@ -218,15 +218,19 @@ export class FieldSheets {
     const heading = el('h3', 'sheet-section garden-section-heading', 'Fields');
     heading.id = 'garden-fields';
     heading.tabIndex = -1;
-    const find = this.button('Find fields', 'plot-action-full fields-find', () => {
+    const find = this.button('Find fields', 'ui-link fields-find', () => {
       const [x, y] = this.scene.farmCentre ?? [0, 0];
       this.scene.zoomAround({ x, y }, this.scene.zoom);
       this.sheets.close();
     });
-    const helper = el('p', 'sheet-helper', 'Kids farm food for the pantry. They earn no Materials while farming.');
+    const helper = el('p', 'sheet-body-text', 'Kids farm food for the pantry. They earn no Materials while farming.');
+    const pantry = this.button('Open pantry', 'ui-second field-open-pantry', () => {
+      const back = this.fieldsBack();
+      this.openPantry(launcher(), { label: 'Back to fields', run: () => this.openGardenFields(launcher(), back ?? undefined) });
+    });
     const rows = Array.from({ length: this.fm.maxFields }, (_, i) => this.fieldRow(i, launcher));
     const unlockNote = this.noteBox();
-    const node = el('section', 'garden-fields', heading, helper, find, unlockNote.node, ...rows.map((r) => r.node));
+    const node = el('section', 'garden-fields', heading, helper, find, unlockNote.node, ...rows.map((r) => r.node), el('div', 'fields-pantry', icon('icon_pantry', '', 'ui-icon-80'), pantry));
     return {
       node,
       heading,
@@ -238,21 +242,38 @@ export class FieldSheets {
   }
 
   private fieldRow(i: number, launcher: () => HTMLElement | null): { node: HTMLElement; update(): void } {
-    const title = el('h4', 'dex-home-confirm-title', `Field ${i + 1}`);
-    const status = el('p', 'sheet-body-text');
-    const count = el('p', 'sheet-helper');
-    const view = this.button('View field', 'plot-action-full field-view', () => this.openField(i, launcher()));
+    const title = el('h4', 'field-row-title', `Field ${i + 1}`);
+    const status = el('p', 'field-row-status');
+    const count = el('p', 'field-row-count');
+    const picture = el('span', 'field-row-picture');
+    const farmer = el('span', 'field-row-kid');
+    const biteTime = el('span', '');
+    const bite = el('p', 'field-row-bite', 'Next bite ', biteTime);
+    const price = el('p', 'field-row-price');
+    const view = this.button('View field', 'ui-primary field-view', () => this.openField(i, launcher()));
     view.dataset.field = String(i);
-    const unlock = this.button('', 'ui-primary plot-action-full field-unlock', () => this.send({ type: 'unlockField', field: i }));
+    const unlock = this.button('', 'ui-primary field-unlock', () => this.send({ type: 'unlockField', field: i }));
     unlock.dataset.cue = 'success';
-    const shortfall = el('p', 'sheet-helper');
-    const node = el('div', 'ui-surface field-row', title, status, count, view, unlock, shortfall);
+    const shortfall = el('p', 'sheet-helper is-short');
+    const node = el('div', 'ui-surface field-row', picture, title, price, status, count, farmer, bite, view, unlock, shortfall);
+    let pictured = '';
     return {
       node,
       update: () => {
         const fields = this.game.state.fields;
         const f = fields[i];
         const bought = !!f;
+        node.dataset.state = bought ? 'open' : i === fields.length ? 'next' : 'locked';
+        // The food (or the lock), and one of the kids that farm it.
+        const worker = f?.workers[0];
+        const look = bought ? `${f.food}|${worker?.id}` : 'lock';
+        if (look !== pictured) {
+          pictured = look;
+          picture.replaceChildren(icon(!bought ? 'icon_lock' : f.food ? `icon_food_${f.food}` : 'icon_fields', '', bought ? 'ui-icon-80' : 'ui-icon-32'));
+          farmer.replaceChildren(...(worker ? [portrait(kidRig!, worker.type, 55, worker.look)] : []));
+        }
+        bite.hidden = !f?.food || !worker;
+        price.hidden = bought || i !== fields.length;
         view.hidden = !bought;
         count.hidden = !bought;
         unlock.hidden = bought || i !== fields.length;
@@ -263,20 +284,26 @@ export class FieldSheets {
           if (status.textContent !== s) status.textContent = s;
           const c = `${f.workers.length} / ${this.fm.kidsPerField} kids farming`;
           if (count.textContent !== c) count.textContent = c;
+          if (!bite.hidden) biteTime.textContent = formatDuration(Math.ceil((1 - f.progress) / this.game.fieldRate(i)));
+          title.textContent = `Field ${i + 1}`;
           return;
         }
         if (i !== fields.length) {
-          status.textContent = `Field ${i + 1} · Locked`;
-          shortfall.textContent = `Unlock Field ${i} first.`;
+          title.textContent = `Field ${i + 1} · Locked`;
+          status.textContent = '';
+          shortfall.textContent = '';
           return;
         }
-        const price = this.fm.unlockPrices[i]!;
+        const cost = this.fm.unlockPrices[i]!;
         const have = this.game.state.materials;
-        status.textContent = `Field ${i + 1} · Locked`;
-        const label = this.pending?.type === 'unlockField' ? 'Unlocking…' : `Unlock field · ${formatExact(price)} Materials`;
+        title.textContent = `Field ${i + 1} · Locked`;
+        status.textContent = '';
+        price.textContent = `${formatExact(cost)} Materials`;
+        const label = this.pending?.type === 'unlockField' ? 'Unlocking…' : 'Unlock field';
+        unlock.setAttribute('aria-label', `${label}, ${formatExact(cost)} Materials`);
         if (unlock.textContent !== label) unlock.textContent = label;
-        this.setEnabled(unlock, !this.pending && !this.readOnly() && have >= price);
-        shortfall.textContent = have < price ? `Need ${formatExact(Math.ceil(price - have))} more Materials.` : '';
+        this.setEnabled(unlock, !this.pending && !this.readOnly() && have >= cost);
+        shortfall.textContent = have < cost ? `Need ${formatExact(Math.ceil(cost - have))} more.` : '';
       },
     };
   }
@@ -291,7 +318,7 @@ export class FieldSheets {
   openField(i: number, launcher: HTMLElement | null, options: { gardenBack?: { label: string; run: () => void } | null; review?: boolean; scrollTop?: number; focus?: string } = {}): void {
     const gardenBack = options.gardenBack === undefined ? this.fieldsBack() : options.gardenBack;
     this.sheets.asPage({ label: 'Back to fields', run: () => this.openGardenFields(launcher, gardenBack ?? undefined) });
-    const sheet = this.sheets.open({ key: 'field', icon: 'icon_fields', title: `Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field', title: `Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     /** This page's way back to itself, from its own pages: where it was, focus on `focus` (§22.2). */
     const self = (focus?: string) => {
       const scrollTop = this.sheets.snapshot()?.scrollTop ?? 0;
@@ -328,7 +355,19 @@ export class FieldSheets {
       this.sheets.close();
     });
     const body = () => sheet.body;
-    sheet.body.append(note.node, foodLine, changeFood, kidsHeading, count, ...rules, rate, rail, assign, roster, takeAll, reviewBox, pantry, find);
+    sheet.body.append(
+      note.node,
+      el('div', 'ui-surface field-head', foodLine, changeFood),
+      rate,
+      rail,
+      el('div', 'field-kids-head', kidsHeading, count),
+      el('div', 'field-rules', ...rules),
+      roster,
+      assign,
+      takeAll,
+      reviewBox,
+      el('div', 'field-foot', pantry, find),
+    );
 
     let review = options.review ?? false;
     /** The roster the review shows: Take all back returns exactly these, or nobody (§22.5). */
@@ -409,7 +448,7 @@ export class FieldSheets {
         }
       }
       // Live: the count, the rate, the next bite, the room, and what can be pressed now.
-      const c = `${f.workers.length} / ${this.fm.kidsPerField} kids farming`;
+      const c = `${f.workers.length} / ${this.fm.kidsPerField}`;
       if (count.textContent !== c) count.textContent = c;
       const perHour = this.game.fieldRate(i) * 3600;
       const r = !f.food ? 'Choose a food to start.' : f.workers.length === 0 ? 'Paused · Assign a kid to keep farming.' : `${perHour % 1 === 0 ? perHour : perHour.toFixed(1)} ${perHour === 1 ? 'bite' : 'bites'} per hour · Next bite in ${formatDuration(Math.ceil((1 - f.progress) / this.game.fieldRate(i)))}`;
@@ -463,7 +502,7 @@ export class FieldSheets {
   /** `toField`: back to the field's page; `restore`: the food under review and scroll, as they were. */
   private openChooseFood(i: number, launcher: HTMLElement | null, toField: () => void, restore: { proposing?: string | null; scrollTop?: number } = {}): void {
     this.sheets.asPage({ label: 'Back to field', run: toField });
-    const sheet = this.sheets.open({ key: 'field-food', icon: 'icon_fields', title: `Food for Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field-food', title: `Food for Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     this.page = { key: 'field-food', field: i, restore: (scrollTop) => this.openChooseFood(i, launcher, toField, { proposing, scrollTop }) };
     sheet.setSubtitle('One food per field.');
     const note = this.noteBox();
@@ -575,7 +614,7 @@ export class FieldSheets {
   /** `toField`: back to the field's page; `restore`: the selections, search and scroll, as they were. */
   private openPicker(i: number, launcher: HTMLElement | null, toField: () => void, restore: { draft?: number[]; search?: string; scrollTop?: number } = {}): void {
     this.sheets.asPage({ label: 'Back to field', run: toField });
-    const sheet = this.sheets.open({ key: 'field-pick', icon: 'icon_fields', title: `Pick kids for Field ${i + 1}`, requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'field-pick', title: `Pick kids for Field ${i + 1}`, requestedHeight: 794, update: () => update() }, launcher);
     const draft: number[] = [...(restore.draft ?? [])];
     /** The food these kids are picked for: a change freezes the draft (§22.4). */
     const food = this.game.state.fields[i]?.food ?? null;
@@ -700,35 +739,35 @@ export class FieldSheets {
   /** The Pantry, with its way back; `scrollTop`: where it was, coming back from View fields. */
   openPantry(launcher: HTMLElement | null, back: { label: string; run: () => void }, scrollTop = 0): void {
     this.sheets.asPage(back);
-    const sheet = this.sheets.open({ key: 'pantry', icon: 'icon_pantry', title: 'Pantry', requestedHeight: 624, update: () => update() }, launcher);
+    const sheet = this.sheets.open({ key: 'pantry', title: 'Pantry', requestedHeight: 778, update: () => update() }, launcher);
     this.page = { key: 'pantry', field: -1, restore: (scroll) => this.openPantry(launcher, back, scroll) };
-    sheet.setSubtitle('Food grown in your fields.');
     // View fields keeps the way back here, and this page's own way back (§22.6).
-    const viewFields = this.button('View fields', 'plot-action-full pantry-view-fields', () => {
+    const viewFields = this.button('', 'ui-primary sheet-action pantry-view-fields', () => {
       const scroll = this.sheets.snapshot()?.scrollTop ?? 0;
       this.openGardenFields(launcher, { label: 'Back to Pantry', run: () => this.openPantry(launcher, back, scroll) });
     });
     const helper = el('p', 'sheet-helper', 'Feed a kid from its card. Each Feed uses 1 bite.');
     const empty = el('p', 'sheet-body-text pantry-empty', 'Your pantry is empty. Choose a food in a field and assign a kid to grow it.');
-    const total = el('h4', 'dex-home-confirm-title pantry-total');
+    viewFields.append(icon('icon_fields', '', 'ui-icon-32'), el('span', 'action-label', 'View fields'));
     const rows = this.content.balance.feeding.foods.map((food) => {
       const stock = el('span', 'feed-stock');
-      const node = el('div', 'feed-row ui-surface pantry-row', icon(`icon_food_${food.id}`, '', 'ui-icon-32'), el('div', 'feed-text', el('span', 'feed-name', food.name), stock));
+      const node = el('div', 'pantry-row', icon(`icon_food_${food.id}`, '', 'pantry-icon'), el('div', 'feed-text', el('span', 'feed-name', food.name), stock));
       node.dataset.food = food.id;
       return { food, stock, node };
     });
-    sheet.body.append(viewFields, helper, empty, total, ...rows.map((r) => r.node));
+    sheet.body.append(el('p', 'sheet-body-text pantry-lead', 'Food grown in your fields.'), helper, empty, el('div', 'pantry-foods', ...rows.map((r) => r.node)));
+    sheet.footer.append(viewFields);
     const update = () => {
       let sum = 0;
       for (const r of rows) {
         const n = this.game.state.pantry[r.food.id] ?? 0;
         sum += n;
-        const t = n === 0 ? '0 bites · None stored' : `${formatExact(n)} ${plural(n, 'bite', 'bites')}`;
+        r.node.classList.toggle('is-stocked', n > 0);
+        const t = n === 0 ? 'None stored' : `${formatExact(n)} ${plural(n, 'bite', 'bites')}`;
         if (r.stock.textContent !== t) r.stock.textContent = t;
       }
       empty.hidden = sum > 0;
-      const t = `Pantry: ${formatExact(sum)} ${plural(sum, 'bite', 'bites')} stored`;
-      if (total.textContent !== t) total.textContent = t;
+      sheet.setSubtitle(`${formatExact(sum)} ${plural(sum, 'bite', 'bites')} stored`);
     };
     update();
     sheet.scrollTo(scrollTop);

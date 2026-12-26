@@ -15,12 +15,12 @@ test.describe('the world band and its fallbacks (GUI_MVP §§19.1, 19.3)', () =>
       };
     });
 
-  // Codex's measured bands (§23.1): 684 of 844 (81.0 %), 232 of 360 (64.4 %).
-  for (const [w, h, band] of [[390, 844, 684], [640, 360, 232]] as const) {
-    test(`${w}x${h} with no sheet: a 44 px stat row and a 52 px tray leave the world ${band} px`, async ({ page }) => {
+  // As Field notes has them (D-126): 672 of 844 (79.6 %), 214 of 360 (59.4 %).
+  for (const [w, h, band] of [[390, 844, 672], [640, 360, 214]] as const) {
+    test(`${w}x${h} with no sheet: a 44 px stat row and a 64 px tray leave the world ${band} px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await boot(page, '?seed=3&debug=1&calm=1');
-      await expect.poll(() => measure(page)).toEqual({ fit: 'usual', hud: 44, nav: 52, band });
+      await expect.poll(() => measure(page)).toEqual({ fit: 'usual', hud: 44, nav: 64, band });
     });
   }
 
@@ -29,12 +29,12 @@ test.describe('the world band and its fallbacks (GUI_MVP §§19.1, 19.3)', () =>
       await page.setViewportSize({ width: 568, height: 320 });
       await boot(page, '?seed=3&debug=1&calm=1');
       await page.evaluate((k) => window.__PK__!.debugSaveStatus!({ unsaved: k === 'unsaved', recovery: k === 'recovery', readOnly: false }), kind);
-      await expect.poll(() => measure(page)).toMatchObject({ fit: 'usual', hud: 44, nav: 52 });
+      await expect.poll(() => measure(page)).toMatchObject({ fit: 'usual', hud: 44, nav: 64 });
       // The band follows the banner's actual height B (§23.1): 64 or 72 at least, more if
-      // its copy wraps. The tray's top is H − 8 − 52 = 260.
+      // its copy wraps. The tray's top is H − 8 − 6 − 64 = 242.
       const b = await page.locator('.banners').evaluate((e) => e.getBoundingClientRect().bottom);
       expect(b).toBeGreaterThanOrEqual(8 + (kind === 'unsaved' ? 64 : 72));
-      expect((await measure(page)).band).toBe(260 - 8 - (b + 8 + 44 + 8));
+      expect((await measure(page)).band).toBe(242 - 8 - (b + 8 + 44 + 8));
       expect((await measure(page)).band).toBeGreaterThanOrEqual(44);
     });
   }
@@ -109,7 +109,7 @@ test.describe('the world band and its fallbacks (GUI_MVP §§19.1, 19.3)', () =>
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.addStyleTag({ content: '.hud-stat { min-width: 120px !important; }' });
     await page.evaluate(() => window.__PK__!.debugSaveStatus!({ unsaved: true, recovery: false, readOnly: false }));
-    await expect.poll(() => measure(page)).toMatchObject({ fit: 'window', hud: 60, nav: 60 });
+    await expect.poll(() => measure(page)).toMatchObject({ fit: 'window', hud: 60, nav: 68 });
     expect((await measure(page)).band).toBeGreaterThanOrEqual(44);
     await page.locator('.hud').evaluate((e) => (e.scrollTop = 40));
     const before = await page.locator('.hud').evaluate((e) => e.scrollTop);

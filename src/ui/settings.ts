@@ -7,31 +7,36 @@ import type { Sheets } from './sheet';
 // stored at once; every way of closing keeps them. There is no audio yet, so nothing plays.
 
 export function openSettings(sheets: Sheets, store: SettingsStore, launcher: HTMLElement | null, scrollTop = 0, replay?: (launcher: HTMLElement) => void): void {
-  const s = sheets.open({ key: 'settings', icon: 'icon_settings', title: 'Settings', requestedHeight: 480 }, launcher);
+  const s = sheets.open({ key: 'settings', title: 'Settings', requestedHeight: 715 }, launcher);
   s.setSubtitle('Make the garden your own.');
 
-  // Audio On/Off: a two-choice radio group (one tab stop; arrows move and select).
-  const audioIcon = el('span', 'settings-audio-icon');
-  const choice = (on: boolean) => {
-    const b = el('button', 'ui-button settings-choice', on ? 'On' : 'Off');
+  /** A switch: a knob that slides over its On or Off. */
+  const flip = (id: string, label: string, onFlip: () => void) => {
+    const word = el('span', 'settings-switch-word');
+    const b = el('button', 'settings-switch', word, el('span', 'settings-knob'));
     b.type = 'button';
-    b.setAttribute('role', 'radio');
-    b.addEventListener('click', () => setAudio(on));
-    b.addEventListener('keydown', (e) => {
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
-      e.preventDefault();
-      const next = e.key === 'Home' ? true : e.key === 'End' ? false : !on;
-      (next ? onButton : offButton).focus();
-      setAudio(next);
-    });
-    return b;
+    b.id = id;
+    b.setAttribute('role', 'switch');
+    const name = el('label', 'settings-label', label);
+    name.htmlFor = id;
+    name.id = `${id}-label`;
+    b.setAttribute('aria-labelledby', name.id);
+    b.addEventListener('click', onFlip);
+    return {
+      name,
+      b,
+      show: (on: boolean) => {
+        b.setAttribute('aria-checked', String(on));
+        word.textContent = on ? 'On' : 'Off';
+      },
+    };
   };
-  const onButton = choice(true);
-  const offButton = choice(false);
-  const toggle = el('div', 'settings-toggle', onButton, offButton);
-  toggle.setAttribute('role', 'radiogroup');
-  toggle.setAttribute('aria-label', 'Audio');
-  const audioRow = el('div', 'settings-row', audioIcon, el('span', 'settings-label', 'Audio'), toggle);
+  const audioIcon = el('span', 'settings-audio-icon');
+  const audio = flip('settings-audio', 'Audio', () => {
+    store.set({ audio: !store.value.audio });
+    render();
+  });
+  const audioRow = el('div', 'settings-row settings-audio', audioIcon, audio.name, audio.b);
 
   const slider = (key: 'music' | 'sfx', label: string) => {
     const value = el('span', 'settings-value');
@@ -62,16 +67,8 @@ export function openSettings(sheets: Sheets, store: SettingsStore, launcher: HTM
 
   const render = () => {
     const on = store.value.audio;
-    audioIcon.replaceChildren(icon(on ? 'icon_audio_on' : 'icon_audio_off', '', 'ui-icon-28'));
-    for (const [b, mine] of [
-      [onButton, true],
-      [offButton, false],
-    ] as const) {
-      const selected = on === mine;
-      b.setAttribute('aria-checked', String(selected));
-      b.classList.toggle('is-selected', selected);
-      b.tabIndex = selected ? 0 : -1;
-    }
+    audioIcon.replaceChildren(icon(on ? 'icon_audio_on' : 'icon_audio_off', '', 'settings-speaker'));
+    audio.show(on);
     // Off disables the sliders; their values stay where they were (GUI_MVP §11).
     for (const x of [music, sfx]) {
       x.input.disabled = !on;
@@ -79,33 +76,13 @@ export function openSettings(sheets: Sheets, store: SettingsStore, launcher: HTM
       x.show();
     }
   };
-  const setAudio = (on: boolean) => {
-    if (store.value.audio === on) return;
-    store.set({ audio: on });
-    render();
-  };
-
-  // Nicknames on the map (D-091, §27.7): one switch, named by its label.
-  const names = el('button', 'ui-button settings-choice settings-switch');
-  names.type = 'button';
-  names.setAttribute('role', 'switch');
-  names.id = 'settings-nicknames';
-  const namesLabel = el('label', 'settings-label', 'Show nicknames on the map');
-  namesLabel.htmlFor = names.id;
-  names.setAttribute('aria-labelledby', 'settings-nicknames-label');
-  namesLabel.id = 'settings-nicknames-label';
-  names.addEventListener('click', () => {
+  // Nicknames on the map (D-091, §27.7).
+  const names = flip('settings-nicknames', 'Show nicknames on the map', () => {
     store.set({ showNicknames: !store.value.showNicknames });
-    renderNames();
+    names.show(store.value.showNicknames);
   });
-  const renderNames = () => {
-    const on = store.value.showNicknames;
-    names.setAttribute('aria-checked', String(on));
-    names.classList.toggle('is-selected', on);
-    names.textContent = on ? 'On' : 'Off';
-  };
-  const namesRow = el('div', 'settings-row settings-nicknames', namesLabel, names);
-  renderNames();
+  names.show(store.value.showNicknames);
+  const namesRow = el('div', 'settings-row settings-nicknames', names.name, names.b);
 
   s.body.append(audioRow, music.section, sfx.section, namesRow);
   // Under the preferences, the tutorial again (D-078, §23.3).

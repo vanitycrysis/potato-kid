@@ -124,8 +124,10 @@ declare global {
       debugLessons?: (patch: Record<string, unknown>) => void;
       /** Only with `?debug=1`: marks a kind as found already, so its next fusion is a new recipe's card, not a popup. */
       debugKnow?: (type: string) => void;
+      /** Only with `?debug=1`: shows a milestone reached with the kids found so far. */
+      debugMilestone?: (potatokens: number) => void;
       /** Only with `?debug=1`: queues a new-kid popup with this look. */
-      debugMeet?: (type: string, look: { body: string; face: string; scale?: number }) => void;
+      debugMeet?: (type: string, look: { body: string; face: string; scale?: number }, more?: { source?: 'garden' | 'plot' | 'fusion'; isNew?: boolean; potatokens?: number }) => void;
       /** Only with `?debug=1`: lays the popup up out again as `mode`, as a rotation would. */
       debugArrivalLayout?: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => void;
       /** Only with `?debug=1`: shows a save banner state until replaced (screenshots and tests). */
@@ -221,8 +223,9 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugKnown: () => hud.knownKids,
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),
-          debugMeet: (type: string, look: { body: string; face: string; scale?: number }) => hud.debugMeet({ source: 'garden', type, look, isNew: true, potatokens: 0 }),
+          debugMeet: (type: string, look: { body: string; face: string; scale?: number }, more: { source?: 'garden' | 'plot' | 'fusion'; isNew?: boolean; potatokens?: number } = {}) => hud.debugMeet({ source: 'garden', type, look, isNew: true, potatokens: 0, ...more }),
           debugLessons: (patch: Record<string, unknown>) => void Object.assign(scene.game.state.lessons!, patch),
+          debugMilestone: (potatokens: number) => hud.debugMilestone(potatokens),
           debugKnow: (type: string) => {
             if (!scene.game.state.discoveredKids.includes(type)) scene.game.state.discoveredKids.push(type);
             hud.debugKnow(type);

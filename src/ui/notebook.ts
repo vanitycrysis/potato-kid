@@ -3,27 +3,28 @@ import { ZOOM_MAX, ZOOM_MIN } from '../render/mapCamera';
 import type { SettingsStore } from '../save/settings';
 import type { BuildingSheets, SheetRestore } from './buildings';
 import { el, icon } from './dom';
+import { formatExact } from './format';
 import { openSettings } from './settings';
 import type { Sheets } from './sheet';
 
 /** Notebook's tools, in order (GUI_MVP §23.3). */
 const ROWS = [
-  { key: 'pantry', label: 'Pantry' },
-  { key: 'capacity', label: 'Capacity' },
-  { key: 'bias', label: 'Spawn bias' },
-  { key: 'compendium', label: 'Compendium' },
-  { key: 'mapview', label: 'Map view' },
-  { key: 'iconguide', label: 'Icon guide' },
-  { key: 'settings', label: 'Settings' },
+  { key: 'pantry', label: 'Pantry', icon: 'icon_pantry', as: 'wide' },
+  { key: 'capacity', label: 'Capacity', icon: 'icon_capacity', as: 'card' },
+  { key: 'bias', label: 'Spawn bias', icon: 'icon_bias', as: 'card' },
+  { key: 'compendium', label: 'Compendium', icon: 'icon_compendium', as: 'card' },
+  { key: 'mapview', label: 'Map view', icon: 'icon_map', as: 'card' },
+  { key: 'iconguide', label: 'Icon guide', icon: 'icon_guide', as: 'line' },
+  { key: 'settings', label: 'Settings', icon: 'icon_settings', as: 'line' },
 ] as const;
 type Row = (typeof ROWS)[number]['key'];
 
 /** Every sheet the Notebook's navigation control stands for while it is open. */
 export const NOTEBOOK_KEYS: ReadonlySet<string> = new Set(['notebook', ...ROWS.map((r) => r.key)]);
 
-/** A labelled 48 px `Replay tutorial` action (§23.3). */
+/** `Replay tutorial`, as a line of the page (§23.3). */
 export function replayButton(replay: (launcher: HTMLElement) => void): HTMLButtonElement {
-  const b = el('button', 'ui-button sheet-action tutorial-replay', 'Replay tutorial');
+  const b = el('button', 'notebook-row is-line tutorial-replay', icon('icon_guide', '', 'notebook-icon'), el('span', 'notebook-label', 'Replay tutorial'), icon('icon_next', '', 'notebook-next'));
   b.type = 'button';
   b.addEventListener('click', () => replay(b));
   return b;
@@ -60,11 +61,21 @@ export class Notebook {
     // A read-only save can't change its buildings: their rows are unavailable, with the
     // reason announced (GUI_MVP §10); Map view and Settings stay.
     const locked = (key: Row) => this.readOnly() && (key === 'capacity' || key === 'bias' || key === 'compendium');
-    const sheet = this.sheets.open({ key: 'notebook', icon: 'icon_compendium', title: 'Notebook', requestedHeight: 480 }, launcher);
+    // What the pantry holds, as the fields fill it (Codex review, #166).
+    const stored = el('span', 'notebook-note');
+    const update = () => {
+      const bites = Object.values(this.scene.game.state.pantry).reduce((sum, n) => sum + n, 0);
+      const text = `${formatExact(bites)} ${bites === 1 ? 'bite' : 'bites'} stored`;
+      if (stored.textContent !== text) stored.textContent = text;
+    };
+    update();
+    const sheet = this.sheets.open({ key: 'notebook', title: 'Notebook', requestedHeight: 732, update }, launcher);
     sheet.setSubtitle('Tools for your garden.');
     const rows = ROWS.map((r) => {
-      const b = el('button', 'ui-button notebook-row', r.label);
+      const b = el('button', `notebook-row is-${r.as}`, icon(r.icon, '', 'notebook-icon'), el('span', 'notebook-label', r.label));
       b.type = 'button';
+      if (r.as === 'wide') b.append(stored);
+      if (r.as !== 'card') b.append(icon('icon_next', '', 'notebook-next'));
       b.dataset.row = r.key;
       if (locked(r.key)) {
         b.disabled = true;
@@ -74,7 +85,7 @@ export class Notebook {
       b.addEventListener('click', () => this.openRow(r.key, launcher, this.sheets.snapshot()?.scrollTop ?? 0));
       return b;
     });
-    sheet.body.append(...rows);
+    sheet.body.append(el('div', 'notebook-rows', ...rows));
     sheet.scrollTo(scrollTop);
     const back = from && rows.find((b) => b.dataset.row === from);
     if (back) {
@@ -115,7 +126,7 @@ export class Notebook {
    * for, in Codex's words. Nothing in it is a command.
    */
   openIconGuide(launcher: HTMLElement | null, scrollTop = 0): void {
-    const sheet = this.sheets.open({ key: 'iconguide', icon: 'icon_compendium', title: 'Icon guide', requestedHeight: 480 }, launcher);
+    const sheet = this.sheets.open({ key: 'iconguide', title: 'Icon guide', requestedHeight: 732 }, launcher);
     sheet.setSubtitle('What every icon means.');
     const entries: [string, string, string][] = [
       ['icon_materials', 'Materials', 'Kids on the map earn these. Spend them on buildings, plots, fields, names or Compendium returns.'],
@@ -141,7 +152,7 @@ export class Notebook {
    */
   openMapView(launcher: HTMLElement | null, scrollTop = 0): void {
     const at = this.scene.bandCentre();
-    const sheet = this.sheets.open({ key: 'mapview', icon: 'icon_garden', title: 'Map view', requestedHeight: 480, update: () => render() }, launcher);
+    const sheet = this.sheets.open({ key: 'mapview', title: 'Map view', requestedHeight: 420, update: () => render() }, launcher);
     sheet.setSubtitle('Pinch the map with two fingers.');
     const level = el('p', 'sheet-section mapview-level');
     level.setAttribute('aria-live', 'polite');
@@ -166,6 +177,7 @@ export class Notebook {
       this.sheets.close();
     });
     const done = button('Done', () => this.sheets.close());
+    for (const b of [find, done]) b.classList.add('is-wide');
     sheet.body.append(level, out, reset, zin, find, done, far, near);
     sheet.scrollTo(scrollTop);
     let shown = '';

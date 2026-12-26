@@ -12,8 +12,8 @@ test.describe('farming through the UI (D-069, GUI_MVP §22)', () => {
     // Garden → Fields → Unlock.
     await page.locator('[data-nav=garden]').click();
     const sheet = page.getByRole('dialog');
-    await sheet.getByRole('button', { name: 'Fields', exact: true }).click();
-    await sheet.getByRole('button', { name: /Unlock field · 300 Materials/ }).click();
+    await sheet.getByRole('tab', { name: 'Fields' }).click();
+    await sheet.getByRole('button', { name: /^Unlock field, 300 Materials/ }).click();
     await expect(sheet.locator('.garden-fields .plot-note')).toContainText('Field 1 unlocked. Choose a food to grow.');
     // View field → Choose food → Apple (no review: nothing farming yet).
     await sheet.locator('.field-view[data-field="0"]').click();
@@ -42,7 +42,7 @@ test.describe('farming through the UI (D-069, GUI_MVP §22)', () => {
     expect(apples).toBeGreaterThanOrEqual(5);
     // Notebook → Pantry shows them.
     await page.locator('[data-nav=notebook]').click();
-    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Pantry', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: /^Pantry/ }).click();
     const pantry = page.getByRole('dialog', { name: 'Pantry' });
     await expect(pantry.locator('.pantry-row[data-food="apple"]')).toContainText(`${apples} bites`);
     await page.keyboard.press('Escape');
@@ -72,7 +72,7 @@ test.describe('farming through the UI (D-069, GUI_MVP §22)', () => {
     });
     await expect.poll(() => page.evaluate(() => window.__PK__!.fields()[0]?.kids.length ?? 0)).toBe(2);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('button', { name: 'Change food' }).click();
     // Carrot: Chef Kid hates it, Potato Kid doesn't.

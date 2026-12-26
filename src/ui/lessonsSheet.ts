@@ -28,7 +28,7 @@ export class LessonsSheet {
     if (!t) return null;
     this.viewing = null;
     this.sheets.asPage(page);
-    const sheet = this.sheets.open({ key: 'lessons', icon: 'icon_compendium', title: t.replayTitle, requestedHeight: 600 }, launcher);
+    const sheet = this.sheets.open({ key: 'lessons', title: t.replayTitle, requestedHeight: 732 }, launcher);
     const seen = new Set(this.lessons()?.seen ?? []);
     const intro = el('button', 'ui-button lessons-row lessons-intro', el('span', 'lessons-title', t.replayIntro));
     intro.type = 'button';
@@ -53,7 +53,7 @@ export class LessonsSheet {
   private lesson(item: LessonItem, launcher: HTMLElement | null, page: { label: string; run: () => void } | null): OpenSheet {
     const t = lessonTokens()!;
     this.sheets.asPage(page);
-    const sheet = this.sheets.open({ key: 'lessons', icon: 'icon_compendium', title: t.replayTitle, requestedHeight: 600 }, launcher);
+    const sheet = this.sheets.open({ key: 'lessons', title: t.replayTitle, requestedHeight: 732 }, launcher);
     this.viewing = item;
     const title = el('h3', 'lessons-lesson-title', ...lessonIcons(item, 'ui-icon-28'), el('span', '', item.title));
     title.tabIndex = -1;

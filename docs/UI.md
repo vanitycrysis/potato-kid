@@ -1,6 +1,22 @@
 # The UI: a map
 
-Every screen and widget, the file that implements it, and where its detailed specification is. The UI is a DOM overlay over the Pixi map (D-022), designed by Codex in the notebook look and implemented by Claude.
+Every screen and widget, the file that implements it, and where its detailed specification is. The UI is a DOM overlay over the Pixi map (D-022), designed by Codex and implemented by Claude.
+
+## How it looks: Field notes (D-126)
+
+Every menu is a bound field book, or a loose note on the garden. The owner approved the pictures in MOCKUPS-1. The sections of GUI_MVP.md below still say what each screen does and says; where they describe its look, this wins.
+
+| Part | Where |
+|---|---|
+| Astra's drawing code for the approved screens | `art/field-notes/` (`framea.py` and `palettea.py` first) |
+| Its drawings as game files | `python -X utf8 art/field-notes/compile.py` writes `art/src/ui/*.svg`; `npm run art:export` takes them to `assets/ui/` |
+| Colours | `art/data/ui_v2.json`, on screen as `--ui-<name>` (`applyTokens` in `hud.ts`) |
+| Look | `book.css`, after `hud.css` and `sheets.css`, which hold the layout |
+| Motion | `motion.ts`: Astra's curves, played by the browser itself, so at 120 Hz too. The fence (`fence.ts`), a new kid (`newKidShow.ts`), night over the garden for a Rare (`src/render/night.ts`) |
+
+A book page is the ordinary sheet; `look: 'panel'` makes it a loose note as tall as its words (Welcome back, Dex milestone).
+
+Astra drew for a phone 412 px wide. `book.css` has narrower layouts at 400 px (360 and 390 px phones) and at 350 px (320 px); the new-kid notes shrink as a whole, with buttons that stay 44 px. `tests/e2e/narrow-phones.spec.ts` opens the main pages at 320, 360 and 390 px and fails on a word split over two lines or hanging over the edge: add a new page to its list.
 
 The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written in rounds, so later sections amend earlier ones. Code comments cite it as "GUI_MVP §n". Use this page to find the section that is current.
 
@@ -46,7 +62,8 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | The recipe window while a kid is held over a partner | `recipePreview.ts` | §25 |
 | Feedback cards (a new recipe, Potatokens, refusals) | `feedback.ts` | §9 |
 | Nicknames under kids on the map | `nameplates.ts` | §27.7 |
-| New-kid popup | `newKidPopup.ts`, `animatedPortrait.ts` | §27.4, §27.5 |
+| New-kid popup: a photo for an ordinary kid, a sunburst for a Special, nightfall for a Rare | `newKidPopup.ts`, `newKidShow.ts`, `animatedPortrait.ts` | §27.4, §27.5 |
+| Dex milestone: the kids it took, and what it paid | `milestone.ts` | §9, its look D-126 |
 | The first-run introduction, lessons and their replay | `tutorial.ts`, `lessons.ts`, `lessonNotes.ts`, `lessonsSheet.ts` | §27.1 to §27.3 |
 | Offline summary | `offline.ts` | §8 |
 | Settings (audio on or off, music and sound volumes, nicknames on the map, replaying the lessons) | `settings.ts` | §11 |

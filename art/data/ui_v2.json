@@ -4,17 +4,18 @@
   "status": "final",
   "runtimeMode": "native_dom_svg",
   "palette": {
-    "paper": "#fff1d5",
     "world": "#f4efe2",
-    "ink": "#1a1a1a",
-    "sage": "#e2e8d4",
-    "sceneryInk": "#686b55",
-    "discovery": "#e8a06b",
-    "disabled": "#686b55",
-    "water": "#96bbc0",
-    "fire": "#e8a06b",
-    "firefighter": "#bd655b",
-    "danger": "#bd655b"
+    "ink": "#332f26", "muted": "#615844", "disabled": "#615844", "sceneryInk": "#615844",
+    "paper": "#fffae9", "pageTop": "#fffcf0", "page": "#fff8e2", "pageFoot": "#f8edcf", "white": "#fffef6", "chipFoot": "#fff6dc",
+    "sage": "#e4edcb", "tintYellow": "#fff0cc", "tintPink": "#fae6d6", "tintBlue": "#e7f0e9",
+    "green": "#236451", "greenLight": "#307461", "greenDark": "#133f35", "stitch": "#a5cfc3", "buttonStitch": "#90bc9d",
+    "red": "#a53f2c", "danger": "#a53f2c", "yellow": "#ffd064", "coral": "#ed8059",
+    "line": "#d6c7a2", "cardEdge": "#bba780", "cardShade": "#dbcba8", "panelStitch": "#b5a07a", "pageEdge": "#776747", "stack1": "#edded0", "stack2": "#d9bd8a",
+    "second": "#ffe093", "small": "#ffedba", "secondBase": "#c6a869", "off": "#e2dcc8", "offBase": "#cbbf9e",
+    "rail": "#e2d9bc", "railEdge": "#bcaa80", "corner": "#e7ce97", "unknown": "#f2ead3",
+    "photo": "#e5edcb", "photoShade": "#bfd1ab", "sun": "#ffe39a", "orbit": "#ffe7a5", "firefly": "#ffefa6", "fireflySmall": "#ffd975",
+    "bookmark2": "#ffe398", "bookmark3": "#f9bb87", "bookmarkShelf": "#d8c694",
+    "scrim": "#172521"
   },
   "typography": {
     "family": "Patrick Hand",
@@ -40,33 +41,6 @@
     "minimumHitTarget": 44,
     "trayCellMinimumHeight": 56,
     "dexTabSize": 48
-  },
-  "surfaceInsets": {
-    "viewBox": [
-      0,
-      0,
-      24,
-      24
-    ],
-    "borderImageSlice": 8,
-    "cornerPx": 8,
-    "contract": "Preserve eight-pixel corners with nine-slice CSS border-image; never stretch entire surface or pictogram."
-  },
-  "states": {
-    "normal": "ui_button_normal",
-    "pressed": "ui_button_pressed",
-    "disabled": "ui_button_disabled",
-    "selected": "ui_button_selected",
-    "focus": "ui_focus",
-    "spawnFull": "ui_spawn_full",
-    "primary": "ui_button_primary"
-  },
-  "surfaces": {
-    "panel": "ui_panel",
-    "tray": "ui_tray",
-    "toast": "ui_toast",
-    "saveProblem": "ui_banner_problem",
-    "saveRecovery": "ui_banner_recovery"
   },
   "icons": {
     "materials": "icon_materials",
@@ -1973,7 +1947,6 @@
       "sliderHitHeightPx": 44,
       "sliderRailHeightPx": 6,
       "sliderThumbPx": 24,
-      "sliderThumbAsset": "ui_slider_thumb",
       "sliderRange": [
         0,
         100
@@ -2052,7 +2025,6 @@
         "pointerDiamondPx": 10,
         "pointerDiamondStrokePx": 1.5,
         "label": {
-          "surface": "ui_toast",
           "minimumSizePx": [
             232,
             80
@@ -2114,7 +2086,6 @@
         }
       },
       "feedback": {
-        "surface": "ui_toast",
         "minimumHeightPx": 96,
         "heading": "{full kid name} went home.",
         "firstBuilt": [
@@ -2796,7 +2767,6 @@
           "reducedMotionMs": 0
         },
         "window": {
-          "surface": "ui_toast",
           "minimumSizeCss": [
             232,
             112
@@ -2922,7 +2892,7 @@
         "pixiDeltaBytes": 0,
         "decodedDeliveryDeltaBytes": 0,
         "runtime": "DOM SVG only; no UI PNG derivatives",
-        "sourceDirectory": "art/src/ui/round3",
+        "sourceDirectory": "art/src/ui",
         "generatedDirectory": "assets/ui"
       },
       "offline": {
@@ -3182,7 +3152,6 @@
         "lessons"
       ],
       "arrival": {
-        "surface": "ui_panel",
         "scrimOpacity": 0.24,
         "portrait": {
           "widthCss": 360,
@@ -3458,10 +3427,6 @@
         "rasterBytes": 0
       }
     }
-  },
-  "stateBorderImageRepeat": {
-    "default": "stretch",
-    "disabled": "round"
   },
   "tierCategoryMarks": {
     "ordinary": "existing tierMarks by numeric tier",

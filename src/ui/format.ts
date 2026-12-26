@@ -78,3 +78,6 @@ export function formatRate(value: number): string {
   const tenths = Math.round(value * 10) / 10;
   return Number.isInteger(tenths) ? String(tenths) : tenths.toFixed(1);
 }
+
+/** A number of Potatokens in words: `1 Potatoken`, `3 Potatokens`. */
+export const tokens = (n: number): string => `${formatExact(n)} ${n === 1 ? 'Potatoken' : 'Potatokens'}`;

@@ -323,12 +323,13 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(box.x + box.width).toBeLessThanOrEqual(641 - 90 + 0.5);
   });
 
-  test("a Rare's popup portrait moves in its sleeve, also after a rotation (Codex review round 3, #117)", async ({ page }) => {
+  test("a Rare's popup has its night and orbit; on a turned phone its portrait moves in its sleeve (Codex review round 3, #117)", async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1&arrivals=1&rare=hero,lantern');
     await page.evaluate(() => window.__PK__!.debugReadySeed!(0, 'hero'));
     await page.evaluate(() => window.__PK__!.debugCommand!({ type: 'harvest', plot: 0 }));
     await expect(popup(page).locator('.arrival-sentence')).toContainText('Hero');
-    await expect(popup(page).locator('.arrival-sprite .portrait-sleeve')).toHaveCount(1);
+    await expect(popup(page)).toHaveAttribute('data-kind', 'rare');
+    await expect(popup(page).locator('.arrival-sprite .portrait-sleeve')).toHaveCount(0);
     await page.setViewportSize({ width: 640, height: 360 });
     await expect.poll(async () => (await page.evaluate(() => window.__PK__!.arrival()))!.layout).toBe('compact');
     await expect(popup(page).locator('.arrival-sprite .portrait-sleeve')).toHaveCount(1);
@@ -358,7 +359,7 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
           const until = performance.now() + 4000;
           const tick = () => {
             const a = window.__PK__!.arrival()!;
-            if (a.clipTime !== null && a.clipTime < 0.25 && a.layout === 'portrait') {
+            if (a.clipTime !== null && a.clipTime > 1 / 16 && a.clipTime < 0.25 && a.layout === 'portrait') {
               const before = a.clipTime;
               window.__PK__!.debugArrivalLayout!('compact', 192);
               requestAnimationFrame(() => {
@@ -380,11 +381,12 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(r!.body).toMatch(/wave/);
   });
 
-  test("a Rare's whole sleeve fits its slot in the portrait panel: no sideways scroll, nothing clipped (Codex review round 4, #117)", async ({ page }) => {
+  test("a Rare's whole sleeve fits its slot in the plain panel of a narrow screen: no sideways scroll, nothing clipped (Codex review round 4, #117)", async ({ page }) => {
+    await page.setViewportSize({ width: 200, height: 700 });
     await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
     await page.evaluate(() => window.__PK__!.debugMeet!('rainbow', { body: 'round', face: 'classic' }));
     await expect(popup(page).locator('.arrival-sprite .portrait-sleeve')).toHaveCount(1);
-    expect((await page.evaluate(() => window.__PK__!.arrival()))!.layout).toBe('portrait');
+    expect((await page.evaluate(() => window.__PK__!.arrival()))!.layout).toBe('fallback');
     expect(await popup(page).evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
     // The sleeve's reserved box lies inside the panel.
     const wrap = (await popup(page).locator('.arrival-sprite .portrait-wrap').evaluate((e) => {
@@ -436,13 +438,111 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(art.x + art.width).toBeLessThanOrEqual(panel.x + panel.width + 0.5);
   });
 
+  for (const [w, h] of [[320, 640], [320, 540], [390, 844]] as const) {
+    test(`${w}x${h}: the note is in the middle of the screen, its paper holds Continue, and both buttons are 44 px or more (Codex review, #166)`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+      for (const kind of ['plain', 'gift', 'star']) {
+        await page.evaluate((t) => window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' }), kind);
+        await expect(popup(page)).toHaveCount(1);
+        await page.waitForTimeout(900);
+        const box = async (l: string) => (await popup(page).locator(l).boundingBox())!;
+        const note = (await popup(page).boundingBox())!;
+        expect(Math.abs(note.x + note.width / 2 - w / 2)).toBeLessThan(1.5);
+        expect(note.y).toBeGreaterThanOrEqual(0);
+        expect(note.y + note.height).toBeLessThanOrEqual(h);
+        const [go, close] = [await box('.arrival-continue'), await box('.arrival-close')];
+        // Its words are never drawn smaller than can be read: on a short screen the plain column is up.
+        const stage = (await page.evaluate(() => window.__PK__!.arrival()))!.layout === 'portrait';
+        if (h > 540) expect(stage).toBe(true);
+        const fit = await popup(page).evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue('--fit') || '1'));
+        expect(fit).toBeGreaterThanOrEqual(stage ? 0.72 : 1);
+        if (stage) {
+          const paper = await box('.arrival-paper');
+          expect(go.x).toBeGreaterThan(paper.x);
+          expect(go.x + go.width).toBeLessThan(paper.x + paper.width);
+        }
+        expect(go.height).toBeGreaterThanOrEqual(43.5);
+        expect(Math.min(close.width, close.height)).toBeGreaterThanOrEqual(43.5);
+        expect(close.y).toBeGreaterThanOrEqual(0);
+        expect(close.x + close.width).toBeLessThanOrEqual(w);
+        await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+        await expect(popup(page)).toHaveCount(0);
+      }
+    });
+  }
+
+  test('a kid grows on the middle line of its note (look review, #166)', async ({ page }) => {
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    for (const kind of ['plain', 'gift', 'star']) {
+      // Its entrance, caught in the page as it starts and held at one moment after another, on the
+      // note where that comes to rest.
+      const off = await page.evaluate(async (t) => {
+        window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' });
+        const up = () => document.querySelector('.arrival:not(.is-leaving)');
+        for (const by = performance.now() + 8000; !up() && performance.now() < by; ) await new Promise((r) => requestAnimationFrame(() => r(null)));
+        const note = up()!;
+        for (const a of note.getAnimations()) a.finish();
+        const kid = note.querySelector('.arrival-sprite')!;
+        const middle = note.getBoundingClientRect().x + note.getBoundingClientRect().width / 2;
+        const out: number[] = [];
+        for (const a of kid.getAnimations()) {
+          a.pause();
+          for (let t = 210; t <= 1100; t += 60) {
+            a.currentTime = Math.min(t, Number(a.effect!.getComputedTiming().duration) - 1);
+            const r = kid.firstElementChild!.getBoundingClientRect();
+            out.push(Math.abs(r.x + r.width / 2 - middle));
+          }
+          a.finish();
+        }
+        return out;
+      }, kind);
+      expect(off.length).toBeGreaterThan(5);
+      expect(Math.max(...off)).toBeLessThan(1.5);
+      await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+      await expect(popup(page)).toHaveCount(0);
+    }
+  });
+
+  test('the garden stays dark from one of a run to the next, and lightens after the last (look review, #166)', async ({ page }) => {
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    await page.evaluate(() => {
+      for (const t of ['plain', 'gift']) window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' });
+    });
+    await expect(popup(page)).toHaveCount(1);
+    await page.waitForTimeout(700);
+    const darkest = await page.evaluate(async () => {
+      const seen: number[] = [];
+      document.querySelector<HTMLElement>('.arrival:not(.is-leaving) .arrival-continue')!.click();
+      for (const end = performance.now() + 700; performance.now() < end; ) {
+        seen.push(Math.max(0, ...[...document.querySelectorAll('.arrival-scrim')].map((n) => Number(getComputedStyle(n).opacity))));
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      }
+      return Math.min(...seen);
+    });
+    expect(darkest).toBeGreaterThan(0.99);
+    await expect(popup(page)).toContainText('Gift Kid');
+    await expect(page.locator('.arrival-scrim')).toHaveCount(1);
+    await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+    await expect(page.locator('.arrival-scrim')).toHaveCount(0);
+  });
+
+  test('reduced motion: the tray does not slide out of a night (Codex review, #166)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    await expect(page.locator('.tray')).toHaveCSS('transition-duration', '0s');
+  });
+
   test('back from hidden, the greeting goes on where it was (Codex review round 5, #117)', async ({ page }) => {
     await fuseNew(page);
     // All in the page: the greeting's time, then hidden with no frames for 400 ms (the main
     // thread held), back, and one frame on. It moves by that frame, not by the gap.
     const { before, after, frame } = await page.evaluate(async () => {
       const at = () => window.__PK__!.arrival()!.clipTime;
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      // It rests before each wave: a wave just begun, waited for in the page (round trips are slow in CI).
+      const by = performance.now() + 8000;
+      do await new Promise((r) => requestAnimationFrame(() => r(null)));
+      while ((at() === null || at()! > 0.2) && performance.now() < by);
       const before = at();
       Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
       document.dispatchEvent(new Event('visibilitychange'));
@@ -505,6 +605,6 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(seen).toBeLessThanOrEqual(fresh);
     const summary = page.getByRole('dialog', { name: 'Welcome back' });
     await expect(summary).toBeVisible();
-    await expect(summary.locator('.stat-row', { hasText: 'New kinds' })).toContainText(`${seen} · Shown above`);
+    await expect(summary.locator('.stat-row', { hasText: 'New kinds' })).toHaveText(`New kindsShown before this${seen}`);
   });
 });
