@@ -20,9 +20,9 @@ test.describe('audio runtime (ART_AUDIO_PLAN)', () => {
     await expect.poll(async () => (await audio(page)).musicPlaying, { timeout: 15_000 }).toBe(true);
     // Audio Off pauses it; On brings it back. Music at 0 % stays quiet.
     await openTool(page, 'Settings');
-    await page.getByRole('radio', { name: 'Off' }).click();
+    await page.getByRole('switch', { name: 'Audio' }).click();
     await expect.poll(async () => (await audio(page)).musicPlaying).toBe(false);
-    await page.getByRole('radio', { name: 'On' }).click();
+    await page.getByRole('switch', { name: 'Audio' }).click();
     await expect.poll(async () => (await audio(page)).musicPlaying).toBe(true);
     await page.getByLabel('Music').fill('0');
     await expect.poll(async () => (await audio(page)).musicPlaying).toBe(false);
@@ -82,10 +82,10 @@ test.describe('audio runtime (ART_AUDIO_PLAN)', () => {
     // Audio Off and On again picks the loop up where it stopped, not from the top.
     await page.waitForTimeout(600);
     await openTool(page, 'Settings');
-    await page.getByRole('radio', { name: 'Off' }).click();
+    await page.getByRole('switch', { name: 'Audio' }).click();
     await expect.poll(async () => (await audio(page)).music).toBeNull();
     await page.waitForTimeout(300);
-    await page.getByRole('radio', { name: 'On' }).click();
+    await page.getByRole('switch', { name: 'Audio' }).click();
     await expect.poll(async () => (await audio(page)).musicPlaying).toBe(true);
     const resumed = await at();
     expect(resumed).toBeGreaterThan(0.5);

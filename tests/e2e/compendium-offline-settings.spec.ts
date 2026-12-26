@@ -191,14 +191,18 @@ test.describe('Compendium, offline summary and Settings (GUI_MVP §§6, 8, 11)',
     await openTool(page, 'Settings');
     const music = page.getByLabel('Music');
     await expect(music).toHaveValue('70');
-    await page.getByRole('radio', { name: 'Off' }).click();
-    await expect(page.getByRole('radio', { name: 'Off' })).toHaveAttribute('aria-checked', 'true');
+    const audio = page.getByRole('switch', { name: 'Audio' });
+    await expect(audio).toHaveText('On');
+    await audio.click();
+    await expect(audio).toHaveAttribute('aria-checked', 'false');
+    await expect(audio).toHaveText('Off');
     await expect(music).toBeDisabled();
     await expect(page.getByLabel('Sound effects')).toBeDisabled();
     await expect(music).toHaveValue('70'); // the value stays where it was
-    // Arrow keys move between On and Off and select.
-    await page.keyboard.press('ArrowLeft');
-    await expect(page.getByRole('radio', { name: 'On' })).toBeFocused();
+    // The keyboard flips it too, and stays on it.
+    await page.keyboard.press('Space');
+    await expect(audio).toBeFocused();
+    await expect(audio).toHaveAttribute('aria-checked', 'true');
     await expect(music).toBeEnabled();
     await music.focus();
     await page.keyboard.press('ArrowLeft');
@@ -349,7 +353,8 @@ test.describe('Compendium, offline summary and Settings (GUI_MVP §§6, 8, 11)',
     // Sampled right after closing, during the fade: no longer taking space in the page.
     const display = await page.evaluate(() => {
       document.querySelector<HTMLButtonElement>('.sheet-close')!.click();
-      return getComputedStyle(document.querySelector('.sheet')!).display;
+      const s = document.querySelector('.sheet');
+      return s ? getComputedStyle(s).display : 'none';
     });
     expect(display).toBe('none');
   });

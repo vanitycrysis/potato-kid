@@ -28,7 +28,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
 
   async function openFromRoster(page: Page): Promise<void> {
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'View kid: Potato Kid' }).click();
   }
@@ -38,7 +38,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await setup(page);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     const field = page.getByRole('dialog', { name: 'Field 1' });
     // Codex's roster row: who, its number and what it farms; View kid and Take back.
@@ -46,7 +46,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await expect(field.locator('.field-worker')).toContainText('Farming Apple');
     await field.getByRole('button', { name: 'View kid: Potato Kid' }).click();
     const card = page.getByRole('dialog', { name: 'Potato Kid' });
-    await expect(card.locator('.sheet-subtitle')).toHaveText('Farming Apple · Field 1 · Kid 1');
+    await expect(card.locator('.kid-card-where')).toHaveText('Farming Apple · Field 1 · Kid 1');
     await expect(card.locator('.kid-card-income')).toHaveText('0 Materials while farming.');
     await expect(card.locator('.kid-card-farming-lines')).toHaveText('Farms Apple · 1 bite per hour.');
     await expect(card.getByRole('button', { name: 'Choose a plot' })).toBeHidden();
@@ -85,7 +85,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     });
     await expect.poll(() => page.evaluate(() => window.__PK__!.fields()[0]?.kids.length ?? -1)).toBe(1);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     const field = page.getByRole('dialog', { name: 'Field 1' });
     await expect(field.locator('.field-worker')).toContainText('Tier 1 · Kid 2');
@@ -93,7 +93,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await page.evaluate((i) => window.__PK__!.debugCommand!({ type: 'plant', kidIds: [i] }), earlier);
     await expect.poll(() => page.evaluate((i) => window.__PK__!.kids().some((k) => k.id === i), earlier)).toBe(false);
     await field.locator(`.field-view-kid[data-kid="${worker}"]`).click();
-    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.sheet-subtitle')).toHaveText('Farming Apple · Field 1 · Kid 2');
+    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.kid-card-where')).toHaveText('Farming Apple · Field 1 · Kid 2');
   });
 
   test('a tap on the soil just below a farming kid opens the field, not the kid (Codex review, #90)', async ({ page }) => {
@@ -107,6 +107,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   });
 
   test('back from a kid’s card, the field is where it was, on that kid’s View kid (Codex review, #90)', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 600 });
     await setup(page);
     const second = await page.evaluate(() => {
       const pk = window.__PK__!;
@@ -116,7 +117,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     });
     await expect.poll(() => page.evaluate(() => window.__PK__!.fields()[0]!.kids.length)).toBe(2);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     const field = page.getByRole('dialog', { name: 'Field 1' });
     const view = field.locator(`.field-view-kid[data-kid="${second}"]`);
@@ -135,7 +136,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     const feet = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
     await page.mouse.click(feet.x, feet.y - 25);
     const card = page.getByRole('dialog', { name: 'Potato Kid' });
-    await expect(card.locator('.sheet-subtitle')).toHaveText('Farming Toast · Field 1 · Kid 1');
+    await expect(card.locator('.kid-card-where')).toHaveText('Farming Toast · Field 1 · Kid 1');
     await expect(card.locator('.kid-card-farming-lines')).toHaveText('Favourite · Farms Toast faster · 2 bites per hour.');
   });
 
@@ -145,7 +146,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     const card = page.getByRole('dialog', { name: 'Potato Kid' });
     await expect(card.getByRole('button', { name: 'View field' })).toBeVisible();
     await page.evaluate((i) => window.__PK__!.debugCommand!({ type: 'unfarm', field: 0, kidId: i }), id);
-    await expect(card.locator('.sheet-subtitle')).toHaveText(/^On your map · Kid \d+$/);
+    await expect(card.locator('.kid-card-where')).toHaveText(/^On your map · Kid \d+$/);
     // Drawn on the map again, by the Garden.
     expect(await page.evaluate((i) => window.__PK__!.presentationOf(i), id)).toBeDefined();
     await expect(card.locator('.kid-card-income')).toContainText('Materials / h');
@@ -154,9 +155,10 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   });
 
   test('feeding: Open pantry and back, View fields when it is empty and back; Pantry → View fields and back (Codex review, #90)', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 600 });
     await setup(page);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'View kid: Potato Kid' }).click();
     await page.getByRole('dialog', { name: 'Potato Kid' }).getByRole('button', { name: 'Feed', exact: true }).click();
@@ -190,7 +192,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   test('Pantry → View fields → a field → Back to fields keeps Back to Pantry (Codex review, #90)', async ({ page }) => {
     await setup(page);
     await page.locator('[data-nav=notebook]').click();
-    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Pantry', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: /^Pantry/ }).click();
     await page.getByRole('dialog', { name: 'Pantry' }).getByRole('button', { name: 'View fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await expect(page.getByRole('dialog', { name: 'Field 1' })).toBeVisible();
@@ -203,7 +205,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await page.locator('[data-nav=garden]').click();
     await expect(page.getByRole('dialog', { name: 'Garden' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Back to Pantry' })).toHaveCount(0);
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('button', { name: 'Back to fields' }).click();
     await expect(page.getByRole('dialog', { name: 'Garden' })).toBeVisible();
@@ -213,7 +215,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   test('a farming kid’s card, Feed → Pantry → View fields and all the way back: the field keeps its own way back (Codex review, #90)', async ({ page }) => {
     await setup(page);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'View kid: Potato Kid' }).click();
     await page.getByRole('dialog', { name: 'Potato Kid' }).getByRole('button', { name: 'Feed', exact: true }).click();
@@ -233,7 +235,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   test('a field tapped on the map starts afresh: no way back to an earlier Pantry (Codex review, #90)', async ({ page }) => {
     await setup(page);
     await page.locator('[data-nav=notebook]').click();
-    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Pantry', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: /^Pantry/ }).click();
     await page.getByRole('dialog', { name: 'Pantry' }).getByRole('button', { name: 'View fields' }).click();
     await expect(page.getByRole('dialog', { name: 'Garden' })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -247,7 +249,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     // The same from a farming kid's card, tapped on the map, after another Pantry visit.
     await page.keyboard.press('Escape');
     await page.locator('[data-nav=notebook]').click();
-    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Pantry', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: /^Pantry/ }).click();
     await page.getByRole('dialog', { name: 'Pantry' }).getByRole('button', { name: 'View fields' }).click();
     await page.keyboard.press('Escape');
     const id = await page.evaluate(() => window.__PK__!.fields()[0]!.kids[0]!.id);
@@ -262,7 +264,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
   test('the Garden opened from the Pantry keeps Back to Pantry over the return summary (Codex review, #90)', async ({ page }) => {
     await setup(page);
     await page.locator('[data-nav=notebook]').click();
-    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Pantry', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: /^Pantry/ }).click();
     await page.getByRole('dialog', { name: 'Pantry' }).getByRole('button', { name: 'View fields' }).click();
     await expect(page.getByRole('dialog', { name: 'Garden' })).toBeVisible();
     await page.evaluate(() => window.__PK__!.debugAway!(120_000));
@@ -279,7 +281,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await setup(page);
     const ids = await page.evaluate(() => [window.__PK__!.debugAdd!('plain', 1676, 3148), window.__PK__!.debugAdd!('fire', 1876, 3148)]);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('button', { name: 'Assign kids' }).click();
     const pick = page.getByRole('dialog', { name: 'Pick kids for Field 1' });
@@ -295,7 +297,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     // The Pantry, opened from a kid's feeding page, comes back with its way back there.
     await page.keyboard.press('Escape');
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'View kid: Potato Kid' }).click();
     await page.getByRole('dialog', { name: 'Potato Kid' }).getByRole('button', { name: 'Feed', exact: true }).click();
@@ -317,7 +319,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
       return id;
     });
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('button', { name: 'Assign kids' }).click();
     await page.locator(`.picker-check[data-kid="${id}"]`).check();
@@ -335,7 +337,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await setup(page);
     const other = await page.evaluate(() => window.__PK__!.debugAdd!('plain', 1676, 3148));
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     // Take all back's review, then another kid joins: the review no longer confirms anything.
     const field = page.getByRole('dialog', { name: 'Field 1' });
@@ -360,7 +362,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await setup(page);
     const spare = await page.evaluate(() => window.__PK__!.debugAdd!('fire', 1876, 3148));
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'Assign kids' }).click();
     const pick = page.getByRole('dialog', { name: 'Pick kids for Field 1' });
@@ -378,7 +380,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await setup(page);
     const others = await page.evaluate(() => [window.__PK__!.debugAdd!('plain', 1676, 3148), window.__PK__!.debugAdd!('plain', 1876, 3148)]);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     await page.getByRole('dialog', { name: 'Field 1' }).getByRole('button', { name: 'Change food' }).click();
     const choose = page.getByRole('dialog', { name: 'Food for Field 1' });
@@ -428,7 +430,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     });
     await expect.poll(() => page.evaluate(() => window.__PK__!.fields()[0]!.kids.length)).toBe(2);
     await page.locator('[data-nav=garden]').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Fields', exact: true }).click();
+    await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
     await page.locator('.field-view[data-field="0"]').click();
     const field = page.getByRole('dialog', { name: 'Field 1' });
     await field.locator('.field-take-back').first().focus();

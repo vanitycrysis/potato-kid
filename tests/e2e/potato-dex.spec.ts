@@ -40,7 +40,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
   test('the whole roster: discovered kids first, then identical packets that reveal nothing', async ({ page }) => {
     const errors = await twoKnown(page);
     await dexButton(page).click();
-    await expect(dialog(page).locator('.sheet-subtitle')).toHaveText(`2 / ${totals.kids} discovered`);
+    await expect(dialog(page).locator('.dex-found-count')).toHaveText(`2 / ${totals.kids} discovered`);
     // The Ordinary segment first (§16.4): its kids, then its packets.
     const cells = dialog(page).locator('.dex-cell');
     await expect(cells).toHaveCount(totals.ordinary);
@@ -66,7 +66,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     await expect(dialog(page).locator('.dex-segment-helper')).toHaveText(`Rares 0 / ${totals.rares}`);
     const html2 = await packets.evaluateAll((els) => [...new Set(els.map((e) => e.outerHTML))]);
     expect(html2).toEqual(html);
-    await expect(dialog(page).locator('.sheet-subtitle')).toHaveText(`2 / ${totals.kids} discovered`);
+    await expect(dialog(page).locator('.dex-found-count')).toHaveText(`2 / ${totals.kids} discovered`);
     expect(errors).toEqual([]);
   });
 
@@ -74,6 +74,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     await twoKnown(page);
     await page.evaluate(() => window.__PK__!.debugAdd!('gift', 996, 3928));
     await dexButton(page).click();
+    await dialog(page).getByRole('button', { name: 'Search discovered kids' }).click();
     const field = dialog(page).getByLabel('Find a discovered kid');
     await field.fill('wat');
     await dialog(page).getByRole('button', { name: 'Specials', exact: true }).click();
@@ -121,6 +122,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
   test('search finds discovered names only', async ({ page }) => {
     await twoKnown(page);
     await dexButton(page).click();
+    await dialog(page).getByRole('button', { name: 'Search discovered kids' }).click();
     const field = dialog(page).getByLabel('Find a discovered kid');
     await field.fill('wat');
     await expect(dialog(page).locator('.dex-cell:visible')).toHaveCount(1);
@@ -186,6 +188,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     await dialog(page).getByRole('button', { name: 'Back to kids' }).click();
     await page.evaluate(() => window.__PK__!.debugAdd!('snow', 1286, 3928));
     await dialog(page).getByRole('button', { name: 'Snow Kid, Tier 1' }).click();
+    await dialog(page).getByRole('button', { name: 'Found recipes' }).click();
     await expect(dialog(page).getByText('No recipes found for this kid yet.')).toBeVisible();
   });
 
@@ -193,6 +196,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     await page.setViewportSize({ width: 412, height: 640 });
     await twoKnown(page);
     await dexButton(page).click();
+    await dialog(page).getByRole('button', { name: 'Search discovered kids' }).click();
     await dialog(page).getByLabel('Find a discovered kid').fill('pot');
     await page.keyboard.press('Escape');
     await dexButton(page).click();
@@ -242,7 +246,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     expect(await page.evaluate(() => window.__PK__!.kids().length)).toBe(before + 1);
     // Back to Kids: the Dex subtitle returns.
     await dialog(page).getByRole('tab', { name: 'Kids' }).click();
-    await expect(dialog(page).locator('.sheet-subtitle')).toHaveText(/^2 \/ \d+ discovered$/);
+    await expect(dialog(page).locator('.dex-found-count')).toHaveText(/^2 \/ \d+ discovered$/);
   });
 
   test('a discovery card opens that kid in the Dex', async ({ page }) => {
@@ -278,13 +282,15 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     await twoKnown(page);
     await dexButton(page).click();
     await dialog(page).getByRole('button', { name: 'Water Kid, Tier 1' }).click();
+    await dialog(page).getByRole('button', { name: 'Found recipes' }).click();
     await expect(dialog(page).getByText('No recipes found for this kid yet.')).toBeVisible();
     await page.evaluate(() => {
       window.__PK__!.debugAdd!('plain', 1176, 3148);
       window.__PK__!.debugAdd!('water', 1176, 3148);
     });
     await expect(dialog(page).locator('.dex-detail .dex-recipe')).toHaveAttribute('aria-label', 'Potato Kid plus Water Kid makes Firefighter Kid');
-    await expect(dialog(page).getByRole('button', { name: 'Back to kids' })).toBeFocused();
+    // What had the focus keeps it.
+    await expect(dialog(page).getByRole('button', { name: 'Found recipes' })).toBeFocused();
   });
 
   test('the Dex Compendium tab keeps its scroll through the offline summary (Codex review, PR #43)', async ({ page }) => {
@@ -314,6 +320,7 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
     await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'firefighter');
     await dexButton(page).click();
+    await dialog(page).getByRole('button', { name: 'Search discovered kids' }).click();
     await dialog(page).getByLabel('Find a discovered kid').fill('wat');
     await page.keyboard.press('Escape');
     await page.evaluate(() => {

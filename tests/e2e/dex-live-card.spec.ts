@@ -29,7 +29,7 @@ test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => 
     await expect(dialog(page).locator('.dex-home-heading')).toHaveText('On your map · 2');
     await dialog(page).getByRole('button', { name: 'Fire Kid, kid 2 on your map' }).click();
     await expect(sheet(page).locator('.sheet-title')).toHaveText('Fire Kid');
-    await expect(sheet(page).locator('.sheet-subtitle')).toHaveText('On your map · Kid 2');
+    await expect(sheet(page).locator('.kid-card-where')).toHaveText('On your map · Kid 2');
     await sheet(page).getByRole('button', { name: 'Back to Fire Kid' }).click();
     await expect(dialog(page).locator('.dex-detail-name')).toHaveText('Fire Kid');
     await expect(dialog(page).getByRole('button', { name: 'Fire Kid, kid 2 on your map' })).toBeFocused();
@@ -39,12 +39,12 @@ test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => 
     await expect(page.locator('[data-nav=dex]')).toBeFocused();
   });
 
-  test('a named copy leads with its name, its type and number beside it, and follows a new name at once (Codex review, FEED-NAME)', async ({ page }) => {
+  test('a named copy leads with its name, its number beside it, and follows a new name at once (Codex review, FEED-NAME)', async ({ page }) => {
     const ids = await fireDetail(page);
     await page.evaluate((id) => window.__PK__!.debugCommand!({ type: 'name', kidId: id, name: 'Sir Spud' }), ids[0]!);
     const row = dialog(page).getByRole('button', { name: 'Sir Spud, Fire Kid, kid 1 on your map' });
     await expect(row).toContainText('Sir Spud');
-    await expect(row).toContainText('Fire Kid · Kid 1');
+    await expect(row).toContainText('Kid 1');
     await page.evaluate((id) => window.__PK__!.debugCommand!({ type: 'name', kidId: id, name: null }), ids[0]!);
     await expect(dialog(page).getByRole('button', { name: 'Fire Kid, kid 1 on your map' })).toContainText('Kid 1');
   });
@@ -153,12 +153,12 @@ test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => 
   test("an open card keeps its kid's number when a lower copy leaves (Codex review round 8, FEED-NAME)", async ({ page }) => {
     await fireDetail(page);
     await dialog(page).getByRole('button', { name: 'Fire Kid, kid 2 on your map' }).click();
-    await expect(sheet(page).locator('.sheet-subtitle')).toHaveText('On your map · Kid 2');
+    await expect(sheet(page).locator('.kid-card-where')).toHaveText('On your map · Kid 2');
     // Kid 1 fuses away (Fire + Water make Steam).
     await page.evaluate(() => window.__PK__!.debugAdd!('water', 756, 2928));
     await expect.poll(() => page.evaluate(() => window.__PK__!.kids().filter((k) => k.type === 'fire').length)).toBe(1);
     await page.waitForTimeout(200);
-    await expect(sheet(page).locator('.sheet-subtitle')).toHaveText('On your map · Kid 2');
+    await expect(sheet(page).locator('.kid-card-where')).toHaveText('On your map · Kid 2');
   });
 
   test("a Dex row's number carries into the card it opens, even after a lower copy left (Codex review round 9, FEED-NAME)", async ({ page }) => {
@@ -167,7 +167,7 @@ test.describe("The Dex opens a live kid's card (GUI_MVP §15.6, §18.1)", () => 
     await page.evaluate(() => window.__PK__!.debugAdd!('water', 756, 2928));
     await expect(dialog(page).getByRole('button', { name: /kid 1 on your map/ })).toHaveCount(0);
     await dialog(page).getByRole('button', { name: 'Fire Kid, kid 2 on your map' }).click();
-    await expect(sheet(page).locator('.sheet-subtitle')).toHaveText('On your map · Kid 2');
+    await expect(sheet(page).locator('.kid-card-where')).toHaveText('On your map · Kid 2');
     await sheet(page).getByRole('button', { name: 'Choose a plot' }).click();
     await sheet(page).getByRole('button', { name: /^Plot 1 ·/ }).click();
     await expect(sheet(page).locator('.dex-home-who')).toContainText('Kid 2');

@@ -61,7 +61,7 @@ test.describe('tapping fields and farming kids from far away (§20.1, §22.2; Co
     const off = await page.evaluate((x) => window.__PK__!.worldToScreen(x, 0).x, FIELD.left - 4);
     expect(feet.x - off).toBeLessThan(22);
     await page.mouse.click(off, feet.y - 6);
-    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.sheet-subtitle')).toHaveText('Farming Apple · Field 1 · Kid 1');
+    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.kid-card-where')).toHaveText('Farming Apple · Field 1 · Kid 1');
   });
 
   test('a tap that reaches a map kid and a farming kid asks which, and says which one is farming', async ({ page }) => {
@@ -80,6 +80,6 @@ test.describe('tapping fields and farming kids from far away (§20.1, §22.2; Co
     await expect(which.locator(`.kids-row[data-kid="${worker}"]`)).toContainText('Farming Apple · Field 1');
     await expect(which.locator(`.kids-row[data-kid="${k.id}"]`)).toContainText('Fire Kid');
     await which.locator(`.kids-row[data-kid="${worker}"]`).click();
-    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.sheet-subtitle')).toHaveText('Farming Apple · Field 1 · Kid 2');
+    await expect(page.getByRole('dialog', { name: 'Potato Kid' }).locator('.kid-card-where')).toHaveText('Farming Apple · Field 1 · Kid 2');
   });
 });

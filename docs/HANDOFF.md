@@ -45,9 +45,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 ## Resume here
 
-**1. APPLEBROOK** (#165) is in. The owner looks at it on the S26 Ultra: the look, and how smoothly it runs. Until they approve the mock-ups the map has no birds, and plain Empty and Filling plots.
+**1. APPLEBROOK** (#165) is merged (2026-12-26). The owner has the build `potato-kid-2026-12-26.apk` and looks at it on the S26 Ultra: the look, and how smoothly it runs. Until they approve the mock-ups the map has no birds, and plain Empty and Filling plots.
 
-**2. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`): built, no pull request yet. How it is made: `docs/UI.md`, "How it looks". Astra's drawing code is in `art/field-notes/`. Photographs of every screen: `node .review/menus.mjs all m` with `npx vite --port 5210 --strictPort` running; the approved screens are `.review/target1.png` to `target4.png`. Left: the browser tests that still expect the old menus, the full `npm run art:export`, a fresh `art-reviewer`, `/codex:review`, the pull request.
+**2. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`): built, no pull request yet. How it is made: `docs/UI.md`, "How it looks". Astra's drawing code is in `art/field-notes/`. Photographs of every screen: `node .review/menus.mjs all m` with `npx vite --port 5210 --strictPort` running; the approved screens are `.review/target1.png` to `target4.png`. The browser tests know the new menus. `E2E_PORT=4181 npx playwright test` runs them beside another checkout's. Left: the full `npm run art:export`, a fresh `art-reviewer`, `/codex:review`, the pull request.
 
 **3. Page turn**: Astra's last fix is accepted by a fresh reviewer (`../potato-kid-review-84/.review/page-turn-r4/findings.md`). It waits for the owner; then `page-turn.mjs` goes into `src/ui/dex.ts`.
 
@@ -89,6 +89,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-25-e.apk` (the owner's 12 designs, Accordion out). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-26.apk` (the new garden map). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.

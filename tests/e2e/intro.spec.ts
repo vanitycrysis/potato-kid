@@ -79,10 +79,10 @@ test.describe('the first-run introduction (D-086, GUI_MVP §27.1)', () => {
     expect((await lessons(page)).intro).toBe('skipped');
   });
 
-  test('centred, 360 px wide: at 390 x 844 and 640 x 360 its controls are in view', async ({ page }) => {
+  test('centred, 372 px wide: at 390 x 844 and 640 x 360 its controls are in view', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1&tutorial=1');
     const box = (await card(page).boundingBox())!;
-    expect(box.width).toBeCloseTo(360, 0);
+    expect(box.width).toBeCloseTo(372, 0);
     expect(Math.abs(box.x + box.width / 2 - page.viewportSize()!.width / 2)).toBeLessThan(2);
     await page.setViewportSize({ width: 640, height: 360 });
     await frames(page, 2);

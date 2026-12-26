@@ -684,6 +684,8 @@ export class KidCard {
           const label = feeding === r.food.id ? 'Feeding…' : none ? 'Empty' : 'Feed';
           if (r.label.textContent !== label) r.label.textContent = label;
           const sub = none ? '0 bites stored' : 'Uses 1 bite';
+          // With none, the line under the row says what to do; its stock stands by its name.
+          r.price.classList.toggle('is-none', none);
           if (r.price.textContent !== sub) r.price.textContent = sub;
           const text = stockText(stock);
           if (r.stock.textContent !== text) r.stock.textContent = text;

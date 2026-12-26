@@ -27,7 +27,7 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
 
   test('a tap opens the card: who the kid is, its personality, and its two foods; a drag does not', async ({ page }) => {
     const id = await open(page);
-    await expect(card(page).locator('.sheet-subtitle')).toHaveText('On your map · Kid 1');
+    await expect(card(page).locator('.kid-card-where')).toHaveText('On your map · Kid 1');
     await expect(card(page)).toContainText(fire.description);
     await expect(card(page).locator('.kid-card-food').first()).toContainText(foodName(fire.favouriteFood));
     await expect(card(page).locator('.kid-card-food').nth(1)).toContainText(foodName(fire.hatedFood));
@@ -120,7 +120,7 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
     await expect(save).toHaveText('Save name · 50 Materials');
     await input.press('Enter');
     await expect(card(page).locator('.sheet-title')).toHaveText('Sir Spud');
-    await expect(card(page).locator('.sheet-subtitle')).toHaveText('Fire Kid');
+    await expect(card(page).locator('.kid-card-where')).toHaveText('Fire Kid · Kid 1');
     await expect(card(page).locator('.kid-status')).toContainText('Named Sir Spud.');
     const after = await page.evaluate(() => window.__PK__!.wallet().materials);
     await card(page).getByRole('button', { name: 'Name', exact: true }).click();
@@ -165,10 +165,9 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
         const row = r.getBoundingClientRect();
         const b = r.querySelector('.feed-button')!.getBoundingClientRect();
         const name = r.querySelector('.feed-text')!.getBoundingClientRect();
-        // Beside the name at its 160 px, or below it at the row's full width (§17.2).
-        const beside = Math.abs(b.top - name.top) < 12 && Math.abs(b.width - 160) < 1;
-        // The row's content width: inside its border and 8 px padding.
-        const below = b.top >= name.bottom - 1 && b.width >= r.clientWidth - 16 - 1;
+        // Beside the name, clear of it, or below it.
+        const beside = b.left >= name.right - 1;
+        const below = b.top >= name.bottom - 1;
         // The name keeps its room: at most two 24 px lines, never squeezed letter by letter.
         const nameFits = r.querySelector('.feed-name')!.getBoundingClientRect().height <= 2 * 24 + 1;
         return b.left >= row.left - 0.5 && b.right <= row.right + 0.5 && r.scrollWidth <= r.clientWidth + 1 && (beside || below) && nameFits;
@@ -239,6 +238,7 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
   });
 
   test('the return summary keeps where the card was scrolled under an open page (Codex review round 10, FEED-NAME)', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 600 });
     await open(page);
     const scroller = await card(page).evaluate((s) => (s.dataset.tight === 'true' ? 'sheet' : 'body'));
     const scrollTop = () => card(page).evaluate((s, which) => (which === 'sheet' ? s : s.querySelector('.sheet-body')!).scrollTop, scroller);

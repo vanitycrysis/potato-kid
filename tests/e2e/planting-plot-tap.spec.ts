@@ -112,12 +112,12 @@ test.describe('Planting, tapping a plot on the map (GUI_MVP §15.2)', () => {
     const sheet = page.getByRole('dialog');
     const row = sheet.locator('.plot-row').first();
     await expect(row.locator('.plot-row-status')).toHaveText('Ready to sprout');
-    await expect(row.locator('.plot-row-waiting')).toHaveText('Tap the plot or choose Harvest sprout.');
+    await expect(row.getByRole('button', { name: 'Harvest sprout' })).toBeVisible();
     // The detail says the same and has the same button.
     await row.getByRole('button', { name: 'View plot' }).click();
     await expect(sheet.locator('.plot-row-status')).toHaveText('Ready to sprout');
     await expect(sheet.getByRole('button', { name: 'Harvest sprout' })).toBeVisible();
-    await sheet.locator('.plot-back').click();
+    await sheet.locator('.sheet-page-back').click();
     await row.getByRole('button', { name: 'Harvest sprout' }).click();
     await expect(sheet).toHaveCount(0);
     expect(await page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('empty');
@@ -142,7 +142,7 @@ test.describe('Planting, tapping a plot on the map (GUI_MVP §15.2)', () => {
     await expect(page.getByRole('dialog')).toHaveCount(1);
     // Room again: the row stops saying it waits, and nothing comes up until asked (Codex review round 3, #115).
     await page.evaluate(() => window.__PK__!.debugObstacle!(null));
-    await expect(row.locator('.plot-row-waiting')).toHaveText('Tap the plot or choose Harvest sprout.');
+    await expect(row.locator('.plot-row-waiting')).toBeHidden();
     await expect(row.locator('.plot-row-status')).toHaveText('Ready to sprout');
     expect(await page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('ready');
   });

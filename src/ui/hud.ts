@@ -693,7 +693,12 @@ export class Hud {
     const safe = this.top.getBoundingClientRect().width;
     // A count wider than its chip, even with the glyph stacked above it, doesn't fit either
     // (enlarged text, a long amount; Codex review, #105).
-    const overflows = [...this.stats.values()].some((c) => c.scrollWidth > c.clientWidth + 1);
+    // Measured by its words: centred in the chip, they spill out at both sides alike.
+    const words = document.createRange();
+    const overflows = [...this.stats.values()].some((c) => {
+      words.selectNodeContents(c.lastElementChild ?? c);
+      return c.scrollWidth > c.clientWidth + 1 || words.getBoundingClientRect().width > c.clientWidth - 4;
+    });
     const narrow = safe < 156 || (safe - 16) / 3 < 44 || overflows;
     if (!narrow && band() >= PLAY_BAND) return;
     root.dataset.hudFit = 'window';

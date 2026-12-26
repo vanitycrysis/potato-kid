@@ -587,10 +587,10 @@ export class Dex {
     p.detail.replaceChildren();
     for (const node of [p.root.querySelector('.dex-search') as HTMLElement, p.grid, p.root.querySelector('.dex-segments') as HTMLElement]) node.hidden = false;
     this.shown!.sheet.scrollTo(this.segmentScroll[this.segment]);
-    // Its tile, unless the kept search hides it: then the search field, so focus stays in
-    // the sheet (Codex review, PR #43).
+    // Its tile, unless the kept search hides it: then the search field, which shows while it
+    // holds words, so focus stays in the sheet (Codex review, PR #43).
     const tile = p.grid.querySelector<HTMLElement>(`[data-kid="${type}"]`);
-    const target = tile && !tile.closest<HTMLElement>('.dex-cell')?.hidden ? tile : this.shown!.find;
+    const target = tile && !tile.closest<HTMLElement>('.dex-cell')?.hidden ? tile : (p.root.querySelector<HTMLElement>('.dex-finder:not([hidden]) .comp-search') ?? this.shown!.find);
     target?.focus({ preventScroll: true });
   }
 

@@ -98,13 +98,16 @@
 .sheet[data-look='panel']::before,
 .sheet[data-look='panel']::after,
 .sheet[data-tight='true']::before,
-.sheet[data-tight='true']::after {
+.sheet[data-tight='true']::after,
+:root[data-hud-fit='page'] .sheet::before,
+:root[data-hud-fit='page'] .sheet::after {
   display: none;
 }
 .sheet[data-look='panel'] {
   padding: 16px 24px 22px;
 }
-.sheet[data-tight='true'] {
+.sheet[data-tight='true'],
+:root[data-hud-fit='page'] .sheet {
   padding: 0 12px 8px;
   border: 8px solid var(--ui-green);
   background: var(--page);
@@ -525,6 +528,8 @@
   box-sizing: border-box;
   border: 1.9px solid var(--ui-ink);
   border-radius: 12px;
+  /* Its thick edge hangs below it, over the garden: a tap there is the garden's. */
+  pointer-events: none;
 }
 .hud-stat::before {
   inset: 4px -1px -4px 1px;
@@ -539,9 +544,10 @@
 }
 .tray {
   box-sizing: border-box;
-  left: clamp(var(--ui-ml), calc(50% - 106px), calc(100% - var(--ui-mr) - 212px));
+  --tray: min(212px, calc(100% - var(--ui-ml) - var(--ui-mr)));
+  left: clamp(var(--ui-ml), calc(50% - var(--tray) / 2), calc(100% - var(--ui-mr) - var(--tray)));
   bottom: calc(var(--ui-sb) + 6px);
-  width: 212px;
+  width: var(--tray);
   min-height: 64px;
   align-items: center;
   gap: 0 10px;
@@ -568,6 +574,14 @@
 }
 .tray-cell:active:not(:disabled) {
   transform: translateY(3px) scale(0.972);
+}
+@media (max-width: 240px) {
+  .tray {
+    gap: 0 4px;
+  }
+  .tray-cell {
+    width: 44px;
+  }
 }
 .tray-cell.is-selected {
   border-radius: 11px;
@@ -1999,6 +2013,31 @@ button.dex-tile:active {
 .is-favourite .ui-button.feed-button .action-label {
   font-size: 22px;
 }
+/* A narrow phone: a smaller picture and button, so the food's name keeps its room. */
+@media (max-width: 400px) {
+  .feed-row.is-favourite {
+    grid-template-columns: 56px minmax(0, 1fr) 92px;
+  }
+  .is-favourite > .feed-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .is-favourite .feed-name {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+@media (max-width: 340px) {
+  .feed-row.is-favourite {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .is-favourite > .feed-button {
+    grid-column: 1 / -1;
+  }
+}
+.is-favourite .feed-price.is-none {
+  display: none;
+}
 .is-favourite .feed-price {
   position: absolute;
   top: calc(100% + 2px);
@@ -2007,6 +2046,12 @@ button.dex-tile:active {
   color: var(--ui-muted);
   font-size: 17px;
   -webkit-text-stroke: 0;
+}
+@media (max-width: 340px) {
+  .is-favourite .feed-price {
+    left: 0;
+    right: 0;
+  }
 }
 
 /* --- Naming -------------------------------------------------------------------------------------------- */
@@ -2635,6 +2680,9 @@ button.dex-tile:active {
 }
 .banner {
   padding: 12px 18px 14px;
+}
+:root[data-compact='true'] .banner {
+  padding: 6px 18px 8px;
 }
 .banner-title {
   color: var(--ui-danger);

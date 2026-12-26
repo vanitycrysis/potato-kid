@@ -35,7 +35,7 @@ test.describe("Planting, the Garden's plots (GUI_MVP §15.3-15.4)", () => {
     await expect(row(page, 2).getByRole('button')).toHaveCount(0);
     const cost = plotPrice(1);
     const unlock = sheet(page).getByRole('button', { name: `Unlock plot 2 · ${cost.toLocaleString('en-US')} Materials` });
-    await expect(sheet(page).locator('.garden-more')).toContainText('Now 1 · Next 2');
+    await expect(sheet(page).locator('.garden-more')).toContainText(`Need ${cost.toLocaleString('en-US')} more Materials.`);
     await expect(unlock).toHaveAttribute('aria-disabled', 'true');
     await page.evaluate((m) => window.__PK__!.debugGive!({ materials: m }), cost);
     await expect(unlock).toHaveAttribute('aria-disabled', 'false');
@@ -43,7 +43,7 @@ test.describe("Planting, the Garden's plots (GUI_MVP §15.3-15.4)", () => {
     await expect(sheet(page).locator('.garden-more .sheet-status')).toContainText('Plot 2 unlocked.');
     await expect(row(page, 2).locator('.plot-row-status')).toHaveText('Empty · 0 / 5');
     expect(await page.evaluate(() => window.__PK__!.wallet().materials)).toBe(0);
-    await expect(sheet(page).locator('.garden-more')).toContainText('Now 2 · Next 3');
+    await expect(sheet(page).getByRole('button', { name: /^Unlock plot 3 · / })).toBeVisible();
   });
 
   test('the picker adds the kids chosen, all at once, with the odds before and after (§15.3)', async ({ page }) => {
