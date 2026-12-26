@@ -16,6 +16,8 @@ Every menu is a bound field book, or a loose note on the garden. The owner appro
 
 A book page is the ordinary sheet; `look: 'panel'` makes it a loose note as tall as its words (Welcome back, Dex milestone).
 
+Astra drew for a phone 412 px wide. `book.css` has narrower layouts at 400 px (360 and 390 px phones) and at 350 px (320 px); the new-kid notes shrink as a whole, with buttons that stay 44 px. `tests/e2e/narrow-phones.spec.ts` opens the main pages at 320, 360 and 390 px and fails on a word split over two lines or hanging over the edge: add a new page to its list.
+
 The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written in rounds, so later sections amend earlier ones. Code comments cite it as "GUI_MVP §n". Use this page to find the section that is current.
 
 ## Which sections of GUI_MVP.md are current
