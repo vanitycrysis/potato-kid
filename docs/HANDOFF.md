@@ -1,4 +1,4 @@
-# Handoff (2026-12-25)
+# Handoff (2026-12-26)
 
 For the next session. **To start:** read `CLAUDE.md`, `docs/README.md` (the reading order), then this page.
 
@@ -40,26 +40,31 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | ACCORDION-OUT | Accordion Kid is out of the game; a save's Accordions become other specials and keep their names (schema 15, D-123). The roster is 98. Wild kids may have more body frames, with a layer over the face | merged |
 | RICH-KIDS | The owner's 12 designs for high-tier kids, with new habits; Paper Town folds up like paper (D-122, D-123) | merged |
 | #165 APPLEBROOK | The new garden map, from repeatable pieces: crops for all 12 foods, seven decorations, a cottage kids come out of (D-125, D-127). Save schema 16 | merged |
+| #166 FIELD-NOTES | All menus as a field notebook (D-126) | merged |
+| #167 PAGE-TURN | The Dex's pages turn round the rings and behind the cover (D-126, D-128) | merged |
+| #168 MAP-LIFE | Robins, plots A (little sprouts), and kids, swing, splash and crops that bend (D-128) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
 
 ## Resume here
 
-**1. APPLEBROOK** (#165) is merged (2026-12-26). The owner has the build `potato-kid-2026-12-26.apk` and looks at it on the S26 Ultra: the look, and how smoothly it runs. Birds and plots A come with MAP-LIFE.
+**1. Everything the owner approved on 2026-12-26 is in the game** (D-128): Field notes (#166), the page turn (#167), the robins, plots A and the bending motion (#168). Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. Nothing is in progress.
 
-**2. FIELD-NOTES** (#166) is merged (2026-12-26). How it is made: `docs/UI.md`, "How it looks". Left as remarks: a hard edge where a scrolled page is cut, sideways phones, the page height that jumps from Notebook to Capacity.
+**2. The owner has the build** `potato-kid-2026-12-26-b.apk`, made from `main` at 0b7bdcf, with a video each of the page turn and the birds (sent 2026-12-26). Wait for what they say about it on the S26 Ultra: the look, the page turn, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
 
-**3. The owner approved MOCKUPS-2 on 2026-12-26** (D-128): the page turn, the birds, the bending motion and plots A. Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. Astra made the four changes, and fresh reviewers accepted them against those notes (`../potato-kid-review-84/.review/page-owner-r1/`, `birds-owner-r2/`). The page turn is in the game (#167, merged; `docs/UI.md`, "The Dex's pages"). The robins, plots A and the bending motion go in with #168 (MAP-LIFE; `docs/RENDERING.md`, "The robins").
+**3. Remarks, not started:**
 
-**4. Then one new build** for the owner, not one after each merge, with short videos of the page turn and the birds. It is not the approval of the MVP.
+- One frame of about 55 ms some 13 seconds after the start (computer slowed four times). It was there before MAP-LIFE; `docs/RENDERING.md`.
+- The widest big kids lean less at work than Astra drew, so that they never touch the kid beside them (`leanWithin`, Codex's review of #168).
+- Field notes: a hard edge where a scrolled page is cut, sideways phones, the page height that jumps from Notebook to Capacity.
 
 `.review/` folders are not tracked: they are on this computer only, keep them.
 
-## Where it stands (2026-12-25, evening)
+## Where it stands (2026-12-26)
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **FIELD-NOTES** (D-125, D-126): the owner chose map A and UI A. The map (APPLEBROOK) is in the game. With 48 kids on a computer slowed four times a frame takes 6.4 ms, the old map 8.5 ms in the same test; how it runs on the S26 Ultra is still to be seen. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` (not tracked: keep them). Beside it **MOCKUPS-2**: birds, plots, bending motion and the page turn go to the owner before they go in. The owner has the page turn's video since the evening of 2026-12-25. Once approved: birds and plot markers into `src/render/plotsView.ts` and a view of their own, the numbers of `motion-a.mjs` into `src/render/breeze.ts`.
+1. **The owner's look at the build** (above). With 48 kids on a computer slowed four times a frame takes 7.5 ms at the opening view and 9.8 ms zoomed out. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` and `.review/mockups-2/` (not tracked: keep them).
 2. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
@@ -89,6 +94,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-26.apk` (the new garden map). The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-26-b.apk` (Field notes, the page turn, the robins). It is CI's `potato-kid-debug-apk` from `main`, a release build: compare it with `npm run build:release`, not with `npm run build`. Stop a preview server in a worktree before `npm ci` there, or it fails half way. The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.
