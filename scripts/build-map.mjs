@@ -9,6 +9,8 @@ const OUT = 'assets/maps/applebrook';
 const GAP = 4;
 /** The soft ground is kept at a quarter of its size: it holds no line. */
 const GROUND_SCALE = 0.25;
+/** The lawn past the map's edges: the same lawn without its paths, softer still. */
+const LAWN_SCALE = 1 / 16;
 const WIDTH = 2048;
 /** World units in a cell of a part's silhouette, which says what it hides. */
 const CELL = 6;
@@ -90,6 +92,8 @@ const gw = w * GROUND_SCALE;
 const gh = h * GROUND_SCALE;
 const base = readFileSync(`${SRC}/base.svg`, 'utf8').replace(`width="${w}" height="${h}"`, `width="${gw}" height="${gh}" viewBox="0 0 ${w} ${h}"`);
 write('applebrook_ground', await page.evaluate((a) => window.picture(...a), [base, gw, gh]));
+const bare = readFileSync(`${SRC}/base.svg`, 'utf8').replace(/<g fill-rule="evenodd">.*$/s, '</svg>');
+write('applebrook_lawn', await page.evaluate((a) => window.picture(...a), [bare.replace(`width="${w}" height="${h}"`, `width="${w * LAWN_SCALE}" height="${h * LAWN_SCALE}" viewBox="0 0 ${w} ${h}"`), w * LAWN_SCALE, h * LAWN_SCALE]));
 
 // The brook, cut across: banks and water from side to side, and down it the water's colour by the
 // world's height, as Astra's gradient has it along the whole river.
@@ -127,7 +131,7 @@ const shade = ([, m, , a]) => [m, a];
 layout.shadows = layout.shadows.map(shade);
 for (const k of Object.keys(layout.under)) layout.under[k] = layout.under[k].map(shade);
 // The silhouettes of what can stand before a kid.
-const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)), ...names.filter((n) => /^(cottage_\d|sprout|growing$|ripe|swing|lantern|pond_|bench|flower_bench|bird_bath|picnic|shallow|sitting)/.test(n) && n !== 'ripe_glow')]);
+const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)), ...names.filter((n) => /^(cottage_\d|sprout|growing$|ripe|swing|crop_|lantern|pond_|bench|flower_bench|bird_bath|picnic|shallow|sitting)/.test(n) && n !== 'ripe_glow')]);
 layout.shapes = { cell: CELL, of: Object.fromEntries([...stands].sort().map((n) => [n, [sizes[n].cols, sizes[n].bits]])) };
 for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...r]);
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');

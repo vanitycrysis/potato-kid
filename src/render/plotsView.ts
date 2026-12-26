@@ -115,6 +115,7 @@ interface PlotNode {
   /** What stands up out of the tub, which can reach the face of a kid behind it. */
   cover: Cover;
   covered: number;
+  signed: number;
 }
 
 export class PlotsView {
@@ -143,6 +144,7 @@ export class PlotsView {
       node.key = key;
       // From a shoot to the full plant, a little slower at the end.
       if (node.plant && now.stage === 'growing') node.plant.scale.set(0.5 + 0.62 * ease(now.grown * 0.9 + 0.05));
+      if (node.sign) node.sign.scale.set(signScale(this.signSides, place.scale, zoom) / place.scale);
       this.shape(node, place, now.stage);
       if (t !== null) {
         for (const b of node.bends) b.update(t);
@@ -152,7 +154,6 @@ export class PlotsView {
           s.scale.set(STARS[n]!.scale * (0.86 + 0.18 * wink));
         });
       }
-      if (node.sign) node.sign.scale.set(signScale(this.signSides, place.scale, zoom) / place.scale);
     });
     // Plots never go away, but keep the view in step if a save had fewer.
     while (this.nodes.length > plots.length) {
@@ -163,14 +164,16 @@ export class PlotsView {
     }
   }
 
-  /** What of a plot can hide a kid now: its plant as grown as it is, and a ripe one's sign. */
+  /** What of a plot can hide a kid now: its plant as grown as it is, and a ripe one's sign, as large as it is drawn. */
   private shape(node: PlotNode, place: PlotPlace, stage: PlotStage): void {
     const k = node.plant ? node.plant.scale.x * place.scale : 0;
-    if (Math.abs(k - node.covered) < 0.02 && (k > 0) === node.covered > 0) return;
+    const sign = node.sign ? node.sign.scale.x * place.scale : 0;
+    if (Math.abs(k - node.covered) < 0.02 && (k > 0) === node.covered > 0 && Math.abs(sign - node.signed) < 0.02) return;
     node.covered = k;
+    node.signed = sign;
     const at = (x: number, y: number, s: number) => [s, 0, 0, s, x * place.scale, y * place.scale] as [number, number, number, number, number, number];
     const parts = k ? [{ name: stage === 'ripe' ? 'ripe' : 'growing', at: at(SOIL.x, SOIL.y, k) }] : [];
-    if (stage === 'ripe') parts.push({ name: 'ripe_sign', at: at(SIGN.x, SIGN.y, place.scale) });
+    if (stage === 'ripe') parts.push({ name: 'ripe_sign', at: at(SIGN.x, SIGN.y, sign) });
     reshape(node.cover, this.sheet, parts);
   }
 
@@ -197,7 +200,7 @@ export class PlotsView {
     this.kidLayer.addChild(root);
     const cover = coverOf(this.sheet, [inside], p.x, p.y, []);
     this.addCover(cover);
-    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [], cover, covered: 0 };
+    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [], cover, covered: 0, signed: 0 };
   }
 
   private fill(node: PlotNode, now: ReturnType<typeof plotShows>, place: PlotPlace): void {

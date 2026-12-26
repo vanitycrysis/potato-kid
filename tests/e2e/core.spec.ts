@@ -537,6 +537,15 @@ test('a kid on its way out of the cottage is tapped where it is seen (Codex revi
   expect(await apart).toBeGreaterThan(20);
 });
 
+test('coming back to the game, nobody is still on the way out of the cottage (Codex review, #165)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.locator('[data-nav=garden]').click();
+  await page.locator('.arrivals-spawn').click();
+  await page.waitForFunction(() => window.__PK__!.map().arriving === 1);
+  expect(await page.evaluate(async () => (await window.__PK__!.debugAway!(60_000), window.__PK__!.map().arriving))).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test('a kid in front of the cottage: the newborn does not walk through it (D-039, D-125)', async ({ page }) => {
   const errors = await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => {
@@ -546,22 +555,10 @@ test('a kid in front of the cottage: the newborn does not walk through it (D-039
   });
   await page.locator('[data-nav=garden]').click();
   const before = await page.evaluate(() => window.__PK__!.kids().length);
-  const walked = page.evaluate(
-    (n) =>
-      new Promise<boolean>((done) => {
-        const pk = window.__PK__!;
-        let after = 0;
-        const look = () => {
-          if (pk.map().arriving) return done(true);
-          if (pk.kids().length > n && ++after > 20) return done(false);
-          requestAnimationFrame(look);
-        };
-        look();
-      }),
-    before,
-  );
   await page.locator('.arrivals-spawn').click();
-  expect(await walked).toBe(false);
+  // It walks out in the step it is born, for two seconds, or not at all.
+  const walked = await page.waitForFunction((n) => (window.__PK__!.kids().length > n ? { arriving: window.__PK__!.map().arriving } : null), before);
+  expect(await walked.jsonValue()).toEqual({ arriving: 0 });
   expect(errors).toEqual([]);
 });
 

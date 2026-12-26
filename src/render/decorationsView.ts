@@ -75,6 +75,10 @@ export class DecorationsView {
       this.placeSwing(0);
       drawn.push(this.swing.seat, ...ropes);
       covers.push({ name: 'swing_seat', at: [1, 0, 0, 1, 0, SEAT_Y] });
+      // The ropes as they hang; they sway a little about that.
+      const rope = sheet.bounds('swing_rope');
+      const long = (SEAT_Y - 12 - HOOK.y) / (rope.bottom - rope.top);
+      for (const side of [-1, 1]) for (const sway of [-4, 0, 4]) covers.push({ name: 'swing_rope', at: [1, 0, 0, long, side * HOOK.x + sway, HOOK.y - rope.top * long] });
       cover();
     });
   }

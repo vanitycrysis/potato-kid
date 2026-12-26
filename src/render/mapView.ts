@@ -2,7 +2,7 @@ import { Container, Graphics, type Sprite, type Texture } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import { butterfly, ease, lanternSwing } from './breeze';
 import { Ground } from './ground';
-import { Bending, coverOf, reshape, Scenery, type Cover, type Hidden } from './scenery';
+import { Bending, coverOf, FADED, reshape, Scenery, type Cover, type Hidden } from './scenery';
 import { Sheet } from './sheet';
 
 /** The cottage's drawing by Garden level, and how the level stretches it: [part, across, up]. */
@@ -83,6 +83,14 @@ export class Cottage {
       .fill(0xffffff);
   }
 
+  /** How large a kid with sides `b` (at scale 1) is drawn in the doorway: it fits, hat and all. */
+  fit(b: { left: number; right: number; top: number }): number {
+    const k = this.at.scale;
+    const wide = Math.max(-b.left, b.right, 1);
+    // Its feet stand on the sill; the arch is narrower at its top.
+    return Math.min(0.77, (0.9 * DOOR.half * this.across * k) / wide, (0.86 * (DOOR.step - DOOR.top) * this.up * k) / Math.max(1, -b.top));
+  }
+
   /** Keeps the door open for the next `seconds`. */
   openFor(seconds: number): void {
     this.wanted = Math.max(this.wanted, seconds);
@@ -107,11 +115,17 @@ export class Cottage {
       this.sprout.mesh.scale.set(c.across, c.up);
       this.shadow.scale.set(this.at.scale * c.across, this.at.scale);
       const k = this.at.scale;
-      reshape(this.cover, this.sheet, [{ name: c.part, at: [k, 0, 0, k, 0, 0] }]);
+      const leaves = [k * ROOF.scale * c.across, k * ROOF.scale * c.up] as const;
+      reshape(this.cover, this.sheet, [
+        { name: c.part, at: [k, 0, 0, k, 0, 0] },
+        { name: 'sprout', at: [leaves[0], 0, 0, leaves[1], k * ROOF.x * c.across, k * ROOF.y * c.up] },
+      ]);
     }
     if (t !== null) this.sprout.update(t);
     this.wanted = Math.max(0, this.wanted - dt);
     this.open = Math.min(1, Math.max(0, this.open + (this.wanted > 0 ? dt : -dt) / DOOR_SECONDS));
+    // Shut, the door is all there is to see; the dark behind it would show through a faded one.
+    this.root.visible = this.open > 0;
     // It swings into the dark on its left side.
     const swing = ease(this.open);
     this.door.position.set(DOOR.hinge * this.across, 0);
@@ -126,6 +140,8 @@ export const COTTAGE_FRONT = 2;
 
 const shade = (v: number) => Math.round(255 * v) * 0x010101;
 
+/** How near the middle of a face a butterfly's wings reach an eye or the mouth. */
+const FLIER = { x: 92, y: 56 };
 /** Where butterflies live, by the flowers, and how far out of step each is. */
 const BUTTERFLIES = [
   { x: 1090, y: 2490, t: 0 },
@@ -143,6 +159,8 @@ export class MapView {
   readonly cottage: Cottage;
   /** What grows behind the fields' beds: over the ground, under the beds and every kid. */
   readonly low = new Container({ label: 'behindBeds', eventMode: 'none' });
+  /** Every kid's face this frame. */
+  private readonly faces: Hidden[] = [];
   private readonly fliers: { node: Container; wings: Sprite[]; x: number; y: number; t: number }[];
   private readonly lamp: { node: Sprite; x: number } | null = null;
 
@@ -153,7 +171,7 @@ export class MapView {
       return t;
     };
     this.sheet = new Sheet(map, tex('applebrook_parts'));
-    this.ground = new Ground(map, this.sheet, tex('applebrook_ground'), tex('applebrook_brook'));
+    this.ground = new Ground(map, this.sheet, tex('applebrook_ground'), tex('applebrook_lawn'), tex('applebrook_brook'));
     this.scenery = new Scenery(map, this.sheet, kidLayer, this.low);
     this.cottage = new Cottage(this.sheet, map.garden, kidLayer, this.ground.under);
     this.scenery.addCover(this.cottage.cover);
@@ -182,13 +200,19 @@ export class MapView {
   /** One frame. `t`: seconds of wind and water, or null to hold everything still (reduced motion). */
   update(t: number | null, dt: number, level: number, view: { left: number; top: number; right: number; bottom: number }, kids: Iterable<Hidden>): void {
     if (t !== null) this.ground.update(t);
-    this.scenery.update(t, dt, view, kids);
+    this.faces.length = 0;
+    for (const k of kids) this.faces.push(k);
+    this.scenery.update(t, dt, view, this.faces);
     this.cottage.update(level, t, dt);
     if (this.lamp && t !== null) this.lamp.node.rotation = lanternSwing(t, this.lamp.x);
     for (const f of this.fliers) {
       const p = butterfly((t ?? 0) + f.t);
       f.node.position.set(f.x + p.x, f.y + p.y);
       f.node.rotation = p.roll;
+      // Over a face it is as faint as anything else there (D-045).
+      const [x, y] = [f.x + p.x, f.y + p.y];
+      const over = this.faces.some((k) => Math.abs(k.faceX - x) < FLIER.x && Math.abs(k.faceY - y) < FLIER.y);
+      f.node.alpha += ((over ? FADED : 1) - f.node.alpha) * (1 - Math.exp(-dt / 0.06));
       // In front of whatever stands where it hovers.
       f.node.zIndex = f.y + 40;
       f.wings.forEach((w, i) => {

@@ -120,16 +120,19 @@ export class Ground {
     private readonly map: MapData,
     sheet: Sheet,
     soft: Texture,
+    bare: Texture,
     strip: Texture,
   ) {
-    // The camera goes a little past the map's edge (under the HUD and the tray), so the lawn does too:
-    // the same soft picture again on every side, mirrored, so it goes on without a seam.
+    // The camera goes past the map's edge (under the HUD and the tray, and far beside it on a wide
+    // window), so the lawn does too: the same lawn without its paths on every side, mirrored, so it
+    // goes on without a seam.
     const lawn = new Container();
     const [w, h] = map.world;
     for (const i of [-1, 0, 1]) {
       for (const j of [-1, 0, 1]) {
-        const s = new Sprite(soft);
-        s.scale.set((i ? -w : w) / soft.width, (j ? -h : h) / soft.height);
+        const t = i || j ? bare : soft;
+        const s = new Sprite(t);
+        s.scale.set((i ? -w : w) / t.width, (j ? -h : h) / t.height);
         s.position.set(i ? (i + 1) * w : 0, j ? (j + 1) * h : 0);
         lawn.addChild(s);
       }
