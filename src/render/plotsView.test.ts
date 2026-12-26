@@ -86,7 +86,8 @@ describe('tapping a plot (GUI_MVP §15.2)', () => {
 describe('drawing plots (§27.6)', () => {
   const view = () => {
     const layer = new Container();
-    return { layer, plots: new PlotsView(map.plots, sheet, layer) };
+    const ground = new Container();
+    return { layer, ground, plots: new PlotsView(map.plots, sheet, layer, ground) };
   };
 
   it('stands each among the kids at its ground, a ripe one with its glow beneath them and its sign', () => {
@@ -102,10 +103,13 @@ describe('drawing plots (§27.6)', () => {
   });
 
   it('keeps in step with a save that has fewer plots', () => {
-    const { layer, plots } = view();
+    const { layer, ground, plots } = view();
     plots.update([growing(10), filling(2)], grow, 0.4, null);
+    // Each tub's shadow lies on the ground, never among the kids.
+    expect(ground.children.map((c) => c.y)).toEqual([map.plots[0]!.y, map.plots[1]!.y]);
     plots.update([growing(10)], grow, 0.4, null);
     expect(plots.shown()).toEqual(['growing:0']);
     expect(layer.children).toHaveLength(1);
+    expect(ground.children).toHaveLength(1);
   });
 });

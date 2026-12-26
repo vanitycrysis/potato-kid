@@ -211,7 +211,11 @@ export interface MapData {
   water: Vec2[];
   brookHalf: number;
   shadows: [Placed, number][];
+  /** The shadows of what comes or changes while playing, about its own ground point. */
+  under: Record<'plot' | 'field' | 'cottage', [Placed, number][]>;
   flat: GroundMark[];
+  /** How many of `flat`, from the first, lie under the brook. */
+  sunk: number;
   /** What lies on the water: glints that come and go, and lilies that bob. */
   glints: GroundMark[];
   lilies: GroundMark[];

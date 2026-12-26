@@ -286,7 +286,9 @@ for p in ns['PLACED']:
 # --- The flat ground ----------------------------------------------------------------------------
 ground = ns['GROUND']
 river = ns['river']
-ground = re.sub(r'<path d="' + re.escape(river) + r'"[^>]*/>', '', ground)
+# What is drawn before the brook lies under it; its place is kept while the marks are counted.
+stroke = r'<path d="' + re.escape(river) + r'"[^>]*/>'
+ground = re.sub(stroke, '', re.sub(stroke, mark('brook_here', ''), ground, count=1))
 bridge = g(ns['bridge'](), 2083, 4117)
 assert ground.count(bridge) == 1
 ground = ground.replace(bridge, g(mark('bridge', re.sub(r'<ellipse[^>]*url\(#shade\)[^>]*/>', '', ns['bridge']())), 2083, 4117))
@@ -294,6 +296,8 @@ stones = ns['stones']()
 assert ground.count(stones) == 1
 ground = ground.replace(stones, mark('stepping_stones', stones))
 marks, base = flatten(ground)
+brook_at = next(i for i, q in enumerate(marks) if q[0] == 'brook_here')
+del marks[brook_at], DEFS['brook_here']
 road = ns['ROAD']
 
 
@@ -306,12 +310,15 @@ def covered(m):
 # Lawn marks come first, then the road over them: those the road covers are gone.
 lawn = len(flatten(ns['grass']() if False else re.search(r'<g id="land">.*?</g>(?=<g fill-rule)', ns['GROUND'], re.S).group(0)[len('<g id="land">'):-4])[0])
 flat = []
+sunk = set()  # those under the brook
 for i, (n, m, c, a) in enumerate(marks):
     if i < lawn and covered(m):
         continue
     if not (-120 < m[4] < 3192 and -120 < m[5] < 5496):
         continue
     flat.append([n, r3(m), c, round(a, 3)])
+    if i < brook_at:
+        sunk.add(id(flat[-1]))
 
 # The soft base: the lawn, its light and dark pools, and the worn paths, without ink.
 soft = re.sub(r'<part [^>]*/>', '', ns['GROUND'])
@@ -329,6 +336,16 @@ section = ''.join([ns['line']('M0 -40 V40', c, w) for c, w in (('8eae60', 361), 
 
 # --- What changes while playing: the cottage, the plots, the fields, the decorations kids use ---
 bare = lambda art: re.sub(r'<ellipse[^>]*url\(#shade\)[^>]*/>', '', art)
+
+
+def shades(art, x=0, y=0, k=1):
+    """The soft shadows of a drawing, placed as it is: they lie on the ground, under every kid."""
+    return [['shade', r3(mul((k, 0, 0, k, x, y), m)), None, round(a, 3)] for n, m, _, a in flatten(expand(art))[0] if n == 'shade']
+
+
+shadows += shades(ns['bridge'](), 2083, 4117)
+# Tubs, fields and the cottage come and change while playing: theirs are kept with them.
+under = {}
 o = ns
 for level in (1, 5, 10):
     art = o['cottage'](level)
@@ -349,6 +366,7 @@ DEFS['star_gold'] = o['star'](o['Y'])
 DEFS['star_white'] = o['star'](o['W'])
 DEFS['ripe_glow'] = o['e'](0, -65, 208, 117, 'fff3a6') + o['e'](0, -65, 188, 105, 'fffbe1')
 DEFS['field'] = bare(o['field']())
+under.update(plot=shades(o['plot'](2, bare=True)), field=shades(o['field']()), cottage=shades(o['cottage'](5)))
 for food in FOODS:
     DEFS[f'crop_{food}'] = o['crop'](food)
     DEFS[f'crop_{food}_young'] = o['crop'](food, True)
@@ -361,6 +379,8 @@ for food in ('apple', 'berry_jam', 'cheese', 'cocoa', 'cracker', 'pickle', 'soup
 DEFS['crop_foot'] = o['e'](0, 5, 38, 8, '915133')
 for name, fn in (('bench', lambda: o['bench']()), ('flower_bench', lambda: o['bench'](True)), ('bird_bath', o['bath']), ('picnic_blanket', o['rug']), ('shallow_pond', lambda: o['pond'](1)), ('sitting_log', o['log'])):
     DEFS[name] = bare(fn())
+    for d in (d for d in decorations if d['definition'] == name):
+        shadows += shades(fn(), d['x'], d['y'], d['scale'])
 # What swings, apart from what holds it.
 whole = bare(o['swing'](0))
 DEFS['swing'] = o['line']('M-193 0 l36 -264 35 260', o['D'], 21) + o['line']('M-193 0 l36 -264 35 260', o['H'], 11) + o['line']('M121 0 l36 -264 35 260', o['D'], 21) + o['line']('M121 0 l36 -264 35 260', o['H'], 11) + o['r'](-184, -278, 368, 27, 9, o['P']) + ''.join(o['dot'](q, -248, 7, o['H'], o['D']) for q in (-69, 69)) + expand(g(o['bed'](7), -206, -2, .39))
@@ -382,11 +402,18 @@ lilies = [f for f in flat if f[0] == 'lily' or f[0].startswith('pad')]
 for f in [f for f in flat if f[0].startswith('rush')]:
     m = f[1]
     objects.append(dict(kind='rush', x=m[4], y=m[5], solid=[], parts=[[f[0], m[:4] + [0, 0]]]))
+taken = []
 for f in [f for f in flat if f[0] == 'rock']:
     m = f[1]
     w, h = abs(m[0]), abs(m[3])
-    objects.append(dict(kind='rock', x=m[4], y=m[5], solid=[[round(-50 * w), round(-22 * h), round(50 * w), round(2 * h)]], parts=[[f[0], m[:4] + [0, 0]]]))
-flat = [f for f in flat if f[0] != 'rock' and f not in glints and f not in lilies and not f[0].startswith('rush')]
+    # Astra drew rocks before every plant, so they sort by the back of the ground they stand on.
+    # Nobody's feet get between that and their front.
+    up = 21 * h
+    # The grass drawn over its corner goes with it.
+    beside = [t for t in flat if id(t) not in sunk and t[0].startswith('tuft') and abs(t[1][4] - m[4]) < 60 and 0 <= t[1][5] - m[5] < 30]
+    taken += beside
+    objects.append(dict(kind='rock', x=m[4], y=round(m[5] - up, 1), solid=[[round(-50 * w), round(up - 22 * h), round(50 * w), round(up + 2 * h)]], parts=[[f[0], m[:4] + [0, round(up, 2)]]] + [[t[0], t[1][:4] + [round(t[1][4] - m[4], 2), round(t[1][5] - m[5] + up, 2)]] for t in beside]))
+flat = [f for f in flat if f[0] != 'rock' and f not in taken and f not in glints and f not in lilies and not f[0].startswith('rush')]
 
 # Where a sitter's legs go under the water: the drawing again, only below the waterline.
 for name, level in (('bird_bath', -135), ('shallow_pond', -82)):
@@ -504,7 +531,7 @@ defs = re.search(r'<defs>.*?</defs>', ns['svg'](1, 1, ''), re.S).group(0)
 json.dump(dict(defs=defs, parts=parts), open('parts.json', 'w', encoding='utf8', newline='\n'), indent=0)
 open('base.svg', 'w', encoding='utf8', newline='\n').write(base_svg)
 layout = dict(play=play, glints=glints, lilies=lilies, world=[3072, 5376], garden=garden, fields=fields, plots=plots, decorations=decorations, water=water, bridge=dict(x=2083, y=4117, half=[126, 250]),
-              section=section, shadows=shadows, flat=flat, objects=sorted(objects, key=lambda q: q['y']))
+              section=section, shadows=shadows, under=under, sunk=sum(id(f) in sunk for f in flat), flat=flat, objects=sorted(objects, key=lambda q: q['y']))
 json.dump(layout, open('layout.json', 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
 print(len(parts), 'parts;', len(flat), 'marks on the ground;', len(shadows), 'shadows;', len(objects), 'things,', sum(len(q['parts']) for q in objects), 'pieces in them')
 from collections import Counter

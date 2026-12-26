@@ -5,7 +5,7 @@ import { gridTriangles, type Sheet } from './sheet';
 
 // The ground of the map (D-125): Astra's soft lawn and paths, the brook, and every small mark and
 // shadow on them. Nothing here is ever over a kid. Each layer is one mesh, so the whole ground is
-// five draws however much of it shows.
+// a handful of draws however much of it shows.
 
 const vertex = `
 in vec2 aPosition;
@@ -106,6 +106,8 @@ const GLINT_DRIFT = 26;
 
 export class Ground {
   readonly root = new Container({ label: 'ground' });
+  /** Shadows of what comes or changes while playing: plots, fields and the cottage add theirs. */
+  readonly under = new Container({ label: 'groundShadows' });
   private readonly water: PaintedMesh;
   /** What moves on the water: glints first, then the lilies. */
   private readonly rest: Float32Array;
@@ -129,7 +131,15 @@ export class Ground {
     this.middles = floating.flatMap(([, m]) => [m[4], m[5]]);
     this.flow = map.glints.map(([, m]) => flowAt(map, m));
     const shade = map.names.indexOf('shade');
-    this.root.addChild(lawn, brookMesh(map, strip), this.water, marksMesh(sheet, map.flat), marksMesh(sheet, map.shadows.map(([at, alpha]): GroundMark => [shade, at, null, alpha])));
+    this.root.addChild(
+      lawn,
+      marksMesh(sheet, map.flat.slice(0, map.sunk)),
+      brookMesh(map, strip),
+      this.water,
+      marksMesh(sheet, map.flat.slice(map.sunk)),
+      marksMesh(sheet, map.shadows.map(([at, alpha]): GroundMark => [shade, at, null, alpha])),
+      this.under,
+    );
     this.root.eventMode = 'none';
   }
 

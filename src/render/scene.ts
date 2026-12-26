@@ -279,7 +279,7 @@ export class MapScene {
     // The map, and what stands on it among the kids (D-125). Nothing of it takes a press.
     this.mapView = new MapView(art.map, art.textures.map, this.kidLayer);
     const { sheet } = this.mapView;
-    this.plotsView = new PlotsView(art.map.plots, sheet, this.kidLayer);
+    this.plotsView = new PlotsView(art.map.plots, sheet, this.kidLayer, this.mapView.ground.under);
     // Bought fields, their crops and their working kids (D-069). A costume still loading is
     // asked for; the kid is drawn once it's ready.
     this.fieldsView = art.farm

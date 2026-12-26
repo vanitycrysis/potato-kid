@@ -172,6 +172,11 @@ export class FieldsView {
     const bed = this.sheet.sprite('field');
     bed.position.set(site.worldGround[0], site.worldGround[1]);
     bed.scale.set(site.scale);
+    const shadow = this.sheet.shadow('field');
+    shadow.position.set(...site.worldGround);
+    shadow.scale.set(site.scale);
+    // Beds lie flat, so a neighbour's shadow may not fall on one: all shadows first.
+    this.root.addChildAt(shadow, 0);
     this.root.addChild(bed);
     const node: FieldNode = { bed, crops: [], bends: [], planted: '', food: null, pads: new Map(), views: new Map() };
     this.nodes[i] = node;

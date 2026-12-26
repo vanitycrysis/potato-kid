@@ -38,7 +38,7 @@ export function textureBytes(name: string, fullSize: [number, number]): number {
 }
 
 /** The map's drawings, kept with smaller copies too: zoomed far out they'd shimmer without. */
-const mapAtlas = byName.get('applebrook_parts');
+const shrunk = new Set(['applebrook_parts', 'applebrook_brook'].map((n) => byName.get(n)));
 
 /** How textures are fetched and freed (Pixi's Assets; injectable for tests). */
 export interface TextureLoader {
@@ -47,7 +47,7 @@ export interface TextureLoader {
 }
 
 const pixiLoader: TextureLoader = {
-  load: (url) => Assets.load<Texture>(url === mapAtlas ? { src: url, data: { autoGenerateMipmaps: true } } : url),
+  load: (url) => Assets.load<Texture>(shrunk.has(url) ? { src: url, data: { autoGenerateMipmaps: true } } : url),
   unload: (url) => Assets.unload(url),
 };
 

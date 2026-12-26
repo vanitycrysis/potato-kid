@@ -28,6 +28,7 @@ export class Cottage {
   private up = 1;
   private readonly door: Container;
   private readonly sprout: Bending;
+  private readonly shadow: Container;
   /** Seconds the door is still wanted open, and how open it is. */
   private wanted = 0;
   private open = 0;
@@ -36,7 +37,11 @@ export class Cottage {
     private readonly sheet: Sheet,
     private readonly at: MapData['garden'],
     layer: Container,
+    ground: Container,
   ) {
+    this.shadow = sheet.shadow('cottage');
+    this.shadow.position.set(at.x, at.y);
+    ground.addChild(this.shadow);
     this.root.position.set(at.x, at.y);
     this.root.scale.set(at.scale);
     this.root.zIndex = at.y;
@@ -93,6 +98,7 @@ export class Cottage {
       this.root.addChildAt(this.house, 0);
       this.sprout.mesh.position.set(ROOF.x * c.across, ROOF.y * c.up);
       this.sprout.mesh.scale.set(c.across, c.up);
+      this.shadow.scale.set(this.at.scale * c.across, this.at.scale);
     }
     if (t !== null) this.sprout.update(t);
     this.wanted = Math.max(0, this.wanted - dt);
@@ -135,7 +141,7 @@ export class MapView {
     this.sheet = new Sheet(map, tex('applebrook_parts'));
     this.ground = new Ground(map, this.sheet, tex('applebrook_ground'), tex('applebrook_brook'));
     this.scenery = new Scenery(map, this.sheet, kidLayer);
-    this.cottage = new Cottage(this.sheet, map.garden, kidLayer);
+    this.cottage = new Cottage(this.sheet, map.garden, kidLayer, this.ground.under);
     this.scenery.addCover(this.cottage.cover);
     const lantern = map.objects.find((o) => o.kind === 'lantern');
     if (lantern) {

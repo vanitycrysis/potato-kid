@@ -107,6 +107,7 @@ interface PlotNode {
   /** What is in the tub now. */
   inside: Container;
   key: string;
+  shadow: Container;
   bends: Bending[];
   plant: Container | null;
   sign: Sprite | null;
@@ -122,6 +123,8 @@ export class PlotsView {
     private readonly places: readonly PlotPlace[],
     private readonly sheet: Sheet,
     private readonly kidLayer: Container,
+    /** Where shadows lie: on the ground, under every kid. */
+    private readonly ground: Container,
   ) {}
 
   /** One frame: `t` seconds of wind (null: still), `zoom` CSS px per world unit. */
@@ -150,6 +153,7 @@ export class PlotsView {
     while (this.nodes.length > plots.length) {
       const gone = this.nodes.pop()!;
       gone.glow.destroy();
+      gone.shadow.destroy({ children: true });
       gone.root.destroy({ children: true });
     }
   }
@@ -164,6 +168,10 @@ export class PlotsView {
     glow.position.set(p.x, p.y);
     glow.scale.set(p.scale);
     glow.visible = false;
+    const shadow = this.sheet.shadow('plot');
+    shadow.position.set(p.x, p.y);
+    shadow.scale.set(p.scale);
+    this.ground.addChild(shadow);
     this.glow.addChild(glow);
     const root = new Container({ eventMode: 'none', zIndex: p.y });
     root.position.set(p.x, p.y);
@@ -171,7 +179,7 @@ export class PlotsView {
     const inside = new Container();
     root.addChild(this.sheet.sprite('plot'), inside);
     this.kidLayer.addChild(root);
-    return { glow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [] };
+    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [] };
   }
 
   private fill(node: PlotNode, now: ReturnType<typeof plotShows>, place: PlotPlace): void {

@@ -1,4 +1,4 @@
-import { Rectangle, Sprite, Texture } from 'pixi.js';
+import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { MapData, Placed } from '../content/artData';
 
 /** The map's sheet of drawings (D-125): every part is cut from one texture, so they draw together. */
@@ -42,6 +42,19 @@ export class Sheet {
     s.anchor.set((-ox * k) / w, (-oy * k) / h);
     s.eventMode = 'none';
     return s;
+  }
+
+  /** The soft shadow of a plot, a field or the cottage, for the ground under every kid. */
+  shadow(of: keyof MapData['under']): Container {
+    const all = new Container({ eventMode: 'none' });
+    for (const [[a, , , d, x, y], alpha] of this.map.under[of]) {
+      const s = this.sprite('shade');
+      s.position.set(x, y);
+      s.scale.set(a, d);
+      s.alpha = alpha;
+      all.addChild(s);
+    }
+    return all;
   }
 
   /**
