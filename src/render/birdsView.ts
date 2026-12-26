@@ -17,18 +17,22 @@ interface Box {
 }
 /** The birdhouse's opening. */
 const HOLE = { x: 0, y: -204, r: 28 };
-/** What each one's canvas takes in about its place: all of the bath and its drops, or the birdhouse's front. */
-const BATH: Box = { left: -160, top: -300, right: 175, bottom: -100 };
-const HOUSE: Box = { left: -90, top: -290, right: 90, bottom: -110 };
-/** About the feet of one that flies or hops, for a robin of size 1. */
-const BIRD: Box = { left: -92, top: -112, right: 92, bottom: 40 };
-/** Canvas pixels for each world unit: as the screen shows it, in steps, up to this. */
-const SHARPEST = 3;
+/** What each one's canvas takes in about its place, over its whole scene: the bath and its drops, or the birdhouse's door. */
+const BATH: Box = { left: -111, top: -289, right: 125, bottom: -130 };
+const HOUSE: Box = { left: -44, top: -231, right: 46, bottom: -151 };
+/** About the feet of one that flies or hops, for a robin of size 1; and the largest one flies. */
+const BIRD: Box = { left: -57, top: -85, right: 57, bottom: 7 };
+const LARGEST = 1.17;
+/** Canvas pixels for each world unit: as the screen shows it, in steps, up to a phone's nearest zoom. */
+const SHARPEST = 1.5;
 const STEP = 0.5;
+const room = (b: Box, k = 1): number => 4 * Math.ceil((b.right - b.left) * k * SHARPEST) * Math.ceil((b.bottom - b.top) * k * SHARPEST);
+/** The most all four canvases ever take as textures (`budget.test.ts`). */
+export const BIRD_BYTES = room(BATH) + room(HOUSE) + 2 * room(BIRD, LARGEST);
 /** Over every kid while it flies: it fades over a face like all the rest (D-045). */
 const ALOFT = 5e5;
-/** The part of it that hides a face, about its feet at size 1. */
-const BODY = { x: 0, y: -30, rx: 44, ry: 34 };
+/** A pixel of it at least this solid (0 to 255) hides what is under it. */
+const SOLID = 40;
 const LINE = '#e6ffef';
 
 /** One robin's canvas on the map. */
@@ -36,11 +40,11 @@ class Drawn {
   readonly sprite = new Sprite({ texture: Texture.EMPTY, eventMode: 'none', visible: false });
   readonly cover: Cover;
   private readonly canvas = document.createElement('canvas');
-  private readonly c = this.canvas.getContext('2d')!;
+  private readonly c = this.canvas.getContext('2d', { willReadFrequently: true })!;
   private key = '';
-  /** Where it was drawn last, about its place. */
-  private at: Spot = { x: 0, y: 0 };
-  private k = 1;
+  private scale = 1;
+  /** Its picture's pixels, read only when a kid's face is somewhere under it. */
+  private pixels: Uint8ClampedArray | null = null;
 
   constructor(readonly place: Spot) {
     this.cover = {
@@ -48,7 +52,7 @@ class Drawn {
       x: place.x,
       y: place.y,
       sides: { left: 0, top: 0, right: 0, bottom: 0 },
-      shapes: [(x, y) => this.sprite.visible && ((x - this.at.x - BODY.x * this.k) / (BODY.rx * this.k)) ** 2 + ((y + this.cover.y - this.place.y - this.at.y - BODY.y * this.k) / (BODY.ry * this.k)) ** 2 < 1],
+      shapes: [(x, y) => this.solid(this.cover.x + x, this.cover.y + y)],
     };
   }
 
@@ -63,24 +67,31 @@ class Drawn {
     const b = box ?? { left: BIRD.left * bird.k, right: BIRD.right * bird.k, top: BIRD.top * bird.k, bottom: BIRD.bottom * bird.k };
     const from = box ? { x: 0, y: 0 } : { x: bird.x, y: bird.y };
     const [x, y] = [this.place.x + from.x + b.left, this.place.y + from.y + b.top];
-    this.at.x = bird.x;
-    this.at.y = bird.y;
-    this.k = bird.k;
     this.cover.y = z;
-    const mid = { x: bird.x + BODY.x * bird.k, y: this.place.y + bird.y + BODY.y * bird.k - z };
-    Object.assign(this.cover.sides, { left: mid.x - BODY.rx * bird.k, right: mid.x + BODY.rx * bird.k, top: mid.y - BODY.ry * bird.k, bottom: mid.y + BODY.ry * bird.k });
+    Object.assign(this.cover.sides, { left: from.x + b.left, right: from.x + b.right, top: y - z, bottom: y + b.bottom - b.top - z });
     this.sprite.visible = x < view.right && y < view.bottom && x + b.right - b.left > view.left && y + b.bottom - b.top > view.top;
     if (!this.sprite.visible) return this.hide();
     this.sprite.zIndex = z;
     this.sprite.position.set(x, y);
     this.fit(Math.ceil((b.right - b.left) * scale), Math.ceil((b.bottom - b.top) * scale));
     this.sprite.scale.set(1 / scale);
+    this.scale = scale;
+    this.pixels = null;
     this.c.setTransform(1, 0, 0, 1, 0, 0);
     this.c.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.c.setTransform(scale, 0, 0, scale, -(from.x + b.left) * scale, -(from.y + b.top) * scale);
     this.c.lineCap = this.c.lineJoin = 'round';
     paint(this.c, bird);
     this.sprite.texture.source.update();
+  }
+
+  /** Whether it is drawn at world point (x, y): its wings, tail and bill as well as its body (Codex review, #168). */
+  private solid(x: number, y: number): boolean {
+    const { width, height } = this.canvas;
+    const [i, j] = [Math.floor((x - this.sprite.x) * this.scale), Math.floor((y - this.sprite.y) * this.scale)];
+    if (!this.sprite.visible || i < 0 || j < 0 || i >= width || j >= height) return false;
+    this.pixels ??= this.c.getImageData(0, 0, width, height).data;
+    return this.pixels[4 * (j * width + i) + 3]! > SOLID;
   }
 
   /** A canvas of this size, kept while it stays the same. */

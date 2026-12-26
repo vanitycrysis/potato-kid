@@ -297,6 +297,8 @@ export class PlotsView {
 
   /** What of a plot can hide a kid now: its plant as grown as it is, and a ripe one's sign, as large as it is drawn. */
   private shape(node: PlotNode, place: PlotPlace, stage: PlotStage): void {
+    // One that was harvested or called off still stands there while it fades (Codex review, #168).
+    if (node.gone) return;
     const full = node.plant && stage === 'ripe' && node.grown > GROWTH.leaves;
     // By its height: of the full plant, or of the shoot with its first two leaves.
     const k = node.plant ? place.scale * (full ? node.plant.root.scale.x : Math.min(1, node.plant.height / GROWN_TIP)) : 0;

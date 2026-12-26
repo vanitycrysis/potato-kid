@@ -117,6 +117,21 @@ describe('drawing plots (§27.6)', () => {
     }
   });
 
+  it('a harvested plant and its sign hide what is behind them until they have faded (Codex review, #168)', () => {
+    const covers: Cover[] = [];
+    const plots = new PlotsView(map.plots, sheet, new Container(), new Container(), (c) => covers.push(c));
+    const p = map.plots[0]!;
+    const r = readySignRect(sign, p, 0.4);
+    const kid = { x: p.x, y: p.y - 60, faceX: (r.left + r.right) / 2, faceY: r.top + 14, site: null };
+    plots.update([growing(grow)], grow, 0.4, 0);
+    for (const t of [0.01, 0.2, 0.4]) {
+      plots.update([{ seed: null }], grow, 0.4, t, 0.1);
+      expect(hides(covers[0]!, kid), `${t} s`).toBe(true);
+    }
+    for (const t of [0.6, 0.8, 1]) plots.update([{ seed: null }], grow, 0.4, t, 0.2);
+    expect(hides(covers[0]!, kid)).toBe(false);
+  });
+
   it('keeps in step with a save that has fewer plots', () => {
     const { layer, ground, plots } = view();
     plots.update([growing(10), filling(2)], grow, 0.4, null);

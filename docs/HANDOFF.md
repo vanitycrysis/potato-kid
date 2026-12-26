@@ -49,7 +49,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **2. FIELD-NOTES** (#166) is merged (2026-12-26). How it is made: `docs/UI.md`, "How it looks". Left as remarks: a hard edge where a scrolled page is cut, sideways phones, the page height that jumps from Notebook to Capacity.
 
-**3. The owner approved MOCKUPS-2 on 2026-12-26** (D-128): the page turn, the birds, the bending motion and plots A. Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. Astra made the four changes, and fresh reviewers accepted them against those notes (`../potato-kid-review-84/.review/page-owner-r1/`, `birds-owner-r2/`). The page turn is in the game with this pull request (branch `claude/page-turn`; `docs/UI.md`, "The Dex's pages"). The robins, plots A and the bending motion are on `claude/map-life` in `../potato-kid-work2` (MAP-LIFE).
+**3. The owner approved MOCKUPS-2 on 2026-12-26** (D-128): the page turn, the birds, the bending motion and plots A. Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. Astra made the four changes, and fresh reviewers accepted them against those notes (`../potato-kid-review-84/.review/page-owner-r1/`, `birds-owner-r2/`). The page turn is in the game (#167, merged; `docs/UI.md`, "The Dex's pages"). The robins, plots A and the bending motion go in with #168 (MAP-LIFE; `docs/RENDERING.md`, "The robins").
 
 **4. Then one new build** for the owner, not one after each merge, with short videos of the page turn and the birds. It is not the approval of the MVP.
 

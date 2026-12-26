@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { content } from '../content';
 import { kidRig, kidWild, trimData, wildAssets, wildPoses, wildStand } from '../content/artData';
 import { POSE_BYTES } from './art';
+import { BIRD_BYTES } from './birdsView';
 
 // ROSTER-SCALE texture budget (D-127: decoded textures under 48 MiB, D-046: ~500 types).
 // Sizes come from the exported PNGs' own headers, so this measures what the game loads.
@@ -44,7 +45,7 @@ describe('texture budget (ROSTER-SCALE)', () => {
     }
   });
 
-  it('shared art, the worst-case costumes on a full map with full fields, and the poses’ store fit in 48 MiB', () => {
+  it('shared art, the worst-case costumes on a full map with full fields, the robins and the poses’ store fit in 48 MiB', () => {
     const shared = [...bytes].filter(([n]) => !costumeAssets.has(n)).reduce((s, [, b]) => s + b, 0);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);
@@ -55,8 +56,8 @@ describe('texture budget (ROSTER-SCALE)', () => {
     const garden = Object.keys(b.spawnWeights);
     const heaviest = types.filter((t) => !garden.includes(t)).map(costumeBytes).sort((x, y) => y - x).slice(0, residents);
     const worst = [...garden.map(costumeBytes), ...heaviest].reduce((s, x) => s + x, 0);
-    const all = shared + worst + POSE_BYTES;
-    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${residents} heaviest costumes and the Garden's ${(worst / MiB).toFixed(2)} MiB + poses ${(POSE_BYTES / MiB).toFixed(2)} MiB = ${(all / MiB).toFixed(2)} MiB`);
+    const all = shared + worst + POSE_BYTES + BIRD_BYTES;
+    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${residents} heaviest costumes and the Garden's ${(worst / MiB).toFixed(2)} MiB + poses ${(POSE_BYTES / MiB).toFixed(2)} MiB + robins ${(BIRD_BYTES / MiB).toFixed(2)} MiB = ${(all / MiB).toFixed(2)} MiB`);
     expect(all).toBeLessThan(BUDGET);
   });
 

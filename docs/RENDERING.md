@@ -38,9 +38,10 @@ Motion v1 already helps a little: poses change 12 times a second, not every fram
 
 ## The robins (D-128)
 
-Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each one in sight is drawn on its own small canvas every frame and goes to the graphics chip as a small texture, sharp at any zoom. That costs about 0.2 ms a robin on a computer at full speed, and nothing for one out of sight or away. Two things to keep:
+Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each one in sight is drawn on its own small canvas every frame and goes to the graphics chip as a small texture. That costs about 0.2 ms a robin on a computer at full speed, and nothing for one out of sight or away. Things to keep:
 
-- A robin that is away has a cover without width, so no kid is checked against it (that alone was half of what the robins cost).
+- **Room:** each canvas is just as large as its robin's whole scene needs, at the sharpness of a phone's nearest zoom. All four take 0.63 MiB together, which the budget test counts (`BIRD_BYTES`). A new pose that reaches further needs a larger box, or it is cut off.
+- **Faces:** what of a robin hides a kid's face is read from its drawn pixels, wings and all. A robin that is away has a cover without width, so no kid is checked against it (that alone was half of what the robins cost).
 - A robin comes from past the edge of the screen and leaves over it. Where nobody looks, it is simply there or gone.
 
-With 48 kids on a computer slowed four times, a frame takes as long as before in the opening view (8.8 ms) and 0.7 ms longer zoomed out (10.9 ms).
+With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). Seen in the same test, before and after: one frame of about 55 ms some 13 seconds after the start (about 13 ms at full speed), not yet looked into.
