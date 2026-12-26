@@ -238,6 +238,7 @@ export class LazyPortraits {
   private io: IntersectionObserver | null = null;
   private root: Element | null | undefined = undefined;
   private readonly waiting = new Map<Element, () => void>();
+  private static readonly watching = new Set<LazyPortraits>();
 
   constructor(
     private readonly rig: KidRig,
@@ -275,6 +276,21 @@ export class LazyPortraits {
       { root, rootMargin: `${this.sizePx + 80}px 0px` },
     );
     for (const box of this.waiting.keys()) this.io.observe(box);
+    LazyPortraits.watching.add(this);
+  }
+
+  /** Composes now what is in view: a page about to be copied can't wait for the next look (`bookTurn.ts`). */
+  static show(): void {
+    for (const list of LazyPortraits.watching) {
+      const view = list.root?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight };
+      for (const [box, compose] of [...list.waiting]) {
+        const r = box.getBoundingClientRect();
+        if (!r.height || r.bottom < view.top || r.top > view.bottom) continue;
+        list.waiting.delete(box);
+        list.io?.unobserve(box);
+        compose();
+      }
+    }
   }
 
   /** The list is gone: nothing waits any more. */
@@ -283,6 +299,7 @@ export class LazyPortraits {
     this.io = null;
     this.root = undefined;
     this.waiting.clear();
+    LazyPortraits.watching.delete(this);
   }
 
   /** Portraits still waiting (tests). */

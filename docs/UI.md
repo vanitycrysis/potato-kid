@@ -13,6 +13,7 @@ Every menu is a bound field book, or a loose note on the garden. The owner appro
 | Colours | `art/data/ui_v2.json`, on screen as `--ui-<name>` (`applyTokens` in `hud.ts`) |
 | Look | `book.css`, after `hud.css` and `sheets.css`, which hold the layout |
 | Motion | `motion.ts`: Astra's curves, played by the browser itself, so at 120 Hz too. The fence (`fence.ts`), a new kid (`newKidShow.ts`), night over the garden for a Rare (`src/render/night.ts`) |
+| The Dex's pages | `page-turn.js` is Astra's: it prints a page and curls it round the rings in WebGL. `bookTurn.ts` joins it to the game: the real page changes at once and has the tap and the focus; a copy of the old one, or of the one that comes back, turns over it for 350 ms and is gone. Pictures are embedded ahead (`keepPictures`), so a tap costs about 15 ms on a computer. No turn under reduced motion, in a tight or page layout, or without WebGL 2: the page changes at once |
 
 A book page is the ordinary sheet; `look: 'panel'` makes it a loose note as tall as its words (Welcome back, Dex milestone).
 

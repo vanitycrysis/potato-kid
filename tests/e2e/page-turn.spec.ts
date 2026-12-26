@@ -1,0 +1,94 @@
+import { expect, test, type Page } from '@playwright/test';
+import { boot } from './helpers';
+
+// The Dex's pages turn like paper (D-126, D-128). What turns is a picture: the real page is
+// there, and takes taps, from the moment of the tap.
+
+const KINDS = ['fire', 'water', 'snow', 'wind', 'gift', 'acorn'];
+
+async function openDex(page: Page): Promise<void> {
+  await boot(page, '?seed=3&debug=1&arrivals=0&lessons=0&calm=1&turn=1');
+  await page.evaluate((all) => all.forEach((t) => window.__PK__!.debugKnow!(t)), KINDS);
+  await page.locator('[data-nav=dex]').click();
+  await expect(page.locator('.sheet[data-key=dex]')).toBeVisible();
+  // Up, and its first print made.
+  await page.waitForFunction(() => document.querySelector('.sheet')!.getAnimations().length === 0);
+  await page.waitForTimeout(1200);
+}
+/** The real page, not a picture of one. */
+const REAL = '.sheet[data-key=dex] > .sheet-body';
+const settled = (page: Page) => expect(page.locator('.book-turn')).toHaveCount(0);
+
+test('a tap shows the new page under the turning one at once, with its focus, and the picture goes', async ({ page }) => {
+  await openDex(page);
+  const seen = await page.evaluate(async (real) => {
+    const out: { turning: boolean; inert: boolean; pressed: string | null | undefined; hit: boolean }[] = [];
+    let curled = false;
+    new MutationObserver((all) => (curled ||= all.some((m) => [...m.addedNodes].some((n) => n instanceof Element && (n.matches('canvas') || n.querySelector('canvas') !== null))))).observe(document.querySelector('.sheet')!, { childList: true, subtree: true });
+    document.querySelector<HTMLElement>(`${real} [data-segment=special]`)!.click();
+    const t0 = performance.now();
+    do {
+      const stack = document.querySelector<HTMLElement>('.book-turn');
+      const tile = document.querySelector<HTMLElement>(`${real} [data-kid=gift]`)!;
+      const r = tile.getBoundingClientRect();
+      out.push({
+        turning: !!stack,
+        inert: stack?.inert ?? true,
+        pressed: document.querySelector(`${real} [data-segment=special]`)?.getAttribute('aria-pressed'),
+        hit: tile.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)),
+      });
+      await new Promise((done) => requestAnimationFrame(done));
+    } while (document.querySelector('.book-turn') && performance.now() - t0 < 5000);
+    return { out, curled };
+  }, REAL);
+  expect(seen.out[0]!.turning).toBe(true);
+  expect(seen.curled).toBe(true);
+  for (const s of seen.out) expect(s).toMatchObject({ inert: true, pressed: 'true', hit: true });
+  await settled(page);
+  await expect(page.locator(`${REAL} [data-kid=gift]`)).toBeVisible();
+});
+
+test('quick taps, there and back, end on the right page and leave nothing behind', async ({ page }) => {
+  await openDex(page);
+  const tap = (sel: string) => page.evaluate((s) => document.querySelector<HTMLElement>(s)!.click(), sel);
+  await tap(`${REAL} [data-segment=special]`);
+  await page.waitForTimeout(60);
+  await tap(`${REAL} [data-segment=ordinary]`);
+  await page.waitForTimeout(90);
+  await tap(`${REAL} [data-segment=rare]`);
+  await tap('#dex-tab-recipes');
+  await page.waitForTimeout(40);
+  await tap('#dex-tab-kids');
+  await page.waitForTimeout(40);
+  await tap(`${REAL} [data-segment=ordinary]`);
+  await tap(`${REAL} [data-kid=fire]`);
+  await page.waitForTimeout(120);
+  await tap('.sheet > .sheet-page-nav .sheet-page-back');
+  await page.waitForTimeout(50);
+  await tap(`${REAL} [data-kid=water]`);
+  await settled(page);
+  await expect(page.locator('.dex-detail-name')).toHaveText('Water Kid');
+  await expect(page.locator('.sheet-shelf')).toBeHidden();
+  await expect(page.locator('.sheet[data-key=dex] > .sheet-body')).toHaveCount(1);
+  await page.locator('.sheet-page-back').click();
+  await settled(page);
+  await expect(page.locator('.sheet-shelf')).toBeVisible();
+  await expect(page.locator('.dex-tabs')).toHaveAttribute('style', '');
+  await expect(page.locator(`${REAL} [data-kid=water]`)).toBeFocused();
+});
+
+test('closed in the middle of a turn, the book goes; reduced motion turns nothing', async ({ page }) => {
+  await openDex(page);
+  await page.evaluate((real) => document.querySelector<HTMLElement>(`${real} [data-segment=special]`)!.click(), REAL);
+  await page.waitForTimeout(80);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.sheet[data-key=dex]')).toHaveCount(0);
+  await expect(page.locator('.book-turn')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openDex(page);
+  const pictures = await page.evaluate((real) => {
+    document.querySelector<HTMLElement>(`${real} [data-segment=special]`)!.click();
+    return document.querySelectorAll('.turn-page').length;
+  }, REAL);
+  expect(pictures).toBe(0);
+});

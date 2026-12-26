@@ -94,6 +94,45 @@
   /* As many whole rings as there is room for. */
   background: var(--ui-ring) 0 0 / 32px 66px no-repeat round;
   pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+/* The pages that turn (bookTurn.ts): pictures of the real one over it, on its paper. The rings lie
+   between a flat page and one that curls (page-turn.js), so nothing here stacks by itself. */
+.book-turn {
+  position: absolute;
+  inset: 8px 12px 15px 11px;
+  pointer-events: none;
+}
+.book-turn.is-warming {
+  opacity: 0;
+}
+.turn-page {
+  position: absolute;
+  inset: 0 0 auto;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.turn-inside {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.turn-page.at-shelf {
+  border-radius: 8px 8px 0 0;
+}
+.turn-page.is-filled::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--paper);
+  box-sizing: border-box;
+  border: 1.3px solid var(--ui-pageEdge);
+  border-radius: 8px;
+  background: var(--page);
 }
 /* A loose note as a sheet (Welcome back), and layouts that scroll as one: no binding. */
 .sheet[data-look='panel']::before,
@@ -1771,6 +1810,14 @@ button.dex-tile:active {
 }
 .sheet[data-key='dex'] > .sheet-shelf[hidden] {
   display: none;
+}
+/* The ribbons alone, over a page that has none, until the one they belong to has turned. */
+.sheet[data-key='dex'] > .sheet-shelf.is-leaving {
+  position: absolute;
+  margin: 0;
+  border-color: transparent;
+  background: none;
+  pointer-events: none;
 }
 .dex-tabs {
   position: absolute;

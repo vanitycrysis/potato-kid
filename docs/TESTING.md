@@ -38,6 +38,8 @@ One spec file per area, with shared helpers in `tests/e2e/helpers.ts` (`boot`, `
 
 **The line boil is off** with `?debug=1` or `?calm=1`, so pictures repeat and CI's software renderer is spared a pass a frame; `&boil=1` turns it on (`line-boil.spec.ts`).
 
+**The Dex's pages change at once** with `?debug=1` or `?calm=1`: a turning page is a second one on the screen for a moment, which a test would find. `&turn=1` turns them (`page-turn.spec.ts`).
+
 **Where kids stand.** With `?debug=1&calm=1` nothing wanders and no kid starts on the map; `debugAdd(type, x, y, look)` places one. Scenery moves a kid as it is placed if its box does not fit, sometimes onto a recipe partner, which then fuses.
 
 - The widest patch clear of scenery lies before the cottage: x from 576 to 2184, y from 2808 to 3144 (feet; two rows of kids). The next are x 648 to 2256, y 648 to 936, before the far fields are bought, and x 528 to 864, y 3768 to 4488. Stand grids and crowds there, and check that every kid is where it was put. Scenery stops only a kid's feet, 84 units wide and 44 deep.

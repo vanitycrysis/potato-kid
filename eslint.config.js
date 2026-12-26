@@ -2,7 +2,8 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['.review', 'dist', 'android', 'node_modules', 'playwright-report', 'test-results'] },
+  // Astra's modules stay as delivered (their types are beside them).
+  { ignores: ['src/ui/page-turn.js', 'src/render/robin/*.js', '.review', 'dist', 'android', 'node_modules', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

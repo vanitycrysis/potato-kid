@@ -99,6 +99,8 @@ async function boot(): Promise<void> {
     tutorialAuto: !testing || params.get('tutorial') === '1',
     arrivals: !testing || params.get('arrivals') === '1',
     lessons: !testing || params.get('lessons') === '1',
+    // A turning page is a second one on the screen for a moment, which a test would find.
+    pageTurn: !testing || params.get('turn') === '1',
   });
   // Codex's cues and music (ART_AUDIO_PLAN): one cue per sim step, volumes from Settings.
   // Not in read-only mode: the game is frozen there and has no lifecycle to pause it

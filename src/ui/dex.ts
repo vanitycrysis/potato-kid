@@ -4,6 +4,7 @@ import type { Content, KidId, RecipeDef } from '../content/types';
 import { pairKey } from '../content/validate';
 import type { MapScene } from '../render/scene';
 import type { BuildingSheets } from './buildings';
+import { BookTurn, type Way } from './bookTurn';
 import { el, icon, shortName, tierLabel, tierName } from './dom';
 import { homeSection, type HomeSection } from './dexHome';
 import { formatRate } from './format';
@@ -26,6 +27,7 @@ const TABS: [Tab, string][] = [
 ];
 
 interface Shown {
+  turn: BookTurn;
   sheet: OpenSheet;
   tabs: Map<Tab, HTMLButtonElement>;
   /** The tab's own fixed content, below the tab strip (the Compendium's balances). */
@@ -73,6 +75,9 @@ const SEGMENTS: { id: Segment; label: string }[] = [
   { id: 'special', label: 'Specials' },
   { id: 'rare', label: 'Rares' },
 ];
+
+/** Names one page of the book: a list, or one kid's own. */
+const pageKey = (tab: Tab, segment: Segment, kid: KidId | null): string => (tab === 'kids' ? `kids/${segment}/${kid ?? ''}` : tab);
 
 export class Dex {
   private tab: Tab = 'kids';
@@ -191,16 +196,31 @@ export class Dex {
     sheet.body.append(panel);
     // Lazy portraits re-target as soon as what scrolls changes.
     sheet.body.closest('.sheet')?.addEventListener(SCROLLER_CHANGE, () => this.update());
-    this.shown = { sheet, tabs, tabBar, kids: null, recipes: null, compendium: null, panel, onMap, find, found };
+    const turn = new BookTurn(sheet.body.closest<HTMLElement>('.sheet')!, sheet.shelf, strip, () => !this.sheets.turns);
+    sheet.body.closest('.sheet')?.addEventListener(SCROLLER_CHANGE, () => turn.finish());
+    // Once the book is up and nothing waits.
+    window.setTimeout(() => void turn.warm(), 700);
+    this.shown = { turn, sheet, tabs, tabBar, kids: null, recipes: null, compendium: null, panel, onMap, find, found };
     this.render(kid, focusKid);
   }
 
   /** Switches tab, keeping each list's place (GUI_MVP §7). */
   private select(tab: Tab): void {
     if (!this.shown || tab === this.tab) return;
-    this.remember();
-    this.tab = tab;
-    this.render();
+    const at = (t: Tab) => TABS.findIndex(([id]) => id === t);
+    // Kids opens again on the kid it was left on.
+    const kid = tab === 'kids' && this.detail && this.discovered(this.detail.kid) ? this.detail.kid : null;
+    this.turnTo(at(tab) > at(this.tab) ? 'forward' : 'back', pageKey(tab, kid ? this.segmentOf(kid) : this.segment, kid), () => {
+      this.remember();
+      this.tab = tab;
+      this.render();
+    });
+  }
+
+  /** Turns the book's page (D-126): `change` writes the new one, at once. */
+  private turnTo(way: Way, to: string, change: () => void): void {
+    const s = this.shown;
+    if (s) s.turn.go(way, pageKey(this.tab, this.segment, s.kids?.showing ?? null), to, change);
   }
 
   /** Records the current list's scroll, for when its tab (or the Dex) comes back. */
@@ -278,7 +298,7 @@ export class Dex {
     // One kid's page has its own head: Back, and no tools.
     const page = this.tab === 'kids' && !!s.kids?.showing;
     s.onMap.hidden = page;
-    s.sheet.shelf.hidden = page;
+    s.turn.shelfHidden(page);
     s.find.hidden = page || this.tab !== 'kids';
     s.found.node.hidden = page || this.tab === 'compendium';
     if (this.tab === 'compendium') {
@@ -300,6 +320,7 @@ export class Dex {
   private closed(): void {
     const s = this.shown;
     this.shown = null;
+    s?.turn.finish();
     s?.kids?.dispose();
     s?.recipes?.dispose();
     s?.compendium?.dispose();
@@ -364,13 +385,16 @@ export class Dex {
       b.dataset.segment = sg.id;
       b.addEventListener('click', () => {
         if (sg.id === this.segment) return;
-        this.segmentScroll[this.segment] = this.sheets.snapshot()?.scrollTop ?? 0;
-        this.segment = sg.id;
-        field.value = this.filter;
-        showFinder();
-        known = -1;
-        panel.update();
-        this.shown?.sheet.scrollTo(this.segmentScroll[sg.id]);
+        const at = (id: Segment) => SEGMENTS.findIndex((q) => q.id === id);
+        this.turnTo(at(sg.id) > at(this.segment) ? 'forward' : 'back', pageKey('kids', sg.id, null), () => {
+          this.segmentScroll[this.segment] = this.sheets.snapshot()?.scrollTop ?? 0;
+          this.segment = sg.id;
+          field.value = this.filter;
+          showFinder();
+          known = -1;
+          panel.update();
+          this.shown?.sheet.scrollTo(this.segmentScroll[sg.id]);
+        });
       });
       segmentButtons.set(sg.id, b);
       segments.append(b);
@@ -489,7 +513,7 @@ export class Dex {
     b.type = 'button';
     b.dataset.kid = type;
     b.setAttribute('aria-label', `${k.name}, ${tierName(k)}`);
-    b.addEventListener('click', () => this.showDetail(type));
+    b.addEventListener('click', () => this.turnTo('forward', pageKey('kids', this.segment, type), () => this.showDetail(type)));
     return b;
   }
 
@@ -507,7 +531,7 @@ export class Dex {
     if (!p.showing) this.segmentScroll[this.segment] = this.sheets.snapshot()?.scrollTop ?? 0;
     p.showing = type;
     const k = this.kid(type);
-    const back = this.shown!.sheet.setBack({ label: 'Back to kids', run: () => this.hideDetail() })!;
+    const back = this.shown!.sheet.setBack({ label: 'Back to kids', run: () => this.turnTo('back', pageKey('kids', this.segment, null), () => this.hideDetail()) })!;
     const foundBox = el('div', 'dex-found');
     p.refreshFound = () => {
       p.foundShown = this.game.state.discoveredRecipes.length;

@@ -132,7 +132,7 @@ export class Hud {
      * Offer the introduction on a first run, and show lessons: off in tests unless asked for
      * (`?tutorial=1`, `?lessons=1`).
      */
-    private readonly options: { tutorialAuto: boolean; arrivals: boolean; lessons: boolean } = { tutorialAuto: true, arrivals: true, lessons: true },
+    private readonly options: { tutorialAuto: boolean; arrivals: boolean; lessons: boolean; pageTurn?: boolean } = { tutorialAuto: true, arrivals: true, lessons: true },
   ) {
     this.applyTokens();
     // A save from before lessons adopts them now, from the old tutorial's record and its own
@@ -205,6 +205,7 @@ export class Hud {
       () => [this.top, tray, document.getElementById('app')!].filter(Boolean),
       () => (this.banners.childElementCount ? this.banners.getBoundingClientRect().height + 8 : 0),
       matchMedia('(prefers-reduced-motion: reduce)').matches,
+      options.pageTurn ?? true,
     );
     this.notes = new PlantingNotes(settings);
     this.arrivals = new Arrivals(scene, content, () => this.save.readOnly);
@@ -456,9 +457,9 @@ export class Hud {
     const type = uiData?.typography as { family: string; fallback: string } | undefined;
     if (type) {
       s.setProperty('--ui-font', `"${type.family}", ${type.fallback}`);
-      const face = new FontFace(type.family, `url("${fontUrl}")`, { display: 'swap' });
-      document.fonts.add(face);
-      face.load().catch(() => {});
+      // As a style, not a FontFace: the page that turns is printed with the styles there are (D-126).
+      document.head.append(el('style', '', `@font-face { font-family: "${type.family}"; src: url("${fontUrl}"); font-display: swap; }`));
+      document.fonts.load(`16px "${type.family}"`).catch(() => {});
     }
   }
 
