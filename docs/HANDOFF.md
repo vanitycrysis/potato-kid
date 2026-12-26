@@ -47,9 +47,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **1. APPLEBROOK** (#165) is in. The owner looks at it on the S26 Ultra: the look, and how smoothly it runs. Until they approve the mock-ups the map has no birds, and plain Empty and Filling plots.
 
-**2. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`) is next: work in progress, no pull request yet. What is done and what is left stands in that branch's copy of this page.
+**2. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`): built, no pull request yet. How it is made: `docs/UI.md`, "How it looks". Astra's drawing code is in `art/field-notes/`. Photographs of every screen: `node .review/menus.mjs all m` with `npx vite --port 5210 --strictPort` running; the approved screens are `.review/target1.png` to `target4.png`. Left: the browser tests that still expect the old menus, the full `npm run art:export`, a fresh `art-reviewer`, `/codex:review`, the pull request.
 
-**3. Page turn**: Astra's last fix (Back from a kid, then a second tap while the page still turns, made the footer's ribbons flicker). Prompt: `.review/kit/mockups-2-page-fix3c.md`, output: `.review/codex/m2-page-5.txt`, both in `potato-kid-claude`. A fresh reviewer looks at it, then it waits for the owner.
+**3. Page turn**: Astra's last fix is accepted by a fresh reviewer (`../potato-kid-review-84/.review/page-turn-r4/findings.md`). It waits for the owner; then `page-turn.mjs` goes into `src/ui/dex.ts`.
 
 **4. Waiting for the owner**: the page turn's video; birds and bending motion; plots A (little sprouts) or B (seed markers, Astra's advice). None of these goes in before they answer.
 
