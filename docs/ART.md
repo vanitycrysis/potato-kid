@@ -15,7 +15,7 @@ Since 2026-12-22 Codex draws the art and Claude reviews it (D-107, replacing D-0
 | A potato kid of its thing | Not just the thing. Ask what a kid of tea wears or does: it holds its cup with the tea bag over the rim, rather than carrying a teapot on its head | D-116 |
 | No stem | No stroke on top of the head. One exception: Mushroom's cap stands on a tiny mushroom stem, which is part of the mushroom | D-097, D-115 |
 | Props are held | A prop in a hand overlaps the arm stroke in every pose. Parts of one object connect in every pose. An arm that moves really moves: it never just gets thicker | D-098 |
-| Kids never overlap | A kid's drawings stay inside its lifetime box (plus the motion margin) in every pose and every frame of the clips it lives in | D-043, D-105 |
+| Kids never overlap | A kid's drawings stay inside its lifetime box (plus the motion margin) in every pose and every frame of the clips it lives in. At work in a field it leans past that box, but never past its own half of the way to the next pad: the engine works that out from its drawings, so the widest kids lean less (`leanWithin`) | D-043, D-105 |
 | No recipe hints | Art and writing never hint at a recipe the player has not found | D-033 |
 | It reads small | A kid is judged at about 55 CSS px, in colour and in grey. One large shape reads; small props do not | D-044 |
 

@@ -104,6 +104,12 @@ interface FieldNode {
   views: Map<number, KidRigView>;
 }
 
+/** How far a kid at work may reach to either side of its feet: half way to the next pad, less a hair. */
+function roomOf(site: FarmField): number {
+  const xs = [...new Set(site.workerFeetRelative.map((p) => p[0]))].sort((a, b) => a - b);
+  return Math.min(...xs.slice(1).map((x, i) => x - xs[i]!)) / 2 - 1;
+}
+
 export class FieldsView {
   /** The beds, on the ground. */
   readonly root = new Container({ label: 'fieldBeds', eventMode: 'none' });
@@ -175,7 +181,7 @@ export class FieldsView {
         const [fx, fy] = site.workerFeetRelative[pad]!;
         const [x, y] = [site.worldGround[0] + fx, site.worldGround[1] + fy];
         const at = t === null ? null : this.round(w.id);
-        view.updateFarming(x, y, at, dt);
+        view.updateFarming(x, y, at, dt, roomOf(site));
         view.boil(boil);
         if (at !== null) this.throwCrumbs(node, w.id, x, y, at);
         // Reduced motion, turned on while they were in the air (Codex review, #168).

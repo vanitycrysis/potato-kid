@@ -64,8 +64,9 @@ export class BookTurn {
       return;
     }
     this.lay();
-    // The ribbons as the page under the finger has them, not as a turn under way shows them.
-    if (this.turning) this.settleShelf();
+    // The ribbons as the page under the finger has them, not as a turn under way shows them,
+    // nor one that has ended this very frame.
+    this.settleShelf();
     // The page that leaves: as it stands under a turn still under way, or as it is now.
     const old = this.turning ? this.pageOf(this.turn!.to)! : this.add(from);
     if (!old.filled) this.fill(old);

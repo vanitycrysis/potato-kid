@@ -118,6 +118,34 @@ for (const wait of [0, 60, 700]) {
   });
 }
 
+test('Back in the very frame a turn ends: the list is where it was', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await openDex(page);
+  const seen = await page.evaluate(async (real) => {
+    const list = () => document.querySelector<HTMLElement>(real)!;
+    list().scrollTop = 1e6;
+    await new Promise((done) => setTimeout(done, 300));
+    const was = list().scrollTop;
+    [...list().querySelectorAll<HTMLElement>('.dex-tile[data-kid]')].at(-1)!.click();
+    // The turning paper goes first, the rest is put away a frame later.
+    await new Promise<void>((done) => {
+      let curled = false;
+      new MutationObserver((_, o) => {
+        const now = document.querySelector('.book-turn canvas') !== null;
+        if (curled && !now) {
+          o.disconnect();
+          done();
+        }
+        curled ||= now;
+      }).observe(document.querySelector('.sheet')!, { childList: true, subtree: true });
+    });
+    const floating = document.querySelector('.sheet-shelf.is-leaving') !== null;
+    document.querySelector<HTMLElement>('.sheet > .sheet-page-nav .sheet-page-back')!.click();
+    return { was, floating, at: list().scrollTop };
+  }, REAL);
+  expect(seen).toEqual({ was: seen.was, floating: true, at: seen.was });
+});
+
 test('the Tab key goes round the real page while a picture of another turns over it', async ({ page }) => {
   await openDex(page);
   const last = await page.evaluate((real) => {

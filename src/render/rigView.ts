@@ -3,7 +3,7 @@ import { wildFrameOf, type Attachment, type Clip, type ClipFrame, type Component
 import type { Activity, Box, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
 import { BOIL } from './boil';
-import { farming, type Weight } from './breeze';
+import { farming, leanWithin, type Weight } from './breeze';
 import { InkSprite } from './ink';
 import { heldLook } from './look';
 
@@ -282,15 +282,42 @@ export class KidRigView {
    * A kid farming (D-089, D-128): on its pad, both feet on the ground, it leans over to its right and
    * presses the earth down, then to its left, `t` seconds into its round (`farming`, breeze.ts). A
    * wild kid does the same on its own body. It blinks as usual. `t` null (reduced motion): it stands.
+   * It leans no further than `room` to either side of its feet, where the next kid's room begins.
    */
-  updateFarming(x: number, y: number, t: number | null, dt: number): void {
+  updateFarming(x: number, y: number, t: number | null, dt: number, room = Infinity): void {
     this.place(x, y, y);
     this.lastClip = 'farming';
     this.shadow.alpha = 1;
     if (this.wildType) this.applyWild(WILD_STAND, this.blink(dt));
     else this.apply(STAND, this.blink(dt));
     this.drawMarks(undefined);
-    if (t !== null) this.bear(farming(t));
+    if (t === null) return;
+    if (this.leans?.room !== room) this.leans = { room, much: leanWithin(this.corners(), room / this.scaled.scale.x, TOP_PX) };
+    const w = farming(t);
+    this.bear({ lean: w.lean * this.leans.much, squash: w.squash, shift: w.shift * this.leans.much });
+  }
+
+  /** How much of its lean it has room for, worked out once. */
+  private leans: { room: number; much: number } | null = null;
+
+  /** The corners of all its drawings as it stands, about its feet, in source px: the ink is inside them. */
+  private corners(): { x: number; y: number }[] {
+    const out: { x: number; y: number }[] = [];
+    for (const drawing of [this.body, this.wildFront, ...this.parts.map((p) => p.sprite)]) {
+      if (!drawing?.visible) continue;
+      const b = drawing.geometry.bounds;
+      // A potato is round at the top: its corners are cut.
+      const [cx, cy] = drawing === this.body && !this.wildType ? [0.2 * (b.maxX - b.minX), 0.3 * (b.maxY - b.minY)] : [0, 0];
+      for (const [x, y] of [[b.minX, b.minY + cy], [b.minX + cx, b.minY], [b.maxX - cx, b.minY], [b.maxX, b.minY + cy], [b.minX, b.maxY], [b.maxX, b.maxY]] as const) {
+        const at = { x, y };
+        for (let c: Container | null = drawing; c && c !== this.bent; c = c.parent) {
+          c.updateLocalTransform();
+          c.localTransform.apply(at, at);
+        }
+        out.push(at);
+      }
+    }
+    return out;
   }
 
   /**

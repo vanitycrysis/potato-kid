@@ -105,6 +105,27 @@ export function farming(t: number): Weight {
   return { lean: 0.117 * right - 0.081 * left + 0.022 * pat - 0.014 * tamp, squash: 0.074 * pat + 0.053 * tamp - 0.019 * release, shift: 4.7 * right - 3.9 * left };
 }
 
+/**
+ * How much of its lean a farming kid has room for, 0 to 1: with that much, none of `points` (its
+ * drawing's corners about its feet) ever goes further than `room` to either side. `top`: the height
+ * a shift is given at. Only the widest kids get less than all of it (Codex review, #168).
+ */
+export function leanWithin(points: readonly { x: number; y: number }[], room: number, top: number): number {
+  let most = 1;
+  for (let t = 0; t < FARM_SECONDS; t += 0.05) {
+    const { lean, squash, shift } = farming(t);
+    const over = lean + shift / top;
+    const wider = 1 + 0.32 * squash;
+    for (const p of points) {
+      const push = -p.y * over;
+      if (push === 0) continue;
+      const left = room - Math.sign(push) * wider * p.x;
+      most = Math.min(most, Math.max(0, left / Math.abs(push)));
+    }
+  }
+  return most;
+}
+
 /** Crumb `i` about a farming kid's feet, or null while it isn't in the air. */
 export function farmCrumb(i: number, t: number): { x: number; y: number; size: number } | null {
   const [start, side, far, high] = CRUMBS[i]!;
