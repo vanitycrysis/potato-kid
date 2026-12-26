@@ -46,7 +46,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **MOCKUPS-1** (D-124): the mockups for the map and the UI are done and with the owner, in `.review/mockups-1/` of `potato-kid-claude`, sources in the same folder of `../potato-kid-sketches`. Wait for the choice; build nothing before it. Known before building: the maps are far larger than the texture budget allows as one picture, so they must be built from repeatable pieces (the lists are in the artist's reports), and frame rate and kids behind trees need a test on the phone.
+1. **APPLEBROOK**, then **FIELD-NOTES** (D-125, D-126): the owner chose map A and UI A. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` (not tracked: keep them). Beside it **MOCKUPS-2**: birds, plots, bending motion and the page turn go to the owner before they go in.
 2. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
