@@ -1,6 +1,7 @@
 import { Container, Texture } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
 import { mapData } from '../content/artData';
+import { Cottage } from './mapView';
 import { splashDrop, SPLASH_DROPS, SPLASH_SECONDS, splashing } from './breeze';
 import { coverOf, hides, type Hidden } from './scenery';
 import { Sheet } from './sheet';
@@ -39,6 +40,30 @@ describe('what hides a kid’s face', () => {
     expect(hides(swing, kid('swing', 0, -40))).toBe(false);
     const top = swing.sides.top;
     expect(hides(swing, kid('swing', 0, top + 76 + 12))).toBe(true);
+  });
+
+  it('the roof’s sprout is part of what hides a kid behind the cottage, at every level', () => {
+    const layer = new Container();
+    const cottage = new Cottage(sheet, map.garden, layer, new Container());
+    for (const level of [1, 5, 10]) {
+      cottage.update(level, null, 0);
+      const { x, y } = map.garden;
+      // Up the middle of the roof, somewhere above the house itself, the leaves reach a face.
+      const over = Array.from({ length: 60 }, (_, i) => cottage.top - 100 + i * 4).some((faceY) => faceY < cottage.top - 16 && hides(cottage.cover, { x, y: y - 100, faceX: x, faceY, site: null }));
+      expect(over, `level ${level}`).toBe(true);
+    }
+  });
+
+  it('a kid is small enough for the door it comes through, and never larger than itself', () => {
+    const cottage = new Cottage(sheet, map.garden, new Container(), new Container());
+    cottage.update(1, null, 0);
+    const small = cottage.fit({ left: -60, right: 60, top: -130 });
+    cottage.update(5, null, 0);
+    const large = cottage.fit({ left: -60, right: 60, top: -130 });
+    expect(small).toBeGreaterThan(0.2);
+    expect(small).toBeLessThan(large);
+    expect(large).toBeLessThanOrEqual(0.77);
+    expect(cottage.fit({ left: -60, right: 90, top: -200 })).toBeLessThan(large);
   });
 
   it('every standing part says what it covers', () => {

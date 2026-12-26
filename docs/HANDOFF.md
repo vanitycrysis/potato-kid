@@ -1,4 +1,4 @@
-# Handoff (2026-12-24)
+# Handoff (2026-12-25)
 
 For the next session. **To start:** read `CLAUDE.md`, `docs/README.md` (the reading order), then this page.
 
@@ -41,6 +41,30 @@ Claude codes on Opus 5.6 and reviews the art. Codex runs on `gpt-6.3-astra`, rev
 | RICH-KIDS | The owner's 12 designs for high-tier kids, with new habits; Paper Town folds up like paper (D-122, D-123) | merged |
 
 New tools: `npm run art:kids` checks in every clip frame, on every body, that held props stay on the arm and joined parts stay joined. The motion captures show every frame with its event effects.
+
+## Resume here (the owner restarted the computer, 2026-12-25, night)
+
+Everything was stopped on purpose. Nothing runs any more: no dev server, no Codex job, no reviewer.
+
+**1. Applebrook, PR #165** (`claude/applebrook`, `../potato-kid-work2`): first priority. Both reviews of ea81258 (Codex's third, the art reviewer's second) are answered in the commit after it. Texts: `.review/codex/applebrook-review-3.txt` in `potato-kid-claude`, and `../potato-kid-review-84/.review/applebrook-r2/findings.md`.
+- Fixed and seen in photographs: the roof's sprout and the swing's ropes fade over a face; a newborn fits the small door and grows as it steps out; past the map's edges only lawn, no paths (`applebrook_lawn`); corn no longer reaches a rear worker's face.
+- Fixed, not photographed: a butterfly fades over a face; the dark inside the cottage is hidden while the door is shut; a ripe sign's cover follows its size at every zoom (unit test); nobody is still on the way out after coming back to the game (new browser test).
+- CI's failure in e2e (1) was a slow test of our own ("a kid in front of the cottage"), rewritten to wait in the page.
+- Passed: types, lint, unit tests (all 501, then the render ones again with one more). **Not run: any browser test since these fixes.** The run was stopped before a result.
+- Next: `npm run -s build`, then the browser tests in parts, `npm run art:check`; post both reviews on the PR with the answers; a fresh `art-reviewer` and `/codex:review` of the fixes; notes and PR body current; green CI on the last head; merge; a new signed build in `../potato-kid-builds` and tell the owner. Until they approve the mock-ups the map has no birds and plain Empty and Filling plots.
+- Photographs: `node .review/fix.mjs [doorsmall sprout rope corn wide door edges faces …]` in `../potato-kid-work2`, with `npx vite --port 5199 --strictPort` running there.
+
+**2. Page turn, last fix (Astra)**: cancelled about a minute in, so run it again: `task --write --resume-last` with `.review/kit/mockups-2-page-fix3.md` (in `potato-kid-claude`), `--cwd ../potato-kid-chatgpt`. The case: Back from a kid, then a second tap while the page still turns, makes the footer's ribbons flicker. Everything else in round 3 was accepted. The reviewer's findings: `../potato-kid-review-84/.review/page-turn-r3/check/findings.md`; a safe copy of round 3: `.review/mockups-2/page-turn-r3/` in `potato-kid-claude`.
+
+**3. Waiting for the owner**: the page turn's video; birds and bending motion; plots A (little sprouts) or B (seed markers, Astra's advice). None of these goes in before they answer.
+
+**4. FIELD-NOTES** (`claude/field-notes`, `potato-kid-claude`): work in progress, committed and pushed, no PR yet. Only the types were checked; unit and browser tests still expect the old menus.
+- Close to the approved screens: Notebook, Settings, Garden, Dex, a kid's detail, kid page, feeding. Not looked at yet: `.review/n2.png` (name, pantry, recipes, Compendium) and `.review/n3.png` (Garden, Capacity, rate, bias).
+- Small faults: the food in Likes and Hates is underlined; check the HUD's icon size against the approved picture; hide the bookmarks on a kid's detail page; "Plot n · Locked" wraps (16 px, a 22 px lock); the Notebook's flower lacks its tape; check Capacity's height.
+- Still to do: Compendium list and locked page, field page, choosing food, pickers, plot detail, kids on map, plot route, icon guide, toast and banner cards, welcome back, lessons, tutorial, name bubble, new-kid popups (new, special, rare), milestone; the live motion of `.review/mockups-2/page-turn/motion-ui.md`; `UI_PALETTE_KEYS` in `src/content/artRules.ts`; the tests; `UI.md`; then art review, Codex review, PR.
+- The exact targets: `../potato-kid-sketches/art/field-notes/` (`screens.py`, `seconda.py`, `second.py`, `framea.py`), pictures in `../potato-kid-sketches/.review/mockups-1/ui/a/`. Photographs: `node .review/menus.mjs [names|all] [out]` with `npx vite --port 5210 --strictPort`.
+
+`.review/` folders are not tracked: they are on this computer only, keep them.
 
 ## Where it stands (2026-12-25, evening)
 

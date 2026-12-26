@@ -4,6 +4,7 @@ import { mapData } from '../content/artData';
 import type { Plot } from '../sim/game';
 import { DEFAULT_LOOK } from '../sim/world';
 import { plotAt, plotRect, plotShows, PlotsView, READY_SIGN_MIN_CSS, readySignRect } from './plotsView';
+import { hides, type Cover } from './scenery';
 import { Sheet } from './sheet';
 
 // What each plot shows (GUI_MVP §15.2), as Applebrook draws it (D-125).
@@ -100,6 +101,20 @@ describe('drawing plots (§27.6)', () => {
     plots.update([{ seed: null }, { seed: null }], grow, 0.18, 0);
     expect(plots.ready(0.18)).toEqual([{ glow: false, signCss: null }, { glow: false, signCss: null }]);
     expect(plots.shown()).toEqual(['empty:0', 'empty:0']);
+  });
+
+  it('a ripe sign hides what it is drawn over, at any zoom (Codex review, #165)', () => {
+    const covers: Cover[] = [];
+    const plots = new PlotsView(map.plots, sheet, new Container(), new Container(), (c) => covers.push(c));
+    const p = map.plots[0]!;
+    for (const zoom of [0.18, 0.8, 0.18]) {
+      plots.update([growing(grow)], grow, zoom, null);
+      const r = readySignRect(sign, p, zoom);
+      const top = covers[0]!.y + covers[0]!.sides.top;
+      expect(top).toBeLessThan(r.top + 2);
+      // Just inside the sign's upper edge.
+      expect(hides(covers[0]!, { x: p.x, y: p.y - 60, faceX: (r.left + r.right) / 2, faceY: r.top + 14, site: null }), `zoom ${zoom}`).toBe(true);
+    }
   });
 
   it('keeps in step with a save that has fewer plots', () => {

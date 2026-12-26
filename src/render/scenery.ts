@@ -8,7 +8,7 @@ import { gridTriangles, type Shape, type Sheet } from './sheet';
 // bends in the wind. What hides a kid's face fades until the kid has gone by.
 
 /** How see-through a thing is while it hides a kid, and about how long the change takes, in seconds. */
-const FADED = 0.38;
+export const FADED = 0.38;
 const FADE_SECONDS = 0.09;
 /** The eyes and the mouth about the middle of a kid's face, on any face: what nothing may hide (D-045). */
 const FACE: readonly (readonly [number, number])[] = [-50, -42, -34, -26, 26, 34, 42, 50].flatMap((x) => [-14, -6, 2, 10].map((y) => [x, y] as const)).concat([-14, -5, 5, 14].flatMap((x) => [-4, 4, 12].map((y) => [x, y] as const)));
@@ -170,7 +170,7 @@ export class Scenery {
 
   /** Test hook: how many things are faded now. */
   get faded(): number {
-    return [...this.things.map((s) => s.cover), ...this.extra].filter((c) => c.nodes[0]!.visible && c.nodes[0]!.alpha < 0.6).length;
+    return [...this.things.map((s) => s.cover), ...this.extra].filter((c) => c.nodes[0]?.visible && c.nodes[0].alpha < 0.6).length;
   }
 }
 
@@ -185,6 +185,8 @@ export function hides(c: Cover, k: Hidden): boolean {
 
 function fade(c: Cover, kids: readonly Hidden[], step: number): void {
   const to = kids.some((k) => hides(c, k)) ? FADED : 1;
+  // Something that isn't there now (a field's crops, dug up).
+  if (!c.nodes.length) return;
   const now = c.nodes[0]!.alpha;
   if (now === to) return;
   const next = Math.abs(to - now) < 0.01 ? to : now + (to - now) * step;

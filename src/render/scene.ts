@@ -121,8 +121,6 @@ const GHOST_WAIT = 1;
 const ARRIVE_WAIT = 0.74;
 const ARRIVE_WALK = 1.25;
 const ARRIVE_REACH = 700;
-/** About where a farming kid's face is, above its feet. */
-const FACE_UP = { x: 0, y: -76 };
 const WALKING: Kid['activity'] = { kind: 'walk' };
 
 export class MapScene {
@@ -159,7 +157,7 @@ export class MapScene {
    * Kids on their way out of the cottage: how long, and the doorway they still show through. Only
    * the picture walks: in the game the kid is already where it is going.
    */
-  private readonly arriving = new Map<number, { t: number; door: Graphics }>();
+  private readonly arriving = new Map<number, { t: number; door: Graphics; k: number }>();
   /** Rare marks and sleeves, beneath every kid (GUI_MVP §16.1-16.2). */
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
@@ -290,7 +288,7 @@ export class MapScene {
           if (art.textures.ready(type)) return true;
           void art.textures.ensure(type).catch(() => {});
           return false;
-        }, (look, type) => this.game.boxOf(look, type), art.wild)
+        }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
     this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
@@ -552,6 +550,8 @@ export class MapScene {
   /** Back from a suspension at wall-clock `now`: offline catch-up once, then tick again. */
   resume(now: number): OfflineReport {
     const report = this.game.reconcile(now);
+    // Nobody is still on the way out of the cottage: they are where the game has them (Codex review, #165).
+    for (const id of [...this.arriving.keys()]) this.arrived(id);
     // Kids wandered while away (D-053): they are found where they are, never seen sliding
     // there from where they were left.
     for (const k of this.game.state.world.kids) setPoint(this.prev, k.id, k.x, k.y);
@@ -933,7 +933,10 @@ export class MapScene {
     this.mapView.cottage.doorway(door);
     this.kidLayer.addChild(door);
     view.root.mask = door;
-    this.arriving.set(kid.id, { t: 0, door });
+    // As much of it as is drawn, hat and arms too, has to come through the door.
+    const b = view.root.getLocalBounds();
+    const k = this.mapView.cottage.fit({ left: b.minX, right: b.maxX, top: b.minY });
+    this.arriving.set(kid.id, { t: 0, door, k });
   }
 
   /** Where a kid on its way out to `to` is, `u` (0 to 1) of the way through its walk. */
@@ -982,13 +985,14 @@ export class MapScene {
   }
 
   /** Where an arriving kid is drawn on its way to `to`. */
-  private walkOut(a: { t: number; door: Graphics }, to: { x: number; y: number }, view: KidRigView, dt: number): void {
+  private walkOut(a: { t: number; door: Graphics; k: number }, to: { x: number; y: number }, view: KidRigView, dt: number): void {
     a.t += dt;
     const { y } = this.art.map.garden;
     const u = Math.min(1, Math.max(0, (a.t - ARRIVE_WAIT) / ARRIVE_WALK));
     const at = this.wayOut(to, u);
     this.mapView.cottage.openFor(at.y < y + 70 ? 0.25 : 0);
-    if (at.y > y + 24 && view.root.mask) {
+    // Its feet are over the sill, and it is no wider than the door: nothing more to hide.
+    if (at.y > y - 6 && view.root.mask) {
       view.root.mask = null;
       // No longer a mask, it would be drawn as the white shape it is.
       a.door.visible = false;
@@ -996,7 +1000,8 @@ export class MapScene {
     view.update(at.x, at.y, WALKING, false, dt);
     // It stands behind the door until that is open, then steps out over the sill, a little nearer.
     const out = ease((a.t - ARRIVE_WAIT) / 0.34);
-    view.carry({ x: 0, y: 0, k: 0.77 + 0.23 * out, lean: 0 });
+    // Small in the doorway, it comes up to its size as it steps nearer.
+    view.carry({ x: 0, y: 0, k: a.k + (1 - a.k) * ease((at.y - y + 6) / 62), lean: 0 });
     view.root.zIndex = out > 0 ? Math.max(at.y, y + COTTAGE_FRONT + 1) : y + COTTAGE_FRONT / 2;
     // Out of the warm dark of the house.
     const lit = ease((a.t - ARRIVE_WAIT / 2) / 0.89);
@@ -1517,7 +1522,8 @@ export class MapScene {
     for (const f of this.game.state.fields) {
       for (const w of f.workers) {
         const at = this.fieldsView?.feetOf(w.id);
-        if (at) add(at.x, at.y, FACE_UP, null);
+        const face = this.fieldsView?.faceOf(w.id);
+        if (at && face) add(at.x, at.y, face, null);
       }
     }
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);

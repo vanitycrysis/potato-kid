@@ -3,7 +3,7 @@ import type { FarmData, FarmField, KidRig, WildData } from '../content/artData';
 import type { Field } from '../sim/game';
 import { defaultBox, type Box, type Kid, type Look } from '../sim/world';
 import { KidRigView } from './rigView';
-import { Bending } from './scenery';
+import { Bending, coverOf, reshape, type Cover } from './scenery';
 import type { Sheet } from './sheet';
 
 // The food fields on the map (D-069, GUI_MVP §22.1), as Applebrook has them (D-125): a bought
@@ -81,12 +81,14 @@ export function assignPads(previous: ReadonlyMap<number, number>, workerIds: rea
 const CROP_SCALE = [0.96, 0.96 * 0.92, 0.96, 1.05, 1.05 * 0.92, 1.05];
 /** The foods that grow as plants, full or young; the others stand still when full. */
 const BENDS = new Set(['berries', 'carrot', 'corn']);
-/** Corn is tall: in the near row it would hide the far one. */
-const NEAR_CORN = 0.82;
+/** Corn is tall: the near row would hide the far one, and the far one the smallest kids' mouths. */
+const CORN = 0.82;
 
 interface FieldNode {
   bed: Sprite;
   crops: Container[];
+  /** What of each crop can reach a worker's face, by its place in the rows. */
+  covers: Cover[];
   bends: Bending[];
   /** What is planted now: the food, and whether it is still young. */
   planted: string;
@@ -115,6 +117,7 @@ export class FieldsView {
     private readonly boxOf: (look: Look, type: string) => Box = () => defaultBox(60),
     /** Wild kids' own bodies (kid_wild_v1). */
     private readonly wild?: WildData,
+    private readonly addCover: (c: Cover) => void = () => {},
   ) {}
 
   /** Farming kid `id`'s box on screen (global coordinates), from its look's box at its feet. */
@@ -178,7 +181,7 @@ export class FieldsView {
     // Beds lie flat, so a neighbour's shadow may not fall on one: all shadows first.
     this.root.addChildAt(shadow, 0);
     this.root.addChild(bed);
-    const node: FieldNode = { bed, crops: [], bends: [], planted: '', food: null, pads: new Map(), views: new Map() };
+    const node: FieldNode = { bed, crops: [], covers: [], bends: [], planted: '', food: null, pads: new Map(), views: new Map() };
     this.nodes[i] = node;
     return node;
   }
@@ -189,12 +192,16 @@ export class FieldsView {
     for (const c of node.crops) c.destroy({ children: true });
     node.crops = [];
     node.bends = [];
+    for (const c of node.covers) {
+      c.nodes = [];
+      c.shapes = [];
+    }
     const [food, young] = planted.split(':');
     if (!food) return;
     const part = `crop_${food}${young ? '_young' : ''}`;
     site.cropGroundsRelative.forEach(([dx, dy], i) => {
       const [x, y] = [site.worldGround[0] + dx, site.worldGround[1] + dy];
-      const k = CROP_SCALE[i]! * site.scale * (food === 'corn' && i > 2 ? NEAR_CORN : 1);
+      const k = CROP_SCALE[i]! * site.scale * (food === 'corn' ? CORN : 1);
       const root = new Container({ eventMode: 'none', zIndex: y });
       root.position.set(x, y);
       root.scale.set(k);
@@ -208,6 +215,9 @@ export class FieldsView {
       }
       this.kidLayer.addChild(root);
       node.crops.push(root);
+      const cover = (node.covers[i] ??= this.newCover(x, y));
+      cover.nodes = [root];
+      if (this.sheet.has(part)) reshape(cover, this.sheet, [{ name: part, at: [k, 0, 0, k, 0, 3 * k] }]);
     });
   }
 
@@ -247,6 +257,21 @@ export class FieldsView {
       }
     }
     return hits.sort((a, b) => a.d - b.d || a.id - b.id).map((h) => h.id);
+  }
+
+  private newCover(x: number, y: number): Cover {
+    const c = coverOf(this.sheet, [], x, y, []);
+    this.addCover(c);
+    return c;
+  }
+
+  /** The middle of farming kid `id`'s face about its feet, as it is drawn now, or undefined. */
+  faceOf(id: number): { x: number; y: number } | undefined {
+    for (const n of this.nodes) {
+      const view = n.views.get(id);
+      if (view) return view.faceAt;
+    }
+    return undefined;
   }
 
   /** A farming kid's feet in world units, or undefined (test hook). */
