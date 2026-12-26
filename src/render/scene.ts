@@ -18,7 +18,7 @@ import { birdPlaces, BirdsView } from './birdsView';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
-import { DropTargets, type HomeView } from './dropTargets';
+import { DropTargets, type HomeView, HOLD_LIFT } from './dropTargets';
 import type { HomeState } from './homeTarget';
 import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
@@ -68,8 +68,6 @@ export interface RecipeView {
 /** The partner mark (§25.1): CSS px, so divided by the zoom; paper under ink. */
 const MARK = { offset: 4, corner: 8, paper: 5, ink: 2, entryMs: 80, paperColour: 0xfff1d5, inkColour: 0x1a1a1a };
 
-/** How far above the finger a held kid floats, so the finger doesn't hide it (world units; y grows downward, so it is subtracted). */
-const HOLD_LIFT = 70;
 /** A costume no kid has needed for this long is released (ROSTER-SCALE). */
 const RELEASE_AFTER_MS = 15_000;
 /** Dragging a kid within this many CSS px of a screen edge scrolls the map that way. */
@@ -279,6 +277,7 @@ export class MapScene {
       plots: art.map.plots,
       plotKids: content.balance.planting.maxKids,
       farm: art.farm,
+      lift: HOLD_LIFT,
       dwellMs: art.holdMs ?? 400,
       held: () => (this.drag ? { kidId: this.drag.kidId, spot: this.drag.spot, finger: this.dragScreen, interrupted: !!this.drag.interrupted } : null),
       inputPaused: () => this.inputPaused,

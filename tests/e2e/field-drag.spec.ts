@@ -24,10 +24,15 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
     return id;
   }
 
-  /** Moves the finger to world point `w`, read at the moment of moving (the camera may have scrolled). */
+  /**
+   * Moves the finger to world point `w`. Twice: a kid held near the screen's edge scrolls the
+   * map, on a slow machine far enough to miss; the first move ends that.
+   */
   async function moveTo(page: Page, w: { x: number; y: number }): Promise<void> {
-    const p = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), w);
-    await page.mouse.move(p.x, p.y, { steps: 4 });
+    for (let i = 0; i < 2; i++) {
+      const p = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), w);
+      await page.mouse.move(p.x, p.y, { steps: 4 });
+    }
   }
 
   async function pick(page: Page, id: number): Promise<void> {

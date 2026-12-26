@@ -46,6 +46,21 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
     await expect(card(page).locator('.sheet-title')).toHaveText('Fire Kid');
   });
 
+  test('back from Feed and from Name, the kid on its page goes on with its animations (Codex review, #170)', async ({ page }) => {
+    await open(page);
+    const stage = card(page).locator('.kid-stage');
+    for (const to of ['Feed', 'Name']) {
+      await card(page).getByRole('button', { name: to, exact: true }).click();
+      await expect(stage).toHaveCount(0);
+      await page.waitForTimeout(300);
+      await card(page).getByRole('button', { name: 'Back', exact: true }).click();
+      await stage.click();
+      const pose = () => stage.locator('.portrait-rig').evaluate((e) => (e as HTMLElement).style.transform);
+      const first = await pose();
+      await expect.poll(pose, { message: `back from ${to}` }).not.toBe(first);
+    }
+  });
+
   test('under reduced motion the kid on its page stands still, and is nothing to tap', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page);

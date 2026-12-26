@@ -431,7 +431,7 @@ export class KidCard {
     const acting = new ActingPortrait(mapRig!, type, CARD_PX, { body: seen.look.body, face: seen.look.face }, still, mapWild);
     const face = acting.face.node;
     const shown = def?.rare ? besideFacts(withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type))) : face;
-    const pic = el('div', 'kid-top-picture', onStage(acting, shown, `${this.displayName()}: show another animation`, still));
+    const pic = el('div', 'kid-top-picture', onStage(acting, shown, `${this.displayName()}: show another animation`, still, () => this.sheet === s));
     // A tier with no badge art is plain text; no invented glyph (§18.1). Special and Rare by name (D-082).
     const tier = tierLabel(def ?? { tier: 1 });
     const where = el('p', 'sheet-body-text kid-card-where');

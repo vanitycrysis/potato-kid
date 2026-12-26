@@ -129,17 +129,22 @@ export class ActingPortrait {
   }
 }
 
-/** `pic`, which shows `kid`, as something to tap: it plays for as long as it is in the page. */
-export function onStage(kid: ActingPortrait, pic: HTMLElement, label: string, still: () => boolean): HTMLElement {
+/**
+ * `pic`, which shows `kid`, as something to tap. It plays while it is in the document; taken out
+ * (the card's Feed and Name pages), it waits, for as long as `kept` says that it may come back.
+ */
+export function onStage(kid: ActingPortrait, pic: HTMLElement, label: string, still: () => boolean, kept: () => boolean): HTMLElement {
   const stage = el('button', 'kid-stage', pic);
   stage.type = 'button';
   stage.setAttribute('aria-label', label);
   stage.addEventListener('click', () => kid.next());
   let last = 0;
-  let shown = false;
   const frame = (now: number) => {
-    if (stage.isConnected) shown = true;
-    else if (shown) return;
+    if (!stage.isConnected) {
+      last = 0;
+      if (kept()) requestAnimationFrame(frame);
+      return;
+    }
     stage.disabled = still();
     kid.tick(last ? (now - last) / 1000 : 0);
     last = now;

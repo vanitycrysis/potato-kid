@@ -5,7 +5,7 @@ import type { Container } from 'pixi.js';
 import type { FarmData } from '../content/artData';
 import type { Game } from '../sim/game';
 import type { Kid } from '../sim/world';
-import { HomeTarget, type HomeState } from './homeTarget';
+import { HomeTarget, type HomeState, type Rect } from './homeTarget';
 import type { MapCamera } from './mapCamera';
 
 type ScreenBox = { left: number; top: number; right: number; bottom: number };
@@ -41,10 +41,12 @@ export interface HeldKid {
 /** What a release over a place does: into the plot, to work in the field, or stay on the map (it doesn't take the kid). */
 export type Release = { to: 'plot'; plot: number } | { to: 'field'; field: number; food: string | null } | { to: 'map' };
 
+/** How far above the finger a held kid floats, so the finger doesn't hide it (world units; y grows downward, so it is subtracted). */
+export const HOLD_LIFT = 70;
 /** The least a target spans each way to be used, CSS px (§22.4). */
 const MIN_PX = 44;
-/** A plot's drop box about its ground, before its scale: its bed, and the room of a kid held over it. */
-const PLOT_BOX = { left: -175, top: -200, right: 175, bottom: 60 };
+/** A plot's outline about its ground, before its scale. */
+const PLOT_BOX = { left: -175, top: -160, right: 175, bottom: 26 };
 
 export interface DropTargetsDeps {
   game: Game;
@@ -57,15 +59,17 @@ export interface DropTargetsDeps {
   farm?: FarmData | undefined;
   /** The most kids a plot takes. */
   plotKids: number;
+  /** How far above the finger a held kid floats, world units: a plot takes it with either one over it. */
+  lift: number;
   /** How long a kid is held over a place before a release counts, ms. */
   dwellMs: number;
   held: () => HeldKid | null;
   inputPaused: () => boolean;
 }
 
-/** A plot's drop box, in world units. */
-export function plotDropBox(p: { x: number; y: number; scale: number }): { minX: number; minY: number; maxX: number; maxY: number } {
-  return { minX: p.x + PLOT_BOX.left * p.scale, minY: p.y + PLOT_BOX.top * p.scale, maxX: p.x + PLOT_BOX.right * p.scale, maxY: p.y + PLOT_BOX.bottom * p.scale };
+/** Where the finger is over a plot, or the kid that floats `lift` above it, in world units; with no lift, the plot's outline. */
+export function plotDropBox(p: { x: number; y: number; scale: number }, lift: number): Rect {
+  return { minX: p.x + PLOT_BOX.left * p.scale, minY: p.y + PLOT_BOX.top * p.scale, maxX: p.x + PLOT_BOX.right * p.scale, maxY: p.y + PLOT_BOX.bottom * p.scale + lift };
 }
 
 /** One place a kid can be let go into. */
@@ -73,6 +77,8 @@ interface Place {
   kind: 'plot' | 'field';
   index: number;
   target: HomeTarget;
+  /** Its outline, world units. */
+  outline: Rect;
   /** What its dwell was started for (what is in it): a change starts it over (§§15.1, 22.4). */
   key: string;
 }
@@ -155,18 +161,18 @@ export class DropTargets {
     }
     // One that won't take the kid never arms: no dwell, no ready (§§15.1, 22.4).
     this.shown = place.target.update(now, this.eligible(place), takes(info) ? { x: point.x, y: point.y } : null, moved);
-    return { state: this.shown, target: this.onScreen(place.target), point: { x: held.finger.x, y: held.finger.y }, held: this.heldOnScreen(), ...info };
+    return { state: this.shown, target: this.onScreen(place.outline), point: { x: held.finger.x, y: held.finger.y }, held: this.heldOnScreen(), ...info };
   }
 
   /** The unlocked plots and bought fields, as the game has them now (D-069). */
   private follow(): void {
-    const { game, plots, farm, dwellMs } = this.deps;
-    const add = (kind: Place['kind'], index: number, target: HomeTarget) => this.places.push({ kind, index, target, key: '' });
+    const { game, plots, farm, dwellMs, lift } = this.deps;
+    const add = (kind: Place['kind'], index: number, target: HomeTarget, outline = target.rect) => this.places.push({ kind, index, target, outline, key: '' });
     const have = (kind: Place['kind']) => this.places.filter((p) => p.kind === kind).length;
     for (let i = have('plot'); i < Math.min(game.state.plots.length, plots.length); i++) {
       const { x, y } = plots[i]!;
-      const b = plotDropBox(plots[i]!);
-      add('plot', i, new HomeTarget({ x, y }, { rectRelativeWorld: [b.minX - x, b.minY - y, b.maxX - x, b.maxY - y], dwellMs }));
+      const b = plotDropBox(plots[i]!, lift);
+      add('plot', i, new HomeTarget({ x, y }, { rectRelativeWorld: [b.minX - x, b.minY - y, b.maxX - x, b.maxY - y], dwellMs }), plotDropBox(plots[i]!, 0));
     }
     const sites = farm?.fields ?? [];
     for (let i = have('field'); i < Math.min(game.state.fields.length, sites.length); i++) {
@@ -187,7 +193,7 @@ export class DropTargets {
     return { left: a.x, top: a.y, right: b.x, bottom: b.y };
   }
 
-  private onScreen({ rect: r }: HomeTarget): ScreenBox {
+  private onScreen(r: Rect): ScreenBox {
     return this.boxOnScreen(r.minX, r.minY, r.maxX, r.maxY);
   }
 
@@ -209,10 +215,10 @@ export class DropTargets {
    * (§§13.1, 22.4), and while the whole of it is inside the unobscured world view, at least
    * `MIN_PX` each way, with room for its label. Without it, the panels do the same job.
    */
-  private eligible({ target }: Place): boolean {
+  private eligible({ outline }: Place): boolean {
     const held = this.deps.held();
     if (!held || held.interrupted || this.deps.inputPaused()) return false;
-    const r = this.onScreen(target);
+    const r = this.onScreen(outline);
     const { width, height } = this.deps.screen();
     const { insets } = this.deps.cam;
     const inView = r.left >= 0 && r.right <= width && r.top >= insets.top && r.bottom <= height - insets.bottom;

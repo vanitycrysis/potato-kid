@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { farmData, mapData, type FarmData } from '../content/artData';
 import { mapSites } from '../content/artRules';
 import type { Game } from '../sim/game';
-import { DropTargets, plotDropBox, type HeldKid } from './dropTargets';
+import { DropTargets, plotDropBox, type HeldKid, HOLD_LIFT } from './dropTargets';
 import type { MapCamera } from './mapCamera';
 
 const DWELL = 400;
+const LIFT = 40;
 /** Over the first plot's soil. */
 const PLOT = { x: 200, y: 230 };
 const PLOT_2 = { x: 200, y: 730 };
@@ -34,6 +35,7 @@ function setup() {
     screen: () => ({ width: 1000, height: 1000 }),
     plots: [250, 750, 750].map((y, k) => ({ x: k === 2 ? 800 : 200, y, scale: 0.5 })),
     plotKids: 5,
+    lift: LIFT,
     dwellMs: DWELL,
     farm: { fields: [{ worldGround: [FIELD.x, FIELD.y], dragRelative: [-60, -60, 60, 60] }] } as unknown as FarmData,
     held: () => now.held,
@@ -58,6 +60,17 @@ describe('DropTargets', () => {
       expect(targets.update(DWELL).state).toBe('ready');
       expect(targets.release(at, DWELL)).toEqual({ to: 'plot', plot });
       expect(targets.state).toBe('hidden');
+    }
+  });
+
+  it('it is over the plot with the finger on the soil, or with the kid that floats above the finger there', () => {
+    const { targets, rest } = setup();
+    for (const [dy, over] of [[-75, true], [10, true], [LIFT + 10, true], [LIFT + 20, false], [-85, false]] as const) {
+      const p = { x: 200, y: 250 + dy };
+      expect(rest(p, 0, 100).state, String(dy)).toBe(over ? 'waiting' : 'hidden');
+      expect(targets.covers(p)).toBe(over);
+      // The outline keeps to the plot.
+      if (over) expect(rest(p, 200, 300).target).toEqual({ left: 112.5, top: 170, right: 287.5, bottom: 263 });
     }
   });
 
@@ -156,7 +169,7 @@ describe("Applebrook's places to let a kid go", () => {
   it('no plot, field or decoration reaches into another', () => {
     const map = mapData!;
     const boxes = [
-      ...map.plots.map((p, i) => ({ name: `plot ${i + 1}`, ...plotDropBox(p) })),
+      ...map.plots.map((p, i) => ({ name: `plot ${i + 1}`, ...plotDropBox(p, HOLD_LIFT) })),
       ...farmData!.fields.map((f, i) => ({ name: `field ${i + 1}`, minX: f.worldGround[0] + f.dragRelative[0], minY: f.worldGround[1] + f.dragRelative[1], maxX: f.worldGround[0] + f.dragRelative[2], maxY: f.worldGround[1] + f.dragRelative[3] })),
       ...mapSites(map).map((s) => ({ name: s.id, ...s.drop })),
     ];
