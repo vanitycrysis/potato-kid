@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lookTable } from '../content/artRules';
 import { kidRig, kidWild } from '../content/artData';
 import { swinging } from './breeze';
-import { swingRoom } from './decorationsView';
+import { swingNext, swingRoom } from './decorationsView';
 
 const of = (type: string, scale: number) => {
   const b = lookTable(kidRig!, kidWild).types![type]!;
@@ -37,5 +37,21 @@ describe('a kid on the swing', () => {
     const near = { x: 492, y: rider.y + box.top - box.bottom - 40, box };
     expect(swingRoom(rider, [near])).toBe(1);
     expect(swingRoom(rider, [near], 30)).toBeLessThan(1);
+  });
+
+  it('is within its room in the very frame a kid is put down there, and slows while it is still held', () => {
+    const behind = { x: 492, y: rider.y + box.top - box.bottom - 0.01, box };
+    const room = swingRoom(rider, [behind]);
+    expect(swingNext(1, 1 / 60, { rider, others: [behind] })).toBeLessThanOrEqual(room);
+    const held = swingNext(1, 1 / 60, { rider, others: [{ ...behind, held: true }] });
+    expect(held).toBeLessThan(1);
+    expect(held).toBeGreaterThan(0.9);
+  });
+
+  it('gets going, and comes to rest, by and by', () => {
+    let much = 0;
+    for (let i = 0; i < 120; i++) much = swingNext(much, 1 / 60, { rider, others: [] });
+    expect(much).toBeGreaterThan(0.95);
+    expect(swingNext(much, 1 / 60, null)).toBeGreaterThan(0.85);
   });
 });

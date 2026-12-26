@@ -1426,7 +1426,13 @@ export class MapScene {
     this.decorationsView.update(wind, dt, (site) => {
       const rider = kids.find((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay' && this.drag?.kidId !== k.id);
       if (!rider) return null;
-      const others = kids.filter((k) => k !== rider && !k.held && this.drag?.kidId !== k.id).map((k) => ({ ...(drawn.get(k.id) ?? { x: k.x, y: k.y }), box: k.box }));
+      const others = kids
+        .filter((k) => k !== rider)
+        .map((k) => {
+          const inHand = this.drag?.kidId === k.id ? this.drag.spot : null;
+          const at = inHand ?? drawn.get(k.id) ?? k;
+          return { x: at.x, y: at.y, box: k.box, held: inHand !== null };
+        });
       return { rider, others };
     });
     const home = this.targets.update(this.clock);

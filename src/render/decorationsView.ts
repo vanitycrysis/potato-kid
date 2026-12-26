@@ -25,9 +25,8 @@ const RING_STEPS = 48;
 /** The swing's hooks about its ground, and its seat below them when it hangs still. */
 const HOOK = { x: 69, y: -248 };
 const SEAT_Y = -58;
-/** About how long the swing takes to get going under a kid, or to come to rest; and to stop short of a kid put down there. */
+/** About how long the swing takes to get going under a kid, or to come to rest. */
 const SWING_SECONDS = 0.35;
-const STOP_SECONDS = 0.05;
 /** A swing goes less far as soon as another kid is this near to where it would bring its rider. */
 const SWING_CLEAR = 30;
 /** How much an empty swing moves in the wind, of a ridden one. */
@@ -41,6 +40,8 @@ export interface Standing {
   x: number;
   y: number;
   box: { left: number; top: number; right: number; bottom: number };
+  /** In the player's hand: the swing makes room for it, but it is not in the way yet. */
+  held?: boolean;
 }
 
 /**
@@ -69,6 +70,16 @@ export function swingRoom(rider: Standing, others: Iterable<Standing>, clear = 0
     if (!near.some((o) => o.x + o.box.left < r.right + clear && o.x + o.box.right > r.left - clear && o.y + o.box.top < r.bottom + clear && o.y + o.box.bottom > r.top - clear)) return much;
   }
   return 0;
+}
+
+/**
+ * How far the swing goes a frame later, of its whole arc, from `much`. It eases there, but is never
+ * farther than there is room for, not for one frame (Codex review, #165).
+ */
+export function swingNext(much: number, dt: number, on: { rider: Standing; others: readonly Standing[] } | null): number {
+  const to = on ? swingRoom(on.rider, on.others, SWING_CLEAR) : IDLE;
+  const eased = much + (to - much) * (1 - Math.exp(-dt / SWING_SECONDS));
+  return on ? Math.min(eased, swingRoom(on.rider, on.others.filter((o) => !o.held))) : eased;
 }
 
 export class DecorationsView {
@@ -164,10 +175,7 @@ export class DecorationsView {
     }
     const s = this.swing;
     if (!s) return;
-    const on = riding(s.site);
-    const to = on ? swingRoom(on.rider, on.others, SWING_CLEAR) : IDLE;
-    const most = on ? swingRoom(on.rider, on.others) : 1;
-    s.much += (to - s.much) * (1 - Math.exp(-dt / (s.much > most ? STOP_SECONDS : SWING_SECONDS)));
+    s.much = swingNext(s.much, dt, riding(s.site));
     this.placeSwing(t);
   }
 
