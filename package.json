@@ -18,6 +18,7 @@
     "art:export": "node scripts/export-art.mjs",
     "art:check": "node scripts/export-art.mjs --check-only",
     "art:kids": "node scripts/check-kids.mjs",
+    "map:build": "node scripts/build-map.mjs",
     "art:sketches": "node scripts/sketch-sheet.mjs",
     "motion:build": "node scripts/build-motion.mjs",
     "motion:check": "node scripts/build-motion.mjs --check",
