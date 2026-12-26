@@ -83,7 +83,8 @@ async function boot(): Promise<void> {
       textures,
       looks: lookTable(kidRig, kidWild),
       ambient: ambientFrom(kidRig, gameContent.balance.wander.ambientChance),
-      place: mapOptions(mapData),
+      // Test-only `?open=1`: no scenery in kids' way, for tests about crowds and distances.
+      place: params.get('open') === '1' ? { ...mapOptions(mapData), obstacles: [] } : mapOptions(mapData),
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       boil,

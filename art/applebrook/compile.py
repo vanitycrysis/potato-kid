@@ -352,6 +352,12 @@ DEFS['field'] = bare(o['field']())
 for food in FOODS:
     DEFS[f'crop_{food}'] = o['crop'](food)
     DEFS[f'crop_{food}_young'] = o['crop'](food, True)
+# The other eight foods came later, drawn to match (crops.py).
+more = {'__name__': 'crops', '__file__': os.path.join(here, 'crops.py'), 'theirs': o}
+exec(compile(open('crops.py', encoding='utf-8-sig').read().replace('_map = _applebrook()', '_map = theirs'), 'crops.py', 'exec'), more)
+for food in ('apple', 'berry_jam', 'cheese', 'cocoa', 'cracker', 'pickle', 'soup', 'toast'):
+    DEFS[f'crop_{food}'] = more['crop8'](food)
+    DEFS[f'crop_{food}_young'] = more['crop8'](food, True)
 DEFS['crop_foot'] = o['e'](0, 5, 38, 8, '915133')
 for name, fn in (('bench', lambda: o['bench']()), ('flower_bench', lambda: o['bench'](True)), ('bird_bath', o['bath']), ('picnic_blanket', o['rug']), ('shallow_pond', lambda: o['pond'](1)), ('sitting_log', o['log'])):
     DEFS[name] = bare(fn())

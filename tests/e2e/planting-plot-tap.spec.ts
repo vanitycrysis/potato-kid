@@ -1,13 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boot } from './helpers';
+import { boot, soilOf } from './helpers';
 
 test.describe('Planting, tapping a plot on the map (GUI_MVP §15.2)', () => {
-  // Plot n's soil centre: the Garden's ground (1536, 2348, map v4) plus its offset, then the soil's middle.
-  const offsets = [
-    [-96, 88],
-    [96, 88],
-  ] as const;
-  const soil = (n: number) => ({ x: 1536 + offsets[n - 1]![0], y: 2348 + offsets[n - 1]![1] - 37.5 });
+  const soil = (n: number) => soilOf(n - 1);
 
   async function setup(page: Page): Promise<{ x: number; y: number }> {
     await boot(page, '?seed=3&debug=1&calm=1');
@@ -72,8 +67,8 @@ test.describe('Planting, tapping a plot on the map (GUI_MVP §15.2)', () => {
     expect(await page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('ready');
     const ready = await page.evaluate(() => window.__PK__!.plots()[0]!);
     expect(ready.glow).toBe(true);
-    // The sign is at least 96 CSS px across at any zoom (§27.6); zoomed in, larger.
-    expect(ready.signCss!).toBeGreaterThanOrEqual(96 - 0.01);
+    // The sign's paper is at least 41 CSS px across at any zoom (§27.6); zoomed in, larger.
+    expect(ready.signCss!).toBeGreaterThanOrEqual(41 - 0.01);
     expect(await page.evaluate(() => window.__PK__!.kids().length)).toBe(before);
     await tap(page, at);
     await expect.poll(() => page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('empty');

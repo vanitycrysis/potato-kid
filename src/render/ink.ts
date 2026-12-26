@@ -68,6 +68,14 @@ export class InkSprite extends Mesh<MeshGeometry> {
     this.shape();
   }
 
+  /** A finger hits its whole canvas, as it hits a sprite's, not only the ink: small kids stay easy to pick up. */
+  override containsPoint(p: { x: number; y: number }): boolean {
+    const { width, height } = this.texture.orig;
+    const x = p.x + this.ax * width;
+    const y = p.y + this.ay * height;
+    return x >= 0 && x <= width && y >= 0 && y <= height;
+  }
+
   /** Shows another drawing. */
   show(texture: Texture): void {
     if (this.texture === texture) return;

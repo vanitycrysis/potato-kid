@@ -79,6 +79,8 @@ export function assignPads(previous: ReadonlyMap<number, number>, workerIds: rea
 
 /** How large each crop is drawn, by its place in the rows: the near row larger, its middle smaller. */
 const CROP_SCALE = [0.96, 0.96 * 0.92, 0.96, 1.05, 1.05 * 0.92, 1.05];
+/** The foods that grow as plants, full or young; the others stand still when full. */
+const BENDS = new Set(['berries', 'carrot', 'corn']);
 /** Corn is tall: in the near row it would hide the far one. */
 const NEAR_CORN = 0.82;
 
@@ -193,7 +195,8 @@ export class FieldsView {
       root.scale.set(k);
       root.addChild(this.sheet.sprite('crop_foot'));
       if (this.sheet.has(part)) {
-        const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], plant: 'crop', stiff: 0.12 }], x, y);
+        // A bowl or a slice of bread doesn't bend: only what is still leaves does.
+        const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], ...(young || BENDS.has(food) ? { plant: 'crop', stiff: 0.12 } : {}) }], x, y);
         b.mesh.position.set(0, 3);
         root.addChild(b.mesh);
         node.bends.push(b);

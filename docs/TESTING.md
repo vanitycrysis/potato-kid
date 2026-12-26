@@ -40,7 +40,7 @@ One spec file per area, with shared helpers in `tests/e2e/helpers.ts` (`boot`, `
 
 **Where kids stand.** With `?debug=1&calm=1` nothing wanders and no kid starts on the map; `debugAdd(type, x, y, look)` places one. Scenery moves a kid as it is placed if its box does not fit, sometimes onto a recipe partner, which then fuses.
 
-- A patch of the map is clear of scenery: x from 1100 to about 2000, y from 2800 to about 4400. A 5 × 4 grid at 216 × 260 fits anywhere in it. Stand grids and crowds there, and check that every kid is where it was put.
+- The widest patch clear of scenery lies before the cottage: x from 576 to 2184, y from 2808 to 3144 (feet; two rows of kids). The next are x 648 to 2256, y 648 to 936, before the far fields are bought, and x 528 to 864, y 3768 to 4488. Stand grids and crowds there, and check that every kid is where it was put. Scenery stops only a kid's feet, 84 units wide and 44 deep.
 - `boot` centres the camera on (996, 2828), beside the Garden. Re-centre with `centerOn` when the test stands kids elsewhere.
 - Boxes come from the art. When the art's boxes change (the motion margin made them wider), tests that pack kids tightly near scenery are the ones that break.
 

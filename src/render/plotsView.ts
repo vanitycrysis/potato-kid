@@ -31,7 +31,7 @@ const MARKERS = [
 const MARKER = 'growing';
 const MARKER_SCALE = 0.42;
 /** At far zoom a ready sign is drawn at least this many CSS px across (§27.6). */
-export const READY_SIGN_MIN_CSS = 38;
+export const READY_SIGN_MIN_CSS = 41;
 /** The drawn sides of the tub, about its ground at scale 1. */
 const TUB: Rect = { left: -166, top: -147, right: 166, bottom: 24 };
 

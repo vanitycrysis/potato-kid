@@ -23,7 +23,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## The map
 
 - One scrolling garden, 3072 × 5376 world units, about 2.8 phone screens each way (D-076). Drag to pan, pinch to zoom from 0.5× to 2× of the fitted view (D-071).
-- On it: the Garden (where kids are born), up to four planting plots, up to four food fields, six decorations kids can use (benches, a bird bath, a picnic blanket, a pond, a log; D-090), and scenery kids walk around.
+- It is **Applebrook** (D-125): apple trees, flower beds, paths and a brook with a bridge. On it: the cottage (the Garden, where kids are born: they come out of its door, and it grows with its level), up to four planting tubs, up to four food fields, seven decorations kids can use (two benches, a bird bath, a picnic blanket, a pond, a log and a swing; D-090), and scenery kids walk around. A tree, or whatever else stands in front of a kid, fades while the kid is behind it.
 - The world carries on while the app is closed: on return kids are somewhere else (D-053).
 
 ## What the player does

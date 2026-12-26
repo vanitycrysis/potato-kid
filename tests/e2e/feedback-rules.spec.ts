@@ -4,7 +4,7 @@ import { boot, frames, dropOnto } from './helpers';
 test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
   test('a feedback card never takes the last 44 px of play band (568x320)', async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // The pair is placed touching, so it fuses on the next step: this test is about the
     // play band, not dragging (a drag in so short a band would edge-scroll).
     await page.evaluate(() => {
@@ -20,14 +20,14 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
   });
 
   test('a visible card keeps its time while a kid is held', async ({ page }) => {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
     await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'firefighter');
     const { a, b, c } = await page.evaluate(() => ({
       a: window.__PK__!.debugAdd!('plain', 706, 3228),
       b: window.__PK__!.debugAdd!('water', 1286, 2428),
       // Well below the feedback card, so pressing it starts a real drag.
-      c: window.__PK__!.debugAdd!('fire', 756, 3378),
+      c: window.__PK__!.debugAdd!('fire', 756, 3440),
     }));
     await page.waitForTimeout(200);
     await dropOnto(page, a, b);
@@ -44,7 +44,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
   });
 
   test('a save banner settles a held kid before the HUD shifts', async ({ page }) => {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     const id = await page.evaluate(() => window.__PK__!.debugAdd!('fire', 756, 3228));
     await page.waitForTimeout(150);
     const p = await page.evaluate((k) => window.__PK__!.screenPointOf(k)!, id);
@@ -58,7 +58,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
   });
 
   test('types discovered offline are not announced as new later', async ({ page }) => {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     await page.evaluate(() => window.__PK__!.debugAway!(120_000));
     const discovered = await page.evaluate(() => (window.__PK__!.lastOffline()?.spawned ?? []).map((k) => k.type));
     expect(discovered.length).toBeGreaterThan(0);
@@ -76,7 +76,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
 
   test('the play band counts the Dex button too (320x568)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     const { a, b } = await page.evaluate(() => ({ a: window.__PK__!.debugAdd!('plain', 856, 3028), b: window.__PK__!.debugAdd!('water', 1156, 3028) }));
     await page.waitForTimeout(200);
     await dropOnto(page, a, b);
@@ -91,7 +91,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
     // Navigation top 170, HUD bottom 52 (§23.1): a 72 px refusal card and its gap would leave
     // less than the 44 px band.
     await page.setViewportSize({ width: 568, height: 230 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     await page.evaluate(() => window.__PK__!.debugCommand!({ type: 'upgrade', building: 'garden' })); // no Materials
     // Sampled, not retried: a card shown too early would vanish after 2.5 s and pass a retry.
     for (let i = 0; i < 6; i++) {
@@ -104,7 +104,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
 
   test('a visible card that stops fitting goes back to the queue (640x360 + banner)', async ({ page }) => {
     await page.setViewportSize({ width: 640, height: 360 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
     await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'firefighter');
     const { a, b } = await page.evaluate(() => ({ a: window.__PK__!.debugAdd!('plain', 756, 2878), b: window.__PK__!.debugAdd!('water', 1256, 2878) }));
@@ -120,7 +120,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
 
   test('a requeued reward never blocks a waiting refusal (640x360)', async ({ page }) => {
     await page.setViewportSize({ width: 640, height: 360 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
     await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'firefighter');
     const { a, b, c } = await page.evaluate(() => ({
@@ -175,13 +175,13 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
 
   test('a resize during a drag still takes a card that no longer fits off screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
     await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'firefighter');
     const { a, b, c } = await page.evaluate(() => ({
       a: window.__PK__!.debugAdd!('plain', 706, 3228),
       b: window.__PK__!.debugAdd!('water', 1286, 2428),
-      c: window.__PK__!.debugAdd!('fire', 756, 3378),
+      c: window.__PK__!.debugAdd!('fire', 756, 3440),
     }));
     await page.waitForTimeout(200);
     await dropOnto(page, a, b);
@@ -200,7 +200,7 @@ test.describe('GUI-MVP feedback rules (Codex review, PR #33)', () => {
 
 test('costumes load when a type appears and are released after it leaves (ROSTER-SCALE)', async ({ page }) => {
   test.setTimeout(60_000);
-  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  const errors = await boot(page, '?seed=3&debug=1&calm=1&open=1');
   // Hero and Glassblower aren't in the spawn pool, so their costumes start unloaded.
   expect(await page.evaluate(() => window.__PK__!.debugLoadedCostumes!())).not.toContain('hero');
   const { hero, glass } = await page.evaluate(() => ({ hero: window.__PK__!.debugAdd!('hero', 756, 3228), glass: window.__PK__!.debugAdd!('glassblower', 1286, 2428) }));
@@ -229,7 +229,7 @@ test('a discovery card waits until its kid is drawn, even if the costume loads s
     await new Promise((r) => setTimeout(r, 3000));
     await route.continue();
   });
-  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  const errors = await boot(page, '?seed=3&debug=1&calm=1&open=1');
   // A kind already found: its new recipe is a card (a new kind would be a popup, D-087).
   await page.evaluate((t) => window.__PK__!.debugKnow!(t), 'lantern');
   const { hero, glass } = await page.evaluate(() => ({ hero: window.__PK__!.debugAdd!('hero', 756, 3228), glass: window.__PK__!.debugAdd!('glassblower', 1286, 2428) }));

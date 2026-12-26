@@ -8,13 +8,12 @@ test.describe('forgiving drop (D-051)', () => {
    * the centre, so a drop can only fuse with it through the kid under the finger.
    */
   async function crowd(page: Page, held = 'plain', centre = 'water'): Promise<{ plain: number; water: number; ring: number[] }> {
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     return page.evaluate(([held, centre]) => {
       const pk = window.__PK__!;
       const look = { body: 'round', scale: 1 };
-      // On the patch of the map that is clear of scenery, in the middle of the screen: a kid
-      // moved by scenery as it is placed would spoil the ring, and one near the screen's edge
-      // would scroll the map while it is held (docs/TESTING.md).
+      // In the middle of the screen: a kid near its edge would scroll the map while it is held
+      // (docs/TESTING.md).
       pk.centerOn(1350, 3250);
       const water = pk.debugAdd!(centre, 1400, 3150, look);
       const w = pk.kids().find((k) => k.id === water)!;
@@ -185,7 +184,7 @@ test.describe('forgiving drop (D-051)', () => {
 
   test('let go near the bottom edge over a crowd, the kid lands where it can be seen, never behind the tray (Codex review, #103)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // World y of a screen y, from the origin (absolute).
     const worldY = (sy: number) => page.evaluate((sy) => {
       const pk = window.__PK__!;
@@ -226,7 +225,7 @@ test.describe('forgiving drop (D-051)', () => {
 
   test('let go with no free place in sight and no partner, the kid goes back where it came from (Codex review, #103)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await boot(page, '?seed=3&debug=1&calm=1');
+    await boot(page, '?seed=3&debug=1&calm=1&open=1');
     // An open stretch of map, with free ground above the band (the pinch tests' anchor).
     await page.evaluate(() => window.__PK__!.centerOn(1536, 3928));
     // Zoomed in, the visible band is small enough to fill.

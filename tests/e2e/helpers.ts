@@ -2,6 +2,26 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
+/** Applebrook's plan (D-125): tests ask it where things are, so a moved plot or field moves with it. */
+const map = JSON.parse(readFileSync('assets/data/applebrook_v1.json', 'utf8')) as {
+  plots: { x: number; y: number; scale: number }[];
+  fields: { x: number; y: number; scale: number }[];
+  play: { bay: number[] };
+};
+/** The middle of plot `n`'s soil (0-based), in world units. */
+export const soilOf = (n: number) => ({ x: map.plots[n]!.x, y: map.plots[n]!.y - 75 * map.plots[n]!.scale });
+/** Field `n` (0-based): its ground point, its bed's sides and the bed's middle, in world units. */
+export const fieldOf = (n: number) => {
+  const { x, y, scale: k } = map.fields[n]!;
+  const [l, t, r, b] = map.play.bay as [number, number, number, number];
+  const sides = { left: x + l * k, top: y + t * k, right: x + r * k, bottom: y + b };
+  return { x, y, ...sides, middle: { x, y: (sides.top + sides.bottom) / 2 } };
+};
+
+/**
+ * Opens the game. `open=1` in the query takes the scenery out of kids' way (it is still drawn):
+ * for tests about crowds, drags and distances, wherever the map's trees stand.
+ */
 export async function boot(page: Page, query: string): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
