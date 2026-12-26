@@ -1,12 +1,13 @@
-import { Container, Sprite } from 'pixi.js';
+import { Container, type Sprite } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import type { Plot } from '../sim/game';
-import { ease } from './breeze';
-import { Bending, coverOf, reshape, type Cover } from './scenery';
+import { breeze, firstMark, GROWTH, HARVEST_SECONDS, MARK_LEAD, MARK_SECONDS, marking, MARKS, twinkle } from './breeze';
+import { coverOf, reshape, type Cover } from './scenery';
+import { Seedling } from './seedling';
 import type { Sheet } from './sheet';
 
 // The plots on the map (D-061, GUI_MVP §15.2), as Applebrook has them (D-125): a tub of raked soil,
-// a marker for each kid added, a plant that grows with its seed's progress, and, once ripe, the full
+// a little sprout for each kid added (D-128), a plant that grows with its seed's progress, and, once ripe, the full
 // plant with its checked sign over a steady glow until it is tapped (D-088, §27.6), waiting for room
 // or not. Nothing hints at the sprout. Locked plots don't exist on the map.
 
@@ -20,16 +21,10 @@ const STARS = [
   { part: 'star_gold', x: -100, y: -137, scale: 1 },
   { part: 'star_white', x: -67, y: -186, scale: 0.71 },
 ] as const;
-/** The added kids' markers, in the order they are added. */
-const MARKERS = [
-  { x: -72, y: -88 },
-  { x: 74, y: -90 },
-  { x: 0, y: -98 },
-  { x: -34, y: -58 },
-  { x: 40, y: -58 },
-] as const;
-const MARKER = 'growing';
-const MARKER_SCALE = 0.42;
+/** Where a marker's leaves grow from its stalk. */
+const JOINT = -11;
+/** The plant's tip in `growing` as it is drawn, for how much of it can hide a face. */
+const GROWN_TIP = 84 * 0.69;
 /** At far zoom a ready sign is drawn at least this many CSS px across (§27.6). */
 export const READY_SIGN_MIN_CSS = 41;
 /** The drawn sides of the tub, about its ground at scale 1. */
@@ -41,7 +36,7 @@ export type PlotStage = 'empty' | 'filling' | 'growing' | 'ripe';
 export function plotShows(plot: Plot, growSeconds: number): { stage: PlotStage; markers: number; grown: number } {
   const seed = plot.seed;
   if (!seed?.sprout) {
-    const markers = Math.min(seed?.planted.length ?? 0, MARKERS.length);
+    const markers = Math.min(seed?.planted.length ?? 0, MARKS.length);
     return { stage: markers ? 'filling' : 'empty', markers, grown: 0 };
   }
   const grown = Math.min(1, Math.max(0, seed.grown / growSeconds));
@@ -99,19 +94,45 @@ export function plotAt(places: readonly PlotPlace[], sign: Rect, unlocked: numbe
   return best;
 }
 
+/** One kid's marker: a sprout in its little pile of earth. */
+interface Mark {
+  root: Container;
+  sprout: Container;
+  stalk: Container;
+  leaves: Container;
+  pair: Sprite[];
+  heap: Sprite;
+}
+
+/** How grown a plot's plant is to show: its leaves open over the seed's whole time, its flower once it is ripe. */
+const target = (now: { stage: PlotStage; grown: number }): number => (now.stage === 'ripe' ? GROWTH.ripe : GROWTH.up + (GROWTH.leaves - GROWTH.up) * now.grown);
+
 interface PlotNode {
   /** The ripe glow, under the kids. */
   glow: Sprite;
   /** The tub and what grows in it, among the kids. */
   root: Container;
-  /** What is in the tub now. */
+  /** All that is in the tub. */
   inside: Container;
-  key: string;
   shadow: Container;
-  bends: Bending[];
-  plant: Container | null;
-  sign: Sprite | null;
+  /** The raked soil and the markers in it, until its seed grows. */
+  bed: Container;
+  marks: Mark[];
+  /** How many are in it, and seconds since the last one began to go in. */
+  marked: number;
+  since: number;
+  /** The darker earth about the root. */
+  patch: Sprite;
+  plant: Seedling | null;
+  /** How far the plant shows as grown (`GROWTH`): it catches up with its seed in its own time. */
+  grown: number;
+  sign: Sprite;
   stars: Sprite[];
+  glints: Sprite[];
+  /** What was harvested, going. */
+  gone: { all: Container; left: number } | null;
+  stage: PlotStage | null;
+  key: string;
   /** What stands up out of the tub, which can reach the face of a kid behind it. */
   cover: Cover;
   covered: number;
@@ -132,27 +153,28 @@ export class PlotsView {
     private readonly addCover: (c: Cover) => void = () => {},
   ) {}
 
-  /** One frame: `t` seconds of wind (null: still), `zoom` CSS px per world unit. */
-  update(plots: readonly Plot[], growSeconds: number, zoom: number, t: number | null): void {
+  /** One frame of `dt` seconds: `t` seconds of wind (null: still, everything at once), `zoom` CSS px per world unit. */
+  update(plots: readonly Plot[], growSeconds: number, zoom: number, t: number | null, dt = 0): void {
     plots.forEach((plot, i) => {
       const place = this.places[i];
       if (!place) return;
       const now = plotShows(plot, growSeconds);
       const node = (this.nodes[i] ??= this.create(place));
-      const key = `${now.stage}:${now.markers}`;
-      if (node.key !== key) this.fill(node, now, place);
-      node.key = key;
-      // From a shoot to the full plant, a little slower at the end.
-      if (node.plant && now.stage === 'growing') node.plant.scale.set(0.5 + 0.62 * ease(now.grown * 0.9 + 0.05));
-      if (node.sign) node.sign.scale.set(signScale(this.signSides, place.scale, zoom) / place.scale);
+      this.change(node, now, t === null);
+      node.key = `${now.stage}:${now.markers}`;
+      node.sign.scale.set(signScale(this.signSides, place.scale, zoom) / place.scale);
+      node.since += dt;
+      this.grow(node, now, place, t, dt);
+      this.showMarks(node, place, t);
       this.shape(node, place, now.stage);
-      if (t !== null) {
-        for (const b of node.bends) b.update(t);
-        node.stars.forEach((s, n) => {
-          const wink = 0.5 + 0.5 * Math.sin(t * 2.1 + n * 2.4 + i);
-          s.alpha = 0.35 + 0.65 * wink;
-          s.scale.set(STARS[n]!.scale * (0.86 + 0.18 * wink));
-        });
+      if (node.gone) {
+        node.gone.left -= dt;
+        const left = Math.max(0, node.gone.left / HARVEST_SECONDS);
+        node.gone.all.alpha = left * left * (3 - 2 * left);
+        if (left <= 0) {
+          node.gone.all.destroy({ children: true });
+          node.gone = null;
+        }
       }
     });
     // Plots never go away, but keep the view in step if a save had fewer.
@@ -164,16 +186,131 @@ export class PlotsView {
     }
   }
 
+  /** What changed since the last frame. A plot seen for the first time is simply as it is; so is every one while `still`. */
+  private change(node: PlotNode, now: ReturnType<typeof plotShows>, still: boolean): void {
+    const first = node.stage === null;
+    const before = node.stage;
+    node.stage = now.stage;
+    const planted = now.stage === 'growing' || now.stage === 'ripe';
+    if (planted) {
+      if (!node.plant) {
+        node.plant = new Seedling(this.sheet);
+        node.plant.root.position.set(SOIL.x, SOIL.y);
+        node.inside.addChildAt(node.plant.root, node.inside.getChildIndex(node.patch) + 1);
+        node.grown = 0;
+      }
+      if (first || still || (before === 'growing' && now.stage === 'growing' && now.grown === 0)) node.grown = target(now);
+      return;
+    }
+    if (node.plant) {
+      // Harvested: what stood there goes. Cancelled: the same, and its kids are back on the map.
+      if (!still) {
+        node.gone?.all.destroy({ children: true });
+        const all = new Container();
+        const rest = [node.patch, node.plant.root, ...node.glints, ...node.stars, node.sign].filter((c) => c.visible && c.alpha > 0);
+        for (const c of [node.patch, ...node.glints, ...node.stars, node.sign]) if (!rest.includes(c)) c.destroy();
+        all.addChild(...rest);
+        node.inside.addChild(all);
+        node.gone = { all, left: HARVEST_SECONDS };
+        this.furnish(node);
+      } else node.plant.root.destroy({ children: true });
+      node.plant = null;
+      node.grown = 0;
+    }
+    // Reduced motion, turned on while one was going in: it is in (Codex review, #168).
+    if (still) node.since = MARK_SECONDS;
+    if (now.markers === node.marked) return;
+    // One more goes in, the others stay; fewer, or several at once, are simply there.
+    node.since = !first && !still && now.markers === node.marked + 1 ? -MARK_LEAD : MARK_SECONDS;
+    node.marked = now.markers;
+  }
+
+  /** The plant, the earth about it and what stands by it when it is ripe. */
+  private grow(node: PlotNode, now: ReturnType<typeof plotShows>, place: PlotPlace, t: number | null, dt: number): void {
+    const planted = node.plant !== null;
+    if (planted) {
+      const to = target(now);
+      node.grown = t === null ? to : Math.min(to, node.grown + dt);
+    }
+    const g = node.plant?.show(node.grown, t, place.x + 0.37 * place.y);
+    node.bed.alpha = g ? 1 - g.soil : 1;
+    node.bed.visible = node.bed.alpha > 0;
+    node.patch.visible = !!g && g.patch > 0;
+    node.patch.scale.set(g?.patch ?? 0);
+    node.patch.alpha = g?.soil ?? 0;
+    const ripe = now.stage === 'ripe' && g ? g : null;
+    node.glow.visible = ripe !== null && ripe.glow > 0;
+    node.glow.alpha = ripe?.glow ?? 0;
+    node.sign.visible = ripe !== null && ripe.sign > 0;
+    node.sign.alpha = ripe?.sign ?? 0;
+    node.stars.forEach((s, i) => {
+      s.visible = ripe !== null && ripe.stars[i]! > 0;
+      s.alpha = ripe?.stars[i] ?? 0;
+    });
+    node.glints.forEach((s, i) => {
+      s.visible = ripe !== null && t !== null && ripe.stars[i]! > 0;
+      if (!s.visible) return;
+      const at = twinkle(i, t! + place.x * 0.01);
+      s.position.set(at.x, at.y);
+      s.scale.set(at.size * ripe!.stars[i]!);
+    });
+  }
+
+  private showMarks(node: PlotNode, place: PlotPlace, t: number | null): void {
+    if (!node.bed.visible) return;
+    // While its seed starts to grow the markers go with the raked soil, as many as there were.
+    while (node.marks.length < node.marked) node.marks.push(this.mark(node, node.marks.length));
+    node.marks.forEach((m, i) => {
+      m.root.visible = i < node.marked;
+      if (!m.root.visible) return;
+      const p = marking(i, i === node.marked - 1 ? node.since : MARK_SECONDS);
+      const at = MARKS[i]!;
+      m.root.position.set(at.x, at.y + (i === 0 ? firstMark(node.marked, node.since) : 0));
+      m.root.zIndex = m.root.y;
+      m.root.scale.set(p.size);
+      m.sprout.position.y = p.y;
+      m.sprout.rotation = p.angle;
+      m.sprout.scale.set(1, p.near);
+      m.stalk.scale.y = p.height;
+      m.leaves.scale.x = p.leafWidth;
+      m.leaves.rotation = t === null ? 0 : 0.09 * breeze(t - 0.2, place.x + 0.37 * place.y + at.x);
+      m.pair.forEach((s, j) => (s.rotation = p.leaves[j]!));
+      m.heap.position.y = p.sink;
+      m.heap.scale.set(p.heap);
+      m.heap.visible = p.heap > 0;
+    });
+  }
+
+  private mark(node: PlotNode, i: number): Mark {
+    const root = new Container({ label: `mark${i}` });
+    const sprout = new Container();
+    const stalk = new Container();
+    const leaves = new Container();
+    const pair = [this.sheet.sprite('mark_leaf_1'), this.sheet.sprite('mark_leaf_2')];
+    const heap = this.sheet.sprite('mark_heap');
+    leaves.position.set(0, JOINT);
+    leaves.addChild(...pair);
+    stalk.addChild(this.sheet.sprite('mark_stalk'), leaves);
+    sprout.addChild(stalk);
+    root.addChild(sprout, heap);
+    node.bed.addChild(root);
+    return { root, sprout, stalk, leaves, pair, heap };
+  }
+
   /** What of a plot can hide a kid now: its plant as grown as it is, and a ripe one's sign, as large as it is drawn. */
   private shape(node: PlotNode, place: PlotPlace, stage: PlotStage): void {
-    const k = node.plant ? node.plant.scale.x * place.scale : 0;
-    const sign = node.sign ? node.sign.scale.x * place.scale : 0;
+    // One that was harvested or called off still stands there while it fades (Codex review, #168).
+    if (node.gone) return;
+    const full = node.plant && stage === 'ripe' && node.grown > GROWTH.leaves;
+    // By its height: of the full plant, or of the shoot with its first two leaves.
+    const k = node.plant ? place.scale * (full ? node.plant.root.scale.x : Math.min(1, node.plant.height / GROWN_TIP)) : 0;
+    const sign = node.sign.visible ? node.sign.scale.x * place.scale : 0;
     if (Math.abs(k - node.covered) < 0.02 && (k > 0) === node.covered > 0 && Math.abs(sign - node.signed) < 0.02) return;
     node.covered = k;
     node.signed = sign;
     const at = (x: number, y: number, s: number) => [s, 0, 0, s, x * place.scale, y * place.scale] as [number, number, number, number, number, number];
-    const parts = k ? [{ name: stage === 'ripe' ? 'ripe' : 'growing', at: at(SOIL.x, SOIL.y, k) }] : [];
-    if (stage === 'ripe') parts.push({ name: 'ripe_sign', at: at(SIGN.x, SIGN.y, sign) });
+    const parts = k ? [{ name: full ? 'ripe' : 'growing', at: at(SOIL.x, SOIL.y, k) }] : [];
+    if (sign) parts.push({ name: 'ripe_sign', at: at(SIGN.x, SIGN.y, sign) });
     reshape(node.cover, this.sheet, parts);
   }
 
@@ -195,44 +332,37 @@ export class PlotsView {
     const root = new Container({ eventMode: 'none', zIndex: p.y });
     root.position.set(p.x, p.y);
     root.scale.set(p.scale);
+    const bed = new Container({ sortableChildren: true });
+    const raked = this.sheet.sprite('plot_raked');
+    raked.zIndex = -1000;
+    bed.addChild(raked);
     const inside = new Container();
+    inside.addChild(bed);
     root.addChild(this.sheet.sprite('plot'), inside);
     this.kidLayer.addChild(root);
     const cover = coverOf(this.sheet, [inside], p.x, p.y, []);
     this.addCover(cover);
-    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [], cover, covered: 0, signed: 0 };
+    const node = { glow, shadow, root, inside, bed, marks: [], marked: 0, since: MARK_SECONDS, plant: null, grown: 0, gone: null, stage: null, key: '', cover, covered: 0, signed: 0 } as unknown as PlotNode;
+    this.furnish(node);
+    return node;
   }
 
-  private fill(node: PlotNode, now: ReturnType<typeof plotShows>, place: PlotPlace): void {
-    for (const c of node.inside.removeChildren()) c.destroy({ children: true });
-    node.bends = [];
-    node.plant = null;
-    node.sign = null;
-    node.stars = [];
-    node.glow.visible = now.stage === 'ripe';
-    node.covered = -1;
-    const grow = (part: string, x: number, y: number, scale: number) => {
-      const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], plant: 'sprout' }], place.x + x, place.y + y);
-      b.mesh.position.set(x, y);
-      b.mesh.scale.set(scale);
-      node.bends.push(b);
-      node.inside.addChild(b.mesh);
-      return b.mesh;
+  /** What appears once a seed grows, not there yet: the dark earth, the sign and its stars. */
+  private furnish(node: PlotNode): void {
+    const put = (part: string, { x, y, scale }: { x: number; y: number; scale: number }) => {
+      const s = this.sheet.sprite(part);
+      s.position.set(x, y);
+      s.scale.set(scale);
+      s.visible = false;
+      node.inside.addChild(s);
+      return s;
     };
-    for (const m of MARKERS.slice(0, now.markers)) grow(MARKER, m.x, m.y, MARKER_SCALE);
-    if (now.stage !== 'growing' && now.stage !== 'ripe') return;
-    node.inside.addChild(this.sheet.sprite('plot_foot'));
-    node.plant = grow(now.stage === 'ripe' ? 'ripe' : 'growing', SOIL.x, SOIL.y, 1);
-    if (now.stage !== 'ripe') return;
-    node.sign = this.sheet.sprite('ripe_sign');
-    node.sign.position.set(SIGN.x, SIGN.y);
-    node.stars = STARS.map((s) => {
-      const star = this.sheet.sprite(s.part);
-      star.position.set(s.x, s.y);
-      star.scale.set(s.scale);
-      return star;
-    });
-    node.inside.addChild(...node.stars, node.sign);
+    node.patch = put('plot_foot', { ...SOIL, scale: 0 });
+    // It opens about its own middle.
+    node.patch.anchor.set(0.5);
+    node.glints = [0, 1].map(() => put('star_gold', { x: 0, y: 0, scale: 0 }));
+    node.stars = STARS.map((s) => put(s.part, s));
+    node.sign = put('ripe_sign', { ...SIGN, scale: 1 });
   }
 
   /** Test hook: what each plot shows now. */
@@ -243,6 +373,6 @@ export class PlotsView {
   /** Test hook: each plot's glow (whether it has one) and its sign's width in CSS px. */
   ready(zoom: number): { glow: boolean; signCss: number | null }[] {
     const s = this.signSides;
-    return this.nodes.map((n) => ({ glow: n.glow.visible, signCss: n.sign ? (s.right - s.left) * n.sign.scale.x * n.root.scale.x * zoom : null }));
+    return this.nodes.map((n) => ({ glow: n.glow.visible, signCss: n.sign.visible ? (s.right - s.left) * n.sign.scale.x * n.root.scale.x * zoom : null }));
   }
 }

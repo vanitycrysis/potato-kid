@@ -72,13 +72,13 @@ export class Bending {
     this.mesh.eventMode = 'none';
   }
 
-  /** Bends it as the wind has it at `t` seconds. */
-  update(t: number): void {
+  /** Bends it as the wind has it at `t` seconds, and `more` besides, by height (0 root, 1 tip). */
+  update(t: number, more?: (u: number) => number): void {
     if (!this.sway) return;
     const { kind, u, x } = this.sway;
     const buffer = this.mesh.geometry.getBuffer('aPosition');
     const xy = buffer.data as Float32Array;
-    for (let v = 0; v < u.length; v++) if (u[v]! > 0) xy[v * 2] = this.rest[v * 2]! + bend(kind, t, u[v]!, x[v]);
+    for (let v = 0; v < u.length; v++) if (u[v]! > 0) xy[v * 2] = this.rest[v * 2]! + bend(kind, t, u[v]!, x[v]) + (more ? more(u[v]!) : 0);
     buffer.update();
   }
 
@@ -151,6 +151,11 @@ export class Scenery {
     this.extra.push(c);
   }
 
+  /** What is drawn of the thing at (x, y): a robin in the birdhouse fades with it. */
+  at(x: number, y: number): Container | undefined {
+    return this.things.find((s) => s.cover.x === x && s.cover.y === y && s.hides)?.cover.nodes[0];
+  }
+
   /**
    * One frame: `t` seconds of wind (null: still), what of the world shows, and where kids stand.
    * Things out of sight are neither bent nor drawn.
@@ -187,7 +192,8 @@ export function hides(c: Cover, k: Hidden): boolean {
 }
 
 export function fade(c: Cover, kids: readonly Hidden[], dt: number): void {
-  c.linger = kids.some((k) => hides(c, k)) ? LINGER_SECONDS : Math.max(0, (c.linger ?? 0) - dt);
+  // One with no width isn't there now (a robin that has flown off).
+  c.linger = c.sides.left <= c.sides.right && kids.some((k) => hides(c, k)) ? LINGER_SECONDS : Math.max(0, (c.linger ?? 0) - dt);
   const to = c.linger > 0 ? FADED : 1;
   // Something that isn't there now (a field's crops, dug up).
   if (!c.nodes.length) return;

@@ -1,8 +1,9 @@
-import { Container, Sprite, Texture } from 'pixi.js';
-import { activityEffects, wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
-import type { Activity, Kid } from '../sim/world';
+import { Container, Matrix, Sprite, Texture } from 'pixi.js';
+import { wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
+import type { Activity, Box, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
 import { BOIL } from './boil';
+import { farming, leanWithin, type Weight } from './breeze';
 import { InkSprite } from './ink';
 import { heldLook } from './look';
 
@@ -19,8 +20,11 @@ const NO_MARKS: MarkFrame[] = [];
 const GLANCE_PX = 4;
 /** A wild kid's frame when its clip has none of its own: the stand, still (kid_wild_v1 fallbackTiming). */
 const WILD_STAND: WildFrame = { durationMs: 0, frame: 'stand', offsetPx: [0, 0], faceState: 'inherit', opacity: 1 };
-/** Farming (D-089, Codex's kid_activity_v1): the stomp clip and its soil stamp. */
-const FARM_CLIP = 'farm_stomp';
+/** What a farming kid stands in, its face free to blink. */
+const STAND: ClipFrame = { bodyFrame: 'stand' };
+/** About how high a kid's top is, in source px. */
+const TOP_PX = 155;
+const BENT = new Matrix();
 /** What the clip picker is told a seated kid does: it draws the slot's clip itself. */
 const SEATED: Activity = { kind: 'pause', left: 1 };
 
@@ -49,10 +53,10 @@ export class KidRigView {
   /** The marks behind the kid, which rise past it onto whoever stands behind. */
   readonly under = new Container();
   private readonly scaled = new Container();
+  /** How its weight bends all of it (`bear`), about its ground. */
+  private readonly bent = new Container();
   private readonly rigC = new Container();
   private readonly canvas = new Container();
-  /** The farming stamp, made on the first landing (D-089). */
-  private stamp: Sprite | null = null;
   private readonly body = new InkSprite();
   private readonly faceAttach = new Container();
   private readonly face = new InkSprite();
@@ -148,7 +152,8 @@ export class KidRigView {
     this.marksAbove.eventMode = 'none';
     for (const c of [this.marksBehind, this.marksAbove]) c.position.set(-rig.groundAnchor[0], -rig.groundAnchor[1]);
     this.under.addChild(this.marksBehind);
-    this.scaled.addChild(this.shadow, this.fxBehind, this.rigC, this.marksAbove, this.fxAbove);
+    this.bent.addChild(this.rigC);
+    this.scaled.addChild(this.shadow, this.fxBehind, this.bent, this.marksAbove, this.fxAbove);
     this.root.addChild(this.under, this.scaled);
     this.picker = new ClipPicker(rig, rig.habits?.[kid.type]);
     this.effects = new EffectTracks(rig);
@@ -192,7 +197,7 @@ export class KidRigView {
   }
 
   /** What is drawn now, for tests: body and face assets, the clip's offset, the face's place, costume parts, and how deep the kid and the marks behind it are. */
-  get drawn(): { body: string; face: string; faceShown: boolean; overFace: string | null; poseMissing: boolean; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null } {
+  get drawn(): { body: string; face: string; faceShown: boolean; overFace: string | null; poseMissing: boolean; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; marks: number; depth: number; underDepth: number | null } {
     const name = (t: Texture) => [...this.textures].find(([, v]) => v === t)?.[0] ?? '';
     return {
       body: name(this.body.texture),
@@ -205,7 +210,6 @@ export class KidRigView {
       rotation: this.rigC.rotation / DEG,
       faceAt: [this.faceAttach.position.x, this.faceAttach.position.y],
       parts: this.parts.length,
-      stamp: this.stamp?.visible ?? false,
       marks: this.markPool.filter((s) => s.visible).length,
       depth: this.root.zIndex,
       underDepth: this.marksUnder && this.under.visible ? this.under.zIndex : null,
@@ -275,27 +279,45 @@ export class KidRigView {
   }
 
   /**
-   * A kid farming (D-089, Codex's kid_activity_v1 `farm_stomp`): fixed on its pad, it stomps,
-   * left foot then right, with a soil stamp on each landing, in a 1.5 s loop whose phase is
-   * its id's, so a field's kids never stomp together. A wild kid tamps with its own bob. It
-   * blinks as usual. Reduced motion: standing, blinking only, no stamp. `ms`: the field's clock.
+   * A kid farming (D-089, D-128): on its pad, both feet on the ground, it leans over to its right and
+   * presses the earth down, then to its left, `t` seconds into its round (`farming`, breeze.ts). A
+   * wild kid does the same on its own body. It blinks as usual. `t` null (reduced motion): it stands.
+   * It leans no further than `room` to either side of its feet, where the next kid's room begins.
    */
-  updateFarming(x: number, y: number, ms: number, dt: number): void {
+  updateFarming(x: number, y: number, t: number | null, dt: number, room = Infinity): void {
     this.place(x, y, y);
     this.lastClip = 'farming';
     this.shadow.alpha = 1;
-    const clip = this.rig.clips[FARM_CLIP];
-    const period = clip ? clip.frames.length / clip.fps : 0;
-    const t = period > 0 ? (((ms / 1000 + ((this.kid.id * 1301) % 1500) / 1000) % period) + period) % period : 0;
-    const index = clip ? Math.floor(t * clip.fps) % clip.frames.length : -1;
-    this.showStamp(!this.reducedMotion && activityEffects[FARM_CLIP]?.onFrames.includes(index) === true);
-    if (this.wildType) {
-      this.applyWild(this.wildFrame(FARM_CLIP, t), this.blink(dt));
-      return;
-    }
-    const frame = this.reducedMotion || !clip ? this.staticFrame(FARM_CLIP) : frameAt(clip, t, false);
-    this.apply(frame, this.blink(dt));
+    if (this.wildType) this.applyWild(WILD_STAND, this.blink(dt));
+    else this.apply(STAND, this.blink(dt));
     this.drawMarks(undefined);
+    if (t === null) return;
+    if (this.leans?.room !== room) this.leans = { room, much: leanWithin(this.corners(), room / this.scaled.scale.x, TOP_PX) };
+    const w = farming(t);
+    this.bear({ lean: w.lean * this.leans.much, squash: w.squash, shift: w.shift * this.leans.much });
+  }
+
+  /** How much of its lean it has room for, worked out once. */
+  private leans: { room: number; much: number } | null = null;
+
+  /** The corners of all its drawings as it stands, about its feet, in source px: the ink is inside them. */
+  private corners(): { x: number; y: number }[] {
+    const out: { x: number; y: number }[] = [];
+    for (const drawing of [this.body, this.wildFront, ...this.parts.map((p) => p.sprite)]) {
+      if (!drawing?.visible) continue;
+      const b = drawing.geometry.bounds;
+      // A potato is round at the top: its corners are cut.
+      const [cx, cy] = drawing === this.body && !this.wildType ? [0.2 * (b.maxX - b.minX), 0.3 * (b.maxY - b.minY)] : [0, 0];
+      for (const [x, y] of [[b.minX, b.minY + cy], [b.minX + cx, b.minY], [b.maxX - cx, b.minY], [b.maxX, b.minY + cy], [b.minX, b.maxY], [b.maxX, b.maxY]] as const) {
+        const at = { x, y };
+        for (let c: Container | null = drawing; c && c !== this.bent; c = c.parent) {
+          c.updateLocalTransform();
+          c.localTransform.apply(at, at);
+        }
+        out.push(at);
+      }
+    }
+    return out;
   }
 
   /**
@@ -307,7 +329,6 @@ export class KidRigView {
   updateVisiting(x: number, y: number, clipName: string, depth: number, ms: number, dt: number, at?: number): void {
     this.place(x, y, depth);
     this.shadow.alpha = 1;
-    this.showStamp(false);
     // A one-shot under way (the drop that seated it) and any effect (a discovery) play out
     // in their own time, not frozen until it leaves (Codex review round 3, #121).
     this.picker.advance(SEATED, false, dt);
@@ -329,15 +350,40 @@ export class KidRigView {
   private place(x: number, y: number, depth: number): void {
     this.root.position.set(x, y);
     this.root.zIndex = depth;
-    this.root.rotation = 0;
     this.root.scale.set(1);
+    this.bent.setFromMatrix(Matrix.IDENTITY);
+  }
+
+  /**
+   * Bends the whole kid, costume and all, as its weight goes (Astra's `upper`, motion-a.mjs): its
+   * feet stay on the ground, its top leans over, and it gives in height and a little in width.
+   */
+  private bear({ lean, squash, shift }: Weight): void {
+    const over = Math.sin(lean);
+    this.bent.setFromMatrix(BENT.set(1 + 0.32 * squash, 0.35 * over, -over - shift / TOP_PX, 1 - squash, 0, 0));
+  }
+
+  /** `box` about its feet with room for how its weight bends it now: what is drawn of it is inside (Codex review, #168). */
+  bentBox(box: Box): Box {
+    this.bent.updateLocalTransform();
+    const { a, b, c, d } = this.bent.localTransform;
+    const out = { ...box };
+    for (const x of [box.left, box.right]) {
+      for (const y of [box.top, box.bottom]) {
+        out.left = Math.min(out.left, a * x + c * y);
+        out.right = Math.max(out.right, a * x + c * y);
+        out.top = Math.min(out.top, b * x + d * y);
+        out.bottom = Math.max(out.bottom, b * x + d * y);
+      }
+    }
+    return out;
   }
 
   /** Carries it along with what it sits on (the swing), after its frame has placed it. */
-  carry(m: { x: number; y: number; k: number; lean: number }): void {
+  carry(m: { x: number; y: number; k: number } & Weight): void {
     this.root.position.set(this.root.x + m.x, this.root.y + m.y);
-    this.root.rotation = m.lean;
     this.root.scale.set(m.k);
+    this.bear(m);
   }
 
   /** Shows redraw `n` of its outlines (line boil, D-108), each kid in its own turn; null: as drawn. */
@@ -352,9 +398,9 @@ export class KidRigView {
   /** The middle of its face as it is drawn now, about its ground, in world units. */
   get faceAt(): { x: number; y: number } {
     // Through all that carries it: a pose turns, lifts and stretches the drawing about its ground,
-    // and a swing leans the whole kid (Codex review, #165).
+    // and its weight bends it (Codex review, #165).
     const at = { x: this.faceAttach.x, y: this.faceAttach.y };
-    for (const c of [this.canvas, this.rigC, this.scaled, this.root]) {
+    for (const c of [this.canvas, this.rigC, this.bent, this.scaled, this.root]) {
       c.updateLocalTransform();
       c.localTransform.apply(at, at);
     }
@@ -365,22 +411,6 @@ export class KidRigView {
   get sourceScale(): number {
     return this.scaled.scale.x;
   }
-
-  /** The farming stamp under the feet, on a landing (kid_activity_v1 `effects.farm_stomp`). */
-  private showStamp(on: boolean): void {
-    const fx = activityEffects[FARM_CLIP];
-    if (!fx) return;
-    if (on && !this.stamp) {
-      const s = new Sprite(this.tex(fx.asset));
-      s.anchor.set(fx.sourcePivot[0] / fx.canvas[0], fx.sourcePivot[1] / fx.canvas[1]);
-      s.position.set(fx.offsetPx[0], fx.offsetPx[1]);
-      // On the ground with the shadow: a wild kid's bob doesn't lift it.
-      this.scaled.addChildAt(s, this.scaled.getChildIndex(this.shadow) + 1);
-      this.stamp = s;
-    }
-    if (this.stamp) this.stamp.visible = on;
-  }
-
 
   /** The blink scheduler's face state now, or undefined (open). */
   private blink(dt: number): string | undefined {

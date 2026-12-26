@@ -1,4 +1,3 @@
-import { activityEffects } from './artData';
 import type { Ambient, GameOptions, LookTable } from '../sim/game';
 import type { Obstacle, Site } from '../sim/world';
 import type { BoundsPx, EventEffect, FarmData, FarmField, KidRig, MapData, MotionData, Sides, UiData, WildData } from './artData';
@@ -237,8 +236,6 @@ export function rigCoverage(rig: KidRig, kids: KidDef[], delivered: Set<string>,
   for (const [name, fx] of Object.entries(rig.effects)) {
     if (name !== 'shadow') for (const f of (fx as EventEffect).frames ?? []) need(`effect "${name}"`, f.asset);
   }
-  // The activity extension's effects (kid_activity_v1: the farming stamp).
-  for (const [name, fx] of Object.entries(activityEffects)) need(`activity effect "${name}"`, fx.asset);
   return problems;
 }
 

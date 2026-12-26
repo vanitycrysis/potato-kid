@@ -118,6 +118,34 @@ for (const wait of [0, 60, 700]) {
   });
 }
 
+test('Back in the very frame a turn ends: the list is where it was', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await openDex(page);
+  const seen = await page.evaluate(async (real) => {
+    const list = () => document.querySelector<HTMLElement>(real)!;
+    list().scrollTop = 1e6;
+    await new Promise((done) => setTimeout(done, 300));
+    const was = list().scrollTop;
+    [...list().querySelectorAll<HTMLElement>('.dex-tile[data-kid]')].at(-1)!.click();
+    // The turning paper goes first, the rest is put away a frame later.
+    await new Promise<void>((done) => {
+      let curled = false;
+      new MutationObserver((_, o) => {
+        const now = document.querySelector('.book-turn canvas') !== null;
+        if (curled && !now) {
+          o.disconnect();
+          done();
+        }
+        curled ||= now;
+      }).observe(document.querySelector('.sheet')!, { childList: true, subtree: true });
+    });
+    const floating = document.querySelector('.sheet-shelf.is-leaving') !== null;
+    document.querySelector<HTMLElement>('.sheet > .sheet-page-nav .sheet-page-back')!.click();
+    return { was, floating, at: list().scrollTop };
+  }, REAL);
+  expect(seen).toEqual({ was: seen.was, floating: true, at: seen.was });
+});
+
 test('the Tab key goes round the real page while a picture of another turns over it', async ({ page }) => {
   await openDex(page);
   const last = await page.evaluate((real) => {
@@ -159,4 +187,38 @@ test('five quick taps ask for no more frames than one', async ({ page }) => {
   expect(asked.one).toBeGreaterThan(0);
   expect(asked.five).toBeGreaterThan(0);
   expect(asked.five).toBeLessThanOrEqual(asked.one);
+});
+
+test('a tap as soon as the book is up: every picture on the page turns with it', async ({ page }) => {
+  // What each print leaves out: a picture without its image.
+  await page.addInitScript(() => {
+    const w = window as unknown as { prints: { all: number; blank: number }[] };
+    w.prints = [];
+    const write = XMLSerializer.prototype.serializeToString;
+    XMLSerializer.prototype.serializeToString = function (node: Node) {
+      const all = [...(node as Element).querySelectorAll('img')];
+      w.prints.push({ all: all.length, blank: all.filter((i) => !i.getAttribute('src')).length });
+      return write.call(this, node);
+    };
+  });
+  await boot(page, '?seed=3&debug=1&arrivals=0&lessons=0&calm=1&turn=1');
+  await page.evaluate((all) => all.forEach((t) => window.__PK__!.debugKnow!(t)), KINDS);
+  await page.locator('[data-nav=dex]').click();
+  // The book is up, its pictures are in, and nothing of them has been kept yet.
+  await page.waitForFunction((real) => {
+    const all = [...document.querySelectorAll<HTMLImageElement>(`${real} .dex-tile img`)];
+    return all.length > 0 && all.every((i) => i.complete && i.naturalWidth > 0) && document.querySelector('.sheet')!.getAnimations().length === 0;
+  }, REAL, { polling: 'raf' });
+  await page.evaluate((real) => document.querySelector<HTMLElement>(`${real} [data-segment=special]`)!.click(), REAL);
+  const prints = () => page.evaluate(() => (window as unknown as { prints: { all: number; blank: number }[] }).prints);
+  await expect.poll(async () => (await prints()).length).toBeGreaterThan(0);
+  await settled(page);
+  // To the recipes and back: the kids' page is written anew, its pictures not in yet.
+  await page.evaluate(() => document.querySelector<HTMLElement>('#dex-tab-recipes')!.click());
+  await settled(page);
+  await page.evaluate(() => document.querySelector<HTMLElement>('#dex-tab-kids')!.click());
+  await settled(page);
+  expect((await prints()).length).toBeGreaterThan(2);
+  expect((await prints()).map((p) => p.blank).filter((n) => n > 0)).toEqual([]);
+  expect((await prints())[0]!.all).toBeGreaterThan(3);
 });

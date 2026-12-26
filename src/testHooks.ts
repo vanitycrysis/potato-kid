@@ -46,12 +46,14 @@ declare global {
       /** The Garden as Find Garden frames it, world units (GUI_MVP §20.1). */
       gardenFrame: () => { x: number; top: number; bottom: number };
       worldToScreen: (x: number, y: number) => { x: number; y: number };
+      /** Only with `?debug=1`: where each robin is with its visit, and whether it is drawn. */
+      birds?: () => MapScene['birdsShown'];
       /** Only with `?debug=1`. */
       debugAdd?: (type: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => number;
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
       debugPose?: (kidId: number, clip: string | null, t?: number) => void;
       /** What a kid's view draws now: its clip's offset, scale and rotation, body and face frames, marks. */
-      drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
+      drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
       /** Fusion parents still on screen, on their way together (D-101). */
       ghosts?: () => number;
       /** Only with `?debug=1`: suspend, then resume as if `awayMs` passed; resolves after the save. */
@@ -212,6 +214,7 @@ export function installTestHooks(deps: TestHookDeps): void {
       ? {
           debugAdd: (t: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => scene.debugAdd(t, x, y, look),
           debugPose: (kidId: number, clip: string | null, t?: number) => scene.debugPose(kidId, clip, t),
+          birds: () => scene.birdsShown,
           drawnOf: (kidId: number) => scene.drawnOf(kidId),
           ghosts: () => scene.ghostCount,
           debugAway: async (awayMs: number) => {

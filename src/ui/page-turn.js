@@ -1,5 +1,6 @@
-// Astra's page turn for Field notes (D-126, D-128). As delivered, but for one thing of Claude's:
-// pictures are kept once they are embedded (`keepPictures`), or each tap would encode them all again.
+// Astra's page turn for Field notes (D-126, D-128). As delivered, but for two things of Claude's:
+// pictures are kept once they are embedded (`keepPictures`), or each tap would encode them all again;
+// and a copy's picture is taken from its original (`sameAs`), or one that is still loading is left out.
 // Field notes. Place opaque pages at inset:0 in the same positioned stack.
 // Its left edge is the hinge. Leave overflow visible. Stack the game's
 // unmodified brass at z-index 3, between the flat ink (2) and the curl (4).
@@ -50,6 +51,9 @@ function inlineAsset(url) {
 }
 
 const kept = new Map()
+const originals = new WeakMap()
+/** `copy` shows what the picture `live` does, which has it loaded already. */
+export function sameAs(copy,live) {originals.set(copy,live)}
 /** Embeds the pictures under `root` ahead of the turn that prints them. */
 export function keepPictures(root) {
   for(const img of root.querySelectorAll('img')) {
@@ -109,7 +113,8 @@ function freezeControl(el,c) {
   else if(el instanceof HTMLOptionElement)c.toggleAttribute('selected',el.selected)
 }
 
-function imageCopy(el,c) {
+function imageCopy(el,c,pending) {
+  el=originals.get(el)??el
   if(el instanceof HTMLCanvasElement) {
     const img=document.createElement('img')
     for(const {name,value} of c.attributes)img.setAttribute(name,value)
@@ -122,11 +127,18 @@ function imageCopy(el,c) {
   const url=el.currentSrc||el.src
   c.removeAttribute('srcset')
   c.loading='eager'
-  if(!el.complete||!el.naturalWidth){
+  if(url.startsWith('data:'))c.src=url
+  else if(kept.has(url))c.src=kept.get(url)
+  else if(!el.complete||!el.naturalWidth){
+    const style=c.style.cssText
     c.style.cssText+=';visibility:hidden;width:'+el.offsetWidth+'px;height:'+el.offsetHeight+'px'
     c.removeAttribute('src')
-  } else if(url.startsWith('data:'))c.src=url
-  else if(kept.has(url))c.src=kept.get(url)
+    // A page written this moment: its pictures are on the device, so they are given a moment too.
+    if(url)pending.push(Promise.race([new Promise(done=>setTimeout(done,80)),inlineAsset(url).then(data=>{
+      if(data==='data:,')return
+      kept.set(url,data);c.src=data;c.style.cssText=style
+    }).catch(()=>{})]))
+  }
   else {
     // Already decoded images only. Never wait on a second network request.
     const tmp=document.createElement('canvas')
@@ -216,7 +228,7 @@ async function printPage(page,box,css) {
     if(el.closest(moving))continue
     freezeControl(el,c)
     pinScroll(el,c,copies)
-    if(el instanceof HTMLImageElement||el instanceof HTMLCanvasElement)imageCopy(el,c)
+    if(el instanceof HTMLImageElement||el instanceof HTMLCanvasElement)imageCopy(el,c,requests)
     if(el instanceof SVGUseElement){
       const href=el.href.baseVal
       if(href.startsWith('#')&&!ids.has(href)){

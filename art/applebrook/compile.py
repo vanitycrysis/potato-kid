@@ -392,6 +392,15 @@ DEFS['growing'] = g(o['sprout'](.69), t=-7)
 DEFS['ripe'] = o['crown'](4)
 DEFS['plot'] = bare(o['plot'](2, bare=True)).replace(o['e'](0, -75, 55, 15, '764938'), '')
 DEFS['plot_foot'] = o['e'](0, -75, 55, 15, '764938')
+# What a tub shows while it is being filled, and the pieces its plant grows from (round5.py, D-128).
+exec(compile(open('round5.py', encoding='utf8').read(), 'round5.py', 'exec'), ns)
+DEFS['plot_raked'] = o['raked']
+DEFS['mark_heap'] = o['heap']
+DEFS['mark_stalk'] = o['stalk']
+DEFS['mark_leaf_1'], DEFS['mark_leaf_2'] = o['leaves']
+for i, piece in enumerate(o['plant']):
+    DEFS[f'plant_{i + 1}'] = piece
+DEFS['crumb'] = o['crumb']
 DEFS['ripe_sign'] = o['g'](o['line']('M0 3 v62', o['D'], 13) + o['r'](-44, -43, 88, 78, 15, o['W']) + o['line']('M-22 -5 l16 17 30 -36', o['J'], 12), 0, 0, .92, 9)
 DEFS['star_gold'] = o['star'](o['Y'])
 DEFS['star_white'] = o['star'](o['W'])
@@ -583,6 +592,8 @@ keep = used | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and n
 # looked at up close keep every pixel, the woods and hedges a little less.
 SCALE = [(('tree', 'fir', 'bush'), .8), (('shade',), 1), (('disc',), 1), (('ripe_glow',), .5),
          # One flat colour; drawn at .9 at most; wide planks, without a fine line in them.
+         # Drawn at nearly twice their size.
+         (('plant_',), 1.9), (('mark_', 'crumb'), 1.25),
          (('cottage_inside',), .25), (('field',), .9), (('bridge',), .8)]
 
 parts = {}
