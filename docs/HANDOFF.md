@@ -46,7 +46,7 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **In this order** (Codex reviews one at a time, in `../potato-kid-review-83`):
 
-1. **APPLEBROOK**, then **FIELD-NOTES** (D-125, D-126): the owner chose map A and UI A. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` (not tracked: keep them). Beside it **MOCKUPS-2**: birds, plots, bending motion and the page turn go to the owner before they go in.
+1. **APPLEBROOK** (branch `claude/applebrook`, in `../potato-kid-work2`), then **FIELD-NOTES** (D-125, D-126): the owner chose map A and UI A. The map is built and in review. With 48 kids on a computer slowed four times a frame takes 6.1 ms, the old map 8.5 ms in the same test; how it runs on the S26 Ultra is still to be seen. The approved pictures and their sources are in `../potato-kid-sketches/.review/mockups-1/` (not tracked: keep them). Beside it **MOCKUPS-2**: birds, plots, bending motion and the page turn go to the owner before they go in. Both parts are in their second round. Once approved: birds and plot markers into `src/render/plotsView.ts` and a view of their own, the numbers of `motion-a.mjs` into `src/render/breeze.ts`.
 2. **Accordion's place** (D-123, `NEW-SPECIAL`): the owner will say which kid takes it. All 98 kids are drawn and on the permanent check, on one sheet in `art/review/all-kids.png`. **Never replace a kid the owner approved without asking** (D-121).
 3. **LINE-BOIL** is in: the owner looks at it on the S26 Ultra, for the effect and the frame rate. Its numbers are at the top of `src/render/boil.ts`.
 
