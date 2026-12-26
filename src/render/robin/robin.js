@@ -63,7 +63,7 @@ export function drawRobin(c, {
     const peek=emerge===0
     const side=pass-2
     const headX=side*7, headY=-40-3*hop+(side?1:2.4)
-    const shoulder=side*.76-.19
+    const shoulder=side?side*.76-.19:-.34
     const bottom=-11.6
     const lift=-3*hop
     if(!peek){
@@ -100,7 +100,7 @@ export function drawRobin(c, {
     for(const s of [-1,1]){
       if(s===side)continue
       const show=Math.max(0,-s*shoulder)
-      const x=s*(w-5-(side?9:3)*show)
+      const x=s*(w-5-(side?9:6)*show)
       const a=move([x,(peek?-24:-29)+lift],s*(1-show)*.6)
       const f=(u,v)=>a(s*u*(.48+.52*show)*(peek?.66:1),v*(peek?.83:1))
       const wing=path(`M${f(-4,-4)} C${f(1,-11)} ${f(12,-6)} ${f(24,-3)}
@@ -293,7 +293,7 @@ export function drawRobin(c, {
   // Slender hocks flex backwards. Toes curl around the rim on contact.
   // Wait for a complete toe line to clear the belly during extension.
   if(extend>.6&&glide<.6)for (const side of [-1,1]) {
-    if(side<0&&sip>.93)continue
+    if(side<0&&sip>.87)continue
     const x=side*6.6
     const tuck=Math.min(1,hop+glide)
     const foldToe=side<0?Math.max(0,(sip-.78)/.22):0

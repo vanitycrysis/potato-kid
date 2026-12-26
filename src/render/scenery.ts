@@ -151,9 +151,9 @@ export class Scenery {
     this.extra.push(c);
   }
 
-  /** How faded the thing at (x, y) is: a robin in the birdhouse goes with it. */
-  alphaAt(x: number, y: number): number {
-    return this.things.find((s) => s.cover.x === x && s.cover.y === y && s.hides)?.cover.nodes[0]!.alpha ?? 1;
+  /** What is drawn of the thing at (x, y): a robin in the birdhouse fades with it. */
+  at(x: number, y: number): Container | undefined {
+    return this.things.find((s) => s.cover.x === x && s.cover.y === y && s.hides)?.cover.nodes[0];
   }
 
   /**
@@ -192,7 +192,8 @@ export function hides(c: Cover, k: Hidden): boolean {
 }
 
 export function fade(c: Cover, kids: readonly Hidden[], dt: number): void {
-  c.linger = kids.some((k) => hides(c, k)) ? LINGER_SECONDS : Math.max(0, (c.linger ?? 0) - dt);
+  // One with no width isn't there now (a robin that has flown off).
+  c.linger = c.sides.left <= c.sides.right && kids.some((k) => hides(c, k)) ? LINGER_SECONDS : Math.max(0, (c.linger ?? 0) - dt);
   const to = c.linger > 0 ? FADED : 1;
   // Something that isn't there now (a field's crops, dug up).
   if (!c.nodes.length) return;

@@ -1,4 +1,4 @@
-import { type Application, Container, type FederatedPointerEvent, Graphics, Sprite } from 'pixi.js';
+import { type Application, Container, type FederatedPointerEvent, Graphics } from 'pixi.js';
 import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
 import type { MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
@@ -14,7 +14,7 @@ import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { Night } from './night';
 import { kidUnder } from './dropTarget';
-import { birdPlaces, BIRD_SHADOW, BirdsView } from './birdsView';
+import { birdPlaces, BirdsView } from './birdsView';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
@@ -298,17 +298,11 @@ export class MapScene {
     this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
     this.birdsView = new BirdsView(
       birdPlaces(art.map),
-      () => {
-        const { asset, canvas, sourcePivot } = art.rig.effects.shadow;
-        const shadow = new Sprite({ texture: art.textures.map.get(asset)!, eventMode: 'none' });
-        shadow.anchor.set(sourcePivot[0] / canvas[0], sourcePivot[1] / canvas[1]);
-        shadow.scale.set(BIRD_SHADOW);
-        return shadow;
-      },
+      () => sheet.sprite('shade'),
       this.kidLayer,
       this.mapView.ground.under,
       (c) => this.mapView.scenery.addCover(c),
-      () => this.mapView.scenery.alphaAt(birdPlaces(art.map).house.x, birdPlaces(art.map).house.y),
+      this.mapView.scenery.at(birdPlaces(art.map).house.x, birdPlaces(art.map).house.y),
     );
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
     // The preference can change while the game is open: the rare layer follows it at once.

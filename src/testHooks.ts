@@ -46,6 +46,8 @@ declare global {
       /** The Garden as Find Garden frames it, world units (GUI_MVP §20.1). */
       gardenFrame: () => { x: number; top: number; bottom: number };
       worldToScreen: (x: number, y: number) => { x: number; y: number };
+      /** Only with `?debug=1`: where each robin is with its visit, and whether it is drawn. */
+      birds?: () => MapScene['birdsShown'];
       /** Only with `?debug=1`. */
       debugAdd?: (type: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => number;
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
@@ -212,6 +214,7 @@ export function installTestHooks(deps: TestHookDeps): void {
       ? {
           debugAdd: (t: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => scene.debugAdd(t, x, y, look),
           debugPose: (kidId: number, clip: string | null, t?: number) => scene.debugPose(kidId, clip, t),
+          birds: () => scene.birdsShown,
           drawnOf: (kidId: number) => scene.drawnOf(kidId),
           ghosts: () => scene.ghostCount,
           debugAway: async (awayMs: number) => {

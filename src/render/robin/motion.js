@@ -57,7 +57,7 @@ function house(t){
     return {x:5-5*peek+4*look,y:-127-37*peek-18*lean,
       pass,flip:!flip,k:.7+.17*peek-.16*Math.min(lean,ease(.04/.26))*(1-ease((t-1.65)/.055)),tilt:.67*look,emerge:0,
       extend:0,
-      inside:true,blink:pass?1:0}
+      inside:true}
   }
   if(t<2.6){
     // Clear the lip breast first, then open the feet in the descent.
@@ -160,5 +160,6 @@ export function robin(scene,t,i=0){
     const a=Math.abs(p.tilt)
     p.blink=a>.06&&a<.47?1:p.blink
   }
+  if(p.pass)p.blink=1
   return p
 }

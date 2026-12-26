@@ -45,14 +45,17 @@ class Drawn {
   constructor(readonly place: Spot) {
     this.cover = {
       nodes: [this.sprite],
-      ...place,
-      sides: { left: -200, top: -1e6, right: 200, bottom: 1e6 },
+      x: place.x,
+      y: place.y,
+      sides: { left: 0, top: 0, right: 0, bottom: 0 },
       shapes: [(x, y) => this.sprite.visible && ((x - this.at.x - BODY.x * this.k) / (BODY.rx * this.k)) ** 2 + ((y + this.cover.y - this.place.y - this.at.y - BODY.y * this.k) / (BODY.ry * this.k)) ** 2 < 1],
     };
   }
 
   hide(): void {
     this.sprite.visible = false;
+    // Nobody is behind it: no kid's face is even asked about.
+    this.cover.sides.right = -Infinity;
   }
 
   /** Draws `bird` in `box` about its place, or about its feet, at `scale` px per world unit. */
@@ -63,11 +66,11 @@ class Drawn {
     this.at.x = bird.x;
     this.at.y = bird.y;
     this.k = bird.k;
-    this.cover.sides.left = bird.x - 60 * bird.k;
-    this.cover.sides.right = bird.x + 60 * bird.k;
     this.cover.y = z;
+    const mid = { x: bird.x + BODY.x * bird.k, y: this.place.y + bird.y + BODY.y * bird.k - z };
+    Object.assign(this.cover.sides, { left: mid.x - BODY.rx * bird.k, right: mid.x + BODY.rx * bird.k, top: mid.y - BODY.ry * bird.k, bottom: mid.y + BODY.ry * bird.k });
     this.sprite.visible = x < view.right && y < view.bottom && x + b.right - b.left > view.left && y + b.bottom - b.top > view.top;
-    if (!this.sprite.visible) return;
+    if (!this.sprite.visible) return this.hide();
     this.sprite.zIndex = z;
     this.sprite.position.set(x, y);
     this.fit(Math.ceil((b.right - b.left) * scale), Math.ceil((b.bottom - b.top) * scale));
@@ -159,8 +162,8 @@ function paint(c: CanvasRenderingContext2D, b: Bird): void {
   }
 }
 
-/** A kid's shadow at a robin's size. */
-export const BIRD_SHADOW = 0.7;
+/** The map's soft shadow at a robin's feet, as Astra drew it: half its width and height, and how far above them. */
+const SHADOW = { rx: 73.8, ry: 16.8, y: -3 };
 /** The lawn the two hop on, where nothing stands. */
 const LAWN = { x: 1385, y: 2999 };
 
@@ -178,18 +181,18 @@ export interface BirdPlaces {
 
 export class BirdsView {
   private readonly bath: { visitor: Visitor; drawn: Drawn };
-  private readonly grass: { visitor: Visitor; drawn: Drawn; shadow: Sprite; size: number }[];
+  private readonly grass: { visitor: Visitor; drawn: Drawn; shadow: Sprite; size: Spot }[];
   private readonly lodger: { lodger: Lodger; drawn: Drawn };
 
   constructor(
     places: BirdPlaces,
-    /** A kid's shadow, for the two in the grass. */
+    /** The soft shadow the map's things have, for the two in the grass. */
     makeShadow: () => Sprite,
     layer: Container,
     ground: Container,
     addCover: (c: Cover) => void,
-    /** How faded the birdhouse is, which its robin follows. */
-    private readonly houseAlpha: () => number,
+    /** The birdhouse, which its robin fades with. */
+    private readonly house: Container | undefined,
   ) {
     const make = (at: Spot) => {
       const drawn = new Drawn(at);
@@ -203,7 +206,8 @@ export class BirdsView {
       const shadow = makeShadow();
       shadow.visible = false;
       ground.addChild(shadow);
-      return { visitor: new Visitor('birds-grass', places.grass, i), drawn: make(places.grass), shadow, size: shadow.scale.x };
+      const { width, height } = shadow;
+      return { visitor: new Visitor('birds-grass', places.grass, i), drawn: make(places.grass), shadow, size: { x: (2 * SHADOW.rx) / width, y: (2 * SHADOW.ry) / height } };
     });
     this.lodger = { lodger: new Lodger(places.house), drawn: make(places.house) };
   }
@@ -227,16 +231,17 @@ export class BirdsView {
       const there = g.visitor.doing === 'there' || still;
       const feet = i ? 14 : -18;
       g.drawn.show(bird, null, scale, view, over(bird, there, g.visitor.place.y + feet));
-      // Its shadow stays on the ground, smaller the higher it is, and gone once it is up.
-      const up = Math.min(1, Math.max(0, (feet - bird.y) / 60));
-      g.shadow.position.set(g.visitor.place.x + bird.x, g.visitor.place.y + feet);
-      g.shadow.scale.set(g.size * (0.55 - 0.3 * up));
-      g.shadow.alpha = 1 - up;
+      // Its shadow stays on the ground: a little smaller at the top of a hop, and gone once the bird is up.
+      const high = Math.max(0, feet - bird.y);
+      const k = 0.55 - 0.1 * Math.min(1, high / 18);
+      g.shadow.position.set(g.visitor.place.x + bird.x, g.visitor.place.y + feet + SHADOW.y * k);
+      g.shadow.scale.set(g.size.x * k, g.size.y * k);
+      g.shadow.alpha = 1 - Math.min(1, Math.max(0, high - 18) / 60);
     }
     const l = lodger.lodger.update(dt, still);
     if (l) {
       lodger.drawn.show(l, HOUSE, scale, view, lodger.lodger.place.y + 1);
-      lodger.drawn.sprite.alpha = Math.min(lodger.drawn.sprite.alpha, this.houseAlpha());
+      lodger.drawn.sprite.alpha = Math.min(lodger.drawn.sprite.alpha, this.house?.alpha ?? 1);
     } else lodger.drawn.hide();
   }
 
