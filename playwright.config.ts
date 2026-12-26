@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+/** Another one lets two checkouts run their tests at the same time. */
+const PORT = Number(process.env.E2E_PORT ?? 4173);
+
 export default defineConfig({
   testDir: 'tests/e2e',
   // One spec file per area (docs/TESTING.md). A file's tests run in order in one worker;
@@ -11,10 +14,10 @@ export default defineConfig({
   // minute there (#165). What a test waits for keeps Playwright's own 5 s, so a thing that
   // never comes still fails as soon.
   timeout: process.env.CI ? 60_000 : 30_000,
-  use: { baseURL: 'http://localhost:4173', ...devices['Pixel 7'] },
+  use: { baseURL: `http://localhost:${PORT}`, ...devices['Pixel 7'] },
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
-    port: 4173,
+    command: `npm run preview -- --port ${PORT} --strictPort`,
+    port: PORT,
     reuseExistingServer: !process.env.CI,
   },
 });

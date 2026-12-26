@@ -6,7 +6,7 @@
  */
 :root {
   --ui-gap: 8px;
-  --ui-st: max(24px, env(safe-area-inset-top));
+  --ui-st: max(18px, env(safe-area-inset-top));
   --ui-sb: max(24px, env(safe-area-inset-bottom));
   --ui-ml: max(8px, env(safe-area-inset-left));
   --ui-mr: max(8px, env(safe-area-inset-right));

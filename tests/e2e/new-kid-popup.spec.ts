@@ -505,6 +505,6 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(seen).toBeLessThanOrEqual(fresh);
     const summary = page.getByRole('dialog', { name: 'Welcome back' });
     await expect(summary).toBeVisible();
-    await expect(summary.locator('.stat-row', { hasText: 'New kinds' })).toContainText(`${seen} · Shown above`);
+    await expect(summary.locator('.stat-row', { hasText: 'New kinds' })).toHaveText(`New kindsShown before this${seen}`);
   });
 });

@@ -338,11 +338,13 @@ export class Sheets {
     const ua = h - st - sb - this.bannerSpace();
     const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
     const panel = c.spec.look === 'panel';
+    const room = w - ml - mr;
+    // It is a little narrower than the book where there is room, before its words are counted.
+    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : Math.min(600, room);
+    c.sheet.style.width = `${width}px`;
     // A loose note ends where its words do, and lies a little below the middle of the garden.
     const height = panel ? this.wanted(c, most) : most;
     const lift = panel && !compact ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : 0;
-    const width = Math.min(600, w - ml - mr);
-    c.sheet.style.width = `${width}px`;
     c.sheet.style.height = `${Math.max(0, height)}px`;
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
     c.sheet.style.bottom = `${sb + hidden + lift}px`;
@@ -361,10 +363,12 @@ export class Sheets {
   private wanted(c: { sheet: HTMLElement; body: HTMLElement }, most: number): number {
     c.sheet.style.height = `${Math.max(0, most)}px`;
     // Its words' own height: the body's box is stretched to fill the sheet.
-    const last = c.body.lastElementChild;
+    const last = c.body.lastElementChild as HTMLElement | null;
     if (!last) return most;
-    const end = last.getBoundingClientRect().bottom + c.body.scrollTop + parseFloat(getComputedStyle(last).marginBottom);
-    return Math.min(most, Math.ceil(most - (c.body.getBoundingClientRect().bottom - end)));
+    // By its layout, not where it is drawn: it may be on its way in.
+    const top = last.offsetParent === c.body ? 0 : c.body.offsetTop;
+    const end = last.offsetTop - top + last.offsetHeight + parseFloat(getComputedStyle(last).marginBottom);
+    return Math.min(most, Math.ceil(most - (c.body.offsetHeight - end)));
   }
 
   /**

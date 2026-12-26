@@ -90,7 +90,8 @@
   top: 20px;
   bottom: 24px;
   width: 32px;
-  background: var(--ui-ring) 0 0 / 32px 66px repeat-y;
+  /* As many whole rings as there is room for. */
+  background: var(--ui-ring) 0 0 / 32px 66px no-repeat round;
   pointer-events: none;
 }
 /* A loose note as a sheet (Welcome back), and layouts that scroll as one: no binding. */
@@ -1332,8 +1333,11 @@
   flex: none;
   width: 300px;
   height: 140px;
-  margin: 2px 0 22px;
+  margin: -22px 0 22px;
   transform: scale(1.08);
+}
+.sheet[data-key='capacity']:not([data-tight='true']) .sheet-footer {
+  padding-bottom: 12px;
 }
 .fence-art,
 .fence-art svg {
