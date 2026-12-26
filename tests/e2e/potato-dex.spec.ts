@@ -15,6 +15,18 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
     recipes: (JSON.parse(readFileSync('src/content/recipes.json', 'utf8')) as unknown[]).length,
   };
 
+  /**
+   * Waits for a discovery card and focuses it in the frame it appears: a card in focus keeps its
+   * time. `expect` looks only once a second by then, and could find it with most of its 2.5 s gone.
+   */
+  async function holdCard(page: Page): Promise<void> {
+    await page.waitForFunction(() => {
+      const card = document.querySelector<HTMLElement>('.feedback .toast-button');
+      card?.focus();
+      return card !== null;
+    });
+  }
+
   /** A calm game with exactly Potato and Water discovered (no recipe found yet). */
   async function twoKnown(page: Page): Promise<string[]> {
     const errors = await boot(page, '?seed=3&debug=1&calm=1');
@@ -242,7 +254,8 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
       window.__PK__!.debugAdd!('water', 1176, 3148);
     });
     const card = page.locator('.feedback .toast-button');
-    await expect(card).toContainText('Firefighter Kid', { timeout: 10_000 });
+    await holdCard(page);
+    await expect(card).toContainText('Firefighter Kid');
     await card.click();
     await expect(dialog(page)).toBeVisible();
     await expect(dialog(page).locator('.dex-detail-name')).toHaveText('Firefighter Kid');
@@ -308,7 +321,8 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
       window.__PK__!.debugAdd!('water', 1176, 3148);
     });
     const card = page.locator('.feedback .toast-button');
-    await expect(card).toContainText('Firefighter Kid', { timeout: 10_000 });
+    await holdCard(page);
+    await expect(card).toContainText('Firefighter Kid');
     await card.click();
     await expect(dialog(page).locator('.dex-detail-name')).toHaveText('Firefighter Kid');
     await dialog(page).getByRole('button', { name: 'Back to kids' }).click();
@@ -337,7 +351,8 @@ test.describe('Potato-Dex (GUI_MVP §§7, 9)', () => {
       window.__PK__!.debugAdd!('water', 1176, 3148);
     });
     const card = page.locator('.feedback .toast-button');
-    await expect(card).toContainText('Firefighter Kid', { timeout: 10_000 });
+    await holdCard(page);
+    await expect(card).toContainText('Firefighter Kid');
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(dialog(page)).toBeVisible();
