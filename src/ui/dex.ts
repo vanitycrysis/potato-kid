@@ -4,7 +4,7 @@ import type { Content, KidId, RecipeDef } from '../content/types';
 import { pairKey } from '../content/validate';
 import type { MapScene } from '../render/scene';
 import type { BuildingSheets } from './buildings';
-import { el, icon, shortName, tierBadge, tierName, tierShort, type TierKid } from './dom';
+import { el, icon, shortName, tierLabel, tierName } from './dom';
 import { homeSection, type HomeSection } from './dexHome';
 import { formatRate } from './format';
 import { LazyPortraits, portrait, withSleeve } from './portrait';
@@ -13,6 +13,9 @@ import { SCROLLER_CHANGE, type OpenSheet, type Sheets } from './sheet';
 // The Potato-Dex (docs/archive/GUI_MVP.md §7, Codex's design, D-036): Kids, Recipes and the
 // Compendium in one modal. Undiscovered kids and recipes are uniform packets: nothing in
 // them (tier, name, order mark or parent) gives away what they are.
+
+/** The kid's picture on its own page, CSS px. */
+const DETAIL_PX = 134;
 
 type Tab = 'kids' | 'recipes' | 'compendium';
 
@@ -31,8 +34,12 @@ interface Shown {
   recipes: RecipesPanel | null;
   compendium: { update(): void; dispose(): void } | null;
   panel: HTMLElement;
-  /** Kids on map (n), above the tabs (§19.2). */
+  /** Kids on map (n), beside the title (§19.2). */
   onMap: HTMLButtonElement;
+  /** Opens the search field for discovered kids. */
+  find: HTMLButtonElement;
+  /** How many are found, in words and on a rail. */
+  found: { node: HTMLElement; words: HTMLElement; bar: HTMLElement };
 }
 
 interface KidsPanel {
@@ -48,6 +55,8 @@ interface KidsPanel {
   /** Send home for this kid's live copies (§13.4). */
   home: HomeSection | null;
   update(): void;
+  /** Opens the search field, or puts it away with its word. */
+  search(): void;
   dispose(): void;
 }
 
@@ -69,6 +78,8 @@ export class Dex {
   private tab: Tab = 'kids';
   /** The Kids segment shown; each keeps its own search and scroll (§16.4). */
   private segment: Segment = 'ordinary';
+  /** The search field is open (it stays open while it holds a word). */
+  private searching = false;
   private readonly filters: Record<Segment, string> = { ordinary: '', special: '', rare: '' };
   private readonly segmentScroll: Record<Segment, number> = { ordinary: 0, special: 0, rare: 0 };
   private get filter(): string {
@@ -114,6 +125,7 @@ export class Dex {
     this.launcher = launcher;
     if (kid !== undefined) this.tab = 'kids';
     const tabs = new Map<Tab, HTMLButtonElement>();
+    // The book's bookmarks, at the foot of the page (D-126).
     const strip = el('div', 'dex-tabs');
     strip.setAttribute('role', 'tablist');
     strip.setAttribute('aria-label', 'Potato-Dex sections');
@@ -129,7 +141,7 @@ export class Dex {
       launcher,
     );
     for (const [i, [tab, label]] of TABS.entries()) {
-      const b = el('button', 'ui-button dex-tab', label);
+      const b = el('button', 'dex-tab', el('span', 'dex-tab-word', label));
       b.type = 'button';
       b.id = `dex-tab-${tab}`;
       b.setAttribute('role', 'tab');
@@ -150,8 +162,15 @@ export class Dex {
     }
     const tabBar = el('div', 'dex-tab-bar');
     // Every kid on the map, as rows: the route to any kid without dragging or panning (§19.2).
-    const onMap = el('button', 'ui-button dex-kids-on-map');
+    const onMap = el('button', 'ui-button dex-action dex-kids-on-map', icon('icon_kids', '', 'ui-icon-32'));
     onMap.type = 'button';
+    const find = el('button', 'ui-button dex-action dex-find', icon('icon_search', '', 'ui-icon-32'));
+    find.type = 'button';
+    find.setAttribute('aria-label', 'Search discovered kids');
+    find.addEventListener('click', () => this.shown?.kids?.search());
+    const words = el('span', 'dex-found-count');
+    const fill = el('div', '');
+    const found = { node: el('div', 'dex-found-row', words, el('div', 'ui-rail', fill)), words, bar: fill };
     onMap.addEventListener('click', () => {
       this.remember();
       this.openKidsOnMap(launcher, {
@@ -163,14 +182,16 @@ export class Dex {
         },
       });
     });
-    sheet.bar.append(onMap, strip, tabBar);
+    sheet.actions.append(onMap, find);
+    sheet.bar.append(found.node, tabBar);
+    sheet.shelf.append(strip);
     const panel = el('div', 'dex-panel');
     panel.id = 'dex-panel';
     panel.setAttribute('role', 'tabpanel');
     sheet.body.append(panel);
     // Lazy portraits re-target as soon as what scrolls changes.
     sheet.body.closest('.sheet')?.addEventListener(SCROLLER_CHANGE, () => this.update());
-    this.shown = { sheet, tabs, tabBar, kids: null, recipes: null, compendium: null, panel, onMap };
+    this.shown = { sheet, tabs, tabBar, kids: null, recipes: null, compendium: null, panel, onMap, find, found };
     this.render(kid, focusKid);
   }
 
@@ -208,6 +229,8 @@ export class Dex {
     s.kids = s.recipes = s.compendium = null;
     s.panel.replaceChildren();
     s.tabBar.replaceChildren();
+    s.sheet.setBack(null);
+    s.sheet.setSubtitle('');
     s.sheet.footer.replaceChildren();
     if (this.tab === 'kids') {
       // A discovery card's kid, or the detail that was open: its segment (§16.4).
@@ -249,14 +272,26 @@ export class Dex {
     const n = this.game.state.world.kids.length;
     if (s.onMap.dataset.n !== String(n)) {
       s.onMap.dataset.n = String(n);
-      s.onMap.textContent = `Kids on map (${n})`;
+      s.onMap.setAttribute('aria-label', `Kids on map (${n})`);
+      s.onMap.title = `Kids on map (${n})`;
     }
+    // One kid's page has its own head: Back, and no tools.
+    const page = this.tab === 'kids' && !!s.kids?.showing;
+    s.onMap.hidden = page;
+    s.find.hidden = page || this.tab !== 'kids';
+    s.found.node.hidden = page || this.tab === 'compendium';
     if (this.tab === 'compendium') {
       // The Compendium tab keeps the building's own subtitle (GUI_MVP §6).
       s.compendium?.update();
       return;
     }
-    s.sheet.setSubtitle(`${this.game.state.discoveredKids.length} / ${this.content.kids.length} discovered`);
+    const seen = this.tab === 'recipes' ? this.content.recipes.filter((r) => this.revealed(r)).length : this.game.state.discoveredKids.length;
+    const all = this.tab === 'recipes' ? this.content.recipes.length : this.content.kids.length;
+    const words = this.tab === 'recipes' ? `${seen} / ${all} recipes found` : `${seen} / ${all} discovered`;
+    if (s.found.words.textContent !== words) {
+      s.found.words.textContent = words;
+      s.found.bar.style.width = `${(100 * seen) / Math.max(1, all)}%`;
+    }
     s.kids?.update();
     s.recipes?.update();
   }
@@ -286,10 +321,6 @@ export class Dex {
     return k.rare ? 'rare' : k.special ? 'special' : 'ordinary';
   }
 
-  private tierMark(k: TierKid, size: 20 | 24, text: string): HTMLElement {
-    return el('span', `tier dex-tier-${size}`, ...tierBadge(k, `ui-icon-${size}`), text);
-  }
-
   // --- Kids -------------------------------------------------------------------------------
 
   /**
@@ -313,7 +344,12 @@ export class Dex {
     grid.setAttribute('aria-label', 'Kids');
     // Rares {found} / {total} (§16.4): its own count, in the combined total too.
     const segmentHelper = el('p', 'sheet-helper dex-segment-helper');
-    const search = el('div', 'dex-search', label, field, summary, empty, segmentHelper);
+    const finder = el('div', 'dex-finder', label, field);
+    const search = el('div', 'dex-search', finder, summary, empty, segmentHelper);
+    const showFinder = () => {
+      finder.hidden = !this.searching && this.filter === '';
+      this.shown?.find.setAttribute('aria-expanded', String(!finder.hidden));
+    };
     const detail = el('div', 'dex-detail');
     detail.hidden = true;
     // Three 44 px controls in one row (§16.4); each segment keeps its search and scroll.
@@ -322,7 +358,7 @@ export class Dex {
     segments.setAttribute('aria-label', 'Kinds of kids');
     const segmentButtons = new Map<Segment, HTMLButtonElement>();
     for (const sg of SEGMENTS) {
-      const b = el('button', 'ui-button dex-segment', sg.label);
+      const b = el('button', 'page-tab dex-segment', sg.label);
       b.type = 'button';
       b.dataset.segment = sg.id;
       b.addEventListener('click', () => {
@@ -330,6 +366,7 @@ export class Dex {
         this.segmentScroll[this.segment] = this.sheets.snapshot()?.scrollTop ?? 0;
         this.segment = sg.id;
         field.value = this.filter;
+        showFinder();
         known = -1;
         panel.update();
         this.shown?.sheet.scrollTo(this.segmentScroll[sg.id]);
@@ -369,6 +406,7 @@ export class Dex {
       this.filter = field.value;
       filter();
     });
+    showFinder();
 
     const panel: KidsPanel = {
       root,
@@ -418,6 +456,16 @@ export class Dex {
         if (focused && grid.contains(focused)) focused.focus({ preventScroll: true });
         filter();
       },
+      search: () => {
+        this.searching = finder.hidden === true;
+        if (!this.searching) this.filter = field.value = '';
+        filter();
+        showFinder();
+        if (this.searching) {
+          this.shown?.sheet.scrollTo(0);
+          field.focus();
+        }
+      },
       dispose: () => {
         portraits.dispose();
         panel.detailPortraits?.dispose();
@@ -431,11 +479,11 @@ export class Dex {
     const k = this.kid(type);
     const b = el(
       'button',
-      'ui-button dex-tile',
+      `dex-tile${k.special ? ' is-special' : k.rare ? ' is-rare' : ''}`,
       portraits.add(type),
       el('span', 'dex-tile-name', shortName(k.name)),
       // The Special and Rare tiers by name (D-082): a plain label, never colour alone (§16.4).
-      this.tierMark(k, 20, tierShort(k)),
+      tierLabel(k),
     );
     b.type = 'button';
     b.dataset.kid = type;
@@ -446,7 +494,7 @@ export class Dex {
 
   /** The same packet for every unknown kid: no tier, number or name (GUI_MVP §7). */
   private unknownTile(): HTMLElement {
-    const t = el('div', 'dex-tile dex-unknown', icon('icon_unknown', '', 'ui-icon-80'), el('span', 'dex-tile-name', 'Undiscovered'));
+    const t = el('div', 'dex-tile dex-unknown', icon('icon_unknown', '', 'dex-unknown-icon'), el('span', 'dex-tile-name', 'Undiscovered'));
     t.setAttribute('aria-label', 'Undiscovered kid');
     return t;
   }
@@ -458,9 +506,7 @@ export class Dex {
     if (!p.showing) this.segmentScroll[this.segment] = this.sheets.snapshot()?.scrollTop ?? 0;
     p.showing = type;
     const k = this.kid(type);
-    const back = el('button', 'ui-button dex-back', 'Back to kids');
-    back.type = 'button';
-    back.addEventListener('click', () => this.hideDetail());
+    const back = this.shown!.sheet.setBack({ label: 'Back to kids', run: () => this.hideDetail() })!;
     const foundBox = el('div', 'dex-found');
     p.refreshFound = () => {
       p.foundShown = this.game.state.discoveredRecipes.length;
@@ -490,22 +536,32 @@ export class Dex {
           el('p', 'sheet-helper', 'No fusion recipes.'),
           el('p', 'sheet-helper', 'Cannot be bought.'),
         ]
-      : [el('h3', 'sheet-section', 'Found recipes'), foundBox];
+      : [el('hr', 'page-rule'), this.fold('Found recipes', foundBox)];
     p.detail.replaceChildren(
-      back,
-      // A rare kid's portrait moves in its sleeve (D-094).
-      el('div', 'dex-detail-portrait', k.rare ? withSleeve(kidRig!, portrait(kidRig!, type, 96, undefined, undefined, { sleeve: false }), 96, this.scene.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type)) : portrait(kidRig!, type, 96)),
-      name,
-      el('div', 'dex-detail-tier', this.tierMark(k, 24, tierName(k))),
-      // Per hour: at the slow pacing (D-052) a per-second rate would round to 0.
-      el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials / h`),
+      el(
+        'div',
+        'kid-top',
+        // A rare kid's portrait moves in its sleeve (D-094).
+        el('div', 'kid-top-picture', k.rare ? withSleeve(kidRig!, portrait(kidRig!, type, DETAIL_PX, undefined, undefined, { sleeve: false }), DETAIL_PX, this.scene.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type)) : portrait(kidRig!, type, DETAIL_PX)),
+        el(
+          'div',
+          'kid-top-facts',
+          name,
+          tierLabel(k),
+          // Per hour: at the slow pacing (D-052) a per-second rate would round to 0.
+          el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials / h`),
+        ),
+      ),
+      el('hr', 'page-rule'),
       // The type's personality, as on a kid's card (GUI_MVP §18.1); never one kid's name or mood.
       el('section', 'dex-personality', ...personalityBlocks(this.content, type)),
+      el('hr', 'page-rule'),
       p.home.root,
       ...recipes,
     );
     for (const node of [p.root.querySelector('.dex-search') as HTMLElement, p.grid, p.root.querySelector('.dex-segments') as HTMLElement]) node.hidden = true;
     p.detail.hidden = false;
+    this.update();
     this.shown!.sheet.scrollTo(0);
     back.focus({ preventScroll: true });
     // Only now, mounted and scrolled: a waiting message can be drawn and brought into view
@@ -525,14 +581,30 @@ export class Dex {
     p.detailPortraits?.dispose();
     p.detailPortraits = null;
     p.detail.hidden = true;
+    this.shown!.sheet.setBack(null);
+    this.update();
     p.detail.replaceChildren();
     for (const node of [p.root.querySelector('.dex-search') as HTMLElement, p.grid, p.root.querySelector('.dex-segments') as HTMLElement]) node.hidden = false;
     this.shown!.sheet.scrollTo(this.segmentScroll[this.segment]);
     // Its tile, unless the kept search hides it: then the search field, so focus stays in
     // the sheet (Codex review, PR #43).
     const tile = p.grid.querySelector<HTMLElement>(`[data-kid="${type}"]`);
-    const target = tile && !tile.closest<HTMLElement>('.dex-cell')?.hidden ? tile : p.root.querySelector<HTMLElement>('#dex-search');
+    const target = tile && !tile.closest<HTMLElement>('.dex-cell')?.hidden ? tile : this.shown!.find;
     target?.focus({ preventScroll: true });
+  }
+
+  /** A line that opens what it names, under it. */
+  private fold(label: string, inside: HTMLElement): HTMLElement {
+    const b = el('button', 'page-fold', label, icon('icon_next', '', 'ui-icon-24'));
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    inside.hidden = true;
+    b.addEventListener('click', () => {
+      inside.hidden = !inside.hidden;
+      b.setAttribute('aria-expanded', String(!inside.hidden));
+      if (!inside.hidden) inside.scrollIntoView({ block: 'nearest' });
+    });
+    return el('div', 'page-folded', b, inside);
   }
 
   // --- Recipes ----------------------------------------------------------------------------
@@ -543,11 +615,10 @@ export class Dex {
    */
   private recipesPanel(): RecipesPanel {
     let portraits = new LazyPortraits(kidRig!, 48);
-    const progress = el('p', 'sheet-helper dex-progress');
     const list = el('div', 'dex-recipes');
     list.setAttribute('role', 'list');
     list.setAttribute('aria-label', 'Recipes');
-    const root = el('div', 'dex-recipes-panel', progress, list);
+    const root = el('div', 'dex-recipes-panel', list);
     let shownKey = '';
     return {
       root,
@@ -558,7 +629,6 @@ export class Dex {
         if (key === shownKey) return;
         shownKey = key;
         const found = this.content.recipes.filter((r) => this.revealed(r));
-        progress.textContent = `${found.length} / ${this.content.recipes.length} recipes found`;
         portraits.dispose();
         portraits = new LazyPortraits(kidRig!, 48);
         const rows: HTMLElement[] = found.map((r) => this.recipeRow(r, portraits));

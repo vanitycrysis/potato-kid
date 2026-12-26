@@ -15,6 +15,9 @@ export class Arrivals {
   readonly node: HTMLElement;
   private readonly population = el('p', 'sheet-body-text arrivals-population');
   private readonly next = el('p', 'sheet-body-text arrivals-next');
+  private readonly nextWords = el('span', 'arrivals-next-words');
+  private readonly clock = el('span', 'arrivals-clock');
+  private readonly timer = icon('icon_timer', '', 'ui-icon arrivals-timer');
   private readonly track = el('div', 'hud-track arrivals-track');
   private readonly bar = el('div', 'hud-bar');
   private readonly spawn = el('button', 'ui-button ui-primary arrivals-spawn');
@@ -34,6 +37,7 @@ export class Arrivals {
   ) {
     this.heading.id = 'garden-arrivals';
     this.heading.tabIndex = -1;
+    this.next.append(this.nextWords, ' ', this.clock);
     this.track.append(this.bar);
     this.track.setAttribute('role', 'progressbar');
     this.track.setAttribute('aria-label', 'Next kid');
@@ -46,7 +50,7 @@ export class Arrivals {
     this.reason.id = 'arrivals-reason';
     this.reason.setAttribute('role', 'status');
     this.spawn.setAttribute('aria-describedby', this.reason.id);
-    this.node = el('section', 'garden-arrivals', this.heading, this.population, this.next, this.track, this.spawn, this.reason);
+    this.node = el('section', 'garden-arrivals', this.heading, this.population, this.spawn, this.timer, this.next, this.track, this.reason);
   }
 
   private state(): { ok: boolean; reason: string } {
@@ -94,8 +98,11 @@ export class Arrivals {
     const full = onMap >= g.capacity;
     this.population.textContent = `${onMap} of ${g.capacity} kids on the map`;
     const clock = formatClock(Math.max(0, g.interval - s.spawnProgress));
-    this.next.textContent = full ? 'Map is full. Spawning resumes when there is room.' : g.waitingForRoom ? 'Waiting for a clear spot by the Garden.' : `Next kid ${clock}`;
-    this.track.hidden = full || g.waitingForRoom;
+    const waiting = full || g.waitingForRoom;
+    const words = full ? 'Map is full. Spawning resumes when there is room.' : waiting ? 'Waiting for a clear spot by the Garden.' : 'Next kid';
+    if (this.nextWords.textContent !== words) this.nextWords.textContent = words;
+    this.clock.textContent = waiting ? '' : clock;
+    this.track.hidden = waiting;
     this.bar.style.width = `${Math.min(1, s.spawnProgress / g.interval) * 100}%`;
     const cost = this.content.balance.economy.instantSpawnPotatokens;
     this.spawnCost.textContent = formatExact(cost);

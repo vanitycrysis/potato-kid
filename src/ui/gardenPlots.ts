@@ -434,19 +434,14 @@ export class GardenPlots {
     const helpers = el(
       'div',
       'garden-plot-helpers',
-      el('p', 'sheet-helper', 'Add 3–5 kids, then Start growing.'),
-      el('p', 'sheet-helper', `One kid sprouts after ${formatDuration(this.game.growSeconds)}.`),
+      el('p', 'sheet-helper garden-plot-time', `One kid sprouts after ${formatDuration(this.game.growSeconds)}.`),
+      el('p', 'sheet-body-text', 'Add 3–5 kids, then Start growing.'),
       el('p', 'sheet-helper', 'Two separate chances: special and rare.'),
     );
     const rows = Array.from({ length: this.planting.maxPlots }, (_, i) => this.plotRow(i));
 
-    // More plots (§15.4): the next plot's price, what you hold, and Unlock.
-    const moreHeading = el('h3', 'sheet-section garden-section-heading', 'More plots');
-    const nowNext = el('p', 'sheet-body-text');
-    const costText = el('span', '');
-    const cost = el('div', 'sheet-cost', icon('icon_materials', '', 'ui-icon-24'), costText);
-    const holding = el('p', 'sheet-body-text');
-    const shortfall = el('p', 'sheet-helper');
+    // More plots (§15.4, D-126): what is still missing for the next one, and its price on Unlock.
+    const shortfall = el('p', 'sheet-helper is-short');
     const maxed = el('div', 'sheet-cost', icon('icon_check', '', 'ui-icon-24'), 'All four plots unlocked.');
     const unlock = this.button('', 'ui-primary plot-action-full', () => this.send({ type: 'unlockPlot' }));
     unlock.dataset.cue = 'success';
@@ -455,7 +450,7 @@ export class GardenPlots {
     const status = el('div', 'sheet-status', statusMark, statusText);
     status.setAttribute('role', 'status');
     status.hidden = true;
-    const more = el('section', 'garden-more', moreHeading, nowNext, cost, holding, shortfall, maxed, unlock, status);
+    const more = el('section', 'garden-more', shortfall, maxed, unlock, status);
 
     const plots = el('section', 'garden-plots', plotsHeading, helpers, ...rows.map((r) => r.node));
     const rate = el('section', 'garden-rate', rateHeading, ...spawnRate);
@@ -473,6 +468,8 @@ export class GardenPlots {
         b.tabIndex = chosen ? 0 : -1;
       }
       for (const n of nodes) n.hidden = !on[this.tab].includes(n);
+      // Over the plots the arrivals are a strip: the tab already says what page this is.
+      this.arrivals.node.classList.toggle('is-strip', this.tab === 'plots');
     };
     showTab();
     let shown = '';
@@ -489,12 +486,10 @@ export class GardenPlots {
         const price = g.plotUnlockCost;
         const have = g.state.materials;
         const max = price === null;
-        for (const node of [nowNext, cost, holding, shortfall, unlock]) node.hidden = max;
+        unlock.hidden = max;
+        shortfall.hidden = max;
         maxed.hidden = !max;
         if (!max) {
-          nowNext.textContent = `Now ${n} · Next ${n + 1}`;
-          costText.textContent = `Cost: ${formatExact(price)}`;
-          holding.textContent = `You have ${formatExact(have)} Materials.`;
           shortfall.textContent = have < price ? `Need ${formatExact(Math.ceil(price - have))} more Materials.` : '';
           shortfall.hidden = have >= price;
           const waiting = this.pending?.type === 'unlockPlot';
@@ -522,20 +517,21 @@ export class GardenPlots {
     const heading = el('h4', 'plot-row-heading');
     heading.dataset.plotHeading = String(i);
     heading.tabIndex = -1;
-    const status = el('p', 'plot-row-status');
+    const statusWords = el('span', '');
+    const statusTime = el('span', 'plot-row-time');
+    const status = el('p', 'plot-row-status', statusWords, statusTime);
     const slotHost = el('div', 'plot-slot-host');
     const rail = this.rail();
     const waiting = el('p', 'sheet-helper plot-row-waiting');
     // A refused Harvest sprout is said here, in the row it came from (Codex review, #115).
     waiting.setAttribute('role', 'status');
     const add = this.button('Add kids', 'plot-action', () => this.show({ kind: 'picker', plot: i }));
-    const review = this.button('Review plot', 'plot-action', () => this.show({ kind: 'detail', plot: i }));
-    const view = this.button('View plot', 'plot-action-full', () => this.show({ kind: 'detail', plot: i }));
+    const review = this.button('Review plot', 'ui-link plot-action', () => this.show({ kind: 'detail', plot: i }));
+    const view = this.button('View plot', 'ui-link plot-view', () => this.show({ kind: 'detail', plot: i }));
     const harvest = this.harvestButton(i, 'plot-action-full plot-harvest ui-primary');
     const actions = el('div', 'plot-actions', add, review);
     const lockIcon = icon('icon_lock', '', 'ui-icon-24');
-    const lockHelp = el('p', 'sheet-helper', 'Unlock the next plot below.');
-    const node = el('div', 'plot-row ui-surface', el('span', 'plot-picture'), el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, harvest, view, lockHelp);
+    const node = el('div', 'plot-row ui-surface', el('span', 'plot-picture'), el('div', 'plot-row-head', lockIcon, heading), status, slotHost, rail.node, waiting, actions, view, harvest);
     let shape = '';
     // Null until first drawn: an empty plot's key is '' too, and still needs its spaces.
     let slotsFor: string | null = null;
@@ -550,12 +546,11 @@ export class GardenPlots {
           shape = s;
           node.dataset.state = p.state;
           lockIcon.hidden = !locked;
-          lockHelp.hidden = !locked;
-          slotHost.hidden = locked;
+          // A started plot's kids are in its own page: here, how long it takes (D-126).
+          slotHost.hidden = locked || started;
           actions.hidden = locked || started;
           view.hidden = !started;
           rail.node.hidden = p.state !== 'growing';
-          waiting.hidden = p.state !== 'ready';
           harvest.hidden = p.state !== 'ready';
           heading.textContent = locked ? `Plot ${i + 1} · Locked` : `Plot ${i + 1}`;
           status.hidden = locked;
@@ -573,12 +568,19 @@ export class GardenPlots {
             : p.state === 'ready'
               ? this.readyText(i)
               : `${p.state === 'empty' ? 'Empty' : 'Filling'} · ${p.count} / ${max}`;
-        if (status.textContent !== text) status.textContent = text;
+        if (status.textContent !== text) {
+          // Growing's time stands at the end of its line.
+          const time = p.state === 'growing' ? formatTimeLeft(p.left) : '';
+          statusWords.textContent = time ? 'Growing' : text;
+          statusTime.replaceChildren(...(time ? [el('span', 'plot-row-dot', ' · '), time] : []));
+        }
         if (p.state === 'growing') rail.set(i, p);
+        if (p.state !== 'ready') waiting.hidden = true;
         if (p.state === 'ready') {
           this.dropStaleHarvest(i);
           const refusal = this.note?.plot === i && this.note.note.warn ? this.note.note.lines.join(' ') : null;
-          const w = refusal ?? 'Tap the plot or choose Harvest sprout.';
+          const w = refusal ?? '';
+          waiting.hidden = !w;
           if (waiting.textContent !== w) waiting.textContent = w;
           const busy = this.pending?.type === 'harvest' && this.pending.plot === i;
           const label = busy ? 'Harvesting…' : 'Harvest sprout';

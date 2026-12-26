@@ -22,7 +22,7 @@ import type { PlotsSnapshot } from './gardenPlots';
 import { KidCard, type CardSnapshot } from './kidCard';
 import { KidsOnMap } from './kidsOnMap';
 import { PlantingNotes } from './plantingNotes';
-import { el, icon, tierBadge, tierName, tierShort, ui } from './dom';
+import { el, icon, tierLabel, ui } from './dom';
 import { NOTEBOOK_KEYS, Notebook } from './notebook';
 import { openOfflineSummary } from './offline';
 import { portrait } from './portrait';
@@ -888,9 +888,7 @@ export class Hud {
 
   private tier(type: KidId): HTMLElement {
     const def = this.content.kids.find((k) => k.id === type) ?? { tier: 1 };
-    const mark = el('span', 'tier', ...tierBadge(def, 'ui-icon-20'), tierShort(def));
-    mark.setAttribute('aria-label', tierName(def));
-    return mark;
+    return tierLabel(def);
   }
 
   private coinLine(text: string): HTMLElement {

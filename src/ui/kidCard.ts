@@ -5,7 +5,7 @@ import type { Field, GameEvent, RejectReason } from '../sim/game';
 import { checkName, graphemes, normalizeName } from '../sim/names';
 import type { Kid } from '../sim/world';
 import type { BuildingSheets } from './buildings';
-import { el, icon, tierBadge, tierName } from './dom';
+import { el, icon, tierLabel } from './dom';
 import { refusalText } from './feedback';
 import { formatDuration, formatExact, formatRate, formatTimeLeft } from './format';
 import type { PlantingNotes } from './plantingNotes';
@@ -21,6 +21,9 @@ import type { OpenSheet, Sheets } from './sheet';
 // last was, read-only, and says so (§18.3).
 
 const STATUS_MS = 2500;
+/** The kid's picture on its card and on its Name page, CSS px. */
+const CARD_PX = 164;
+const NAME_PX = 140;
 
 type View = 'card' | 'feed' | 'name';
 /** A kid farming in a field. */
@@ -62,15 +65,15 @@ export function personalityBlocks(content: Content, type: KidId): HTMLElement[] 
   const p = content.personality[type];
   const food = (id: string | undefined, prose: string | undefined) => {
     const f = id ? content.balance.feeding.foods.find((x) => x.id === id) : undefined;
-    return el('p', 'sheet-body-text kid-card-food', ...(f ? [icon(`icon_food_${f.id}`, '', 'ui-icon-24'), el('strong', '', f.name), ' '] : []), prose ?? '');
+    return el('p', 'sheet-body-text kid-card-food', ...(f ? [el('strong', '', f.name), ' · '] : []), prose ?? '');
   };
+  const taste = (label: string, id: string | undefined, prose: string | undefined, bad = false) =>
+    el('div', 'kid-card-taste', ...(id ? [icon(`icon_food_${id}`, '', 'kid-card-taste-icon')] : []), el('h4', `kid-card-trait${bad ? ' is-short' : ''}`, label), food(id, prose));
   return [
     el('h3', 'sheet-section kid-card-heading', 'Personality'),
     el('p', 'sheet-body-text', p?.description ?? 'Personality is being written.'),
-    el('h4', 'kid-card-trait', 'Likes'),
-    food(p?.favouriteFood, p?.likes),
-    el('h4', 'kid-card-trait', 'Hates'),
-    food(p?.hatedFood, p?.hates),
+    taste('Likes', p?.favouriteFood, p?.likes),
+    taste('Hates', p?.hatedFood, p?.hates, true),
     el('h4', 'kid-card-trait', 'Hobbies'),
     el('p', 'sheet-body-text', p?.hobbies ?? ''),
   ];
@@ -250,6 +253,10 @@ export class KidCard {
       this.kept = { body: [...s.body.childNodes], footer: [...s.footer.childNodes], current: this.current, scroll: this.sheets.snapshot()?.scrollTop ?? 0 };
     }
     this.view = view;
+    // From the Dex the card leads back to "{type}" (§18.1); a page of the card leads back to the card.
+    const to = this.backTo;
+    s.setBack(view !== 'card' ? { label: 'Back', run: () => this.show('card') } : to && { label: to.label, run: () => to.go() });
+    s.setSubtitle('');
     const kept = view === 'card' ? this.kept : null;
     if (view === 'card') this.kept = null;
     if (kept) {
@@ -407,16 +414,6 @@ export class KidCard {
     b.classList.toggle('is-disabled', !on);
   }
 
-  private back(to: View): HTMLButtonElement {
-    return this.button(to === 'card' ? 'Back' : 'Back', 'plot-back', () => this.show(to));
-  }
-
-  private tierLine(type: KidId): HTMLElement {
-    const def = this.content.kids.find((k) => k.id === type) ?? { tier: 1 };
-    // A tier with no badge art is plain text; no invented glyph (§18.1). Special and Rare by name (D-082).
-    return el('span', 'tier dex-tier-24', ...tierBadge(def, 'ui-icon-24'), tierName(def));
-  }
-
   // --- the card -------------------------------------------------------------------------
 
   private card(): { update(): void } {
@@ -428,12 +425,12 @@ export class KidCard {
     const kind = kindMark(def);
     const status = this.statusBox();
     // A rare kid's portrait moves in its sleeve (D-094).
-    const face = portrait(kidRig!, type, 96, seen.look, undefined, { sleeve: false });
-    const pic = el('div', 'kid-card-portrait', def?.rare ? withSleeve(kidRig!, face, 96, this.game.boxOf({ ...seen.look, scale: 1 }, type)) : face);
-    const marks = el('div', 'kid-card-marks');
-    if (kind) marks.append(el('span', 'kid-card-mark', `${kind} kid`));
-    const income = el('p', 'sheet-helper kid-card-income');
-    const tier = el('div', 'kid-card-tier', this.tierLine(type), income);
+    const face = portrait(kidRig!, type, CARD_PX, seen.look, undefined, { sleeve: false });
+    const pic = el('div', 'kid-top-picture', def?.rare ? withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type)) : face);
+    // A tier with no badge art is plain text; no invented glyph (§18.1). Special and Rare by name (D-082).
+    const tier = tierLabel(def ?? { tier: 1 });
+    const where = el('p', 'sheet-body-text kid-card-where');
+    const income = el('p', 'sheet-body-text kid-card-income');
 
     // Happiness (§17.2): how long, and what it does.
     const happy = el('div', 'kid-card-happy');
@@ -470,18 +467,21 @@ export class KidCard {
         busy: () => this.pending !== null,
         onAdd: (plot) => this.send({ type: 'plant', plot }),
         onKeep: () => {
-          route?.node.replaceWith(pick);
+          route?.node.remove();
           route = null;
+          planting.hidden = true;
           pick.focus();
         },
         onStale: () => this.say(['This kid has already left the map.'], true),
       });
-      pick.replaceWith(route.node);
+      planting.append(route.node);
+      planting.hidden = false;
       route.refresh();
+      planting.scrollIntoView({ block: 'nearest' });
       if (plot !== null) route.choose(plot);
       else route.title.focus();
     };
-    const pick = this.button('Choose a plot', 'ui-primary dex-home-action', () => openRoute(null));
+    const pick = this.button('Choose a plot', 'ui-link', () => openRoute(null));
     // For a snapshot, and to come back to: whether the route is open, and the plot chosen.
     this.plantingState = {
       get: () => ({ open: route !== null, plot: route?.chosen() ?? null }),
@@ -492,26 +492,24 @@ export class KidCard {
       'kid-card-planting',
       el('h3', 'sheet-section kid-card-heading', 'Planting'),
       el('p', 'sheet-body-text', 'This kid leaves the map. You can take it out before growing, or cancel the whole growing plot.'),
-      pick,
     );
+    planting.hidden = true;
     // Farming (§22.6): its rate and favourite, under its income; View field in place of
     // Choose a plot (taking it back is done there).
     const farmLines = el('div', 'kid-card-farming-lines');
-    const viewField = this.button('View field', 'plot-action-full kid-card-view-field', () => {
+    const viewField = this.button('View field', 'ui-link kid-card-view-field', () => {
       const at = this.where();
       if (at && at.field !== null) this.openField(at.field, this.launcher);
     });
-    const farming = el('section', 'kid-card-planting kid-card-farming', viewField);
 
-    // From the Dex: "Back to {type}", first in the body (§18.1).
-    const backTo = this.backTo;
-    const toDex = backTo ? [this.button(backTo.label, 'plot-back', () => backTo.go())] : [];
-    s.body.replaceChildren(...toDex, status.node, pic, marks, tier, farmLines, happy, ...personality, planting, farming);
-    const feed = this.button('Feed', 'sheet-action kid-card-action', () => this.show('feed'));
+    s.body.replaceChildren(status.node, el('div', 'kid-top is-card', pic, el('div', 'kid-top-facts', tier, where, income, farmLines, happy)), el('hr', 'page-rule'), ...personality, planting);
+    const feed = this.button('', 'ui-primary sheet-action kid-card-action', () => this.show('feed'));
+    const taste = this.content.personality[type]?.favouriteFood;
+    feed.append(...(taste ? [icon(`icon_food_${taste}`, '', 'ui-icon-32')] : []), el('span', 'action-label', 'Feed'));
     feed.dataset.action = 'feed';
-    const name = this.button('Name', 'sheet-action kid-card-action', () => this.show('name'));
+    const name = this.button('Name', 'ui-link kid-card-action', () => this.show('name'));
     name.dataset.action = 'name';
-    s.footer.replaceChildren(el('div', 'kid-card-actions', feed, name));
+    s.footer.replaceChildren(el('div', 'kid-card-links', pick, viewField, name), feed);
 
     let happyKey = '';
     return {
@@ -523,7 +521,8 @@ export class KidCard {
         const gone = !at;
         s.setTitle(this.displayName());
         const foodName = farm?.food ? (this.food(farm.food)?.name ?? farm.food) : '';
-        s.setSubtitle(farm ? `Farming ${foodName} · Field ${farm.field + 1} · Kid ${this.ordinal()}` : this.seen!.name ? this.typeName(type) : `On your map · Kid ${this.ordinal()}`);
+        const place = farm ? `Farming ${foodName} · Field ${farm.field + 1} · Kid ${this.ordinal()}` : `${this.seen!.name ? this.typeName(type) : 'On your map'} · Kid ${this.ordinal()}`;
+        if (where.textContent !== place) where.textContent = place;
         status.update();
         if (at) {
           const t = farm ? '0 Materials while farming.' : `Earns ${formatRate(this.game.incomeOfKid(kid!) * 3600)} Materials / h`;
@@ -564,12 +563,15 @@ export class KidCard {
           );
         }
         // Planting is for a kid on the map; a farming kid has View field instead.
-        planting.hidden = !!farm;
-        farming.hidden = !farm;
-        if (farm && route) route.node.replaceWith(pick);
-        if (farm) route = null;
+        pick.hidden = !!farm;
+        viewField.hidden = !farm;
+        if (farm && route) {
+          route.node.remove();
+          route = null;
+          planting.hidden = true;
+        }
         for (const b of [feed, name]) this.setEnabled(b, !gone && !this.readOnly());
-        this.setEnabled(pick, !!kid && !this.readOnly());
+        this.setEnabled(pick, !!kid && !this.readOnly() && !route);
         route?.refresh();
       },
     };
@@ -592,7 +594,7 @@ export class KidCard {
       const launcher = this.launcher;
       return { label: 'Back to feeding', run: () => snap && this.restore(snap, launcher, scroll) };
     };
-    const openPantry = this.button('Open pantry', 'plot-action-full feed-open-pantry', () => this.foodRoutes.openPantry(this.launcher, backToFeeding()));
+    const openPantry = this.button('Open pantry', 'ui-link feed-open-pantry', () => this.foodRoutes.openPantry(this.launcher, backToFeeding()));
     const viewFields = this.button('View fields', 'plot-action-full feed-view-fields', () => this.foodRoutes.openFields(this.launcher, backToFeeding()));
     // Food comes from the pantry (D-069, GUI_MVP §22.6): each row says how much is stored.
     const empty = el('p', 'sheet-helper feed-empty', 'Your pantry is empty. Choose a food in a field and assign a kid to grow it.');
@@ -618,19 +620,19 @@ export class KidCard {
         stock,
         ...(relation ? [el('span', 'feed-relation', ...(favourite ? [icon('icon_check', '', 'ui-icon-20')] : []), relation)] : []),
       );
-      const node = el('div', `feed-row ui-surface${favourite ? ' is-selected' : ''}`, icon(`icon_food_${food.id}`, '', 'ui-icon-32'), text, button, short);
+      const node = el('div', `feed-row${favourite ? ' is-favourite' : ''}`, icon(`icon_food_${food.id}`, '', 'feed-icon'), text, button, short);
       rows.push({ food, button, price, label, short, stock, favourite });
       return node;
     };
     const fav = p ? this.food(p.favouriteFood) : undefined;
     const hated = p ? this.food(p.hatedFood) : undefined;
     const others = f.foods.filter((x) => x.id !== fav?.id && x.id !== hated?.id);
-    const tierLine = () => el('p', 'sheet-helper', 'Happy kids count as one tier higher when added to a planting plot; odds stay capped.');
+    const tierLine = () => el('p', 'sheet-body-text', 'Happy kids count as one tier higher when added to a planting plot; odds stay capped.');
     const refused = hated
       ? el(
           'div',
-          'feed-row ui-surface is-warning',
-          icon(`icon_food_${hated.id}`, '', 'ui-icon-32'),
+          'feed-row is-refused',
+          icon(`icon_food_${hated.id}`, '', 'feed-icon'),
           el('div', 'feed-text', el('span', 'feed-name', hated.name), el('span', 'feed-relation', icon('icon_warning', '', 'ui-icon-20'), 'Won’t eat this')),
           (() => {
             const b = el('button', 'ui-button feed-button is-disabled', el('span', 'action-label', 'Refused'), el('span', 'feed-price', 'Hated food'));
@@ -643,31 +645,33 @@ export class KidCard {
         )
       : null;
     s.body.replaceChildren(
-      this.back('card'),
-      openPantry,
+      el('div', 'feed-head', el('p', 'sheet-helper', 'Take 1 bite from the pantry.'), openPantry),
       status.node,
       replaces,
       empty,
       viewFields,
       ...(fav
         ? [
-            el('h4', 'kid-card-trait', 'Favourite works best'),
-            el('p', 'sheet-helper', `Happy for ${formatDuration(f.favouriteSeconds)}; income ×${f.favouriteMultiplier}.`),
+            el(
+              'section',
+              'feed-best ui-surface',
+              el('h4', 'kid-card-trait feed-heading', 'Favourite works best'),
+              el('p', 'sheet-body-text', `Happy for ${formatDuration(f.favouriteSeconds)}; income ×${f.favouriteMultiplier}.`),
+              row(fav, 'Favourite', true),
+            ),
             tierLine(),
-            row(fav, 'Favourite', true),
           ]
         : []),
-      el('h4', 'kid-card-trait', 'Other foods'),
-      el('p', 'sheet-helper', `Happy for ${formatDuration(f.happySeconds)}; income ×${f.happyMultiplier}.`),
+      el('h4', 'kid-card-trait feed-heading', 'Other foods'),
+      el('p', 'sheet-body-text', `Happy for ${formatDuration(f.happySeconds)}; income ×${f.happyMultiplier}.`),
       ...others.map((x) => row(x, null, false)),
-      ...(refused ? [el('h4', 'kid-card-trait', 'Won’t eat this'), refused] : []),
+      ...(refused ? [el('h4', 'kid-card-trait feed-heading is-short', 'Won’t eat this'), refused] : []),
     );
     return {
       update: () => {
         const at = this.where();
         const kid = at?.kid;
         s.setTitle(`Feed ${this.displayName()}`);
-        s.setSubtitle('Take 1 bite from the pantry.');
         status.update();
         replaces.hidden = !(at && (at.field === null ? at.kid.happy : at.kid.happiness));
         const pantry = this.game.state.pantry;
@@ -689,7 +693,7 @@ export class KidCard {
           if (none && r.favourite) r.short.textContent = `Grow ${r.food.name} in a field to feed it.`;
           const on = !!kid && !this.readOnly() && !this.pending && !none;
           this.setEnabled(r.button, on);
-          r.button.classList.toggle('ui-primary', on);
+          r.button.classList.toggle('ui-primary', on && r.favourite);
         }
       },
     };
@@ -715,7 +719,7 @@ export class KidCard {
     const error = el('p', 'sheet-helper name-error');
     error.setAttribute('role', 'alert');
     const holding = el('p', 'sheet-body-text');
-    const shortfall = el('p', 'sheet-helper');
+    const shortfall = el('p', 'sheet-helper is-short');
     let composing = false;
     input.addEventListener('compositionstart', () => (composing = true));
     input.addEventListener('compositionend', () => {
@@ -764,17 +768,15 @@ export class KidCard {
     const confirm = el('div', 'dex-home-confirm ui-surface', confirmTitle, el('p', 'sheet-body-text', `This kid will be called ${this.typeName(type)}.`), keep, remove);
     confirm.hidden = true;
     s.body.replaceChildren(
-      this.back('card'),
       status.node,
-      el('div', 'kid-card-portrait name-portrait', portrait(kidRig!, type, 64, this.seen!.look)),
-      label,
+      el('div', 'name-portrait', portrait(kidRig!, type, NAME_PX, this.seen!.look), el('p', 'sheet-body-text', this.typeName(type))),
+      el('div', 'name-head', label, count),
       input,
-      count,
       error,
       el('p', 'sheet-helper', 'Names end when this kid fuses.'),
       el('p', 'sheet-helper', 'Names stay with a kid taken out of a plot; a sprout gets its own type name.'),
-      el('p', 'sheet-body-text', `Naming costs ${formatExact(n.price)} Materials.`),
-      holding,
+      el('hr', 'page-rule'),
+      el('div', 'name-purse', icon('icon_materials', '', 'ui-icon-32'), holding),
       shortfall,
       clear,
       confirm,
@@ -784,7 +786,6 @@ export class KidCard {
       update: () => {
         const kid = this.where()?.kid;
         s.setTitle('Name this kid');
-        s.setSubtitle(this.typeName(type));
         status.update();
         const check = checkName(input.value, n.maxLength);
         const length = graphemes(normalizeName(input.value)).length;

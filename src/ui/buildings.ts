@@ -3,7 +3,8 @@ import type { BuildingId, Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import type { GameEvent } from '../sim/game';
 import type { Arrivals } from './arrivals';
-import { el, icon, shortName, tierBadge, tierName } from './dom';
+import { Fence } from './fence';
+import { el, icon, shortName, tierLabel } from './dom';
 import { refusalText } from './feedback';
 import { formatCount, formatExact, formatInterval } from './format';
 import { GardenPlots, type PlotsSnapshot } from './gardenPlots';
@@ -264,7 +265,7 @@ export class BuildingSheets {
   private action(onClick: () => void): { button: HTMLButtonElement; set(label: string, cost: number | null, enabled: boolean, primary: boolean): void } {
     const label = el('span', 'action-label');
     const costText = el('span', '');
-    const price = el('span', 'action-price', icon('icon_materials', '', 'ui-icon-18'), costText);
+    const price = el('span', 'action-price', '\u2002·\u2002', costText);
     const button = el('button', 'ui-button sheet-action', label, price);
     button.type = 'button';
     // Its success has its own sound (upgrade): no tap first (Codex review, PR #53).
@@ -311,7 +312,15 @@ export class BuildingSheets {
         const helper = el('p', 'sheet-helper');
         const maxed = el('div', 'sheet-cost', icon('icon_check', '', 'ui-icon-24'), 'This building is fully upgraded.');
         const status = this.statusRow();
-        const parts = [el('p', 'sheet-body-text sheet-intro', intro[0]!, el('br', ''), intro[1]!), card, cost, holding, helper, maxed, status.row];
+        // Capacity's picture: the player's own kids at the fence (D-126).
+        const fence = building === 'capacity' ? new Fence(this.game.state.world.kids) : null;
+        const lead = el('p', 'sheet-intro');
+        const more = el('p', 'sheet-helper sheet-intro-more', intro[1]!);
+        const parts = [...(fence ? [fence.node] : []), lead, more, card, el('div', 'cost-row', cost, holding), helper, maxed, status.row];
+        const done = el('button', 'ui-button sheet-action ui-primary', el('span', 'action-label', 'Done'));
+        done.type = 'button';
+        done.addEventListener('click', () => this.sheets.close());
+        let drawn = 0;
         const act = this.action(() => this.send({ type: 'upgrade', building }));
         // The Garden has no footer of its own: its purchase sits in the body, then the
         // plots follow (GUI_MVP §15.4).
@@ -320,7 +329,7 @@ export class BuildingSheets {
           this.plots = new GardenPlots(this.scene, this.content, sheet, this.notes, [...parts, act.button], this.arrivals, () => this.sheets.close(), this.fieldsSection?.(() => this.gardenLauncher));
         } else {
           body.append(...parts);
-          footer.append(act.button);
+          footer.append(act.button, done);
         }
         const plots = this.plots;
         return {
@@ -342,7 +351,19 @@ export class BuildingSheets {
               nowValue.textContent = `${g.capacity} kids`;
               nextValue.textContent = max ? '' : `${g.capacity + e.capacityPerLevel} kids`;
             }
+            // At the last level there is only now.
+            card.classList.toggle('is-max', max);
             nextLabel.textContent = max ? 'Maximum reached' : 'Next level';
+            lead.textContent = max ? 'Maximum level reached' : intro[0]!;
+            more.hidden = max;
+            if (fence && level !== drawn) {
+              const before = fence.crowd;
+              fence.set(level, b.maxLevel);
+              if (drawn) fence.grow(before);
+              drawn = level;
+            }
+            done.hidden = !max;
+            act.button.hidden = max && !!fence;
             cost.hidden = max;
             holding.hidden = max;
             helper.hidden = max;
@@ -352,6 +373,7 @@ export class BuildingSheets {
               costText.textContent = `Cost: ${formatExact(price)}`;
               holding.textContent = `You have ${formatExact(have)} Materials.`;
               helper.textContent = have < price ? `Need ${formatExact(Math.ceil(price - have))} more Materials.` : 'Upgrades happen right away.';
+              helper.classList.toggle('is-short', have < price);
             }
             const waiting = this.pending?.type === 'upgrade';
             if (max) act.set('Maximum level reached', null, false, false);
@@ -527,8 +549,7 @@ export class BuildingSheets {
       el('h3', 'sheet-section comp-centred', 'Keep a familiar kid close.'),
       el('p', 'sheet-body-text', 'Build the Compendium to bring back kids you’ve already discovered.'),
       card,
-      el('div', 'sheet-cost', icon('icon_materials', '', 'ui-icon-24'), costText),
-      holding,
+      el('div', 'cost-row', el('div', 'sheet-cost', icon('icon_materials', '', 'ui-icon-24'), costText), holding),
       helper,
       status.row,
     );
@@ -538,9 +559,10 @@ export class BuildingSheets {
       update: () => {
         const price = this.game.upgradeCost('compendium') ?? 0;
         const have = this.game.state.materials;
-        costText.textContent = `Cost: ${formatExact(price)} Materials`;
+        costText.textContent = `Cost: ${formatExact(price)}`;
         holding.textContent = `You have ${formatExact(have)} Materials.`;
         helper.textContent = have < price ? `Need ${formatExact(Math.ceil(price - have))} more Materials.` : 'Building happens right away.';
+        helper.classList.toggle('is-short', have < price);
         const waiting = this.pending?.type === 'upgrade';
         act.set(waiting ? 'Building…' : 'Build Compendium', price, !waiting && have >= price, true);
         status.update();
@@ -662,7 +684,7 @@ export class BuildingSheets {
       'article',
       'comp-card ui-surface',
       this.portraits!.add(type),
-      el('div', 'comp-title', el('span', 'comp-name', name), el('span', 'tier comp-tier', ...tierBadge(def, 'ui-icon-24'), tierName(def))),
+      el('div', 'comp-title', el('span', 'comp-name', name), tierLabel(def)),
       el('div', 'comp-buys', ...buttons.map((x) => x.b)),
       arrived,
     );
