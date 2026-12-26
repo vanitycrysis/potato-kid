@@ -467,6 +467,48 @@ test('Spawn now spends a Potatoken and brings a kid; when broke it sends nothing
   expect(errors).toEqual([]);
 });
 
+test('a kid walks out of the cottage: the lawn stays drawn, and the cottage never fades for it (D-125)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.centerOn(1536, 2600));
+  await page.locator('[data-nav=garden]').click();
+  // Every frame of the way out: the colour of the ground before the door, and what is faded.
+  const seen = page.evaluate(
+    () =>
+      new Promise<{ frames: number; pale: number; faded: number; door: number }>((done) => {
+        const pk = window.__PK__!;
+        const map = document.querySelector('canvas')!;
+        const dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })!;
+        const out = { frames: 0, pale: 0, faded: 0, door: 0 };
+        const began = performance.now();
+        const look = () => {
+          const { arriving, faded, door } = pk.map();
+          if (arriving) {
+            const at = pk.worldToScreen(1330, 2600);
+            const k = map.width / map.clientWidth;
+            dot.drawImage(map, at.x * k, at.y * k, 1, 1, 0, 0, 1, 1);
+            const [r, , b, drawn] = dot.getImageData(0, 0, 1, 1).data;
+            if (drawn === 255) out.frames++;
+            if (r! > 245 && b! > 235) out.pale++;
+            out.faded = Math.max(out.faded, faded);
+            out.door = Math.max(out.door, door);
+          }
+          if ((out.frames && !arriving) || performance.now() - began > 15000) done(out);
+          else next();
+        };
+        // Asked for between frames, so it runs after the game has drawn: the canvas is empty before.
+        const next = () => setTimeout(() => requestAnimationFrame(look));
+        next();
+      }),
+  );
+  await page.locator('.arrivals-spawn').click();
+  const out = await seen;
+  expect(out.frames).toBeGreaterThan(5);
+  expect(out.door).toBe(1);
+  expect(out.pale).toBe(0);
+  expect(out.faded).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test('a save from a newer app freezes the game and asks for an update (GUI_MVP §10)', async ({ page }) => {
   await page.addInitScript(() => {
     // A slot written by a future schema: the save manager must go read-only, never write.

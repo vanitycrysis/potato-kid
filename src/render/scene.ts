@@ -952,7 +952,11 @@ export class MapScene {
     const from = { x, y: y - 14 };
     const at = { x: from.x + (to.x - from.x) * k * k, y: from.y + (to.y - from.y) * k };
     this.mapView.cottage.openFor(at.y < y + 70 ? 0.25 : 0);
-    if (at.y > y + 24 && view.root.mask) view.root.mask = null;
+    if (at.y > y + 24 && view.root.mask) {
+      view.root.mask = null;
+      // No longer a mask, it would be drawn as the white shape it is.
+      a.door.visible = false;
+    }
     view.update(at.x, at.y, WALKING, false, dt);
     view.root.zIndex = Math.max(at.y, y + 1);
     // Out of the dark of the house.
@@ -1451,7 +1455,8 @@ export class MapScene {
     const view = { left: this.cam.x, top: this.cam.y, right: this.cam.x + width / z, bottom: this.cam.y + height / z };
     const behind = this.behind;
     behind.length = 0;
-    for (const [id, v] of this.views) if (this.drag?.kidId !== id) behind.push(v.root.position);
+    // A kid in the doorway isn't behind the cottage: nothing fades for it.
+    for (const [id, v] of this.views) if (this.drag?.kidId !== id && !this.arriving.has(id)) behind.push(v.root.position);
     for (const f of this.game.state.fields) {
       for (const w of f.workers) {
         const at = this.fieldsView?.feetOf(w.id);

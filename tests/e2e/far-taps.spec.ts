@@ -4,7 +4,7 @@ import { boot, fieldOf } from './helpers';
 test.describe('tapping fields and farming kids from far away (§20.1, §22.2; Codex review, #90)', () => {
   const FIELD = fieldOf(0);
   /** A map kid's place just right of the bed. */
-  const BESIDE = { x: FIELD.right + 94, y: FIELD.y - 90 };
+  const BESIDE = { x: FIELD.right + 102, y: FIELD.y - 90 };
 
   /** Field 1 grows apple with `farmers` Potato Kids; a 320 px phone zoomed all the way out. */
   async function farOut(page: Page, farmers: number): Promise<number[]> {
