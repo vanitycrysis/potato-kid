@@ -934,6 +934,8 @@ export class MapScene {
     }
     // As much of it as is drawn, hat and arms too, has to come through the door. Measured before
     // the doorway masks it: a mask counts in its bounds.
+    // Its first frame is drawn before that: until then its parts aren't in their places.
+    view.update(kid.x, kid.y, kid.activity, false, 0);
     const b = view.root.getLocalBounds();
     const k = this.mapView.cottage.fit({ left: b.minX, right: b.maxX, top: b.minY });
     const door = new Graphics();
