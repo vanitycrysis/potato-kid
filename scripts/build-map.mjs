@@ -100,6 +100,13 @@ write(
     64,
   ]),
 );
+// The two pictures the lessons show (GUI_MVP §27.2): a plot, empty and ripe.
+const small = (out, uses) => page.evaluate((a) => window.picture(...a), [`<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="-190 -262 380 380" stroke-linecap="round" stroke-linejoin="round">${defs}${uses.map(([n, x, y]) => `<g transform="translate(${x} ${y})">${parts[n].svg}</g>`).join('')}</svg>`, 176, 176]).then((data) => {
+  mkdirSync('assets/ui/map', { recursive: true });
+  writeFileSync(`assets/ui/map/${out}.png`, Buffer.from(data, 'base64'));
+});
+await small('fx_plant_plot', [['plot', 0, 0]]);
+await small('fx_plant_ready', [['plot', 0, 0], ['plot_foot', 0, 0], ['ripe', 0, -75], ['ripe_sign', 98, -141]]);
 await browser.close();
 
 delete layout.section;

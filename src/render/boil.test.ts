@@ -1,36 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { BOIL, boilVariant, CELLS, noiseTile, TILE, variantOffset } from './boil';
+import { BOIL, boilVariant, CELLS, wobble } from './boil';
 
 describe('line boil (D-108)', () => {
-  const tile = noiseTile();
-  const at = (x: number, y: number, c: number) => tile[(((y + TILE) % TILE) * TILE + ((x + TILE) % TILE)) * 4 + c]!;
-
   it('redraws seven times a second, three drawings in turn', () => {
     const seen = Array.from({ length: 7 }, (_, i) => boilVariant(((i + 0.5) * 1000) / BOIL.fps));
     expect(seen).toEqual([0, 1, 2, 0, 1, 2, 0]);
-    expect(new Set([0, 1, 2].map((n) => variantOffset(n).join())).size).toBe(BOIL.variants);
+    expect(new Set([0, 1, 2].map((n) => wobble(100, 100, n).join())).size).toBe(BOIL.variants);
   });
 
-  it('moves lines smoothly, across the tile’s edges too: no step a line could break at', () => {
-    // One texel is this many source px; the shift may change by far less than that across it.
-    const texelPx = 1 / BOIL.frequency / (TILE / CELLS);
+  it('moves lines smoothly: no step a line could break at', () => {
     let most = 0;
-    for (let y = 0; y < TILE; y++) {
-      for (let x = 0; x < TILE; x++) {
-        for (const c of [0, 1]) most = Math.max(most, Math.abs(at(x + 1, y, c) - at(x, y, c)), Math.abs(at(x, y + 1, c) - at(x, y, c)));
+    for (let y = 0; y < 256; y += 4) {
+      for (let x = 0; x < 256; x += 4) {
+        const [a, b] = [wobble(x, y, 1), wobble(x + 1, y, 1)];
+        most = Math.max(most, Math.hypot(a[0] - b[0], a[1] - b[1]));
       }
     }
-    expect((most / 127) * BOIL.amplitudePx).toBeLessThan(texelPx / 4);
+    expect(most).toBeLessThan(0.25);
   });
 
   it('wobbles about where the art is drawn, sideways and up and down apart', () => {
-    let same = 0;
-    for (const c of [0, 1]) {
-      const values = Array.from({ length: TILE * TILE }, (_, i) => tile[i * 4 + c]! - 128);
-      expect(Math.abs(values.reduce((a, b) => a + b, 0) / values.length)).toBeLessThan(8);
-      expect(Math.max(...values.map(Math.abs))).toBeGreaterThan(64);
+    const period = CELLS / BOIL.frequency;
+    const points = Array.from({ length: 64 * 64 }, (_, i) => wobble(((i % 64) * period) / 64, (Math.floor(i / 64) * period) / 64, 0));
+    for (const c of [0, 1] as const) {
+      const v = points.map((p) => p[c]);
+      expect(Math.abs(v.reduce((a, b) => a + b, 0) / v.length)).toBeLessThan(BOIL.amplitudePx * 0.08);
+      expect(Math.max(...v.map(Math.abs))).toBeGreaterThan(BOIL.amplitudePx / 2);
+      expect(Math.max(...v.map(Math.abs))).toBeLessThanOrEqual(BOIL.amplitudePx);
     }
-    for (let i = 0; i < TILE * TILE; i++) if (tile[i * 4] === tile[i * 4 + 1]) same++;
-    expect(same / (TILE * TILE)).toBeLessThan(0.1);
+    expect(points.filter(([a, b]) => Math.abs(a - b) < 0.02).length / points.length).toBeLessThan(0.1);
   });
 });

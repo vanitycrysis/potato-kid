@@ -1,7 +1,7 @@
 import { Application } from 'pixi.js';
 import { content } from './content';
-import { decorationData, farmData, gate4Data, mapData, mapRig, mapWild, uiData } from './content/artData';
-import { ambientFrom, decorationObstacles, decorationSites, fieldBaysFrom, lookTable, obstaclesFrom, rigCoverage, uiPaletteCoverage } from './content/artRules';
+import { farmData, mapData, mapRig, mapWild, uiData } from './content/artData';
+import { ambientFrom, lookTable, mapOptions, rigCoverage, uiPaletteCoverage } from './content/artRules';
 import type { Content } from './content/types';
 import { handleBack } from './platform/back';
 import { Lifecycle } from './platform/lifecycle';
@@ -27,7 +27,7 @@ async function boot(): Promise<void> {
   // The map and the sim use the rig with Claude's motion laid over it (kid_motion_v1).
   const kidRig = mapRig;
   const kidWild = mapWild;
-  if (!kidRig || !mapData) throw new Error('Art data missing: run `npm run art:export` (kid_rig_v2.json, map_garden_v4.json).');
+  if (!kidRig || !mapData) throw new Error('Art data missing: run `npm run art:export` (kid_rig_v2.json, applebrook_v1.json).');
   const coverage = [...rigCoverage(kidRig, content.kids, exportedNames, kidWild), ...uiPaletteCoverage(uiData)];
   if (coverage.length) throw new Error(`Art coverage incomplete:\n${coverage.join('\n')}`);
 
@@ -83,16 +83,11 @@ async function boot(): Promise<void> {
       textures,
       looks: lookTable(kidRig, kidWild),
       ambient: ambientFrom(kidRig, gameContent.balance.wander.ambientChance),
-      // Scenery, and the decorations kids use (D-090), which only their visitors may cross.
-      obstacles: [...obstaclesFrom(mapData), ...decorationObstacles(mapData, decorationData)],
-      fieldBays: farmData ? fieldBaysFrom(farmData, mapData) : [],
-      sites: decorationSites(mapData, decorationData),
-      decorations: decorationData,
+      place: mapOptions(mapData),
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       boil,
       home: homeArt(),
-      planting: gate4Data?.planting,
     },
     loaded.state ?? undefined,
   );

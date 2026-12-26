@@ -551,7 +551,7 @@ describe('taking kids back out of a plot (D-074)', () => {
     place(g, 'plain', 300, 1500);
     g.state.plots = [{ seed: started('water', 100) }];
     // No clear spot by the Garden, so it waits (a full map alone no longer holds it, D-084).
-    g.state.world.obstacles.push({ box: { minX: 0, minY: 0, maxX: 3000, maxY: 3000 }, circle: { x: 0, y: 0, r: 0 } });
+    g.state.world.obstacles.push({ box: { minX: 0, minY: 0, maxX: 3000, maxY: 3000 } });
     tap(g, 0);
     expect(g.plotWaiting(0)).toBe('noRoom');
     const seed = structuredClone(g.state.plots[0]!.seed);

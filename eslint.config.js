@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'android', 'node_modules', 'playwright-report', 'test-results'] },
+  { ignores: ['.review', 'dist', 'android', 'node_modules', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -10,7 +10,7 @@ export default tseslint.config(
     // art sources' generators (Codex's audio renderer).
     files: ['scripts/**/*.mjs', 'art/src/**/*.mjs'],
     languageOptions: {
-      globals: { process: 'readonly', Buffer: 'readonly', console: 'readonly', URL: 'readonly', document: 'readonly', Image: 'readonly', DOMParser: 'readonly', btoa: 'readonly', unescape: 'readonly', OffscreenCanvas: 'readonly', Path2D: 'readonly' },
+      globals: { process: 'readonly', Buffer: 'readonly', console: 'readonly', URL: 'readonly', document: 'readonly', Image: 'readonly', DOMParser: 'readonly', btoa: 'readonly', unescape: 'readonly', OffscreenCanvas: 'readonly', Path2D: 'readonly', window: 'readonly' },
     },
   },
 );

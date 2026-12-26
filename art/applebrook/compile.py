@@ -388,12 +388,13 @@ for name, level in (('bird_bath', -135), ('shallow_pond', -82)):
 
 # --- How it plays (Claude): what stands in the way, where kids sit, where they come out ----------
 SEATS = {  # the ground point of a sitting kid about the decoration's own, and where it walks up from
-    'bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-84, -44), (84, -44)], up=125, name='Bench'),
-    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-84, -44), (84, -44)], up=125, name='Bench'),
+    'bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=125, name='Bench'),
+    # A bush grows by its left end: its kids come up from a little further off.
+    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Bench'),
     'bird_bath': dict(solid=[-88, -30, 88, 14], drop=[-150, -250, 150, 60], clip='decoration_splash', seats=[(0, -116)], up=92, name='Bird bath', front='bird_bath_front'),
-    'picnic_blanket': dict(solid=[-172, -168, 172, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-86, -40), (86, -40)], up=125, name='Picnic blanket'),
-    'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', seats=[(-88, -63), (88, -63)], up=125, name='Little pond', front='shallow_pond_front'),
-    'sitting_log': dict(solid=[-160, -70, 160, 8], drop=[-175, -200, 175, 80], clip='decoration_sitting', seats=[(-78, -62), (70, -62)], up=125, name='Fallen log'),
+    'picnic_blanket': dict(solid=[-172, -168, 172, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -40), (98, -40)], up=125, name='Picnic blanket'),
+    'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', seats=[(-98, -63), (98, -63)], up=125, name='Little pond', front='shallow_pond_front'),
+    'sitting_log': dict(solid=[-160, -70, 160, 8], drop=[-175, -200, 175, 80], clip='decoration_sitting', seats=[(-98, -62), (98, -62)], up=125, name='Fallen log'),
     'swing': dict(solid=[-196, -20, 196, 12], drop=[-190, -290, 190, 60], clip='decoration_sitting', seats=[(0, -40)], up=125, name='Swing'),
 }
 swing = next(q for q in objects if q['kind'] == 'swing')

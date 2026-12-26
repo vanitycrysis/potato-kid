@@ -5,11 +5,11 @@ import { content } from '../content';
 import { kidRig, kidWild, trimData, wildAssets, wildPoses, wildStand } from '../content/artData';
 import { POSE_BYTES } from './art';
 
-// ROSTER-SCALE texture budget (D-034: decoded textures under 32 MiB, D-046: ~500 types).
+// ROSTER-SCALE texture budget (D-127: decoded textures under 48 MiB, D-046: ~500 types).
 // Sizes come from the exported PNGs' own headers, so this measures what the game loads.
 
 const MiB = 1024 * 1024;
-const BUDGET = 32 * MiB;
+const BUDGET = 48 * MiB;
 
 function pngs(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -24,7 +24,8 @@ function size(file: string): [number, number] {
 }
 
 const files = [...pngs('assets/sprites'), ...pngs('assets/maps')];
-const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f))]));
+/** The map's sheet has its smaller copies too (`art.ts`): a third more. */
+const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f)) * (f.includes('applebrook_parts') ? 4 / 3 : 1)]));
 const rig = kidRig!;
 const wild = kidWild!.types;
 const total = (assets: string[]) => [...new Set(assets)].reduce((s, a) => s + (bytes.get(a) ?? 0), 0);
@@ -43,7 +44,7 @@ describe('texture budget (ROSTER-SCALE)', () => {
     }
   });
 
-  it('shared art, the worst-case costumes on a full map with full fields, and the poses’ store fit in 32 MiB', () => {
+  it('shared art, the worst-case costumes on a full map with full fields, and the poses’ store fit in 48 MiB', () => {
     const shared = [...bytes].filter(([n]) => !costumeAssets.has(n)).reduce((s, [, b]) => s + b, 0);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);

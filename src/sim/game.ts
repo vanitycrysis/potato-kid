@@ -21,7 +21,7 @@ import {
   type Site,
   type World,
 } from './world';
-import { findKid, type SimContext, wearOffAway } from './context';
+import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
@@ -389,6 +389,8 @@ export interface GameOptions {
    * nothing wanders, spawns or lands in it (GUI_MVP §22.1).
    */
   fieldBays?: Obstacle[];
+  /** Each planting plot's ground, in plot order: scenery once the plot is unlocked (D-125). */
+  plotGrounds?: Obstacle[];
   /** Decorations kids use (D-090); their obstacles come with `obstacles`, marked by site. */
   sites?: Site[];
 }
@@ -409,6 +411,7 @@ export class Game {
   private readonly spawnAt: { x: number; y: number };
   private readonly ambient: Ambient | undefined;
   readonly sites: Site[];
+  private readonly plotGrounds: readonly Obstacle[];
   /** Visits of kids held now, to put back if the press ends as a tap (D-090). */
   private readonly lifted = new Map<number, { visit: Visit; x: number; y: number }>();
   /** A due Garden spawn found no free spot near the outlet (shown as "Waiting for room"). */
@@ -436,6 +439,7 @@ export class Game {
     this.spawnAt = options.spawnAt;
     this.ambient = options.ambient;
     this.sites = options.sites ?? [];
+    this.plotGrounds = options.plotGrounds ?? [];
     this.looks = options.looks ?? {
       bodies: [{ id: DEFAULT_LOOK.body, weight: 1, box: defaultBox(content.balance.body.radius) }],
       faces: [{ id: DEFAULT_LOOK.face, weight: 1 }],
@@ -478,6 +482,7 @@ export class Game {
     };
     this.planting = new Planting(this.ctx);
     this.farming = new Farming(this.ctx, options.fieldBays ?? []);
+    this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
       for (let i = 0; i < saved.fields.length; i++) this.farming.addBay(i);
@@ -684,14 +689,14 @@ export class Game {
     wearOffAway(this.state, dt);
     this.farming.advance(dt, events);
     // Visits first (D-090): walking to, sitting at and leaving decorations.
-    stepVisits(world, this.sites, this.content.balance.wander.speed, this.content.balance.decorations, dt, this.rng, (kid, x, y) => blockedByScenery(world, kid.box, x, y), (kid) => this.cheer(kid));
+    stepVisits(world, this.sites, this.content.balance.wander.speed, this.content.balance.decorations, dt, this.rng, (kid, x, y) => blockedByScenery(world, x, y), (kid) => this.cheer(kid));
     stepWander(
       world,
       this.rng,
       this.content.balance.wander,
       dt,
       (kid, phase) => (phase === 'stop' && maybeVisit(world, this.sites, kid, this.content.balance.decorations, this.rng)) || this.rest(phase, kid),
-      (kid, x, y) => blockedByScenery(world, kid.box, x, y),
+      (kid, x, y) => blockedByScenery(world, x, y),
     );
     // Touching recipe pairs fuse first, so a kid dropped against its partner fuses.
     this.resolveFusions(events);
@@ -939,6 +944,9 @@ export class Game {
         const cost = this.plotUnlockCost;
         if (cost === null) return reject('maxLevel');
         if (s.materials < cost) return reject('cost');
+        // The plot takes its ground, as a field does (D-125): its kids move off it first.
+        const ground = this.plotGrounds[s.plots.length];
+        if (ground && !takeGround(this.ctx, ground)) return reject('noRoom');
         s.materials -= cost;
         s.plots.push({ seed: null });
         events.push({ type: 'plotUnlocked', plots: s.plots.length });

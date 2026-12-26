@@ -1,8 +1,8 @@
 import { type Bounds, type Box, type Kid, type Obstacle, type World } from './world';
 
 // No-overlap rules (D-039, D-043): every grounded kid occupies its lifetime silhouette
-// box, and no two boxes ever intersect. Scenery (map v2) adds obstacles: an inflated
-// silhouette box plus a ground-reserve circle. Held kids are lifted and take no part.
+// box, and no two boxes ever intersect. Scenery stops only a kid's feet (D-125): its obstacles
+// are what each thing covers on the ground. Held kids are lifted and take no part.
 
 /** Boxes closer than this are treated as overlapping (absorbs float error). */
 export const EPS = 1e-6;
@@ -46,15 +46,59 @@ export function touching(a: Rect, b: Rect, slack: number): boolean {
   return (dx <= slack + EPS && dy <= EPS) || (dy <= slack + EPS && dx <= EPS);
 }
 
-export function hitsObstacle(r: Rect, o: Obstacle): boolean {
-  if (intersects(r, o.box)) return true;
-  // Nearest point of the kid rect to the circle centre.
-  const nx = Math.min(r.maxX, Math.max(r.minX, o.circle.x));
-  const ny = Math.min(r.maxY, Math.max(r.minY, o.circle.y));
-  const dx = nx - o.circle.x;
-  const dy = ny - o.circle.y;
-  // Not Math.hypot, which allocates on every call.
-  return Math.sqrt(dx * dx + dy * dy) < o.circle.r - EPS;
+/** The strip of ground a kid stands on, about its ground point: half its width, and its depth behind it. */
+export const FOOT = { half: 42, depth: 44 };
+
+/** The same strip as a box about the ground point. */
+const FEET: Box = { left: -FOOT.half, top: -FOOT.depth, right: FOOT.half, bottom: 0 };
+
+/** Whether a kid with its ground point at (x, y) would stand in `o`. */
+export function standsIn(o: Obstacle, x: number, y: number): boolean {
+  const b = o.box;
+  return x + FOOT.half > b.minX + EPS && x - FOOT.half < b.maxX - EPS && y > b.minY + EPS && y - FOOT.depth < b.maxY - EPS;
+}
+
+/**
+ * The obstacles near a place. A map has hundreds, asked about for every walking kid each step and
+ * for every candidate of a free spot, so each list is sorted once into cells. A list may grow or
+ * shrink (a field is bought): it is sorted again when its length or its last one changes.
+ */
+const CELL = 256;
+interface Cells {
+  n: number;
+  last: Obstacle | undefined;
+  at: Map<number, Obstacle[]>;
+}
+const cellsOf = new WeakMap<readonly Obstacle[], Cells>();
+const cellKey = (cx: number, cy: number) => cx * 4096 + cy;
+const NONE: readonly Obstacle[] = [];
+
+function cells(list: readonly Obstacle[]): Cells {
+  const known = cellsOf.get(list);
+  if (known && known.n === list.length && known.last === list[list.length - 1]) return known;
+  const at = new Map<number, Obstacle[]>();
+  for (const o of list) {
+    // Filed under every cell a kid's ground point can be in while its feet are in the obstacle.
+    const [x0, x1] = [Math.floor((o.box.minX - FOOT.half) / CELL), Math.floor((o.box.maxX + FOOT.half) / CELL)];
+    const [y0, y1] = [Math.floor(o.box.minY / CELL), Math.floor((o.box.maxY + FOOT.depth) / CELL)];
+    for (let cx = x0; cx <= x1; cx++) {
+      for (let cy = y0; cy <= y1; cy++) {
+        const here = at.get(cellKey(cx, cy));
+        if (here) here.push(o);
+        else at.set(cellKey(cx, cy), [o]);
+      }
+    }
+  }
+  const made = { n: list.length, last: list[list.length - 1], at };
+  cellsOf.set(list, made);
+  return made;
+}
+
+/** Whether a kid with its ground point at (x, y) would stand in any of `obstacles`. */
+export function standsInAny(obstacles: readonly Obstacle[], x: number, y: number): boolean {
+  const near = cells(obstacles).at.get(cellKey(Math.floor(x / CELL), Math.floor(y / CELL))) ?? NONE;
+  for (const o of near) if (standsIn(o, x, y)) return true;
+  return false;
 }
 
 /** True if a box at (x, y) is inside the world and touches no grounded kid (except `ignore`) or scenery. */
@@ -62,7 +106,7 @@ export function isFree(world: World, box: Box, x: number, y: number, ignore?: nu
   const r = rectAt(box, x, y);
   const b = world.bounds;
   if (r.minX < b.minX - EPS || r.minY < b.minY - EPS || r.maxX > b.maxX + EPS || r.maxY > b.maxY + EPS) return false;
-  for (const o of world.obstacles) if (hitsObstacle(r, o)) return false;
+  if (standsInAny(world.obstacles, x, y)) return false;
   for (const k of world.kids) {
     if (k.held || k.id === ignore) continue;
     if (intersects(r, kidRect(k))) return false;
@@ -70,9 +114,8 @@ export function isFree(world: World, box: Box, x: number, y: number, ignore?: nu
   return true;
 }
 
-export function blockedByScenery(world: World, box: Box, x: number, y: number): boolean {
-  const r = rectAt(box, x, y);
-  return world.obstacles.some((o) => hitsObstacle(r, o));
+export function blockedByScenery(world: World, x: number, y: number): boolean {
+  return standsInAny(world.obstacles, x, y);
 }
 
 /** Ground-point bounds that keep the whole box inside the world. */
@@ -122,15 +165,13 @@ export function findFreeSpot(
 
   // Flush placements against every box within reach (pass 1, exact touching spots).
   const reach = 4 * Math.max(box.right - box.left, box.bottom - box.top);
-  const rects: Rect[] = [];
-  for (const k of world.kids) if (!k.held && k.id !== ignore) rects.push(kidRect(k));
-  for (const o of world.obstacles) rects.push(o.box);
-  for (const r of rects) {
-    if (r.maxX < sx - reach || r.minX > sx + reach || r.maxY < sy - reach || r.minY > sy + reach) continue;
-    const left = r.minX - box.right;
-    const right = r.maxX - box.left;
-    const up = r.minY - box.bottom;
-    const down = r.maxY - box.top;
+  // Beside a kid, the boxes touch; beside scenery, the feet do.
+  const around = (r: Rect, b: Box) => {
+    if (r.maxX < sx - reach || r.minX > sx + reach || r.maxY < sy - reach || r.minY > sy + reach) return;
+    const left = r.minX - b.right;
+    const right = r.maxX - b.left;
+    const up = r.minY - b.bottom;
+    const down = r.maxY - b.top;
     consider(left, sy);
     consider(right, sy);
     consider(sx, up);
@@ -139,7 +180,9 @@ export function findFreeSpot(
     consider(right, up);
     consider(left, down);
     consider(right, down);
-  }
+  };
+  for (const k of world.kids) if (!k.held && k.id !== ignore) around(kidRect(k), box);
+  for (const o of world.obstacles) around(o.box, FEET);
   // Rings (pass 2), for crowds where every flush spot is blocked by a third kid.
   const step = Math.max(8, Math.min(box.right - box.left, box.bottom - box.top) / 4);
   // Never search beyond the allowed area itself: rings past its diagonal can only clamp
@@ -282,15 +325,12 @@ export class DrawnPositions {
     }
     grounded.length = n;
     if (at.size > n) this.forgetOthers();
-    // Interpolating between two legal positions can cut through a scenery reserve
+    // Interpolating between two legal positions can cut across a corner of scenery
     // (Codex review, PR #14): such a kid is drawn at its (legal) sim position.
     for (let i = 0; i < n; i++) {
       if (settled[i]) continue;
-      for (const o of obstacles) {
-        if (!hitsObstacle(rects[i]!, o)) continue;
-        this.snap(i);
-        break;
-      }
+      const p = at.get(grounded[i]!.id)!;
+      if (standsInAny(obstacles, p.x, p.y)) this.snap(i);
     }
     for (let pass = 0; pass <= n; pass++) {
       let changed = false;

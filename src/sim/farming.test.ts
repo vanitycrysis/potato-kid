@@ -3,6 +3,7 @@ import { content } from '../content';
 import type { Content } from '../content/types';
 import { validateState } from '../save/record';
 import { Game, type GameEvent } from './game';
+import { isFree, standsIn } from './space';
 import { createRng } from './rng';
 import { addKid, defaultBox, type Obstacle } from './world';
 
@@ -15,7 +16,7 @@ const likes = content.personality.plain!;
 /** A food Potato Kid neither loves nor hates. */
 const ordinary = content.balance.feeding.foods.find((x) => x.id !== likes.favouriteFood && x.id !== likes.hatedFood)!.id;
 /** Field 1's bay, well away from the Garden's outlet. */
-const bay: Obstacle = { box: { minX: 2000, minY: 2000, maxX: 2400, maxY: 2400 }, circle: { x: 2200, y: 2200, r: 0 } };
+const bay: Obstacle = { box: { minX: 2000, minY: 2000, maxX: 2400, maxY: 2400 } };
 
 function game(edit: (c: Content) => void = () => {}): Game {
   const c = structuredClone(content);
@@ -46,7 +47,7 @@ describe('fields (D-069, GUI_MVP §22.1-22.3)', () => {
     const w = box.right - box.left;
     const h = box.bottom - box.top;
     // One row high: beside the bay there is room for one kid, and two stand in it.
-    const all: Obstacle = { box: { minX: w + 10, minY: 0, maxX: 5 * w, maxY: h + 10 }, circle: { x: 3 * w, y: h / 2, r: 0 } };
+    const all: Obstacle = { box: { minX: w + 10, minY: 0, maxX: 5 * w, maxY: h + 10 } };
     const g = new Game(c, { bounds: { minX: 0, minY: 0, maxX: 5 * w, maxY: h + 10 }, spawnAt: { x: 3 * w, y: h / 2 }, now: T0, fieldBays: [all] }, 3);
     const a = place(g, 'plain', 2 * w, -box.top + 5);
     const b = place(g, 'plain', 4 * w, -box.top + 5);
@@ -82,8 +83,8 @@ describe('fields (D-069, GUI_MVP §22.1-22.3)', () => {
     const plain = place(g, 'plain', 2200, 2200);
     g.step([{ type: 'unlockField' }], 0);
     // Out of the bay, and on a free spot.
-    const r = { minX: plain.x + plain.box.left, maxX: plain.x + plain.box.right, minY: plain.y + plain.box.top, maxY: plain.y + plain.box.bottom };
-    expect(r.maxX <= bay.box.minX || r.minX >= bay.box.maxX || r.maxY <= bay.box.minY || r.minY >= bay.box.maxY).toBe(true);
+    expect(isFree(g.state.world, plain.box, plain.x, plain.y, plain.id)).toBe(true);
+    expect(standsIn(bay, plain.x, plain.y)).toBe(false);
     expect(g.state.world.obstacles).toContain(bay);
     // With a newborn's grace, so a partner walking up can't take it at once (Codex review, #90).
     expect(plain.grace).toBe(content.balance.spawn.newbornGraceSeconds);

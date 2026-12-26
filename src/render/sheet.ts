@@ -1,0 +1,79 @@
+import { Rectangle, Sprite, Texture } from 'pixi.js';
+import type { MapData, Placed } from '../content/artData';
+
+/** The map's sheet of drawings (D-125): every part is cut from one texture, so they draw together. */
+export class Sheet {
+  /** The whole sheet: what meshes made of its parts are drawn with. */
+  readonly texture: Texture;
+  private readonly frames: MapData['atlas']['frames'];
+  private readonly size: readonly [number, number];
+  private readonly cut = new Map<string, Texture>();
+
+  constructor(
+    private readonly map: MapData,
+    texture: Texture,
+  ) {
+    this.texture = texture;
+    this.frames = map.atlas.frames;
+    this.size = map.atlas.size;
+  }
+
+  has(name: string): boolean {
+    return name in this.frames;
+  }
+
+  nameOf(part: number): string {
+    return this.map.names[part]!;
+  }
+
+  /** A part's drawn sides about its own origin, in world units. */
+  bounds(name: string): { left: number; top: number; right: number; bottom: number } {
+    const [, , w, h, x, y, k] = this.frame(name);
+    return { left: x, top: y, right: x + w / k, bottom: y + h / k };
+  }
+
+  /** The part as a sprite whose position is the part's origin, in world units. */
+  sprite(name: string): Sprite {
+    const [x, y, w, h, ox, oy, k] = this.frame(name);
+    let t = this.cut.get(name);
+    // In world units whatever size it has on the sheet, so `scale` is only ever how it is placed.
+    if (!t) this.cut.set(name, (t = new Texture({ source: this.texture.source, frame: new Rectangle(x, y, w, h), orig: new Rectangle(0, 0, w / k, h / k) })));
+    const s = new Sprite(t);
+    s.anchor.set((-ox * k) / w, (-oy * k) / h);
+    s.eventMode = 'none';
+    return s;
+  }
+
+  /**
+   * The part's corners, `cols` by `rows` cells of them, placed by `m`: world points and sheet
+   * coordinates, row by row from the top left, appended to `xy` and `uv`.
+   */
+  grid(name: string, [a, b, c, d, tx, ty]: Placed, cols: number, rows: number, xy: number[], uv: number[]): void {
+    const [x, y, w, h, ox, oy, k] = this.frame(name);
+    const [sw, sh] = this.size;
+    for (let j = 0; j <= rows; j++) {
+      for (let i = 0; i <= cols; i++) {
+        const px = ox + ((w / k) * i) / cols;
+        const py = oy + ((h / k) * j) / rows;
+        xy.push(a * px + c * py + tx, b * px + d * py + ty);
+        uv.push((x + (w * i) / cols) / sw, (y + (h * j) / rows) / sh);
+      }
+    }
+  }
+
+  private frame(name: string): MapData['atlas']['frames'][string] {
+    const f = this.frames[name];
+    if (!f) throw new Error(`The map's sheet has no part "${name}"`);
+    return f;
+  }
+}
+
+/** The triangles of a grid of `cols` by `rows` cells whose first corner is number `from`. */
+export function gridTriangles(cols: number, rows: number, from: number, out: number[]): void {
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const at = from + j * (cols + 1) + i;
+      out.push(at, at + 1, at + cols + 2, at, at + cols + 2, at + cols + 1);
+    }
+  }
+}

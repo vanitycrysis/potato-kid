@@ -77,12 +77,13 @@ export interface Kid {
   visitCooldown?: number;
 }
 
-/** Static scenery a kid's box may not enter (map v2 exclusions, already inflated by the gap). */
+/**
+ * Something solid on the ground. Kids keep their feet out of it, not their whole box: a kid can
+ * stand behind a tree, a fence or the cottage (D-125).
+ */
 export interface Obstacle {
-  /** World-space silhouette box. */
+  /** What it covers on the ground, in world units. */
   box: { minX: number; minY: number; maxX: number; maxY: number };
-  /** Ground reserve: the kid box's nearest point must be at least `r` from (x, y). */
-  circle: { x: number; y: number; r: number };
   /** A decoration's (index into the game's sites): only its own visitors may cross it (D-090). */
   site?: number;
 }

@@ -92,7 +92,7 @@ declare global {
       /** The recipe a release would make, and whether the partner mark shows (D-083). */
       recipe: () => { view: import('./render/scene').RecipeView | null; mark: boolean };
       /** Planting (D-061): each plot's state, kids in it, growth and what the map shows. */
-      plots: () => { state: 'empty' | 'filling' | 'growing' | 'ready'; kids: number; progress: number; waiting: string | null; shown: string[]; glow: boolean; signCss: number | null }[];
+      plots: () => { state: 'empty' | 'filling' | 'growing' | 'ready'; kids: number; progress: number; waiting: string | null; shown: string; glow: boolean; signCss: number | null }[];
       /** Rare sleeves and happy suns drawn now (GUI_MVP §16.2, §17.2). */
       /** Rare portrait sleeves the offscreen observer watches now (D-094). */
       watchedSleeves: () => number;
@@ -106,6 +106,8 @@ declare global {
       /** The new-kid popup up now (D-087), and how many arrivals wait, the one up included. */
       arrival: () => { source: string; type: string; isNew: boolean; sentence: string; body: string; layout: string; sprite: number; scale: number; savedScale: number; clipTime: number | null; waiting: number } | null;
       layers: () => string[];
+      /** The map (D-125): things faded over a kid behind them, how open the cottage's door is, and kids coming out. */
+      map: () => { faded: number; door: number; arriving: number };
       /** Which drawing of the boiling outlines shows (D-108), or null while they are still. */
       boil: () => number | null;
       /** The stored player settings (GUI_MVP §11). */
@@ -188,6 +190,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     lessons: () => structuredClone(scene.game.state.lessons),
     lessonShown: () => hud.lessonShown,
     layers: () => scene.layerNames,
+    map: () => scene.mapShown,
     boil: () => scene.boilShown,
     plots: () =>
       scene.game.state.plots.map((p, i) => {
@@ -195,7 +198,7 @@ export function installTestHooks(deps: TestHookDeps): void {
         const progress = seed?.sprout ? seed.grown / scene.game.growSeconds : 0;
         const state = !seed ? 'empty' : !seed.sprout ? 'filling' : progress >= 1 ? 'ready' : 'growing';
         const ready = scene.plotsReady[i];
-        return { state, kids: seed?.planted.length ?? 0, progress, waiting: scene.game.plotWaiting(i), shown: scene.plotsShown[i] ?? [], glow: ready?.glow ?? false, signCss: ready?.signCss ?? null };
+        return { state, kids: seed?.planted.length ?? 0, progress, waiting: scene.game.plotWaiting(i), shown: scene.plotsShown[i] ?? '', glow: ready?.glow ?? false, signCss: ready?.signCss ?? null };
       }),
     screenPointOf: (id) => scene.screenPointOf(id),
     presentationOf: (id) => scene.presentationOf(id),
@@ -233,7 +236,7 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugLoadedCostumes: () => scene.loadedCostumes,
           debugHoldSteps: (on: boolean) => void (scene.debugHoldSteps = on),
           debugObstacle: (box: { minX: number; minY: number; maxX: number; maxY: number } | null) => {
-            if (box) scene.game.state.world.obstacles.push({ box, circle: { x: 0, y: 0, r: 0 } });
+            if (box) scene.game.state.world.obstacles.push({ box });
             else scene.game.state.world.obstacles.pop();
           },
           debugGive: (amounts: { materials?: number; potatokens?: number; pantry?: Record<string, number> }) => {

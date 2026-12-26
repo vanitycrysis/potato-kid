@@ -11,6 +11,16 @@ const V3_GARDEN_SHIFT = { x: 1080, y: 2880 };
 /** Where the Garden moved from map v3 to v4 (D-076): (2160, 3500) to (1536, 2348). */
 const V4_GARDEN_SHIFT = { x: -624, y: -1152 };
 
+/** Where each decoration's seats were on Applebrook when schema 16 shipped (D-125), by site and slot. */
+const APPLEBROOK_SEATS: readonly Record<string, [number, number]>[] = [
+  { left: [683, 2389], right: [879, 2389] },
+  { left: [1006, 3979], right: [1202, 3979] },
+  { left: [2194, 4922], right: [2390, 4922] },
+  { left: [2380, 3275] },
+  { left: [401, 3668], right: [597, 3668] },
+  { left: [920, 4628], right: [1116, 4628] },
+];
+
 /** The special taken out of the game in schema 15 (D-123). */
 const RETIRED = 'accordion';
 
@@ -117,6 +127,24 @@ export function migrations(content: Content): Record<number, Migration> {
     // place, on the map, in a plot or in a field. A seed that was to sprout one sprouts another.
     // The Dex forgets it and knows the kids that took its place; milestones paid stay paid.
     14: (state) => retireAccordion(state, content),
+    // Schema 16 (D-125): Applebrook, the same size as map v4 with the Garden in its place, so kids
+    // stay where they are; loading moves one out of new scenery. The decorations are the same six in
+    // the same order, elsewhere, and a swing: a kid sitting on one goes on sitting on it there. The
+    // bird bath now has room for one. A kid on its way to one, or leaving, walks on from there.
+    15: (state) => {
+      type Visit = { kind: string; phase?: string; site?: number; slot?: string; leg?: number };
+      const s = structuredClone(state) as { world?: { kids?: { x: number; y: number; activity?: Visit }[] } };
+      for (const k of s.world?.kids ?? []) {
+        const v = k.activity;
+        if (v?.kind !== 'visit') continue;
+        const seat = v.phase === 'stay' ? APPLEBROOK_SEATS[v.site!]?.[v.slot!] : undefined;
+        if (seat) {
+          [k.x, k.y] = seat;
+          v.leg = 1;
+        } else k.activity = { kind: 'walk' };
+      }
+      return s;
+    },
   };
 }
 

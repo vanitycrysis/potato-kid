@@ -2,7 +2,7 @@ import { Assets, Rectangle, Texture } from 'pixi.js';
 import { trimData, wildPoses, wildStand, type KidRig, type WildData } from '../content/artData';
 import type { KidId } from '../content/types';
 
-// Every exported runtime PNG (kids, buildings, FX, map tiles and decor), keyed by asset
+// Every exported runtime PNG (kids, FX, and the map's atlas, ground and brook), keyed by asset
 // name. Vite resolves the URLs at build time. GUI art is native DOM SVG and isn't here.
 const urls = import.meta.glob('../../assets/{sprites,maps}/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<
   string,
@@ -37,6 +37,9 @@ export function textureBytes(name: string, fullSize: [number, number]): number {
   return t ? t[2] * t[3] * 4 : fullSize[0] * fullSize[1] * 4;
 }
 
+/** The map's drawings, kept with smaller copies too: zoomed far out they'd shimmer without. */
+const mapAtlas = byName.get('applebrook_parts');
+
 /** How textures are fetched and freed (Pixi's Assets; injectable for tests). */
 export interface TextureLoader {
   load(url: string): Promise<Texture>;
@@ -44,7 +47,7 @@ export interface TextureLoader {
 }
 
 const pixiLoader: TextureLoader = {
-  load: (url) => Assets.load<Texture>(url),
+  load: (url) => Assets.load<Texture>(url === mapAtlas ? { src: url, data: { autoGenerateMipmaps: true } } : url),
   unload: (url) => Assets.unload(url),
 };
 

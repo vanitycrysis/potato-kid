@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { content } from './index';
 import { kidRig, kidWild, mapData, uiData } from './artData';
-import { bodyBox, lookTable, obstaclesFrom, rigCoverage, uiPaletteCoverage, worldBox } from './artRules';
+import { createWorld } from '../sim/world';
+import { isFree } from '../sim/space';
+import { fieldGrounds, lookTable, bodyBox, mapObstacles, mapOptions, plotGrounds, rigCoverage, uiPaletteCoverage } from './artRules';
 
 // Names of every exported runtime PNG, as the game loads them.
 const exported = new Set(
@@ -45,27 +47,42 @@ describe('derived tables', () => {
     expect(t.faces).toHaveLength(Object.keys(kidRig!.appearance.faceWeights).length);
     expect(t.sizes.map((s) => s.scale)).toEqual(kidRig!.appearance.sizes.map((s) => s.scale));
   });
+});
 
-  it('makes one obstacle per scenery instance, box inflated by the gap', () => {
-    const map = mapData!;
-    const obs = obstaclesFrom(map);
-    expect(obs).toHaveLength(map.instances.length);
-    const garden = map.instances.find((i) => i.id === 'garden')!;
-    const wb = worldBox(garden);
-    const o = obs[map.instances.indexOf(garden)]!;
-    expect(o.box.minX).toBeCloseTo(wb.minX - map.exclusions.kidSceneryGapWorld, 9);
-    expect(o.circle.r).toBe(garden.exclusionRadiusWorld + map.exclusions.kidSceneryGapWorld);
-    // The Garden roof rises above its ground circle, which is why the box exists too.
-    expect(wb.minY).toBeLessThan(garden.worldGround[1] - garden.exclusionRadiusWorld);
+describe('Applebrook as kids walk it (D-125)', () => {
+  const map = mapData!;
+  /** Every drawing's size, big kids and small, on the map with everything bought. */
+  const box = { left: -98, top: -176, right: 98, bottom: 12 };
+  const world = createWorld(mapOptions(map).bounds);
+  world.obstacles = [...mapObstacles(map), ...fieldGrounds(map), ...plotGrounds(map)];
+
+  it('has its plots, fields, decorations and everything drawn from the one sheet', () => {
+    expect(map.plots.length).toBeGreaterThanOrEqual(content.balance.planting.maxPlots);
+    expect(map.fields.length).toBeGreaterThanOrEqual(content.balance.farming.maxFields);
+    for (const d of map.decorations) for (const part of [d.definition, map.play.seats[d.definition]!.front]) if (part) expect(map.names).toContain(part);
+    for (const f of Object.values(map.atlas.frames)) expect(f[0]! + f[2]! <= map.atlas.size[0]! && f[1]! + f[3]! <= map.atlas.size[1]!).toBe(true);
   });
 
-  it('keeps the spawn outlet itself outside every obstacle box', () => {
-    const map = mapData!;
-    const [sx, sy] = map.garden.spawnOutlet;
-    for (const o of obstaclesFrom(map)) {
-      const inside = sx > o.box.minX && sx < o.box.maxX && sy > o.box.minY && sy < o.box.maxY;
-      expect(inside).toBe(false);
+  it('leaves the way out of the Garden open, and the way to every seat', () => {
+    const { spawnAt, sites } = mapOptions(map);
+    expect(isFree(world, box, spawnAt.x, spawnAt.y)).toBe(true);
+    for (const s of sites) for (const q of s.slots) expect(isFree(world, box, q.approach.x, q.approach.y), `${s.id} ${q.id}`).toBe(true);
+  });
+
+  it('is one place: a kid can walk from the Garden to every seat', () => {
+    const { bounds, spawnAt, sites } = mapOptions(map);
+    const step = 32;
+    const seen = new Set<string>();
+    const queue: [number, number][] = [[Math.round(spawnAt.x / step), Math.round(spawnAt.y / step)]];
+    while (queue.length) {
+      const [i, j] = queue.pop()!;
+      const key = `${i},${j}`;
+      if (seen.has(key) || i * step > bounds.maxX || j * step > bounds.maxY || i < 0 || j < 0 || !isFree(world, box, i * step, j * step)) continue;
+      seen.add(key);
+      queue.push([i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]);
     }
+    const near = (x: number, y: number) => [0, 1].some((a) => [0, 1].some((b) => seen.has(`${Math.floor(x / step) + a},${Math.floor(y / step) + b}`)));
+    for (const s of sites) for (const q of s.slots) expect(near(q.approach.x, q.approach.y), `${s.id} ${q.id}`).toBe(true);
   });
 });
 

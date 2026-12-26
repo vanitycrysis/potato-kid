@@ -1,67 +1,180 @@
-import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
+import { Container, Graphics, type Sprite, type Texture } from 'pixi.js';
 import type { MapData } from '../content/artData';
+import { butterfly, ease, lanternSwing } from './breeze';
+import { Ground } from './ground';
+import { Bending, Scenery } from './scenery';
+import { Sheet } from './sheet';
+
+/** The cottage's drawing by Garden level, and how the level stretches it: [part, across, up]. */
+const COTTAGES = [
+  { from: 10, part: 'cottage_10', across: 1.03, up: 1.17 },
+  { from: 5, part: 'cottage_5', across: 1, up: 1 },
+  { from: 0, part: 'cottage_1', across: 0.72, up: 0.7 },
+] as const;
+/** The roof's sprout on the level 5 cottage, and the door's hinge and arch. */
+const ROOF = { x: -5, y: -279, scale: 0.82 };
+const DOOR = { hinge: -49, half: 50, top: -128, step: -10 };
+/** Seconds the door takes to open or shut, and stays open behind a kid. */
+const DOOR_SECONDS = 0.34;
 
 /**
- * Builds the world from ChatGPT/Codex's map sidecar (map_garden_v4.json): the explicit
- * ground cells, path decals and scenery instances it lists. Nothing is improvised here:
- * no generated layout, no reshuffle, no whole-world cache texture (ART_AUDIO_PLAN.md).
- * Scenery draws behind kids.
+ * The cottage kids come out of: it grows with the Garden's level, and its door opens for each one.
  */
-export function buildMap(map: MapData, textures: Map<string, Texture>): Container {
-  const root = new Container();
-  const tex = (name: string) => {
-    const t = textures.get(name);
-    if (!t) throw new Error(`Missing map art "${name}"`);
-    return t;
-  };
-  const size = map.tileSize;
+export class Cottage {
+  readonly root = new Container({ label: 'cottage' });
+  private house: Sprite | null = null;
+  private part = '';
+  private across = 1;
+  private up = 1;
+  private readonly door: Container;
+  private readonly sprout: Bending;
+  /** Seconds the door is still wanted open, and how open it is. */
+  private wanted = 0;
+  private open = 0;
 
-  // Ground: explicit cells. The world isn't a whole number of tiles, so cells on the
-  // final column/row use a cropped texture frame: exact clipping with no per-frame mask
-  // (a stencil mask cost a lot on software renderers).
-  const [w, h] = map.worldSize;
-  const ground = new Container();
-  const cropped = new Map<string, Texture>();
-  const tileFor = (asset: string, cw: number, ch: number): Texture => {
-    const full = tex(asset);
-    if (cw >= size && ch >= size) return full;
-    const key = `${asset}:${cw}x${ch}`;
-    let t = cropped.get(key);
-    if (!t) {
-      t = new Texture({ source: full.source, frame: new Rectangle(full.frame.x, full.frame.y, cw, ch) });
-      cropped.set(key, t);
+  constructor(
+    private readonly sheet: Sheet,
+    private readonly at: MapData['garden'],
+    layer: Container,
+  ) {
+    this.root.position.set(at.x, at.y);
+    this.root.scale.set(at.scale);
+    this.root.zIndex = at.y;
+    this.root.eventMode = 'none';
+    this.door = new Container();
+    const leaf = sheet.sprite('cottage_door');
+    leaf.position.set(-DOOR.hinge, 0);
+    this.door.addChild(leaf);
+    this.sprout = new Bending(sheet, [{ name: 'sprout', at: [ROOF.scale, 0, 0, ROOF.scale, 0, 0], plant: 'sprout' }], at.x, at.y);
+    this.root.addChild(this.door, this.sprout.mesh);
+    layer.addChild(this.root);
+  }
+
+  /** The house's drawn top, in world units. */
+  get top(): number {
+    return this.at.y + (this.part ? this.sheet.bounds(this.part).top : -329) * this.at.scale;
+  }
+
+  /** What of it can hide a kid behind it. */
+  get cover(): { node: Container; y: number; left: number; top: number; right: number; bottom: number } {
+    const { x, y, scale } = this.at;
+    return { node: this.root, y, left: x - 200 * scale, right: x + 200 * scale, top: y - 250 * scale, bottom: y - 20 };
+  }
+
+  /** The doorway, in world units: a kid still inside shows only through it. */
+  doorway(g: Graphics): void {
+    const k = this.at.scale;
+    const { x, y } = this.at;
+    const half = DOOR.half * this.across * k;
+    const top = y + DOOR.top * this.up * k;
+    g.clear()
+      .roundRect(x - half, top, 2 * half, y + DOOR.step * k - top + half, half)
+      .fill(0xffffff)
+      .rect(x - 300, y + DOOR.step * k, 600, 600)
+      .fill(0xffffff);
+  }
+
+  /** Keeps the door open for the next `seconds`. */
+  openFor(seconds: number): void {
+    this.wanted = Math.max(this.wanted, seconds);
+  }
+
+  get doorOpen(): number {
+    return this.open;
+  }
+
+  update(level: number, t: number | null, dt: number): void {
+    const c = COTTAGES.find((q) => level >= q.from)!;
+    if (c.part !== this.part) {
+      this.part = c.part;
+      [this.across, this.up] = [c.across, c.up];
+      this.house?.destroy();
+      this.house = this.sheet.sprite(c.part);
+      this.root.addChildAt(this.house, 0);
+      this.sprout.mesh.position.set(ROOF.x * c.across, ROOF.y * c.up);
+      this.sprout.mesh.scale.set(c.across, c.up);
     }
-    return t;
-  };
-  for (const c of map.groundCells) {
-    const x = c.col * size;
-    const y = c.row * size;
-    if (x >= w || y >= h) continue;
-    const s = new Sprite(tileFor(c.asset, Math.min(size, w - x), Math.min(size, h - y)));
-    s.position.set(x, y);
-    ground.addChild(s);
+    if (t !== null) this.sprout.update(t);
+    this.wanted = Math.max(0, this.wanted - dt);
+    this.open = Math.min(1, Math.max(0, this.open + (this.wanted > 0 ? dt : -dt) / DOOR_SECONDS));
+    // It swings into the dark on its left side.
+    const swing = ease(this.open);
+    this.door.position.set(DOOR.hinge * this.across, 0);
+    this.door.scale.set(this.across * (1 - 0.84 * swing), this.up);
+    this.door.skew.set(0, 0.1 * swing);
+    this.door.tint = swing > 0 ? shade(1 - 0.3 * swing) : 0xffffff;
   }
-  // Paths: rotated about the tile centre, never the kid ground anchor.
-  const [ox, oy] = map.pathGridOrigin;
-  for (const p of map.pathCells) {
-    const s = new Sprite(tex(p.asset));
-    s.anchor.set(0.5);
-    s.position.set(ox + p.col * size + size / 2, oy + p.row * size + size / 2);
-    s.rotation = (p.rotationDeg * Math.PI) / 180;
-    ground.addChild(s);
-  }
-  root.addChild(ground);
-
-  // Scenery instances in authored draw order (then by ground y), anchored at their pivots.
-  const scenery = [...map.instances].sort((a, b) => a.drawOrder - b.drawOrder || a.worldGround[1] - b.worldGround[1]);
-  for (const i of scenery) {
-    const t = tex(i.asset);
-    const s = new Sprite(t);
-    s.anchor.set(i.sourcePivot[0] / t.width, i.sourcePivot[1] / t.height);
-    s.position.set(i.worldGround[0], i.worldGround[1]);
-    s.scale.set(i.scale);
-    s.rotation = (i.rotationDeg * Math.PI) / 180;
-    root.addChild(s);
-  }
-  return root;
 }
+
+const shade = (v: number) => Math.round(255 * v) * 0x010101;
+
+/** Where butterflies live, by the flowers, and how far out of step each is. */
+const BUTTERFLIES = [
+  { x: 1090, y: 2490, t: 0 },
+  { x: 2370, y: 2850, t: 1.7 },
+  { x: 1330, y: 3500, t: 2.6 },
+  { x: 830, y: 880, t: 0.9 },
+  { x: 1900, y: 4660, t: 3.1 },
+];
+
+/** Everything of the map but its plots, fields and decorations: ground, water, and what stands there. */
+export class MapView {
+  readonly sheet: Sheet;
+  readonly ground: Ground;
+  readonly scenery: Scenery;
+  readonly cottage: Cottage;
+  private readonly fliers: { node: Container; wings: Sprite[]; x: number; y: number; t: number }[];
+  private readonly lamp: { node: Sprite; x: number } | null = null;
+
+  constructor(map: MapData, textures: ReadonlyMap<string, Texture>, kidLayer: Container) {
+    const tex = (name: string) => {
+      const t = textures.get(name);
+      if (!t) throw new Error(`Missing map art "${name}"`);
+      return t;
+    };
+    this.sheet = new Sheet(map, tex('applebrook_parts'));
+    this.ground = new Ground(map, this.sheet, tex('applebrook_ground'), tex('applebrook_brook'));
+    this.scenery = new Scenery(map, this.sheet, kidLayer);
+    this.cottage = new Cottage(this.sheet, map.garden, kidLayer);
+    this.scenery.addCover(this.cottage.cover);
+    const lantern = map.objects.find((o) => o.kind === 'lantern');
+    if (lantern) {
+      const node = new Container({ eventMode: 'none', zIndex: lantern.y });
+      node.position.set(lantern.x, lantern.y);
+      const [a, , , d] = lantern.parts[0]![1];
+      node.scale.set(a, d);
+      const lamp = this.sheet.sprite('lantern_lamp');
+      lamp.position.set(50, -223);
+      node.addChild(this.sheet.sprite('lantern'), lamp);
+      kidLayer.addChild(node);
+      this.lamp = { node: lamp, x: lantern.x };
+    }
+    this.fliers = BUTTERFLIES.map(({ x, y, t }) => {
+      const node = new Container({ eventMode: 'none' });
+      const wings = [this.sheet.sprite('butterfly_wing'), this.sheet.sprite('butterfly_wing')];
+      node.addChild(...wings, this.sheet.sprite('butterfly_body'));
+      kidLayer.addChild(node);
+      return { node, wings, x, y, t };
+    });
+  }
+
+  /** One frame. `t`: seconds of wind and water, or null to hold everything still (reduced motion). */
+  update(t: number | null, dt: number, level: number, view: { left: number; top: number; right: number; bottom: number }, kids: Iterable<{ x: number; y: number }>): void {
+    if (t !== null) this.ground.update(t);
+    this.scenery.update(t, dt, view, kids);
+    this.cottage.update(level, t, dt);
+    if (this.lamp && t !== null) this.lamp.node.rotation = lanternSwing(t, this.lamp.x);
+    for (const f of this.fliers) {
+      const p = butterfly((t ?? 0) + f.t);
+      f.node.position.set(f.x + p.x, f.y + p.y);
+      f.node.rotation = p.roll;
+      // In front of whatever stands where it hovers.
+      f.node.zIndex = f.y + 40;
+      f.wings.forEach((w, i) => {
+        const beat = 0.59 + 0.39 * Math.cos(p.beat + 0.09 * (i ? 1 : -1));
+        w.scale.set((i ? -1 : 1) * beat * 0.62, 0.62 * (1 + 0.05 * Math.sin(p.beat)));
+      });
+    }
+  }
+}
+

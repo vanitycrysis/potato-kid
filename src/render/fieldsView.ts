@@ -1,20 +1,23 @@
-import { Container, Sprite, type Texture } from 'pixi.js';
+import { Container, type Sprite, type Texture } from 'pixi.js';
 import type { FarmData, FarmField, KidRig, WildData } from '../content/artData';
 import type { Field } from '../sim/game';
 import { defaultBox, type Box, type Kid, type Look } from '../sim/world';
 import { KidRigView } from './rigView';
+import { Bending } from './scenery';
+import type { Sheet } from './sheet';
 
-// The food fields on the map (D-069, GUI_MVP §22.1, Codex's farm_v2): a bought field's bed,
-// its two crop stamps once it has a food, and its kids on their pads, working. Locked
-// fields don't exist on the map. Workers are drawn by the same rig as every kid, with the
-// farming step loop; their pads stay put while others come and go.
+// The food fields on the map (D-069, GUI_MVP §22.1), as Applebrook has them (D-125): a bought
+// field's bed on the ground, and among the kids its two rows of crops, once it has a food, and its
+// kids on their pads, working. Crops are young until somebody tends them. Locked fields don't
+// exist on the map. Workers are drawn by the same rig as every kid, with the farming step loop;
+// their pads stay put while others come and go.
 
 type Rect = { left: number; top: number; right: number; bottom: number };
 
-/** A field's bed in world units: its drawn bounds about its ground, from its reserve (§22.1). */
+/** A field's bed in world units: as drawn (§22.1). */
 export function fieldRect(f: FarmField): Rect {
   const [x, y] = f.worldGround;
-  const [l, t, r, b] = f.reserveRelative;
+  const [l, t, r, b] = f.bed;
   return { left: x + l, top: y + t, right: x + r, bottom: y + b };
 }
 
@@ -74,26 +77,33 @@ export function assignPads(previous: ReadonlyMap<number, number>, workerIds: rea
   return pads;
 }
 
+/** How large each crop is drawn, by its place in the rows: the near row larger, its middle smaller. */
+const CROP_SCALE = [0.96, 0.96 * 0.92, 0.96, 1.05, 1.05 * 0.92, 1.05];
+/** Corn is tall: in the near row it would hide the far one. */
+const NEAR_CORN = 0.82;
+
 interface FieldNode {
-  root: Container;
-  bed: Container;
-  crops: Container;
-  kids: Container;
-  food: string | null | undefined;
+  bed: Sprite;
+  crops: Container[];
+  bends: Bending[];
+  /** What is planted now: the food, and whether it is still young. */
+  planted: string;
+  food: string | null;
   pads: Map<number, number>;
   views: Map<number, KidRigView>;
 }
 
 export class FieldsView {
-  /** Beds and crops: under the rare marks and the map's kids. */
-  readonly root = new Container({ label: 'fieldBeds' });
-  /** Farming kids: above the rare marks, as kids on the map are (Codex review, #90). */
-  readonly workers = new Container({ label: 'fieldWorkers' });
+  /** The beds, on the ground. */
+  readonly root = new Container({ label: 'fieldBeds', eventMode: 'none' });
   private readonly nodes: FieldNode[] = [];
   private clock = 0;
 
   constructor(
     private readonly farm: FarmData,
+    private readonly sheet: Sheet,
+    /** The sorted layer kids are in: crops and working kids go there. */
+    private readonly kidLayer: Container,
     private readonly rig: KidRig,
     private readonly textures: Map<string, Texture>,
     private readonly reducedMotion: boolean,
@@ -106,39 +116,28 @@ export class FieldsView {
   ) {}
 
   /** Farming kid `id`'s box on screen (global coordinates), from its look's box at its feet. */
-  private screenBox(n: FieldNode, id: number, view: KidRigView): { minX: number; minY: number; maxX: number; maxY: number } {
+  private screenBox(id: number, view: KidRigView): { minX: number; minY: number; maxX: number; maxY: number } {
     const w = this.looks.get(id);
     const b = this.boxOf(w?.look ?? { body: '', face: '', scale: 1 }, w?.type ?? '');
-    const a = n.kids.toGlobal({ x: view.root.x + b.left, y: view.root.y + b.top });
-    const c = n.kids.toGlobal({ x: view.root.x + b.right, y: view.root.y + b.bottom });
+    const a = this.kidLayer.toGlobal({ x: view.root.x + b.left, y: view.root.y + b.top });
+    const c = this.kidLayer.toGlobal({ x: view.root.x + b.right, y: view.root.y + b.bottom });
     return { minX: Math.min(a.x, c.x), minY: Math.min(a.y, c.y), maxX: Math.max(a.x, c.x), maxY: Math.max(a.y, c.y) };
   }
 
   /** Each farming kid's look and type, for its hit box. */
   private readonly looks = new Map<number, { look: Look; type: string }>();
 
-  update(fields: readonly Field[], dt: number): void {
+  /** One frame: `t` seconds of wind, or null to hold the crops still. */
+  update(fields: readonly Field[], dt: number, t: number | null, boil: number | null): void {
     this.clock += dt * 1000;
     fields.forEach((field, i) => {
       const site = this.farm.fields[i];
       if (!site) return;
       const node = this.nodes[i] ?? this.create(i, site);
-      if (node.food !== field.food) {
-        node.food = field.food;
-        for (const c of node.crops.removeChildren()) c.destroy();
-        const asset = field.food ? this.farm.render.cropAssets[field.food] : undefined;
-        const t = asset ? this.textures.get(asset) : undefined;
-        if (t) {
-          for (const [dx, dy] of site.cropGroundsRelative) {
-            const s = new Sprite(t);
-            const [px, py] = this.farm.render.cropSourcePivot;
-            s.anchor.set(px / t.width, py / t.height);
-            s.scale.set(this.farm.render.cropScale);
-            s.position.set(dx, dy);
-            node.crops.addChild(s);
-          }
-        }
-      }
+      node.food = field.food;
+      const planted = field.food ? `${field.food}${field.workers.length ? '' : ':young'}` : '';
+      if (node.planted !== planted) this.plant(node, site, planted);
+      if (t !== null) for (const c of node.bends) c.update(t);
       // Kids on their pads; a kid whose costume is still loading is drawn once it is ready.
       const ids = field.workers.map((w) => w.id);
       node.pads = assignPads(node.pads, ids, site.workerAdmissionPadOrder);
@@ -158,36 +157,50 @@ export class FieldsView {
           view = new KidRigView(kid, this.rig, this.textures, this.reducedMotion, this.wild);
           view.root.eventMode = 'none';
           node.views.set(w.id, view);
-          node.kids.addChild(view.root);
+          this.kidLayer.addChild(view.root);
         }
         const [fx, fy] = site.workerFeetRelative[pad]!;
-        view.updateFarming(fx, fy, this.clock, dt);
+        view.updateFarming(site.worldGround[0] + fx, site.worldGround[1] + fy, this.clock, dt);
+        view.boil(boil);
       }
     });
   }
 
   private create(i: number, site: FarmField): FieldNode {
-    const root = new Container();
-    root.position.set(site.worldGround[0], site.worldGround[1]);
-    const bed = new Container();
-    const t = this.textures.get(this.farm.render.fieldAsset);
-    if (t) {
-      const s = new Sprite(t);
-      s.anchor.set(site.sourcePivot[0] / t.width, site.sourcePivot[1] / t.height);
-      s.scale.set(site.scale);
-      bed.addChild(s);
-    }
-    const crops = new Container();
-    // Workers by foot y, above the bed and crops (§22.1), in the worker layer, at the field.
-    const kids = new Container();
-    kids.sortableChildren = true;
-    kids.position.set(site.worldGround[0], site.worldGround[1]);
-    root.addChild(bed, crops);
-    this.root.addChild(root);
-    this.workers.addChild(kids);
-    const node: FieldNode = { root, bed, crops, kids, food: undefined, pads: new Map(), views: new Map() };
+    const bed = this.sheet.sprite('field');
+    bed.position.set(site.worldGround[0], site.worldGround[1]);
+    bed.scale.set(site.scale);
+    this.root.addChild(bed);
+    const node: FieldNode = { bed, crops: [], bends: [], planted: '', food: null, pads: new Map(), views: new Map() };
     this.nodes[i] = node;
     return node;
+  }
+
+  /** Plants `planted` (a food, `:young` or not) in the field's two rows. */
+  private plant(node: FieldNode, site: FarmField, planted: string): void {
+    node.planted = planted;
+    for (const c of node.crops) c.destroy({ children: true });
+    node.crops = [];
+    node.bends = [];
+    const [food, young] = planted.split(':');
+    if (!food) return;
+    const part = `crop_${food}${young ? '_young' : ''}`;
+    site.cropGroundsRelative.forEach(([dx, dy], i) => {
+      const [x, y] = [site.worldGround[0] + dx, site.worldGround[1] + dy];
+      const k = CROP_SCALE[i]! * site.scale * (food === 'corn' && i > 2 ? NEAR_CORN : 1);
+      const root = new Container({ eventMode: 'none', zIndex: y });
+      root.position.set(x, y);
+      root.scale.set(k);
+      root.addChild(this.sheet.sprite('crop_foot'));
+      if (this.sheet.has(part)) {
+        const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], plant: 'crop', stiff: 0.12 }], x, y);
+        b.mesh.position.set(0, 3);
+        root.addChild(b.mesh);
+        node.bends.push(b);
+      }
+      this.kidLayer.addChild(root);
+      node.crops.push(root);
+    });
   }
 
   /**
@@ -198,9 +211,9 @@ export class FieldsView {
     let hit: { id: number; front: number } | null = null;
     for (const n of this.nodes) {
       for (const [id, view] of n.views) {
-        const b = this.screenBox(n, id, view);
+        const b = this.screenBox(id, view);
         if (p.x < b.minX || p.x > b.maxX || p.y < b.minY || p.y > b.maxY) continue;
-        const front = n.root.y + view.root.y;
+        const front = view.root.y;
         if (!hit || front > hit.front || (front === hit.front && id < hit.id)) hit = { id, front };
       }
     }
@@ -216,7 +229,7 @@ export class FieldsView {
     const hits: { id: number; d: number }[] = [];
     for (const n of this.nodes) {
       for (const [id, view] of n.views) {
-        const b = this.screenBox(n, id, view);
+        const b = this.screenBox(id, view);
         const cx = (b.minX + b.maxX) / 2;
         const cy = (b.minY + b.maxY) / 2;
         const hw = Math.max(b.maxX - b.minX, minPx) / 2;
@@ -232,13 +245,13 @@ export class FieldsView {
   feetOf(id: number): { x: number; y: number } | undefined {
     for (const n of this.nodes) {
       const view = n.views.get(id);
-      if (view) return { x: n.root.x + view.root.x, y: n.root.y + view.root.y };
+      if (view) return { x: view.root.x, y: view.root.y };
     }
     return undefined;
   }
 
   /** Test hook: what each bought field shows. */
   shown(): { food: string | null; crops: number; kids: { id: number; pad: number }[] }[] {
-    return this.nodes.map((n) => ({ food: n.food ?? null, crops: n.crops.children.length, kids: [...n.views.keys()].map((id) => ({ id, pad: n.pads.get(id)! })) }));
+    return this.nodes.map((n) => ({ food: n.food, crops: n.crops.length, kids: [...n.views.keys()].map((id) => ({ id, pad: n.pads.get(id)! })) }));
   }
 }
