@@ -928,14 +928,15 @@ export class MapScene {
       view.play('spawn');
       return;
     }
+    // As much of it as is drawn, hat and arms too, has to come through the door. Measured before
+    // the doorway masks it: a mask counts in its bounds.
+    const b = view.root.getLocalBounds();
+    const k = this.mapView.cottage.fit({ left: b.minX, right: b.maxX, top: b.minY });
     const door = new Graphics();
     door.eventMode = 'none';
     this.mapView.cottage.doorway(door);
     this.kidLayer.addChild(door);
     view.root.mask = door;
-    // As much of it as is drawn, hat and arms too, has to come through the door.
-    const b = view.root.getLocalBounds();
-    const k = this.mapView.cottage.fit({ left: b.minX, right: b.maxX, top: b.minY });
     this.arriving.set(kid.id, { t: 0, door, k });
   }
 
@@ -1560,9 +1561,9 @@ export class MapScene {
     return this.art.boil && !this.still ? boilVariant(this.clock) : null;
   }
 
-  /** Test hook: how many things are faded over a kid now, and how open the cottage's door is. */
-  get mapShown(): { faded: number; door: number; arriving: number } {
-    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size };
+  /** Test hook: how many things are faded over a kid now, how open the cottage's door is, and how large a kid in it is drawn. */
+  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null } {
+    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null };
   }
 
   /** Test hook: the rares drawn now. */

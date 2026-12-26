@@ -106,8 +106,8 @@ declare global {
       /** The new-kid popup up now (D-087), and how many arrivals wait, the one up included. */
       arrival: () => { source: string; type: string; isNew: boolean; sentence: string; body: string; layout: string; sprite: number; scale: number; savedScale: number; clipTime: number | null; waiting: number } | null;
       layers: () => string[];
-      /** The map (D-125): things faded over a kid behind them, how open the cottage's door is, and kids coming out. */
-      map: () => { faded: number; door: number; arriving: number };
+      /** The map (D-125): things faded over a kid behind them, how open the cottage's door is, kids coming out, and the size the first of them has in the door. */
+      map: () => { faded: number; door: number; arriving: number; inDoor: number | null };
       /** Which drawing of the boiling outlines shows (D-108), or null while they are still. */
       boil: () => number | null;
       /** The stored player settings (GUI_MVP §11). */

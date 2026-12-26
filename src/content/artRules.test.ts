@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { content } from './index';
 import { kidRig, kidWild, mapData, uiData } from './artData';
 import { createWorld } from '../sim/world';
-import { intersects, isFree, type Rect, rectAt, standsInAny } from '../sim/space';
+import { intersects, isFree, type Rect, rectAt, standsIn, standsInAny } from '../sim/space';
 import { fieldGrounds, lookTable, bodyBox, mapFarm, mapObstacles, mapOptions, plotGrounds, rigCoverage, uiPaletteCoverage } from './artRules';
 
 // Names of every exported runtime PNG, as the game loads them.
@@ -67,6 +67,22 @@ describe('Applebrook as kids walk it (D-125)', () => {
     const { spawnAt, sites } = mapOptions(map);
     expect(isFree(world, box, spawnAt.x, spawnAt.y)).toBe(true);
     for (const s of sites) for (const q of s.slots) expect(isFree(world, box, q.approach.x, q.approach.y), `${s.id} ${q.id}`).toBe(true);
+  });
+
+  it('has nothing on the way from a seat\'s approach to the seat but the decoration itself (Codex review, #165)', () => {
+    mapOptions(map).sites.forEach((s, site) => {
+      const others = world.obstacles.filter((o) => o.site !== site);
+      for (const q of s.slots) {
+        for (let i = 1; i < q.path.length; i++) {
+          const [a, b] = [q.path[i - 1]!, q.path[i]!];
+          const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4);
+          for (let n = 0; n <= steps; n++) {
+            const [x, y] = [a.x + ((b.x - a.x) * n) / steps, a.y + ((b.y - a.y) * n) / steps];
+            expect(others.filter((o) => standsIn(o, x, y)), `${s.id} ${q.id} at ${x}, ${y}`).toEqual([]);
+          }
+        }
+      }
+    });
   });
 
   it('is one place: a kid can walk from the Garden to every seat', () => {

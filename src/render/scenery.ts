@@ -10,6 +10,8 @@ import { gridTriangles, type Shape, type Sheet } from './sheet';
 /** How see-through a thing is while it hides a kid, and about how long the change takes, in seconds. */
 export const FADED = 0.38;
 const FADE_SECONDS = 0.09;
+/** It stays so for this long after a face is clear: a kid that breathes at its edge doesn't make it blink. */
+const LINGER_SECONDS = 0.6;
 /** The eyes and the mouth about the middle of a kid's face, on any face: what nothing may hide (D-045). */
 const FACE: readonly (readonly [number, number])[] = [-50, -42, -34, -26, 26, 34, 42, 50].flatMap((x) => [-14, -6, 2, 10].map((y) => [x, y] as const)).concat([-14, -5, 5, 14].flatMap((x) => [-4, 4, 12].map((y) => [x, y] as const)));
 const FACE_SIDES = { x: 50, up: 14, down: 12 };
@@ -92,6 +94,8 @@ export interface Cover {
   shapes: Shape[];
   /** The decoration it is: whoever sits in it is part of the picture. */
   site?: number;
+  /** Seconds it still stays faded once it hides nobody. */
+  linger?: number;
 }
 type Rect = { left: number; top: number; right: number; bottom: number };
 
@@ -155,7 +159,6 @@ export class Scenery {
     const near = this.near;
     near.length = 0;
     for (const k of kids) near.push(k);
-    const step = 1 - Math.exp(-dt / FADE_SECONDS);
     for (const { bending, cover, hides } of this.things) {
       const { x, y, sides: s } = cover;
       // The wind stays within this margin.
@@ -163,9 +166,9 @@ export class Scenery {
       bending.mesh.visible = seen;
       if (!seen) continue;
       if (t !== null) bending.update(t);
-      if (hides) fade(cover, near, step);
+      if (hides) fade(cover, near, dt);
     }
-    for (const c of this.extra) fade(c, near, step);
+    for (const c of this.extra) fade(c, near, dt);
   }
 
   /** Test hook: how many things are faded now. */
@@ -183,13 +186,14 @@ export function hides(c: Cover, k: Hidden): boolean {
   return c.shapes.some((covers) => FACE.some(([dx, dy]) => covers(x + dx, y + dy)));
 }
 
-function fade(c: Cover, kids: readonly Hidden[], step: number): void {
-  const to = kids.some((k) => hides(c, k)) ? FADED : 1;
+export function fade(c: Cover, kids: readonly Hidden[], dt: number): void {
+  c.linger = kids.some((k) => hides(c, k)) ? LINGER_SECONDS : Math.max(0, (c.linger ?? 0) - dt);
+  const to = c.linger > 0 ? FADED : 1;
   // Something that isn't there now (a field's crops, dug up).
   if (!c.nodes.length) return;
   const now = c.nodes[0]!.alpha;
   if (now === to) return;
-  const next = Math.abs(to - now) < 0.01 ? to : now + (to - now) * step;
+  const next = Math.abs(to - now) < 0.01 ? to : now + (to - now) * (1 - Math.exp(-dt / FADE_SECONDS));
   for (const n of c.nodes) n.alpha = next;
 }
 

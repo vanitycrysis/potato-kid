@@ -46,7 +46,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push([r.sleeveAlpha, r.sleeveScale]);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);
@@ -147,7 +148,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push(r.sleeveAlpha);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);
@@ -196,7 +198,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
           const frame = () => {
             const r = pk.rares().find((x) => !old.includes(x.id));
             if (r) out.push(r.sleeveAlpha);
-            if (performance.now() < end) requestAnimationFrame(frame);
+            // Longer where frames are slow: CI drew five in this time.
+            if (performance.now() < end || (out.length < 12 && performance.now() < end + 8000)) requestAnimationFrame(frame);
             else done(out);
           };
           requestAnimationFrame(frame);

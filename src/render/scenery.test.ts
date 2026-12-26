@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { mapData } from '../content/artData';
 import { Cottage } from './mapView';
 import { splashDrop, SPLASH_DROPS, SPLASH_SECONDS, splashing } from './breeze';
-import { coverOf, hides, type Hidden } from './scenery';
+import { coverOf, fade, FADED, hides, type Hidden } from './scenery';
 import { Sheet } from './sheet';
 
 // What fades over a kid (D-045, D-125): only what is really drawn over its eyes or its mouth.
@@ -27,6 +27,19 @@ describe('what hides a kid’s face', () => {
     expect(hides(bath, kid('bird_bath', 0, 10))).toBe(false);
     expect(hides(bath, kid('bird_bath', 0, -300))).toBe(false);
     expect(hides(bath, kid('bird_bath', 260, -61))).toBe(false);
+  });
+
+  it('a kid at the very edge of being hidden never makes it blink', () => {
+    const bath = cover('bird_bath');
+    const [behind, clear] = [kid('bird_bath', 0, -61), kid('bird_bath', 260, -61)];
+    for (let i = 0; i < 60; i++) fade(bath, [behind], 1 / 60);
+    // In and out of it twice a second, as breathing does: it stays as it is.
+    for (let i = 0; i < 240; i++) {
+      fade(bath, [i % 30 < 15 ? clear : behind], 1 / 60);
+      expect(bath.nodes[0]!.alpha).toBeCloseTo(FADED, 5);
+    }
+    for (let i = 0; i < 90; i++) fade(bath, [clear], 1 / 60);
+    expect(bath.nodes[0]!.alpha).toBe(1);
   });
 
   it('the decoration a kid sits in is part of the picture, and still hides another kid', () => {
