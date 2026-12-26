@@ -48,7 +48,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 ## Resume here
 
-**1. Everything the owner approved on 2026-12-26 is in the game** (D-128): Field notes (#166), the page turn (#167), the robins, plots A and the bending motion (#168). Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. Nothing is in progress.
+**1. Everything the owner approved on 2026-12-26 is in the game** (D-128): Field notes (#166), the page turn (#167), the robins, plots A and the bending motion (#168). Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. 
+
+**The owner is playing it** and sends notes as they go. The first three are built (D-129, PLAY-NOTES-1): no fade when a kid is put on a decoration, the popup only over a plot, a kid that performs on its page. The plan for the next phase is `ROADMAP.md`: it waits for the owner, and nothing in it starts before gate 4.
 
 **2. The owner has the build** `potato-kid-2026-12-26-b.apk`, made from `main` at 0b7bdcf, with a video each of the page turn and the birds (sent 2026-12-26). Wait for what they say about it on the S26 Ultra: the look, the page turn, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
 

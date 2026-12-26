@@ -18,6 +18,7 @@ Start here. Each page describes the project as it is now; history is in `archive
 | `UI.md` | Every screen, its file, and which sections of the detailed GUI spec are current |
 | `RENDERING.md` | The plan for outline shimmer, if it shows on the device |
 | `TASKS.md` | What is open, and who owns it |
+| `ROADMAP.md` | The proposal for the phase after the MVP, for the owner to approve |
 | `design-doc.md` | The owner's original concept for the game |
 | `DECISIONS.md` | Every decision, in number order, with the owner's words |
 

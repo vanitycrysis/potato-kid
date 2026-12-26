@@ -25,6 +25,51 @@ test.describe('The kid card: feeding and naming (D-056, D-057, GUI_MVP §17-18)'
     return id;
   }
 
+  test('on its page the kid does its animations, its own habit first; a tap shows the next, round and round (owner, D-129)', async ({ page }) => {
+    await open(page);
+    const stage = card(page).locator('.kid-stage');
+    // By itself.
+    await expect(stage).toHaveAttribute('data-clip', 'habit_fire');
+    const pose = () => stage.locator('.portrait-rig').evaluate((e) => (e as HTMLElement).style.transform);
+    const first = await pose();
+    await expect.poll(pose).not.toBe(first);
+    // And by a tap, at once, back to the first at the end.
+    for (const clip of ['wave', 'look_around', 'walk', 'sit_down', 'sit_down', 'habit_fire']) {
+      // Read in the same task: nothing it goes on to by itself can come between.
+      const seen = await stage.evaluate(async (e) => {
+        (e as HTMLElement).click();
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return (e as HTMLElement).dataset.clip;
+      });
+      expect(seen).toBe(clip);
+    }
+    await expect(card(page).locator('.sheet-title')).toHaveText('Fire Kid');
+  });
+
+  test('back from Feed and from Name, the kid on its page goes on with its animations (Codex review, #170)', async ({ page }) => {
+    await open(page);
+    const stage = card(page).locator('.kid-stage');
+    for (const to of ['Feed', 'Name']) {
+      await card(page).getByRole('button', { name: to, exact: true }).click();
+      await expect(stage).toHaveCount(0);
+      await page.waitForTimeout(300);
+      await card(page).getByRole('button', { name: 'Back', exact: true }).click();
+      await stage.click();
+      const pose = () => stage.locator('.portrait-rig').evaluate((e) => (e as HTMLElement).style.transform);
+      const first = await pose();
+      await expect.poll(pose, { message: `back from ${to}` }).not.toBe(first);
+    }
+  });
+
+  test('under reduced motion the kid on its page stands still, and is nothing to tap', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    const stage = card(page).locator('.kid-stage');
+    await expect(stage).toBeDisabled();
+    await page.waitForTimeout(900);
+    await expect(stage).toHaveAttribute('data-clip', '');
+  });
+
   test('a tap opens the card: who the kid is, its personality, and its two foods; a drag does not', async ({ page }) => {
     const id = await open(page);
     await expect(card(page).locator('.kid-card-where')).toHaveText('On your map · Kid 1');

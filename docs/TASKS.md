@@ -18,6 +18,8 @@ The board up to the fourth gate-4 round, with every pull request number, is `arc
 
 | ID | Owner | Task | Status | Done when |
 |---|---|---|---|---|
+| PLAY-NOTES-1 | Claude | D-129: no fade when a kid is put on a decoration; the popup only over a plot or field, and the plots take the kid themselves; a kid performs on its page | **done** | The owner sees it in the next build |
+| ROADMAP | Claude (plan) / owner (approval) | `ROADMAP.md`: the phase after the MVP | **with the owner** | The owner approves or changes it. Nothing in it starts before gate 4 |
 | ART-AUDIT | Codex (art) / Claude (review) | D-109: redraw what `ART_AUDIT.md` lists, in its batches of up to eight, worst first. It takes in COSTUME-READ, COSTUME-SPLIT and LEGACY-ART below, so no kid is redrawn twice | **done**: all ten batches, 77 kids (#131, #132, #134 to #137, #150 to #152, and batch 9's own pull request; Teapot's spout corrected in #143).  | Every listed kid redrawn or corrected; each batch passes `npm run art:kids` and Claude's review; the owner sees before and after |
 | LINE-BOIL | Claude | D-108, built as D-112 (#141): one displacement filter over the kids, still under reduced motion | **with the owner**: a look on the device | The owner likes it on the device, and the frame rate holds there (on a PC: no difference) |
 | SLEEP-Z | Codex (animation) / Claude (engine, review) | The sleeping "z" marks were drawn over tall and wide headgear. They rise from behind the kid now, clear of its costume, and the scene draws them under any kid standing close behind (`src/render/marksDepth.ts`) | **done** | No "z" crosses a hat, a prop or any kid's face, and none shows as half a letter; art review and Codex's code review pass |

@@ -1890,7 +1890,9 @@ button.dex-tile:active {
   align-items: center;
   gap: 10px;
 }
+/* Headroom for what rises from a kid that performs (D-129). */
 .kid-top.is-card {
+  padding-top: 14px;
   grid-template-columns: 146px minmax(0, 1fr);
 }
 .kid-top:has(.portrait-wrap) {

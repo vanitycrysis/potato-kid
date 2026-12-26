@@ -1,15 +1,18 @@
-import { kidWild, wildFrameOf, type Attachment, type ClipFrame, type ComponentTransform, type KidRig, type Vec2, type WildData, type WildFrame } from '../content/artData';
+import { kidWild, wildFrameOf, type Attachment, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
 import type { KidId } from '../content/types';
 import { assetUrl, trimOf } from '../render/art';
 import { heldLook } from '../render/look';
-import { frameAt } from '../render/rigView';
+import { frameAt, wildAnchorsOf } from '../render/rigView';
 
-// A kid portrait that can play a clip (the new-kid popup's wave, D-087, GUI_MVP §27.4): the
-// same layers and rig transforms as `portrait`, re-posed each frame from the rig's clip, as the
-// map's rigView does. A wild kid plays its own frames (its greeting bob for the wave). No new
-// art, no Pixi: DOM layers whose sources and transforms change.
+// A kid portrait that can play a clip (the new-kid popup's wave, D-087, GUI_MVP §27.4; every
+// animation of a kid on its page, D-129): the same layers and rig transforms as `portrait`,
+// re-posed each frame from the rig's clip, as the map's rigView does. A wild kid plays motion v1's
+// clips on its own body, and any other clip from its own frames (its greeting bob for the wave).
+// No new art, no Pixi: DOM layers whose sources and transforms change.
 
 const OPEN = 'open';
+const STAND: ClipFrame = { bodyFrame: 'stand', faceState: 'inherit' };
+const WILD_STAND: WildFrame = { durationMs: 0, frame: 'stand', offsetPx: [0, 0], faceState: 'inherit', opacity: 1 };
 
 /** CSS for an attachment (position + clip offset, rotation, scale), as rigView's setAttachment. */
 function attachment(a: Attachment | undefined, offset: Vec2 | undefined): string {
@@ -19,11 +22,12 @@ function attachment(a: Attachment | undefined, offset: Vec2 | undefined): string
   return `translate(${p[0] + o[0]}px, ${p[1] + o[1]}px) rotate(${a?.rotationDeg ?? 0}deg) scale(${s[0]}, ${s[1]})`;
 }
 
-/** CSS for a clip's component transform, as rigView's setDelta. */
-function delta(t: ComponentTransform | undefined): string {
+/** CSS for a clip's component transform, as rigView's setDelta: it turns about its part's pivot, or `pivotPx`. */
+function delta(t: ComponentTransform | undefined, pivot: Vec2, fit: Vec2): string {
   const o = t?.offsetPx ?? [0, 0];
   const s = t?.scale ?? [1, 1];
-  return `translate(${o[0]}px, ${o[1]}px) rotate(${t?.rotationDeg ?? 0}deg) scale(${s[0]}, ${s[1]})`;
+  const [ax, ay] = t?.pivotPx ? [(t.pivotPx[0] - pivot[0]) * fit[0], (t.pivotPx[1] - pivot[1]) * fit[1]] : [0, 0];
+  return `translate(${o[0] + ax}px, ${o[1] + ay}px) rotate(${t?.rotationDeg ?? 0}deg) scale(${s[0]}, ${s[1]}) translate(${-ax}px, ${-ay}px)`;
 }
 
 /** An image of `asset` inside its authored canvas, at its trim offset, the pivot at the origin. */
@@ -64,12 +68,23 @@ export class AnimatedPortrait {
   private readonly body: HTMLImageElement;
   private readonly face: HTMLImageElement;
   private readonly faceAttach: HTMLElement;
-  private readonly parts: { attachTo: string; asset: string; attach: HTMLElement; delta: HTMLElement }[] = [];
+  private readonly parts: { attachTo: string; asset: string; attach: HTMLElement; delta: HTMLElement; pivot: Vec2; fit: Vec2 }[] = [];
   private readonly bodyId: string;
   private readonly faceId: string;
   private readonly wildType: WildData['types'][string] | undefined;
-  /** The clip playing and how far in (seconds), or null: standing. */
-  private clip: { name: string; time: number } | null = null;
+  /** What a wild kid's body frame draws over its face, made on first use. */
+  private wildFront: HTMLElement | null = null;
+  /** Motion marks (D-100: a sleeper's "z", a note), behind and above the kid, in canvas px. */
+  private readonly marks: { behind: HTMLElement; above: HTMLElement; pool: HTMLImageElement[] };
+  /** Marks rising past the first height dissolve by the second, canvas px: where the picture's room ends. */
+  ceiling: readonly [number, number] | null = null;
+  /** The clip playing, how far in and how long (seconds), and whether backwards; or null: standing. */
+  private clip: { name: string; time: number; length: number; reverse: boolean } | null = null;
+  /** A blink's face state, over a clip that leaves the face to it; undefined: open. */
+  private lids: string | undefined;
+  /** The frame drawn now: nothing changes in the page until the next one. */
+  private drawnFrame: unknown = null;
+  private drawnLids: string | undefined;
 
   constructor(
     private readonly rig: KidRig,
@@ -100,7 +115,8 @@ export class AnimatedPortrait {
     this.rigEl.style.width = `${cw}px`;
     this.rigEl.style.height = `${ch}px`;
     this.rigEl.style.transformOrigin = `${rig.groundAnchor[0]}px ${rig.groundAnchor[1]}px`;
-    scaler.append(this.rigEl);
+    this.marks = { behind: holder('portrait-layer portrait-marks'), above: holder('portrait-layer portrait-marks'), pool: [] };
+    scaler.append(this.marks.behind, this.rigEl, this.marks.above);
     canvas.append(scaler);
     const face = rig.faces[this.faceId]!;
     const faceSource = source(face.states[OPEN]!, face.sourcePivot);
@@ -120,9 +136,10 @@ export class AnimatedPortrait {
       const part = (c: NonNullable<typeof costume>['components'][number]) => {
         const attach = holder();
         const d = holder();
-        d.append(source(c.asset, c.sourcePivot, c.fitByBody[this.bodyId] ?? [1, 1]).node);
+        const fit = c.fitByBody[this.bodyId] ?? [1, 1];
+        d.append(source(c.asset, c.sourcePivot, fit).node);
         attach.append(d);
-        this.parts.push({ attachTo: c.attachTo, asset: c.asset, attach, delta: d });
+        this.parts.push({ attachTo: c.attachTo, asset: c.asset, attach, delta: d, pivot: c.sourcePivot, fit });
         return attach;
       };
       const body = source(rig.bodies[this.bodyId]!.frames.stand!.asset, [0, 0]);
@@ -173,10 +190,16 @@ export class AnimatedPortrait {
     return Math.max(0.1, Math.min(s, Math.max(1, fit)));
   }
 
-  /** Plays clip `name` from its start, then stands; reduced motion stays still. */
-  play(name: string): void {
+  /** Plays clip `name` from its start, for `seconds` or once through, then stands; reduced motion stays still. */
+  play(name: string, { seconds, reverse = false }: { seconds?: number; reverse?: boolean } = {}): void {
     if (this.reducedMotion) return;
-    this.clip = { name, time: 0 };
+    this.clip = { name, time: 0, length: seconds ?? this.duration(name), reverse };
+    this.pose();
+  }
+
+  /** Closes its eyes to `state` of its face (a blink), or opens them. Where a clip sets the face, that shows. */
+  blink(state: string | undefined): void {
+    this.lids = state;
     this.pose();
   }
 
@@ -194,6 +217,11 @@ export class AnimatedPortrait {
     return this.clip?.time ?? null;
   }
 
+  /** The clip playing, or null: standing. */
+  get clipName(): string | null {
+    return this.clip?.name ?? null;
+  }
+
   /** Whether a clip is still playing. */
   get playing(): boolean {
     return this.clip !== null;
@@ -203,7 +231,7 @@ export class AnimatedPortrait {
   tick(dt: number): void {
     if (!this.clip) return;
     this.clip.time += dt;
-    if (this.clip.time >= this.duration(this.clip.name)) this.clip = null;
+    if (this.clip.time >= this.clip.length) this.clip = null;
     this.pose();
   }
 
@@ -212,8 +240,9 @@ export class AnimatedPortrait {
     return this.body.dataset.asset ?? '';
   }
 
-  private duration(name: string): number {
-    if (this.wildType) {
+  /** One time through clip `name`, in seconds. */
+  duration(name: string): number {
+    if (this.wildType && !this.rig.clips[name]?.motion) {
       const own = this.wild?.clips[name];
       const c = own?.frames ? own : own?.fallback ? this.wild?.clips[own.fallback] : undefined;
       return (c?.frames ?? []).reduce((a, f) => a + f.durationMs, 0) / 1000;
@@ -222,32 +251,122 @@ export class AnimatedPortrait {
     return clip ? clip.frames.length / clip.fps : 0;
   }
 
+  /** Every drawing that clips `names` show, for loading them ahead. */
+  drawings(names: readonly string[]): string[] {
+    const out = new Set<string>();
+    const face = this.rig.faces[this.faceId]!;
+    for (const name of names) {
+      for (const f of this.rig.clips[name]?.frames ?? []) {
+        if (this.wildType) {
+          const own = wildFrameOf(this.wildType.frames, f.bodyFrame);
+          out.add(own.asset);
+          if (own.front) out.add(own.front);
+        } else {
+          const { frames } = this.rig.bodies[this.bodyId]!;
+          out.add((frames[f.bodyFrame ?? 'stand'] ?? frames.stand!).asset);
+        }
+        const state = f.faceState && f.faceState !== 'inherit' ? face.states[f.faceState] : undefined;
+        if (state) out.add(state);
+        for (const m of f.marks ?? []) out.add(m.asset);
+      }
+    }
+    return [...out];
+  }
+
   private pose(): void {
-    if (this.wildType) return this.poseWild();
     const clip = this.clip ? this.rig.clips[this.clip.name] : undefined;
-    const frame: ClipFrame = clip && this.clip ? frameAt(clip, this.clip.time, false) : { bodyFrame: 'stand', faceState: 'inherit' };
+    if (this.wildType && !clip?.motion) return this.poseWild();
+    const frame: ClipFrame = clip && this.clip ? frameAt(clip, this.clip.time, this.clip.reverse) : STAND;
+    if (this.drawnFrame === frame && this.drawnLids === this.lids) return;
+    this.drawnFrame = frame;
+    this.drawnLids = this.lids;
+    const r = frame.rig ?? {};
+    const off = r.offsetPx ?? [0, 0];
+    const sc = r.scale ?? [1, 1];
+    this.rigEl.style.transform = `translate(${off[0]}px, ${off[1]}px) rotate(${r.rotationDeg ?? 0}deg) scale(${sc[0]}, ${sc[1]})`;
+    this.rigEl.style.opacity = String(r.opacity ?? 1);
+    this.showFace(frame.faceState);
+    const offsets = frame.attachmentOffsets ?? {};
+    const look = offsets.face_centre ?? [0, 0];
+    if (this.wildType) {
+      // Its own body turns and squashes, and its face glances; costume parts don't apply.
+      const own = this.wildType;
+      this.showWildBody(wildFrameOf(own.frames, frame.bodyFrame));
+      const k = own.faceScale;
+      this.faceAttach.style.transform = attachment({ position: own.faceAnchorPx, rotationDeg: 0, scale: [k, k] }, [look[0] * k, look[1] * k]);
+      this.showMarks(frame.marks, this.wildAnchors(own));
+      return;
+    }
     const body = this.rig.bodies[this.bodyId]!;
     const bf = body.frames[frame.bodyFrame ?? 'stand'] ?? body.frames.stand!;
     setImage(this.body, bf.asset);
-    const r = frame.rig ?? {};
-    const off = r.offsetPx ?? [0, 0];
-    this.rigEl.style.transform = `translate(${off[0]}px, ${off[1]}px) rotate(${r.rotationDeg ?? 0}deg)`;
-    this.rigEl.style.opacity = String(r.opacity ?? 1);
-    const offsets = frame.attachmentOffsets ?? {};
-    const face = this.rig.faces[this.faceId]!;
-    const state = frame.faceState && frame.faceState !== 'inherit' ? frame.faceState : OPEN;
-    setImage(this.face, face.states[state] ?? face.states[OPEN]!);
-    this.faceAttach.style.transform = attachment(bf.attachments.face_centre, heldLook(offsets.face_centre ?? [0, 0], 0, body.lookMin?.[this.faceId], [0, 0]));
+    this.faceAttach.style.transform = attachment(bf.attachments.face_centre, heldLook(look, 0, body.lookMin?.[this.faceId], [0, 0]));
     const deltas = frame.componentTransforms ?? {};
     for (const p of this.parts) {
       p.attach.style.transform = attachment(bf.attachments[p.attachTo], offsets[p.attachTo]);
-      p.delta.style.transform = delta(deltas[p.asset]);
+      p.delta.style.transform = delta(deltas[p.asset], p.pivot, p.fit);
     }
+    this.showMarks(frame.marks, (name) => bf.attachments[name]?.position);
+  }
+
+  /** The face a frame asks for, or a blink's, or open. */
+  private showFace(wanted: string | undefined): void {
+    const face = this.rig.faces[this.faceId]!;
+    const state = wanted && wanted !== 'inherit' ? wanted : (this.lids ?? OPEN);
+    setImage(this.face, face.states[state] ?? face.states[OPEN]!);
+  }
+
+  /** A wild kid's drawing for a frame: its body, whether its face shows, and what covers the face (rigView's drawWildBody). */
+  private showWildBody(f: WildBodyFrame): void {
+    setImage(this.body, f.asset);
+    this.faceAttach.style.visibility = f.face === false ? 'hidden' : '';
+    if (f.front) {
+      if (!this.wildFront) {
+        this.wildFront = holder();
+        this.wildFront.append(source(f.front, [0, 0]).node);
+        this.rigEl.append(this.wildFront);
+      }
+      setImage(this.wildFront.querySelector('img')!, f.front);
+    }
+    if (this.wildFront) this.wildFront.style.visibility = f.front ? '' : 'hidden';
+  }
+
+  /** Where marks go on a wild kid, which has no attachments: points of its own box, less the motion margin, and its face. */
+  private wildAnchors(own: NonNullable<AnimatedPortrait['wildType']>): (name: string) => Vec2 | undefined {
+    const at = wildAnchorsOf(own, this.rig.marginPx);
+    return (name) => at[name];
+  }
+
+  private showMarks(marks: readonly MarkFrame[] | undefined, anchor: (name: string) => Vec2 | undefined): void {
+    const { behind, above, pool } = this.marks;
+    marks?.forEach((m, i) => {
+      let img = pool[i];
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = '';
+        img.draggable = false;
+        pool.push(img);
+      }
+      const to = m.behind ? behind : above;
+      if (img.parentElement !== to) to.append(img);
+      if (img.dataset.asset !== m.asset) {
+        img.dataset.asset = m.asset;
+        img.src = assetUrl(m.asset) ?? '';
+      }
+      const from = (m.anchor ? anchor(m.anchor) : undefined) ?? [0, 0];
+      const y = from[1] + m.at[1];
+      const [full, gone] = this.ceiling ?? [-Infinity, -Infinity];
+      const left = y >= full ? 1 : Math.max(0, (y - gone) / (full - gone));
+      img.style.transform = `translate(${from[0] + m.at[0]}px, ${y}px) translate(-50%, -50%) rotate(${m.rotationDeg ?? 0}deg) scale(${m.scale ?? 1})`;
+      img.style.opacity = String((m.opacity ?? 1) * left);
+      img.hidden = false;
+    });
+    for (let i = marks?.length ?? 0; i < pool.length; i++) pool[i]!.hidden = true;
   }
 
   private poseWild(): void {
     const t = this.wildType!;
-    let f: WildFrame = { durationMs: 0, frame: 'stand', offsetPx: [0, 0], faceState: 'inherit', opacity: 1 };
+    let f: WildFrame = WILD_STAND;
     if (this.clip) {
       const own = this.wild?.clips[this.clip.name];
       const c = own?.frames ? own : own?.fallback ? this.wild?.clips[own.fallback] : undefined;
@@ -260,11 +379,14 @@ export class AnimatedPortrait {
         ms -= x.durationMs;
       }
     }
-    setImage(this.body, wildFrameOf(t.frames, f.frame).asset);
+    if (this.drawnFrame === f && this.drawnLids === this.lids) return;
+    this.drawnFrame = f;
+    this.drawnLids = this.lids;
+    this.showWildBody(wildFrameOf(t.frames, f.frame));
+    this.faceAttach.style.transform = attachment({ position: t.faceAnchorPx, rotationDeg: 0, scale: [t.faceScale, t.faceScale] }, undefined);
+    this.showMarks(undefined, () => undefined);
     this.rigEl.style.transform = `translate(${f.offsetPx[0]}px, ${f.offsetPx[1]}px)`;
     this.rigEl.style.opacity = String(f.opacity);
-    const face = this.rig.faces[this.faceId]!;
-    const state = f.faceState && f.faceState !== 'inherit' ? f.faceState : OPEN;
-    setImage(this.face, face.states[state] ?? face.states[OPEN]!);
+    this.showFace(f.faceState);
   }
 }

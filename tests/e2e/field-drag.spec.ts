@@ -24,10 +24,15 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
     return id;
   }
 
-  /** Moves the finger to world point `w`, read at the moment of moving (the camera may have scrolled). */
+  /**
+   * Moves the finger to world point `w`. Twice: a kid held near the screen's edge scrolls the
+   * map, on a slow machine far enough to miss; the first move ends that.
+   */
   async function moveTo(page: Page, w: { x: number; y: number }): Promise<void> {
-    const p = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), w);
-    await page.mouse.move(p.x, p.y, { steps: 4 });
+    for (let i = 0; i < 2; i++) {
+      const p = await page.evaluate((w) => window.__PK__!.worldToScreen(w.x, w.y), w);
+      await page.mouse.move(p.x, p.y, { steps: 4 });
+    }
   }
 
   async function pick(page: Page, id: number): Promise<void> {
@@ -51,11 +56,12 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
   test('held near a field it can farm, the label says so; held over it, then released, the kid goes to work', async ({ page }) => {
     const id = await setup(page, 'apple');
     await pick(page, id);
-    // Beside the field (the Garden's target is off screen): its entry label shows.
+    // Beside the field: nothing yet (owner, D-129).
     await moveTo(page, { x: FIELD.right + 150, y: FIELD.y - 90 });
-    await expect(label(page)).toContainText('Farm Apple in Field 1');
+    await page.waitForTimeout(300);
+    await expect(label(page)).toBeHidden();
     await moveTo(page, TARGET);
-    await expect(label(page)).toContainText(/Keep holding…|Release to start farming/);
+    await expect(label(page)).toContainText(/Farm Apple in Field 1|Release to start farming/);
     await page.waitForTimeout(500);
     await expect(label(page)).toContainText('Release to start farming');
     await page.mouse.up();
@@ -123,7 +129,7 @@ test.describe('assigning a kid to a field by drag (D-069, GUI_MVP §22.4)', () =
         }),
       at,
     );
-    expect(shown).toMatch(/Keep holding…|Farm Corn in Field 1/);
+    expect(shown).toMatch(/Farm Corn in Field 1/);
     await page.mouse.up();
     await page.waitForTimeout(300);
     expect(await page.evaluate((i) => window.__PK__!.kids().some((k) => k.id === i), id)).toBe(true);

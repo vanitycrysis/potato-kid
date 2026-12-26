@@ -19,8 +19,8 @@ test.describe('wild kids: the ten rares and twenty specials (D-072, D-073)', () 
     const at = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, rainbow);
     await page.mouse.click(at.x, at.y - 20);
     const card = page.getByRole('dialog', { name: 'Rainbow Kid' });
-    await expect(card.locator('.kid-top-picture .portrait-layer')).toHaveCount(2);
-    await expect(card.locator('.kid-top-picture .portrait-layer').first()).toHaveAttribute('data-asset', 'kid_body_wildrainbow_stand');
+    await expect(card.locator('.kid-top-picture .portrait-source img')).toHaveCount(2);
+    await expect(card.locator('.kid-top-picture .portrait-source img').first()).toHaveAttribute('data-asset', 'kid_body_wildrainbow_stand');
     // Its portrait moves in the rare sleeve (D-094, §27.7), behind the kid and unclipped.
     const sleeve = card.locator('.kid-top-picture .portrait-sleeve');
     await expect(sleeve).toHaveCount(1);
@@ -42,7 +42,7 @@ test.describe('wild kids: the ten rares and twenty specials (D-072, D-073)', () 
     const g = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, gift);
     await page.mouse.click(g.x, g.y - 20);
     const special = page.getByRole('dialog', { name: 'Gift Kid' });
-    await expect(special.locator('.kid-top-picture .portrait-layer').first()).toHaveAttribute('data-asset', 'kid_body_wildgift_stand');
+    await expect(special.locator('.kid-top-picture .portrait-source img').first()).toHaveAttribute('data-asset', 'kid_body_wildgift_stand');
     // Only a rare has the sleeve (§27.7).
     await expect(special.locator('.portrait-sleeve')).toHaveCount(0);
     await expect(special.locator('.kid-card-profile-label')).toHaveCount(0);

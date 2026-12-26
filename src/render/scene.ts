@@ -18,7 +18,7 @@ import { birdPlaces, BirdsView } from './birdsView';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
-import { DropTargets, type GardenTargetArt, type HomeView } from './dropTargets';
+import { DropTargets, type HomeView, HOLD_LIFT } from './dropTargets';
 import type { HomeState } from './homeTarget';
 import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
@@ -42,8 +42,8 @@ export interface SceneArt {
   reducedMotion: boolean;
   /** Whether the kids' outlines boil (D-108); reduced motion always stills them. */
   boil: boolean;
-  /** The Garden's drop target (GUI_MVP §15.1, from Send home's §13): Codex's tokens and its ink. */
-  home?: GardenTargetArt | undefined;
+  /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
+  holdMs?: number | undefined;
 }
 
 /** A screen box, CSS px. */
@@ -68,8 +68,6 @@ export interface RecipeView {
 /** The partner mark (§25.1): CSS px, so divided by the zoom; paper under ink. */
 const MARK = { offset: 4, corner: 8, paper: 5, ink: 2, entryMs: 80, paperColour: 0xfff1d5, inkColour: 0x1a1a1a };
 
-/** How far above the finger a held kid floats, so the finger doesn't hide it (world units; y grows downward, so it is subtracted). */
-const HOLD_LIFT = 70;
 /** A costume no kid has needed for this long is released (ROSTER-SCALE). */
 const RELEASE_AFTER_MS = 15_000;
 /** Dragging a kid within this many CSS px of a screen edge scrolls the map that way. */
@@ -276,9 +274,11 @@ export class MapScene {
       camera: this.camera,
       cam: this.cam,
       screen: () => app.screen,
-      ground: { x: art.map.garden.x, y: art.map.garden.y },
-      garden: art.home,
+      plots: art.map.plots,
+      plotKids: content.balance.planting.maxKids,
       farm: art.farm,
+      lift: HOLD_LIFT,
+      dwellMs: art.holdMs ?? 400,
       held: () => (this.drag ? { kidId: this.drag.kidId, spot: this.drag.spot, finger: this.dragScreen, interrupted: !!this.drag.interrupted } : null),
       inputPaused: () => this.inputPaused,
     });
@@ -312,7 +312,7 @@ export class MapScene {
       this.still = e.matches;
       this.rareLayer.reducedMotion = e.matches;
     });
-    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.targets.layer, this.rareLayer.root, this.kidLayer);
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer);
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -425,7 +425,7 @@ export class MapScene {
     return { view: this.recipeNow, mark: this.partnerMark.getLocalBounds().width > 0 };
   }
 
-  /** The Send home target's state (tests). */
+  /** The state of the plot or field under a held kid (tests). */
   get homeState(): HomeState {
     return this.targets.state;
   }
@@ -809,11 +809,11 @@ export class MapScene {
    */
   private startPinch(e: FederatedPointerEvent): boolean {
     if (this.inputPaused) return false;
-    // A second finger during a drag resets any field's dwell, for good this gesture: a release
-    // then keeps the kid (§22.4; Codex review, #90).
+    // A second finger during a drag resets every dwell, for good this gesture: a release over a
+    // plot or a field then keeps the kid (§22.4; Codex review, #90).
     if (this.drag && e.pointerId !== this.drag.pointerId) {
       this.drag.interrupted = true;
-      this.targets.resetFields();
+      this.targets.reset();
     }
     if (this.cam.isPinching()) return true;
     // A press past its tap window is a drag even if no frame has promoted it yet (Codex review, PR #83).
@@ -1176,7 +1176,7 @@ export class MapScene {
     // Not a tap after all: a drag that never sounded gets its pick-up now, then its drop.
     if (tap) for (const fn of this.gestureListeners) fn('drag');
     const w = this.toWorld(e);
-    // Released over the Garden or a field: farming, planted, or kept on the map, put down clear
+    // Released over a plot or a field: planted, farming, or kept on the map, put down clear
     // of partners, never fusing (§§13.1, 22.4). Exactly one command is ever sent.
     const release = this.targets.release(w, this.clock);
     if (release?.to === 'map') {
@@ -1185,7 +1185,7 @@ export class MapScene {
     }
     if (release) {
       const { kidId, spot } = this.drag;
-      this.pending.push(release.to === 'garden' ? { type: 'plant', kidIds: [kidId] } : { type: 'farm', field: release.field, kidIds: [kidId], ...(release.food ? { food: release.food } : {}) });
+      this.pending.push(release.to === 'plot' ? { type: 'plant', kidIds: [kidId], plot: release.plot } : { type: 'farm', field: release.field, kidIds: [kidId], ...(release.food ? { food: release.food } : {}) });
       this.placing.set(kidId, spot);
       this.views.get(kidId)?.dropped();
       this.endHeld();
@@ -1232,8 +1232,8 @@ export class MapScene {
   }
 
   /**
-   * The kid under the finger at world point `p` (D-051). None over a usable Garden target,
-   * where the drop goes home instead (§13.1). Only kids that are drawn: one still waiting
+   * The kid under the finger at world point `p` (D-051). None over a plot or a field, where the
+   * drop goes in instead (§15.1). Only kids that are drawn: one still waiting
    * for its costume is invisible, so it can't be a target (Codex review, PR #66).
    */
   private dropTargetAt(p: { x: number; y: number }): number | undefined {
@@ -1450,7 +1450,7 @@ export class MapScene {
       return { rider, others };
     });
     const home = this.targets.update(this.clock);
-    if (home) for (const fn of this.homeListeners) fn(home);
+    for (const fn of this.homeListeners) fn(home);
     // Motion marks only when the player is zoomed in enough to read them (D-100).
     const marks = this.cam.factor >= (this.art.rig.marksMinZoom ?? 0);
     for (const k of kids) {
@@ -1499,6 +1499,9 @@ export class MapScene {
         view.play('spawn');
       }
       view.update(at.x, at.y, k.activity, false, dt);
+      // Sitting down, getting up, or just let go over a seat: on the decoration, not behind it.
+      const seat = this.seatOf(k, at);
+      if (seat !== null) view.root.zIndex = Math.max(view.root.zIndex, seat);
     }
     this.decorationsView.settle();
     this.placeMarks();
@@ -1532,6 +1535,20 @@ export class MapScene {
     for (const fn of this.frameListeners) fn();
   }
 
+  /** How deep the seat is that kid `k`, drawn at `at`, is getting onto or off, or null. */
+  private seatOf(k: Kid, at: { x: number; y: number }): number | null {
+    const { sites } = this.game;
+    const depth = (site: number, order: number) => (order < 0 ? null : this.decorationsView.slotDepth(site, order));
+    const v = k.activity;
+    if (v.kind === 'visit' && v.phase !== 'approach') return depth(v.site, sites[v.site]?.slots.findIndex((s) => s.id === v.slot) ?? -1);
+    if (!this.placing.has(k.id)) return null;
+    for (const [i, s] of sites.entries()) {
+      const order = s.slots.findIndex((q) => q.x === at.x && q.y === at.y);
+      if (order >= 0) return depth(i, order);
+    }
+    return null;
+  }
+
   /** The map's own frame: the wind, the water, the cottage, and what fades over a kid behind it. */
   private updateMap(wind: number | null, dt: number): void {
     const { width, height } = this.app.screen;
@@ -1543,8 +1560,10 @@ export class MapScene {
     const add = (x: number, y: number, face: { x: number; y: number }, site: number | null) => behind.push({ x, y, faceX: x + face.x, faceY: y + face.y, site });
     for (const k of this.game.state.world.kids) {
       const v = this.views.get(k.id);
-      if (!v || this.drag?.kidId === k.id || this.arriving.has(k.id)) continue;
-      const seat = k.activity.kind === 'visit' && k.activity.phase === 'stay' ? k.activity.site : null;
+      // One just let go is behind nothing until the sim has put it down: maybe on this very bench (owner, D-129).
+      if (!v || this.drag?.kidId === k.id || this.placing.has(k.id) || this.arriving.has(k.id)) continue;
+      // Nor is one that sits down on it or gets up from it.
+      const seat = k.activity.kind === 'visit' && k.activity.phase !== 'approach' ? k.activity.site : null;
       add(v.root.x, v.root.y, v.faceAt, seat);
     }
     for (const f of this.game.state.fields) {

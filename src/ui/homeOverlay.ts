@@ -3,9 +3,9 @@ import type { HomeView } from '../render/dropTargets';
 import { el, icon } from './dom';
 
 // The planting overlay (D-061, docs/archive/GUI_MVP.md §15.1, Codex's design; it began as Send
-// home's, §13.1): the target over the Garden, the pointer mark, and the label that explains
-// each state. It never takes input and never moves the camera; the scene draws the tether
-// beneath the kids.
+// home's, §13.1): the outline of the plot or field under a held kid, the pointer mark, and the label
+// that explains each state. It shows only while the kid is held over the place (owner, D-129), never
+// takes input and never moves the camera.
 
 type Box = { left: number; top: number; right: number; bottom: number };
 
@@ -20,38 +20,33 @@ const tokens = () =>
 
 const MAX_KIDS = 5;
 
-/** The label's three lines for each state (GUI_MVP §15.1); `n` is the 1-based plot, `c` its kids. */
-export function plantLabel(v: Pick<HomeView, 'state' | 'plot' | 'busy'>): [string, string, string] {
-  if (v.busy === 'full') return ['All plots are full.', 'Release to keep this kid.', 'Tap a full plot to Start growing.'];
-  if (v.busy === 'growing') return ['All plots are growing.', 'Release to keep this kid.', 'Check the Garden for time left.'];
-  const n = (v.plot?.index ?? 0) + 1;
-  const c = v.plot?.count ?? 0;
-  if (v.state === 'ready') return ['Release to add this kid', `Plot ${n}: ${c} → ${c + 1} / ${MAX_KIDS}.`, 'Start growing separately at 3–5.'];
-  if (v.state === 'waiting') return ['Keep holding…', 'Release early to place normally.', `Plot ${n}: ${c} / ${MAX_KIDS} kids.`];
-  return [`Add to Plot ${n}`, 'Hold here, then release.', 'Leaves map now. Take out before growing.'];
+/** The label's three lines over a plot (GUI_MVP §15.1). */
+export function plantLabel(p: NonNullable<HomeView['plot']>, state: HomeView['state']): [string, string, string] {
+  const n = p.index + 1;
+  if (p.kind === 'full') return [`Plot ${n} is full.`, 'Release to keep this kid.', 'Tap the plot to start growing.'];
+  if (p.kind === 'growing') return [`Plot ${n} is growing.`, 'Release to keep this kid.', 'Tap the plot for the time left.'];
+  if (p.kind === 'ready') return [`Plot ${n} is ready.`, 'Release to keep this kid.', 'Tap the plot to meet its kid.'];
+  if (state === 'ready') return ['Release to add this kid', `Plot ${n}: ${p.count} → ${p.count + 1} / ${MAX_KIDS}.`, 'Start growing separately at 3–5.'];
+  return [`Add to Plot ${n}`, 'Keep holding, then release.', `${p.count} / ${MAX_KIDS} kids. It leaves the map.`];
 }
 
-/** A food field's label (D-069, GUI_MVP §22.4): Codex's exact lines for each state. */
+/** Over a food field (D-069, GUI_MVP §22.4): Codex's lines for each state. */
 export function fieldLabel(f: NonNullable<HomeView['field']>, state: HomeView['state']): [string, string, string] {
   const n = f.index + 1;
   if (f.kind === 'noFood') return ['Choose a food first.', 'Release to keep this kid.', `Tap Field ${n}, then Choose food.`];
   if (f.kind === 'hated') return [`${f.kidName} won’t farm ${f.foodName}.`, 'This is a hated food.', 'Release to keep this kid on the map.'];
   if (f.kind === 'full') return [`Field ${n} is full.`, 'Release to keep this kid.', 'Take a farming kid back to make room.'];
   if (state === 'ready') return ['Release to start farming', `${f.foodName} · Field ${n}`, 'Take this kid back from the field’s sheet.'];
-  if (state === 'waiting') return ['Keep holding…', 'Release early to keep this kid.', `Field ${n}: ${f.count} / ${f.limit} kids farming.`];
-  if (f.kind === 'favourite') return ['Favourite · Farms faster', `Field ${n}: ${f.foodName}. Hold, then release.`, 'No Materials while farming. Take back any time.'];
-  return [`Farm ${f.foodName} in Field ${n}`, 'Hold here, then release.', 'No Materials while farming. Take back any time.'];
+  return [`Farm ${f.foodName} in Field ${n}`, 'Keep holding, then release.', f.kind === 'favourite' ? 'Its favourite: it farms faster.' : `${f.count} / ${f.limit} kids. No Materials while farming.`];
 }
 
 /** Every label the target can show, worst cases included, for sizing it once. */
 const ALL_LABELS: [string, string, string][] = [
   // A 24-letter name and the longest food (Berry jam), for the fields' labels.
-  fieldLabel({ index: 3, food: 'berry_jam', foodName: 'Berry jam', count: 3, limit: 4, kind: 'hated', kidName: 'W'.repeat(24) }, 'shown'),
-  fieldLabel({ index: 3, food: 'berry_jam', foodName: 'Berry jam', count: 3, limit: 4, kind: 'favourite', kidName: '' }, 'shown'),
-  fieldLabel({ index: 3, food: 'berry_jam', foodName: 'Berry jam', count: 3, limit: 4, kind: 'ok', kidName: '' }, 'shown'),
-  ...(['shown', 'waiting', 'ready'] as const).map((state) => plantLabel({ state, plot: { index: 3, count: 4 }, busy: null })),
-  plantLabel({ state: 'shown', plot: null, busy: 'full' }),
-  plantLabel({ state: 'shown', plot: null, busy: 'growing' }),
+  ...(['noFood', 'hated', 'full', 'favourite', 'ok'] as const).flatMap((kind) =>
+    (['waiting', 'ready'] as const).map((state) => fieldLabel({ index: 3, food: 'berry_jam', foodName: 'Berry jam', count: 3, limit: 4, kind, kidName: 'W'.repeat(24) }, state)),
+  ),
+  ...(['ok', 'full', 'growing', 'ready'] as const).flatMap((kind) => (['waiting', 'ready'] as const).map((state) => plantLabel({ index: 3, count: 4, kind }, state))),
 ];
 
 const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -149,8 +144,9 @@ export class HomeOverlay {
     };
     set(this.outer, 1);
     set(this.inner, 5);
-    // A field that won't take the kid shows a warning, never a timer or a check (§22.4).
-    const refused = !!v.field && v.field.kind !== 'ok' && v.field.kind !== 'favourite';
+    // A place that won't take the kid shows a warning, never a timer or a check (§22.4).
+    const kind = v.plot?.kind ?? v.field?.kind;
+    const refused = kind !== 'ok' && kind !== 'favourite';
     this.target.dataset.refused = String(refused);
     const want = refused ? 'icon_warning' : v.state === 'ready' ? 'icon_check' : v.state === 'waiting' ? 'icon_timer' : '';
     if (this.stateIcon.dataset.icon !== want) {
@@ -158,7 +154,8 @@ export class HomeOverlay {
       this.stateIcon.replaceChildren(...(want ? [icon(want, '', 'ui-icon-20')] : []));
     }
     if (v.point) Object.assign(this.mark.style, { left: `${v.point.x}px`, top: `${v.point.y}px` });
-    this.setText(v.field ? fieldLabel(v.field, v.state) : plantLabel(v));
+    if (v.plot) this.setText(plantLabel(v.plot, v.state));
+    else if (v.field) this.setText(fieldLabel(v.field, v.state));
     const at = this.place(t, v.held);
     if (at) Object.assign(this.label.style, { left: `${at.x}px`, top: `${at.y}px` });
   }

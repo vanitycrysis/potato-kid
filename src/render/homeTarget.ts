@@ -1,14 +1,13 @@
-// The Send home drop target (D-048, docs/archive/GUI_MVP.md §13.1, Codex's design): a fixed
-// rectangle over the Garden, armed only by a continuous dwell of the raw pointer while the
+// One place a held kid can be let go into, a plot or a field (docs/archive/GUI_MVP.md §13.1, Codex's
+// design; it began as Send home's, D-048): a fixed rectangle, armed only by a continuous dwell of the raw pointer while the
 // camera holds still. Pure, so its rules are unit-tested.
 
 export type HomeState = 'hidden' | 'shown' | 'waiting' | 'ready';
 
 export interface HomeSpec {
-  /** [left, top, right, bottom] relative to the Garden's world ground point. */
+  /** [left, top, right, bottom] relative to the place's world ground point. */
   rectRelativeWorld: [number, number, number, number];
   dwellMs: number;
-  minimumProjectedSidePx: number;
 }
 
 export interface Rect {
@@ -24,11 +23,11 @@ export class HomeTarget {
   private current: HomeState = 'hidden';
 
   constructor(
-    garden: { x: number; y: number },
+    ground: { x: number; y: number },
     private readonly spec: HomeSpec,
   ) {
     const [l, t, r, b] = spec.rectRelativeWorld;
-    this.rect = { minX: garden.x + l, minY: garden.y + t, maxX: garden.x + r, maxY: garden.y + b };
+    this.rect = { minX: ground.x + l, minY: ground.y + t, maxX: ground.x + r, maxY: ground.y + b };
   }
 
   get state(): HomeState {

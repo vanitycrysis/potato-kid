@@ -6,7 +6,7 @@ import type { Content } from './content/types';
 import { handleBack } from './platform/back';
 import { Lifecycle } from './platform/lifecycle';
 import { exportedNames, TextureStore } from './render/art';
-import { MapScene, type SceneArt } from './render/scene';
+import { MapScene } from './render/scene';
 import { SaveManager } from './save/manager';
 import { SettingsStore, type Settings } from './save/settings';
 import { PreferencesStorage } from './save/storage';
@@ -88,7 +88,7 @@ async function boot(): Promise<void> {
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       boil,
-      home: homeArt(),
+      holdMs: (uiData?.mvp as { sendHome?: { target: { dwellMs: number } } } | undefined)?.sendHome?.target.dwellMs,
     },
     loaded.state ?? undefined,
   );
@@ -180,24 +180,6 @@ async function boot(): Promise<void> {
   });
 
   exposeHooks();
-}
-
-/** Codex's Send home tokens (GUI_MVP §13), if this art delivery has them. */
-function homeArt(): SceneArt['home'] {
-  const sh = (uiData?.mvp as { sendHome?: SendHomeTokens } | undefined)?.sendHome;
-  const ink = uiData?.palette?.ink;
-  if (!sh || !ink) return undefined;
-  return {
-    target: sh.target,
-    tether: sh.target.tether,
-    ink,
-  };
-}
-
-type HomeArt = NonNullable<SceneArt['home']>;
-
-interface SendHomeTokens {
-  target: HomeArt['target'] & { tether: HomeArt['tether'] };
 }
 
 function calmed(c: Content): Content {

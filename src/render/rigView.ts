@@ -103,11 +103,7 @@ export class KidRigView {
     this.canvas.position.set(-rig.groundAnchor[0], -rig.groundAnchor[1]);
     this.wildType = wild?.types[kid.type];
     if (this.wildType) {
-      // From the drawing's own box: the lifetime box less the margin motion added to it.
-      const m = rig.marginPx ?? [0, 0, 0, 0];
-      const [l, t, r, b] = [this.wildType.lifetimeBoundsPx[0] + m[0], this.wildType.lifetimeBoundsPx[1] + m[1], this.wildType.lifetimeBoundsPx[2] - m[2], this.wildType.lifetimeBoundsPx[3] - m[3]];
-      const cx = (l + r) / 2;
-      this.wildAnchors = { head_top: [cx, t + 14], torso: [cx, (t + b) / 2 + 20], hand_right: [r - 16, (t + b) / 2 + 20], face_centre: this.wildType.faceAnchorPx };
+      this.wildAnchors = wildAnchorsOf(this.wildType, rig.marginPx);
     }
     // A wild body replaces every shared body and costume layer: no legacy prop over it.
     const costume = this.wildType ? undefined : rig.costumes[kid.type];
@@ -612,6 +608,14 @@ export class KidRigView {
     const r = ((this.kid.id * 9301 + 49297) % 233280) / 233280;
     return lo + r * (hi - lo);
   }
+}
+
+/** A wild kid's points for marks: of the drawing's own box, the lifetime box less the margin motion added to it, and of its face. */
+export function wildAnchorsOf(own: WildData['types'][string], margin: KidRig['marginPx']): Record<string, Vec2> {
+  const m = margin ?? [0, 0, 0, 0];
+  const [l, t, r, b] = [own.lifetimeBoundsPx[0] + m[0], own.lifetimeBoundsPx[1] + m[1], own.lifetimeBoundsPx[2] - m[2], own.lifetimeBoundsPx[3] - m[3]];
+  const cx = (l + r) / 2;
+  return { head_top: [cx, t + 14], torso: [cx, (t + b) / 2 + 20], hand_right: [r - 16, (t + b) / 2 + 20], face_centre: own.faceAnchorPx };
 }
 
 /** A clip's frame at 	ime seconds (looping or held at its end), as the map plays it. */
