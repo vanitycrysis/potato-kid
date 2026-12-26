@@ -451,9 +451,17 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
         expect(Math.abs(note.x + note.width / 2 - w / 2)).toBeLessThan(1.5);
         expect(note.y).toBeGreaterThanOrEqual(0);
         expect(note.y + note.height).toBeLessThanOrEqual(h);
-        const [paper, go, close] = [await box('.arrival-paper'), await box('.arrival-continue'), await box('.arrival-close')];
-        expect(go.x).toBeGreaterThan(paper.x);
-        expect(go.x + go.width).toBeLessThan(paper.x + paper.width);
+        const [go, close] = [await box('.arrival-continue'), await box('.arrival-close')];
+        // Its words are never drawn smaller than can be read: on a short screen the plain column is up.
+        const stage = (await page.evaluate(() => window.__PK__!.arrival()))!.layout === 'portrait';
+        if (h > 540) expect(stage).toBe(true);
+        const fit = await popup(page).evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue('--fit') || '1'));
+        expect(fit).toBeGreaterThanOrEqual(stage ? 0.72 : 1);
+        if (stage) {
+          const paper = await box('.arrival-paper');
+          expect(go.x).toBeGreaterThan(paper.x);
+          expect(go.x + go.width).toBeLessThan(paper.x + paper.width);
+        }
         expect(go.height).toBeGreaterThanOrEqual(43.5);
         expect(Math.min(close.width, close.height)).toBeGreaterThanOrEqual(43.5);
         expect(close.y).toBeGreaterThanOrEqual(0);

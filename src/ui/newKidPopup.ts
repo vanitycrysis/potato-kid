@@ -58,19 +58,22 @@ const COMPACT_MIN_WIDTH = 520;
 /** How the panel is laid out (§27.4): portrait, compact (sprite left), or the single-column fallback. */
 export type Layout = { mode: 'portrait' | 'compact' | 'fallback'; sprite: number };
 
+function plainColumn(): Layout {
+  return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(Math.min(360, safeWidth()) - 48))) };
+}
+
 function layoutNow(kind: Kind): Layout {
   const w = safeWidth() + 16;
   const h = window.innerHeight;
   // The designed note (D-126) is drawn 412 px wide and scaled to the screen; where that would
   // make it too small, or the whole page scrolls, a plain single column.
-  const content = Math.min(360, w - 16) - 48;
   const page = document.documentElement.dataset.hudFit === 'page';
   if (h > 520 && !page && w / STAGE_WIDTH >= STAGE_MIN_SCALE) return { mode: 'portrait', sprite: STAGE_SPRITE[kind] };
-  if (h > 520) return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(content))) };
+  if (h > 520) return plainColumn();
   // The compact panels by the height left below any banner, within the safe insets (§27.4):
   // 280 high with a 192 sprite, else 224 with a 128 one, else the single column.
   const room = safeHeight();
-  if (w - 16 < COMPACT_MIN_WIDTH || room < 224) return { mode: 'fallback', sprite: Math.max(48, Math.min(144, Math.floor(content))) };
+  if (w - 16 < COMPACT_MIN_WIDTH || room < 224) return plainColumn();
   return { mode: 'compact', sprite: room < 280 ? 128 : 192 };
 }
 
@@ -212,6 +215,7 @@ export class NewKidPopup {
     o.dialog.classList.toggle('is-compact', layout.mode === 'compact');
     o.dialog.classList.toggle('is-fallback', layout.mode === 'fallback');
     o.dialog.classList.toggle('is-short', layout.mode === 'compact' && layout.sprite < 192);
+    if (layout.mode !== 'portrait') o.dialog.style.removeProperty('--fit');
     // The same portrait, resized: a greeting under way goes on where it was (§27.4).
     o.sprite.resize(layout.sprite);
     o.art.replaceChildren(this.dressed(o.meeting, o.sprite, layout));
@@ -230,7 +234,9 @@ export class NewKidPopup {
     let k = Math.min(wide, room / tall);
     // Drawn that small, Continue stays 44 px high (Codex review, #166): that much is not scaled.
     if (k < 44 / CONTINUE_HEIGHT) k = Math.min(wide, (room - 44) / Math.max(1, tall - CONTINUE_HEIGHT));
-    s.setProperty('--fit', String(Math.max(0.5, k)));
+    // Too short for its words to be read (Codex review, #166): the plain column, which scrolls.
+    if (k < STAGE_MIN_SCALE) return this.relayout(plainColumn());
+    s.setProperty('--fit', String(k));
   }
 
   /** A Rare's portrait moves in its sleeve in the plain layouts, as everywhere else (D-094, §27.7). */
@@ -340,7 +346,7 @@ export class NewKidPopup {
     this.open = { meeting: m, scrim, dialog, sprite, art, idle: GREETING_IDLE_S - FIRST_WAVE_S[kind], reduced, layout, kind };
     this.scaleToFit();
     title.focus({ preventScroll: true });
-    if (layout.mode === 'portrait') enter(kind, dialog, wasDim ? null : scrim);
+    if (this.open.layout.mode === 'portrait') enter(kind, dialog, wasDim ? null : scrim);
   }
 
   private acknowledge(): void {

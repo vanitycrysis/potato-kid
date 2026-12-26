@@ -165,7 +165,7 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     const card = page.getByRole('dialog', { name: 'Potato Kid' });
     await expect(card.getByRole('button', { name: 'View field' })).toBeVisible();
     await page.evaluate((i) => window.__PK__!.debugCommand!({ type: 'unfarm', field: 0, kidId: i }), id);
-    await expect(card.locator('.kid-card-where')).toHaveText(/^On your map · Kid \d+$/);
+    await expect(card.locator('.kid-card-where')).toHaveText(/^On your map · Kid\s\d+$/);
     // Drawn on the map again, by the Garden.
     expect(await page.evaluate((i) => window.__PK__!.presentationOf(i), id)).toBeDefined();
     await expect(card.locator('.kid-card-income')).toContainText('Materials / h');

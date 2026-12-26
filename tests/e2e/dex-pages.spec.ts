@@ -21,14 +21,17 @@ test('back from a kid’s page, the list is where it was', async ({ page }) => {
   await expect.poll(() => body.evaluate((n) => n.scrollTop)).toBeGreaterThan(200);
 });
 
-for (const width of [320, 360, 412]) {
-  test(`${width} px: a Rare’s sparkles keep clear of its facts and inside the page`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 740 });
+for (const [width, opened] of [[320, 320], [360, 360], [412, 412], [320, 740]] as const) {
+  test(`${width} px, opened at ${opened}: a Rare’s sparkles keep clear of its facts and inside the page`, async ({ page }) => {
+    await page.setViewportSize({ width: opened, height: 740 });
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.evaluate(() => window.__PK__!.debugKnow!('rainbow'));
     await page.locator('[data-nav=dex]').click();
     await page.locator('.page-tab', { hasText: 'Rares' }).click();
     await page.locator('.dex-tile[data-kid=rainbow]').click();
+    await expect(page.locator('.sheet[role=dialog] .kid-top-facts')).toBeVisible();
+    // Turned while the page is open, it is laid out anew (Codex review, #166).
+    if (opened !== width) await page.setViewportSize({ width, height: 740 });
     const box = async (l: string) => (await page.locator(`.sheet[role=dialog] ${l}`).boundingBox())!;
     const [art, facts, body] = [await box('.kid-top .portrait-sleeve img'), await box('.kid-top-facts'), await box('.sheet-body')];
     expect(art.x).toBeGreaterThanOrEqual(body.x);

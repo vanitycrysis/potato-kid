@@ -521,11 +521,11 @@ export class KidCard {
         const gone = !at;
         s.setTitle(this.displayName());
         const foodName = farm?.food ? (this.food(farm.food)?.name ?? farm.food) : '';
-        const place = farm ? `Farming ${foodName} · Field ${farm.field + 1} · Kid ${this.ordinal()}` : `${this.seen!.name ? this.typeName(type) : 'On your map'} · Kid ${this.ordinal()}`;
+        const place = farm ? `Farming ${foodName} · Field ${farm.field + 1} · Kid\u00a0${this.ordinal()}` : `${this.seen!.name ? this.typeName(type) : 'On your map'} · Kid\u00a0${this.ordinal()}`;
         if (where.textContent !== place) where.textContent = place;
         status.update();
         if (at) {
-          const t = farm ? '0 Materials while farming.' : `Earns ${formatRate(this.game.incomeOfKid(kid!) * 3600)} Materials / h`;
+          const t = farm ? '0 Materials while farming.' : `Earns ${formatRate(this.game.incomeOfKid(kid!) * 3600)} Materials\u00a0/\u00a0h`;
           if (income.textContent !== t) income.textContent = t;
         }
         // Its rate, and whether this food is its favourite (§22.6).

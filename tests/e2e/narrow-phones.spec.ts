@@ -18,6 +18,20 @@ const food = async (page: Page) => {
   await page.getByRole('dialog').getByRole('button', { name: /^View field/ }).first().click();
 };
 
+const bias = async (page: Page) => {
+  // Its button is at its longest once it is built.
+  await page.evaluate(() => window.__PK__!.debugCommand!({ type: 'upgrade', building: 'bias' }));
+  await tool(page, 'bias');
+};
+const review = async (page: Page) => {
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    for (const [i, t] of ['plain', 'firefighter'].entries()) pk.debugCommand!({ type: 'plant', plot: 0, kidIds: [pk.debugAdd!(t, 1500 + 150 * i, 2500)] });
+  });
+  await tab(page, 'Plots');
+  await page.getByRole('dialog').getByRole('button', { name: /plot/i }).first().click();
+};
+
 const PAGES: [string, (page: Page) => Promise<void>][] = [
   ['Notebook', (p) => nav(p, 'notebook')],
   ['Pantry', (p) => tool(p, 'pantry')],
@@ -33,6 +47,16 @@ const PAGES: [string, (page: Page) => Promise<void>][] = [
     async (p) => {
       await food(p);
       await p.locator('.field-change-food').click();
+    },
+  ],
+  ['Spawn bias, built', bias],
+  ['Compendium', (p) => tool(p, 'compendium')],
+  ['A plot being filled', review],
+  [
+    'A kid in the Dex',
+    async (p) => {
+      await nav(p, 'dex');
+      await p.locator('.dex-tile[data-kid=plain]').click();
     },
   ],
 ];
@@ -80,11 +104,48 @@ for (const width of [320, 360, 390]) {
       await open(page);
       await page.waitForTimeout(450);
       expect.soft(await faults(page), name).toEqual([]);
-      await page.keyboard.press('Escape');
-      await expect(page.locator('.sheet[role=dialog]')).toHaveCount(0);
+      // A plot's own page goes back to the plots first.
+      await expect(async () => {
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.sheet[role=dialog]')).toHaveCount(0, { timeout: 600 });
+      }).toPass();
     }
   });
 }
+
+for (const width of [384, 400]) {
+  test(`${width} px: the arrow to what the Compendium brings stands free (look review, #166)`, async ({ page }) => {
+    await garden(page, width);
+    await tool(page, 'compendium');
+    await page.waitForTimeout(450);
+    const gap = await page.locator('.sheet[role=dialog] .compare').evaluate((n) => {
+      const words = document.createRange();
+      words.selectNodeContents(n.querySelector('.compare-value-small')!);
+      const box = n.getBoundingClientRect();
+      return Math.min(...[...words.getClientRects()].map((r) => r.left)) - (box.left + box.width / 2);
+    });
+    // The arrow is drawn in the middle 12 px of its picture.
+    expect(gap).toBeGreaterThan(8);
+  });
+}
+
+test('360 px: a ripe plot’s Harvest sprout is on one line (look review, #166)', async ({ page }) => {
+  await garden(page, 360);
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.debugCommand!({ type: 'plant', plot: 0, kidIds: ['plain', 'fire', 'snow'].map((t, i) => pk.debugAdd!(t, 1500 + 150 * i, 2500)) });
+    pk.debugCommand!({ type: 'startGrowing', plot: 0 });
+    pk.debugReadySeed!(0, 'gift', true);
+  });
+  await tab(page, 'Plots');
+  const button = page.getByRole('dialog').getByRole('button', { name: 'Harvest sprout' });
+  await expect(button).toBeVisible();
+  expect(await button.evaluate((n) => {
+    const r = document.createRange();
+    r.selectNodeContents(n);
+    return r.getBoundingClientRect().height;
+  })).toBeLessThan(32);
+});
 
 test('360 px: a long amount and a full map stay beside their marks, on one line', async ({ page }) => {
   await garden(page, 360);

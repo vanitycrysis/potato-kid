@@ -297,7 +297,8 @@ export class LazyPortraits {
  */
 export function besideFacts(wrap: HTMLElement): HTMLElement {
   const px = (k: 'width' | 'marginLeft' | 'marginRight') => parseFloat(wrap.style[k]) || 0;
-  const most = window.innerWidth > 400 ? 164 : window.innerWidth > 350 ? 142 : 118;
-  wrap.style.zoom = String(Math.min(1, most / (px('width') + px('marginLeft') + px('marginRight'))));
+  // How much it may take is the style sheet's, so a turned phone has it right at once.
+  wrap.classList.add('is-beside-facts');
+  wrap.style.setProperty('--sleeve', String(px('width') + px('marginLeft') + px('marginRight')));
   return wrap;
 }

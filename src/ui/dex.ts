@@ -550,7 +550,7 @@ export class Dex {
           name,
           tierLabel(k),
           // Per hour: at the slow pacing (D-052) a per-second rate would round to 0.
-          el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials / h`),
+          el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials\u00a0/\u00a0h`),
         ),
       ),
       el('hr', 'page-rule'),
