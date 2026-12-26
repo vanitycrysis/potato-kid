@@ -65,10 +65,9 @@ test.describe('Planting, tapping a plot on the map (GUI_MVP §15.2)', () => {
     // It waits, however long, glowing under its checked sign: nothing comes up by itself.
     await page.waitForTimeout(600);
     expect(await page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('ready');
-    const ready = await page.evaluate(() => window.__PK__!.plots()[0]!);
-    expect(ready.glow).toBe(true);
-    // The sign's paper is at least 41 CSS px across at any zoom (§27.6); zoomed in, larger.
-    expect(ready.signCss!).toBeGreaterThanOrEqual(41 - 0.01);
+    // Its last leaves open first (D-128); the sign's paper is then at least 41 CSS px across at any zoom (§27.6).
+    await expect.poll(() => page.evaluate(() => window.__PK__!.plots()[0]!.glow)).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.__PK__!.plots()[0]!.signCss ?? 0)).toBeGreaterThanOrEqual(41 - 0.01);
     expect(await page.evaluate(() => window.__PK__!.kids().length)).toBe(before);
     await tap(page, at);
     await expect.poll(() => page.evaluate(() => window.__PK__!.plots()[0]!.state)).toBe('empty');
