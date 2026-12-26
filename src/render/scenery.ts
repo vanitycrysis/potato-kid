@@ -72,13 +72,13 @@ export class Bending {
     this.mesh.eventMode = 'none';
   }
 
-  /** Bends it as the wind has it at `t` seconds. */
-  update(t: number): void {
+  /** Bends it as the wind has it at `t` seconds, and `more` besides, by height (0 root, 1 tip). */
+  update(t: number, more?: (u: number) => number): void {
     if (!this.sway) return;
     const { kind, u, x } = this.sway;
     const buffer = this.mesh.geometry.getBuffer('aPosition');
     const xy = buffer.data as Float32Array;
-    for (let v = 0; v < u.length; v++) if (u[v]! > 0) xy[v * 2] = this.rest[v * 2]! + bend(kind, t, u[v]!, x[v]);
+    for (let v = 0; v < u.length; v++) if (u[v]! > 0) xy[v * 2] = this.rest[v * 2]! + bend(kind, t, u[v]!, x[v]) + (more ? more(u[v]!) : 0);
     buffer.update();
   }
 
@@ -149,6 +149,11 @@ export class Scenery {
 
   addCover(c: Cover): void {
     this.extra.push(c);
+  }
+
+  /** How faded the thing at (x, y) is: a robin in the birdhouse goes with it. */
+  alphaAt(x: number, y: number): number {
+    return this.things.find((s) => s.cover.x === x && s.cover.y === y && s.hides)?.cover.nodes[0]!.alpha ?? 1;
   }
 
   /**

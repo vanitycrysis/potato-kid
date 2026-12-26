@@ -1,6 +1,6 @@
 import { type Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
 import type { MapData, Placed } from '../content/artData';
-import { breeze, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, swinging, waterRing } from './breeze';
+import { ropeBow, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, splashRing, swinging, waterRing, type Weight } from './breeze';
 import { Bending, coverOf, type Cover } from './scenery';
 import { gridTriangles, type Sheet } from './sheet';
 
@@ -90,7 +90,7 @@ export class DecorationsView {
   private readonly floating: { node: Sprite; y: number }[] = [];
   private readonly rings: Sprite[] = [];
   private swing: { site: number; x: number; y: number; seat: Sprite; ropes: Mesh<MeshGeometry>[]; much: number } | null = null;
-  private pose = { x: 0, y: 0, k: 1, lean: 0 };
+  private pose = { x: 0, y: 0, k: 1, lean: 0, squash: 0, shift: 0 };
 
   constructor(
     map: MapData,
@@ -180,7 +180,7 @@ export class DecorationsView {
   }
 
   /** How a kid seated at `site` moves with it now, or null where it sits still. */
-  ride(site: number): { x: number; y: number; k: number; lean: number } | null {
+  ride(site: number): ({ x: number; y: number; k: number } & Weight) | null {
     return this.swing?.site === site ? this.pose : null;
   }
 
@@ -188,14 +188,14 @@ export class DecorationsView {
     const s = this.swing!;
     const full = swinging(t);
     const much = s.much;
-    this.pose = { x: full.x * much, y: full.y * much, k: 1 + (full.k - 1) * much, lean: full.lean * much };
+    this.pose = { x: full.x * much, y: full.y * much, k: 1 + (full.k - 1) * much, lean: full.lean * much, squash: full.squash * much, shift: 0 };
     const { x, y, k, lean } = this.pose;
     s.seat.position.set(s.x + x, s.y + SEAT_Y + y);
     s.seat.scale.set(k);
     s.seat.rotation = lean * 0.4;
     s.ropes.forEach((rope, i) => {
       const side = i ? 1 : -1;
-      hang(rope, s.x + side * HOOK.x, s.y + HOOK.y, s.x + x + side * HOOK.x * k, s.y + SEAT_Y - 12 + y, (u) => Math.sin(Math.PI * u) * (3.6 * breeze(t - 0.24 * u, side) + 2.1 * Math.sin((t * Math.PI) / 2 - 2 * u)) * much);
+      hang(rope, s.x + side * HOOK.x, s.y + HOOK.y, s.x + x + side * HOOK.x * k, s.y + SEAT_Y - 12 + y, (u) => ropeBow(t, u, side) * much);
     });
   }
 
@@ -223,10 +223,14 @@ class Bath {
   private readonly ring = new Graphics({ eventMode: 'none' });
   private readonly above = new Graphics({ eventMode: 'none' });
   private readonly drops: Sprite[];
+  /** The little rings the drops make where they fall. */
+  private readonly falls: Sprite[];
 
   constructor(sheet: Sheet, layer: Container) {
     this.drops = Array.from({ length: SPLASH_DROPS }, () => sheet.sprite('drop'));
-    layer.addChild(this.ring, this.above, ...this.drops);
+    this.falls = this.drops.map(() => sheet.sprite('pond_ring'));
+    for (const s of this.falls) s.visible = false;
+    layer.addChild(this.ring, this.above, ...this.falls, ...this.drops);
   }
 
   show(kid: Container, x: number, y: number, depth: number, t: number | null): { hit: number; bob: number } {
@@ -260,6 +264,15 @@ class Bath {
       s.rotation = d.angle;
       s.zIndex = depth + 0.15;
     });
+    this.falls.forEach((s, i) => {
+      const r = t === null ? null : splashRing(i, t);
+      s.visible = r !== null;
+      if (!r) return;
+      s.position.set(x + r.x, y);
+      s.scale.set(0.31 * r.u);
+      s.alpha = 1 - r.u;
+      s.zIndex = depth - 0.004;
+    });
     return move;
   }
 
@@ -268,7 +281,7 @@ class Bath {
     this.kid = null;
     // No longer a mask, it would be drawn as the white shape it is.
     this.ring.visible = this.above.visible = false;
-    for (const s of this.drops) s.visible = false;
+    for (const s of [...this.drops, ...this.falls]) s.visible = false;
   }
 }
 

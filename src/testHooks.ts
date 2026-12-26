@@ -51,7 +51,7 @@ declare global {
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
       debugPose?: (kidId: number, clip: string | null, t?: number) => void;
       /** What a kid's view draws now: its clip's offset, scale and rotation, body and face frames, marks. */
-      drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; stamp: boolean; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
+      drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
       /** Fusion parents still on screen, on their way together (D-101). */
       ghosts?: () => number;
       /** Only with `?debug=1`: suspend, then resume as if `awayMs` passed; resolves after the save. */

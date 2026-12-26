@@ -1,4 +1,4 @@
-import { type Application, Container, type FederatedPointerEvent, Graphics } from 'pixi.js';
+import { type Application, Container, type FederatedPointerEvent, Graphics, Sprite } from 'pixi.js';
 import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
 import type { MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
@@ -14,6 +14,7 @@ import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { Night } from './night';
 import { kidUnder } from './dropTarget';
+import { birdPlaces, BIRD_SHADOW, BirdsView } from './birdsView';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
@@ -180,6 +181,7 @@ export class MapScene {
   /** Types kept loaded however long they are absent: the Garden spawns them all the time. */
   private readonly resident: Set<KidId>;
   private readonly plotsView: PlotsView;
+  private readonly birdsView: BirdsView;
   private readonly fieldsView: FieldsView | null;
   private readonly decorationsView: DecorationsView;
   /** Test-only (`?debug=1`): no sim steps while set, so a frame shows what waits to be applied. */
@@ -294,6 +296,20 @@ export class MapScene {
         }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
     this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
+    this.birdsView = new BirdsView(
+      birdPlaces(art.map),
+      () => {
+        const { asset, canvas, sourcePivot } = art.rig.effects.shadow;
+        const shadow = new Sprite({ texture: art.textures.map.get(asset)!, eventMode: 'none' });
+        shadow.anchor.set(sourcePivot[0] / canvas[0], sourcePivot[1] / canvas[1]);
+        shadow.scale.set(BIRD_SHADOW);
+        return shadow;
+      },
+      this.kidLayer,
+      this.mapView.ground.under,
+      (c) => this.mapView.scenery.addCover(c),
+      () => this.mapView.scenery.alphaAt(birdPlaces(art.map).house.x, birdPlaces(art.map).house.y),
+    );
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
     // The preference can change while the game is open: the rare layer follows it at once.
     const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -1008,7 +1024,7 @@ export class MapScene {
     // It stands behind the door until that is open, then steps out over the sill, a little nearer.
     const out = ease((a.t - ARRIVE_WAIT) / 0.34);
     // Small in the doorway, it comes up to its size as it steps nearer.
-    view.carry({ x: 0, y: 0, k: a.k + (1 - a.k) * ease((at.y - y + 6) / 62), lean: 0 });
+    view.carry({ x: 0, y: 0, k: a.k + (1 - a.k) * ease((at.y - y + 6) / 62), lean: 0, squash: 0, shift: 0 });
     view.root.zIndex = out > 0 ? Math.max(at.y, y + COTTAGE_FRONT + 1) : y + COTTAGE_FRONT / 2;
     // Out of the warm dark of the house.
     const lit = ease((a.t - ARRIVE_WAIT / 2) / 0.89);
@@ -1425,7 +1441,7 @@ export class MapScene {
     // The wind and the water (null: reduced motion holds them still), and the outlines' redraw.
     const wind = this.still ? null : this.clock / 1000;
     const boil = this.art.boil && !this.still ? boilVariant(this.clock) : null;
-    this.plotsView.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom, wind);
+    this.plotsView.update(this.game.state.plots, this.game.growSeconds, this.cam.zoom, wind, dt);
     this.fieldsView?.update(this.game.state.fields, dt, wind, boil);
     this.decorationsView.update(wind, dt, (site) => {
       const rider = kids.find((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay' && this.drag?.kidId !== k.id);
@@ -1468,7 +1484,7 @@ export class MapScene {
         const wet = water === undefined ? null : this.decorationsView.bathe(v.site, order, k.id, k.x, k.y, water, view.root, wind);
         // Its hands are on the water while it hits it: the clip's second frame.
         view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt, wet ? (wet.hit > 0.31 ? 0.15 : 0) : undefined);
-        const ride = wet ? { x: 0, y: wet.bob, k: 1, lean: 0 } : this.decorationsView.ride(v.site);
+        const ride = wet ? { x: 0, y: wet.bob, k: 1, lean: 0, squash: 0, shift: 0 } : this.decorationsView.ride(v.site);
         if (ride) view.carry(ride);
         continue;
       }
@@ -1544,6 +1560,8 @@ export class MapScene {
         if (at && face) add(at.x, at.y, face, null);
       }
     }
+    // The robins keep clear of every kid, one in the hand too.
+    this.birdsView.update(dt, view, z * this.app.renderer.resolution, this.around(behind), wind === null);
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
     // The lit door goes out for a kid coming through it, too (D-045; Codex review, #166).
     for (const id of this.arriving.keys()) {
@@ -1551,6 +1569,22 @@ export class MapScene {
       if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
     }
     this.night.update(width, height, dt, behind);
+  }
+
+  /** Where a robin finds somebody: every kid as it is drawn, walking out of the cottage or in the hand too. */
+  private around(kids: readonly Hidden[]): { x: number; y: number }[] {
+    const all: { x: number; y: number }[] = [...kids];
+    for (const id of this.arriving.keys()) {
+      const v = this.views.get(id);
+      if (v) all.push(v.root);
+    }
+    if (this.drag) all.push(this.drag.spot);
+    return all;
+  }
+
+  /** Test hook: what the map's robins do. */
+  get birdsShown(): ReturnType<BirdsView['shown']> {
+    return this.birdsView.shown();
   }
 
   /** Adds a kid to this frame's `marked`. */

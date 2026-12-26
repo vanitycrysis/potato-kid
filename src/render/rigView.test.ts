@@ -1,7 +1,7 @@
 import 'pixi.js/events';
 import { Container, EventBoundary, Texture, TextureSource, updateRenderGroupTransforms } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
-import { activityEffects, kidRig, kidWild, mapRig, wildAssets, wildPoses, type EventEffect, type KidRig, type WildData } from '../content/artData';
+import { kidRig, kidWild, mapRig, wildAssets, wildPoses, type EventEffect, type KidRig, type WildData } from '../content/artData';
 import type { Kid } from '../sim/world';
 import { KidRigView } from './rigView';
 
@@ -18,7 +18,6 @@ function textures(): Map<string, Texture> {
     else for (const f of (e as EventEffect).frames) size.set(f.asset, (e as EventEffect).canvas);
   }
   for (const t of Object.values(kidWild!.types)) for (const a of wildAssets(t.frames)) size.set(a, kidCanvas);
-  for (const fx of Object.values(activityEffects)) size.set(fx.asset, fx.canvas);
   const out = new Map<string, Texture>();
   for (const [asset, [w, h]] of size) out.set(asset, new Texture({ source: new TextureSource({ width: w, height: h }) }));
   return out;
@@ -74,7 +73,7 @@ describe('where a face is, for what must not cover it (D-045)', () => {
     let moved = 0;
     for (let t = 0; t < 3; t += 0.1) {
       view.update(500, 700, { kind: 'visit', site: 0, slot: 'left', phase: 'stay', left: 9, leg: 1 }, false, 0.1);
-      if (t > 1) view.carry({ x: 9, y: -30, k: 0.9, lean: 0.2 });
+      if (t > 1) view.carry({ x: 9, y: -30, k: 0.9, lean: 0.2, squash: 0.05, shift: 3 });
       const drawn = face.getGlobalPosition();
       const at = view.faceAt;
       expect(500 + at.x + (view.root.x - 500)).toBeCloseTo(drawn.x, 6);
@@ -225,68 +224,61 @@ describe('a wild kid (kid_wild_v1, D-072/D-073)', () => {
     expect(view.presenting.clip).toBe('sleep');
     expect(view.drawn.face).toBe(rig.faces.classic!.states.asleep);
     const worker = new KidRigView(blimp, rig, textures(), false, wild);
-    // Farming (D-089): its own body all along, tamping with its 3 px bob, and the stamp.
-    const seen = new Set<string>();
-    let stamped = false;
-    for (let ms = 0; ms < 1500; ms += 25) {
-      worker.updateFarming(10, 20, ms, 0.025);
+    // Farming (D-128): its own body all along, leaning over with its feet on the ground.
+    let [left, right] = [0, 0];
+    for (let t = 0; t < 3; t += 0.025) {
+      worker.updateFarming(10, 20, t, 0.025);
       expect(worker.drawn.body).toBe(wild.types.blimp!.frames.stand!.asset);
-      seen.add(worker.drawn.offset.join(','));
-      stamped ||= worker.drawn.stamp;
+      [left, right] = [Math.min(left, worker.faceAt.x), Math.max(right, worker.faceAt.x)];
     }
-    expect([...seen].sort()).toEqual(['0,-3', '0,0']);
-    expect(stamped).toBe(true);
+    expect(right - left).toBeGreaterThan(8);
   });
 });
 
-describe('farming (D-089, kid_activity_v1 farm_stomp)', () => {
+describe('farming (D-089, D-128)', () => {
   const farmer = { ...kid, id: 0 } as Kid;
 
-  it('the extension is merged into the rig: the stomp clip, its body frames, its still frame', () => {
-    expect(rig.clips.farm_stomp!.frames).toHaveLength(12);
-    expect(rig.clips.farm_stomp!.fps).toBe(8);
-    for (const body of ['round', 'tall', 'squat', 'bean']) for (const f of ['farm_left', 'farm_right']) expect(rig.bodies[body]!.frames[f]!.asset).toBe(`kid_body_${body}_${f}`);
+  it('the activity extension is merged into the rig: its clips, body frames and still frames', () => {
+    for (const body of ['round', 'tall', 'squat', 'bean']) expect(rig.bodies[body]!.frames.splash_out!.asset).toBe(`kid_body_${body}_splash_out`);
     // Offsets written as "0 0" arrive as vectors.
-    expect(rig.clips.farm_stomp!.frames[0]!.rig!.offsetPx).toEqual([0, 0]);
-    expect(rig.reducedMotion.farm_stomp).toMatchObject({ bodyFrame: 'stand' });
+    expect(rig.clips.decoration_splash!.frames[0]!.rig!.offsetPx).toEqual([0, 0]);
+    expect(rig.reducedMotion.decoration_sitting).toMatchObject({ bodyFrame: 'sit' });
     // Nothing the rig had is replaced.
     expect(rig.bodies.round!.frames.stand!.asset).toBe('kid_body_round_stand');
   });
 
-  it('stomps left, then right, in a 1.5 s loop, with the stamp on each landing only', () => {
+  it('leans over to its right and presses, then to its left, its feet on the ground (D-128)', () => {
     const view = new KidRigView(farmer, rig, textures(), false);
-    const at = (ms: number) => {
-      view.updateFarming(0, 0, ms, 0.001);
-      return { body: view.drawn.body, stamp: view.drawn.stamp };
-    };
-    // Frame n shows for [125 n, 125 n + 125) ms (id 0: no phase).
-    expect(at(10)).toEqual({ body: 'kid_body_round_stand', stamp: false });
-    expect(at(200)).toEqual({ body: 'kid_body_round_farm_left', stamp: false });
-    expect(at(400)).toEqual({ body: 'kid_body_round_stand', stamp: true });
-    expect(at(700)).toEqual({ body: 'kid_body_round_farm_right', stamp: false });
-    expect(at(900)).toEqual({ body: 'kid_body_round_stand', stamp: true });
-    expect(at(1200)).toEqual({ body: 'kid_body_round_stand', stamp: false });
-    expect(at(1500 + 200)).toEqual({ body: 'kid_body_round_farm_left', stamp: false });
-  });
-
-  it('two kids in a field stomp out of step', () => {
-    const a = new KidRigView({ ...kid, id: 1 } as Kid, rig, textures(), false);
-    const b = new KidRigView({ ...kid, id: 2 } as Kid, rig, textures(), false);
-    let differ = 0;
-    for (let ms = 0; ms < 1500; ms += 50) {
-      a.updateFarming(0, 0, ms, 0.05);
-      b.updateFarming(0, 0, ms, 0.05);
-      if (a.drawn.body !== b.drawn.body) differ++;
-    }
-    expect(differ).toBeGreaterThan(0);
-  });
-
-  it('reduced motion: it stands, with no stamp', () => {
-    const view = new KidRigView(farmer, rig, textures(), true);
-    for (let ms = 0; ms < 1500; ms += 25) {
-      view.updateFarming(0, 0, ms, 0.025);
+    view.updateFarming(100, 200, 0, 0.001);
+    const still = view.faceAt;
+    const bent = (view as unknown as { bent: Container }).bent;
+    const at = (t: number) => {
+      view.updateFarming(100, 200, t, 0.001);
       expect(view.drawn.body).toBe('kid_body_round_stand');
-      expect(view.drawn.stamp).toBe(false);
+      // Where a foot stands, 55 px out from the middle and just above the ground anchor.
+      for (const x of [-55, 55]) {
+        const foot = bent.localTransform.apply({ x, y: -4 });
+        expect(Math.hypot(foot.x - x, foot.y + 4)).toBeLessThan(4);
+      }
+      return view.faceAt;
+    };
+    const right = at(0.7);
+    const left = at(2.1);
+    expect(right.x).toBeGreaterThan(still.x + 6);
+    expect(left.x).toBeLessThan(still.x - 4);
+    // It gives as it presses.
+    expect(right.y).toBeGreaterThan(still.y + 3);
+    expect(at(2.95).x).toBeCloseTo(still.x, 1);
+  });
+
+  it('reduced motion: it stands still', () => {
+    const view = new KidRigView(farmer, rig, textures(), true);
+    view.updateFarming(0, 0, null, 0.025);
+    const still = view.faceAt;
+    for (let i = 0; i < 20; i++) {
+      view.updateFarming(0, 0, null, 0.025);
+      expect(view.drawn.body).toBe('kid_body_round_stand');
+      expect(view.faceAt).toEqual(still);
     }
   });
 });

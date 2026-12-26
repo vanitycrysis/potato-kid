@@ -257,14 +257,13 @@ function pick<T>(name: string): T | undefined {
 
 /**
  * Codex's activity extension (kid_activity_v1.json, D-089/D-090): more body frames, clips and
- * still frames for the shared rig and for wild kids, and the effects that go with them. Its
+ * still frames for the shared rig and for wild kids. Its
  * merge contract: add by key, keep every existing key.
  */
 interface ActivityData {
   bodies: Record<string, { frames: Record<string, unknown> }>;
   clips: Record<string, { frames: { rig?: { offsetPx?: Vec2 | string } }[] }>;
   reducedMotion: Record<string, unknown>;
-  effects: Record<string, { asset: string; canvas: Vec2; sourcePivot: Vec2; offsetPx: Vec2; drawLayer: string; onFrames: number[]; opacity: number }>;
   wild: { clips: Record<string, unknown>; reducedMotion: Record<string, unknown> };
 }
 const kidActivity = pick<ActivityData>('kid_activity_v1.json');
@@ -312,9 +311,6 @@ export const kidMotion = pick<MotionData>('kid_motion_v1.json');
  * `kidRig`: they play Codex's frame-swap clips, which need no scale or marks.
  */
 export const mapRig = withMotion(kidRig, kidMotion);
-
-/** The activity effects (kid_activity_v1): a farming stamp, on certain clip frames. */
-export const activityEffects = kidActivity?.effects ?? {};
 
 /** One wild clip frame (kid_wild_v1, D-072/D-073): the stand body, bobbed; the face's state. */
 export interface WildFrame {

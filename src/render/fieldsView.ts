@@ -2,6 +2,7 @@ import { Container, type Sprite, type Texture } from 'pixi.js';
 import type { FarmData, FarmField, KidRig, WildData } from '../content/artData';
 import type { Field } from '../sim/game';
 import { defaultBox, type Box, type Kid, type Look } from '../sim/world';
+import { cropKick, FARM_CRUMBS, FARM_SECONDS, farmCrumb } from './breeze';
 import { KidRigView } from './rigView';
 import { Bending, coverOf, reshape, type Cover } from './scenery';
 import type { Sheet } from './sheet';
@@ -9,8 +10,8 @@ import type { Sheet } from './sheet';
 // The food fields on the map (D-069, GUI_MVP §22.1), as Applebrook has them (D-125): a bought
 // field's bed on the ground, and among the kids its two rows of crops, once it has a food, and its
 // kids on their pads, working. Crops are young until somebody tends them. Locked fields don't
-// exist on the map. Workers are drawn by the same rig as every kid, with the farming step loop;
-// their pads stay put while others come and go.
+// exist on the map. Workers are drawn by the same rig as every kid, pressing the earth down about the
+// plants (D-128), which nod after each press; their pads stay put while others come and go.
 
 type Rect = { left: number; top: number; right: number; bottom: number };
 
@@ -79,6 +80,10 @@ export function assignPads(previous: ReadonlyMap<number, number>, workerIds: rea
 
 /** How large each crop is drawn, by its place in the rows: the near row larger, its middle smaller. */
 const CROP_SCALE = [0.96, 0.96 * 0.92, 0.96, 1.05, 1.05 * 0.92, 1.05];
+/** Astra's study drew the crumbs this much larger than the map does. */
+const CRUMB_SPACE = 0.9;
+/** How near a plant is to feel a kid press the earth. */
+const PRESS_REACH = 190;
 /** The foods that grow as plants, full or young; the others stand still when full. */
 const BENDS = new Set(['berries', 'carrot', 'corn']);
 /** Corn is tall: the near row would hide the far one, and the far one the smallest kids' mouths. */
@@ -89,7 +94,9 @@ interface FieldNode {
   crops: Container[];
   /** What of each crop can reach a worker's face, by its place in the rows. */
   covers: Cover[];
-  bends: Bending[];
+  bends: { bend: Bending; x: number; y: number }[];
+  /** The crumbs of earth each worker sends up. */
+  crumbs: Map<number, Sprite[]>;
   /** What is planted now: the food, and whether it is still young. */
   planted: string;
   food: string | null;
@@ -142,7 +149,6 @@ export class FieldsView {
       node.food = field.food;
       const planted = field.food ? `${field.food}${field.workers.length ? '' : ':young'}` : '';
       if (node.planted !== planted) this.plant(node, site, planted);
-      if (t !== null) for (const c of node.bends) c.update(t);
       // Kids on their pads; a kid whose costume is still loading is drawn once it is ready.
       const ids = field.workers.map((w) => w.id);
       node.pads = assignPads(node.pads, ids, site.workerAdmissionPadOrder);
@@ -150,6 +156,8 @@ export class FieldsView {
         if (ids.includes(id)) continue;
         view.destroy();
         node.views.delete(id);
+        for (const s of node.crumbs.get(id) ?? []) s.destroy();
+        node.crumbs.delete(id);
       }
       for (const w of field.workers) {
         this.looks.set(w.id, { look: w.look, type: w.type });
@@ -165,9 +173,13 @@ export class FieldsView {
           this.kidLayer.addChild(view.root);
         }
         const [fx, fy] = site.workerFeetRelative[pad]!;
-        view.updateFarming(site.worldGround[0] + fx, site.worldGround[1] + fy, this.clock, dt);
+        const [x, y] = [site.worldGround[0] + fx, site.worldGround[1] + fy];
+        const at = t === null ? null : this.round(w.id);
+        view.updateFarming(x, y, at, dt);
         view.boil(boil);
+        if (at !== null) this.throwCrumbs(node, w.id, x, y, at);
       }
+      if (t !== null) for (const c of node.bends) c.bend.update(t, this.pressedBy(node, c));
     });
   }
 
@@ -181,9 +193,44 @@ export class FieldsView {
     // Beds lie flat, so a neighbour's shadow may not fall on one: all shadows first.
     this.root.addChildAt(shadow, 0);
     this.root.addChild(bed);
-    const node: FieldNode = { bed, crops: [], covers: [], bends: [], planted: '', food: null, pads: new Map(), views: new Map() };
+    const node: FieldNode = { bed, crops: [], covers: [], bends: [], crumbs: new Map(), planted: '', food: null, pads: new Map(), views: new Map() };
     this.nodes[i] = node;
     return node;
+  }
+
+  /** Where kid `id` is in its round, each in its own time, so a field's kids never press together. */
+  private round(id: number): number {
+    return (this.clock / 1000 + (id * 1.301) % FARM_SECONDS) % FARM_SECONDS;
+  }
+
+  private throwCrumbs(node: FieldNode, id: number, x: number, y: number, t: number): void {
+    let all = node.crumbs.get(id);
+    if (!all) {
+      all = Array.from({ length: FARM_CRUMBS }, () => this.sheet.sprite('crumb'));
+      node.crumbs.set(id, all);
+      this.kidLayer.addChild(...all);
+    }
+    all.forEach((s, i) => {
+      const c = farmCrumb(i, t);
+      s.visible = c !== null;
+      if (!c) return;
+      s.position.set(x + c.x * CRUMB_SPACE, y + c.y * CRUMB_SPACE);
+      s.scale.set(c.size * CRUMB_SPACE);
+      s.zIndex = y + 0.1;
+    });
+  }
+
+  /** How a plant swings after the kid beside it has pressed the earth, by height, or undefined if nobody is near. */
+  private pressedBy(node: FieldNode, plant: { x: number; y: number }): ((u: number) => number) | undefined {
+    let near: { id: number; right: boolean } | null = null;
+    let nearest = PRESS_REACH;
+    for (const [id, view] of node.views) {
+      const d = Math.hypot(plant.x - view.root.x, (plant.y - view.root.y) * 1.5);
+      if (d < nearest) [nearest, near] = [d, { id, right: plant.x > view.root.x }];
+    }
+    if (!near) return undefined;
+    const { id, right } = near;
+    return (u) => cropKick(this.round(id), right, u);
   }
 
   /** Plants `planted` (a food, `:young` or not) in the field's two rows. */
@@ -211,7 +258,7 @@ export class FieldsView {
         const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], ...(young || BENDS.has(food) ? { plant: 'crop', stiff: 0.12 } : {}) }], x, y);
         b.mesh.position.set(0, 3);
         root.addChild(b.mesh);
-        node.bends.push(b);
+        if (young || BENDS.has(food)) node.bends.push({ bend: b, x, y });
       }
       this.kidLayer.addChild(root);
       node.crops.push(root);
