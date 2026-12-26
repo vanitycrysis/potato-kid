@@ -92,3 +92,40 @@ test('closed in the middle of a turn, the book goes; reduced motion turns nothin
   }, REAL);
   expect(pictures).toBe(0);
 });
+
+for (const wait of [0, 60, 700]) {
+  test(`Back ${wait} ms into a kid's page: the list is where it was, down to its end`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await openDex(page);
+    const seen = await page.evaluate(async ([real, ms]) => {
+      const list = () => document.querySelector<HTMLElement>(real as string)!;
+      list().scrollTop = 1e6;
+      await new Promise((done) => setTimeout(done, 300));
+      const was = list().scrollTop;
+      const tiles = [...list().querySelectorAll<HTMLElement>('.dex-tile[data-kid]')];
+      tiles.at(-1)!.click();
+      await new Promise((done) => setTimeout(done, ms as number));
+      document.querySelector<HTMLElement>('.sheet > .sheet-page-nav .sheet-page-back')!.click();
+      const places = [list().scrollTop];
+      do {
+        await new Promise((done) => requestAnimationFrame(done));
+        places.push(list().scrollTop);
+      } while (document.querySelector('.book-turn'));
+      return { was, places };
+    }, [REAL, wait] as const);
+    expect(seen.was).toBeGreaterThan(200);
+    expect(new Set(seen.places)).toEqual(new Set([seen.was]));
+  });
+}
+
+test('the Tab key goes round the real page while a picture of another turns over it', async ({ page }) => {
+  await openDex(page);
+  const last = await page.evaluate((real) => {
+    document.querySelector<HTMLElement>(`${real} [data-segment=special]`)!.click();
+    const stops = [...document.querySelectorAll<HTMLElement>('.sheet[data-key=dex] button')].filter((b) => !b.closest('.book-turn') && b.tabIndex >= 0 && b.offsetParent);
+    stops[0]!.focus();
+    stops[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+    return { turning: !!document.querySelector('.turn-page'), copy: !!document.activeElement!.closest('.book-turn'), first: document.activeElement === stops[0] };
+  }, REAL);
+  expect(last).toEqual({ turning: true, copy: false, first: false });
+});

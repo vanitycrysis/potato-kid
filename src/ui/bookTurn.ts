@@ -70,7 +70,9 @@ export class BookTurn {
     const old = this.turning ? this.pageOf(this.turn!.to)! : this.add(from);
     if (!old.filled) this.fill(old);
     const shelfAt = this.shelf.hidden ? null : { left: this.shelf.offsetLeft, top: this.shelf.offsetTop, width: this.shelf.offsetWidth };
+    this.writing = true;
     change();
+    this.writing = false;
     // Written, but with the ribbons where the page has them: how it stands when it is still.
     this.settleShelf();
     const back = this.turning && this.turn!.from ? this.pageOf(this.turn!.from) : undefined;
@@ -187,17 +189,21 @@ export class BookTurn {
 
   /** The ribbons over a page that has none, where they were, until the page they belong to has gone by. */
   private float(at: { left: number; top: number; width: number }): void {
+    this.shelf.hidden = false;
     this.shelf.classList.add('is-leaving');
     Object.assign(this.shelf.style, { left: `${at.left}px`, top: `${at.top}px`, width: `${at.width}px` });
   }
 
   private settleShelf(): void {
     this.shelf.classList.remove('is-leaving');
-    this.shelf.style.left = this.shelf.style.top = this.shelf.style.width = '';
+    this.shelf.style.left = this.shelf.style.top = this.shelf.style.width = this.shelf.style.visibility = '';
     this.ribbons.style.zIndex = this.ribbons.style.clipPath = this.ribbons.style.maskImage = '';
     const page = this.pageless;
     if (page !== null) this.shelf.hidden = page;
   }
+
+  /** The book is writing its next page. */
+  private writing = false;
 
   /** Whether the real page has no ribbons, as the book last said. */
   private pageless: boolean | null = null;
@@ -205,7 +211,8 @@ export class BookTurn {
   /** The book says each frame whether its page has ribbons; a turn decides when they come and go. */
   shelfHidden(page: boolean): void {
     this.pageless = page;
-    if (!this.turning) this.shelf.hidden = page;
+    // A page being written is laid out as it will stand, or its list's place would be wrong (Codex review, #167).
+    if (!this.turning || this.writing) this.shelf.hidden = page;
   }
 
   private readonly paint = (): void => {
@@ -220,7 +227,8 @@ export class BookTurn {
     const strip = this.ribbons;
     const left = PAPER.left - this.shelf.offsetLeft - strip.offsetLeft;
     const foot = footerState(turn, this.pages.filter((p) => p.short).map((p) => p.node), { left, line: 1, width: this.stack.clientWidth });
-    this.shelf.hidden = foot.hidden;
+    // Unseen, but with its room kept: the live page under the turn must not move (nor its list).
+    this.shelf.style.visibility = foot.hidden ? 'hidden' : '';
     if (foot.cssText) strip.style.cssText = foot.cssText.replace('100% 100%,0 100%', `100% calc(100% + ${TIPS}px),0 calc(100% + ${TIPS}px)`);
     else strip.style.zIndex = strip.style.clipPath = strip.style.maskImage = '';
     // Pages no turn needs any more.
@@ -245,6 +253,8 @@ function copyOf(node: HTMLElement, view: DOMRect): HTMLElement {
   live.forEach((from, i) => {
     const to = copies[i]!;
     for (const name of ['id', 'name', 'for', 'role', 'data-kid']) to.removeAttribute(name);
+    // Nor a stop for the Tab key, which the sheet counts for itself (Codex review, #167).
+    if (to.tabIndex >= 0) to.tabIndex = -1;
     if (from instanceof HTMLInputElement) (to as HTMLInputElement).value = from.value;
     // Painted with the page it is on, not a frame later.
     if (to instanceof HTMLImageElement) to.decoding = 'sync';
