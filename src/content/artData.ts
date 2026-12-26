@@ -229,6 +229,8 @@ export interface MapData {
     cottage: Sides;
     /** The ground a field takes, and a plot, about their own ground at scale 1. */
     bay: Sides;
+    /** A field's ground with the room its four farming kids need, in world units about its own. */
+    farm: Sides;
     tub: Sides;
     seats: Record<string, MapSeats>;
     /** Closed ground, in world units: the wood's edge, the brook, and pockets with no way out. */

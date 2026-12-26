@@ -471,7 +471,10 @@ for top in range(0, 5376, ROW):
 solids += brook
 rails = [[bx + side * 119 - 14, by - 236, bx + side * 119 + 14, by + 236] for side in (-1, 1)]
 solids += rails
-bays = [[q['x'] - 262 * q['scale'], q['y'] - 262 * q['scale'], q['x'] + 262 * q['scale'], q['y'] + 6] for q in fields]
+# A field's four kids stand 98 either side, 210 and 20 behind its ground (artRules.ts `mapFarm`). The largest
+# kid reaches 98 to a side, 177 up and 14 down: passing kids keep that much away from them (D-039).
+FARM = [-252, -401, 252, 127]
+bays = [[q['x'] + FARM[0], q['y'] + FARM[1], q['x'] + FARM[2], q['y'] + FARM[3]] for q in fields]
 tubs = [[q['x'] - 164 * q['scale'], q['y'] - 142 * q['scale'], q['x'] + 164 * q['scale'], q['y'] + 14] for q in plots]
 seats = [[d['x'] + SEATS[d['definition']]['solid'][i] + 0 if i % 2 == 0 else d['y'] + SEATS[d['definition']]['solid'][i] for i in range(4)] for d in decorations]
 
@@ -514,7 +517,7 @@ walk = (areas == home).sum() / (nx * ny)
 print(f'kids can walk {walk:.0%} of the map with everything bought; {len(closed)} pockets closed;', len(solids), 'things in the way')
 play = dict(outlet=outlet, cottage=[-228, -118, 228, 8], camera=[1536, 2688], seats=SEATS, closed=[[round(v) for v in b] for b in closed],
             edges=[[round(v) for v in b] for b in [[0, 0, 3072, 372], [0, 0, 170, 5376], [0, 5205, 3072, 5376]] + brook + rails],
-            bay=[-262, -262, 262, 7], tub=[-164, -142, 164, 13])
+            bay=[-262, -262, 262, 7], farm=FARM, tub=[-164, -142, 164, 13])
 
 used = {q[0] for ob in objects for q in ob['parts']} | {f[0] for f in flat + glints + lilies} | {'shade'}
 keep = used | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}

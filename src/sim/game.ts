@@ -1137,6 +1137,11 @@ export class Game {
     return ids.length || 1;
   }
 
+  /** How fast kids wander, in world units a second. */
+  get wanderSpeed(): number {
+    return this.content.balance.wander.speed;
+  }
+
   /** A kid's box in the current art, by its look and type (a farming kid's, for its marks and hits). */
   boxOf(look: Look, type?: KidId): Box {
     return this.lookWithBox(look, type).box;

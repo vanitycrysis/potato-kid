@@ -509,6 +509,34 @@ test('a kid walks out of the cottage: the lawn stays drawn, and the cottage neve
   expect(errors).toEqual([]);
 });
 
+test('a kid in front of the cottage: the newborn does not walk through it (D-039, D-125)', async ({ page }) => {
+  const errors = await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.centerOn(1536, 2600);
+    pk.debugAdd!('plain', 1536, 2475);
+  });
+  await page.locator('[data-nav=garden]').click();
+  const before = await page.evaluate(() => window.__PK__!.kids().length);
+  const walked = page.evaluate(
+    (n) =>
+      new Promise<boolean>((done) => {
+        const pk = window.__PK__!;
+        let after = 0;
+        const look = () => {
+          if (pk.map().arriving) return done(true);
+          if (pk.kids().length > n && ++after > 20) return done(false);
+          requestAnimationFrame(look);
+        };
+        look();
+      }),
+    before,
+  );
+  await page.locator('.arrivals-spawn').click();
+  expect(await walked).toBe(false);
+  expect(errors).toEqual([]);
+});
+
 test('a save from a newer app freezes the game and asks for an update (GUI_MVP §10)', async ({ page }) => {
   await page.addInitScript(() => {
     // A slot written by a future schema: the save manager must go read-only, never write.

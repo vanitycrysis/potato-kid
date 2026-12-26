@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { content } from './index';
 import { kidRig, kidWild, mapData, uiData } from './artData';
 import { createWorld } from '../sim/world';
-import { isFree } from '../sim/space';
-import { fieldGrounds, lookTable, bodyBox, mapObstacles, mapOptions, plotGrounds, rigCoverage, uiPaletteCoverage } from './artRules';
+import { intersects, isFree, type Rect, rectAt, standsInAny } from '../sim/space';
+import { fieldGrounds, lookTable, bodyBox, mapFarm, mapObstacles, mapOptions, plotGrounds, rigCoverage, uiPaletteCoverage } from './artRules';
 
 // Names of every exported runtime PNG, as the game loads them.
 const exported = new Set(
@@ -83,6 +83,35 @@ describe('Applebrook as kids walk it (D-125)', () => {
     }
     const near = (x: number, y: number) => [0, 1].some((a) => [0, 1].some((b) => seen.has(`${Math.floor(x / step) + a},${Math.floor(y / step) + b}`)));
     for (const s of sites) for (const q of s.slots) expect(near(q.approach.x, q.approach.y), `${s.id} ${q.id}`).toBe(true);
+  });
+});
+
+describe('farming kids have their own room (D-039, D-125)', () => {
+  const table = lookTable(kidRig!, kidWild);
+  const largest = Math.max(...table.sizes.map((q) => q.scale));
+  const boxes = [...table.bodies.map((b) => b.box), ...Object.values(table.types ?? {})].map((b) => ({ left: b.left * largest, top: b.top * largest, right: b.right * largest, bottom: b.bottom * largest }));
+  const box = { left: Math.min(...boxes.map((b) => b.left)), top: Math.min(...boxes.map((b) => b.top)), right: Math.max(...boxes.map((b) => b.right)), bottom: Math.max(...boxes.map((b) => b.bottom)) };
+  const farm = mapFarm(mapData!);
+
+  it('four of the largest kids in one field never overlap', () => {
+    for (const f of farm.fields) {
+      const kids: Rect[] = f.workerFeetRelative.map(([x, y]) => rectAt(box, x, y));
+      for (const [i, a] of kids.entries()) for (const b of kids.slice(i + 1)) expect(intersects(a, b)).toBe(false);
+    }
+  });
+
+  it('no kid can stand where it would overlap one of them', () => {
+    const grounds = fieldGrounds(mapData!);
+    for (const f of farm.fields) {
+      const [gx, gy] = f.worldGround;
+      const kids = f.workerFeetRelative.map(([x, y]) => rectAt(box, gx + x, gy + y));
+      for (let y = gy - 640; y <= gy + 400; y += 8) {
+        for (let x = gx - 480; x <= gx + 480; x += 8) {
+          if (standsInAny(grounds, x, y)) continue;
+          expect(kids.some((k) => intersects(k, rectAt(box, x, y))), `(${x - gx}, ${y - gy})`).toBe(false);
+        }
+      }
+    }
   });
 });
 

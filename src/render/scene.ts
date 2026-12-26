@@ -6,7 +6,7 @@ import { Game, type Ambient, type Command, type GameEvent, type LookTable, type 
 import { STEP, type Box, type Kid } from '../sim/world';
 import { DecorationsView } from './decorationsView';
 import { dropSlot } from '../sim/visits';
-import { DrawnPositions, rectAt, setPoint, touching } from '../sim/space';
+import { DrawnPositions, gaps, intersects, kidRect, rectAt, setPoint, touching } from '../sim/space';
 import type { TextureStore } from './art';
 import { ease } from './breeze';
 import { MapView } from './mapView';
@@ -918,9 +918,10 @@ export class MapScene {
 
   /** A kid comes out of the cottage: the door opens, and it walks to where it is in the game. */
   private arrive(view: KidRigView, kid: Kid): void {
-    // Its spot must lie before the door for a walk out to make sense (a full lawn can push it far).
+    // Its spot must lie before the door for a walk out to make sense (a full lawn can push it far),
+    // with nobody on the way: kids never overlap (D-039), so then it just appears there.
     const { x, y } = this.art.map.garden;
-    if (this.still || kid.y < y + 60 || Math.hypot(kid.x - x, kid.y - y) > ARRIVE_REACH) {
+    if (this.still || kid.y < y + 60 || Math.hypot(kid.x - x, kid.y - y) > ARRIVE_REACH || !this.wayOutFree(kid)) {
       view.play('spawn');
       return;
     }
@@ -930,6 +931,38 @@ export class MapScene {
     this.kidLayer.addChild(door);
     view.root.mask = door;
     this.arriving.set(kid.id, { t: 0, door });
+  }
+
+  /** Where a kid on its way out to `to` is, `u` (0 to 1) of the way through its walk. */
+  private wayOut(to: { x: number; y: number }, u: number): { x: number; y: number } {
+    // It sets off softly and slows as it gets there; the first of it is straight out of the door.
+    const k = ease(u);
+    const { x, y } = this.art.map.garden;
+    return { x: x + (to.x - x) * k * k, y: y - 14 + (to.y - y + 14) * k };
+  }
+
+  /** Whether no kid stands on a newborn's way out, nor can wander onto it meanwhile. */
+  private wayOutFree(kid: Kid): boolean {
+    const room = this.game.wanderSpeed * (ARRIVE_WAIT + ARRIVE_WALK);
+    const others = this.game.state.world.kids.filter((k) => k.id !== kid.id && !k.held);
+    for (let i = 0; i <= 12; i++) {
+      const at = this.wayOut(kid, i / 12);
+      if (others.some((k) => {
+        const { dx, dy } = gaps(rectAt(kid.box, at.x, at.y), kidRect(k));
+        return dx < room && dy < room;
+      })) return false;
+    }
+    return true;
+  }
+
+  /** Whether another kid (one the player just put down) is where an arriving one is drawn. */
+  private metOnTheWay(kid: Kid, at: { x: number; y: number }, drawn: ReadonlyMap<number, { x: number; y: number }>): boolean {
+    const mine = rectAt(kid.box, at.x, at.y);
+    return this.game.state.world.kids.some((k) => {
+      if (k.id === kid.id || k.id === this.drag?.kidId || this.arriving.has(k.id)) return false;
+      const p = drawn.get(k.id) ?? k;
+      return intersects(mine, rectAt(k.box, p.x, p.y));
+    });
   }
 
   /** The kid is out, or was picked up on its way. */
@@ -945,12 +978,9 @@ export class MapScene {
   /** Where an arriving kid is drawn on its way to `to`. */
   private walkOut(a: { t: number; door: Graphics }, to: { x: number; y: number }, view: KidRigView, dt: number): void {
     a.t += dt;
-    const { x, y } = this.art.map.garden;
+    const { y } = this.art.map.garden;
     const u = Math.min(1, Math.max(0, (a.t - ARRIVE_WAIT) / ARRIVE_WALK));
-    // It sets off softly and slows as it gets there; the first of it is straight out of the door.
-    const k = ease(u);
-    const from = { x, y: y - 14 };
-    const at = { x: from.x + (to.x - from.x) * k * k, y: from.y + (to.y - from.y) * k };
+    const at = this.wayOut(to, u);
     this.mapView.cottage.openFor(at.y < y + 70 ? 0.25 : 0);
     if (at.y > y + 24 && view.root.mask) {
       view.root.mask = null;
@@ -1414,8 +1444,11 @@ export class MapScene {
       const arriving = this.arriving.get(k.id);
       if (arriving) {
         this.walkOut(arriving, at, view, dt);
-        if (arriving.t >= ARRIVE_WAIT + ARRIVE_WALK) this.arrived(k.id);
-        continue;
+        // Someone was put down on its way: it is at its place at once, as with no way out.
+        const met = this.metOnTheWay(k, view.root.position, drawn);
+        if (met || arriving.t >= ARRIVE_WAIT + ARRIVE_WALK) this.arrived(k.id);
+        if (!met) continue;
+        view.play('spawn');
       }
       view.update(at.x, at.y, k.activity, false, dt);
     }
@@ -1429,7 +1462,9 @@ export class MapScene {
       if (!rare && !special && !k.happy) continue;
       if (!this.views.has(k.id)) continue;
       const at = this.drag?.kidId === k.id ? this.drag.spot : (drawn.get(k.id) ?? k);
-      this.mark(k.id, rare, special, at, k.box, k.look.scale, !!k.happy);
+      // On its way out of the cottage, or on the swing, its marks go where it is drawn.
+      const moved = this.arriving.has(k.id) || k.activity.kind === 'visit' ? this.views.get(k.id)!.root : null;
+      this.mark(k.id, rare, special, moved?.position ?? at, k.box, k.look.scale, !!k.happy, moved?.rotation, moved?.scale.x);
     }
     // Farming kids keep their marks where they stand: the happy sun, a rare's sparkle (§22.6;
     // Codex review, #90).
@@ -1467,9 +1502,9 @@ export class MapScene {
   }
 
   /** Adds a kid to this frame's `marked`. */
-  private mark(id: number, rare: boolean, special: boolean, at: { x: number; y: number }, box: Box, scale: number, happy: boolean): void {
+  private mark(id: number, rare: boolean, special: boolean, at: { x: number; y: number }, box: Box, scale: number, happy: boolean, lean = 0, grown = 1): void {
     const i = this.marked.length;
-    const m = (this.markedPool[i] ??= { id, rare, special, x: 0, y: 0, box, scale, happy });
+    const m = (this.markedPool[i] ??= { id, rare, special, x: 0, y: 0, box, scale, happy, lean, grown });
     m.id = id;
     m.rare = rare;
     m.special = special;
@@ -1478,6 +1513,8 @@ export class MapScene {
     m.box = box;
     m.scale = scale;
     m.happy = happy;
+    m.lean = lean;
+    m.grown = grown;
     this.marked.push(m);
   }
 
