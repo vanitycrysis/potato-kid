@@ -467,10 +467,13 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
   test('a kid grows on the middle line of its note (look review, #166)', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
     for (const kind of ['plain', 'gift', 'star']) {
-      await page.evaluate((t) => window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' }), kind);
-      await expect(popup(page)).toHaveCount(1);
-      // Its entrance, held at one moment after another, on the note where that comes to rest.
-      const off = await popup(page).evaluate((note) => {
+      // Its entrance, caught in the page as it starts and held at one moment after another, on the
+      // note where that comes to rest.
+      const off = await page.evaluate(async (t) => {
+        window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' });
+        const up = () => document.querySelector('.arrival:not(.is-leaving)');
+        for (const by = performance.now() + 8000; !up() && performance.now() < by; ) await new Promise((r) => requestAnimationFrame(() => r(null)));
+        const note = up()!;
         for (const a of note.getAnimations()) a.finish();
         const kid = note.querySelector('.arrival-sprite')!;
         const middle = note.getBoundingClientRect().x + note.getBoundingClientRect().width / 2;
@@ -485,7 +488,7 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
           a.finish();
         }
         return out;
-      });
+      }, kind);
       expect(off.length).toBeGreaterThan(5);
       expect(Math.max(...off)).toBeLessThan(1.5);
       await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();

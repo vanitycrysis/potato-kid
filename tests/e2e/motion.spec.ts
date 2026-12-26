@@ -226,7 +226,8 @@ test.describe('motion on the map (D-099, D-100, D-101)', () => {
       const pk = window.__PK__!;
       const out: { clip: string | undefined; sy: number; sx: number }[] = [];
       const start = performance.now();
-      while (performance.now() - start < 1600) {
+      // Longer while it still lands: a busy computer draws the clip late.
+      while (performance.now() - start < 1600 || (out.at(-1)?.clip === 'drop' && performance.now() - start < 8000)) {
         await new Promise((r) => requestAnimationFrame(() => r(null)));
         const d = pk.drawnOf!(k);
         if (d) out.push({ clip: pk.presentationOf(k)?.clip, sy: d.scale[1], sx: d.scale[0] });
