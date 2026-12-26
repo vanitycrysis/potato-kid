@@ -178,6 +178,8 @@ export class FieldsView {
         view.updateFarming(x, y, at, dt);
         view.boil(boil);
         if (at !== null) this.throwCrumbs(node, w.id, x, y, at);
+        // Reduced motion, turned on while they were in the air (Codex review, #168).
+        else for (const c of node.crumbs.get(w.id) ?? []) c.visible = false;
       }
       if (t !== null) for (const c of node.bends) c.bend.update(t, this.pressedBy(node, c));
     });

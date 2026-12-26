@@ -53,6 +53,20 @@ describe('the robins of Applebrook (D-128)', () => {
     expect(v.doing).toBe('there');
   });
 
+  it('each comes in from past the edge of the screen, however far out that is (Codex review, #168)', () => {
+    for (const w of [view, { left: 1300, right: 3460, top: 1100, bottom: 5700 }]) {
+      for (const [scene, i] of [['birds-bath', 0], ['birds-grass', 0], ['birds-grass', 1]] as const) {
+        const v = new Visitor(scene, PLACE, i);
+        run(v, 6, [{ x: PLACE.x, y: PLACE.y - 20 }], undefined, w);
+        expect(v.doing).toBe('away');
+        let first: Bird | null = null;
+        run(v, 25, [], (b) => (first ??= b), w);
+        const x = PLACE.x + first!.x;
+        expect(Math.min(Math.abs(x - w.left + 90), Math.abs(x - w.right - 90)), `${scene} ${i}`).toBeLessThan(12);
+      }
+    }
+  });
+
   it('lands where its loop begins, for each of the three places', () => {
     for (const [scene, i] of [['birds-bath', 0], ['birds-grass', 0], ['birds-grass', 1]] as const) {
       const v = new Visitor(scene, PLACE, i);

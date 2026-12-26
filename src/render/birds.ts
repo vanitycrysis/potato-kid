@@ -130,19 +130,24 @@ export class Visitor {
     return bird;
   }
 
+  /** Its size beside the bath's robin, whose flights the drawn ones are: the way and the speed go with it. */
+  private get size(): number {
+    return (this.home.k as number) / (robin('birds-bath', 0).k as number);
+  }
+
   /** The flight of the bath's robin, to and from `at`, mirrored for one that faces right. */
   private flown(p: RobinPose, at: Spot, right: boolean): Bird {
     const k = this.home.k as number;
-    const s = k / (robin('birds-bath', 0).k as number);
+    const s = this.size;
     return { ...p, k, flip: right, x: at.x + (right ? -1 : 1) * (p.x - EDGE.x) * s, y: at.y + (p.y - EDGE.y) * s };
   }
 
   /** Seconds it takes from past the screen's edge to where the drawn approach begins. */
   private lead(view: View): number {
     const right = !!this.home.flip;
-    const start = this.place.x + this.home.x + (right ? -1 : 1) * (FROM - EDGE.x);
+    const start = this.place.x + this.home.x + (right ? -1 : 1) * (FROM - EDGE.x) * this.size;
     const way = right ? start - (view.left - PAST) : view.right + PAST - start;
-    return Math.max(0, way / IN_SPEED);
+    return Math.max(0, way / (IN_SPEED * this.size));
   }
 
   /** Whether its place is on the screen, or nearly. */

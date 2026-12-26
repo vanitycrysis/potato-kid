@@ -1,5 +1,5 @@
 import { el } from './dom';
-import { footerState, keepPictures, preparePage, turnPage, type Turn } from './page-turn';
+import { footerState, keepPictures, preparePage, sameAs, turnPage, type Turn } from './page-turn';
 import { LazyPortraits } from './portrait';
 
 // The Dex's pages turn like paper (D-126, D-128): Astra's `page-turn.js`. The game's book is one
@@ -261,7 +261,9 @@ function copyOf(node: HTMLElement, view: DOMRect): HTMLElement {
     if (to.tabIndex >= 0) to.tabIndex = -1;
     if (from instanceof HTMLInputElement) (to as HTMLInputElement).value = from.value;
     // Painted with the page it is on, not a frame later.
-    if (to instanceof HTMLImageElement) to.decoding = 'sync';
+    if (!(to instanceof HTMLImageElement)) return;
+    to.decoding = 'sync';
+    sameAs(to, from as HTMLImageElement);
   });
   live.forEach((from, i) => {
     if (from.children.length < LONG) return;
