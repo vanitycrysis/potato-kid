@@ -215,7 +215,11 @@ export class BookTurn {
     if (!this.turning || this.writing) this.shelf.hidden = page;
   }
 
+  /** The next frame's painting: one, however many turns a player's taps have cut short (Codex review, #167). */
+  private painting = 0;
+
   private readonly paint = (): void => {
+    cancelAnimationFrame(this.painting);
     const turn = this.turn;
     if (!turn) return;
     if (!turn.active) {
@@ -233,7 +237,7 @@ export class BookTurn {
     else strip.style.zIndex = strip.style.clipPath = strip.style.maskImage = '';
     // Pages no turn needs any more.
     this.pages = this.pages.filter((p) => p.node.isConnected);
-    requestAnimationFrame(this.paint);
+    this.painting = requestAnimationFrame(this.paint);
   };
 
   private clear(): void {

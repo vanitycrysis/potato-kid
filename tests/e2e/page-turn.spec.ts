@@ -129,3 +129,34 @@ test('the Tab key goes round the real page while a picture of another turns over
   }, REAL);
   expect(last).toEqual({ turning: true, copy: false, first: false });
 });
+
+test('five quick taps ask for no more frames than one', async ({ page }) => {
+  await openDex(page);
+  const asked = await page.evaluate(async (real) => {
+    const ask = window.requestAnimationFrame.bind(window);
+    let n = 0;
+    window.requestAnimationFrame = (fn) => (n++, ask(fn));
+    const tap = (id: string) => document.querySelector<HTMLElement>(`${real} [data-segment=${id}]`)!.click();
+    const next = () => new Promise((done) => ask(done));
+    /** The most asked for in a frame, once the taps are over. */
+    const most = async () => {
+      let max = 0;
+      for (let i = 0; i < 4 && document.querySelector('.book-turn'); i++) {
+        n = 0;
+        await next();
+        max = Math.max(max, n);
+      }
+      return max;
+    };
+    tap('special');
+    await next();
+    const one = await most();
+    while (document.querySelector('.book-turn')) await next();
+    for (const id of ['ordinary', 'special', 'rare', 'special', 'ordinary']) tap(id);
+    await next();
+    return { one, five: await most() };
+  }, REAL);
+  expect(asked.one).toBeGreaterThan(0);
+  expect(asked.five).toBeGreaterThan(0);
+  expect(asked.five).toBeLessThanOrEqual(asked.one);
+});
