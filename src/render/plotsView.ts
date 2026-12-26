@@ -217,6 +217,8 @@ export class PlotsView {
       node.plant = null;
       node.grown = 0;
     }
+    // Reduced motion, turned on while one was going in: it is in (Codex review, #168).
+    if (still) node.since = MARK_SECONDS;
     if (now.markers === node.marked) return;
     // One more goes in, the others stay; fewer, or several at once, are simply there.
     node.since = !first && !still && now.markers === node.marked + 1 ? -MARK_LEAD : MARK_SECONDS;

@@ -117,6 +117,26 @@ describe('drawing plots (§27.6)', () => {
     }
   });
 
+  it('reduced motion, turned on while a marker goes in: it is in, and stays still (Codex review, #168)', () => {
+    const { layer, plots } = view();
+    const last = () => {
+      let found: Container | null = null;
+      const look = (n: Container): void => (n.label === 'mark1' ? void (found = n) : n.children.forEach(look));
+      look(layer);
+      const m = found!;
+      return JSON.stringify([m.x, m.y, m.scale.x, m.children.map((q) => [q.y, q.rotation, q.scale.y])]);
+    };
+    plots.update([filling(1)], grow, 0.4, 0, 0.1);
+    plots.update([filling(2)], grow, 0.4, 0.1, 0.02);
+    plots.update([filling(2)], grow, 0.4, 0.4, 0.25);
+    const moving = last();
+    plots.update([filling(2)], grow, 0.4, null, 0.02);
+    const still = last();
+    expect(still).not.toBe(moving);
+    plots.update([filling(2)], grow, 0.4, null, 0.02);
+    expect(last()).toBe(still);
+  });
+
   it('a harvested plant and its sign hide what is behind them until they have faded (Codex review, #168)', () => {
     const covers: Cover[] = [];
     const plots = new PlotsView(map.plots, sheet, new Container(), new Container(), (c) => covers.push(c));

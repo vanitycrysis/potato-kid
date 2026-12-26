@@ -271,6 +271,25 @@ describe('farming (D-089, D-128)', () => {
     expect(at(2.95).x).toBeCloseTo(still.x, 1);
   });
 
+  it('its tap box leans with it: every corner of what is drawn is inside (Codex review, #168)', () => {
+    const view = new KidRigView(farmer, rig, textures(), false);
+    const bent = (view as unknown as { bent: Container }).bent;
+    const box = { left: -60, top: -120, right: 60, bottom: 4 };
+    let widest = 0;
+    for (let t = 0; t < 3; t += 0.05) {
+      view.updateFarming(100, 200, t, 0.001);
+      const b = view.bentBox(box);
+      widest = Math.max(widest, b.right);
+      for (const x of [box.left, box.right]) for (const y of [box.top, box.bottom]) {
+        const p = bent.localTransform.apply({ x, y });
+        expect(p.x >= b.left - 1e-9 && p.x <= b.right + 1e-9 && p.y >= b.top - 1e-9 && p.y <= b.bottom + 1e-9).toBe(true);
+      }
+    }
+    expect(widest).toBeGreaterThan(box.right + 8);
+    view.updateFarming(100, 200, null, 0.001);
+    expect(view.bentBox(box)).toEqual(box);
+  });
+
   it('reduced motion: it stands still', () => {
     const view = new KidRigView(farmer, rig, textures(), true);
     view.updateFarming(0, 0, null, 0.025);

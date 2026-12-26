@@ -127,10 +127,10 @@ export class FieldsView {
     private readonly addCover: (c: Cover) => void = () => {},
   ) {}
 
-  /** Farming kid `id`'s box on screen (global coordinates), from its look's box at its feet. */
+  /** Farming kid `id`'s box on screen (global coordinates), from its look's box at its feet, as far as it leans. */
   private screenBox(id: number, view: KidRigView): { minX: number; minY: number; maxX: number; maxY: number } {
     const w = this.looks.get(id);
-    const b = this.boxOf(w?.look ?? { body: '', face: '', scale: 1 }, w?.type ?? '');
+    const b = view.bentBox(this.boxOf(w?.look ?? { body: '', face: '', scale: 1 }, w?.type ?? ''));
     const a = this.kidLayer.toGlobal({ x: view.root.x + b.left, y: view.root.y + b.top });
     const c = this.kidLayer.toGlobal({ x: view.root.x + b.right, y: view.root.y + b.bottom });
     return { minX: Math.min(a.x, c.x), minY: Math.min(a.y, c.y), maxX: Math.max(a.x, c.x), maxY: Math.max(a.y, c.y) };

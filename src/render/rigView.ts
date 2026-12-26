@@ -1,6 +1,6 @@
 import { Container, Matrix, Sprite, Texture } from 'pixi.js';
 import { wildFrameOf, type Attachment, type Clip, type ClipFrame, type ComponentTransform, type KidRig, type MarkFrame, type Vec2, type WildBodyFrame, type WildData, type WildFrame } from '../content/artData';
-import type { Activity, Kid } from '../sim/world';
+import type { Activity, Box, Kid } from '../sim/world';
 import { ClipPicker, EffectTracks, type EffectFrame, type OneShot } from './presentation';
 import { BOIL } from './boil';
 import { farming, type Weight } from './breeze';
@@ -334,6 +334,22 @@ export class KidRigView {
   private bear({ lean, squash, shift }: Weight): void {
     const over = Math.sin(lean);
     this.bent.setFromMatrix(BENT.set(1 + 0.32 * squash, 0.35 * over, -over - shift / TOP_PX, 1 - squash, 0, 0));
+  }
+
+  /** `box` about its feet with room for how its weight bends it now: what is drawn of it is inside (Codex review, #168). */
+  bentBox(box: Box): Box {
+    this.bent.updateLocalTransform();
+    const { a, b, c, d } = this.bent.localTransform;
+    const out = { ...box };
+    for (const x of [box.left, box.right]) {
+      for (const y of [box.top, box.bottom]) {
+        out.left = Math.min(out.left, a * x + c * y);
+        out.right = Math.max(out.right, a * x + c * y);
+        out.top = Math.min(out.top, b * x + d * y);
+        out.bottom = Math.max(out.bottom, b * x + d * y);
+      }
+    }
+    return out;
   }
 
   /** Carries it along with what it sits on (the swing), after its frame has placed it. */
