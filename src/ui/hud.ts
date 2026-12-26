@@ -7,7 +7,7 @@ import { feedbackFor, refusalText, type FeedbackItem } from './feedback';
 import { Nameplates } from './nameplates';
 import { NewKidPopup } from './newKidPopup';
 import { nightFilter } from './newKidShow';
-import { formatCount, formatDuration, formatExact } from './format';
+import { formatCount, formatDuration, formatExact, tokens } from './format';
 import { Arrivals } from './arrivals';
 import { BuildingSheets } from './buildings';
 import { FieldSheets } from './fields';
@@ -937,8 +937,8 @@ export class Hud {
         // A new recipe for a kind already found (a new kind is a popup, D-087).
         const heading = 'New recipe found';
         const lines: Node[] = [el('span', 'card-heading', heading), el('span', 'card-name', this.name(item.childType)), this.tier(item.childType)];
-        if (item.potatokens > 0) lines.push(this.coinLine(`+${formatExact(item.potatokens)} Potatokens`));
-        if (item.milestone > 0) lines.push(el('span', 'card-line', `Dex milestone · +${formatExact(item.milestone)} Potatokens`));
+        if (item.potatokens > 0) lines.push(this.coinLine(`+${tokens(item.potatokens)}`));
+        if (item.milestone > 0) lines.push(el('span', 'card-line', `Dex milestone · +${tokens(item.milestone)}`));
         // The whole card opens this kid in the Potato-Dex (GUI_MVP §9).
         const card = el('button', 'toast toast-reward toast-button', portrait(kidRig!, item.childType, 56), el('div', 'card-text', ...lines));
         card.type = 'button';
@@ -955,12 +955,12 @@ export class Hud {
             'div',
             'card-text',
             el('span', 'card-heading', 'Dex milestone'),
-            el('span', 'card-name', `+${formatExact(item.potatokens)} Potatokens earned`),
+            el('span', 'card-name', `+${tokens(item.potatokens)} earned`),
             el('span', 'card-line', `${item.kids} kids discovered`),
           ),
         );
       case 'recipeReward':
-        return el('div', 'toast toast-reward', icon('icon_potatokens', '', 'ui-icon-28'), el('span', 'card-heading', `Recipe found · +${formatExact(item.potatokens)} Potatokens`));
+        return el('div', 'toast toast-reward', icon('icon_potatokens', '', 'ui-icon-28'), el('span', 'card-heading', `Recipe found · +${tokens(item.potatokens)}`));
       case 'arrival':
         return el('div', 'toast toast-short', icon('icon_spawn', '', 'ui-icon-28'), el('span', 'card-heading', item.count === 1 ? 'Kid arrived at the Garden.' : `${item.count} kids arrived at the Garden.`));
       case 'refusal':
