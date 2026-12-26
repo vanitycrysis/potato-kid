@@ -106,6 +106,25 @@ test.describe('a farming kid’s card (GUI_MVP §22.6)', () => {
     await expect(page.getByRole('dialog', { name: 'Field 1' })).toBeVisible();
   });
 
+  for (const w of [320, 360]) {
+    test(`${w} px wide: the field cards keep their words and buttons inside them (Codex review, #166)`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 700 });
+      await setup(page);
+      await page.locator('[data-nav=garden]').click();
+      await page.getByRole('dialog').getByRole('tab', { name: 'Fields' }).click();
+      const bad = await page.locator('.field-row').evaluateAll((rows) =>
+        rows.flatMap((r) => {
+          const row = r.getBoundingClientRect();
+          const parts = [...r.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => ({ name: c.className, r: c.getBoundingClientRect() }));
+          const out = parts.filter((p) => p.r.left < row.left - 0.5 || p.r.right > row.right + 0.5).map((p) => `${p.name} outside`);
+          for (const a of parts) for (const b of parts) if (a.name < b.name && a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 1 && b.r.top < a.r.bottom - 1) out.push(`${a.name} over ${b.name}`);
+          return out;
+        }),
+      );
+      expect(bad).toEqual([]);
+    });
+  }
+
   test('back from a kid’s card, the field is where it was, on that kid’s View kid (Codex review, #90)', async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 600 });
     await setup(page);

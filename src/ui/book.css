@@ -1284,9 +1284,24 @@
   min-height: 56px;
   font-size: 22px;
 }
+/* A narrow phone: the button has a line of its own. */
+@media (max-width: 380px) {
+  .field-row[data-state='open'] {
+    grid-template: 'picture title' auto 'picture status' auto 'picture count' auto 'kid bite' 60px 'view view' auto / 100px 1fr;
+  }
+}
 .field-row[data-state='next'] {
   grid-template: 'picture title price' 40px 'unlock unlock short' 50px / 38px auto 1fr;
   margin-top: 4px;
+}
+@media (max-width: 380px) {
+  .field-row[data-state='next'] {
+    grid-template: 'picture title' auto 'picture price' auto 'unlock unlock' 50px 'short short' auto / 38px 1fr;
+    row-gap: 2px;
+  }
+  .field-row[data-state='next'] > .field-row-price {
+    justify-self: start;
+  }
 }
 .field-row[data-state='next'] > .field-row-title {
   color: var(--ui-ink);
@@ -2183,6 +2198,9 @@ button.dex-tile:active {
   padding: var(--words) 0 0;
   overflow: visible;
   zoom: var(--fit, 1);
+  /* Zoom shrinks its place on the screen too: undone here, so it stays in the middle. */
+  left: calc((var(--ui-ml) + (100vw - var(--ui-ml) - var(--ui-mr)) / 2) / var(--fit, 1));
+  top: calc((var(--ui-st, 0px) + var(--ui-banner, 0px) + (100vh - var(--ui-st, 0px) - var(--ui-sb, 0px) - var(--ui-banner, 0px)) / 2) / var(--fit, 1));
   pointer-events: none;
 }
 .arrival[data-kind='special'] {
@@ -2216,7 +2234,8 @@ button.dex-tile:active {
   pointer-events: auto;
 }
 .arrival[data-kind='rare'] .arrival-paper {
-  background: var(--ui-receipt) center / 100% 100% no-repeat;
+  /* From its torn edge up, as wide as the paper however short the words are; its top is under the ribbon. */
+  background: var(--ui-receipt) bottom / 100% auto no-repeat;
 }
 .arrival-photo {
   position: absolute;
@@ -2423,11 +2442,14 @@ button.dex-tile:active {
   pointer-events: auto;
 }
 .is-stage .ui-button.arrival-close {
+  /* On a small screen the note shrinks, but a finger's room doesn't: at least 44 px as shown. */
+  --hit: max(44px, 44px / var(--fit, 1));
   position: absolute;
   left: 322px;
   top: 11px;
-  width: 44px;
-  height: 44px;
+  width: var(--hit);
+  height: var(--hit);
+  margin: calc((44px - var(--hit)) / 2);
 }
 .is-stage:not([data-kind='new']) .ui-button.arrival-close {
   left: 338px;
@@ -2437,7 +2459,7 @@ button.dex-tile:active {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 4px;
+  inset: calc(50% - 18px);
   display: block;
   border: 2px solid var(--ui-ink);
   border-radius: 50%;
@@ -2522,7 +2544,7 @@ button.dex-tile:active {
 }
 .is-stage .ui-button.arrival-continue {
   align-self: stretch;
-  min-height: 52px;
+  min-height: max(52px, 44px / var(--fit, 1));
   margin-top: 22px;
   font-size: 22px;
 }
@@ -3071,6 +3093,7 @@ button.dex-tile:active {
 
 @media (prefers-reduced-motion: reduce) {
   .ui-button,
+  .tray,
   .tray-cell,
   .notebook-row,
   .dex-tile,

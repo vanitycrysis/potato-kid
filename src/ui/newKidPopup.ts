@@ -46,6 +46,8 @@ const FIRST_WAVE_S: Record<Kind, number> = { new: 0.48, special: 1.1, rare: 1.3 
 /** The kid's picture on the designed note, px on Astra's 412 px wide drawing. */
 const STAGE_SPRITE: Record<Kind, number> = { new: 170, special: 268, rare: 360 };
 const STAGE_WIDTH = 412;
+/** Continue's height on it. */
+const CONTINUE_HEIGHT = 52;
 /** Smaller than this the note's words are too small to read: the plain column is used. */
 const STAGE_MIN_SCALE = 0.72;
 /** A compact panel needs this much width (§27.4); narrower, the single-column page is used. */
@@ -211,7 +213,11 @@ export class NewKidPopup {
     const s = o.dialog.style;
     s.removeProperty('--fit');
     if (o.layout.mode !== 'portrait') return;
-    const k = Math.min(1, (safeWidth() + 16) / STAGE_WIDTH, (safeHeight() - 8) / Math.max(1, o.dialog.offsetHeight));
+    const wide = Math.min(1, (safeWidth() + 16) / STAGE_WIDTH);
+    const [room, tall] = [safeHeight() - 8, Math.max(1, o.dialog.offsetHeight)];
+    let k = Math.min(wide, room / tall);
+    // Drawn that small, Continue stays 44 px high (Codex review, #166): that much is not scaled.
+    if (k < 44 / CONTINUE_HEIGHT) k = Math.min(wide, (room - 44) / Math.max(1, tall - CONTINUE_HEIGHT));
     s.setProperty('--fit', String(Math.max(0.5, k)));
   }
 

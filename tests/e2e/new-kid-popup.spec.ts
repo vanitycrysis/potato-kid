@@ -438,15 +438,48 @@ test.describe('the new-kid popup (D-087, GUI_MVP §27.4-27.5)', () => {
     expect(art.x + art.width).toBeLessThanOrEqual(panel.x + panel.width + 0.5);
   });
 
+  for (const [w, h] of [[320, 640], [320, 540], [390, 844]] as const) {
+    test(`${w}x${h}: the note is in the middle of the screen, its paper holds Continue, and both buttons are 44 px or more (Codex review, #166)`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+      for (const kind of ['plain', 'gift', 'star']) {
+        await page.evaluate((t) => window.__PK__!.debugMeet!(t, { body: 'round', face: 'classic' }), kind);
+        await expect(popup(page)).toHaveCount(1);
+        await page.waitForTimeout(900);
+        const box = async (l: string) => (await popup(page).locator(l).boundingBox())!;
+        const note = (await popup(page).boundingBox())!;
+        expect(Math.abs(note.x + note.width / 2 - w / 2)).toBeLessThan(1.5);
+        expect(note.y).toBeGreaterThanOrEqual(0);
+        expect(note.y + note.height).toBeLessThanOrEqual(h);
+        const [paper, go, close] = [await box('.arrival-paper'), await box('.arrival-continue'), await box('.arrival-close')];
+        expect(go.x).toBeGreaterThan(paper.x);
+        expect(go.x + go.width).toBeLessThan(paper.x + paper.width);
+        expect(go.height).toBeGreaterThanOrEqual(43.5);
+        expect(Math.min(close.width, close.height)).toBeGreaterThanOrEqual(43.5);
+        expect(close.y).toBeGreaterThanOrEqual(0);
+        expect(close.x + close.width).toBeLessThanOrEqual(w);
+        await popup(page).getByRole('button', { name: 'Continue', exact: true }).click();
+        await expect(popup(page)).toHaveCount(0);
+      }
+    });
+  }
+
+  test('reduced motion: the tray does not slide out of a night (Codex review, #166)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page, '?seed=3&debug=1&calm=1&arrivals=1');
+    await expect(page.locator('.tray')).toHaveCSS('transition-duration', '0s');
+  });
+
   test('back from hidden, the greeting goes on where it was (Codex review round 5, #117)', async ({ page }) => {
     await fuseNew(page);
-    // It rests before its first wave.
-    await expect.poll(() => page.evaluate(() => window.__PK__!.arrival()?.clipTime ?? null)).not.toBeNull();
     // All in the page: the greeting's time, then hidden with no frames for 400 ms (the main
     // thread held), back, and one frame on. It moves by that frame, not by the gap.
     const { before, after, frame } = await page.evaluate(async () => {
       const at = () => window.__PK__!.arrival()!.clipTime;
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      // It rests before each wave: a wave just begun, waited for in the page (round trips are slow in CI).
+      const by = performance.now() + 8000;
+      do await new Promise((r) => requestAnimationFrame(() => r(null)));
+      while ((at() === null || at()! > 0.2) && performance.now() < by);
       const before = at();
       Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
       document.dispatchEvent(new Event('visibilitychange'));
