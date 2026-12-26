@@ -13,6 +13,7 @@
     "line": "#d6c7a2", "cardEdge": "#bba780", "cardShade": "#dbcba8", "panelStitch": "#b5a07a", "pageEdge": "#776747", "stack1": "#edded0", "stack2": "#d9bd8a",
     "second": "#ffe093", "small": "#ffedba", "secondBase": "#c6a869", "off": "#e2dcc8", "offBase": "#cbbf9e",
     "rail": "#e2d9bc", "railEdge": "#bcaa80", "corner": "#e7ce97", "unknown": "#f2ead3",
+    "photo": "#e5edcb", "photoShade": "#bfd1ab", "sun": "#ffe39a", "orbit": "#ffe7a5", "firefly": "#ffefa6", "fireflySmall": "#ffd975",
     "bookmark2": "#ffe398", "bookmark3": "#f9bb87", "bookmarkShelf": "#d8c694",
     "scrim": "#172521"
   },

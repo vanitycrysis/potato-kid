@@ -6,6 +6,7 @@ import type { GameEvent, OfflineReport, Recap } from '../sim/game';
 import { feedbackFor, refusalText, type FeedbackItem } from './feedback';
 import { Nameplates } from './nameplates';
 import { NewKidPopup } from './newKidPopup';
+import { nightFilter } from './newKidShow';
 import { formatCount, formatDuration, formatExact } from './format';
 import { Arrivals } from './arrivals';
 import { BuildingSheets } from './buildings';
@@ -184,6 +185,7 @@ export class Hud {
       (paused) => (scene.inputPaused = paused),
       () => this.trayCells.get('garden') ?? null,
       () => this.persist(),
+      (dark) => this.nightfall(dark),
     );
     this.tutorial = new Tutorial(
       scene,
@@ -424,6 +426,14 @@ export class Hud {
       ['grain', 'ui_book_grain'],
       ['flower', 'ui_book_flower'],
       ['tape', 'ui_book_tape'],
+      ['new-stamp', 'ui_new_stamp'],
+      ['new-card', 'ui_new_card'],
+      ['ribbon-special', 'ui_ribbon_special'],
+      ['ribbon-rare', 'ui_ribbon_rare'],
+      ['branch', 'ui_branch'],
+      ['rays-special', 'ui_rays_special'],
+      ['rays-rare', 'ui_rays_rare'],
+      ['receipt', 'ui_receipt'],
       ['next', 'icon_next'],
       ['back', 'icon_back'],
       ['plot-empty', 'ui_plot_empty'],
@@ -485,7 +495,6 @@ export class Hud {
   private statHelp(key: string, trigger: HTMLElement | null, content: BubbleContent, scrollTop = 0): void {
     const stat = key as 'materials' | 'potatokens' | 'kids';
     this.helpKey = stat;
-    const glyph = stat === 'materials' ? 'icon_materials' : stat === 'potatokens' ? 'icon_potatokens' : 'icon_kids';
     const lines = el('div', 'stat-help-lines');
     let shown = '';
     const render = () => {
@@ -757,6 +766,13 @@ export class Hud {
     const sheet = this.sheets.openKey;
     const selected = sheet === null ? null : NOTEBOOK_KEYS.has(sheet) ? 'notebook' : sheet === 'dex' || sheet === 'kid' ? 'dex' : sheet === 'garden' ? 'garden' : null;
     for (const [key, cell] of this.trayCells) cell.classList.toggle('is-selected', selected === key);
+  }
+
+  /** Night over the garden, and the HUD with it, while a Rare is met (D-126). */
+  private nightfall(dark: number): void {
+    this.scene.night.set(dark);
+    this.top.style.filter = dark > 0 ? nightFilter(dark) : '';
+    document.documentElement.classList.toggle('is-night', dark > 0);
   }
 
   // --- feedback ---------------------------------------------------------------------

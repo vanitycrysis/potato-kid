@@ -14,7 +14,8 @@
 .name-bubble,
 .tutorial-card,
 .lesson-note,
-.arrival,
+.arrival:not(.is-stage),
+.arrival:not([data-kind='rare']) .arrival-paper,
 .readonly-notice,
 .toast,
 .home-label,
@@ -603,7 +604,10 @@
   right: 54px;
   width: 84px;
   height: 104px;
-  background: var(--ui-flower) center / contain no-repeat;
+  /* Held by a strip of tape across its stem. */
+  background:
+    var(--ui-tape) 18px 80px / 62px 20px no-repeat,
+    var(--ui-flower) center / contain no-repeat;
   pointer-events: none;
 }
 .sheet[data-key='notebook'] .sheet-body {
@@ -1163,11 +1167,12 @@
   display: none;
 }
 .plot-row[data-state='locked'] .plot-row-heading {
-  font-size: 18px;
+  font-size: 16px;
+  white-space: nowrap;
 }
 .plot-row[data-state='locked'] .ui-icon-24 {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
 }
 .plot-row[data-state='locked'] ~ .plot-row[data-state='locked'] {
   margin-left: auto;
@@ -1627,6 +1632,9 @@ button.dex-tile:active {
   border-top: 1.6px solid #867046;
   background: linear-gradient(#f7ebce 8px, var(--ui-bookmarkShelf) 8px);
 }
+.sheet[data-key='dex'] > .sheet-shelf[hidden] {
+  display: none;
+}
 .dex-tabs {
   position: absolute;
   inset: 3px 8px auto 24px;
@@ -1649,12 +1657,14 @@ button.dex-tile:active {
   font: 20px / 24px var(--ui-font);
   -webkit-text-stroke: 0.3px currentColor;
 }
-.dex-tab#dex-tab-recipes {
+.dex-tab#dex-tab-recipes:not(.is-selected) {
   --cloth: var(--ui-bookmark2);
 }
 .dex-tab#dex-tab-compendium {
-  --cloth: var(--ui-bookmark3);
   flex-grow: 124;
+}
+.dex-tab#dex-tab-compendium:not(.is-selected) {
+  --cloth: var(--ui-bookmark3);
 }
 .dex-tab.is-selected {
   --cloth: var(--ui-green);
@@ -1771,6 +1781,7 @@ button.dex-tile:active {
 }
 .kid-card-food strong {
   font-weight: 400;
+  text-decoration: none;
 }
 .kid-card-taste ~ .kid-card-trait {
   margin-top: 6px;
@@ -2102,6 +2113,372 @@ button.dex-tile:active {
 .ui-button.seed-none {
   min-height: 48px;
   font-size: 18px;
+}
+
+/* --- A new kid (seconda.py, `arrival`) --------------------------------------------------------------------------
+   Three notes, drawn 412 px wide and scaled to the screen by --fit: an ordinary kid's photo, a
+   Special on its sunburst, a Rare in its orbit over a torn receipt. Words flow from --words down
+   and carry the paper with them. Small and sideways screens keep the plain panel of hud.css. */
+.arrival.is-stage {
+  --paper-top: 0px;
+  --paper-side: 36px;
+  --words: 292px;
+  width: 412px;
+  max-height: none;
+  padding: var(--words) 0 0;
+  overflow: visible;
+  zoom: var(--fit, 1);
+  pointer-events: none;
+}
+.arrival[data-kind='special'] {
+  --paper-top: 130px;
+  --paper-side: 44px;
+  --words: 448px;
+}
+.arrival[data-kind='rare'] {
+  --paper-top: 468px;
+  --paper-side: 47px;
+  --words: 514px;
+}
+.arrival:not(.is-stage) > :is(.arrival-behind, .arrival-before) {
+  display: none;
+}
+.arrival-behind,
+.arrival-before {
+  position: absolute;
+  inset: 0;
+}
+.arrival-before {
+  transform-origin: 206px 421px;
+}
+.arrival[data-kind='rare'] .arrival-before {
+  transform-origin: 206px 481px;
+}
+.arrival-paper {
+  position: absolute;
+  inset: var(--paper-top) var(--paper-side) 0;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+.arrival[data-kind='rare'] .arrival-paper {
+  background: var(--ui-receipt) center / 100% 100% no-repeat;
+}
+.arrival-photo {
+  position: absolute;
+  left: 98px;
+  top: 78px;
+  width: 216px;
+  height: 199px;
+  box-sizing: border-box;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 4px;
+  background:
+    radial-gradient(56px 7px at 107px 162px, var(--ui-photoShade) 97%, transparent) no-repeat,
+    linear-gradient(var(--ui-photo), var(--ui-photo)) 8px 8px / 198px 178px no-repeat,
+    var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  transform: rotate(-4deg);
+}
+.arrival-tape {
+  position: absolute;
+  left: 152px;
+  top: 63px;
+  width: 100px;
+  height: 32px;
+  background: var(--ui-tape) center / 100% 100% no-repeat;
+  transform: rotate(7deg);
+}
+.arrival-disc {
+  position: absolute;
+  left: 58px;
+  top: 88px;
+  width: 296px;
+  height: 296px;
+  box-sizing: border-box;
+  border: 2px solid var(--ui-ink);
+  border-radius: 50%;
+  background: var(--ui-sun);
+  box-shadow:
+    inset 0 0 0 6px var(--ui-yellow),
+    inset 0 0 0 8px var(--ui-white);
+}
+.arrival-rays {
+  position: absolute;
+  left: 66px;
+  top: 96px;
+  width: 280px;
+  height: 280px;
+  background: var(--ui-rays-special) center / contain no-repeat;
+}
+.arrival[data-kind='rare'] .arrival-rays {
+  left: 54px;
+  top: 118px;
+  width: 304px;
+  height: 304px;
+  background-image: var(--ui-rays-rare);
+  opacity: 0.54;
+}
+.arrival-orbit {
+  position: absolute;
+  left: 39px;
+  top: 103px;
+  width: 334px;
+  height: 334px;
+  box-sizing: border-box;
+  border: 1.5px dashed var(--ui-page);
+  border-radius: 50%;
+}
+.arrival-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 5.5px;
+  border: 2.6px solid var(--ui-orbit);
+  border-radius: 50%;
+}
+.arrival-spark,
+.arrival-light {
+  position: absolute;
+}
+.arrival-scrim.is-clear {
+  background: none;
+}
+/* The tray sinks out of the night garden, and comes back with the day. */
+.is-night .tray {
+  translate: 0 calc(116px + var(--ui-sb, 0px));
+}
+.tray {
+  transition: translate 280ms var(--ease-out);
+}
+.night-ink-holder {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.arrival-fly {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  margin: -16px;
+  background:
+    radial-gradient(2px 2px at 50% 50%, var(--ui-firefly) 92%, transparent),
+    radial-gradient(1.25px 1.25px at 24px 9px, var(--ui-fireflySmall) 92%, transparent),
+    radial-gradient(closest-side, rgb(255 189 71 / 0.67), rgb(255 157 57 / 0.24) 49%, rgb(255 151 71 / 0));
+}
+.arrival-fly.is-large {
+  background:
+    radial-gradient(2.6px 2.6px at 50% 50%, var(--ui-firefly) 92%, transparent),
+    radial-gradient(1.25px 1.25px at 24px 9px, var(--ui-fireflySmall) 92%, transparent),
+    radial-gradient(closest-side, rgb(255 189 71 / 0.67), rgb(255 157 57 / 0.24) 49%, rgb(255 151 71 / 0));
+}
+.arrival-fly.is-odd {
+  transform: scaleX(-1);
+}
+.arrival.is-leaving :is(.arrival-text, .arrival-paper, .ui-button) {
+  pointer-events: none;
+}
+.arrival-strewn {
+  position: absolute;
+  inset: 0;
+  transform-origin: 206px 178px;
+}
+.arrival[data-kind='special'] .arrival-strewn {
+  transform-origin: 206px 238px;
+}
+.arrival-branch {
+  position: absolute;
+  left: -1px;
+  top: 260px;
+  width: 112px;
+  height: 166px;
+  background: var(--ui-branch) center / contain no-repeat;
+}
+.arrival-branch.is-right {
+  left: 301px;
+  transform: scaleX(-1);
+}
+.arrival[data-kind='rare'] .arrival-branch {
+  left: 4px;
+  top: 331px;
+}
+.arrival[data-kind='rare'] .arrival-branch.is-right {
+  left: 296px;
+}
+.is-stage .arrival-sprite {
+  position: absolute;
+  left: 50%;
+  top: 177px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+.is-stage[data-kind='special'] .arrival-sprite {
+  top: 217px;
+}
+.is-stage[data-kind='rare'] .arrival-sprite {
+  top: 263px;
+}
+/* The stamp: its word is drawn. A kid already known says where it is from instead. */
+.is-stage .arrival-header {
+  position: static;
+  min-height: 0;
+}
+.is-stage .arrival-status {
+  position: absolute;
+  left: 38px;
+  top: 14px;
+  z-index: 1;
+}
+.is-stage .arrival-status:not(.is-new) {
+  padding: 7px 12px 8px;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 3px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  color: var(--ui-red);
+  font-size: 19px;
+  line-height: 22px;
+  transform: rotate(-5deg);
+}
+.is-stage .arrival-status.is-new {
+  left: 60px;
+  top: 12px;
+  width: 93px;
+  height: 60px;
+  background: var(--ui-new-stamp) center / contain no-repeat;
+}
+.is-stage .arrival-status.is-new > .arrival-status-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.is-stage:not([data-kind='new']) .arrival-status.is-new {
+  left: 39px;
+  top: 2px;
+  width: 128px;
+  height: 88px;
+  background-image: var(--ui-new-card);
+}
+.is-stage[data-kind='rare'] .arrival-status.is-new {
+  left: 142px;
+  top: 0;
+}
+.ui-button.arrival-close {
+  pointer-events: auto;
+}
+.is-stage .ui-button.arrival-close {
+  position: absolute;
+  left: 322px;
+  top: 11px;
+  width: 44px;
+  height: 44px;
+}
+.is-stage:not([data-kind='new']) .ui-button.arrival-close {
+  left: 338px;
+  top: -1px;
+}
+.is-stage:not([data-kind='new']) .arrival-close::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  display: block;
+  border: 2px solid var(--ui-ink);
+  border-radius: 50%;
+  background: var(--ui-paper);
+}
+.is-stage[data-kind='rare'] .ui-button.arrival-close {
+  left: 346px;
+  top: 3px;
+}
+.is-stage .arrival-text {
+  position: relative;
+  padding: 0 calc(var(--paper-side) + 14px) 23px;
+  pointer-events: auto;
+}
+.is-stage .arrival-category {
+  min-height: 34px;
+  font-size: 19px;
+}
+/* A big find's word is on its ribbon. */
+.is-stage:not([data-kind='new']) .arrival-category {
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% - 5px);
+  width: 392px;
+  height: 98px;
+  padding-bottom: 24px;
+  box-sizing: border-box;
+  justify-content: center;
+  background: var(--ui-ribbon-special) center / 100% 100% no-repeat;
+  transform-origin: 50% 53%;
+}
+.is-stage[data-kind='rare'] .arrival-category {
+  left: 13px;
+  bottom: calc(100% - 3px);
+  width: 386px;
+  height: 97px;
+  background-image: var(--ui-ribbon-rare);
+}
+.is-stage .arrival-category .tier.is-named {
+  font-size: 38px;
+  line-height: 44px;
+  -webkit-text-stroke: 0.75px currentColor;
+}
+.is-stage .arrival-category .tier.is-named > img {
+  display: none;
+}
+.arrival .arrival-sentence {
+  text-wrap: balance;
+}
+.is-stage .arrival-sentence {
+  margin: 8px 0 0;
+  min-height: 0;
+  font-size: 21px;
+  line-height: 27px;
+}
+.is-stage:not([data-kind='new']) .arrival-sentence {
+  margin-top: 0;
+}
+.is-stage .arrival-name,
+.is-stage .arrival-line {
+  display: block;
+}
+.is-stage .arrival-name {
+  font-size: 36px;
+  line-height: 42px;
+  -webkit-text-stroke: 0.62px currentColor;
+}
+.is-stage .is-long > .arrival-name {
+  font-size: 30px;
+}
+.is-stage .arrival-award {
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 10px;
+  color: var(--ui-green);
+  font-size: 22px;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.is-stage .arrival-award > img {
+  width: 39px;
+  height: 39px;
+}
+.is-stage .ui-button.arrival-continue {
+  align-self: stretch;
+  min-height: 52px;
+  margin-top: 22px;
+  font-size: 22px;
+}
+.is-stage[data-kind='new'] .ui-button.arrival-continue {
+  margin-inline: 14px;
+}
+.is-stage[data-kind='special'] .ui-button.arrival-continue {
+  margin: 32px 13px 3px;
+}
+.is-stage[data-kind='rare'] .ui-button.arrival-continue {
+  margin: 22px 8px 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

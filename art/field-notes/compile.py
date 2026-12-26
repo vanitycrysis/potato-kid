@@ -96,4 +96,20 @@ for done in (False, True):
     # The kids on it are the game's own, drawn live.
     art = re.sub(r'<g[^>]*id="resident\d+".*', '</g>', art, flags=re.S)
     write('ui_fence_full' if done else 'ui_fence', art, (-150, -82, 300, 140))
-print(len(ICONS) + 7 + 4 + 6, 'pictures')
+# A new kid's note, by itself, with the Special's and the Rare's trimmings. The words on a ribbon
+# are the page's own, over it.
+wordless = lambda art: re.sub(r'<text [^>]*>[^<]*</text>', '', art)
+card_, stamp, tape_ = ns['card'], ns['inkstamp'], ns['tape']
+write('ui_new_stamp', outlined(stamp(0, 0, 1, -9)), (-50, -32, 100, 64))
+write('ui_new_card', outlined(g(card_(-54, -30, 108, 60, ns['W'], 3) + stamp(0, 0) + tape_(-12, -31, 54, -2), 0, 0, 1, -5)), (-64, -46, 128, 88))
+write('ui_ribbon_special', wordless(ns['ribbon'](0, 0, ' ', ns['C'])), (-152, -40, 304, 76))
+write('ui_ribbon_rare', wordless(ns['ribbon'](0, 0, ' ', ns['Y'])), (-152, -40, 304, 76))
+write('ui_branch', ns['branch'](0, 0), (-104, -160, 112, 166))
+write('ui_rays_special', ns['rays'](0, 0, 138, 'fff5c9'), (-140, -140, 280, 280))
+write('ui_rays_rare', ns['rays'](0, 0, 150, 'fceaa4'), (-152, -152, 304, 304))
+write('ui_receipt', ns['receipt'](1, 1, 318, 274), (0, 0, 320, 282))
+write('ui_spark_yellow', ns['shine'](0, 0, 1, ns['Y']), (-14, -16, 28, 32))
+write('ui_spark_white', ns['shine'](0, 0, 1, ns['W']), (-14, -16, 28, 32))
+write('ui_petal_white', ns['petal'](0, 0, 1), (-16, -16, 32, 32))
+write('ui_petal_yellow', ns['petal'](0, 0, 1, ns['Y']), (-16, -16, 32, 32))
+print(len(ICONS) + 7 + 4 + 6 + 12, 'pictures')

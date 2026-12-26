@@ -278,6 +278,7 @@ export class Dex {
     // One kid's page has its own head: Back, and no tools.
     const page = this.tab === 'kids' && !!s.kids?.showing;
     s.onMap.hidden = page;
+    s.sheet.shelf.hidden = page;
     s.find.hidden = page || this.tab !== 'kids';
     s.found.node.hidden = page || this.tab === 'compendium';
     if (this.tab === 'compendium') {

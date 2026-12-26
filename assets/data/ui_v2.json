@@ -44,6 +44,7 @@
     "railEdge": "#bcaa80",
     "corner": "#e7ce97",
     "unknown": "#f2ead3",
+    "photo": "#e5edcb", "photoShade": "#bfd1ab", "sun": "#ffe39a", "orbit": "#ffe7a5", "firefly": "#ffefa6", "fireflySmall": "#ffd975",
     "bookmark2": "#ffe398",
     "bookmark3": "#f9bb87",
     "bookmarkShelf": "#d8c694",

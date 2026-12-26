@@ -12,6 +12,7 @@ import { ease } from './breeze';
 import { COTTAGE_FRONT, MapView } from './mapView';
 import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
+import { Night } from './night';
 import { kidUnder } from './dropTarget';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
@@ -150,6 +151,8 @@ export class MapScene {
   private readonly shownListeners = new Set<(kidId: number) => void>();
   private readonly camera = new Container();
   private readonly kidLayer = new Container({ sortableChildren: true });
+  /** Night over the garden while a Rare is met (D-126): the popup says how dark. */
+  readonly night: Night;
   /** Reduced motion now: no wind, no water, no line boil. */
   private still: boolean;
   private readonly mapView: MapView;
@@ -308,6 +311,7 @@ export class MapScene {
     this.partnerMark.label = 'partner';
     this.kidLayer.addChild(this.partnerMark);
     app.stage.addChild(this.camera);
+    this.night = new Night(app.stage, this.camera, () => this.mapView.lamps());
     for (const kid of this.game.state.world.kids) this.addView(kid);
 
     app.stage.eventMode = 'static';
@@ -1527,6 +1531,7 @@ export class MapScene {
       }
     }
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
+    this.night.update(width, height);
   }
 
   /** Adds a kid to this frame's `marked`. */
