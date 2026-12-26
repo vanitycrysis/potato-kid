@@ -351,9 +351,14 @@ export class KidRigView {
 
   /** The middle of its face as it is drawn now, about its ground, in world units. */
   get faceAt(): { x: number; y: number } {
-    const k = this.scaled.scale.x * this.root.scale.x;
-    const [gx, gy] = this.rig.groundAnchor;
-    return { x: (this.faceAttach.x - gx) * k, y: (this.faceAttach.y - gy) * k };
+    // Through all that carries it: a pose turns, lifts and stretches the drawing about its ground,
+    // and a swing leans the whole kid (Codex review, #165).
+    const at = { x: this.faceAttach.x, y: this.faceAttach.y };
+    for (const c of [this.canvas, this.rigC, this.scaled, this.root]) {
+      c.updateLocalTransform();
+      c.localTransform.apply(at, at);
+    }
+    return { x: at.x - this.root.x, y: at.y - this.root.y };
   }
 
   /** Source px to world units for this kid (its rig scale and its look's). */

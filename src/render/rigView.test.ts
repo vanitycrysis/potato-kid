@@ -66,6 +66,26 @@ describe('kid hit area', () => {
   });
 });
 
+describe('where a face is, for what must not cover it (D-045)', () => {
+  it('follows the pose and the swing, wherever they carry the drawing (Codex review, #165)', () => {
+    const view = new KidRigView({ ...kid, look: { ...kid.look, scale: 1.1 } }, rig, textures(), false);
+    const face = (view as unknown as { faceAttach: Container }).faceAttach;
+    const still = { x: 0, y: 0 };
+    let moved = 0;
+    for (let t = 0; t < 3; t += 0.1) {
+      view.update(500, 700, { kind: 'visit', site: 0, slot: 'left', phase: 'stay', left: 9, leg: 1 }, false, 0.1);
+      if (t > 1) view.carry({ x: 9, y: -30, k: 0.9, lean: 0.2 });
+      const drawn = face.getGlobalPosition();
+      const at = view.faceAt;
+      expect(500 + at.x + (view.root.x - 500)).toBeCloseTo(drawn.x, 6);
+      expect(700 + at.y + (view.root.y - 700)).toBeCloseTo(drawn.y, 6);
+      if (t === 0) Object.assign(still, at);
+      moved = Math.max(moved, Math.hypot(at.x - still.x, at.y - still.y));
+    }
+    expect(moved).toBeGreaterThan(5);
+  });
+});
+
 describe('a wild kid (kid_wild_v1, D-072/D-073)', () => {
   const wild = kidWild!;
   const blimp: Kid = { ...kid, type: 'blimp' };

@@ -474,15 +474,16 @@ test('a kid walks out of the cottage: the lawn stays drawn, and the cottage neve
   // Every frame of the way out: the colour of the ground before the door, and what is faded.
   const seen = page.evaluate(
     () =>
-      new Promise<{ frames: number; pale: number; faded: number; door: number }>((done) => {
+      new Promise<{ frames: number; pale: number; faded: number; door: number; size: number }>((done) => {
         const pk = window.__PK__!;
         const map = document.querySelector('canvas')!;
         const dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })!;
-        const out = { frames: 0, pale: 0, faded: 0, door: 0 };
+        const out = { frames: 0, pale: 0, faded: 0, door: 0, size: 0 };
         const began = performance.now();
         const look = () => {
-          const { arriving, faded, door } = pk.map();
+          const { arriving, faded, door, inDoor } = pk.map();
           if (arriving) {
+            out.size = inDoor!;
             const at = pk.worldToScreen(1330, 2600);
             const k = map.width / map.clientWidth;
             dot.drawImage(map, at.x * k, at.y * k, 1, 1, 0, 0, 1, 1);
@@ -505,6 +506,9 @@ test('a kid walks out of the cottage: the lawn stays drawn, and the cottage neve
   expect(out.frames).toBeGreaterThan(5);
   expect(out.door).toBe(1);
   expect(out.pale).toBe(0);
+  // It fills the small cottage's door, not a speck in it: any kid is over a third of its size there.
+  expect(out.size).toBeGreaterThan(0.34);
+  expect(out.size).toBeLessThan(0.78);
   expect(out.faded).toBe(0);
   expect(errors).toEqual([]);
 });

@@ -233,8 +233,12 @@ def alias(name):
 
 
 shadows = []
+# Moved a step aside: the bush left of the flower bench stood on the way to its left seat.
+ASIDE = {(322, 3804): (-17, 0)}
 for p in ns['PLACED']:
     at = (p['x'], p['y'])
+    if at in ASIDE:
+        p['x'], p['y'] = p['x'] + ASIDE[at][0], p['y'] + ASIDE[at][1]
     if p['a'] == 263:
         fields.append(dict(x=p['x'], y=p['y'], scale=p['k'], food=FOODS[len(fields)]))
         continue
