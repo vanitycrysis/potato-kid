@@ -182,6 +182,8 @@ export interface MapThing {
   solid: Sides[];
   /** Its drawings, back to front: the part, and its matrix about the ground. */
   parts: [number, Placed][];
+  /** It grows behind a field's bed: under every kid, and under the bed once there is one. */
+  low?: true;
 }
 
 /** How kids use a decoration (D-090): its solid ground, its drop target, and its seats. */
@@ -193,8 +195,8 @@ export interface MapSeats {
   seats: Vec2[];
   /** How far below its seat, seen on the map, a kid starts from. */
   up: number;
-  /** What is drawn over a seated kid (the water it stands in). */
-  front?: string;
+  /** How far above a seated kid's ground the water comes, where it stands in some. */
+  water?: number;
 }
 
 /**
@@ -223,6 +225,8 @@ export interface MapData {
   names: string[];
   /** Each part's place on the sheet [x, y, w, h], its corner about its own origin, and sheet px per unit. */
   atlas: { size: Vec2; frames: Record<string, [number, number, number, number, number, number, number]> };
+  /** What each standing part covers: cells of `cell` units from its top left, so many to a row, a bit each. */
+  shapes: { cell: number; of: Record<string, [number, string]> };
   play: {
     outlet: Vec2;
     camera: Vec2;
@@ -309,7 +313,7 @@ export const kidMotion = pick<MotionData>('kid_motion_v1.json');
  */
 export const mapRig = withMotion(kidRig, kidMotion);
 
-/** The activity effects (kid_activity_v1): a farming stamp, a splash, on certain clip frames. */
+/** The activity effects (kid_activity_v1): a farming stamp, on certain clip frames. */
 export const activityEffects = kidActivity?.effects ?? {};
 
 /** One wild clip frame (kid_wild_v1, D-072/D-073): the stand body, bobbed; the face's state. */

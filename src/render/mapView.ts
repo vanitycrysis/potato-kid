@@ -2,7 +2,7 @@ import { Container, Graphics, type Sprite, type Texture } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import { butterfly, ease, lanternSwing } from './breeze';
 import { Ground } from './ground';
-import { Bending, Scenery, type Cover } from './scenery';
+import { Bending, coverOf, reshape, Scenery, type Cover, type Hidden } from './scenery';
 import { Sheet } from './sheet';
 
 /** The cottage's drawing by Garden level, and how the level stretches it: [part, across, up]. */
@@ -14,15 +14,19 @@ const COTTAGES = [
 /** The roof's sprout on the level 5 cottage, and the door's hinge and arch. */
 const ROOF = { x: -5, y: -279, scale: 0.82 };
 const DOOR = { hinge: -49, half: 50, top: -128, step: -10 };
-/** Seconds the door takes to open or shut, and stays open behind a kid. */
-const DOOR_SECONDS = 0.34;
+/** Seconds the door takes to open or shut. */
+export const DOOR_SECONDS = 0.7;
 
 /**
  * The cottage kids come out of: it grows with the Garden's level, and its door opens for each one.
+ * The dark inside its doorway is drawn apart, a little farther off: a kid coming out, and the door,
+ * are between the two.
  */
 export class Cottage {
   readonly root = new Container({ label: 'cottage' });
+  private readonly front = new Container({ label: 'cottageFront' });
   private house: Sprite | null = null;
+  private inside: Sprite | null = null;
   private part = '';
   private across = 1;
   private up = 1;
@@ -39,21 +43,23 @@ export class Cottage {
     layer: Container,
     ground: Container,
   ) {
-    this.cover = { node: this.root, y: at.y, left: at.x, right: at.x, top: at.y, bottom: at.y - 20 };
+    this.cover = coverOf(sheet, [this.root, this.front], at.x, at.y, []);
     this.shadow = sheet.shadow('cottage');
     this.shadow.position.set(at.x, at.y);
     ground.addChild(this.shadow);
-    this.root.position.set(at.x, at.y);
-    this.root.scale.set(at.scale);
-    this.root.zIndex = at.y;
-    this.root.eventMode = 'none';
+    for (const node of [this.root, this.front]) {
+      node.position.set(at.x, at.y);
+      node.scale.set(at.scale);
+      node.zIndex = node === this.root ? at.y : at.y + COTTAGE_FRONT;
+      node.eventMode = 'none';
+      layer.addChild(node);
+    }
     this.door = new Container();
     const leaf = sheet.sprite('cottage_door');
     leaf.position.set(-DOOR.hinge, 0);
     this.door.addChild(leaf);
     this.sprout = new Bending(sheet, [{ name: 'sprout', at: [ROOF.scale, 0, 0, ROOF.scale, 0, 0], plant: 'sprout' }], at.x, at.y);
-    this.root.addChild(this.door, this.sprout.mesh);
-    layer.addChild(this.root);
+    this.front.addChild(this.door, this.sprout.mesh);
   }
 
   /** The house's drawn top, in world units. */
@@ -93,14 +99,15 @@ export class Cottage {
       [this.across, this.up] = [c.across, c.up];
       this.house?.destroy();
       this.house = this.sheet.sprite(c.part);
-      this.root.addChildAt(this.house, 0);
+      this.front.addChildAt(this.house, 1);
+      this.inside?.destroy();
+      this.inside = this.sheet.sprite(c.part.replace('cottage_', 'cottage_inside_'));
+      this.root.addChild(this.inside);
       this.sprout.mesh.position.set(ROOF.x * c.across, ROOF.y * c.up);
       this.sprout.mesh.scale.set(c.across, c.up);
       this.shadow.scale.set(this.at.scale * c.across, this.at.scale);
-      // The roof's slopes leave its corners open; the walls and the top don't.
-      const s = this.sheet.bounds(c.part);
-      const { x, y, scale } = this.at;
-      Object.assign(this.cover, { left: x + s.left * 0.88 * scale, right: x + s.right * 0.88 * scale, top: y + s.top * 0.94 * scale });
+      const k = this.at.scale;
+      reshape(this.cover, this.sheet, [{ name: c.part, at: [k, 0, 0, k, 0, 0] }]);
     }
     if (t !== null) this.sprout.update(t);
     this.wanted = Math.max(0, this.wanted - dt);
@@ -113,6 +120,9 @@ export class Cottage {
     this.door.tint = swing > 0 ? shade(1 - 0.3 * swing) : 0xffffff;
   }
 }
+
+/** How much nearer than the dark inside the house sorts: only a kid coming out gets between them. */
+export const COTTAGE_FRONT = 2;
 
 const shade = (v: number) => Math.round(255 * v) * 0x010101;
 
@@ -131,6 +141,8 @@ export class MapView {
   readonly ground: Ground;
   readonly scenery: Scenery;
   readonly cottage: Cottage;
+  /** What grows behind the fields' beds: over the ground, under the beds and every kid. */
+  readonly low = new Container({ label: 'behindBeds', eventMode: 'none' });
   private readonly fliers: { node: Container; wings: Sprite[]; x: number; y: number; t: number }[];
   private readonly lamp: { node: Sprite; x: number } | null = null;
 
@@ -142,7 +154,7 @@ export class MapView {
     };
     this.sheet = new Sheet(map, tex('applebrook_parts'));
     this.ground = new Ground(map, this.sheet, tex('applebrook_ground'), tex('applebrook_brook'));
-    this.scenery = new Scenery(map, this.sheet, kidLayer);
+    this.scenery = new Scenery(map, this.sheet, kidLayer, this.low);
     this.cottage = new Cottage(this.sheet, map.garden, kidLayer, this.ground.under);
     this.scenery.addCover(this.cottage.cover);
     const lantern = map.objects.find((o) => o.kind === 'lantern');
@@ -155,19 +167,20 @@ export class MapView {
       lamp.position.set(50, -223);
       node.addChild(this.sheet.sprite('lantern'), lamp);
       kidLayer.addChild(node);
+      this.scenery.addCover(coverOf(this.sheet, [node], lantern.x, lantern.y, [{ name: 'lantern', at: [a, 0, 0, d, 0, 0] }, { name: 'lantern_lamp', at: [a, 0, 0, d, 50 * a, -223 * d] }]));
       this.lamp = { node: lamp, x: lantern.x };
     }
     this.fliers = BUTTERFLIES.map(({ x, y, t }) => {
       const node = new Container({ eventMode: 'none' });
       const wings = [this.sheet.sprite('butterfly_wing'), this.sheet.sprite('butterfly_wing')];
-      node.addChild(...wings, this.sheet.sprite('butterfly_body'));
+      node.addChild(this.sheet.sprite('butterfly_body'), ...wings);
       kidLayer.addChild(node);
       return { node, wings, x, y, t };
     });
   }
 
   /** One frame. `t`: seconds of wind and water, or null to hold everything still (reduced motion). */
-  update(t: number | null, dt: number, level: number, view: { left: number; top: number; right: number; bottom: number }, kids: Iterable<{ x: number; y: number }>): void {
+  update(t: number | null, dt: number, level: number, view: { left: number; top: number; right: number; bottom: number }, kids: Iterable<Hidden>): void {
     if (t !== null) this.ground.update(t);
     this.scenery.update(t, dt, view, kids);
     this.cottage.update(level, t, dt);
@@ -179,8 +192,10 @@ export class MapView {
       // In front of whatever stands where it hovers.
       f.node.zIndex = f.y + 40;
       f.wings.forEach((w, i) => {
-        const beat = 0.59 + 0.39 * Math.cos(p.beat + 0.09 * (i ? 1 : -1));
-        w.scale.set((i ? -1 : 1) * beat * 0.62, 0.62 * (1 + 0.05 * Math.sin(p.beat)));
+        // Held still, its wings are open.
+        const up = t === null ? 0 : p.beat;
+        const beat = 0.59 + 0.39 * Math.cos(up + 0.09 * (i ? 1 : -1));
+        w.scale.set((i ? -1 : 1) * beat * 0.62, 0.62 * (1 + 0.05 * Math.sin(up)));
       });
     }
   }

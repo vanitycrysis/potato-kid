@@ -302,9 +302,9 @@ export class KidRigView {
    * A kid in a decoration's slot (D-090, Codex's kid_activity_v1): fixed there, it plays the
    * slot's clip (`decoration_sitting`, `decoration_splash`) in a loop phased by its id, sorting
    * at `depth` between the decoration's back and front. A wild kid uses its own bob. Reduced
-   * motion: the clip's still frame. Returns the frame index shown (-1: still), for the splash.
+   * motion: the clip's still frame. `at`: seconds into the clip, when something else keeps its time.
    */
-  updateVisiting(x: number, y: number, clipName: string, depth: number, ms: number, dt: number): number {
+  updateVisiting(x: number, y: number, clipName: string, depth: number, ms: number, dt: number, at?: number): void {
     this.place(x, y, depth);
     this.shadow.alpha = 1;
     this.showStamp(false);
@@ -315,16 +315,14 @@ export class KidRigView {
     this.lastClip = clipName;
     const clip = this.rig.clips[clipName];
     const period = clip ? clip.frames.length / clip.fps : 0;
-    const t = period > 0 ? (((ms / 1000 + ((this.kid.id * 1301) % 1500) / 1000) % period) + period) % period : 0;
-    const index = !this.reducedMotion && clip ? Math.floor(t * clip.fps) % clip.frames.length : -1;
+    const t = at ?? (period > 0 ? (((ms / 1000 + ((this.kid.id * 1301) % 1500) / 1000) % period) + period) % period : 0);
     if (this.wildType) {
       this.applyWild(this.wildFrame(clipName, t), this.blink(dt));
-      return index;
+      return;
     }
     const frame = this.reducedMotion || !clip ? this.staticFrame(clipName) : frameAt(clip, t, false);
     this.apply(frame, this.blink(dt));
     this.drawMarks(undefined);
-    return index;
   }
 
   /** Its ground point and depth; upright and its own size until a swing says otherwise. */
@@ -349,6 +347,13 @@ export class KidRigView {
     this.face.redraw(v);
     this.wildFront?.redraw(v);
     for (const p of this.parts) p.sprite.redraw(v);
+  }
+
+  /** The middle of its face as it is drawn now, about its ground, in world units. */
+  get faceAt(): { x: number; y: number } {
+    const k = this.scaled.scale.x * this.root.scale.x;
+    const [gx, gy] = this.rig.groundAnchor;
+    return { x: (this.faceAttach.x - gx) * k, y: (this.faceAttach.y - gy) * k };
   }
 
   /** Source px to world units for this kid (its rig scale and its look's). */

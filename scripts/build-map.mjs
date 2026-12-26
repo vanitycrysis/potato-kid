@@ -10,6 +10,8 @@ const GAP = 4;
 /** The soft ground is kept at a quarter of its size: it holds no line. */
 const GROUND_SCALE = 0.25;
 const WIDTH = 2048;
+/** World units in a cell of a part's silhouette, which says what it hides. */
+const CELL = 6;
 
 const { defs, parts } = JSON.parse(readFileSync(`${SRC}/parts.json`, 'utf8'));
 const layout = JSON.parse(readFileSync(`${SRC}/layout.json`, 'utf8'));
@@ -20,7 +22,7 @@ await page.addScriptTag({
   content: `
   window.pics = {};
   window.load = (svg) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); });
-  window.part = async (name, defs, body, k) => {
+  window.part = async (name, defs, body, k, cell) => {
     const R = 620, px = Math.ceil(R * 2 * k);
     const img = await load('<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="' + [-R, -R, px / k, px / k].join(' ') + '" stroke-linecap="round" stroke-linejoin="round">' + defs + body + '</svg>');
     const c = new OffscreenCanvas(px, px), g = c.getContext('2d', { willReadFrequently: true });
@@ -30,7 +32,10 @@ await page.addScriptTag({
     for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) if (d[(y * px + x) * 4 + 3] > 2) { l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); }
     if (r < 0) throw new Error('empty part ' + name);
     pics[name] = { c, l, t, w: r - l + 1, h: b - t + 1 };
-    return { w: r - l + 1, h: b - t + 1, x: l / k - R, y: t / k - R };
+    // Row by row from its top left, a bit for each cell with ink or colour in it.
+    const w = r - l + 1, h = b - t + 1, cols = Math.ceil(w / k / cell), rows = Math.ceil(h / k / cell), bits = new Uint8Array(Math.ceil(cols * rows / 8));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[((y + t) * px + x + l) * 4 + 3] > 110) { const i = Math.floor(y / k / cell) * cols + Math.floor(x / k / cell); bits[i >> 3] |= 1 << (i & 7); }
+    return { w, h, x: l / k - R, y: t / k - R, cols, bits: btoa(String.fromCharCode(...bits)) };
   };
   window.sheet = async (w, h, at) => {
     const c = new OffscreenCanvas(w, h), g = c.getContext('2d');
@@ -43,7 +48,7 @@ await page.addScriptTag({
 });
 
 const sizes = {};
-for (const [name, p] of Object.entries(parts)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale])), k: p.scale };
+for (const [name, p] of Object.entries(parts)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale, CELL])), k: p.scale };
 
 // Packed on a skyline, the tallest first: the lowest place it fits, then the leftmost.
 const sky = [{ x: 0, y: 0, w: WIDTH }];
@@ -121,6 +126,9 @@ for (const k of ['glints', 'lilies']) layout[k] = layout[k].map(([n, ...r]) => [
 const shade = ([, m, , a]) => [m, a];
 layout.shadows = layout.shadows.map(shade);
 for (const k of Object.keys(layout.under)) layout.under[k] = layout.under[k].map(shade);
+// The silhouettes of what can stand before a kid.
+const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)), ...names.filter((n) => /^(cottage_\d|sprout|growing$|ripe|swing|lantern|pond_|bench|flower_bench|bird_bath|picnic|shallow|sitting)/.test(n) && n !== 'ripe_glow')]);
+layout.shapes = { cell: CELL, of: Object.fromEntries([...stands].sort().map((n) => [n, [sizes[n].cols, sizes[n].bits]])) };
 for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...r]);
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
 mkdirSync('assets/data', { recursive: true });

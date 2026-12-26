@@ -307,7 +307,7 @@ export class DrawnPositions {
    * Each kid `alpha` of the way from `prev` (where it was a step ago; none: where it is now) to
    * its sim position. `fixed` kids (pending drops) keep their given position. A held kid has none.
    */
-  resolve(kids: readonly Kid[], prev: ReadonlyMap<number, Point>, alpha: number, fixed: ReadonlyMap<number, Point>, obstacles: readonly Obstacle[] = []): ReadonlyMap<number, Point> {
+  resolve(kids: readonly Kid[], prev: ReadonlyMap<number, Point>, alpha: number, fixed: ReadonlyMap<number, Point>, obstacles: readonly Obstacle[] = []): Map<number, Point> {
     const { at, grounded, rects, settled } = this;
     let n = 0;
     for (const k of kids) {

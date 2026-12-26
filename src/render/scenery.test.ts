@@ -1,0 +1,69 @@
+import { Container, Texture } from 'pixi.js';
+import { describe, expect, it } from 'vitest';
+import { mapData } from '../content/artData';
+import { splashDrop, SPLASH_DROPS, SPLASH_SECONDS, splashing } from './breeze';
+import { coverOf, hides, type Hidden } from './scenery';
+import { Sheet } from './sheet';
+
+// What fades over a kid (D-045, D-125): only what is really drawn over its eyes or its mouth.
+const map = mapData!;
+const sheet = new Sheet(map, Texture.WHITE);
+const place = (name: string) => map.decorations.find((d) => d.definition === name)!;
+const cover = (name: string, site?: number) => coverOf(sheet, [new Container()], place(name).x, place(name).y, [{ name, at: [1, 0, 0, 1, 0, 0] }], site);
+/** A kid standing at (x, y) from a decoration's ground, its face where a round one's is. */
+const kid = (name: string, x: number, y: number, site: number | null = null): Hidden => {
+  const d = place(name);
+  return { x: d.x + x, y: d.y + y, faceX: d.x + x, faceY: d.y + y - 76, site };
+};
+
+describe('what hides a kid’s face', () => {
+  it('the bird bath over a kid just behind it (Codex review, #165)', () => {
+    expect(hides(cover('bird_bath'), kid('bird_bath', 0, -61))).toBe(true);
+  });
+
+  it('nothing hides a kid in front of it, nor one well behind or beside it', () => {
+    const bath = cover('bird_bath');
+    expect(hides(bath, kid('bird_bath', 0, 10))).toBe(false);
+    expect(hides(bath, kid('bird_bath', 0, -300))).toBe(false);
+    expect(hides(bath, kid('bird_bath', 260, -61))).toBe(false);
+  });
+
+  it('the decoration a kid sits in is part of the picture, and still hides another kid', () => {
+    const bath = cover('bird_bath', 3);
+    expect(hides(bath, kid('bird_bath', 0, -61, 3))).toBe(false);
+    expect(hides(bath, kid('bird_bath', 0, -61, 1))).toBe(true);
+  });
+
+  it('the open middle of the swing hides nobody; its beam does', () => {
+    const swing = cover('swing');
+    expect(hides(swing, kid('swing', 0, -40))).toBe(false);
+    const top = swing.sides.top;
+    expect(hides(swing, kid('swing', 0, top + 76 + 12))).toBe(true);
+  });
+
+  it('every standing part says what it covers', () => {
+    const { of } = map.shapes;
+    for (const o of map.objects) for (const [part] of o.parts) expect(of, map.names[part]).toHaveProperty(map.names[part]!);
+    for (const d of map.decorations) expect(of).toHaveProperty(d.definition);
+  });
+});
+
+describe('what grows behind a field’s bed', () => {
+  it('lies under it, and hides nobody', () => {
+    const low = map.objects.filter((o) => o.low);
+    expect(low.length).toBeGreaterThan(0);
+    for (const o of low) expect(map.fields.some((f) => o.y < f.y && Math.abs(o.x - f.x) < 400)).toBe(true);
+  });
+});
+
+describe('a splash', () => {
+  it('comes round without a jump, its drops in the air only now and then', () => {
+    const [a, b] = [splashing(0), splashing(SPLASH_SECONDS - 1e-6)];
+    expect(Math.abs(a.bob - b.bob)).toBeLessThan(0.5);
+    expect(Math.abs(a.hit - b.hit)).toBeLessThan(0.01);
+    const flying = (t: number) => Array.from({ length: SPLASH_DROPS }, (_, i) => splashDrop(i, t)).filter(Boolean).length;
+    expect(flying(0)).toBe(0);
+    expect(flying(0.55)).toBeGreaterThan(1);
+    expect(flying(2.9)).toBe(0);
+  });
+});

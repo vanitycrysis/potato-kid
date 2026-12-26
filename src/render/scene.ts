@@ -9,7 +9,8 @@ import { dropSlot } from '../sim/visits';
 import { DrawnPositions, gaps, intersects, kidRect, rectAt, setPoint, touching } from '../sim/space';
 import type { TextureStore } from './art';
 import { ease } from './breeze';
-import { MapView } from './mapView';
+import { COTTAGE_FRONT, MapView } from './mapView';
+import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { kidUnder } from './dropTarget';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
@@ -117,9 +118,11 @@ const GHOST_REACH = 0.4;
 /** Seconds a fusion's parents stand waiting for a child whose costume is still loading. */
 const GHOST_WAIT = 1;
 /** An arriving kid: seconds the door takes first, seconds of walking, and how far off it may be going. */
-const ARRIVE_WAIT = 0.36;
+const ARRIVE_WAIT = 0.74;
 const ARRIVE_WALK = 1.25;
 const ARRIVE_REACH = 700;
+/** About where a farming kid's face is, above its feet. */
+const FACE_UP = { x: 0, y: -76 };
 const WALKING: Kid['activity'] = { kind: 'walk' };
 
 export class MapScene {
@@ -161,7 +164,7 @@ export class MapScene {
   private readonly rareLayer: RareLayer;
   private readonly views = new Map<number, KidRigView>();
   /** Where every drawn kid but the held one stands, for what fades over them; reused. */
-  private readonly behind: { x: number; y: number }[] = [];
+  private readonly behind: Hidden[] = [];
   /** The kids' places this frame, for `placeMarks`; reused. */
   private readonly standing: Container[] = [];
   /** Kids whose costume is still loading, each with the token of the load that will draw it. */
@@ -279,7 +282,7 @@ export class MapScene {
     // The map, and what stands on it among the kids (D-125). Nothing of it takes a press.
     this.mapView = new MapView(art.map, art.textures.map, this.kidLayer);
     const { sheet } = this.mapView;
-    this.plotsView = new PlotsView(art.map.plots, sheet, this.kidLayer, this.mapView.ground.under);
+    this.plotsView = new PlotsView(art.map.plots, sheet, this.kidLayer, this.mapView.ground.under, (c) => this.mapView.scenery.addCover(c));
     // Bought fields, their crops and their working kids (D-069). A costume still loading is
     // asked for; the kid is drawn once it's ready.
     this.fieldsView = art.farm
@@ -289,7 +292,7 @@ export class MapScene {
           return false;
         }, (look, type) => this.game.boxOf(look, type), art.wild)
       : null;
-    this.decorationsView = new DecorationsView(art.map, sheet, art.textures.map, this.kidLayer);
+    this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
     this.rareLayer = new RareLayer(art.textures.map, art.reducedMotion, art.rig);
     // The preference can change while the game is open: the rare layer follows it at once.
     const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -298,7 +301,7 @@ export class MapScene {
       this.still = e.matches;
       this.rareLayer.reducedMotion = e.matches;
     });
-    this.camera.addChild(this.mapView.ground.root, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.targets.layer, this.rareLayer.root, this.kidLayer);
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.targets.layer, this.rareLayer.root, this.kidLayer);
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -971,7 +974,10 @@ export class MapScene {
     if (!a) return;
     this.arriving.delete(kidId);
     const view = this.views.get(kidId);
-    if (view) view.root.mask = null;
+    if (view) {
+      view.root.mask = null;
+      view.root.tint = 0xffffff;
+    }
     a.door.destroy();
   }
 
@@ -988,10 +994,14 @@ export class MapScene {
       a.door.visible = false;
     }
     view.update(at.x, at.y, WALKING, false, dt);
-    view.root.zIndex = Math.max(at.y, y + 1);
-    // Out of the dark of the house.
-    const lit = Math.round(255 * (0.55 + 0.45 * ease((a.t - ARRIVE_WAIT * 0.6) / 0.5)));
-    view.root.tint = (lit << 16) | (lit << 8) | lit;
+    // It stands behind the door until that is open, then steps out over the sill, a little nearer.
+    const out = ease((a.t - ARRIVE_WAIT) / 0.34);
+    view.carry({ x: 0, y: 0, k: 0.77 + 0.23 * out, lean: 0 });
+    view.root.zIndex = out > 0 ? Math.max(at.y, y + COTTAGE_FRONT + 1) : y + COTTAGE_FRONT / 2;
+    // Out of the warm dark of the house.
+    const lit = ease((a.t - ARRIVE_WAIT / 2) / 0.89);
+    const part = (dark: number) => Math.round(dark + (255 - dark) * lit);
+    view.root.tint = (part(184) << 16) | (part(145) << 8) | part(117);
   }
 
   /** Puts the marks behind each kid (a sleeper's z's) under the kids they rise past. */
@@ -1408,7 +1418,6 @@ export class MapScene {
     this.decorationsView.update(wind, dt, (site) => kids.some((k) => k.activity.kind === 'visit' && k.activity.site === site && k.activity.phase === 'stay'));
     const home = this.targets.update(this.clock);
     if (home) for (const fn of this.homeListeners) fn(home);
-    this.decorationsView.hideSplashes();
     // Motion marks only when the player is zoomed in enough to read them (D-100).
     const marks = this.cam.factor >= (this.art.rig.marksMinZoom ?? 0);
     for (const k of kids) {
@@ -1432,9 +1441,11 @@ export class MapScene {
       const order = site && v ? site.slots.findIndex((s) => s.id === v.slot) : -1;
       if (v && site && order >= 0) {
         const slot = site.slots[order]!;
-        const frame = view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt);
-        this.decorationsView.splash(v.site, slot.id, k.x, k.y, view.sourceScale, DecorationsView.splashFrames(slot.clip).includes(frame));
-        const ride = this.decorationsView.ride(v.site);
+        const water = this.art.map.play.seats[this.art.map.decorations[v.site]!.definition]!.water;
+        const wet = water === undefined ? null : this.decorationsView.bathe(v.site, order, k.id, k.x, k.y, water, view.root, wind);
+        // Its hands are on the water while it hits it: the clip's second frame.
+        view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt, wet ? (wet.hit > 0.31 ? 0.15 : 0) : undefined);
+        const ride = wet ? { x: 0, y: wet.bob, k: 1, lean: 0 } : this.decorationsView.ride(v.site);
         if (ride) view.carry(ride);
         continue;
       }
@@ -1447,11 +1458,16 @@ export class MapScene {
         // Someone was put down on its way: it is at its place at once, as with no way out.
         const met = this.metOnTheWay(k, view.root.position, drawn);
         if (met || arriving.t >= ARRIVE_WAIT + ARRIVE_WALK) this.arrived(k.id);
-        if (!met) continue;
+        if (!met) {
+          // A tap, a drop and a halo find it where it is seen, not where it is going (Codex review, #165).
+          drawn.set(k.id, { x: view.root.x, y: view.root.y });
+          continue;
+        }
         view.play('spawn');
       }
       view.update(at.x, at.y, k.activity, false, dt);
     }
+    this.decorationsView.settle();
     this.placeMarks();
     this.updateMap(wind, dt);
     // Rares follow where their kid is drawn, held or not.
@@ -1491,11 +1507,17 @@ export class MapScene {
     const behind = this.behind;
     behind.length = 0;
     // A kid in the doorway isn't behind the cottage: nothing fades for it.
-    for (const [id, v] of this.views) if (this.drag?.kidId !== id && !this.arriving.has(id)) behind.push(v.root.position);
+    const add = (x: number, y: number, face: { x: number; y: number }, site: number | null) => behind.push({ x, y, faceX: x + face.x, faceY: y + face.y, site });
+    for (const k of this.game.state.world.kids) {
+      const v = this.views.get(k.id);
+      if (!v || this.drag?.kidId === k.id || this.arriving.has(k.id)) continue;
+      const seat = k.activity.kind === 'visit' && k.activity.phase === 'stay' ? k.activity.site : null;
+      add(v.root.x, v.root.y, v.faceAt, seat);
+    }
     for (const f of this.game.state.fields) {
       for (const w of f.workers) {
         const at = this.fieldsView?.feetOf(w.id);
-        if (at) behind.push(at);
+        if (at) add(at.x, at.y, FACE_UP, null);
       }
     }
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);

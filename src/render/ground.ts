@@ -122,8 +122,18 @@ export class Ground {
     soft: Texture,
     strip: Texture,
   ) {
-    const lawn = new Sprite(soft);
-    lawn.scale.set(map.world[0] / soft.width, map.world[1] / soft.height);
+    // The camera goes a little past the map's edge (under the HUD and the tray), so the lawn does too:
+    // the same soft picture again on every side, mirrored, so it goes on without a seam.
+    const lawn = new Container();
+    const [w, h] = map.world;
+    for (const i of [-1, 0, 1]) {
+      for (const j of [-1, 0, 1]) {
+        const s = new Sprite(soft);
+        s.scale.set((i ? -w : w) / soft.width, (j ? -h : h) / soft.height);
+        s.position.set(i ? (i + 1) * w : 0, j ? (j + 1) * h : 0);
+        lawn.addChild(s);
+      }
+    }
     const floating = [...map.glints, ...map.lilies];
     this.water = marksMesh(sheet, floating);
     this.rest = Float32Array.from(this.water.geometry.getBuffer('aPosition').data as Float32Array);

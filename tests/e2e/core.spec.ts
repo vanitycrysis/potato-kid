@@ -509,6 +509,34 @@ test('a kid walks out of the cottage: the lawn stays drawn, and the cottage neve
   expect(errors).toEqual([]);
 });
 
+test('a kid on its way out of the cottage is tapped where it is seen (Codex review, #165)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.centerOn(1536, 2600));
+  await page.locator('[data-nav=garden]').click();
+  const apart = page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const pk = window.__PK__!;
+        const began = performance.now();
+        let far = -1;
+        const look = () => {
+          const k = pk.kids().at(-1);
+          if (pk.map().arriving && k) {
+            // Where the kid is drawn, and where the game has it: apart until it is out.
+            const seen = pk.screenPointOf(k.id)!;
+            const goal = pk.worldToScreen(k.x, k.y);
+            far = Math.max(far, Math.hypot(seen.x - goal.x, seen.y - goal.y));
+          } else if (far >= 0) return done(far);
+          if (performance.now() - began > 15000) return done(far);
+          requestAnimationFrame(look);
+        };
+        look();
+      }),
+  );
+  await page.locator('.arrivals-spawn').click();
+  expect(await apart).toBeGreaterThan(20);
+});
+
 test('a kid in front of the cottage: the newborn does not walk through it (D-039, D-125)', async ({ page }) => {
   const errors = await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => {

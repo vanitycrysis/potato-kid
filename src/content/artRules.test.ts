@@ -59,7 +59,7 @@ describe('Applebrook as kids walk it (D-125)', () => {
   it('has its plots, fields, decorations and everything drawn from the one sheet', () => {
     expect(map.plots.length).toBeGreaterThanOrEqual(content.balance.planting.maxPlots);
     expect(map.fields.length).toBeGreaterThanOrEqual(content.balance.farming.maxFields);
-    for (const d of map.decorations) for (const part of [d.definition, map.play.seats[d.definition]!.front]) if (part) expect(map.names).toContain(part);
+    for (const d of map.decorations) expect(map.names).toContain(d.definition);
     for (const f of Object.values(map.atlas.frames)) expect(f[0]! + f[2]! <= map.atlas.size[0]! && f[1]! + f[3]! <= map.atlas.size[1]!).toBe(true);
   });
 

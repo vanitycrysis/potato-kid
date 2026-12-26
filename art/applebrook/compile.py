@@ -332,6 +332,22 @@ lawnArt = ns['ground']()
 base_svg = ns['svg'](3072, 5376, '<g id="land">' + lawnArt + '</g>' + bands[0] + clip + '<g clip-path="url(#changes)"><use href="#land"/>' + bands[1] + '</g>')
 
 water = [[round(x, 1), round(y, 1)] for x, y in ns['water'][::4]]
+
+
+def onward(a, b):
+    """More of the brook past the map's edge, for as far as the camera sees there: it bends to run straight off."""
+    (ax, ay), (x, y) = a, b
+    t = math.atan2(y - ay, x - ax)
+    down = math.pi / 2 if y > ay else -math.pi / 2
+    out = []
+    while -900 < y < 6276:
+        t += (down - t) * .06
+        x, y = x + 30 * math.cos(t), y + 30 * math.sin(t)
+        out.append([round(x, 1), round(y, 1)])
+    return out
+
+
+water = onward(water[1], water[0])[::-1] + water + onward(water[-2], water[-1])
 section = ''.join([ns['line']('M0 -40 V40', c, w) for c, w in (('8eae60', 361), ('668654', 310), ('a58250', 286), ('f1d38b', 266))])
 
 # --- What changes while playing: the cottage, the plots, the fields, the decorations kids use ---
@@ -352,7 +368,18 @@ for level in (1, 5, 10):
     top = g(o['sprout'](.82), -5, -279)
     assert art.count(top) == 1
     door = o['cottage'](level, 1)
-    DEFS[f'cottage_{level}'] = re.sub(r'<g [^>]*opacity="0">.*?</g>', '', bare(door.replace(top, '')), flags=re.S)
+    house = re.sub(r'<g [^>]*opacity="0">.*?</g>', '', bare(door.replace(top, '')), flags=re.S)
+    # Whoever comes out, and the door, are between the dark inside and the house, which has a hole for
+    # its doorway: the frame, the doorstep and the roof's edge hang over both.
+    dark = 'M-52 -10 V-73 C-52 -147 51 -149 52 -73 V-10Z'
+    step = o['p']('M-61 -14 Q7 -19 63 -13 L74 3 Q12 15 -73 4Z', 'f4d3a2')
+    inside = o['p'](dark, '493937')
+    assert house.count(step) == 1 and house.count(inside) == 1
+    walls, over = house.split(step)
+    start = re.match(r'(<g [^>]*>)', house).group(1)
+    walls = walls[len(start):].replace(inside, '')
+    DEFS[f'cottage_{level}'] = f'<mask id="hole" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="700"><rect x="-500" y="-500" width="1000" height="700" fill="#fff"/><path d="{dark}"/></mask>' + start + '<g mask="url(#hole)">' + walls + '</g>' + step + over
+    DEFS[f'cottage_inside_{level}'] = start + o['p'](dark, '493937', '493937', 4) + '</g>'
     if level == 5:
         shut = [a for a in re.findall(r'<g transform="translate\(0 0\) rotate\(0\) scale\(1 1\)" opacity="1">(.*?)</g>', art, re.S) if '579d83' in a]
         DEFS['cottage_door'] = shut[0]
@@ -413,20 +440,47 @@ for f in [f for f in flat if f[0] == 'rock']:
     beside = [t for t in flat if id(t) not in sunk and t[0].startswith('tuft') and abs(t[1][4] - m[4]) < 60 and 0 <= t[1][5] - m[5] < 30]
     taken += beside
     objects.append(dict(kind='rock', x=m[4], y=round(m[5] - up, 1), solid=[[round(-50 * w), round(up - 22 * h), round(50 * w), round(up + 2 * h)]], parts=[[f[0], m[:4] + [0, round(up, 2)]]] + [[t[0], t[1][:4] + [round(t[1][4] - m[4], 2), round(t[1][5] - m[5] + up, 2)]] for t in beside]))
+# Two things stand elsewhere in the order Astra drew them: a rock behind its bush, grass behind its fence.
+for at, y in (((1481, 4065.6), 4030), ((756, 5175), 5174.5)):
+    q = next(q for q in objects if (round(q['x']), round(q['y'], 1)) == at)
+    for part in q['parts']:
+        part[1][5] = round(part[1][5] + q['y'] - y, 2)
+    q['solid'] = [[l, round(t + q['y'] - y), r, round(b + q['y'] - y)] for l, t, r, b in q['solid']]
+    q['y'] = y
+# What grows behind a field's bed: the bed lies flat, under every kid, and over these.
+low = []
+for q in [q for q in objects if q['kind'] == 'plant']:
+    under_bed = [t for t in q['parts'] for f in fields if q['y'] < f['y'] and abs(q['x'] + t[1][4] - f['x']) < 272 * f['scale'] and -276 * f['scale'] < q['y'] + t[1][5] - f['y'] < 0]
+    if under_bed:
+        low.append(dict(kind='plant', x=q['x'], y=q['y'], solid=[], low=True, parts=under_bed))
+        q['parts'] = [t for t in q['parts'] if t not in under_bed]
+objects = [q for q in objects if q['parts']] + low
+print('behind a bed:', [(q['x'], q['y'], len(q['parts'])) for q in low])
 flat = [f for f in flat if f[0] != 'rock' and f not in taken and f not in glints and f not in lilies and not f[0].startswith('rush')]
 
-# Where a sitter's legs go under the water: the drawing again, only below the waterline.
-for name, level in (('bird_bath', -135), ('shallow_pond', -82)):
-    DEFS[name + '_front'] = f'<clipPath id="f"><rect x="-300" y="{level}" width="600" height="400"/></clipPath><g clip-path="url(#f)">{DEFS[name]}</g>'
+# What moves on the pond by itself: its lilies, its ring and what grows on its bank.
+for x, y in [(-140, -123), (-93, -152), (121, -133), (92, -157)]:
+    pad = g(o['p']('M0 0 L31 -3 C28 -29 -39 -20 -30 4 C-24 21 19 22 29 6Z', '7fb859', o['J'], 3), x, y, 1, 15)
+    DEFS['pond_lily'] = pad.replace(f'translate({x} {y})', 'translate(0 0)')
+    assert DEFS['shallow_pond'].count(pad) == 1
+    DEFS['shallow_pond'] = DEFS['shallow_pond'].replace(pad, '')
+for art in (g(o['flower']('ffd4cb'), -94, -157, 1.26), g(o['reeds'](), -167, -162), g(o['reeds'](), 136, -177, .71), g(o['tuft'](), -147, -26), g(o['tuft'](), 56, -10)):
+    assert expand(DEFS['shallow_pond']).count(expand(art)) == 1
+    DEFS['shallow_pond'] = expand(DEFS['shallow_pond']).replace(expand(art), '')
+DEFS['pond_flower'] = g(o['flower']('ffd4cb'), k=1.26)
+DEFS['pond_reeds'] = o['reeds']()
+DEFS['pond_tuft'] = o['tuft']()
+DEFS['pond_ring'] = o['ripple'](.74)
+DEFS['drop'] = o['p']('M0 10 Q-15 -7 0 -9 Q14 -6 0 10Z', 'b5eff1', '447875', 2.6)
 
 # --- How it plays (Claude): what stands in the way, where kids sit, where they come out ----------
 SEATS = {  # the ground point of a sitting kid about the decoration's own, and where it walks up from
     'bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=125, name='Bench'),
     # A bush grows by its left end: its kids come up from a little further off.
     'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Bench'),
-    'bird_bath': dict(solid=[-88, -30, 88, 14], drop=[-150, -250, 150, 60], clip='decoration_splash', seats=[(0, -116)], up=92, name='Bird bath', front='bird_bath_front'),
+    'bird_bath': dict(solid=[-88, -30, 88, 14], drop=[-150, -250, 150, 60], clip='decoration_splash', water=30, seats=[(0, -116)], up=92, name='Bird bath'),
     'picnic_blanket': dict(solid=[-172, -168, 172, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -40), (98, -40)], up=125, name='Picnic blanket'),
-    'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', seats=[(-98, -63), (98, -63)], up=125, name='Little pond', front='shallow_pond_front'),
+    'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', water=32, seats=[(-98, -63), (98, -63)], up=125, name='Little pond'),
     'sitting_log': dict(solid=[-160, -70, 160, 8], drop=[-175, -200, 175, 80], clip='decoration_sitting', seats=[(-98, -62), (98, -62)], up=125, name='Fallen log'),
     'swing': dict(solid=[-196, -20, 196, 12], drop=[-190, -290, 190, 60], clip='decoration_sitting', seats=[(0, -40)], up=125, name='Swing'),
 }
@@ -523,7 +577,9 @@ used = {q[0] for ob in objects for q in ob['parts']} | {f[0] for f in flat + gli
 keep = used | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}
 # Drawn at the zoom the map opens at, a world unit is under one pixel of the screen; the things
 # looked at up close keep every pixel, the woods and hedges a little less.
-SCALE = [(('tree', 'fir', 'bush'), .8), (('shade',), 1), (('disc',), 1), (('ripe_glow',), .5)]
+SCALE = [(('tree', 'fir', 'bush'), .8), (('shade',), 1), (('disc',), 1), (('ripe_glow',), .5),
+         # One flat colour; drawn at .9 at most; wide planks, without a fine line in them.
+         (('cottage_inside',), .25), (('field',), .9), (('bridge',), .8)]
 
 parts = {}
 for n in sorted(keep):
