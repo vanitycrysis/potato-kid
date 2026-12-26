@@ -2,7 +2,7 @@ import { Container, Graphics, type Sprite, type Texture } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import { butterfly, ease, lanternSwing } from './breeze';
 import { Ground } from './ground';
-import { Bending, Scenery } from './scenery';
+import { Bending, Scenery, type Cover } from './scenery';
 import { Sheet } from './sheet';
 
 /** The cottage's drawing by Garden level, and how the level stretches it: [part, across, up]. */
@@ -39,6 +39,7 @@ export class Cottage {
     layer: Container,
     ground: Container,
   ) {
+    this.cover = { node: this.root, y: at.y, left: at.x, right: at.x, top: at.y, bottom: at.y - 20 };
     this.shadow = sheet.shadow('cottage');
     this.shadow.position.set(at.x, at.y);
     ground.addChild(this.shadow);
@@ -60,11 +61,8 @@ export class Cottage {
     return this.at.y + (this.part ? this.sheet.bounds(this.part).top : -329) * this.at.scale;
   }
 
-  /** What of it can hide a kid behind it. */
-  get cover(): { node: Container; y: number; left: number; top: number; right: number; bottom: number } {
-    const { x, y, scale } = this.at;
-    return { node: this.root, y, left: x - 200 * scale, right: x + 200 * scale, top: y - 250 * scale, bottom: y - 20 };
-  }
+  /** What of it can hide a kid behind it: the house as it is drawn now, so it grows with it. */
+  readonly cover: Cover;
 
   /** The doorway, in world units: a kid still inside shows only through it. */
   doorway(g: Graphics): void {
@@ -99,6 +97,10 @@ export class Cottage {
       this.sprout.mesh.position.set(ROOF.x * c.across, ROOF.y * c.up);
       this.sprout.mesh.scale.set(c.across, c.up);
       this.shadow.scale.set(this.at.scale * c.across, this.at.scale);
+      // The roof's slopes leave its corners open; the walls and the top don't.
+      const s = this.sheet.bounds(c.part);
+      const { x, y, scale } = this.at;
+      Object.assign(this.cover, { left: x + s.left * 0.88 * scale, right: x + s.right * 0.88 * scale, top: y + s.top * 0.94 * scale });
     }
     if (t !== null) this.sprout.update(t);
     this.wanted = Math.max(0, this.wanted - dt);
