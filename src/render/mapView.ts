@@ -82,7 +82,7 @@ export class Cottage {
     const tall = this.part !== 'cottage_1';
     return [
       { x, y: y - 45 * k * u, pane: null, glow: { across: 240 * k * a, up: 122 * k * u } },
-      ...PANES.filter((p) => tall || p.from === 0).map((p) => ({ x: x + p.x * k * a, y: y + p.y * k * u, pane: { across: p.r * k * a, up: p.r * k * u }, glow: { across: 92 * k * a, up: 88 * k * u } })),
+      ...PANES.filter((p) => tall || p.from === 0).map((p) => ({ x: x + p.x * k * a, y: y + p.y * k * u, pane: { across: p.r * k * a, up: p.r * k * u }, glow: { across: 92 * k * a, up: 88 * k * u }, ground: y })),
     ];
   }
 

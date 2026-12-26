@@ -1545,7 +1545,7 @@ export class MapScene {
       }
     }
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
-    this.night.update(width, height);
+    this.night.update(width, height, dt, behind);
   }
 
   /** Adds a kid to this frame's `marked`. */

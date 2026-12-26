@@ -1845,6 +1845,9 @@ button.dex-tile:active {
 .kid-top.is-card {
   grid-template-columns: 146px minmax(0, 1fr);
 }
+.kid-top:has(.portrait-wrap) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
 .kid-top-picture {
   justify-self: center;
 }

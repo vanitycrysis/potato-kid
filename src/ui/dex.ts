@@ -7,7 +7,7 @@ import type { BuildingSheets } from './buildings';
 import { el, icon, shortName, tierLabel, tierName } from './dom';
 import { homeSection, type HomeSection } from './dexHome';
 import { formatRate } from './format';
-import { LazyPortraits, portrait, withSleeve } from './portrait';
+import { besideFacts, LazyPortraits, portrait, withSleeve } from './portrait';
 import { SCROLLER_CHANGE, type OpenSheet, type Sheets } from './sheet';
 
 // The Potato-Dex (docs/archive/GUI_MVP.md §7, Codex's design, D-036): Kids, Recipes and the
@@ -543,7 +543,7 @@ export class Dex {
         'div',
         'kid-top',
         // A rare kid's portrait moves in its sleeve (D-094).
-        el('div', 'kid-top-picture', k.rare ? withSleeve(kidRig!, portrait(kidRig!, type, DETAIL_PX, undefined, undefined, { sleeve: false }), DETAIL_PX, this.scene.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type)) : portrait(kidRig!, type, DETAIL_PX)),
+        el('div', 'kid-top-picture', k.rare ? besideFacts(withSleeve(kidRig!, portrait(kidRig!, type, DETAIL_PX, undefined, undefined, { sleeve: false }), DETAIL_PX, this.scene.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type))) : portrait(kidRig!, type, DETAIL_PX)),
         el(
           'div',
           'kid-top-facts',
@@ -583,10 +583,12 @@ export class Dex {
     p.detailPortraits = null;
     p.detail.hidden = true;
     this.shown!.sheet.setBack(null);
+    // Where the list was: updating notes the page's place as the list's (Codex review, #166).
+    const at = this.segmentScroll[this.segment];
     this.update();
     p.detail.replaceChildren();
     for (const node of [p.root.querySelector('.dex-search') as HTMLElement, p.grid, p.root.querySelector('.dex-segments') as HTMLElement]) node.hidden = false;
-    this.shown!.sheet.scrollTo(this.segmentScroll[this.segment]);
+    this.shown!.sheet.scrollTo(at);
     // Its tile, unless the kept search hides it: then the search field, which shows while it
     // holds words, so focus stays in the sheet (Codex review, PR #43).
     const tile = p.grid.querySelector<HTMLElement>(`[data-kid="${type}"]`);

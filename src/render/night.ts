@@ -6,6 +6,24 @@ export interface Lamp {
   y: number;
   pane: { across: number; up: number } | null;
   glow: { across: number; up: number };
+  /** A pane's wall stands here: a kid lower down is before it, one higher up behind it. */
+  ground?: number;
+}
+
+/** Half a kid's width, and its height, in world px: a large one's. */
+const KID = { across: 75, up: 165 };
+/** Half its face, hood and all. */
+const FACE = { across: 44, up: 34 };
+
+/**
+ * Whether a lit pane would lie over this kid: on any of it when it walks before the wall, on its
+ * face when it is behind, where the wall fades for it (D-045; Codex review, #166).
+ */
+export function paneOver(l: Lamp, k: { x: number; y: number; faceX: number; faceY: number }): boolean {
+  if (!l.pane) return false;
+  const { across, up } = l.pane;
+  if (k.y >= (l.ground ?? l.y)) return Math.abs(k.x - l.x) < KID.across + across && l.y - up < k.y && l.y + up > k.y - KID.up;
+  return Math.abs(k.faceX - l.x) < FACE.across + across && Math.abs(k.faceY - l.y) < FACE.up + up;
 }
 
 /**
@@ -25,6 +43,7 @@ export class Night {
   private readonly ink = new ColorMatrixFilter();
   private readonly sky: Sprite;
   private readonly lamps = new Container({ label: 'nightLamps', eventMode: 'none' });
+  private readonly panes: { lamp: Lamp; node: Container }[] = [];
   private glow: Texture | null = null;
   private dark = 0;
 
@@ -54,9 +73,10 @@ export class Night {
     this.lamps.alpha = k;
   }
 
-  /** Each frame: over the whole screen, and the lamps where the camera has them. */
-  update(width: number, height: number): void {
+  /** Each frame: over the whole screen, and the lamps where the camera has them. A pane goes out over a kid. */
+  update(width: number, height: number, dt: number, kids: readonly { x: number; y: number; faceX: number; faceY: number }[]): void {
     if (this.dark === 0) return;
+    for (const { lamp, node } of this.panes) node.alpha += ((kids.some((k) => paneOver(lamp, k)) ? 0 : 1) - node.alpha) * (1 - Math.exp(-dt / 0.06));
     this.sky.setSize(width, height);
     this.lamps.position.copyFrom(this.world.position);
     this.lamps.scale.copyFrom(this.world.scale);
@@ -82,11 +102,14 @@ export class Night {
       const glow = new Sprite({ texture: this.glow, anchor: 0.5 });
       glow.position.set(l.x, l.y);
       glow.setSize(2 * l.glow.across, 2 * l.glow.up);
-      this.lamps.addChild(glow);
+      const node = new Container();
+      node.addChild(glow);
+      this.lamps.addChild(node);
       if (!l.pane) continue;
+      this.panes.push({ lamp: l, node });
       const { across, up } = l.pane;
       const line = { color: 0x644339, width: 0.17 * up };
-      this.lamps.addChild(
+      node.addChild(
         new Graphics()
           .ellipse(l.x, l.y, across, up)
           .fill(0xffe396)
@@ -105,7 +128,8 @@ export class Night {
   private lift(): void {
     this.world.filters = [];
     this.stage.removeChild(this.sky, this.lamps);
-    for (const c of this.lamps.removeChildren()) c.destroy();
+    this.panes.length = 0;
+    for (const c of this.lamps.removeChildren()) c.destroy({ children: true });
   }
 }
 

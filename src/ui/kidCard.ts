@@ -10,7 +10,7 @@ import { refusalText } from './feedback';
 import { formatDuration, formatExact, formatRate, formatTimeLeft } from './format';
 import type { PlantingNotes } from './plantingNotes';
 import { chosenPlotRefusal, kindMark, plotRoute } from './plotRoute';
-import { portrait, withSleeve } from './portrait';
+import { besideFacts, portrait, withSleeve } from './portrait';
 import type { OpenSheet, Sheets } from './sheet';
 
 // The kid card (D-056, D-057, D-058; docs/archive/GUI_MVP.md §17-18, Codex's design): one live
@@ -426,7 +426,7 @@ export class KidCard {
     const status = this.statusBox();
     // A rare kid's portrait moves in its sleeve (D-094).
     const face = portrait(kidRig!, type, CARD_PX, seen.look, undefined, { sleeve: false });
-    const pic = el('div', 'kid-top-picture', def?.rare ? withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type)) : face);
+    const pic = el('div', 'kid-top-picture', def?.rare ? besideFacts(withSleeve(kidRig!, face, CARD_PX, this.game.boxOf({ ...seen.look, scale: 1 }, type))) : face);
     // A tier with no badge art is plain text; no invented glyph (§18.1). Special and Rare by name (D-082).
     const tier = tierLabel(def ?? { tier: 1 });
     const where = el('p', 'sheet-body-text kid-card-where');
