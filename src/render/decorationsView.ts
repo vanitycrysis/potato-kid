@@ -1,13 +1,27 @@
-import { type Container, Mesh, MeshGeometry, Sprite, type Texture } from 'pixi.js';
-import { activityEffects, type MapData } from '../content/artData';
-import { breeze, swinging } from './breeze';
+import { type Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
+import type { MapData, Placed } from '../content/artData';
+import { breeze, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, swinging, waterRing } from './breeze';
+import { Bending, coverOf, type Cover } from './scenery';
 import { gridTriangles, type Sheet } from './sheet';
 
 // The decorations kids use (D-090), as Applebrook has them. Each stands among the kids at its
-// ground: a walker behind it is covered and one in front is not. A kid in a slot draws over it, the
-// water it stands in over the kid, and a splash over that. The swing goes with whoever rides it.
+// ground: a walker behind it is covered and one in front is not. A kid in a slot draws over it; one
+// in water shows only down to the ring it makes there. The swing goes with whoever rides it.
 
-const SPLASH = 'decoration_splash';
+/** What moves on the pond by itself, about its ground. */
+const POND = {
+  lilies: [[-140, -123], [-93, -152], [121, -133], [92, -157]],
+  flower: [-94, -157],
+  ring: [-13, -87],
+  /** On the far bank, behind whoever is in the water, and on the near one. */
+  behind: [{ name: 'pond_reeds', at: [1, 0, 0, 1, -167, -162], plant: 'reed' }, { name: 'pond_reeds', at: [0.71, 0, 0, 0.71, 136, -177], plant: 'reed' }],
+  before: [{ name: 'pond_tuft', at: [1, 0, 0, 1, -147, -26], plant: 'grass' }, { name: 'pond_tuft', at: [1, 0, 0, 1, 56, -10], plant: 'grass' }],
+} as const;
+/** Seconds the pond's own ring takes to come, spread and go. */
+const RING_SECONDS = 3.4;
+const RING_COLOUR = 0xd5f9ec;
+/** Corners of the ring round a kid in the water. */
+const RING_STEPS = 48;
 /** The swing's hooks about its ground, and its seat below them when it hangs still. */
 const HOOK = { x: 69, y: -248 };
 const SEAT_Y = -58;
@@ -19,17 +33,21 @@ const ROPE_CELLS = 6;
 
 export class DecorationsView {
   private readonly depths: number[] = [];
-  /** Each slot's splash, by site and slot id, created when first needed. */
-  private readonly splashes = new Map<string, Sprite>();
+  /** Each slot's water, by site and slot, made when first needed. */
+  private readonly baths = new Map<string, Bath>();
+  private readonly bends: Bending[] = [];
+  private readonly floating: { node: Sprite; y: number }[] = [];
+  private readonly rings: Sprite[] = [];
   private swing: { site: number; x: number; y: number; seat: Sprite; ropes: Mesh<MeshGeometry>[]; going: number } | null = null;
   private pose = { x: 0, y: 0, k: 1, lean: 0 };
 
   constructor(
     map: MapData,
     private readonly sheet: Sheet,
-    private readonly textures: ReadonlyMap<string, Texture>,
     /** The sorted layer kids are in. */
     private readonly kidLayer: Container,
+    /** Takes what can hide a kid behind it. */
+    addCover: (c: Cover) => void,
   ) {
     map.decorations.forEach((d, site) => {
       this.depths.push(d.y);
@@ -40,10 +58,11 @@ export class DecorationsView {
         kidLayer.addChild(s);
         return s;
       };
-      add(d.definition, 0);
-      const front = map.play.seats[d.definition]?.front;
-      if (front) add(front, 0.3).label = `decoration-front:${d.definition}`;
-      if (d.definition !== 'swing') return;
+      const drawn: Container[] = [add(d.definition, 0)];
+      const covers: { name: string; at: Placed }[] = [{ name: d.definition, at: [1, 0, 0, 1, 0, 0] }];
+      const cover = () => addCover(coverOf(sheet, drawn, d.x, d.y, covers, site));
+      if (d.definition === 'shallow_pond') this.furnishPond(d.x, d.y, site, addCover);
+      if (d.definition !== 'swing') return cover();
       const ropes = [-1, 1].map(() => {
         const g = ropeGeometry(sheet);
         const rope = new Mesh({ geometry: g, texture: sheet.texture });
@@ -54,7 +73,33 @@ export class DecorationsView {
       });
       this.swing = { site, x: d.x, y: d.y, seat: add('swing_seat', 0.11), ropes, going: 0 };
       this.placeSwing(0);
+      drawn.push(this.swing.seat, ...ropes);
+      covers.push({ name: 'swing_seat', at: [1, 0, 0, 1, 0, SEAT_Y] });
+      cover();
     });
+  }
+
+  private furnishPond(x: number, y: number, site: number, addCover: (c: Cover) => void): void {
+    const put = (name: string, [dx, dy]: readonly [number, number], depth: number) => {
+      const node = this.sheet.sprite(name);
+      node.position.set(x + dx, y + dy);
+      node.zIndex = y + depth;
+      this.kidLayer.addChild(node);
+      return node;
+    };
+    this.rings.push(put('pond_ring', POND.ring, 0.01));
+    for (const at of POND.lilies) this.floating.push({ node: put('pond_lily', at, 0.02), y: y + at[1] });
+    this.floating.push({ node: put('pond_flower', POND.flower, 0.03), y: y + POND.flower[1] });
+    for (const [plants, depth] of [[POND.behind, 0.04], [POND.before, 0.35]] as const) {
+      for (const p of plants) {
+        const part = { ...p, at: [...p.at] as Placed };
+        const b = new Bending(this.sheet, [part], x, y);
+        b.mesh.zIndex = y + depth;
+        this.kidLayer.addChild(b.mesh);
+        this.bends.push(b);
+        addCover(coverOf(this.sheet, [b.mesh], x, y, [part], site));
+      }
+    }
   }
 
   /** Where a kid in slot `order` (0, 1) of site `site` sorts among the kids. */
@@ -62,10 +107,19 @@ export class DecorationsView {
     return (this.depths[site] ?? 0) + 0.2 + order * 0.01;
   }
 
-  /** One frame of the swing, at `t` seconds (null: still); `ridden`: somebody sits on it. */
+  /** One frame of the swing and the pond, at `t` seconds (null: still); `ridden`: somebody sits on it. */
   update(t: number | null, dt: number, ridden: (site: number) => boolean): void {
+    for (const b of this.baths.values()) b.used = false;
+    if (t === null) return;
+    for (const b of this.bends) b.update(t);
+    this.floating.forEach(({ node, y }, i) => (node.y = y + 2 * Math.sin((2 * Math.PI * t) / SPLASH_SECONDS + Math.min(i, 3))));
+    for (const r of this.rings) {
+      const age = (t / RING_SECONDS) % 1;
+      r.scale.set(0.7 + 0.38 * (1 - (1 - age) ** 1.5));
+      r.alpha = Math.sin(Math.PI * age) ** 1.4;
+    }
     const s = this.swing;
-    if (!s || t === null) return;
+    if (!s) return;
     s.going = Math.min(1, Math.max(0, s.going + (ridden(s.site) ? dt : -dt) / SWING_SECONDS));
     this.placeSwing(t);
   }
@@ -91,38 +145,75 @@ export class DecorationsView {
   }
 
   /**
-   * A splash kid's effect this frame (kid_activity_v1 `effects.decoration_splash`), above the
-   * front layer, at the kid's ground and scale; off when `on` is false.
+   * A kid in the water at (x, y), slot `order` of `site`, `t` seconds of the clock (null: still): the
+   * ring it makes, its drops, and what of `kid` shows above it. Returns how it moves meanwhile.
    */
-  splash(site: number, slot: string, x: number, y: number, scale: number, on: boolean): void {
-    const fx = activityEffects[SPLASH];
-    if (!fx) return;
-    const key = `${site}:${slot}`;
-    let s = this.splashes.get(key);
-    if (!s && on) {
-      const t = this.textures.get(fx.asset);
-      if (!t) return;
-      s = new Sprite(t);
-      s.anchor.set(fx.sourcePivot[0] / fx.canvas[0], fx.sourcePivot[1] / fx.canvas[1]);
-      s.eventMode = 'none';
-      s.zIndex = (this.depths[site] ?? 0) + 0.4;
-      this.kidLayer.addChild(s);
-      this.splashes.set(key, s);
+  bathe(site: number, order: number, id: number, x: number, y: number, up: number, kid: Container, t: number | null): { hit: number; bob: number } {
+    const key = `${site}:${order}`;
+    let b = this.baths.get(key);
+    if (!b) this.baths.set(key, (b = new Bath(this.sheet, this.kidLayer)));
+    return b.show(kid, x, y - up, this.slotDepth(site, order), t === null ? null : (t + id * 1.301) % SPLASH_SECONDS);
+  }
+
+  /** The water closes where nobody splashes any more, once every kid of the frame is placed. */
+  settle(): void {
+    for (const b of this.baths.values()) if (!b.used) b.leave();
+  }
+}
+
+/** The water about one kid in it: a ring, the drops it throws up, and the edge it is hidden below. */
+class Bath {
+  used = false;
+  private kid: Container | null = null;
+  private readonly ring = new Graphics({ eventMode: 'none' });
+  private readonly above = new Graphics({ eventMode: 'none' });
+  private readonly drops: Sprite[];
+
+  constructor(sheet: Sheet, layer: Container) {
+    this.drops = Array.from({ length: SPLASH_DROPS }, () => sheet.sprite('drop'));
+    layer.addChild(this.ring, this.above, ...this.drops);
+  }
+
+  show(kid: Container, x: number, y: number, depth: number, t: number | null): { hit: number; bob: number } {
+    this.used = true;
+    if (this.kid !== kid) {
+      this.leave();
+      this.kid = kid;
+      this.above.visible = this.ring.visible = true;
+      kid.mask = this.above;
     }
-    if (!s) return;
-    s.visible = on;
-    s.position.set(x + fx.offsetPx[0], y + fx.offsetPx[1]);
-    s.scale.set(scale);
+    const move = t === null ? { hit: 0, bob: 0 } : splashing(t);
+    for (const g of [this.ring, this.above]) g.position.set(x, y);
+    this.ring.zIndex = depth - 0.005;
+    const all: number[] = [];
+    // Everything of the kid above the ring's near half; what it wears may reach past the ring.
+    const near = [-150, 0];
+    for (let i = 0; i < RING_STEPS; i++) {
+      const p = waterRing(Math.PI * (1 - (2 * i) / RING_STEPS), t ?? 0, move.hit);
+      all.push(p.x, p.y);
+      if (i <= RING_STEPS / 2) near.push(p.x, i === 0 || i === RING_STEPS / 2 ? 0 : p.y - 2);
+    }
+    near.push(150, 0, 150, -400, -150, -400);
+    this.ring.clear().poly(all).stroke({ color: RING_COLOUR, width: 5, join: 'round' });
+    this.above.clear().poly(near).fill(0xffffff);
+    this.drops.forEach((s, i) => {
+      const d = t === null ? null : splashDrop(i, t);
+      s.visible = d !== null;
+      if (!d) return;
+      s.position.set(x + d.x, y + d.y);
+      s.scale.set(d.size);
+      s.rotation = d.angle;
+      s.zIndex = depth + 0.15;
+    });
+    return move;
   }
 
-  /** Every splash off: each frame turns on only those of kids still splashing. */
-  hideSplashes(): void {
-    for (const s of this.splashes.values()) s.visible = false;
-  }
-
-  /** Whether `clip` comes with the splash effect, and on which of its frames. */
-  static splashFrames(clip: string): readonly number[] {
-    return clip === SPLASH ? (activityEffects[SPLASH]?.onFrames ?? []) : [];
+  leave(): void {
+    if (this.kid && !this.kid.destroyed) this.kid.mask = null;
+    this.kid = null;
+    // No longer a mask, it would be drawn as the white shape it is.
+    this.ring.visible = this.above.visible = false;
+    for (const s of this.drops) s.visible = false;
   }
 }
 

@@ -1,7 +1,7 @@
 import { type Container, Mesh, MeshGeometry } from 'pixi.js';
 import type { MapData, MapThing, Placed } from '../content/artData';
 import { bend, type Plant } from './breeze';
-import { gridTriangles, type Sheet } from './sheet';
+import { gridTriangles, type Shape, type Sheet } from './sheet';
 
 // Everything that stands on the map (D-125): trees, bushes, flowers, fences and props, sorted with
 // the kids by where they stand, so a kid walks behind a tree and in front of the next. What grows
@@ -10,10 +10,20 @@ import { gridTriangles, type Sheet } from './sheet';
 /** How see-through a thing is while it hides a kid, and about how long the change takes, in seconds. */
 const FADED = 0.38;
 const FADE_SECONDS = 0.09;
-/** A kid's face about its ground point: what nothing may hide (D-045). */
-const FACE = { half: 48, top: -132, bottom: -48 };
+/** The eyes and the mouth about the middle of a kid's face, on any face: what nothing may hide (D-045). */
+const FACE: readonly (readonly [number, number])[] = [-50, -42, -34, -26, 26, 34, 42, 50].flatMap((x) => [-14, -6, 2, 10].map((y) => [x, y] as const)).concat([-14, -5, 5, 14].flatMap((x) => [-4, 4, 12].map((y) => [x, y] as const)));
+const FACE_SIDES = { x: 50, up: 14, down: 12 };
 /** Lower than this, a thing can't reach a face. */
-const TALL = 70;
+const TALL = 48;
+
+/** A kid that something may hide: its ground, the middle of its face, and the decoration it sits in. */
+export interface Hidden {
+  x: number;
+  y: number;
+  faceX: number;
+  faceY: number;
+  site: number | null;
+}
 
 /** How a part moves: with its own root and height, or with the thing it hangs on. */
 interface Sway {
@@ -70,27 +80,42 @@ export class Bending {
     buffer.update();
   }
 
-  /** Its sides about its ground. */
-  get sides(): { left: number; top: number; right: number; bottom: number } {
-    const s = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
-    for (let i = 0; i < this.rest.length; i += 2) {
-      s.left = Math.min(s.left, this.rest[i]!);
-      s.right = Math.max(s.right, this.rest[i]!);
-      s.top = Math.min(s.top, this.rest[i + 1]!);
-      s.bottom = Math.max(s.bottom, this.rest[i + 1]!);
-    }
-    return s;
-  }
 }
 
-/** Something that can hide a kid: what it draws, and the part of it that hides. */
+/** Something that can hide a kid: what it draws, its ground, and what it covers about that ground. */
 export interface Cover {
-  node: Container;
+  nodes: Container[];
+  x: number;
   y: number;
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
+  /** Its sides about its ground. */
+  sides: Rect;
+  shapes: Shape[];
+  /** The decoration it is: whoever sits in it is part of the picture. */
+  site?: number;
+}
+type Rect = { left: number; top: number; right: number; bottom: number };
+
+/** A cover of `parts` drawn by `nodes`, standing at (x, y). */
+export function coverOf(sheet: Sheet, nodes: Container[], x: number, y: number, parts: readonly { name: string; at: Placed }[], site?: number): Cover {
+  const cover: Cover = { nodes, x, y, sides: { left: 0, top: 0, right: 0, bottom: 0 }, shapes: [], ...(site === undefined ? {} : { site }) };
+  reshape(cover, sheet, parts);
+  return cover;
+}
+
+/** Gives a cover other parts: the cottage grows, a plot's plant too. */
+export function reshape(cover: Cover, sheet: Sheet, parts: readonly { name: string; at: Placed }[]): void {
+  const xy: number[] = [];
+  for (const p of parts) sheet.grid(p.name, p.at, 1, 1, xy, []);
+  const s = cover.sides;
+  s.left = s.top = Infinity;
+  s.right = s.bottom = -Infinity;
+  for (let i = 0; i < xy.length; i += 2) {
+    s.left = Math.min(s.left, xy[i]!);
+    s.right = Math.max(s.right, xy[i]!);
+    s.top = Math.min(s.top, xy[i + 1]!);
+    s.bottom = Math.max(s.bottom, xy[i + 1]!);
+  }
+  cover.shapes = parts.map((p) => sheet.shape(p.name, p.at)).filter((q) => q !== null);
 }
 
 interface Standing {
@@ -101,21 +126,20 @@ interface Standing {
 
 export class Scenery {
   private readonly things: Standing[] = [];
-  /** Covers that aren't scenery things (the cottage), faded alike. */
+  /** Covers that aren't scenery things (the cottage, plots, decorations), faded alike. */
   private readonly extra: Cover[] = [];
+  private readonly near: Hidden[] = [];
 
-  constructor(map: MapData, sheet: Sheet, layer: Container) {
+  /** `low`: under every kid, for what grows behind the fields' beds. */
+  constructor(map: MapData, sheet: Sheet, layer: Container, low: Container) {
     for (const o of map.objects) {
       // The swing is a decoration: it moves with whoever sits on it.
       if (o.kind === 'swing' || o.kind === 'lantern') continue;
-      const bending = new Bending(sheet, partsOf(o, sheet), o.x, o.y);
-      const s = bending.sides;
-      // A tree hides with its crown, not with the grass beside its trunk.
-      const crown = o.kind === 'tree' ? 0.24 : 0.06;
-      const inset = (s.right - s.left) * 0.1;
-      const cover = { node: bending.mesh, y: o.y, left: o.x + s.left + inset, right: o.x + s.right - inset, top: o.y + s.top + 16, bottom: o.y + s.top * crown };
-      this.things.push({ bending, cover, hides: -s.top > TALL && o.kind !== 'plant' && o.kind !== 'rush' });
-      layer.addChild(bending.mesh);
+      const parts = partsOf(o, sheet);
+      const bending = new Bending(sheet, parts, o.x, o.y);
+      const cover = coverOf(sheet, [bending.mesh], o.x, o.y, parts);
+      this.things.push({ bending, cover, hides: !o.low && -cover.sides.top > TALL });
+      (o.low ? low : layer).addChild(bending.mesh);
     }
   }
 
@@ -127,13 +151,15 @@ export class Scenery {
    * One frame: `t` seconds of wind (null: still), what of the world shows, and where kids stand.
    * Things out of sight are neither bent nor drawn.
    */
-  update(t: number | null, dt: number, view: { left: number; top: number; right: number; bottom: number }, kids: Iterable<{ x: number; y: number }>): void {
-    const near: { x: number; y: number }[] = [];
+  update(t: number | null, dt: number, view: Rect, kids: Iterable<Hidden>): void {
+    const near = this.near;
+    near.length = 0;
     for (const k of kids) near.push(k);
     const step = 1 - Math.exp(-dt / FADE_SECONDS);
     for (const { bending, cover, hides } of this.things) {
-      // Its sides were taken in for hiding; the wind and the inset stay within this margin.
-      const seen = cover.right + 60 > view.left && cover.left - 60 < view.right && cover.y + 40 > view.top && cover.top - 40 < view.bottom;
+      const { x, y, sides: s } = cover;
+      // The wind stays within this margin.
+      const seen = x + s.right + 20 > view.left && x + s.left - 20 < view.right && y + s.bottom > view.top && y + s.top < view.bottom;
       bending.mesh.visible = seen;
       if (!seen) continue;
       if (t !== null) bending.update(t);
@@ -144,25 +170,25 @@ export class Scenery {
 
   /** Test hook: how many things are faded now. */
   get faded(): number {
-    return [...this.things.map((s) => s.cover), ...this.extra].filter((c) => c.node.visible && c.node.alpha < 0.6).length;
+    return [...this.things.map((s) => s.cover), ...this.extra].filter((c) => c.nodes[0]!.visible && c.nodes[0]!.alpha < 0.6).length;
   }
 }
 
-/** Whether a kid standing at `p` has its face behind `c`. */
-export function hides(c: Pick<Cover, 'y' | 'left' | 'top' | 'right' | 'bottom'>, p: { x: number; y: number }): boolean {
-  return p.y < c.y && p.x + FACE.half > c.left && p.x - FACE.half < c.right && p.y + FACE.bottom > c.top && p.y + FACE.top < c.bottom;
+/** Whether `c` is drawn over an eye or the mouth of a kid behind it. */
+export function hides(c: Cover, k: Hidden): boolean {
+  if (k.y >= c.y || (c.site !== undefined && k.site === c.site)) return false;
+  const [x, y] = [k.faceX - c.x, k.faceY - c.y];
+  const s = c.sides;
+  if (x + FACE_SIDES.x < s.left || x - FACE_SIDES.x > s.right || y + FACE_SIDES.down < s.top || y - FACE_SIDES.up > s.bottom) return false;
+  return c.shapes.some((covers) => FACE.some(([dx, dy]) => covers(x + dx, y + dy)));
 }
 
-function fade(c: Cover, kids: readonly { x: number; y: number }[], step: number): void {
-  let to = 1;
-  for (const k of kids) {
-    if (!hides(c, k)) continue;
-    to = FADED;
-    break;
-  }
-  const now = c.node.alpha;
+function fade(c: Cover, kids: readonly Hidden[], step: number): void {
+  const to = kids.some((k) => hides(c, k)) ? FADED : 1;
+  const now = c.nodes[0]!.alpha;
   if (now === to) return;
-  c.node.alpha = Math.abs(to - now) < 0.01 ? to : now + (to - now) * step;
+  const next = Math.abs(to - now) < 0.01 ? to : now + (to - now) * step;
+  for (const n of c.nodes) n.alpha = next;
 }
 
 /** A thing's parts, and how each one bends. */

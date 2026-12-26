@@ -1405,13 +1405,8 @@
       "hold": "Static while occupying slot; normal blink remains composable."
     },
     "decoration_splash": {
-      "durationMs": 1500,
-      "frameMs": 125,
-      "splashMs": [
-        125,
-        500
-      ],
-      "phase": "Stable instance ID modulo 1500; no world translation."
+      "durationMs": 3000,
+      "phase": "Stable instance ID; no world translation. The engine keeps its time (breeze.ts, D-125): frame 1 while the hands are on the water, else frame 0."
     }
   },
   "effects": {
@@ -1434,29 +1429,6 @@
       "onFrames": [
         3,
         7
-      ],
-      "opacity": 1,
-      "collision": false
-    },
-    "decoration_splash": {
-      "asset": "fx_activity_splash",
-      "canvas": [
-        256,
-        256
-      ],
-      "sourcePivot": [
-        128,
-        224
-      ],
-      "space": "kid source canvas",
-      "offsetPx": [
-        0,
-        0
-      ],
-      "drawLayer": "after_decoration_front",
-      "onFrames": [
-        1,
-        4
       ],
       "opacity": 1,
       "collision": false

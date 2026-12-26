@@ -2,7 +2,7 @@ import { Container, Sprite } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import type { Plot } from '../sim/game';
 import { ease } from './breeze';
-import { Bending } from './scenery';
+import { Bending, coverOf, reshape, type Cover } from './scenery';
 import type { Sheet } from './sheet';
 
 // The plots on the map (D-061, GUI_MVP §15.2), as Applebrook has them (D-125): a tub of raked soil,
@@ -112,6 +112,9 @@ interface PlotNode {
   plant: Container | null;
   sign: Sprite | null;
   stars: Sprite[];
+  /** What stands up out of the tub, which can reach the face of a kid behind it. */
+  cover: Cover;
+  covered: number;
 }
 
 export class PlotsView {
@@ -125,6 +128,7 @@ export class PlotsView {
     private readonly kidLayer: Container,
     /** Where shadows lie: on the ground, under every kid. */
     private readonly ground: Container,
+    private readonly addCover: (c: Cover) => void = () => {},
   ) {}
 
   /** One frame: `t` seconds of wind (null: still), `zoom` CSS px per world unit. */
@@ -139,6 +143,7 @@ export class PlotsView {
       node.key = key;
       // From a shoot to the full plant, a little slower at the end.
       if (node.plant && now.stage === 'growing') node.plant.scale.set(0.5 + 0.62 * ease(now.grown * 0.9 + 0.05));
+      this.shape(node, place, now.stage);
       if (t !== null) {
         for (const b of node.bends) b.update(t);
         node.stars.forEach((s, n) => {
@@ -156,6 +161,17 @@ export class PlotsView {
       gone.shadow.destroy({ children: true });
       gone.root.destroy({ children: true });
     }
+  }
+
+  /** What of a plot can hide a kid now: its plant as grown as it is, and a ripe one's sign. */
+  private shape(node: PlotNode, place: PlotPlace, stage: PlotStage): void {
+    const k = node.plant ? node.plant.scale.x * place.scale : 0;
+    if (Math.abs(k - node.covered) < 0.02 && (k > 0) === node.covered > 0) return;
+    node.covered = k;
+    const at = (x: number, y: number, s: number) => [s, 0, 0, s, x * place.scale, y * place.scale] as [number, number, number, number, number, number];
+    const parts = k ? [{ name: stage === 'ripe' ? 'ripe' : 'growing', at: at(SOIL.x, SOIL.y, k) }] : [];
+    if (stage === 'ripe') parts.push({ name: 'ripe_sign', at: at(SIGN.x, SIGN.y, place.scale) });
+    reshape(node.cover, this.sheet, parts);
   }
 
   /** The sign's drawn sides about its place, for taps. */
@@ -179,7 +195,9 @@ export class PlotsView {
     const inside = new Container();
     root.addChild(this.sheet.sprite('plot'), inside);
     this.kidLayer.addChild(root);
-    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [] };
+    const cover = coverOf(this.sheet, [inside], p.x, p.y, []);
+    this.addCover(cover);
+    return { glow, shadow, root, inside, key: '', bends: [], plant: null, sign: null, stars: [], cover, covered: 0 };
   }
 
   private fill(node: PlotNode, now: ReturnType<typeof plotShows>, place: PlotPlace): void {
@@ -189,6 +207,7 @@ export class PlotsView {
     node.sign = null;
     node.stars = [];
     node.glow.visible = now.stage === 'ripe';
+    node.covered = -1;
     const grow = (part: string, x: number, y: number, scale: number) => {
       const b = new Bending(this.sheet, [{ name: part, at: [1, 0, 0, 1, 0, 0], plant: 'sprout' }], place.x + x, place.y + y);
       b.mesh.position.set(x, y);

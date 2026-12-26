@@ -15,6 +15,8 @@ test.describe('Rare kids on the map (D-072, GUI_MVP §16.2, §15.5)', () => {
       pk.centerOn(1256, 3028);
       return out;
     });
+    // Drawn once their art has loaded, however slow the machine is.
+    await page.waitForFunction(() => window.__PK__!.rares().length >= 2);
     await page.waitForTimeout(300);
     return ids;
   }

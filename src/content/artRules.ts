@@ -131,9 +131,12 @@ export function plotGrounds(map: MapData): Obstacle[] {
   return map.plots.map((p) => boxOf(map.play.tub, p.x, p.y, p.scale));
 }
 
-/** Each food field's bay, in field order (GUI_MVP §22.1): scenery once the field is bought. */
+/**
+ * Each food field's ground, in field order (GUI_MVP §22.1): scenery once the field is bought. It
+ * reaches past the bed, so no kid passing by overlaps one that farms there (D-039).
+ */
 export function fieldGrounds(map: MapData): Obstacle[] {
-  return map.fields.map((f) => boxOf(map.play.bay, f.x, f.y, f.scale));
+  return map.fields.map((f) => boxOf(map.play.farm, f.x, f.y));
 }
 
 /** The map's decorations kids can use (D-090), in world coordinates; a save counts them in this order. */
@@ -166,7 +169,7 @@ export function mapFarm(map: MapData): FarmData {
       worldGround: [f.x, f.y],
       scale: k,
       bed: [l * k, t * k, r * k, b],
-      workerFeetRelative: [[-98, -128], [98, -128], [-98, -26], [98, -26]],
+      workerFeetRelative: [[-98, -210], [98, -210], [-98, -20], [98, -20]],
       workerAdmissionPadOrder: [2, 3, 0, 1],
       cropGroundsRelative: [[-113, -186], [0, -186], [111, -186], [-130, -88], [-2, -88], [127, -88]].map(([x, y]) => [x! * k, y! * k]),
       dragRelative: [l * k, t * k, r * k, b],
@@ -234,7 +237,7 @@ export function rigCoverage(rig: KidRig, kids: KidDef[], delivered: Set<string>,
   for (const [name, fx] of Object.entries(rig.effects)) {
     if (name !== 'shadow') for (const f of (fx as EventEffect).frames ?? []) need(`effect "${name}"`, f.asset);
   }
-  // The activity extension's effects (kid_activity_v1: the farming stamp, the splash).
+  // The activity extension's effects (kid_activity_v1: the farming stamp).
   for (const [name, fx] of Object.entries(activityEffects)) need(`activity effect "${name}"`, fx.asset);
   return problems;
 }

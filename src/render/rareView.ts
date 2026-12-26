@@ -99,6 +99,9 @@ export interface RareKid {
   scale: number;
   /** Happy from food (D-056): the sun at its top right (D-092), until it wears off (GUI_MVP §17.2). */
   happy?: boolean;
+  /** On the swing: how far it leans about its ground point (radians), and its size there. */
+  lean?: number;
+  grown?: number;
 }
 
 interface Item {
@@ -161,8 +164,9 @@ export class RareLayer {
       if (k.happy) {
         item.happy ??= this.sprite('fx_happy', SUN_CENTRE);
         const sun = sunAt(k.x, k.y, k.box);
-        item.happy.position.set(sun.x, sun.y);
         item.happy.scale.set((k.scale * this.rig.worldCanvasSize) / this.rig.canvas[0]);
+        item.happy.rotation = 0;
+        this.place(item.happy, sun.x, sun.y, k);
       } else if (item.happy) {
         item.happy.destroy();
         item.happy = null;
@@ -179,9 +183,9 @@ export class RareLayer {
       const s = sleeveAt(box, zoom);
       const m = burst ? SLEEVE_STOPS[0] : sleeveMotion(now, k.id, this.reducedMotion);
       const grow = burst?.scale ?? m.scale;
-      item.sleeve.position.set(s.x, s.y + m.dy / zoom);
       item.sleeve.scale.set(s.scale * grow);
       item.sleeve.rotation = (m.rotation * Math.PI) / 180;
+      this.place(item.sleeve, s.x, s.y + m.dy / zoom, k);
       item.sleeve.alpha = burst ? burst.alpha : m.alpha;
 
     }
@@ -192,6 +196,17 @@ export class RareLayer {
       this.items.delete(id);
     }
     for (const id of this.births.keys()) if (!alive(id)) this.births.delete(id);
+  }
+
+  /** Puts a mark at (x, y), or where that is once its kid leans and grows with the swing. */
+  private place(mark: Sprite, x: number, y: number, k: RareKid): void {
+    const lean = k.lean ?? 0;
+    const grown = k.grown ?? 1;
+    const [dx, dy] = [(x - k.x) * grown, (y - k.y) * grown];
+    const [c, s] = [Math.cos(lean), Math.sin(lean)];
+    mark.position.set(k.x + dx * c - dy * s, k.y + dx * s + dy * c);
+    mark.rotation += lean;
+    mark.scale.set(mark.scale.x * grown);
   }
 
   /** Test hook: what each drawn rare shows. */

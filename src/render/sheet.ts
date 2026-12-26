@@ -1,6 +1,9 @@
 import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { MapData, Placed } from '../content/artData';
 
+/** Whether something is drawn at a point about its ground. */
+export type Shape = (x: number, y: number) => boolean;
+
 /** The map's sheet of drawings (D-125): every part is cut from one texture, so they draw together. */
 export class Sheet {
   /** The whole sheet: what meshes made of its parts are drawn with. */
@@ -8,6 +11,7 @@ export class Sheet {
   private readonly frames: MapData['atlas']['frames'];
   private readonly size: readonly [number, number];
   private readonly cut = new Map<string, Texture>();
+  private readonly bits = new Map<string, Uint8Array>();
 
   constructor(
     private readonly map: MapData,
@@ -55,6 +59,27 @@ export class Sheet {
       all.addChild(s);
     }
     return all;
+  }
+
+  /** What the part covers, placed by `at`, or null for one that never stands before a kid. */
+  shape(name: string, [a, b, c, d, tx, ty]: Placed): Shape | null {
+    const kept = this.map.shapes.of[name];
+    if (!kept) return null;
+    let bits = this.bits.get(name);
+    if (!bits) this.bits.set(name, (bits = Uint8Array.from(atob(kept[1]), (ch) => ch.charCodeAt(0))));
+    const cell = this.map.shapes.cell;
+    const cols = kept[0];
+    const { left, top } = this.bounds(name);
+    const det = a * d - b * c;
+    return (x, y) => {
+      const u = x - tx;
+      const v = y - ty;
+      const i = Math.floor(((d * u - c * v) / det - left) / cell);
+      const j = Math.floor(((a * v - b * u) / det - top) / cell);
+      if (i < 0 || j < 0 || i >= cols) return false;
+      const n = j * cols + i;
+      return (((bits[n >> 3] ?? 0) >> (n & 7)) & 1) === 1;
+    };
   }
 
   /**

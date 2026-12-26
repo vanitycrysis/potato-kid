@@ -60,6 +60,37 @@ export function butterfly(t: number): { x: number; y: number; roll: number; beat
   return { x: 101 * Math.sin(drift), y: -118 + 34 * Math.sin(2 * drift) + 9 * Math.sin(3 * a), roll: 0.37 * Math.cos(drift) - 0.1 * Math.sin(3 * a), beat: 11 * a + 1.24 * Math.sin(2 * a) + 0.54 * Math.sin(3 * a + 1) };
 }
 
+/** Seconds in one round of a kid's splashing. */
+export const SPLASH_SECONDS = 3;
+/** A drop's start, which side it flies to, how far and how high. */
+const DROPS = [[0.32, -1, 47, 37], [0.42, 1, 66, 45], [0.51, -1, 25, 25], [1.47, 1, 78, 50], [1.53, -1, 60, 32], [1.68, -1, 38, 54], [1.81, 1, 30, 34]] as const;
+export const SPLASH_DROPS = DROPS.length;
+const bump = (t: number, a: number, b: number, c: number, d: number) => ease((t - a) / (b - a)) - ease((t - c) / (d - c));
+const ringing = (t: number, w: number) => (t > 0 ? Math.sin(w * t) * Math.exp(-6 * t) : 0);
+
+/** A kid splashing, `t` seconds into its round: how hard its hands are down (0 to 1), and how it bobs. */
+export function splashing(t: number): { hit: number; bob: number } {
+  const hit = bump(t, 0.24, 0.36, 0.51, 0.72) + bump(t, 1.36, 1.5, 1.81, 2.03);
+  const dip = bump(t, 0.05, 0.22, 0.24, 0.39) + bump(t, 1.06, 1.31, 1.36, 1.52);
+  return { hit, bob: 6 * dip - 7 * hit + 3 * Math.sin((2 * Math.PI * t) / SPLASH_SECONDS) + 4 * ringing(t - 0.62, 12) + 5 * ringing(t - 1.87, 11) };
+}
+
+/** Drop `i` of a splash about the water's middle, or null while it isn't in the air. */
+export function splashDrop(i: number, t: number): { x: number; y: number; size: number; angle: number } | null {
+  const [start, side, high, reach] = DROPS[i]!;
+  const u = (t - start) / (0.32 + high * 0.005);
+  if (u <= 0 || u >= 1) return null;
+  const up = 4 * u * (1 - u);
+  return { x: side * (65 + reach * u), y: -high * up, size: Math.sqrt(up) * (0.7 + high / 280), angle: Math.atan2(side * reach, 4 * high * (1 - 2 * u)) };
+}
+
+/** The ring of water about a splashing kid, `a` radians round it. */
+export function waterRing(a: number, t: number, hit: number): { x: number; y: number } {
+  const x = (81 + 6 * hit) * Math.cos(a);
+  const u = Math.sin(a);
+  return { x, y: (12 + hit) * u + 1.7 * Math.sin(0.078 * x - (10 * Math.PI * t) / SPLASH_SECONDS) * (0.3 + 0.7 * hit) * u * u };
+}
+
 /** 0 to 1 over 0 to 1, slow at both ends. */
 export function ease(x: number): number {
   const c = Math.min(1, Math.max(0, x));
