@@ -25,11 +25,62 @@ const RING_STEPS = 48;
 /** The swing's hooks about its ground, and its seat below them when it hangs still. */
 const HOOK = { x: 69, y: -248 };
 const SEAT_Y = -58;
-/** Seconds for the swing to get going under a kid, or to come to rest. */
-const SWING_SECONDS = 1.1;
+/** About how long the swing takes to get going under a kid, or to come to rest. */
+const SWING_SECONDS = 0.35;
+/** A swing goes less far as soon as another kid is this near to where it would bring its rider. */
+const SWING_CLEAR = 30;
 /** How much an empty swing moves in the wind, of a ridden one. */
 const IDLE = 0.07;
 const ROPE_CELLS = 6;
+/** The swing's whole round, in steps small enough that nothing between two of them reaches farther. */
+const ROUND = Array.from({ length: 32 }, (_, i) => swinging((4 * i) / 32));
+
+/** A kid as others keep clear of it: where it stands, and its box there. */
+export interface Standing {
+  x: number;
+  y: number;
+  box: { left: number; top: number; right: number; bottom: number };
+  /** In the player's hand: the swing makes room for it, but it is not in the way yet. */
+  held?: boolean;
+}
+
+/**
+ * How much of its whole arc the swing may take `rider` through, 0 to 1, and bring it no nearer than
+ * `clear` to anyone: kids never overlap, wherever a drawing carries them (D-039; Codex review, #165).
+ */
+export function swingRoom(rider: Standing, others: Iterable<Standing>, clear = 0): number {
+  const near = [...others].filter((o) => Math.abs(o.x - rider.x) < 420 && Math.abs(o.y - rider.y) < 460);
+  if (!near.length) return 1;
+  const { left, top, right, bottom } = rider.box;
+  for (let much = 1; much > 0.04; much -= 0.1) {
+    const r = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+    for (const m of ROUND) {
+      const k = 1 + (m.k - 1) * much;
+      const [cos, sin] = [Math.cos(m.lean * much) * k, Math.sin(m.lean * much) * k];
+      for (const px of [left, right]) {
+        for (const py of [top, bottom]) {
+          const [x, y] = [rider.x + m.x * much + px * cos - py * sin, rider.y + m.y * much + px * sin + py * cos];
+          r.left = Math.min(r.left, x);
+          r.right = Math.max(r.right, x);
+          r.top = Math.min(r.top, y);
+          r.bottom = Math.max(r.bottom, y);
+        }
+      }
+    }
+    if (!near.some((o) => o.x + o.box.left < r.right + clear && o.x + o.box.right > r.left - clear && o.y + o.box.top < r.bottom + clear && o.y + o.box.bottom > r.top - clear)) return much;
+  }
+  return 0;
+}
+
+/**
+ * How far the swing goes a frame later, of its whole arc, from `much`. It eases there, but is never
+ * farther than there is room for, not for one frame (Codex review, #165).
+ */
+export function swingNext(much: number, dt: number, on: { rider: Standing; others: readonly Standing[] } | null): number {
+  const to = on ? swingRoom(on.rider, on.others, SWING_CLEAR) : IDLE;
+  const eased = much + (to - much) * (1 - Math.exp(-dt / SWING_SECONDS));
+  return on ? Math.min(eased, swingRoom(on.rider, on.others.filter((o) => !o.held))) : eased;
+}
 
 export class DecorationsView {
   private readonly depths: number[] = [];
@@ -38,7 +89,7 @@ export class DecorationsView {
   private readonly bends: Bending[] = [];
   private readonly floating: { node: Sprite; y: number }[] = [];
   private readonly rings: Sprite[] = [];
-  private swing: { site: number; x: number; y: number; seat: Sprite; ropes: Mesh<MeshGeometry>[]; going: number } | null = null;
+  private swing: { site: number; x: number; y: number; seat: Sprite; ropes: Mesh<MeshGeometry>[]; much: number } | null = null;
   private pose = { x: 0, y: 0, k: 1, lean: 0 };
 
   constructor(
@@ -71,7 +122,7 @@ export class DecorationsView {
         kidLayer.addChild(rope);
         return rope;
       });
-      this.swing = { site, x: d.x, y: d.y, seat: add('swing_seat', 0.11), ropes, going: 0 };
+      this.swing = { site, x: d.x, y: d.y, seat: add('swing_seat', 0.11), ropes, much: IDLE };
       this.placeSwing(0);
       drawn.push(this.swing.seat, ...ropes);
       covers.push({ name: 'swing_seat', at: [1, 0, 0, 1, 0, SEAT_Y] });
@@ -111,8 +162,8 @@ export class DecorationsView {
     return (this.depths[site] ?? 0) + 0.2 + order * 0.01;
   }
 
-  /** One frame of the swing and the pond, at `t` seconds (null: still); `ridden`: somebody sits on it. */
-  update(t: number | null, dt: number, ridden: (site: number) => boolean): void {
+  /** One frame of the swing and the pond, at `t` seconds (null: still); `riding`: who sits on it, and everybody else. */
+  update(t: number | null, dt: number, riding: (site: number) => { rider: Standing; others: readonly Standing[] } | null): void {
     for (const b of this.baths.values()) b.used = false;
     if (t === null) return;
     for (const b of this.bends) b.update(t);
@@ -124,7 +175,7 @@ export class DecorationsView {
     }
     const s = this.swing;
     if (!s) return;
-    s.going = Math.min(1, Math.max(0, s.going + (ridden(s.site) ? dt : -dt) / SWING_SECONDS));
+    s.much = swingNext(s.much, dt, riding(s.site));
     this.placeSwing(t);
   }
 
@@ -136,7 +187,7 @@ export class DecorationsView {
   private placeSwing(t: number): void {
     const s = this.swing!;
     const full = swinging(t);
-    const much = IDLE + (1 - IDLE) * s.going * s.going * (3 - 2 * s.going);
+    const much = s.much;
     this.pose = { x: full.x * much, y: full.y * much, k: 1 + (full.k - 1) * much, lean: full.lean * much };
     const { x, y, k, lean } = this.pose;
     s.seat.position.set(s.x + x, s.y + SEAT_Y + y);
