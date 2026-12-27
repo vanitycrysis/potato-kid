@@ -1153,8 +1153,9 @@ export class Hud {
     const node = el('button', 'toast toast-button heart-note', line.node);
     node.type = 'button';
     node.addEventListener('click', () => {
-      // Closing the page returns the focus to the Dex's control: the note is gone by then.
-      card.remaining = 0;
+      // Gone at once: under an open page the queue stands still, and it would still be there after.
+      node.remove();
+      if (this.showing === card) this.showing = null;
       this.dex.open(this.trayCells.get('dex') ?? null, item.kidType);
     });
     const card: Card = {
