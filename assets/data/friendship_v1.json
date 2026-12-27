@@ -101,10 +101,10 @@
     },
     "blizzard": {
       "line": "I hide biscuits along the route. On the way back I’m a very good tracker.",
-      "story": "Blizzard Kid planted a flag at the very top of the drift. A muffled ding came from below. The drift shook, shed a white coat and pedalled off. The postman took the summit with him.",
+      "story": "Blizzard Kid drew a map of the quickest way home. At the top of the drift the map made an excellent sledge. Blizzard Kid went back up eleven times for another go at the quick bit.",
       "keepsake": {
-        "name": "Summit flag",
-        "idea": "A red pennant on a short pole clamped to a silver bicycle bell."
+        "name": "Map sledge",
+        "idea": "A little paper map with a dotted red route and the front edge curled up into the nose of a sledge."
       }
     },
     "builder": {
@@ -133,10 +133,10 @@
     },
     "hero": {
       "line": "I hum when I run. It sounds much more daring if you hum along.",
-      "story": "A cry for help came from inside the pantry. Hero Kid yanked at the door. No luck. A small voice suggested pushing. The door swung in and the rescuer got a very good hug from the adviser.",
+      "story": "A cry for help came from inside the pantry. Hero Kid yanked at the door. No luck. A small voice suggested pushing. The door swung in. Halfway through a very good hug, Hero Kid tucked the cape round both of them.",
       "keepsake": {
-        "name": "Rescue medal",
-        "idea": "A round biscuit tin lid stamped with a star, hung from a blue ribbon on a peg."
+        "name": "Pantry medal",
+        "idea": "A round biscuit tin lid stamped with a heart, hung from a blue ribbon on a peg."
       }
     },
     "sundae": {
@@ -149,10 +149,10 @@
     },
     "gardener": {
       "line": "I’ve named all the worms. I do hope I’m getting them right.",
-      "story": "Gardener Kid filled a worn-out boot with soil and tucked a seed inside. Weeks later the first green tip poked out. Through the toe, exactly where the old sock used to come through.",
+      "story": "Gardener Kid planted a lettuce in a worn-out boot. For weeks there was nothing to see at the top. Then a frilly green head poked out through the toe, just where the old sock used to come through.",
       "keepsake": {
         "name": "Old boot planter",
-        "idea": "A mud-brown lace-up boot full of soil with a pair of green leaves poking out of the toe."
+        "idea": "A mud-brown lace-up boot with a whole curly head of lettuce spilling out of the toe."
       }
     },
     "raincloud": {
@@ -172,7 +172,7 @@
       }
     },
     "baker": {
-      "line": "I can tell who’s been in my kitchen by the shape of the bite in the loaf.",
+      "line": "I baked a pair of slippers. I ate the right one on the stairs.",
       "story": "Baker Kid shaped a roll like a sleeping cat. As the dough rose the cat uncurled, stretched across the tray and nudged six buns over the edge. Baker Kid gave it a tray of its own.",
       "keepsake": {
         "name": "Cat loaf",
@@ -277,7 +277,7 @@
     },
     "lantern": {
       "line": "I leave a light on inside my book so the people can keep going.",
-      "story": "Lantern Kid found a moth asleep on page twelve and read round it. What had the prince lost? A boot? A kingdom? At dusk the moth took off. His trousers. Lantern Kid went back and read the whole chapter again.",
+      "story": "Lantern Kid found a moth asleep on page twelve and read round it. What had the prince lost? A boot? A kingdom? At dusk the moth flew away. It had been sitting on the word “trousers”.",
       "keepsake": {
         "name": "Page twelve",
         "idea": "An open book on a low sloping stand, with a brown moth settled squarely on a line of ink."
@@ -293,7 +293,7 @@
     },
     "greenhouse": {
       "line": "I breathe on the cold bit of the window where the shyest pot sits.",
-      "story": "Greenhouse Kid marked the height of the bean on the doorpost. In the morning it was half an inch shorter. The diary lay open all the way back to March before somebody noticed the missing saucer.",
+      "story": "Greenhouse Kid marked the height of the bean on the doorpost. By morning it had shrunk half an inch. The pot had lost its saucer. Back went the saucer and up came the bean, right to the pencil mark.",
       "keepsake": {
         "name": "Bean ruler",
         "idea": "A tall slim wooden strip with pencil marks and a bean vine twining up past the highest one."
@@ -365,10 +365,10 @@
     },
     "ice_sculptor": {
       "line": "I keep the first chip from each block till it melts in my hand.",
-      "story": "Ice Sculptor Kid tapped a beak out of the block and went round the back to start the tail. Tap tap tap came from the front. A woodpecker had taken on the eyes.",
+      "story": "Ice Sculptor Kid carved a hare with one ear up and one ear down. The hare posing on the bank had them the other way round. Just as the chisel came up again, the hare kindly swapped.",
       "keepsake": {
-        "name": "Woodpecker’s block",
-        "idea": "A half-carved bird in pale blue ice, one wing still square and a woodpecker tapping out an eye."
+        "name": "Sitting hare",
+        "idea": "A little hare carved from a single piece of ice, one long ear upright and the other flopped over."
       }
     },
     "weather_vane": {
@@ -381,10 +381,10 @@
     },
     "balloon": {
       "line": "When I’m a bit nervous I hold the string with both hands.",
-      "story": "A child at the fence asked Balloon Kid how much a ride cost. The basket was only the size of a walnut. A doll came out of a pocket, followed by a very small purse.",
+      "story": "A child handed Balloon Kid a doll for a trip over the hedge. The doll fitted snugly in the walnut shell basket. Halfway across the garden the child was still feeding out the doll’s long plait.",
       "keepsake": {
-        "name": "Doll’s fare",
-        "idea": "A walnut-shell basket on four cords beneath a striped balloon with a tiny clasp purse aboard."
+        "name": "Flying plait",
+        "idea": "A striped balloon lifting a walnut shell basket with a doll’s long golden plait trailing over the rim."
       }
     },
     "steamboat": {
@@ -469,10 +469,10 @@
     },
     "moon_garden": {
       "line": "I know which stones I can step on without waking the crickets.",
-      "story": "At dusk Moon Garden Kid heard somebody clipping along a step behind. Stop. Silence. Step. Clip. At the gate a little silver crescent fell out of a shoe. A loose heel plate, polished bright by the walk.",
+      "story": "At dusk Moon Garden Kid heard somebody following close behind. Step. Clip. Step. Clip. At the gate a silvery pebble shaped like a crescent moon fell from the heel of Moon Garden Kid’s own shoe.",
       "keepsake": {
         "name": "Silver heel",
-        "idea": "A pale paving slab with a single dark footprint and a polished silver crescent set into the heel."
+        "idea": "A pale paving slab with a single dark footprint and a shiny crescent-shaped stone set in the heel."
       }
     },
     "patisserie": {
@@ -524,7 +524,7 @@
       }
     },
     "windmill": {
-      "line": "I can hear when a sack is full. The last handful sounds like a sigh.",
+      "line": "I counted two hundred turns this morning. You slept through most of them.",
       "story": "A seam split as Windmill Kid carried a sack across the yard. Weeks later a thin green line came up, tracing every step of the journey, including the detour for a look in the biscuit tin.",
       "keepsake": {
         "name": "Grain trail",
@@ -589,10 +589,10 @@
     },
     "cushion": {
       "line": "There’s a cool side I’ve been saving for you.",
-      "story": "Cushion Kid sank into the crack between two sofa seats. Down there lay a comb, nine coins and a letter addressed to the tooth fairy. Cushion Kid made the delivery that night. It took all nine coins.",
+      "story": "Cushion Kid slipped between the sofa seats and found a comb, nine coins and the last page of a book. For years Grandad had been making up the ending. His was much better.",
       "keepsake": {
         "name": "Sofa treasure",
-        "idea": "An envelope with a tooth drawn on the flap, tucked beneath a little leaning stack of copper coins."
+        "idea": "A dog-eared last page held flat by a little stack of copper coins, with a red comb down one side."
       }
     },
     "seashell": {
@@ -733,18 +733,18 @@
     },
     "magic_slate": {
       "line": "I draw a light in the upstairs window when I know you’re coming.",
-      "story": "Magic Slate Kid drew a staircase up the side of a house. A real ant climbed every step. At the top it waited, tapping the last line with its feelers, until Magic Slate Kid drew a slide down.",
+      "story": "Magic Slate Kid slid the tab till the whole house was rubbed out except for the front door. A good door like that ought to open onto something. By teatime it opened straight into the sea.",
       "keepsake": {
-        "name": "Chalk staircase",
-        "idea": "A small black board with white steps up one side and a long curly slide down the other."
+        "name": "High tide door",
+        "idea": "A blue drawing slate with a gold slider underneath and a lone door drawn ankle-deep in waves."
       }
     },
     "marble_run": {
-      "line": "I can tell the blue one by ear. It rattles on the second bend.",
-      "story": "Marble Run Kid sent the champion down the track to beat the record. A green blur, a click and there it sat in the tray. Then the champion arrived. A pea had been hiding in the last bend.",
+      "line": "I polish the blue one on my tummy before a big race.",
+      "story": "Marble Run Kid sent the champion down the track to beat the record. A red blur, a click and there it sat in the tray. Then the champion arrived. A button had been hiding in the last bend.",
       "keepsake": {
         "name": "Photo finish",
-        "idea": "A short curved wooden track ending in a tray with a green pea just ahead of a striped marble."
+        "idea": "A short curved wooden track ending in a tray with a red two-hole button just ahead of a striped marble."
       }
     },
     "toy_train": {
