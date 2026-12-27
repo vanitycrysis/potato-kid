@@ -5,10 +5,8 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 
 const SRC = 'art/applebrook';
 const OUT = 'assets/maps/applebrook';
-/** The decorations' own pictures, one file each: the game loads those that stand in the garden. */
+/** The decorations' own pictures, one file each: the game loads those that stand in the garden. The seven every garden starts with are the map's, on its sheet. */
 const DECOR = 'assets/maps/decor';
-/** These two are drawn from several parts of the map's sheet, some of them bent. */
-const ON_SHEET = ['swing', 'shallow_pond'];
 /** Orders tried for each sheet. */
 const TRIES = 6000;
 /** Clear pixels round each part, so neighbours never bleed in, even drawn at half size. */
@@ -110,7 +108,7 @@ async function sheet(all, WIDTH) {
   height = Math.ceil(height / 4) * 4;
   return { sizes, frames, height, png: await page.evaluate((a) => window.sheet(...a), [WIDTH, height, Object.entries(frames).map(([n, f]) => [n, f[0], f[1]])]) };
 }
-const own = Object.keys(JSON.parse(readFileSync('art/data/decorations_v1.json', 'utf8')).pieces).filter((n) => parts[n] && !ON_SHEET.includes(n));
+const own = Object.keys(JSON.parse(readFileSync('art/data/decorations_v1.json', 'utf8')).pieces).filter((n) => parts[n]);
 const { sizes, frames, height, png } = await sheet(Object.fromEntries(Object.entries(parts).filter(([n]) => !own.includes(n))), WIDTH);
 rmSync(DECOR, { recursive: true, force: true });
 mkdirSync(DECOR, { recursive: true });

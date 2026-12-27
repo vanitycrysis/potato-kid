@@ -234,7 +234,8 @@ export class DecorationsPage {
     const { state } = this.scene.game;
     const first = listed(pieces(state.decor, this.scene.decorShapes, this.content.balance.decorations.shop), this.tab, state.decor.recent).slice(0, 8);
     const left = [...first.map((p) => p.id), ...foundOn(this.content.trail)].filter((id) => !this.pictures.has(id) && this.scene.decorShapes[id]);
-    const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 30));
+    // A game that draws all the time is seldom idle: at most this long is waited for it.
+    const idle = (run: () => void) => (window.requestIdleCallback ? void window.requestIdleCallback(run, { timeout: 60 }) : void setTimeout(run, 30));
     const next = () => {
       const id = left.shift();
       if (id === undefined) return;

@@ -74,7 +74,7 @@ The checker is a floor under the review, not the review. It cannot judge whether
 1. Draw it as `art/src/decor/<id>.svg` about its own ground: (0, 0) is the middle of its front edge, up is negative, one unit is one unit of the map. Only `path`, `rect`, `ellipse`, `circle`, `line` and `g`; no shadow in the drawing.
 2. Add its row to `art/data/decorations_v1.json`: `name`, `shadow` (x, y, half width, half height), `solid` (the ground kids can't walk on), `seats` (the ground point of each sitting kid), and `water` if it splashes. A keepsake is called `keepsake_<kid>`.
 3. With a seat, it also needs `art/src/ui/icon_<id>.svg` for the wish bubble and lines under `lines.seat` in `art/data/wishes_v1.json`.
-4. `python -X utf8 art/applebrook/compile.py`, `npm run map:build`, `npm run art:export`. What is for sale has a price in `balance.decorations.shop`; the tests in `artRules.test.ts` name whatever is missing.
+4. `python -X utf8 art/applebrook/compile.py`, `npm run map:build`, `npm run art:export`. It becomes a picture of its own, `assets/maps/decor/decor_<id>.png`. What is for sale has a price in `balance.decorations.shop`; the tests in `artRules.test.ts` name whatever is missing.
 
 ## The trail's drawings
 

@@ -71,13 +71,17 @@ test('the pond and the swing go and come whole, and what is put away can be take
 test('a decoration\'s picture is loaded while it stands in the garden, and the book has its pictures before the page turns', async ({ page }) => {
   await boot(page, '?seed=3&debug=1&calm=1');
   const loaded = () => page.evaluate(() => window.__PK__!.debugLoadedDecorations!().sort());
-  const first = ['bench', 'bird_bath', 'flower_bench', 'picnic_blanket', 'sitting_log'];
-  expect(await loaded()).toEqual(first);
+  // The seven of a new garden are on the map's own sheet.
+  expect(await loaded()).toEqual([]);
   await page.evaluate(() => window.__PK__!.debugGive!({ materials: 100 }));
-  await command(page, { type: 'placeDecoration', id: 'daisy_pot', x: 1060, y: 1500, buy: true });
-  await expect.poll(loaded).toEqual([...first, 'daisy_pot'].sort());
+  await command(page, { type: 'placeDecoration', id: 'daisy_pot', x: 1420, y: 2760, buy: true });
+  await expect.poll(loaded).toEqual(['daisy_pot']);
+  // It is in the garden's first picture after a reload, too.
+  await page.reload();
+  await page.waitForFunction(() => window.__PK__?.ready);
+  expect(await loaded()).toEqual(['daisy_pot']);
   await command(page, { type: 'storeDecoration', site: 7 });
-  await expect.poll(loaded, { timeout: 15_000 }).toEqual(first);
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual([]);
   // Drawn while the Notebook is open: they are there as the page is, not a moment later.
   await page.getByRole('button', { name: 'Notebook' }).click();
   await expect(page.getByRole('dialog', { name: 'Notebook' })).toBeVisible();
@@ -88,7 +92,7 @@ test('a decoration\'s picture is loaded while it stands in the garden, and the b
   });
   expect(drawn).toEqual([true, true, true, true, true]);
   // And they hold nothing: what the page shows was only borrowed.
-  await expect.poll(loaded, { timeout: 15_000 }).toEqual(first);
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual([]);
 });
 
 test('the bath\'s robin goes with the bath', async ({ page }) => {

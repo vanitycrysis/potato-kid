@@ -64,7 +64,7 @@ The trial, Bramble Lane, is built (D-137; `GAME.md`, "The trail"). The owner pla
 
 **Step 6, in this order.** Each is a pull request of its own, and the game can be played after each.
 
-1. **Room for the art.** The textures are nearly full (68.74 of 72 MiB with the trail open); decorations take 12 MiB of the map's sheet. Decorations and keepsakes the player hasn't got are not loaded with the garden any more: they move to sheets of their own.
+1. **Room for the art: done.** A decoration's picture is loaded only while it stands in the garden. The textures stand at 62.1 of 72 MiB, and more decorations and keepsakes cost nothing.
 2. **Two more trails on paper.** Astra designs the second and third place: the look, who waits there, one twist of its own for each (so that another team is wanted there), the finds, and the pages of the Notebook when there are several trails. The owner sees the pictures before anything is built.
 3. **The engine for several trails.** One team walks at a time. A trail opens when the one before it is walked to its end; each keeps its own place, finds and rewards.
 4. **Tricks for more kids**, in waves of about twelve, with the trail each wave is good at. The simulator checks every wave: no team wins everywhere, and no kid is of no use anywhere.
