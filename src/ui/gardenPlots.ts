@@ -112,6 +112,8 @@ export class GardenPlots {
     private readonly closeSheet: () => void,
     /** The Fields section (D-069), after the plots (GUI_MVP §22.2). */
     private readonly fields?: { node: HTMLElement; heading: HTMLElement; update(): void },
+    /** Who waits on the cottage's step (D-130), under the arrivals. */
+    private readonly step?: HTMLElement,
   ) {
     this.tierOf = new Map(content.kids.map((k) => [k.id, k.tier]));
     this.overview = this.buildOverview(spawnRate);
@@ -458,9 +460,11 @@ export class GardenPlots {
 
     const plots = el('section', 'garden-plots', plotsHeading, helpers, ...rows.map((r) => r.node));
     const rate = el('section', 'garden-rate', rateHeading, ...spawnRate);
-    const nodes = [this.arrivals.node, plots, more, ...(this.fields ? [this.fields.node] : []), rate];
+    // It hides itself with nobody there: its page is hidden round it.
+    const step = el('div', '', ...(this.step ? [this.step] : []));
+    const nodes = [this.arrivals.node, step, plots, more, ...(this.fields ? [this.fields.node] : []), rate];
     const on: Record<GardenTab, HTMLElement[]> = {
-      arrivals: [this.arrivals.node],
+      arrivals: [this.arrivals.node, step],
       plots: [this.arrivals.node, plots, more],
       fields: this.fields ? [this.fields.node] : [],
       rate: [rate],

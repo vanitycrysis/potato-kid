@@ -1,3 +1,4 @@
+import { onTheStep } from './weatherWords';
 import { kidRig, uiData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
@@ -302,6 +303,7 @@ export class Hud {
       chooseKid: (ids) => this.kidsOnMap.open(this.trayCells.get('dex') ?? null, { ids, why: 'Who would like a bite?' }),
     });
     scene.listenVisitorTap(() => this.visitor.open());
+    scene.listenStepTap(() => this.buildings.openArrivals(this.trayCells.get('garden') ?? null));
     scene.visitorNameAt = (x, y) => this.visitor.plateAt(x, y);
     this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back), keepsake);
     this.storyPage = new StoryPage(content, this.sheets);
@@ -746,7 +748,7 @@ export class Hud {
     );
   }
 
-  /** One line of news for a return: who waits at the arch, else what the weather did. */
+  /** One line of news for a return: who waits at the arch, else who is on the step, else what the weather did. */
   private news(recap: Recap): News | null {
     const { here } = this.scene.game.state.visitors;
     if (here?.left === null && this.scene.visitorSpot()) {
@@ -757,6 +759,15 @@ export class Hud {
         this.scene.findVisitor();
       };
       return { line: waitingLine(this.visitor.nameOf(here.who), this.scene.game.weather.at(this.scene.game.state.accountedUntil).sky), find: { picture: this.scene.visitorPicture(here.who, 40, 36), go } };
+    }
+    const waiting = this.scene.game.state.weatherKids.waiting[0];
+    if (waiting !== undefined) {
+      const go = () => {
+        this.interrupted = null;
+        this.sheets.close();
+        this.scene.findStep();
+      };
+      return { line: onTheStep(this.content.kids.find((k) => k.id === waiting)!.name), find: { picture: portrait(kidRig!, waiting, 40), go } };
     }
     const line = this.skyLine(recap);
     return line === null ? null : { line };

@@ -65,6 +65,8 @@ declare global {
       /** Only with `?debug=1`: where each robin is with its visit, and whether it is drawn. */
       birds?: () => MapScene['birdsShown'];
       /** Only with `?debug=1`. */
+      /** Only with `?debug=1`: a kid of the weather waits on the step, as when it came to a full map (D-130). */
+      debugOnStep?: (type: string) => void;
       debugAdd?: (type: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => number;
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
       debugPose?: (kidId: number, clip: string | null, t?: number) => void;
@@ -131,7 +133,7 @@ declare global {
       arrival: () => { source: string; type: string; isNew: boolean; sentence: string; body: string; layout: string; sprite: number; scale: number; savedScale: number; clipTime: number | null; waiting: number } | null;
       layers: () => string[];
       /** The map (D-125): things faded over a kid behind them, how open the cottage's door is, kids coming out, and the size the first of them has in the door. */
-      map: () => { faded: number; door: number; arriving: number; inDoor: number | null };
+      map: () => { faded: number; door: number; arriving: number; inDoor: number | null; onStep: { type: string; k: number } | null };
       /** Which drawing of the boiling outlines shows (D-108), or null while they are still. */
       boil: () => number | null;
       /** The stored player settings (GUI_MVP §11). */
@@ -240,6 +242,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     gardenFrame: () => scene.gardenFrame,
     ...(deps.debug
       ? {
+          debugOnStep: (t: string) => void scene.game.state.weatherKids.waiting.push(t),
           debugAdd: (t: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => scene.debugAdd(t, x, y, look),
           debugPose: (kidId: number, clip: string | null, t?: number) => scene.debugPose(kidId, clip, t),
           birds: () => scene.birdsShown,

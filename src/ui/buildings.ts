@@ -1,3 +1,4 @@
+import { stepWaiting } from './stepWaiting';
 import { kidRig } from '../content/artData';
 import type { BuildingId, Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
@@ -95,6 +96,12 @@ export class BuildingSheets {
     this.sheets.asPage(back);
     this.open('garden', launcher, restore);
     this.fieldsBack = back;
+  }
+
+  /** Opens the Garden on its arrivals (D-130): who waits on the step stands there. */
+  openArrivals(launcher: HTMLElement | null): void {
+    this.open('garden', launcher);
+    this.plots?.select('arrivals');
   }
 
   /** Opens a building's sheet; `restore` brings back where it was (GUI_MVP §8). */
@@ -316,7 +323,9 @@ export class BuildingSheets {
         const fence = building === 'capacity' ? new Fence(this.game.state.world.kids) : null;
         const lead = el('p', 'sheet-intro');
         const more = el('p', 'sheet-helper sheet-intro-more', intro[1]!);
-        const parts = [...(fence ? [fence.node] : []), lead, more, card, el('div', 'cost-row', cost, holding), helper, maxed, status.row];
+        // Whoever waits for room is told of where there is room to be had.
+        const step = stepWaiting((t) => this.name(t));
+        const parts = [...(fence ? [fence.node, step.node] : []), lead, more, card, el('div', 'cost-row', cost, holding), helper, maxed, status.row];
         const done = el('button', 'ui-button sheet-action ui-primary', el('span', 'action-label', 'Done'));
         done.type = 'button';
         done.addEventListener('click', () => this.sheets.close());
@@ -326,7 +335,7 @@ export class BuildingSheets {
         // plots follow (GUI_MVP §15.4).
         if (building === 'garden') {
           act.button.classList.add('garden-upgrade');
-          this.plots = new GardenPlots(this.scene, this.content, sheet, this.notes, [...parts, act.button], this.arrivals, () => this.sheets.close(), this.fieldsSection?.(() => this.gardenLauncher));
+          this.plots = new GardenPlots(this.scene, this.content, sheet, this.notes, [...parts, act.button], this.arrivals, () => this.sheets.close(), this.fieldsSection?.(() => this.gardenLauncher), step.node);
         } else {
           body.append(...parts);
           footer.append(act.button, done);
@@ -334,6 +343,7 @@ export class BuildingSheets {
         const plots = this.plots;
         return {
           update: () => {
+            step.update(this.game.state.weatherKids.waiting);
             plots?.update();
             if (plots && !plots.inOverview) return;
             const g = this.game;
