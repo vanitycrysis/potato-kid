@@ -97,6 +97,16 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - **An offer never runs out.** Later leaves it as it was, Pass sends the guest on and costs nothing, and it can bring the same again. After its business it stays ten minutes and walks off.
 - Its gift is put away in Decorations, "From Pip", and can stand in the garden. "Welcome back" says who waits and finds them; so does Map view.
 
+## The trail (a trial, D-137)
+
+- **Bramble Lane** is a page of the Notebook once the player knows four kinds that can walk: Potato, Fire, Water, Snow, Wind, Stone, Chef, Firefighter, Snowman, Kite, Rubber Duck and Jelly. Friends are chosen by kind; every kid stays in the garden.
+- **Four friends** walk from stop to stop and take on whoever is there: Cobb jumps on everybody, Tuck hides in its shell, the three Pipkins bounce, Pollen pours for its friends, Pepper throws at one friend, Big Crumble jumps twice. They do it by themselves, also while the game is closed.
+- **Watching:** each friend's trick charges. A lit one works with a tap; left alone the friends use it themselves, a little later. A warning says what is coming and how long there is, and what helps if a friend has it.
+- **Team moves:** two friends whose recipe has been found move together once at each stop, after both have used a trick.
+- **Hearts** make a friend stronger. When all four nap they wake up and try again; after two tries they start over from the first stop.
+- **The bag** keeps what they find until it is taken home: food, a few Materials, a clue, lucky seeds, and the Beetle cart and the Blackberry table, which are found nowhere else. The page shows what waits at each stop and, from the second time round, how near the next bite, Material and lucky seed are.
+- The numbers are in `src/content/trail.json`. `node scripts/trail.mjs` plays every team through every stop.
+
 ## Away from the game
 
 Time away is credited in full, however long (D-080): Materials, Garden spawns up to capacity, plots ripening, fields growing, happiness wearing off, kids wandering. Nothing fuses while away (D-018). A "Welcome back" summary shows after 60 seconds or more (D-049).
@@ -106,7 +116,7 @@ Time away is credited in full, however long (D-080): Materials, Garden spawns up
 A DOM overlay over the Pixi map (D-022), in the notebook look with Patrick Hand:
 
 - **HUD:** Materials, Potatokens, kids on the map out of capacity. Icons, not buttons (D-077).
-- **Tray:** Garden (find it, spawn now), the Potato-Dex, the Notebook (Capacity, Spawn bias, Compendium, Map view, Settings).
+- **Tray:** Garden (find it, spawn now), the Potato-Dex, the Notebook (Trails, Capacity, Spawn bias, Compendium, Map view, Settings).
 - **Sheets:** each building, the plots, the fields and pantry, the Dex, a kid's card (personality, feeding, naming), the offline summary, Settings.
 - **Lessons:** a short first-run introduction, then one short lesson when each mechanic first matters (D-086). Settings replays them.
 - **New-kid popup:** a kid the player has never seen arrives with a large popup, its wave and one of ten lines (D-087).

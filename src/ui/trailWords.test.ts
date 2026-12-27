@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { content } from '../content';
+import { trailWords } from '../content/artData';
+import type { KidId } from '../content/types';
+import { Battle, type BattleEvent, type Member } from '../trail/battle';
+import { adviceLine, fill, findLine, saidOf, together, warningLine, type Names } from './trailWords';
+
+const words = trailWords!;
+const def = content.trail!;
+const names: Names = { words, def, kid: (k) => content.kids.find((x) => x.id === k)!.name.replace(/ Kid$/, '') };
+const team = (kinds: KidId[]): Member[] => kinds.map((kind) => ({ kind, hearts: 0, tier: 1 }));
+/** A fight, stepped until `when`. */
+function until(kinds: KidId[], stop: number, when: (b: Battle, e: BattleEvent[]) => boolean, pair: ConstructorParameters<typeof Battle>[3] = null): { battle: Battle; events: BattleEvent[] } {
+  const battle = new Battle(def, team(kinds), stop, pair);
+  for (let i = 0; i < 2000 && !battle.over; i++) {
+    const events = battle.step([]);
+    if (when(battle, events)) return { battle, events };
+  }
+  throw new Error('never');
+}
+
+describe('the trail’s words (D-137)', () => {
+  it('has words for every friend, opponent, move and stop the rules know', () => {
+    for (const k of Object.keys(def.friends)) expect(words.friends[k]?.trick, k).toBeTruthy();
+    for (const s of def.stops) for (const [k] of s.foes) expect(words.foes[k]?.tell, k).toBeTruthy();
+    for (const m of new Set(Object.values(def.moves))) expect([words.pairs[m], words.captions[`together${m[0]!.toUpperCase()}${m.slice(1)}`]], m).not.toContain(undefined);
+  });
+
+  it('names who comes, and three of a kind once', () => {
+    expect(together(['Cobb'])).toBe('Cobb');
+    expect(together(['Pepper', 'Cobb', 'Pollen'])).toBe('Pepper, Cobb and Pollen');
+    expect(together(['Pipkin', 'Pipkin', 'Pipkin'])).toBe('the Pipkins');
+    expect(fill('{who} aims at {who}, {what}', { who: 'Pepper' })).toBe('Pepper aims at Pepper, {what}');
+  });
+
+  it('every warning fits its paper, whoever it is for, and names nobody by a gap', () => {
+    for (let stop = 0; stop < def.stops.length; stop++)
+      for (const four of [['plain', 'fire', 'firefighter', 'rubber_duck'], ['snowman', 'wind', 'kite', 'jelly']]) {
+        const battle = new Battle(def, team(four), stop, null);
+        for (let i = 0; i < 900 && !battle.over; i++) {
+          battle.step([]);
+          if (!battle.foes.some((f) => f.telling)) continue;
+          const line = warningLine(names, battle);
+          expect(line).not.toMatch(/[{}]|^$/);
+          expect(line.length, line).toBeLessThanOrEqual(27);
+        }
+      }
+  });
+
+  it('gives advice only for a friend who is there, awake and ready in time', () => {
+    const warned = (b: Battle) => !!b.warning;
+    expect(adviceLine(names, until(['water', 'fire', 'kite', 'jelly'], 0, warned).battle)).toBe('');
+    const { battle } = until(['water', 'fire', 'kite', 'plain'], 0, warned);
+    const plain = battle.bodies[3]!;
+    plain.charge = def.friends.plain!.charge;
+    expect(adviceLine(names, battle)).toBe(words.advice.jump.plain);
+    plain.charge = 0;
+    expect(adviceLine(names, battle)).toBe('');
+    plain.charge = def.friends.plain!.charge;
+    plain.energy = 0;
+    expect(adviceLine(names, battle)).toBe('');
+  });
+
+  it('says a trick by its name, and what a team move is', () => {
+    const four: KidId[] = ['fire', 'water', 'wind', 'stone'];
+    const tricked = until(four, 2, (_, e) => e.some((x) => x.type === 'trick'));
+    const who = tricked.events.find((x) => x.type === 'trick')!;
+    expect(saidOf(names, tricked.battle, four, tricked.events).cue).toContain(words.friends[four[(who as { who: number }).who]!]!.trick);
+    const paired = until(four, 2, (_, e) => e.some((x) => x.type === 'pair'), { who: ['fire', 'water'], result: 'steam' });
+    expect(saidOf(names, paired.battle, four, paired.events).cue).toBe('Fire + Water · Steam!');
+  });
+
+  it('names each find', () => {
+    const line = (f: Parameters<typeof findLine>[0]) => findLine(f, words, () => 'Apple', () => 'Beetle cart');
+    expect([line({ food: 'apple' }), line({ materials: 1 }), line({ materials: 3 }), line({ piece: 'beetle_cart' })]).toEqual(['1 bite of apple', '1 Material', '3 Materials', 'Beetle cart']);
+  });
+});

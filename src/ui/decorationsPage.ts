@@ -1,7 +1,7 @@
 import type { Content } from '../content/types';
 import type { MapScene } from '../render/scene';
-import { visitorsData } from '../content/artData';
-import { countLine, giverOf, listed, matches, pieces, seatsLine, TABS, type Piece, type Tab } from './catalogue';
+import { trailWords, visitorsData } from '../content/artData';
+import { countLine, foundOn, giverOf, listed, matches, pieces, seatsLine, TABS, type Piece, type Tab } from './catalogue';
 import { el, icon } from './dom';
 import { formatExact } from './format';
 import type { Sheets } from './sheet';
@@ -153,7 +153,7 @@ export class DecorationsPage {
   }
 
   private giver(p: Piece): string {
-    return giverOf(p.id, (type) => this.content.kids.find((k) => k.id === type)?.name ?? '', this.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '');
+    return giverOf(p.id, (type) => this.content.kids.find((k) => k.id === type)?.name ?? '', this.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '', { finds: foundOn(this.content.trail), name: trailWords?.name ?? '' });
   }
 
   private row(first: Piece, again: () => void): Row {

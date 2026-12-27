@@ -67,9 +67,12 @@ export function adviceLine(n: Names, battle: Battle): string {
 export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events: readonly BattleEvent[]): Said {
   const { captions, friends, foes } = n.words;
   let said: Said = {};
+  // Two moving together are the news, whatever else happens in that step.
+  const paired = events.some((e) => e.type === 'pair');
   const kindOf = (id: number) => battle.bodies[id]!.kind;
   for (const [i, e] of events.entries()) {
     if (e.type === 'trick') {
+      if (paired) continue;
       const kind = e.echo ?? team[e.who]!;
       const cue = `${friends[team[e.who]!]!.trick}!`;
       const parts = n.def.friends[kind]?.parts ?? [];
@@ -98,7 +101,7 @@ export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events:
       const all = events.filter((x) => x.type === 'hit' && x.cause === 'jump');
       if (all.every((x) => x.type === 'hit' && x.amount < 1)) said = { cue: captions.caught!, line: captions.blocked! };
     } else if (e.type === 'shell' && e.shut) said = { ...said, cue: said.cue ?? foes[kindOf(e.who)]!.tell, line: n.words.advice.shut };
-    else if (e.type === 'down' && e.who < team.length) said = { ...said, line: fill(captions.napping!, { who: n.kid(team[e.who]!) }) };
+    else if (e.type === 'down' && e.who < team.length && !paired) said = { ...said, line: fill(captions.napping!, { who: n.kid(team[e.who]!) }) };
   }
   return said;
 }

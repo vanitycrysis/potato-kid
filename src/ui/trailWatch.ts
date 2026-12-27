@@ -241,8 +241,8 @@ export class TrailWatch {
       t.fill.style.transform = `scaleX(${(battle ? battle.charged(i) : 0).toFixed(3)})`;
     });
 
-    const warn = !!battle?.warning;
-    if (warn) this.fuse.style.transform = `scaleX(${Math.min(1, 1 - battle.warning!.left / battle.warning!.act.tell).toFixed(3)})`;
+    const warn = !!battle?.warning && battle.foes.some((f) => f.telling);
+    if (warn) this.fuse.style.transform = `scaleX(${Math.min(1, 1 - battle!.warning!.left / battle!.warning!.act.tell).toFixed(3)})`;
     let cue = warn ? warningLine(this.names, battle) : now < this.spoken.until ? this.spoken.cue : '';
     if (!cue && trail.leg === 'walk' && !this.paper) cue = `${c.next} · ${this.foes(trail.stop)}`;
     let line = now < this.spoken.lineUntil ? this.spoken.line : '';

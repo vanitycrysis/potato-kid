@@ -1,4 +1,4 @@
-import { kidRig } from '../content/artData';
+import { kidRig, trailWords } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import { plantsHappy, type GameEvent, type PlantedKid, type RejectReason } from '../sim/game';
@@ -649,13 +649,13 @@ export class GardenPlots {
     return list;
   }
 
-  /** The plot's two rolls now (§15.3): "Need n more" below 3. */
+  /** The plot's two rolls now (§15.3): "Need n more" below 3; and that a lucky seed waits for it (D-131). */
   private rolls(planted: readonly PlantedKid[]): string[] {
     const p = this.planting;
     // Kids added while happy count one tier higher, for good (D-056, §15.3).
     const odds = this.game.oddsFor(planted);
     const n = planted.length;
-    return [`Special roll: ${chance(n, odds.special, p.minKids, p.specialOdds[1])}`, `Rare roll: ${chance(n, odds.rare, p.minKids, p.rareOdds[1])}`];
+    return [`Special roll: ${chance(n, odds.special, p.minKids, p.specialOdds[1])}`, `Rare roll: ${chance(n, odds.rare, p.minKids, p.rareOdds[1])}`, ...(this.game.state.trail.seeds > 0 && trailWords ? [trailWords.captions.nextPlot!] : [])];
   }
 
   private detail(i: number): { update(): void; escape(): boolean } {

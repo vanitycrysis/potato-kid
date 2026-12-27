@@ -52,6 +52,8 @@ Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch a
 
 An idle battler (owner, D-131), as a side activity.
 
+The trial, Bramble Lane, is built (D-137; `GAME.md`, "The trail"). **Whether there is more of it is the owner's to say after playing it.**
+
 - **A team of four** walks a trail and fights by itself, also while the app is closed. What it finds piles up until the player collects it. Enemies are bugs and foods in the same doodle style.
 - **Watching is worth it:** each kid's ability charges, and the player taps to use it at the right moment, or leaves it to the kids.
 - **Every kid has an ability of its own**, built from shared parts (hit, shield, heal, slow, stun, boost) with its own twist, name and animation. Specials and Rares have ones that bend the rules.
