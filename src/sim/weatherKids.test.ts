@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { content } from '../content';
 import { Game, type GameEvent } from './game';
 import { type Sky, Weather } from './weather';
+import { STEP_LOOK } from './weatherKids';
 
 const HOUR = 3_600_000;
 const at0 = Date.UTC(2026, 11, 27, 9);
@@ -114,6 +115,8 @@ describe('the kids of the weather (D-130)', () => {
     const came = events.flatMap((e) => (e.type === 'spawned' ? [[e.kid.type, e.source]] : []));
     expect(came).toEqual([[order[0], 'weather'], [order[1], 'weather']]);
     expect(waiting).toEqual(order.slice(2));
+    // As it was seen in the door.
+    expect(g.state.world.kids.at(-1)!.look).toMatchObject({ face: STEP_LOOK.face, scale: STEP_LOOK.scale });
     expect(g.state.discoveredKids).toContain(order[0]);
   });
 

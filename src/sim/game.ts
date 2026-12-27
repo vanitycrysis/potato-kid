@@ -26,7 +26,7 @@ import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
 import { Puddles } from './puddles';
-import { noWeatherKids, WeatherKids, type WeatherKidState } from './weatherKids';
+import { noWeatherKids, STEP_LOOK, WeatherKids, type WeatherKidState } from './weatherKids';
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
@@ -591,7 +591,7 @@ export class Game {
       this.ctx,
       this.weather,
       () => this.state.world.kids.length < this.capacity,
-      (type, source, events) => this.spawnAtOutlet(() => type, source, events, type),
+      (type, source, events, waited) => this.spawnAtOutlet(() => type, source, events, type, waited ? STEP_LOOK : undefined),
     );
     this.puddles = new Puddles(options.puddles ?? []);
     if (saved) return;
@@ -1155,9 +1155,9 @@ export class Game {
   }
 
   /** A newborn at the Garden outlet, if a spot is free; the type is drawn only then. */
-  private spawnAtOutlet(type: () => KidId, source: SpawnSource, events: GameEvent[], known?: KidId): Kid | null {
+  private spawnAtOutlet(type: () => KidId, source: SpawnSource, events: GameEvent[], known?: KidId, as?: Partial<Look>): Kid | null {
     // A type known already (a sprout) finds room for its own box: a wild kid's is its own.
-    const look = known ? this.typed(known, this.peekLook()) : this.peekLook();
+    const look = known ? this.typed(known, this.forceLook(this.peekLook(), as)) : this.peekLook();
     const p = this.freeSpot(look.box, this.spawnAt.x, this.spawnAt.y);
     if (!p) return null;
     this.rollLook(); // commit the peeked roll

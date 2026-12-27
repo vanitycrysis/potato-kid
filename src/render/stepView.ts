@@ -1,6 +1,7 @@
 import { type Container, Graphics } from 'pixi.js';
 import type { KidId } from '../content/types';
 import type { Box, Kid } from '../sim/world';
+import { STEP_LOOK } from '../sim/weatherKids';
 import { type Cottage, COTTAGE_FRONT } from './mapView';
 import type { KidRigView } from './rigView';
 
@@ -48,8 +49,7 @@ export class StepView {
   }
 
   private enter(type: KidId): void {
-    const look = { body: 'round', face: 'classic', scale: 1 };
-    const view = this.draw({ id: -1, type, x: this.at.x, y: this.y, heading: 0, activity: STANDING, grace: 0, held: false, box: this.boxOf(type), look } as Kid);
+    const view = this.draw({ id: -1, type, x: this.at.x, y: this.y, heading: 0, activity: STANDING, grace: 0, held: false, box: this.boxOf(type), look: STEP_LOOK } as Kid);
     if (!view) return;
     // Measured before the doorway masks it, and once its parts are in their places.
     view.update(this.at.x, this.y, STANDING, false, 0);

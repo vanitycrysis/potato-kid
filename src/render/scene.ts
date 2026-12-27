@@ -30,6 +30,7 @@ import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
 import { marksDepth } from './marksDepth';
 import { KID, KidRigView } from './rigView';
+import { STEP_LOOK } from '../sim/weatherKids';
 import { StepView } from './stepView';
 import { VISITOR, VisitorView } from './visitorView';
 import { setWash, washAll } from './washed';
@@ -384,7 +385,7 @@ export class MapScene {
         art.textures.ensure(kid.type).catch(() => {});
         return null;
       },
-      (type) => this.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type),
+      (type) => this.game.boxOf(STEP_LOOK, type),
     );
     this.visitor = art.visitors ? new VisitorView(sheet, art.visitors, this.kidLayer, this.mapView.ground.under, this.mapView.scenery) : null;
     this.stepListeners.add((events) => {

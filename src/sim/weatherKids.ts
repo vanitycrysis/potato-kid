@@ -23,8 +23,11 @@ export interface WeatherKidState {
 
 export const noWeatherKids = (): WeatherKidState => ({ waiting: [], tried: {}, day: null });
 
-/** How a kid comes out: onto the map, or null where there is no spot for it. */
-type Bring = (type: KidId, source: 'weather' | 'offline', events: GameEvent[]) => Kid | null;
+/** How one looks on the step, and as it walks in from there: the same kid. */
+export const STEP_LOOK = { body: 'round', face: 'classic', scale: 1 } as const;
+
+/** How a kid comes out: onto the map, or null where there is no spot for it. `waited`: from the step. */
+type Bring = (type: KidId, source: 'weather' | 'offline', events: GameEvent[], waited: boolean) => Kid | null;
 
 export class WeatherKids {
   private readonly skies: Map<Sky, KidId>;
@@ -56,7 +59,7 @@ export class WeatherKids {
     const s = this.state;
     const came: Kid[] = [];
     while (s.waiting.length && this.hasRoom()) {
-      const kid = this.bring(s.waiting[0]!, source, events);
+      const kid = this.bring(s.waiting[0]!, source, events, true);
       if (!kid) break;
       s.waiting.shift();
       came.push(kid);
@@ -83,7 +86,7 @@ export class WeatherKids {
     const b = this.ctx.content.balance.weatherKids;
     if (this.met(type)) {
       if (m.luck >= b.againChance || s.day === m.day || !this.hasRoom()) return null;
-      const kid = this.bring(type, source, events);
+      const kid = this.bring(type, source, events, false);
       if (kid) s.day = m.day;
       return kid;
     }
@@ -94,7 +97,7 @@ export class WeatherKids {
     }
     delete s.tried[type];
     // Those who wait go first.
-    const kid = this.hasRoom() && !s.waiting.length ? this.bring(type, source, events) : null;
+    const kid = this.hasRoom() && !s.waiting.length ? this.bring(type, source, events, false) : null;
     if (!kid) s.waiting.push(type);
     return kid;
   }
