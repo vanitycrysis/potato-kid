@@ -32,6 +32,7 @@ import { marksDepth } from './marksDepth';
 import { KID, KidRigView } from './rigView';
 import { STEP_LOOK } from '../sim/weatherKids';
 import { StepView } from './stepView';
+import { TrailView, type TrailArt } from './trailView';
 import { VISITOR, VisitorView } from './visitorView';
 import { setWash, washAll } from './washed';
 
@@ -58,6 +59,8 @@ export interface SceneArt {
   weather?: WeatherData | undefined;
   /** Who calls at the flower arch (D-130): with them, somebody does. */
   visitors?: Record<string, VisitorArt> | undefined;
+  /** The trail's own drawings and words (D-137). */
+  trail?: Pick<TrailArt, 'parts' | 'words'> | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
@@ -186,6 +189,8 @@ export class MapScene {
   private readonly weather: WeatherView | null;
   /** When this sky began, and whether it follows rain. */
   private readonly visitor: VisitorView | null;
+  /** The friends out on the trail, watched in the garden's place (D-137); null without its drawings. */
+  readonly trail: TrailView | null;
   /** The kid of the weather waiting in the cottage's door while the map is full (D-130). */
   private readonly step: StepView;
   /** Somebody came or went while the player was here. */
@@ -416,7 +421,15 @@ export class MapScene {
     this.partnerMark.label = 'partner';
     this.kidLayer.addChild(this.partnerMark);
     app.stage.addChild(this.camera);
+    this.trail =
+      this.game.trails && art.trail
+        ? new TrailView(this.game.trails, { ...art.trail, sheet, map: art.map, rig: art.rig, ...(art.wild ? { wild: art.wild } : {}), textures: art.textures, reducedMotion: art.reducedMotion }, () => app.screen)
+        : null;
+    this.stepListeners.add((events) => {
+      for (const e of events) if (e.type === 'trail') this.trail?.onEvents(e.events);
+    });
     this.night = new Night(app.stage, this.camera, () => this.mapView.lamps());
+    if (this.trail) app.stage.addChild(this.trail.root);
     warmGraphics(app);
     for (const kid of this.game.state.world.kids) this.addView(kid);
 
@@ -716,11 +729,20 @@ export class MapScene {
     this.stepOnce(0);
   }
 
+  /** Shows the trail in the garden's place, or the garden again. */
+  watchTrail(on: boolean): void {
+    if (!this.trail || on === this.trail.on) return;
+    this.cancelDrag();
+    if (on) this.trail.open();
+    else this.trail.close();
+    for (const c of this.app.stage.children) if (c !== this.trail.root) c.renderable = !on;
+  }
+
   /** Queues a UI command (purchase, upgrade, bias) for the next sim step. */
   command(
     cmd: Extract<
       Command,
-      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'visitor' | DecorCommand['type'] }
+      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'visitor' | 'trail' | DecorCommand['type'] }
     >,
   ): void {
     this.pending.push(cmd);
@@ -784,6 +806,7 @@ export class MapScene {
     for (const g of this.ghosts) present.add(g.type);
     const inDoor = this.game.state.weatherKids.waiting[0];
     if (inDoor !== undefined) present.add(inDoor);
+    for (const type of this.trail?.kinds ?? []) present.add(type);
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);
@@ -1702,6 +1725,12 @@ export class MapScene {
       this.acc -= STEP;
     }
     if (this.debugHoldSteps) this.acc = 0;
+    // Out on the trail with the friends: the garden goes on, unseen (D-137).
+    if (this.trail?.on) {
+      this.trail.update(dt, this.acc);
+      for (const fn of this.frameListeners) fn();
+      return;
+    }
     const alpha = this.acc / STEP;
     // This frame's drawn positions first (interpolated, overlap-free), then the held kid
     // resolves against exactly those (Codex review, PR #14), then everything is drawn.

@@ -1,0 +1,114 @@
+import type { TrailWords } from '../content/artData';
+import type { KidId } from '../content/types';
+import type { Battle, BattleEvent } from '../trail/battle';
+import type { Find, TrailDef } from '../trail/types';
+
+// What the trail says while it is watched (D-137): Astra's words, chosen by what happens. Nothing here
+// names a trick that no friend on the way has.
+
+/** A word's gaps filled: `{who}` and the like. */
+export const fill = (text: string, by: Record<string, string | number>): string => text.replace(/\{(\w+)\}/g, (all, k: string) => String(by[k] ?? all));
+
+/** "Pepper, Cobb and Pollen"; three of a kind are named once. */
+export function together(names: readonly string[], plural: (name: string) => string = (n) => `the ${n}s`): string {
+  const each = [...new Set(names)].map((n) => (names.filter((m) => m === n).length > 1 ? plural(n) : n));
+  return each.length < 2 ? (each[0] ?? '') : `${each.slice(0, -1).join(', ')} and ${each.at(-1)}`;
+}
+
+export interface Said {
+  /** The line above the lane. */
+  cue?: string;
+  /** The line under it. */
+  line?: string;
+}
+
+export interface Names {
+  words: TrailWords;
+  def: TrailDef;
+  kid: (kind: KidId) => string;
+}
+
+/** A foe at most this long in a warning, or it says it without the name. */
+const LONGEST = 26;
+
+/** The warning over the lane while something gathers itself. */
+export function warningLine(n: Names, battle: Battle): string {
+  const { warning } = battle;
+  const foe = battle.foes.find((f) => f.telling);
+  if (!warning || !foe) return '';
+  const w = n.words.foes[foe.kind]!;
+  // The second of a pair of landings, close behind the first.
+  const acts = n.def.foes[foe.kind]!.acts;
+  if (acts.length > 1 && warning.act.tell < acts[0]!.tell) return n.words.captions.second!;
+  const who = warning.act.do === 'throw' && warning.at !== null ? n.kid(battle.bodies[warning.at]!.kind) : '';
+  const line = fill(w.tell, { who });
+  return line.length <= LONGEST || !w.tellBack ? line : w.tellBack;
+}
+
+/** What helps against it, by a friend who is awake and has it ready in time; '' when nobody has. */
+export function adviceLine(n: Names, battle: Battle): string {
+  const { warning } = battle;
+  if (!warning) return '';
+  const advice = n.words.advice[warning.act.do] ?? {};
+  const foes = battle.foes;
+  const teller = foes.findIndex((f) => f.telling);
+  const able = battle.friends.filter((b) => {
+    if (!advice[b.kind]) return false;
+    // Shoo moves the first of them, Hose down the last: no help against another.
+    if (b.kind === 'wind' && (teller !== 0 || foes.length < 2)) return false;
+    if (b.kind === 'firefighter' && (teller !== foes.length - 1 || foes.length < 2)) return false;
+    return n.def.friends[b.kind]!.charge - b.charge <= warning.left;
+  });
+  const best = able.sort((a, b) => b.charge / n.def.friends[b.kind]!.charge - a.charge / n.def.friends[a.kind]!.charge)[0];
+  return best ? advice[best.kind]! : '';
+}
+
+/** What a step of the fight has to say, the most important last. */
+export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events: readonly BattleEvent[]): Said {
+  const { captions, friends, foes } = n.words;
+  let said: Said = {};
+  const kindOf = (id: number) => battle.bodies[id]!.kind;
+  for (const [i, e] of events.entries()) {
+    if (e.type === 'trick') {
+      const kind = e.echo ?? team[e.who]!;
+      const cue = `${friends[team[e.who]!]!.trick}!`;
+      const parts = n.def.friends[kind]?.parts ?? [];
+      const line = e.echo
+        ? captions.echo
+        : parts.some((p) => p.do === 'shield')
+          ? captions.covered
+          : parts.some((p) => p.do === 'haste')
+            ? captions.faster
+            : parts.some((p) => p.do === 'shoo')
+              ? captions.pushed
+              : parts.some((p) => p.do === 'fetch')
+                ? captions.pulled
+                : parts.some((p) => p.do === 'heal')
+                  ? captions.healed
+                  : parts.some((p) => p.do === 'slow')
+                    ? captions.slowed
+                    : undefined;
+      said = { cue, ...(line ? { line } : {}) };
+    } else if (e.type === 'stopped') said = { ...said, line: kindOf(e.who) === 'cobb' ? captions.missed! : captions.stopped! };
+    else if (e.type === 'pair') {
+      const move = n.def.moves[e.result]!;
+      said = { cue: `${n.kid(team[e.who[0]]!)} + ${n.kid(team[e.who[1]]!)} · ${n.kid(e.result)}!`, line: captions[`together${move[0]!.toUpperCase()}${move.slice(1)}`]! };
+    } else if (e.type === 'hit' && e.cause === 'back') said = { cue: captions.reflected! };
+    else if (e.type === 'hit' && e.cause === 'jump' && !events.slice(0, i).some((x) => x.type === 'hit' && x.cause === 'jump')) {
+      const all = events.filter((x) => x.type === 'hit' && x.cause === 'jump');
+      if (all.every((x) => x.type === 'hit' && x.amount < 1)) said = { cue: captions.caught!, line: captions.blocked! };
+    } else if (e.type === 'shell' && e.shut) said = { ...said, cue: said.cue ?? foes[kindOf(e.who)]!.tell, line: n.words.advice.shut };
+    else if (e.type === 'down' && e.who < team.length) said = { ...said, line: fill(captions.napping!, { who: n.kid(team[e.who]!) }) };
+  }
+  return said;
+}
+
+/** A find in a few words: "Beetle cart", "1 bite of apple". */
+export function findLine(f: Find, words: TrailWords, food: (id: string) => string, piece: (id: string) => string): string {
+  const c = words.captions;
+  if ('food' in f) return fill(c.bite!, { food: food(f.food).toLowerCase() });
+  if ('materials' in f) return f.materials === 1 ? c.material! : fill(c.materials!, { count: f.materials });
+  if ('clue' in f) return c.clue!;
+  if ('seed' in f) return c.seed!;
+  return piece(f.piece);
+}

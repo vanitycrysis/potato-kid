@@ -1,6 +1,6 @@
 import { Application } from 'pixi.js';
 import { content } from './content';
-import { farmData, mapData, mapRig, mapWild, uiData, visitorsData, weatherData } from './content/artData';
+import { farmData, mapData, mapRig, mapWild, trailSheet, trailWords, uiData, visitorsData, weatherData } from './content/artData';
 import { ambientFrom, lookTable, mapOptions, rigCoverage, uiPaletteCoverage } from './content/artRules';
 import type { Content } from './content/types';
 import { handleBack } from './platform/back';
@@ -102,6 +102,7 @@ async function boot(): Promise<void> {
       weather: weatherData ?? undefined,
       // Nobody calls in a test that doesn't ask (`visitors=1`).
       visitors: !plain || params.get('visitors') === '1' ? visitorsData?.visitors : undefined,
+      trail: trailSheet && trailWords ? { parts: trailSheet, words: trailWords } : undefined,
       holdMs: (uiData?.mvp as { sendHome?: { target: { dwellMs: number } } } | undefined)?.sendHome?.target.dwellMs,
     },
     loaded.state ?? undefined,
@@ -186,7 +187,7 @@ async function boot(): Promise<void> {
   // the HUD's, registered first, queue the popups those births bring, saved with them (§27.5).
   hud.persist = () => void save();
   const saveAfter = (e: GameEvent) =>
-    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'visitorDone' || e.type === 'heart' || e.type === 'decorationPlaced' || e.type === 'decorationMoved' || e.type === 'decorationStored' || e.type === 'decorationUndone' || (e.type === 'spawned' && e.source !== 'garden') ||
+    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'visitorDone' || e.type === 'bagTaken' || (e.type === 'trail' && e.events.some((x) => x.type === 'stopDone' && x.first)) || e.type === 'heart' || e.type === 'decorationPlaced' || e.type === 'decorationMoved' || e.type === 'decorationStored' || e.type === 'decorationUndone' || (e.type === 'spawned' && e.source !== 'garden') ||
     // Fields (D-069): bought, a food chosen, kids sent or taken back (Codex review, #90).
     e.type === 'fieldUnlocked' || e.type === 'fieldFood' || e.type === 'farming' || e.type === 'unfarmed';
   scene.listenSteps((events) => {

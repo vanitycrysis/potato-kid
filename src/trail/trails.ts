@@ -85,6 +85,11 @@ export class Trails {
     return this.ctx.state.trail;
   }
 
+  /** The trail as it stands: to read, not to change. */
+  get now(): Readonly<TrailState> {
+    return this.state;
+  }
+
   /** The kinds the player has met who can walk here. */
   get known(): KidId[] {
     return Object.keys(this.def.friends).filter((k) => this.ctx.state.discoveredKids.includes(k));

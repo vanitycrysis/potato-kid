@@ -114,6 +114,11 @@ export class Battle {
     return this.ticks * TICK;
   }
 
+  /** Who sends the next thing thrown back, while somebody does. */
+  get bouncing(): number | null {
+    return this.reflect?.from ?? null;
+  }
+
   /** The friends who are awake, from the back to the front. */
   get friends(): Body[] {
     return this.bodies.filter((b) => b.friend && b.energy > 0);

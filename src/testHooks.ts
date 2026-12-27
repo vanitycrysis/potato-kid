@@ -7,6 +7,7 @@ import type { SaveManager, SaveMode } from './save/manager';
 import type { Settings, SettingsStore } from './save/settings';
 import type { GameState, OfflineReport } from './sim/game';
 import type { Guest } from './sim/visitors';
+import type { TrailState } from './trail/trails';
 import { VISITOR_PLACE } from './content/artRules';
 import type { Hud, SaveStatus } from './ui/hud';
 import { watchedSleeves } from './ui/portrait';
@@ -44,6 +45,10 @@ declare global {
       visitor: () => { state: GameState['visitors']; shown: ReturnType<MapScene['visitorOnScreen']> };
       /** Only with `?debug=1`: this guest comes now, in place of any other; null: the arch is empty. */
       debugVisitor?: (who: string | null, patch?: Partial<Guest>) => void;
+      /** The friends' trail (D-137): the state, a copy; what is drawn while it is watched; who gathers itself, and who may be tapped. */
+      trail: () => { state: TrailState; shown: NonNullable<MapScene['trail']>['shown'] | null; warning: string | null; ready: boolean[] };
+      /** Only with `?debug=1`: the trail stands like this. */
+      debugTrail?: (patch: Partial<TrailState>) => void;
       /** Bites stored, by food (D-069). */
       pantry: () => Record<string, number>;
       /** What each bought field shows on the map: its food, crop stamps and kids on pads (D-069). */
@@ -205,6 +210,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     sky: () => { const { sky, to } = scene.game.weather.at(scene.game.state.accountedUntil); return { sky, to }; },
     hand: () => { const h = scene.decorating.hand; return h && { id: h.id, x: h.x, y: h.y }; },
     visitor: () => ({ state: structuredClone(scene.game.state.visitors), shown: scene.visitorOnScreen() }),
+    trail: () => { const { trails } = scene.game; return { state: structuredClone(scene.game.state.trail), shown: scene.trail?.shown ?? null, warning: trails?.battle?.warning?.act.do ?? null, ready: scene.game.state.trail.team.map((_, i) => trails?.battle?.ready(i) ?? false) }; },
     wallet: () => ({ materials: scene.game.state.materials, potatokens: scene.game.state.potatokens }),
     pantry: () => ({ ...scene.game.state.pantry }),
     fields: () => scene.fieldsShown,
@@ -266,6 +272,12 @@ export function installTestHooks(deps: TestHookDeps): void {
             world.obstacles.splice(0, world.obstacles.length, ...world.obstacles.filter((o) => o.what !== 'visitor'));
             visitors.here = who ? { who, asked: false, price: 0, spot: 0, lines: 0, left: null, ...patch } : null;
             if (who) world.obstacles.push({ box: { minX: at.x + l, minY: at.y + t, maxX: at.x + r, maxY: at.y + b }, what: 'visitor' });
+          },
+          debugTrail: (patch: Partial<TrailState>) => {
+            const { trails, state } = scene.game;
+            Object.assign(state.trail, patch);
+            if (trails) trails.battle = null;
+            trails?.settle();
           },
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),

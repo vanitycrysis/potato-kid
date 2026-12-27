@@ -34,7 +34,7 @@ const FAMILIES = [
 const NAME = /^[a-z0-9]+(_[a-z0-9]+)*$/;
 /** Drawn by `npm run map:build` from art/applebrook (D-125), which owns the map: sidecars may name them. */
 const FROM_MAP = new Set(['fx_plant_plot', 'fx_plant_ready']);
-const MAP_DATA = 'applebrook_v1.json';
+const MAP_DATA = new Set(['applebrook_v1.json', 'trail_parts_v1.json']);
 /** Authored sidecars (ChatGPT): validated and copied to assets/data, never hand-maintained output. */
 const DATA_SRC = join(ROOT, 'art/data');
 const DATA_OUT = 'assets/data';
@@ -71,8 +71,8 @@ function listSvgs(dir) {
   );
 }
 
-/** The garden's decorations are cut into the map's sheet (`art/applebrook/compile.py`), not exported here. */
-const svgs = listSvgs(SRC).filter((f) => ![join(SRC, 'decor'), join(SRC, 'weather'), join(SRC, 'visitors')].includes(dirname(f)));
+/** The garden's decorations are cut into the map's sheet (`art/applebrook/compile.py`), and the trail's drawings into its own (`map:build`), not exported here. */
+const svgs = listSvgs(SRC).filter((f) => ![join(SRC, 'decor'), join(SRC, 'weather'), join(SRC, 'visitors'), join(SRC, 'trail')].includes(dirname(f)));
 
 // Outputs are named by basename only, so the same ID in two folders would silently
 // overwrite one export with the other (Codex review, PR #6). Refuse before writing.
@@ -288,7 +288,7 @@ pending.push({
 
 // Authored sidecars: parse, check every asset reference resolves to a delivered source,
 // and check the rig's clips only use body frames every body actually has.
-const dataFiles = existsSync(DATA_SRC) ? readdirSync(DATA_SRC).filter((f) => f.endsWith('.json') && f !== MAP_DATA) : [];
+const dataFiles = existsSync(DATA_SRC) ? readdirSync(DATA_SRC).filter((f) => f.endsWith('.json') && !MAP_DATA.has(f)) : [];
 if (!dataFiles.includes(doodleData)) problems.push(`Missing art/data/${doodleData}`);
 for (const f of dataFiles) {
   const label = `art/data/${f}`;
