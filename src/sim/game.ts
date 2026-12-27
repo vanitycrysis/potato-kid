@@ -604,6 +604,12 @@ export class Game {
             this.friendship.walked({ id: this.state.world.kids.find((k) => k.type === type)?.id ?? -1, type }, events);
             this.decor?.keepsake(type);
           },
+          walkedAway: () => {
+            for (const kid of this.wishes.walkedAway()) {
+              this.friendship.wished(kid, []);
+              this.decor?.keepsake(kid.type);
+            }
+          },
         })
       : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
@@ -1009,7 +1015,7 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
-    if (this.trails?.advance(away)) this.wishes.walkedAway = true;
+    this.trails?.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

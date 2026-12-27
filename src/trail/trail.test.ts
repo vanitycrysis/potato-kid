@@ -374,6 +374,22 @@ describe('the friends out on the trail', () => {
     expect(g.state.trail.done).toBe(T.stops.length);
   });
 
+  it('a wish to walk makes its kind stronger from the same stop on, here and away (Codex review, #182)', () => {
+    const wishing = () => {
+      const g = game();
+      g.state.discoveredRecipes.push(pairKey('fire', 'water'));
+      g.state.world.kids = [{ ...structuredClone(new Game(content, options, 3).state.world.kids[0]!), id: 900, type: 'water', x: 600, y: 2600 }];
+      g.state.wishes.open = [{ kidId: 900, type: 'water', want: { kind: 'trail' } }];
+      g.step([walk()]);
+      return g;
+    };
+    const [here, away] = [wishing(), wishing()];
+    steps(here, 1500);
+    away.reconcile(away.state.accountedUntil + 1500 * 1000);
+    expect(away.state.friendship.water!.points).toBe(here.state.friendship.water!.points);
+    expect(away.state.trail).toMatchObject({ ...here.state.trail, spare: expect.any(Number) });
+  });
+
   it('walking brings the four closer, and a heart gained away makes them stronger away (D-138)', () => {
     const { closer } = T.rules;
     const g = game();

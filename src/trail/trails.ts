@@ -85,6 +85,8 @@ export class Trails {
       bring: (kind: KidId, events: GameEvent[]) => boolean;
       /** A kind has walked with the friends for a while. */
       closer: (kind: KidId, events: GameEvent[]) => void;
+      /** They did their first stop of the time the player was away. */
+      walkedAway: () => void;
     },
   ) {
     this.results = new Map(ctx.content.recipes.map((r) => [pairKey(r.a, r.b), r.result]));
@@ -313,9 +315,9 @@ export class Trails {
    * Time away, exactly as it would have gone: the fight that is on to its end, then each stop as it
    * goes without the player, played once and remembered.
    */
-  advance(seconds: number): boolean {
+  advance(seconds: number): void {
     const s = this.state;
-    if (!s.team.length) return false;
+    if (!s.team.length) return;
     const { walked } = s;
     let left = Math.round((s.spare + seconds) / TICK - 0.5 + 1e-6);
     s.spare = Math.max(0, s.spare + seconds - left * TICK);
@@ -325,6 +327,7 @@ export class Trails {
       if (s.leg === 'fight' && (this.battle?.ticks ?? 0) > 0) {
         this.tick([], []);
         left--;
+        if (s.walked !== walked) this.game.walkedAway();
         continue;
       }
       if (s.leg !== 'fight') {
@@ -350,11 +353,11 @@ export class Trails {
         break;
       }
       left -= outcome.ticks;
-      const strong = (s.walked + 1) % rules.closer === 0 ? this.strength() : null;
+      const strong = (s.walked + 1) % rules.closer === 0 || s.walked === walked ? this.strength() : null;
       this.ended(outcome.won, []);
+      if (outcome.won && s.walked === walked + 1) this.game.walkedAway();
       // A new heart makes a friend stronger: what was played before holds no longer.
       if (strong !== null && this.strength() !== strong) known.clear();
     }
-    return s.walked !== walked;
   }
 }

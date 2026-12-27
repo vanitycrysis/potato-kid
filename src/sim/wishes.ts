@@ -26,6 +26,8 @@ export interface Wish {
   kidId: number;
   type: KidId;
   want: Want;
+  /** A wish to walk that came true while the player was away: its kind is closer already, the thanks and the clue wait for them (D-138). */
+  walked?: true;
 }
 
 /** What the player knows of a recipe they have a clue to; kept once it is found. */
@@ -63,9 +65,6 @@ export class Wishes {
   /** Types a recipe uses: only these can be offered as a parent. */
   private readonly parents: ReadonlySet<KidId>;
 
-  /** The friends did a stop while the player was away: a wish to walk comes true once they are back to see it. Never saved. */
-  walkedAway = false;
-
   constructor(
     private readonly ctx: SimContext,
     private readonly sites: readonly Site[],
@@ -91,8 +90,7 @@ export class Wishes {
   /** One step, after everything else in it: grants what `events` fulfilled, then goes on. */
   step(dt: number, events: GameEvent[]): void {
     const { open } = this.state;
-    const walked = this.walkedAway || events.some((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone'));
-    this.walkedAway = false;
+    const walked = events.some((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone'));
     for (const wish of [...open]) {
       const kid = this.fulfilled(wish, events, walked);
       if (!kid) continue;
@@ -100,6 +98,15 @@ export class Wishes {
       this.grant(wish, kid, events);
     }
     this.advance(dt, events);
+  }
+
+  /** The friends did a stop while the player is away: whose wish to walk came true by it. */
+  walkedAway(): KidRef[] {
+    const { team } = this.ctx.state.trail;
+    const kids = this.askers();
+    const granted = this.state.open.filter((w) => w.want.kind === 'trail' && !w.walked && team.includes(w.type) && kids.some((k) => k.id === w.kidId));
+    for (const w of granted) w.walked = true;
+    return granted.map((w) => ({ id: w.kidId, type: w.type }));
   }
 
   /** Time passes, here or away: wishes of kids that left move on, and new ones come. */
@@ -141,7 +148,7 @@ export class Wishes {
   }
 
   /** The kid whose wish came true in this step, or null. */
-  private fulfilled({ kidId, type, want }: Wish, events: readonly GameEvent[], walked: boolean): KidRef | null {
+  private fulfilled({ kidId, type, want, walked: before }: Wish, events: readonly GameEvent[], walked: boolean): KidRef | null {
     // Friends side by side, whoever sat down last, and whether or not the player put them there.
     if (want.kind === 'friend') {
       const seated = this.ctx.state.world.kids.filter((k) => !k.held && visitOf(k)?.phase === 'stay');
@@ -149,9 +156,10 @@ export class Wishes {
       return kid && seated.some((k) => k !== kid && k.type === want.type && visitOf(k)!.site === visitOf(kid)!.site) ? { id: kidId, type, ...(kid.name ? { name: kid.name } : {}) } : null;
     }
     if (want.kind === 'trail') {
-      if (!walked || !this.ctx.state.trail.team.includes(type)) return null;
+      if (!before && !(walked && this.ctx.state.trail.team.includes(type))) return null;
+      // One who has just left (planted, fused) has none granted: `follow` sees to its wish.
       const kid = this.askers().find((k) => k.id === kidId);
-      return { id: kidId, type, ...(kid?.name ? { name: kid.name } : {}) };
+      return kid ? { id: kidId, type, ...(kid.name ? { name: kid.name } : {}) } : null;
     }
     for (const e of events) {
       if (e.type === 'fed' && want.kind === 'food' && e.kid.id === kidId && e.food === want.food) return e.kid;

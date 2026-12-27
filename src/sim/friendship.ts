@@ -37,13 +37,18 @@ export class Friendship {
       if (e.type === 'fed') this.earn(e.kid, e.favourite ? points.favourite : points.food, 'food', events);
       else if (e.type === 'visited') this.earn(e.kid, points.seat, 'seat', events);
       else if (e.type === 'named' && e.name !== null) this.earn(e.kid, points.name, 'name', events);
-      else if (e.type === 'wishGranted') this.earn(e.kid, points.wish, null, events);
+      else if (e.type === 'wishGranted' && !e.wish.walked) this.earn(e.kid, points.wish, null, events);
     }
   }
 
   /** A kind has walked the trail for a while (D-138): counted in stops, so it needs no rest. */
   walked(kid: KidRef, events: GameEvent[]): void {
     this.earn(kid, this.ctx.content.balance.friendship.points.trail, null, events);
+  }
+
+  /** Its wish to walk came true while the player was away. */
+  wished(kid: KidRef, events: GameEvent[]): void {
+    this.earn(kid, this.ctx.content.balance.friendship.points.wish, null, events);
   }
 
   /** Time passes, here or away: what rests comes nearer to counting again. */

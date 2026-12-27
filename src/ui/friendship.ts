@@ -122,6 +122,7 @@ export function friendshipSection(o: { content: Content; type: KidId; name: stri
     'friendship-help',
     el('p', '', `Every ${o.name} shares these hearts. You keep them after planting or fusing.`),
     el('p', '', 'Grant a wish for the biggest boost. Food, a seat or a name helps too, each once an hour. Favourite food helps most of those.'),
+    ...(o.content.trail?.friends[o.type] ? [el('p', '', 'Walking the trail together helps too.')] : []),
   );
   const gifts = el('div', 'friendship-gifts');
   const next = el('p', 'friendship-next');
