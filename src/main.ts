@@ -5,7 +5,7 @@ import { ambientFrom, lookTable, mapOptions, rigCoverage, uiPaletteCoverage } fr
 import type { Content } from './content/types';
 import { handleBack } from './platform/back';
 import { Lifecycle } from './platform/lifecycle';
-import { exportedNames, TextureStore } from './render/art';
+import { decorKey, exportedNames, TextureStore } from './render/art';
 import { installWash } from './render/washed';
 import { MapScene } from './render/scene';
 import { SaveManager } from './save/manager';
@@ -81,7 +81,9 @@ async function boot(): Promise<void> {
   // every type in the save (ROSTER-SCALE). Others load when a kid of that type appears.
   const textures = new TextureStore(kidRig, undefined, undefined, kidWild);
   const firstTypes = new Set([...Object.keys(gameContent.balance.spawnWeights), ...(loaded.state?.world.kids.map((k) => k.type) ?? [])]);
-  await Promise.all([textures.loadShared(), ...[...firstTypes].map((t) => textures.ensure(t))]);
+  // And the decorations that stand in the garden, or will in a new one.
+  const firstDecor = new Set(loaded.state?.decor.placed.flatMap((p) => (p ? [p.id] : [])) ?? mapData.decorations.map((d) => d.definition));
+  await Promise.all([textures.loadShared(), ...[...firstTypes, ...[...firstDecor].filter((id) => mapData.atlas.alone?.[id]).map(decorKey)].map((t) => textures.ensure(t))]);
   const scene = new MapScene(
     app,
     gameContent,

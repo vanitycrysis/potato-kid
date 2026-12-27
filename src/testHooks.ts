@@ -147,6 +147,8 @@ declare global {
       settings: () => Settings;
       /** Only with `?debug=1`: costume types currently loaded (ROSTER-SCALE). */
       debugLoadedCostumes?: () => string[];
+      /** Only with `?debug=1`: the decorations whose pictures are loaded. */
+      debugLoadedDecorations?: () => string[];
       /** Only with `?debug=1`: the kid types the feedback cards treat as already known. */
       debugKnown?: () => string[];
       /** This save's introduction and lessons (§27.3), a copy. */
@@ -298,6 +300,7 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugListenSteps: (fn: (types: string[]) => void) => scene.listenSteps((events) => fn(events.map((e) => e.type))),
           debugAudioInterrupt: () => deps.audio()?.debugInterrupt(),
           debugLoadedCostumes: () => scene.loadedCostumes,
+          debugLoadedDecorations: () => scene.loadedDecorations,
           debugHoldSteps: (on: boolean) => void (scene.debugHoldSteps = on),
           debugObstacle: (box: { minX: number; minY: number; maxX: number; maxY: number } | null) => {
             if (box) scene.game.state.world.obstacles.push({ box });

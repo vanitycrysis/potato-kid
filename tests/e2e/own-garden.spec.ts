@@ -68,6 +68,29 @@ test('the pond and the swing go and come whole, and what is put away can be take
   await shot(page, 'own-6-pond-back');
 });
 
+test('a decoration\'s picture is loaded while it stands in the garden, and the book has its pictures before the page turns', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const loaded = () => page.evaluate(() => window.__PK__!.debugLoadedDecorations!().sort());
+  const first = ['bench', 'bird_bath', 'flower_bench', 'picnic_blanket', 'sitting_log'];
+  expect(await loaded()).toEqual(first);
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 100 }));
+  await command(page, { type: 'placeDecoration', id: 'daisy_pot', x: 1060, y: 1500, buy: true });
+  await expect.poll(loaded).toEqual([...first, 'daisy_pot'].sort());
+  await command(page, { type: 'storeDecoration', site: 7 });
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual(first);
+  // Drawn while the Notebook is open: they are there as the page is, not a moment later.
+  await page.getByRole('button', { name: 'Notebook' }).click();
+  await expect(page.getByRole('dialog', { name: 'Notebook' })).toBeVisible();
+  await page.waitForTimeout(3000);
+  const drawn = await page.evaluate(() => {
+    [...document.querySelectorAll<HTMLElement>('[data-row]')].find((b) => b.dataset.row === 'decorations')!.click();
+    return [...document.querySelectorAll<HTMLCanvasElement>('.decor-picture canvas')].slice(0, 5).map((c) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some(Boolean));
+  });
+  expect(drawn).toEqual([true, true, true, true, true]);
+  // And they hold nothing: what the page shows was only borrowed.
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual(first);
+});
+
 test('the bath\'s robin goes with the bath', async ({ page }) => {
   await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => window.__PK__!.centerOn(2380, 3391));

@@ -1,13 +1,17 @@
 // Draws Applebrook's parts (art/applebrook/parts.json, from compile.py) into one atlas, its soft
 // ground and its brook, and writes the layout the game reads. Usage: npm run map:build
 import { chromium } from '@playwright/test';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const SRC = 'art/applebrook';
 const OUT = 'assets/maps/applebrook';
-/** Clear pixels round each part, so neighbours never bleed in, even drawn at half size. */
+/** The decorations' own pictures, one file each: the game loads those that stand in the garden. */
+const DECOR = 'assets/maps/decor';
+/** These two are drawn from several parts of the map's sheet, some of them bent. */
+const ON_SHEET = ['swing', 'shallow_pond'];
 /** Orders tried for each sheet. */
 const TRIES = 6000;
+/** Clear pixels round each part, so neighbours never bleed in, even drawn at half size. */
 const GAP = 4;
 /** The soft ground is kept at a quarter of its size: it holds no line. */
 const GROUND_SCALE = 0.25;
@@ -106,7 +110,18 @@ async function sheet(all, WIDTH) {
   height = Math.ceil(height / 4) * 4;
   return { sizes, frames, height, png: await page.evaluate((a) => window.sheet(...a), [WIDTH, height, Object.entries(frames).map(([n, f]) => [n, f[0], f[1]])]) };
 }
-const { sizes, frames, height, png } = await sheet(parts, WIDTH);
+const own = Object.keys(JSON.parse(readFileSync('art/data/decorations_v1.json', 'utf8')).pieces).filter((n) => parts[n] && !ON_SHEET.includes(n));
+const { sizes, frames, height, png } = await sheet(Object.fromEntries(Object.entries(parts).filter(([n]) => !own.includes(n))), WIDTH);
+rmSync(DECOR, { recursive: true, force: true });
+mkdirSync(DECOR, { recursive: true });
+/** Each decoration's frame in its own picture, in the form of the sheet's. */
+const alone = {};
+for (const name of own.sort()) {
+  const s = (sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, parts[name].svg, parts[name].scale, CELL])), k: parts[name].scale });
+  const [w, h] = [s.w + GAP, s.h + GAP];
+  alone[name] = [GAP / 2, GAP / 2, s.w, s.h, +s.x.toFixed(2), +s.y.toFixed(2), s.k];
+  writeFileSync(`${DECOR}/decor_${name}.png`, Buffer.from(await page.evaluate((a) => window.sheet(...a), [w, h, [[name, GAP / 2, GAP / 2]]]), 'base64'));
+}
 
 mkdirSync(OUT, { recursive: true });
 const write = (name, data) => writeFileSync(`${OUT}/${name}.png`, Buffer.from(data, 'base64'));
@@ -156,10 +171,10 @@ for (const d of ['art/data', 'assets/data']) writeFileSync(`${d}/trail_parts_v1.
 await browser.close();
 
 delete layout.section;
-layout.atlas = { size: [WIDTH, height], frames };
+layout.atlas = { size: [WIDTH, height], frames, alone };
 layout.brookHalf = bank;
 // Names once, then by number: the layout names a few thousand of them.
-const names = Object.keys(frames).sort();
+const names = [...Object.keys(frames), ...own].sort();
 const id = Object.fromEntries(names.map((n, i) => [n, i]));
 layout.names = names;
 layout.flat = layout.flat.map(([n, ...r]) => [id[n], ...r]);
@@ -174,4 +189,4 @@ for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
 writeFileSync('assets/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
 console.log(`The trail's: ${Object.keys(trail).length} parts in ${TRAIL_WIDTH} x ${bunch.height} (${((TRAIL_WIDTH * bunch.height * 4) / 2 ** 20).toFixed(1)} MiB)`);
-console.log(`${names.length} parts in ${WIDTH} x ${height} (${((WIDTH * height * 4) / 2 ** 20).toFixed(1)} MiB, ${((WIDTH * height * 4 * 4) / 3 / 2 ** 20).toFixed(1)} with its smaller copies), ground ${gw} x ${gh} (${((gw * gh * 4) / 2 ** 20).toFixed(1)} MiB)`);
+console.log(`${own.length} decorations on their own; ${Object.keys(frames).length} parts in ${WIDTH} x ${height} (${((WIDTH * height * 4) / 2 ** 20).toFixed(1)} MiB, ${((WIDTH * height * 4 * 4) / 3 / 2 ** 20).toFixed(1)} with its smaller copies), ground ${gw} x ${gh} (${((gw * gh * 4) / 2 ** 20).toFixed(1)} MiB)`);
