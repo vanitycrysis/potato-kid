@@ -139,14 +139,10 @@
   margin: 0;
   line-height: 21px;
 }
-.trail-twist i {
+.trail-twist .ui-icon {
   flex: none;
-  box-sizing: border-box;
   width: 38px;
   height: 38px;
-  border: 2.5px solid #2b8aa6;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff 0 12%, #c4ecf3 13% 60%, #9fdbe8);
 }
 .trail-only {
   display: flex;

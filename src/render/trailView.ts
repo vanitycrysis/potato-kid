@@ -301,6 +301,8 @@ export class TrailView {
   /** What stands along the trail they are on. */
   private scenery: Layers | null = null;
   private readonly backdrop = new Container();
+  /** What lies on the ground under them all. */
+  private readonly below = new Container();
   private readonly actors = new Container({ sortableChildren: true });
   private readonly above = new Container();
   private parts: Bunch | null = null;
@@ -328,7 +330,7 @@ export class TrailView {
     private readonly art: TrailArt,
     private readonly screen: () => { width: number; height: number },
   ) {
-    this.root.addChild(this.backdrop, this.actors, this.above);
+    this.root.addChild(this.backdrop, this.below, this.actors, this.above);
   }
 
   get on(): boolean {
@@ -651,7 +653,7 @@ export class TrailView {
     if (e.type === 'puff') {
       for (const i of e.slots) {
         const f = this.friends[i];
-        if (f) this.pop('mark_puff_hot', [f.x, f.y - 8], 96, 0);
+        if (f) this.pop('mark_puff_hot', [f.x, f.y - 2], 116, 0, this.below);
       }
       return;
     }
@@ -798,12 +800,12 @@ export class TrailView {
     return s;
   }
 
-  private mark(name: string, width: number, seconds: number, after: number, draw: (s: Sprite, u: number) => void, label = ''): void {
+  private mark(name: string, width: number, seconds: number, after: number, draw: (s: Sprite, u: number) => void, label = '', on = this.above): void {
     if (this.marks.length >= MOST_MARKS) return;
     const s = this.part(name, width);
     s.visible = false;
     s.label = label;
-    this.above.addChild(s);
+    on.addChild(s);
     this.marks.push({ node: s, t: -after, seconds, draw: (u) => draw(s, u) });
   }
 
@@ -813,14 +815,14 @@ export class TrailView {
     this.mark(name, o.size, o.seconds, o.after ?? 0, (s, u) => s.position.set(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u - o.arc * 4 * u * (1 - u)), o.label);
   }
 
-  private pop(name: string, at: XY, size: number, after: number): void {
+  private pop(name: string, at: XY, size: number, after: number, on = this.above): void {
     const k = this.size(name, size);
     if (this.art.reducedMotion) return;
     this.mark(name, size, 0.2, after, (s, u) => {
       s.position.set(at[0], at[1]);
       s.scale.set(k * (0.6 + 0.5 * out(u)));
       s.alpha = 1 - clamp((u - 0.6) / 0.4);
-    });
+    }, '', on);
   }
 
   private grow(name: string, at: XY, size: number, seconds: number, label = ''): void {

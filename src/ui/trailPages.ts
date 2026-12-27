@@ -324,7 +324,7 @@ export class TrailPages {
     return [
       el('p', 'trail-text', words?.about ?? this.c.route!),
       this.banner(where, 'trail-place-banner'),
-      ...(words?.twist ? [el('div', 'trail-twist', el('i', ''), el('p', '', words.twist))] : []),
+      ...(words?.twist ? [el('div', 'trail-twist', icon(`icon_twist_${where}`), el('p', '', words.twist))] : []),
       map,
       ...pieces,
       ...(now.seeds > 0 ? [el('div', 'trail-ahead is-seed', el('span', 'trail-ahead-picture', this.prize({ seed: true }, 34)), el('span', '', this.c.nextPlot!))] : []),
