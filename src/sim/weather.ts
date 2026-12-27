@@ -236,7 +236,11 @@ export class Weather {
       const clear = this.spells(n).find((s) => s.sky === 'clear' && Math.min(s.to, to) - Math.max(s.from, from) > COMES_AFTER);
       if (clear) add('clear', Math.max(clear.from, from) + COMES_AFTER);
     }
-    for (const s of this.spells(n)) if (s.sky !== 'clear') add(s.sky, s.from + COMES_AFTER);
+    // A spell that runs over the fortnight's edge had its moment in the one before.
+    const before = this.spells(n - 1).at(-1)!.sky;
+    this.spells(n).forEach((s, i) => {
+      if (s.sky !== 'clear' && !(i === 0 && s.sky === before)) add(s.sky, s.from + COMES_AFTER);
+    });
     return out.sort((a, b) => a.at - b.at);
   }
 

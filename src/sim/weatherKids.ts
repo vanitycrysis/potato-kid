@@ -31,6 +31,8 @@ type Bring = (type: KidId, source: 'weather' | 'offline', events: GameEvent[], w
 
 export class WeatherKids {
   private readonly skies: Map<Sky, KidId>;
+  /** No spot was free for the last one, and nobody moves while away: until the next step, no more are tried. */
+  private crowded = false;
 
   constructor(
     private readonly ctx: SimContext,
@@ -58,8 +60,9 @@ export class WeatherKids {
   letIn(source: 'weather' | 'offline', events: GameEvent[]): Kid[] {
     const s = this.state;
     const came: Kid[] = [];
+    this.crowded = false;
     while (s.waiting.length && this.hasRoom()) {
-      const kid = this.bring(s.waiting[0]!, source, events, true);
+      const kid = this.place(s.waiting[0]!, source, events, true);
       if (!kid) break;
       s.waiting.shift();
       came.push(kid);
@@ -67,14 +70,21 @@ export class WeatherKids {
     return came;
   }
 
+  private place(type: KidId, source: 'weather' | 'offline', events: GameEvent[], waited: boolean): Kid | null {
+    if (this.crowded) return null;
+    const kid = this.bring(type, source, events, waited);
+    this.crowded = !kid;
+    return kid;
+  }
+
   /**
    * The next spell after `from`, up to and with `to`, that could bring anybody, or null. They begin
    * with the first recipe, as wishes and visitors do. However long the absence, this ends soon: once
-   * every kind has come, only an unfilled map has any use for more.
+   * every kind has come, only a map with a spot for one has any use for more.
    */
   next(from: number, to: number): Moment | null {
     if (this.ctx.state.discoveredRecipes.length === 0) return null;
-    if (!this.missing.length && !this.hasRoom()) return null;
+    if (!this.missing.length && (this.crowded || !this.hasRoom())) return null;
     return this.weather.next(from, to);
   }
 
@@ -86,7 +96,7 @@ export class WeatherKids {
     const b = this.ctx.content.balance.weatherKids;
     if (this.met(type)) {
       if (m.luck >= b.againChance || s.day === m.day || !this.hasRoom()) return null;
-      const kid = this.bring(type, source, events, false);
+      const kid = this.place(type, source, events, false);
       if (kid) s.day = m.day;
       return kid;
     }
@@ -97,7 +107,7 @@ export class WeatherKids {
     }
     delete s.tried[type];
     // Those who wait go first.
-    const kid = this.hasRoom() && !s.waiting.length ? this.bring(type, source, events, false) : null;
+    const kid = this.hasRoom() && !s.waiting.length ? this.place(type, source, events, false) : null;
     if (!kid) s.waiting.push(type);
     return kid;
   }
