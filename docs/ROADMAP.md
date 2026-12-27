@@ -68,7 +68,7 @@ The trial, Bramble Lane, is built (D-137; `GAME.md`, "The trail"). The owner pla
 2. **Two more trails on paper.** Astra designs the second and third place: the look, who waits there, one twist of its own for each (so that another team is wanted there), the finds, and the pages of the Notebook when there are several trails. The owner sees the pictures before anything is built.
 3. **The engine for several trails.** One team walks at a time. A trail opens when the one before it is walked to its end; each keeps its own place, finds and rewards.
 4. **Tricks for more kids**, in waves of about twelve, with the trail each wave is good at. The simulator checks every wave: no team wins everywhere, and no kid is of no use anywhere.
-5. **The second trail, then the third.**
+5. **The second trail, then the third.** A trial run of the design's first numbers (four hundred teams, two hearts, taps at the right moment) found both easier than Bramble Lane: 92 and 82 of a hundred teams get to the end, there 57. With 1.45 and 1.15 times the energy for those who wait there it is 59 and 63. Each place's twist matters: without it, watching is nearly enough.
 6. **Kids found only on a trail**, one or two for each, as the last find of its end.
 
 ## After that
