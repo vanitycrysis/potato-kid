@@ -487,13 +487,12 @@ export interface TrailCloth {
   middle: number;
   far: number;
   near: number;
-  light: string;
-  mid: string;
-  dark: string;
-  seam: string;
-  edge: { band: string; ink: string; shade: string };
-  /** A hot square: its middle, its rim, its outline. */
-  hot: [middle: string, rim: string, line: string];
+  /** No coloured stripe, one, and where two cross. */
+  checks: [string, string, string];
+  seam: { soft: string; line: string };
+  hem: { band: string; ink: string; threads: string };
+  /** A hot square, from its middle outward. */
+  hot: [at: string, colour: string][];
 }
 /** A trail's scenery (D-139): drawings in layers from the back to the front, which repeat after `round` units. */
 export interface TrailPlace {

@@ -1,32 +1,33 @@
 import { Container, FillGradient, Graphics } from 'pixi.js';
 import type { TrailCloth } from '../content/artData';
 
-// The picnic cloth of Toast Hill (D-139; Astra's design): a checked cloth seen across the ground, so its
-// squares widen toward us. It is drawn here and not as a picture, since squares light up under the friends.
+// The picnic cloth of Toast Hill (D-139; Astra's design): a checked cloth seen along the ground, so its
+// squares widen toward us. It is drawn here and is no picture, since squares light up under the friends.
 
 type XY = readonly [number, number];
-/** How far beyond the screen it is drawn, in squares. */
-const SPARE = 1;
+/** The threads of the fringe under each square. */
+const THREADS = 8;
 
 export class Cloth {
   readonly root = new Container({ eventMode: 'none' });
   private readonly checks = new Graphics();
   private readonly glow = new Graphics();
+  private readonly hem = new Graphics();
   private readonly hot: FillGradient;
   private shown = '';
   private lit = '';
 
   constructor(private readonly about: TrailCloth) {
-    this.root.addChild(this.checks, this.glow);
-    const [middle, edge] = about.hot;
-    this.hot = new FillGradient({ type: 'radial', center: { x: 0.5, y: 0.5 }, innerRadius: 0, outerCenter: { x: 0.5, y: 0.5 }, outerRadius: 0.62, colorStops: [{ offset: 0, color: middle }, { offset: 1, color: edge }], textureSpace: 'local' });
+    this.root.addChild(this.checks, this.glow, this.hem);
+    const middle = { x: 0.5, y: 0.5 };
+    const colorStops = about.hot.map(([at, color]) => ({ offset: Number(at), color }));
+    this.hot = new FillGradient({ type: 'radial', center: middle, innerRadius: 0, outerCenter: middle, outerRadius: 0.62, colorStops, textureSpace: 'local' });
   }
 
-  /** How wide a square is at `y`, in the lane's units. */
+  /** How wide a square is at `y`. */
   wide(y: number): number {
-    const { far, near, rows } = this.about;
-    const [top, bottom] = [rows[0]!, rows.at(-1)!];
-    return far + ((near - far) * (y - top)) / (bottom - top);
+    const { rows, far, near } = this.about;
+    return far + ((near - far) * (y - rows[0]!)) / (rows.at(-1)! - rows[0]!);
   }
 
   /** The square somebody stands on when the cloth is at rest: its row and its column. */
@@ -45,41 +46,46 @@ export class Cloth {
 
   /** `moved`: how many squares they have walked over it; from `left` to `right` is on screen. */
   update(moved: number, left: number, right: number): void {
-    const key = [moved, left, right].map((n) => n.toFixed(3)).join();
-    if (key === this.shown) return;
-    this.shown = key;
-    const { rows, middle, light, mid, dark, seam, edge } = this.about;
-    const g = this.checks.clear();
+    const now = [moved, left, right].map((n) => n.toFixed(3)).join();
+    if (now === this.shown) return;
+    this.shown = now;
+    const { rows, middle, checks, seam, hem } = this.about;
     const [top, bottom] = [rows[0]!, rows.at(-1)!];
-    g.rect(left, bottom, right - left, 9).fill(edge.shade);
+    // The first and last square to be seen: at the far edge, where they are narrowest.
+    const [from, to] = [left, right].map((x, i) => Math.floor((x - middle) / this.wide(top) + moved) + i) as [number, number];
+    const g = this.checks.clear();
     for (let r = 0; r < rows.length - 1; r++) {
-      const w = this.wide(rows[r]!);
-      const [from, to] = [Math.floor((left - middle) / w + moved) - SPARE, Math.ceil((right - middle) / w + moved) + SPARE];
-      const y = rows[r]!;
-      const h = rows[r + 1]! - y;
-      // Gingham: dark where two coloured stripes cross, middling where there is one.
-      g.rect(left, y, right - left, h).fill(r % 2 ? mid : light);
-      for (let c = from; c < to; c++) if (c % 2 === 0) g.poly(this.quad(r, c, moved)).fill(r % 2 ? dark : mid);
+      // Gingham: the lightest where no coloured stripe runs, the darkest where two cross.
+      g.rect(left, rows[r]!, right - left, rows[r + 1]! - rows[r]!).fill(checks[r % 2]!);
+      for (let c = from; c < to; c++) if (c % 2) g.poly(this.quad(r, c, moved)).fill(checks[1 + (r % 2)]!);
     }
-    // The seams: along, then down.
-    for (const y of rows.slice(1, -1)) g.rect(left, y - 1.5, right - left, 3).fill(seam);
-    const w = this.wide(top);
-    for (let c = Math.floor((left - middle) / w + moved) - SPARE; c <= Math.ceil((right - middle) / w + moved) + SPARE; c++) {
-      g.moveTo(middle + (c - moved) * w, top).lineTo(middle + (c - moved) * this.wide(bottom), bottom);
+    const lines = (across: boolean) => {
+      if (across) for (const y of rows.slice(1, -1)) g.moveTo(left, y).lineTo(right, y);
+      else for (let c = from; c <= to; c++) g.moveTo(middle + (c - moved) * this.wide(top), top).lineTo(middle + (c - moved) * this.wide(bottom), bottom);
+      return g;
+    };
+    for (const across of [false, true]) lines(across).stroke({ width: 7.5, color: seam.soft });
+    for (const across of [false, true]) lines(across).stroke({ width: 1.2, color: seam.line });
+
+    const h = this.hem.clear();
+    // Threads that go along with the cloth, a little uneven.
+    const low = bottom + 2;
+    const each = this.wide(low) / THREADS;
+    for (let i = Math.floor((left - middle) / each + moved * THREADS); middle + i * each - moved * this.wide(low) < right; i++) {
+      const x = middle + i * each - moved * this.wide(low);
+      h.moveTo(x, low).lineTo(x + (x - middle) * 0.016, low + 9 + (((i % 3) + 3) % 3));
     }
-    g.stroke({ width: 3, color: seam });
-    for (const [y, tall] of [[top - 7, 9], [bottom - 2, 9]] as const) g.rect(left, y, right - left, tall).fill(edge.band).rect(left, y - 1, right - left, 2).fill(edge.ink).rect(left, y + tall, right - left, 2).fill(edge.ink);
+    h.stroke({ width: 2.6, color: hem.threads, cap: 'round' });
+    for (const y of [top - 4, bottom - 8]) h.rect(left - 4, y, right - left + 8, 9).fill(hem.band).stroke({ width: 2, color: hem.ink });
   }
 
-  /** The squares these stand on glow, `strength` 0 to 1; none: they are cool. */
+  /** The squares these stand on glow, `strength` 0 to 1; none: all is cool. */
   heat(at: readonly XY[], strength: number): void {
-    const key = at.length ? `${at.join()}|${strength.toFixed(2)}` : '';
-    if (key === this.lit) return;
-    this.lit = key;
-    this.glow.clear();
-    for (const p of at) {
-      const q = this.quad(...this.squareOf(p));
-      this.glow.poly(q).fill(this.hot).poly(q).stroke({ width: 3, color: this.about.hot[2] });
+    const now = at.join();
+    if (now !== this.lit) {
+      this.lit = now;
+      this.glow.clear();
+      for (const p of at) this.glow.poly(this.quad(...this.squareOf(p))).fill(this.hot);
     }
     this.glow.alpha = strength;
   }
