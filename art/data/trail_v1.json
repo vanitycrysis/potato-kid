@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "name": "Bramble Lane",
+  "friends": {
+    "plain": {
+      "trick": "Spud thud",
+      "line": "Stops a big bump before it lands."
+    },
+    "fire": {
+      "trick": "Hot spot",
+      "line": "Pops the whole bunch in one go."
+    },
+    "water": {
+      "trick": "Refill",
+      "line": "Perks up the sleepiest friend."
+    },
+    "snow": {
+      "trick": "Snow day",
+      "line": "Slows everyone on the other side."
+    },
+    "wind": {
+      "trick": "Shoo",
+      "line": "Blows the first one to the back."
+    },
+    "stone": {
+      "trick": "Wall up",
+      "line": "Blocks a big bump for everybody."
+    },
+    "chef": {
+      "trick": "Seconds",
+      "line": "A bite for all. Two for the sleepiest."
+    },
+    "firefighter": {
+      "trick": "Hose down",
+      "line": "Washes the back one to the front."
+    },
+    "snowman": {
+      "trick": "Roll up",
+      "line": "A snowball gets bigger with each hit."
+    },
+    "kite": {
+      "trick": "Tailwind",
+      "line": "Helps friends go faster for a bit."
+    },
+    "rubber_duck": {
+      "trick": "Squeak",
+      "line": "Bounces the next throw right back."
+    },
+    "jelly": {
+      "trick": "Encore",
+      "line": "Does the last friend’s trick again."
+    }
+  },
+  "foes": {
+    "tuck": {
+      "name": "Tuck",
+      "about": "A woodlouse. Packs a little tent.",
+      "trick": "Hides under a shell.",
+      "tell": "Tuck is hiding!",
+      "hint": "Save a hit for the peek."
+    },
+    "pollen": {
+      "name": "Pollen",
+      "about": "A buttercup who fusses over everybody.",
+      "trick": "Shares a sip with a droopy friend.",
+      "tell": "A sip for a friend!",
+      "hint": "Stop the pour or reach the back."
+    },
+    "pipkin": {
+      "name": "Pipkin",
+      "about": "A pea. Always brings two more peas.",
+      "trick": "All three bounce at once.",
+      "tell": "Here come the peas!",
+      "hint": "Splash the lot."
+    },
+    "pepper": {
+      "name": "Pepper",
+      "about": "A pepper who spits out every seed.",
+      "trick": "Lobs a seed over the line.",
+      "tell": "Pepper aims at {who}!",
+      "tellBack": "Pepper aims at the back!",
+      "hint": "Guard the friend at the back."
+    },
+    "cobb": {
+      "name": "Cobb",
+      "about": "Corn on the hop. Dreams of flying.",
+      "trick": "Hops up for a big bump.",
+      "tell": "Cobb is about to jump!",
+      "hint": "Stop the jump or catch the bump."
+    },
+    "crumble": {
+      "name": "Big Crumble",
+      "about": "A blackberry pie with a very wobbly middle.",
+      "trick": "Lands twice. The second bump is bigger.",
+      "tell": "Big Crumble is wobbling!",
+      "hint": "Save a trick for the second bounce."
+    }
+  },
+  "pairs": {
+    "all": "Hit all",
+    "big": "One big hit",
+    "shield": "Hit + shield",
+    "heal": "Hit + heal"
+  },
+  "captions": {
+    "idle": "Tap a lit trick or let your friends do it.",
+    "stopped": "Stopped it in time!",
+    "covered": "Everybody’s covered.",
+    "caught": "Caught it!",
+    "napping": "{who} wakes up at the next stop.",
+    "next": "Next up",
+    "away": "They’ll keep walking while you’re away.",
+    "reflected": "Right back at Pepper!",
+    "healed": "A little more pep!",
+    "slowed": "Slow going for the bunch.",
+    "faster": "Your friends pick up the pace.",
+    "echo": "Once more!",
+    "intro": "Your friends take turns on their own.",
+    "arrival": "Here comes {who}!",
+    "missed": "Cobb missed a jump.",
+    "blocked": "The shield took the bump.",
+    "second": "Another bounce!",
+    "pour": "Pollen has a sip for {who}!",
+    "aim": "The friend at the back gets the seed.",
+    "peek": "Wait until Tuck peeks out.",
+    "puff": "A big puff reaches all three.",
+    "pushed": "Off to the back!",
+    "pulled": "To the front!",
+    "rest": "A little rest…",
+    "asleep": "Asleep",
+    "ready": "Tap!",
+    "used": "Used this stop",
+    "nap": "All four are napping",
+    "retry": "They’ll wake up and try stop {stop} again.",
+    "done": "Stop {stop} done!",
+    "found": "{find} in the bag",
+    "onward": "On to stop {stop}.",
+    "round": "Round we go, back to the orchard.",
+    "again": "Back to stop 1.",
+    "trails": "Trails",
+    "trail": "Trail",
+    "route": "Twelve stops through the orchard",
+    "walking": "Walking to stop {stop}",
+    "out": "Out walking",
+    "progress": "Stop {stop} of 12",
+    "seedNote": "A lucky seed helps a Special or Rare grow in your next plot.",
+    "coming": "Who’s coming?",
+    "chooseNote": "Choose four kinds from the Dex. Every kid stays in the garden.",
+    "choose": "Choose friends",
+    "four": "Choose four",
+    "picked": "{count} of 4",
+    "hearts": "Hearts add strength",
+    "back": "Back",
+    "front": "Front",
+    "pickFour": "Pick four friends.",
+    "pickThree": "Pick three more.",
+    "pickTwo": "Pick two more.",
+    "pickOne": "Pick one more",
+    "full": "Take one out first.",
+    "walk": "Walk together",
+    "moves": "Team moves",
+    "pair": "Pick a pair. Once both use their tricks, they’ll hop for a team move.",
+    "known": "You keep both friends. Only recipes you’ve found are here.",
+    "use": "Use {move}",
+    "noMove": "No team move yet.",
+    "stillWalk": "You can still walk together.",
+    "change": "Change friends",
+    "watch": "Watch",
+    "keep": "Keep watching",
+    "try": "Try again",
+    "tryNow": "Try again now",
+    "bag": "Bag",
+    "empty": "Empty",
+    "open": "Open bag",
+    "trailBag": "Trail bag",
+    "from": "From Bramble Lane",
+    "emptyBag": "The bag is empty.",
+    "stillWalking": "Your friends are still walking.",
+    "stored": "Put away in Decorations",
+    "seed": "Lucky seed",
+    "seedChance": "Your next plot has a better chance of a Special or Rare.",
+    "clue": "A clue",
+    "clueNote": "See Wishes and clues.",
+    "bite": "1 bite of {food}",
+    "bites": "{count} bites of {food}",
+    "pantry": "For the pantry",
+    "material": "1 Material",
+    "materials": "{count} Materials",
+    "garden": "For the garden",
+    "take": "Take everything home",
+    "home": "Home in Applebrook.",
+    "tucked": "Lucky seed tucked in.",
+    "nextPlot": "Your next plot gets a lucky seed.",
+    "nextBite": "Next bite",
+    "nextMaterial": "Next Material",
+    "nextSeed": "Next lucky seed",
+    "repeat": "On the next walk",
+    "inBag": "In the bag"
+  }
+}
