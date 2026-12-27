@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -54 158 82" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(-48 -20) rotate(-6)">
+    <path d="M-25 0C-30 -17 23 -21 25 -6L8 -3L24 1Q0 16 -25 0Z" fill="#9bce7b" stroke="#597d50" stroke-width="3"/>
+    <path d="M0 -2Q-13 -6 -11 -23Q0 -20 1 -9Q5 -21 14 -21Q15 -5 0 -2Z" fill="#f4978e" stroke="#50543e" stroke-width="3"/>
+    <path d="M0 -4Q-8 -16 2 -27Q10 -16 0 -4Z" fill="#ffdac5" stroke="#50543e" stroke-width="3"/>
+  </g>
+  <g transform="translate(45 8) rotate(6)">
+    <path d="M-26 -1C-40 -16 26 -26 28 -8L11 -3L29 1Q-3 17 -26 -1Z" fill="#9bce7b" stroke="#597d50" stroke-width="3"/>
+  </g>
+  <ellipse cx="0" cy="6" rx="45" ry="18" fill="#438e83"/>
+  <path d="M43 7C34 24 -38 29 -45 4C-54 -29 50 -29 45 -2L16 3Z" fill="#acda82" stroke="#597d50" stroke-width="3"/>
+  <path d="M-33 4L-21 1M-16 13L-11 7M30 -10L19 -6" fill="none" stroke="#80b970" stroke-width="3"/>
+  <path d="M-36 -5Q-30 -11 -20 -12" fill="none" stroke="#d7eb96" stroke-width="3"/>
+  <g transform="translate(-5 0)">
+    <path d="M0 0Q-22 -5 -15 -29Q0 -24 2 -2Q4 -26 18 -29Q23 -2 0 0Z" fill="#f7a4a2" stroke="#50543e" stroke-width="3"/>
+    <path d="M0 -2Q-14 -21 1 -38Q15 -22 0 -2Z" fill="#ffd9ce" stroke="#50543e" stroke-width="3"/>
+    <path d="M0 -1Q-23 0 -29 -18Q-10 -20 0 -7Q12 -19 30 -17Q22 1 0 -1Z" fill="#f68d8d" stroke="#50543e" stroke-width="3"/>
+    <ellipse cx="0" cy="-5" rx="8" ry="5" fill="#ffca59" stroke="#50543e" stroke-width="3"/>
+  </g>
+</svg>
