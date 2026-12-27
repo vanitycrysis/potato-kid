@@ -23,10 +23,16 @@ async function friends(page: Page, points: number): Promise<number> {
   );
 }
 async function openKid(page: Page) {
-  const p = await page.evaluate((at) => {
+  const id = await page.evaluate((at) => {
     window.__PK__!.centerOn(at.x, at.y);
-    return window.__PK__!.worldToScreen(at.x, at.y - 40);
+    return window.__PK__!.kids().find((k) => k.type === 'flower')!.id;
   }, ALONE);
+  // Its drawing has to be there: until then there is nothing to tap.
+  await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+  const p = await page.evaluate((k) => {
+    const kid = window.__PK__!.kids().find((o) => o.id === k)!;
+    return window.__PK__!.worldToScreen(kid.x, kid.y - 40);
+  }, id);
   await page.mouse.click(p.x, p.y);
   const card = page.getByRole('dialog', { name: 'Flower Kid' });
   await expect(card).toBeVisible();
@@ -54,6 +60,17 @@ test('three hearts open the line, and the story as a page that leads back to whe
   await expect(f.locator('.friendship-help')).toBeHidden();
   await expect(f.locator('.friendship-next')).toHaveText('At 4 hearts · A garden keepsake');
   await shot(page, 'friend-3');
+  const pen = f.getByRole('button', { name: 'My doodle' });
+  await expect(f.locator('.doodle-paper')).toBeHidden();
+  await pen.click();
+  await expect(f.locator('.doodle-paper p')).toHaveText('The bit where you tried your pen');
+  await page.waitForTimeout(350);
+  await shot(page, 'friend-doodle-half');
+  // Dry: every stroke is whole.
+  await expect.poll(() => f.locator('.doodle-paper path').evaluateAll((all) => all.every((p) => p.getAnimations().length === 0 && !(p as SVGPathElement).style.strokeDasharray))).toBe(true);
+  await shot(page, 'friend-doodle');
+  await pen.click();
+  await expect(f.locator('.doodle-paper')).toBeHidden();
   await f.getByRole('button', { name: 'My story' }).click();
   const story = page.getByRole('dialog', { name: 'A story' });
   await expect(story.locator('.story-words')).not.toBeEmpty();

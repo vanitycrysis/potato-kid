@@ -128,8 +128,9 @@
 .doodle-paper {
   justify-self: center;
   box-sizing: border-box;
-  width: 224px;
-  padding: 10px 16px 8px;
+  width: 100%;
+  max-width: 270px;
+  padding: 10px 12px 8px;
   border: 1.3px solid var(--ui-cardEdge);
   border-radius: 3px;
   background: var(--ui-white);
@@ -139,8 +140,10 @@
 }
 .doodle-paper svg {
   display: block;
-  width: 100%;
+  width: 192px;
+  max-width: 100%;
   height: auto;
+  margin: 0 auto;
   fill: none;
   stroke: var(--ui-ink);
   stroke-linecap: round;
@@ -149,6 +152,7 @@
 .doodle-paper p {
   color: var(--ui-muted);
   font: 17px / 21px var(--ui-font);
+  text-wrap: balance;
 }
 .friendship-kept {
   display: flex;
