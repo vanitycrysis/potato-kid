@@ -196,7 +196,7 @@ export class MapScene {
    * A ground press that may still be a tap on a plot (GUI_MVP §15.2): at most 220 ms and
    * 8 CSS px, with no camera move and no second pointer. Until it moves 8 px the map holds.
    */
-  private tap: { pointerId: number; x: number; y: number; t: number; view: string } | null = null;
+  private tap: { pointerId: number; x: number; y: number; t: number; view: string; wishing: number | null } | null = null;
   private readonly plotTapListeners = new Set<(plot: number) => void>();
   private readonly fieldTapListeners = new Set<(field: number) => void>();
   private readonly workerTapListeners = new Set<(kidId: number) => void>();
@@ -384,6 +384,12 @@ export class MapScene {
     this.kidTap = null;
     for (const fn of this.gestureListeners) fn('drag');
   }
+
+  /**
+   * The kid whose wish bubble is at a point on the screen (D-130), set by the HUD that draws them:
+   * a tap there is a tap on that kid. `near`: within the bubble's 44 px target, not only on it.
+   */
+  bubbleAt: (x: number, y: number, near: boolean) => number | null = () => null;
 
   /** Calls `fn` when a kid on the map is tapped (GUI_MVP §18.1): its id. */
   /** Calls `fn` with the kids a tap could mean, nearest first, when it reached more than one (§20.1). */
@@ -721,7 +727,10 @@ export class MapScene {
     // each way (§16.1, first for Minis; now for any kid, as at far zoom, D-071). Its own body,
     // any other kid's and real soil all come first: they took the press already.
     // Several can hold the press: a drag takes the nearest; a tap asks which (§20.1).
-    const small = this.smallKidsAt(this.toWorld(e));
+    // On a wish's bubble it is that kid's tap, whoever stands near (D-130; Codex review, #172).
+    const { x, y } = e.global;
+    const bubble = this.bubbleAt(x, y, false);
+    const small = bubble === null ? this.smallKidsAt(this.toWorld(e)) : [];
     if (small.length) {
       // Kids farming near the press join a tap's choice; only an on-map kid is dragged (§22.2).
       const working = this.fieldsView?.workersNear(e.global, TAP_TARGET) ?? [];
@@ -729,7 +738,7 @@ export class MapScene {
       return;
     }
     // A press that stops a moving map is no tap: the camera was moving (§15.2).
-    this.tap = !this.cam.coasting ? { pointerId: e.pointerId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key() } : null;
+    this.tap = !this.cam.coasting ? { pointerId: e.pointerId, x, y, t: performance.now(), view: this.cam.key(), wishing: bubble ?? this.bubbleAt(x, y, true) } : null;
     this.cam.startPan(e.pointerId, e.global, performance.now());
   }
 
@@ -1120,6 +1129,10 @@ export class MapScene {
       this.tap = null;
       if (kind === 'drop' && tap && !this.inputPaused && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
         this.cam.dropPan();
+        if (tap.wishing !== null) {
+          for (const fn of this.kidTapListeners) fn(tap.wishing);
+          return;
+        }
         // A farming kid first: an actual kid's hit comes before its field's (§20.1, §22.2).
         const worker = this.fieldsView?.workerAt(e.global) ?? null;
         if (worker !== null) {

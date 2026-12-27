@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 52 52" width="52" height="52" fill="none" stroke="#392f25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 35 5 40M15 35 14 41M24 35V41M33 35 34 41M42 35 43 40"/>
+  <defs>
+    <path id="cloth" d="M8 16H20L22 10H40L46 36Q25 38 2 36Z"/>
+    <clipPath id="plaid"><use href="#cloth"/></clipPath>
+  </defs>
+  <use href="#cloth" fill="#eb886c" stroke="none"/>
+  <path d="M14 10 11 38M24 10V38M34 10 37 38M5 18H44M2 29H46" stroke="#fff1d5" opacity=".74" stroke-width="3.8" clip-path="url(#plaid)"/>
+  <use href="#cloth"/>
+  <path d="M8 16C8 1 23 1 23 16" stroke-width="3"/>
+  <path d="M8 16C8 9 13 8 15 13Q21 7 22 16" fill="#cf5c41" stroke-width="2"/>
+  <path d="M5 16H25L22 25Q15 27 8 25Z" fill="#eac574" stroke-width="2.2"/>
+  <path d="M11 20H19" stroke="#a06139" stroke-width="1.8"/>
+</svg>

@@ -27,7 +27,7 @@ test.describe('automatic lessons (D-086, GUI_MVP §27.2-27.3)', () => {
     expect((await lessons(page)).pending).toEqual([]);
     await fuseFirst(page);
     // All relevant at once: in the table's order (planting, potatokens, garden, …, naming).
-    const table = ['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns'];
+    const table = ['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes'];
     const l = await lessons(page);
     expect(l.pending).toEqual([...l.pending].sort((a, b) => table.indexOf(a) - table.indexOf(b)));
     expect(l.pending).toEqual(expect.arrayContaining(['potatokens', 'garden', 'capacity']));

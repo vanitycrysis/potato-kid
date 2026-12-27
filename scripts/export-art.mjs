@@ -24,6 +24,7 @@ const FAMILIES = [
   { prefix: 'icon_', dir: 'assets/ui', copySvg: true },
   { prefix: 'badge_', dir: 'assets/ui', copySvg: true },
   { prefix: 'ui_', dir: 'assets/ui', copySvg: true },
+  { prefix: 'wish_bubble', dir: 'assets/ui', copySvg: true },
   // Adaptive icon: transparent foreground over an opaque background (ASSETS.md).
   { prefix: 'android_launcher_foreground', dir: 'art/exports/android', size: [432, 432], padding: 0, opaque: false },
   { prefix: 'android_launcher_background', dir: 'art/exports/android', size: [432, 432], padding: 0, opaque: true },

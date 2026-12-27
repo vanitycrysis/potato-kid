@@ -104,6 +104,21 @@ describe('feedback cards (GUI_MVP §9)', () => {
   });
 });
 
+describe('a wish come true (D-130)', () => {
+  const kid = { id: 4, type: 'plain' };
+  const granted = (potatokens: number): GameEvent => ({ type: 'wishGranted', wish: { kidId: 4, type: 'plain', want: { kind: 'name' } }, kid, clue: potatokens ? null : { recipe: 'fire|plain', known: 'plain' }, potatokens });
+
+  it('is one card, whose Potatokens are never shown as a Dex milestone', () => {
+    const e = granted(1);
+    expect(feedbackFor([e, { type: 'earned', potatokens: 1, reason: 'wish' }], new Set(['plain']), 5)).toEqual([{ kind: 'wish', granted: e }]);
+  });
+
+  it('comes after what granted it', () => {
+    const cards = feedbackFor([{ type: 'named', kid, name: 'Spud' }, granted(0)], new Set(['plain']), 5);
+    expect(cards.map((c) => c.kind)).toEqual(['named', 'wish']);
+  });
+});
+
 describe('planting cards (GUI_MVP §15.5, §15.6)', () => {
   const k = (id: number, type: string) => kid(type, id);
 

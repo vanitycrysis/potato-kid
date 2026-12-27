@@ -22,6 +22,8 @@ export type FeedbackItem =
   /** Instant spawns that landed (successive ones coalesce). */
   | { kind: 'arrival'; count: number }
   | { kind: 'refusal'; command: string; reason: RejectReason }
+  /** A wish come true where no kid's page showed it (D-130). */
+  | { kind: 'wish'; granted: Extract<GameEvent, { type: 'wishGranted' }> }
   /** Kids added to a plot (D-061, GUI_MVP §15.6): one card per plot per step; `count` in it now. */
   | { kind: 'planted'; kidType: KidId; kidId: number; plot: number; count: number; added: number }
   /** A plot started growing (§15.6). */
@@ -78,7 +80,12 @@ export function feedbackFor(events: GameEvent[], known: Set<KidId>, discovered: 
         }
         break;
       }
+      case 'wishGranted':
+        out.push({ kind: 'wish', granted: e });
+        break;
       case 'earned':
+        // Its wish says it.
+        if (e.reason === 'wish') break;
         if (e.reason === 'discovery') {
           if (current) current.potatokens += e.potatokens;
           else out.push({ kind: 'recipeReward', potatokens: e.potatokens });

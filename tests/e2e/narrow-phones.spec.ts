@@ -37,6 +37,14 @@ const PAGES: [string, (page: Page) => Promise<void>][] = [
   ['Pantry', (p) => tool(p, 'pantry')],
   ['Capacity', (p) => tool(p, 'capacity')],
   ['Spawn bias', (p) => tool(p, 'bias')],
+  ['Wishes and clues', (p) => tool(p, 'wishes')],
+  [
+    'A wish on its kid’s page',
+    async (p) => {
+      await tool(p, 'wishes');
+      await p.locator('.wish-entry').first().click();
+    },
+  ],
   ['Potato-Dex', (p) => nav(p, 'dex')],
   ['Plots', (p) => tab(p, 'Plots')],
   ['Fields', (p) => tab(p, 'Fields')],
@@ -71,6 +79,16 @@ async function garden(page: Page, width: number): Promise<void> {
     pk.debugCommand!({ type: 'setFieldFood', field: 0, food: 'apple' });
     const id = pk.debugAdd!('plain', 1300, 2500);
     pk.debugCommand!({ type: 'farm', field: 0, kidIds: [id] });
+    // The longest names there are, in a wish and in clues at each step; one of them solved.
+    const at = pk.debugAdd!('ice_sculptor', 1700, 2900);
+    pk.debugWishes!({
+      open: [{ kidId: at, type: 'ice_sculptor', want: { kind: 'food', food: 'berry_jam' } }],
+      progress: 0,
+      clues: [
+        { recipe: 'glassblower|greenhouse', known: 'glassblower' },
+        { recipe: 'gardener|glassblower', known: 'glassblower', options: ['gardener', 'firefighter', 'blacksmith'] },
+      ] as never,
+    });
   });
 }
 
@@ -99,6 +117,8 @@ const faults = (page: Page) =>
 
 for (const width of [320, 360, 390]) {
   test(`${width} px: every page keeps its words whole and inside`, async ({ page }) => {
+    // Every page of the game, one after another: a busy computer needs over 30 s.
+    test.slow();
     await garden(page, width);
     for (const [name, open] of PAGES) {
       await open(page);

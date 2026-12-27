@@ -194,8 +194,8 @@ export interface Recap {
   food: Record<string, number>;
 }
 
-/** The twelve affordability lessons (D-086, GUI_MVP §27.2). */
-export type LessonId = 'planting' | 'potatokens' | 'garden' | 'capacity' | 'naming' | 'bias' | 'fields' | 'feeding' | 'plot-space' | 'field-space' | 'compendium' | 'returns';
+/** The twelve affordability lessons (D-086, GUI_MVP §27.2), and wishes (D-130). */
+export type LessonId = 'planting' | 'potatokens' | 'garden' | 'capacity' | 'naming' | 'bias' | 'fields' | 'feeding' | 'plot-space' | 'field-space' | 'compendium' | 'returns' | 'wishes';
 
 /**
  * The introduction and lessons of this save (D-086, GUI_MVP §27.3, `lessonVersion` 2): kept with

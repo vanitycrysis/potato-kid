@@ -1,0 +1,351 @@
+/* Wishes and clues (D-130), Astra's look: the bubble over a kid, the wish on its page, the page of
+   the Notebook, and the note when one comes true. */
+
+/* --- The bubble on the map -------------------------------------------------------------------- */
+.wish-bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wish-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 45px;
+}
+.wish-bubble-float {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 1px 0 rgb(51 47 38 / 25%));
+  animation: wish-bubble-in 160ms ease-out;
+}
+@keyframes wish-bubble-in {
+  from {
+    opacity: 0;
+  }
+}
+.wish-bubble-cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wish-bubble-icon {
+  position: absolute;
+  left: 6.5px;
+  top: 5px;
+  width: 25px;
+  height: 25px;
+}
+.wish-glint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wish-bubble-float {
+    animation: none;
+  }
+}
+
+/* --- Words shared by every place -------------------------------------------------------------- */
+.wish-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ui-green);
+  font: 25px / 30px var(--ui-font);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.wish-title.is-small {
+  gap: 6px;
+  font-size: 20px;
+  line-height: 24px;
+}
+.wish-title > img {
+  flex: none;
+}
+.clue-riddle {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font: 18px / 21px var(--ui-font);
+}
+.clue-riddle p {
+  margin: 0;
+}
+.clue-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 8px;
+  margin: 0 0 3px;
+  color: var(--ui-green);
+  font: 20px / 24px var(--ui-font);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.clue-step {
+  color: var(--ui-muted);
+  font-size: 16px;
+  -webkit-text-stroke: 0;
+}
+.clue-choices {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--ui-cardEdge);
+  text-align: center;
+}
+.clue-ask {
+  margin: 0;
+  color: var(--ui-green);
+  font: 18px / 22px var(--ui-font);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.clue-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.clue-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 16px / 18px var(--ui-font);
+}
+
+/* --- On the kid's page ------------------------------------------------------------------------ */
+.wish-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 6px;
+  padding: 9px 11px;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 8px;
+  background: var(--ui-tintYellow);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  color: var(--ui-ink);
+}
+.wish-card[hidden] {
+  display: none;
+}
+.wish-card.is-granted {
+  display: block;
+}
+.wish-subject {
+  flex: none;
+  width: 43px;
+  height: 43px;
+}
+.wish-says p {
+  margin: 0;
+  font: 20px / 24px var(--ui-font);
+}
+.wish-thanks {
+  margin: 2px 0 10px;
+  font: 21px / 26px var(--ui-font);
+}
+.wish-clue,
+.wish-coins {
+  padding: 10px 0 4px;
+  border-top: 1px dashed var(--ui-cardEdge);
+}
+.wish-coins {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 22px / 28px var(--ui-font);
+}
+.wish-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  margin: 2px auto -6px;
+}
+
+/* --- The note over the garden ----------------------------------------------------------------- */
+.wish-note {
+  position: relative;
+  display: block;
+  padding: 16px 20px 14px;
+  transform-origin: 27% 100%;
+}
+.wish-note .wish-title {
+  padding-right: 40px;
+}
+.wish-note > .card-close {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.wish-note .clue-riddle > .portrait {
+  zoom: 0.92;
+}
+
+/* --- The Notebook's page ---------------------------------------------------------------------- */
+.wish-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 6px;
+  color: var(--ui-green);
+  font: 25px / 30px var(--ui-font);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.wish-entry + .wish-heading,
+.wish-empty-text + .wish-heading {
+  margin-top: 16px;
+}
+.wish-entry,
+.clue-card {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 8px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  color: var(--ui-ink);
+}
+.wish-entry {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 8px;
+  min-height: 65px;
+  margin: 0 0 10px;
+  padding: 5px 9px 5px 3px;
+  font: 18px / 21px var(--ui-font);
+  text-align: left;
+  transition: transform 120ms var(--ease-out);
+}
+.wish-entry:active {
+  transform: translateY(2px);
+}
+.wish-entry:focus-visible {
+  outline: 3px solid var(--ui-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ui-ink);
+}
+.wish-entry strong {
+  display: block;
+  color: var(--ui-green);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.wish-entry-icon {
+  width: 36px;
+  height: 36px;
+}
+.clue-card {
+  margin: 0 0 12px;
+  padding: 6px 11px 8px 7px;
+}
+.clue-found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 3px 0;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-ink);
+  font: 18px / 22px var(--ui-font);
+}
+.clue-found strong {
+  color: var(--ui-green);
+  font-weight: 400;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.clue-result {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.wish-empty-art {
+  position: relative;
+  width: 164px;
+  margin: 104px auto 0;
+}
+.wish-empty-cloud {
+  position: absolute;
+  right: 10px;
+  bottom: calc(100% - 20px);
+  width: 79px;
+  height: 79px;
+  transform: rotate(9deg);
+}
+.wish-empty-title {
+  margin: 14px 0 0;
+  color: var(--ui-green);
+  font: 25px / 30px var(--ui-font);
+  text-align: center;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.wish-empty-text {
+  max-width: 266px;
+  margin: 8px auto;
+  font: 20px / 26px var(--ui-font);
+  text-align: center;
+}
+.wish-help {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 6px 0;
+  padding-top: 19px;
+  border-top: 1px solid var(--ui-line);
+  font: 18px / 22px var(--ui-font);
+}
+.wish-help p {
+  margin: 0;
+}
+.wish-help-icon {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+
+/* --- Its card on the Notebook's cover page ---------------------------------------------------- */
+/* Two wide cards and all the rest on one page of a 412 × 891 phone. */
+.sheet[data-key='notebook'] .notebook-rows {
+  row-gap: 20px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-line + .notebook-row.is-line {
+  margin-top: -20px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-wide {
+  height: 88px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-wide .notebook-icon {
+  width: 72px;
+  height: 72px;
+  justify-self: center;
+}
+.notebook-row.is-wide[data-row='wishes'] {
+  --tilt: 1.4deg;
+  background: var(--ui-tintYellow);
+}
+.notebook-row.is-wide[data-row='wishes'] .notebook-label {
+  font-size: 27px;
+}
+@media (max-width: 350px) {
+  .notebook-row.is-wide[data-row='wishes'] .notebook-label {
+    font-size: 22px;
+  }
+  .wish-note {
+    padding-inline: 14px;
+  }
+}

@@ -891,6 +891,18 @@ describe('schema 17: wishes and clues (D-130)', () => {
   });
 });
 
+describe('schema 18: the lesson about wishes (D-130)', () => {
+  it('a schema-17 save loads as it was, and the new lesson is saved like the others', async () => {
+    const old = newGame().persisted();
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(17, 4, 1, old));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state).toEqual(old);
+    state.lessons = { version: 2, intro: 'completed', introPage: 3, seen: ['garden'], pending: ['wishes'], firstFusion: true };
+    expect(validateState(state, content)).toEqual([]);
+  });
+});
+
 describe('the introduction and lessons (schema 12, D-086, GUI_MVP §27.3)', () => {
   const fresh = () => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 2000, maxY: 2000 }, spawnAt: { x: 1000, y: 300 } }, 1).persisted();
 
