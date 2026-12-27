@@ -198,7 +198,8 @@ export class WeatherView {
     }
     this.bow.visible = this.amount.rainbow > 0;
     this.bow.alpha = this.amount.rainbow * this.data.bow.alpha * day;
-    this.draw(this.marks(t, dt, view, kids), day);
+    // Nothing of it is drawn while a Rare's night is all the way down.
+    this.draw(day > 0 ? this.marks(t, dt, view, kids) : [], day);
   }
 
   private marks(t: number | null, dt: number, view: View, kids: readonly { x: number; y: number }[]): Mark[] {

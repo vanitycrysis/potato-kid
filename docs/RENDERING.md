@@ -45,3 +45,13 @@ Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each on
 - A robin comes from past the edge of the screen and leaves over it. Where nobody looks, it is simply there or gone.
 
 With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). The frame of about 55 ms seen some 13 seconds after the start was Pixi making its shader for larger graphics when the first kid got into the water; `warmGraphics` in `scene.ts` makes it while the game loads.
+
+## The weather (D-133)
+
+A sky is a wash over the ground (`WeatherView`), a tint on whatever stands on the map, and small marks from one pool of sprites. Things to keep:
+
+- **Kids are never tinted** and nothing of the weather is drawn over a face. The tint goes to everything in the kids' layer but the kids and the lights, so a new thing in that layer gets it by itself. Falling stars lie over everything, and choose a way that passes no kid.
+- **Marks are formulas of time on a tile of the world**, not particles: only those in view are drawn, and panning or zooming never makes them jump.
+- A Rare's night (`night.ts`) takes the weather's place while it is down.
+
+With 46 kids on a computer slowed six times a frame's script takes 8.2 ms in clear weather and 8.9 in the rain, the dearest sky; the frame rate stays at 60.

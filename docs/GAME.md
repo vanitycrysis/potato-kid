@@ -76,6 +76,13 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 
 - **Plots:** the first is free; the others cost 1000, 5000 and 25 000. **Fields:** 300, 3000, 15 000 and 60 000.
 
+## The weather
+
+- The garden has a sky of its own (D-133): **clear** for about half of the time, a **breeze**, **rain**, **mist**, and now and then a **rainbow** after the rain or a night of **falling stars**. A sky lasts some hours, and passes into the next while the player watches.
+- It is seen on the ground, in the wind and in the windows, which light up when it is dark. Kids keep their own colours. In the rain and under the bow a kid finds a puddle now and then and jumps in it.
+- Every sky but the clear one helps what grows a little: 4 to 10 % faster in the plots, the fields or both. None ever slows anything, and every fortnight holds the same hours of each, so staying away costs nothing.
+- "Welcome back" says what the sky is doing, in one line. A Rare that is met brings its own night, whatever the weather. Under reduced motion the weather is there and stands still.
+
 ## Away from the game
 
 Time away is credited in full, however long (D-080): Materials, Garden spawns up to capacity, plots ripening, fields growing, happiness wearing off, kids wandering. Nothing fuses while away (D-018). A "Welcome back" summary shows after 60 seconds or more (D-049).

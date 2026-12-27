@@ -62,3 +62,13 @@ test('the return summary has one quiet line about the sky, or none', async ({ pa
   await expect(summary).toBeVisible();
   await expect(summary.locator('.offline-sky')).toHaveCount(0);
 });
+
+test('a Rare\'s night takes the weather\'s place while it is met, and gives it back', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1&sky=rain');
+  const drops = async () => count((await weather(page)).marks, 'drop');
+  await expect.poll(drops).toBeGreaterThanOrEqual(12);
+  await page.evaluate(() => window.__PK__!.debugMeet!('rainbow', { body: 'round', face: 'classic' }));
+  await expect.poll(drops, { timeout: 10_000 }).toBe(0);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect.poll(drops, { timeout: 10_000 }).toBeGreaterThanOrEqual(12);
+});
