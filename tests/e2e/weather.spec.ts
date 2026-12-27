@@ -101,3 +101,39 @@ test('back hours after the rain, the paths are dry at once', async ({ page }) =>
   expect(w.wetness).toBe(0);
   expect(w.amount[(await sky()).sky]).toBe(1);
 });
+
+/** The mean colour of a small square about a world point, as it is on the screen. */
+async function colourAt(page: Page, x: number, y: number): Promise<[number, number, number]> {
+  const at = await page.evaluate((p) => window.__PK__!.worldToScreen(p.x, p.y), { x, y });
+  const png = await page.screenshot({ clip: { x: at.x - 4, y: at.y - 4, width: 8, height: 8 } });
+  return page.evaluate(async (data) => {
+    const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+    const g = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+    g.drawImage(image, 0, 0);
+    const all = g.getImageData(0, 0, image.width, image.height).data;
+    const sum = [0, 0, 0];
+    for (let i = 0; i < all.length; i++) if (i % 4 < 3) sum[i % 4]! += all[i]!;
+    return sum.map((v) => v / (all.length / 4)) as [number, number, number];
+  }, png.toString('base64'));
+}
+
+test('what stands on the map is washed like the ground, and a kid keeps its own colours (washed.ts)', async ({ page }) => {
+  const seen: Record<string, { roof: [number, number, number]; kid: [number, number, number] }> = {};
+  for (const sky of ['clear', 'mist', 'stars']) {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await boot(page, `?seed=3&debug=1&calm=1&sky=${sky}`);
+    const [garden, id] = await page.evaluate(() => [window.__PK__!.gardenFrame(), window.__PK__!.debugAdd!('plain', 1250, 2700, { body: 'round', scale: 1 })] as const);
+    await page.evaluate(() => window.__PK__!.centerOn(1400, 2500));
+    await expect.poll(() => page.evaluate((i) => window.__PK__!.screenPointOf(i), id)).toBeTruthy();
+    await page.waitForTimeout(400);
+    // The roof, and a belly.
+    seen[sky] = { roof: await colourAt(page, garden.x - 60, garden.bottom - 190), kid: await colourAt(page, 1250, 2668) };
+  }
+  const { clear, mist, stars } = seen as Record<'clear' | 'mist' | 'stars', (typeof seen)[string]>;
+  // Pale in the mist: more green and blue than by day, which no tint can do.
+  expect(mist.roof[1]).toBeGreaterThan(clear.roof[1] + 20);
+  expect(mist.roof[2]).toBeGreaterThan(clear.roof[2] + 20);
+  // Dark at night, and more blue than red.
+  expect(stars.roof[0]).toBeLessThan(clear.roof[0] / 2);
+  for (const sky of [mist, stars]) for (const i of [0, 1, 2]) expect(Math.abs(sky.kid[i]! - clear.kid[i]!)).toBeLessThan(4);
+});

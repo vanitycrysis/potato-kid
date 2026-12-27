@@ -19,6 +19,8 @@ export interface Mark {
   up: number;
   turn: number;
   alpha: number;
+  /** Set: it passes over what stands on the map, but never over a kid. The same mark has the same number from frame to frame. */
+  over?: number;
 }
 
 /** World units in one CSS px of the opening view: the study's lengths are in those. */
@@ -100,7 +102,7 @@ export function rain(t: number, n: number, view: View, wet: (x: number, y: numbe
       const left = (life - age) * speed;
       const size = 0.55 + 0.45 * chance(i, k, 5);
       const [x, y] = [at.x - SLANT * left, at.y - left];
-      if (near({ x, y }, view)) out.push({ part: 'weather_drop', x, y, across: wide, up: size, turn: Math.atan(-SLANT), alpha: shown * ramp(age, life, 0.06) });
+      if (near({ x, y }, view)) out.push({ part: 'weather_drop', x, y, across: wide, up: size, turn: Math.atan(-SLANT), alpha: shown * ramp(age, life, 0.06), ...(i % 2 ? { over: i } : {}) });
     } else if (i % 3 === 0 && near(at, view) && !wet(at.x, at.y)) {
       const after = (age - life) / 0.2;
       if (after < 1) out.push({ part: 'weather_tick', x: at.x, y: at.y, across: 0.6 + 0.4 * after, up: 0.6 + 0.4 * after, turn: 0, alpha: shown * 0.8 * (1 - after) });
@@ -109,11 +111,12 @@ export function rain(t: number, n: number, view: View, wet: (x: number, y: numbe
 }
 
 /** Rings on water: at most `n` at once, on the sites in view. A site: its middle, and how far from it rain falls. */
-export function rings(t: number, n: number, sites: readonly { x: number; y: number; across: number; up: number }[], out: Mark[]): void {
+export function rings(t: number | null, n: number, sites: readonly { x: number; y: number; across: number; up: number }[], out: Mark[]): void {
   let shown = 0;
   sites.forEach((s, i) => {
     if (shown >= n) return;
-    const { k, age } = turn(t, Math.round(s.x) + i, 1.15);
+    // Held still (reduced motion), each is caught as it spreads.
+    const { k, age } = t === null ? { k: 0, age: 0.16 } : turn(t, Math.round(s.x) + i, 1.15);
     if (age >= 0.46) return;
     shown++;
     const u = 1 - (1 - age / 0.46) ** 3;
@@ -143,7 +146,7 @@ export function leaves(t: number, n: number, curls: number, view: View, out: Mar
   }, 1);
 }
 
-/** Banks of mist, in three layers, each at its own pace and never still. */
+/** Banks of mist, in three layers, each at its own pace and never still. The nearer two pass before trees and roofs. */
 export function banks(t: number, n: number, view: View, out: Mark[]): void {
   // A bank is wide: close by there are fewer to a view, or they would lie on one another.
   const [w, h] = [view.right - view.left, view.bottom - view.top];
@@ -156,7 +159,7 @@ export function banks(t: number, n: number, view: View, out: Mark[]): void {
       // Rows apart, so no two of a cell lie on each other.
       const at = spot(chance(id, 21), mod((id % 1024) * 0.618 + layer / 3 + 0.12 * chance(id, 22), 1));
       const drift = 3 * PX * Math.sin((2 * Math.PI * t) / [24, 32, 40][layer]! + 6 * chance(id, 23));
-      out.push({ part: `weather_bank_${1 + layer}`, x: at.x + pace, y: at.y + drift, across: chance(id, 24) < 0.5 ? -1 : 1, up: 1, turn: 0, alpha: shown * (1 - 0.14 * layer) });
+      out.push({ part: `weather_bank_${1 + layer}`, x: at.x + pace, y: at.y + drift, across: chance(id, 24) < 0.5 ? -1 : 1, up: 1, turn: 0, alpha: shown * (1 - 0.14 * layer), ...(layer ? { over: id } : {}) });
     }, layer, 2 * CELL);
   }
 }

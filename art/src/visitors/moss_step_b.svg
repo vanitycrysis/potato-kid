@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-83 -138 166 136" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M-25.5 -45.9Q-55.5 -51.9 -60 -29.4L-76.5 -15.9L-57 -14.4L-31.5 -26.4L-19.5 -18.9M31.5 -45.9Q55.5 -51.9 60 -29.4L76.5 -15.9L57 -14.4L30 -26.4L19.5 -18.9" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
-  <ellipse cx="0" cy="-45.9" rx="45" ry="37.5" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
-  <ellipse cx="0" cy="-35.4" rx="28.5" ry="24" fill="#e9e9aa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-83 -138 166 140" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-16 -40Q-19 -29 -27 -18L-39 -13Q-44 -10 -41 -6Q-38 -3 -18 -6Q0 -14 7 -35" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
+  <path d="M24 -57Q46 -48 66 -47C78 -46 79 -33 67 -32Q44 -30 21 -39" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
+  <ellipse cx="-10" cy="-54" rx="42" ry="36" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
+  <ellipse cx="-4" cy="-41" rx="27" ry="20" fill="#e9e9aa"/>
+  <path d="M-51 -60Q-52 -52 -56 -42L-64 -25L-73 -21Q-79 -16 -72 -12Q-64 -10 -52 -15L-39 -30Q-32 -35 -29 -42" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
   <path d="M-40.5 -96.9C-57 -138.9 -3 -141.9 -4.5 -108.9L13.5 -108.9C22.5 -144.9 66 -128.4 49.5 -92.4Q76.5 -56.4 31.5 -48.9Q-30 -36.9 -52.5 -60.9Q-67.5 -80.4 -40.5 -96.9Z" fill="#9bc473" stroke="#372e26" stroke-width="4.8"/>
   <circle cx="-24" cy="-108.9" r="4.8" fill="#372e26"/>
   <circle cx="33" cy="-107.4" r="4.8" fill="#372e26"/>
   <path d="M-24 -74.4Q6 -54.9 33 -77.4" fill="none" stroke="#372e26" stroke-width="4.32"/>
   <circle cx="-37.5" cy="-80.4" r="6" fill="#eeaa7f"/>
-  <circle cx="48" cy="-81.9" r="6" fill="#eeaa7f"/>
-  <path d="M-30 -32.4Q-64.5 -27.9 -75 -57.9Q-76.5 -72.9 -64.5 -65.4Q-57 -48.9 -31.5 -47.4M28.5 -32.4Q63 -27.9 73.5 -57.9Q75 -72.9 63 -65.4Q55.5 -48.9 30 -47.4" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
+  <circle cx="42" cy="-81.9" r="6" fill="#eeaa7f"/>
+  <path d="M0 -40Q6 -17 31 -10C43 -7 49 -18 38 -24Q24 -32 22 -42" fill="#80ad65" stroke="#372e26" stroke-width="4.8"/>
   <path d="M-36 -51.9L-1.5 -41.4 31.5 -53.4 31.5 -24.9 0 -36.9 -34.5 -23.4Z" fill="#ffcf69" stroke="#372e26" stroke-width="4.32"/>
   <circle cx="-1.5" cy="-38.4" r="7.5" fill="#372e26"/>
   <circle cx="-1.5" cy="-38.4" r="4.5" fill="#ffcf69"/>

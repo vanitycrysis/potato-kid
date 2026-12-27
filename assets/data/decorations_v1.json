@@ -269,9 +269,9 @@
     "pond_chime": {
       "name": "Pond chime",
       "shadow": [
-        0,
+        -1,
         -4,
-        24,
+        32,
         10
       ],
       "solid": [

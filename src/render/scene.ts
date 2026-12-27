@@ -30,6 +30,7 @@ import { clipLength } from './presentation';
 import { marksDepth } from './marksDepth';
 import { KID, KidRigView } from './rigView';
 import { VISITOR, VisitorView } from './visitorView';
+import { setWash, washAll } from './washed';
 
 /** Everything the scene needs from ChatGPT/Codex's art (D-036: the engine draws none itself). */
 export interface SceneArt {
@@ -1817,20 +1818,22 @@ export class MapScene {
       this.afterRain = before === 'rain' || before === 'rainbow';
     }
     const rained = this.afterRain ? (now - from) / 1000 : Infinity;
-    // Everybody that is drawn, wherever: one in the hand or being put down too.
+    // Everybody that is drawn, wherever: one in the hand or being put down too, and a visitor.
     const all: { x: number; y: number }[] = this.around(this.behind);
     for (const id of [this.drag?.kidId, ...this.placing.keys()]) {
       const v = id === undefined ? undefined : this.views.get(id);
       if (v) all.push(v.root);
     }
+    const guest = this.visitor?.shown;
+    if (guest) all.push(guest);
     this.weather.update(sky, rained, wind, dt, view, this.night.level, all);
     blow(1 + 0.25 * this.weather.shown.breeze);
     this.mapView.fair = this.weather.fair;
     this.mapView.shine(this.weather.lit * (1 - this.night.level), dt, this.behind);
-    // A kid keeps its own colours, and so does a light.
-    const tint = this.weather.standing;
-    const lights = new Set<Container>(this.mapView.windows.nodes);
-    for (const c of this.kidLayer.children) if (c.label !== KID && c.label !== VISITOR && c !== this.partnerMark && !lights.has(c) && c.tint !== tint) c.tint = tint;
+    // A kid and a visitor keep their own colours, and so does a light; the rest is washed like the ground.
+    const { colour, alpha } = this.weather.washing;
+    setWash(this.app.renderer, colour, alpha);
+    for (const c of this.kidLayer.children) if (c.label !== KID && c.label !== VISITOR && c !== this.partnerMark) washAll(c);
   }
 
   /** Test hook: the weather as it is drawn. */

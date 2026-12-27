@@ -67,8 +67,8 @@
       "gift": "log_engine",
       "lines": {
         "arrival": [
-          "Hear that? My wheels go clack on your bridge.",
-          "I made the whole thing from one log. Even the whistle."
+          "I’ve brought a little engine. The wheels go clack.",
+          "I carved a whole engine from one log. Even the whistle."
         ],
         "asking": [
           "Would you trade {n} Materials for my log engine?",
@@ -195,7 +195,7 @@
         ],
         "asking": [
           "May I see the wish you helped with?",
-          "One wish granted here, was it? Let me check my list."
+          "A wish granted here, was it? Let me check my list."
         ],
         "thanks": [
           "That’s the one. I’ve marked your page.",

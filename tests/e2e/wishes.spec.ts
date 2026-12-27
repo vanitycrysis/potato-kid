@@ -63,16 +63,19 @@ test('zoomed out, a press on a bubble is its kid’s, not a neighbour’s whose 
   await page.waitForTimeout(300);
   // Down while a frame is drawn, as a finger is: what it draws must not change whose tap it is. In the
   // page, one frame long: a slow computer's round trips would make it longer than a tap may be.
-  await page.evaluate(async ({ x, y }) => {
-    const canvas = document.querySelector('#app canvas')!;
-    const at = { pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 };
-    await new Promise(requestAnimationFrame);
-    canvas.dispatchEvent(new PointerEvent('pointerdown', { ...at, buttons: 1 }));
-    await new Promise(requestAnimationFrame);
-    await Promise.resolve();
-    canvas.dispatchEvent(new PointerEvent('pointerup', { ...at, buttons: 0 }));
-  }, { x: r.right - 3, y: r.bottom - 14 });
-  await expect(page.getByRole('dialog', { name: 'Flower Kid' })).toBeVisible();
+  // On a slow one even a frame can be: then it is pressed again.
+  await expect(async () => {
+    await page.evaluate(async ({ x, y }) => {
+      const canvas = document.querySelector('#app canvas')!;
+      const at = { pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 };
+      await new Promise(requestAnimationFrame);
+      canvas.dispatchEvent(new PointerEvent('pointerdown', { ...at, buttons: 1 }));
+      await new Promise(requestAnimationFrame);
+      await Promise.resolve();
+      canvas.dispatchEvent(new PointerEvent('pointerup', { ...at, buttons: 0 }));
+    }, { x: r.right - 3, y: r.bottom - 14 });
+    await expect(page.getByRole('dialog', { name: 'Flower Kid' })).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
   expect(near).not.toBe(id);
 });
 

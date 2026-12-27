@@ -6,6 +6,7 @@ import type { Content } from './content/types';
 import { handleBack } from './platform/back';
 import { Lifecycle } from './platform/lifecycle';
 import { exportedNames, TextureStore } from './render/art';
+import { installWash } from './render/washed';
 import { MapScene } from './render/scene';
 import { SaveManager } from './save/manager';
 import { SettingsStore, type Settings } from './save/settings';
@@ -33,7 +34,10 @@ async function boot(): Promise<void> {
   if (coverage.length) throw new Error(`Art coverage incomplete:\n${coverage.join('\n')}`);
 
   const app = new Application();
+  // Everything on the map takes the sky's wash as it is drawn (D-133).
+  installWash();
   await app.init({
+    preference: 'webgl',
     resizeTo: window,
     background: uiData!.palette!.world!,
     antialias: false,

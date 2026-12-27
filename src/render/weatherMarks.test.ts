@@ -80,6 +80,18 @@ describe('how the weather moves (D-130)', () => {
     expect(ticks).toBeGreaterThan(50);
   });
 
+  it('the nearer banks and half the rain pass over the map, each by its own number', () => {
+    const view = { left: 0, top: 0, right: 1080, bottom: 2400 };
+    const [a, b]: Mark[][] = [[], []];
+    banks(10, 9, view, a!);
+    banks(10.02, 9, view, b!);
+    const over = (ms: Mark[]) => ms.flatMap((m) => (m.over === undefined ? [] : [m.over]));
+    expect(over(a!).length).toBeGreaterThan(0);
+    expect(new Set(over(a!)).size).toBe(over(a!).length);
+    expect(over(b!)).toEqual(over(a!));
+    expect(a!.filter((m) => m.part === 'weather_bank_1').every((m) => m.over === undefined)).toBe(true);
+  });
+
   it('there are about as many in view as asked for, at every zoom', () => {
     for (const k of [0.6, 1, 1.7]) {
       const v = { left: 500, top: 700, right: 500 + 1080 * k, bottom: 700 + 2400 * k };

@@ -90,7 +90,7 @@
     },
     "pond_chime": {
       "name": "Pond chime",
-      "shadow": [0, -4, 24, 10],
+      "shadow": [-1, -4, 32, 10],
       "solid": [-18, -29, 18, 0],
       "seats": []
     },
