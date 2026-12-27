@@ -16,6 +16,8 @@ export interface WeatherData {
 }
 
 /** How long the paths stay wet after rain, and how long the puddles take to come and to go, in seconds. */
+/** With nothing moving, one star hangs in each patch of the garden this large, world px. */
+const STILL = { across: 1100, down: 2000 };
 const DAMP = 90;
 const FILL = 2.4;
 const DRY = 30;
@@ -184,6 +186,7 @@ export class WeatherView {
     const { colour, alpha } = blend(this.data.sky, this.amount);
     this.wash.tint = (Math.round(colour[0]) << 16) | (Math.round(colour[1]) << 8) | Math.round(colour[2]);
     this.wash.alpha = alpha * day;
+    this.wash.visible = this.wash.alpha > 0;
     this.wash.position.set(view.left, view.top);
     this.wash.setSize(view.right - view.left, view.bottom - view.top);
     this.laid = { colour, alpha: alpha * day };
@@ -215,7 +218,7 @@ export class WeatherView {
       for (let i = from; i < out.length; i++) out[i]!.alpha *= k;
     };
     const inView = (p: { x: number; y: number }) => p.x > view.left && p.x < view.right && p.y > view.top && p.y < view.bottom;
-    add('breeze', (o) => leaves(now, t === null ? 6 : count('breeze', 'leaf'), t === null ? 2 : count('breeze', 'curl'), view, o));
+    add('breeze', (o) => leaves(now, t === null ? 10 : count('breeze', 'leaf'), t === null ? 4 : count('breeze', 'curl'), view, o));
     add('rain', (o) => {
       // Half of them fall behind trees and beds.
       rain(now, t === null ? 12 : 1.5 * count('rain', 'drop'), view, this.brook.has, o);
@@ -238,12 +241,12 @@ export class WeatherView {
   /** A star now and then from the left edge, never from beside a kid; one in four has a companion. */
   private fall(t: number | null, dt: number, view: View, kids: readonly { x: number; y: number }[], out: Mark[]): void {
     if (t === null) {
-      // Held still: one, caught high on its way.
-      const [w, h] = [view.right - view.left, view.bottom - view.top];
-      for (const v of [0.2, 0.3, 0.4, 0.5]) {
-        const at = { x: view.left + 0.2 * w, y: view.top + v * h };
-        if (!crosses(at.x, at.y, kids)) return star(0.6, at.x, at.y, 1, out);
-      }
+      // Held still: here and there one hangs over the garden, caught on its way, but never by a kid.
+      for (let cx = Math.floor(view.left / STILL.across); cx * STILL.across < view.right; cx++)
+        for (let cy = Math.floor(view.top / STILL.down); cy * STILL.down < view.bottom; cy++) {
+          const at = { x: STILL.across * (cx + 0.1 + 0.4 * chance(cx, 81, cy)), y: STILL.down * (cy + 0.15 + 0.5 * chance(cx, 82, cy)) };
+          if (!crosses(at.x, at.y, kids)) star(0.6, at.x, at.y, 1, out);
+        }
       return;
     }
     this.nextStar -= dt;

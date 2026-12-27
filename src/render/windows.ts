@@ -3,6 +3,9 @@ import { glowOver, type Lamp, paint, paneOver } from './night';
 import type { Sheet } from './sheet';
 import { LIT } from './washed';
 
+/** The light is sorted this much before its wall, just before the pane. */
+const GLOW_OVER = 2.6;
+
 /** A soft pool of light: the colours of Astra's `beam`, whose three rings would show as steps this large. */
 let soft: Texture | null = null;
 function beam(): Texture {
@@ -31,7 +34,7 @@ export class Windows {
     return this.lights.flatMap((l) => [l.glow, l.pane, l.box].filter((s) => s !== null));
   }
 
-  /** One frame: `lit` 0 to 1; `drawing`: which cottage stands there; a pane goes out over a kid behind it (D-045). */
+  /** One frame: `lit` 0 to 1; `drawing`: which cottage stands there; a pane and its light go out over a kid behind them (D-045); one before the wall is drawn before them. */
   update(lit: number, drawing: string, lamps: () => Lamp[], dt: number, kids: readonly { x: number; y: number; faceX: number; faceY: number }[]): void {
     if (lit <= 0 && this.lights.length === 0) return;
     if (lit > 0 && drawing !== this.of) {
@@ -47,7 +50,7 @@ export class Windows {
           return s;
         };
         const light = new Sprite({ texture: beam(), anchor: 0.5, eventMode: 'none', label: LIT });
-        const glow = put(light, lamp.glow.across / 64, lamp.glow.up / 64, 2.6);
+        const glow = put(light, lamp.glow.across / 64, lamp.glow.up / 64, GLOW_OVER);
         // A pool on the grass lies under everyone.
         if (lamp.pool) glow.zIndex = -1e6;
         const { pane } = lamp;
@@ -62,9 +65,10 @@ export class Windows {
     for (const { lamp, pane, box, glow } of this.lights) {
       const ease = 1 - Math.exp(-dt / 0.06);
       // Its light is on the wall as the pane is, and goes out over a face behind it too.
-      glow.alpha += ((!lamp.pool && kids.some((k) => paneOver(lamp, k) || glowOver(lamp, k)) ? 0 : lit) - glow.alpha) * ease;
+      const behind = kids.filter((k) => k.y < (lamp.ground ?? lamp.y) + GLOW_OVER);
+      glow.alpha += ((!lamp.pool && behind.some((k) => paneOver(lamp, k) || glowOver(lamp, k)) ? 0 : lit) - glow.alpha) * ease;
       if (!pane) continue;
-      const want = kids.some((k) => paneOver(lamp, k)) ? 0 : lit;
+      const want = behind.some((k) => paneOver(lamp, k)) ? 0 : lit;
       pane.alpha += (want - pane.alpha) * ease;
       if (box) box.alpha = Math.min(1, 4 * pane.alpha);
     }

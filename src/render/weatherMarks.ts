@@ -150,7 +150,7 @@ export function leaves(t: number, n: number, curls: number, view: View, out: Mar
 export function banks(t: number, n: number, view: View, out: Mark[]): void {
   // A bank is wide: close by there are fewer to a view, or they would lie on one another.
   const [w, h] = [view.right - view.left, view.bottom - view.top];
-  const few = (n * w * h) / ((w + 840) * (h + 840));
+  const few = (n * w * h) / ((w + 300) * (h + 300));
   for (const layer of [0, 1, 2]) {
     const pace = [4, 7, 10][layer]! * PX * t;
     // The layer's cells drift as a whole.
