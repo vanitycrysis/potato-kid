@@ -122,6 +122,7 @@
 }
 .trail-place-banner {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 332 / 95;
   object-fit: cover;
@@ -164,6 +165,44 @@
   font-size: 22px;
   line-height: 26px;
   -webkit-text-stroke: 0.35px currentColor;
+}
+
+/* A trail's own page is full: its bag stands beside the title, and the stops are closer (Astra's 02 and 05). */
+.sheet[data-key='trailplace'] .sheet-header {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.sheet[data-key='trailplace'] .sheet-title {
+  flex: none;
+}
+.sheet[data-key='trailplace'] .sheet-header .sheet-actions {
+  display: flex;
+  margin-left: auto;
+}
+.trail-text {
+  margin: 0 0 6px;
+}
+.sheet[data-key='trailplace'] .sheet-body {
+  padding-top: 2px;
+}
+.sheet[data-key='trailplace'] .trail-stop {
+  height: 78px;
+}
+.sheet[data-key='trailplace'] .trail-gift {
+  height: 36px;
+}
+.sheet[data-key='trailplace'] .trail-number {
+  width: 34px;
+  height: 34px;
+}
+.sheet[data-key='trailplace'] .trail-who {
+  margin-top: 2px;
+  padding-top: 5px;
+}
+.sheet[data-key='trailplace'] .trail-who .trail-heading {
+  font-size: 20px;
+  line-height: 22px;
 }
 
 /* Twelve stops, there and back again. */

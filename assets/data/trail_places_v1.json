@@ -616,27 +616,27 @@
             },
             {
               "part": "flowers",
-              "x": 341,
+              "x": 333,
               "y": 231,
               "scale": 0.49,
               "turn": 0
             },
             {
-              "part": "flowers",
-              "x": 406,
+              "part": "flowers_b",
+              "x": 432,
               "y": 232,
               "scale": 0.38,
               "turn": 0
             },
             {
-              "part": "flowers",
-              "x": 459,
+              "part": "flowers_b",
+              "x": 469,
               "y": 233,
               "scale": 0.52,
               "turn": 0
             },
             {
-              "part": "flowers",
+              "part": "flowers_b",
               "x": 623,
               "y": 231,
               "scale": 0.43,
@@ -644,16 +644,23 @@
             },
             {
               "part": "flowers",
-              "x": 707,
+              "x": 722,
               "y": 230,
               "scale": 0.4,
               "turn": 0
             },
             {
-              "part": "flowers",
-              "x": 886,
+              "part": "flowers_b",
+              "x": 880,
               "y": 230,
               "scale": 0.49,
+              "turn": 0
+            },
+            {
+              "part": "flowers",
+              "x": 972,
+              "y": 233,
+              "scale": 0.55,
               "turn": 0
             },
             {
@@ -671,14 +678,14 @@
               "turn": 0
             },
             {
-              "part": "flowers",
+              "part": "flowers_b",
               "x": 1308,
               "y": 229,
               "scale": 0.5,
               "turn": 0
             },
             {
-              "part": "flowers",
+              "part": "flowers_b",
               "x": 1501,
               "y": 231,
               "scale": 0.4,
@@ -714,35 +721,6 @@
               "turn": 0
             },
             {
-              "part": "mill",
-              "x": 959,
-              "y": 264,
-              "scale": 0.84,
-              "turn": 0
-            },
-            {
-              "part": "spill",
-              "x": 1002.68,
-              "y": 264,
-              "scale": 0.84,
-              "turn": 0
-            },
-            {
-              "part": "wheel",
-              "x": 1002.68,
-              "y": 227.88,
-              "scale": 0.84,
-              "turn": 8,
-              "spin": 12
-            },
-            {
-              "part": "foam",
-              "x": 1002.68,
-              "y": 264,
-              "scale": 0.84,
-              "turn": 0
-            },
-            {
               "part": "cattails",
               "x": 17,
               "y": 302,
@@ -750,43 +728,43 @@
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 336,
-              "y": 248,
+              "part": "cattails_b",
+              "x": 289,
+              "y": 239,
               "scale": 0.42,
               "turn": 0
             },
             {
               "part": "cattails",
-              "x": 391,
+              "x": 386,
               "y": 271,
               "scale": 0.71,
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 465,
+              "part": "cattails_b",
+              "x": 506,
               "y": 246,
               "scale": 0.36,
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 688,
+              "part": "cattails_b",
+              "x": 670,
               "y": 249,
               "scale": 0.62,
               "turn": 0
             },
             {
               "part": "cattails",
-              "x": 720,
-              "y": 241,
+              "x": 790,
+              "y": 256,
               "scale": 0.4,
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 896,
+              "part": "cattails_b",
+              "x": 925,
               "y": 279,
               "scale": 0.65,
               "turn": 0
@@ -799,9 +777,9 @@
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 1321,
-              "y": 254,
+              "part": "cattails_b",
+              "x": 1358,
+              "y": 245,
               "scale": 0.68,
               "turn": 0
             },
@@ -908,6 +886,13 @@
               "x": 589,
               "y": 263,
               "scale": 0.75,
+              "turn": 0
+            },
+            {
+              "part": "bloom",
+              "x": 994,
+              "y": 288,
+              "scale": 1.05,
               "turn": 0
             },
             {
@@ -3003,7 +2988,7 @@
             },
             {
               "part": "bloom",
-              "x": 1089,
+              "x": 1048,
               "y": 735,
               "scale": 1,
               "turn": 0
@@ -3038,20 +3023,20 @@
             },
             {
               "part": "clump",
-              "x": 1173,
+              "x": 1191,
               "y": 754,
               "scale": 1.2,
               "turn": 0
             },
             {
-              "part": "cattails",
+              "part": "cattails_b",
               "x": 8,
-              "y": 814,
+              "y": 820,
               "scale": 0.92,
               "turn": 0
             },
             {
-              "part": "cattails",
+              "part": "cattails_b",
               "x": 376,
               "y": 824,
               "scale": 1.03,
@@ -3065,9 +3050,9 @@
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 703,
-              "y": 822,
+              "part": "cattails_b",
+              "x": 607,
+              "y": 831,
               "scale": 0.97,
               "turn": 0
             },
@@ -3079,15 +3064,15 @@
               "turn": 0
             },
             {
-              "part": "cattails",
+              "part": "cattails_b",
               "x": 1028,
-              "y": 786,
+              "y": 835,
               "scale": 0.64,
               "turn": 0
             },
             {
-              "part": "cattails",
-              "x": 1244,
+              "part": "cattails_b",
+              "x": 1260,
               "y": 825,
               "scale": 0.99,
               "turn": 0

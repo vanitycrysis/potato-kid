@@ -203,8 +203,8 @@ export class TrailPages {
     return body.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.part : undefined;
   }
 
-  private lineup(team: readonly KidId[]): HTMLElement {
-    return el('div', 'trail-lineup', ...team.map((k) => this.face(k, 66)));
+  private lineup(team: readonly KidId[], size = 66): HTMLElement {
+    return el('div', 'trail-lineup', ...team.map((k) => this.face(k, size)));
   }
 
   // --- one trail -------------------------------------------------------------------------
@@ -233,7 +233,10 @@ export class TrailPages {
       const going = here ? now.team : this.going(where);
       const waiting = now.next?.where === where;
       const name = placeName(where);
-      sheet.body.replaceChildren(...this.lane(launcher, where));
+      const bagHeld = sheet.actions.contains(document.activeElement);
+      sheet.actions.replaceChildren(this.bagButton(launcher, where));
+      if (bagHeld) sheet.actions.querySelector<HTMLElement>('button')!.focus({ preventScroll: true });
+      sheet.body.replaceChildren(...this.lane(where));
       const footer = !out
         ? [this.button(c.choose!, 'sheet-action ui-primary', () => this.choose(launcher, where), deps.readOnly())]
         : here
@@ -257,19 +260,13 @@ export class TrailPages {
     sheet.scrollTo(0);
   }
 
-  private lane(launcher: HTMLElement | null, where: string): HTMLElement[] {
+  private lane(where: string): HTMLElement[] {
     const { now } = this.trails;
     const def = this.trails.of(where);
     const words = this.deps.words.places?.[where];
     const record = this.trails.record(where);
     const here = now.where === where;
     const out = now.team.length > 0;
-    const full = !bagEmpty(record.bag);
-    const bag = el('button', `trail-bag${full ? ' is-full' : ''}`, icon('icon_trails', '', ''), el('span', '', full ? this.finds(record.bag) : this.c.empty!));
-    bag.type = 'button';
-    bag.dataset.part = 'bag';
-    bag.setAttribute('aria-label', full ? `${this.c.open}, ${this.finds(record.bag)}` : this.c.bagEmpty!);
-    bag.addEventListener('click', () => this.bag(launcher, 'page', where));
     // Where they are, or would go on.
     const marked = here ? out : record.stop > 0;
     const stops = def.stops.map((s, i) => {
@@ -288,7 +285,7 @@ export class TrailPages {
     const only = def.stops.flatMap((s, i) => {
       if (!('special' in s.find) || this.trails.found(i, where)) return [];
       const { special } = s.find;
-      return [el('div', 'trail-only', this.prize(s.find, 76), el('p', '', el('strong', '', `${i + 1} · ${this.kidName(special)}`), fill(this.c.onlyAt!, { place: placeName(where) }), el('br', ''), this.about(special)))];
+      return [el('div', 'trail-only', this.prize(s.find, 68), el('p', '', el('strong', '', `${i + 1} · ${this.kidName(special)}`), fill(this.c.onlyAt!, { place: placeName(where) }), el('br', ''), this.about(special)))];
     });
     const pieces = only.length
       ? only
@@ -321,11 +318,10 @@ export class TrailPages {
           ]
         : [];
     if (here && now.walked > 0) again.push(share(this.c.closer!, now.walked, def.rules.closer, icon('icon_heart_full', '', 'ui-icon-28')));
-    const top = el('div', 'trail-top', el('p', '', words?.about ?? this.c.route!), bag);
     const map = el('div', 'trail-map', route);
     map.prepend(line);
     return [
-      top,
+      el('p', 'trail-text', words?.about ?? this.c.route!),
       this.banner(where, 'trail-place-banner'),
       ...(words?.twist ? [el('div', 'trail-twist', el('i', ''), el('p', '', words.twist))] : []),
       map,
@@ -336,6 +332,17 @@ export class TrailPages {
     ];
   }
 
+  /** A trail's bag, beside its name. */
+  private bagButton(launcher: HTMLElement | null, where: string): HTMLButtonElement {
+    const { bag } = this.trails.record(where);
+    const full = !bagEmpty(bag);
+    const b = el('button', `trail-bag${full ? ' is-full' : ''}`, icon('icon_trails', '', ''), el('span', '', full ? this.finds(bag) : this.c.empty!));
+    b.type = 'button';
+    b.setAttribute('aria-label', full ? `${this.c.open}, ${this.finds(bag)}` : this.c.bagEmpty!);
+    b.addEventListener('click', () => this.bag(launcher, 'page', where));
+    return b;
+  }
+
   /** Who walks here, or would. */
   private who(where: string): HTMLElement {
     const { now } = this.trails;
@@ -344,10 +351,10 @@ export class TrailPages {
     if (!now.team.length) return el('div', 'trail-who', heading(c.coming!), el('p', '', c.chooseNote!));
     if (now.where === where) {
       const off = now.next ? [el('p', 'trail-off', fill(c.queued!, { place: placeName(now.next.where) }))] : [];
-      return el('div', 'trail-who', heading(fill(c.outStop!, { stop: now.stop + 1 })), ...off, this.lineup(now.team));
+      return el('div', 'trail-who', heading(fill(c.outStop!, { stop: now.stop + 1 })), ...off, this.lineup(now.team, 56));
     }
     const line = now.next?.where === where ? fill(c.queued!, { place: placeName(where) }) : now.leg === 'fight' ? fill(c.when!, { place: placeName(now.where) }) : c.switchNow!;
-    return el('div', 'trail-who', heading(fill(c.nextAt!, { destination: placeName(where) })), el('p', '', line), this.lineup(this.going(where)));
+    return el('div', 'trail-who', heading(fill(c.nextAt!, { destination: placeName(where) })), el('p', '', line), this.lineup(this.going(where), 52));
   }
 
   /** A line about a kid who lives on a trail. */
