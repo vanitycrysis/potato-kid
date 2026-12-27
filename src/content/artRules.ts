@@ -102,8 +102,10 @@ const boxOf = ([l, t, r, b]: Sides, x = 0, y = 0, k = 1): Obstacle => ({ box: { 
 export function mapObstacles(map: MapData): Obstacle[] {
   return [
     ...map.objects.flatMap((o) => o.solid.map((s) => boxOf(s, o.x, o.y))),
-    boxOf(map.play.cottage, map.garden.x, map.garden.y),
-    ...[...map.play.edges, ...map.play.closed].map((s) => boxOf(s)),
+    { ...boxOf(map.play.cottage, map.garden.x, map.garden.y), what: 'door' as const },
+    // The first three are the wood round the garden, the rest the brook.
+    ...map.play.edges.map((s, i) => ({ ...boxOf(s), what: i < 3 ? ('edge' as const) : ('water' as const) })),
+    ...map.play.closed.map((s) => boxOf(s)),
     ...siteObstacles(map),
   ];
 }
@@ -125,7 +127,11 @@ export function mapOptions(map: MapData): MapOptions {
     decor: {
       shapes: map.play.seats,
       start: map.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })),
-      reserved: [...fieldGrounds(map), ...plotGrounds(map), { box: { minX: map.play.outlet[0] - 130, minY: map.play.outlet[1] - 100, maxX: map.play.outlet[0] + 130, maxY: map.play.outlet[1] + 130 } }],
+      reserved: [
+        ...fieldGrounds(map).map((o) => ({ ...o, what: 'field' as const })),
+        ...plotGrounds(map).map((o) => ({ ...o, what: 'plot' as const })),
+        { what: 'door' as const, box: { minX: map.play.outlet[0] - 130, minY: map.play.outlet[1] - 100, maxX: map.play.outlet[0] + 130, maxY: map.play.outlet[1] + 130 } },
+      ],
     },
   };
 }

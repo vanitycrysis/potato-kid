@@ -53,7 +53,7 @@ function shifted<T extends { world: { kids: { x: number; y: number }[] } }>(old:
 const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): T => shifted(old, -624, -1152);
 
 /** What schema 20 adds (D-130): the seven decorations Applebrook had, as the player's own. */
-const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })) } };
+const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })), recent: [] } };
 
 /** What schemas 17, 19 and 20 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, and the seven decorations (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
@@ -942,8 +942,9 @@ describe('schema 20: decorations (D-130)', () => {
   it('refuses a malformed garden', () => {
     const state = newGame().persisted();
     const at = { id: 'bench', x: 1, y: 2 };
-    expect(validateState({ ...state, decor: { owned: { bench: 1 }, placed: [null, at] } }, content)).toEqual([]);
-    for (const bad of [undefined, null, [], { owned: {}, placed: [at] }, { owned: { bench: 1 }, placed: [at, at] }, { owned: { bench: 1.5 }, placed: [] }, { owned: { bench: 1 }, placed: [{ id: 'bench', x: 1 }] }, { owned: [], placed: [] }, { owned: { bench: 1 } }]) {
+    expect(validateState({ ...state, decor: { owned: { bench: 1 }, placed: [null, at], recent: ['bench'] } }, content)).toEqual([]);
+    const recent: string[] = [];
+    for (const bad of [undefined, null, [], { owned: {}, placed: [at], recent }, { owned: { bench: 1 }, placed: [at, at], recent }, { owned: { bench: 1.5 }, placed: [], recent }, { owned: { bench: 1 }, placed: [{ id: 'bench', x: 1 }], recent }, { owned: [], placed: [], recent }, { owned: { bench: 1 }, recent }, { owned: {}, placed: [] }, { owned: {}, placed: [], recent: [3] }]) {
       expect(validateState({ ...state, decor: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('decor is invalid');
     }
   });

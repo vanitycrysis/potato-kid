@@ -168,7 +168,7 @@ export function migrations(content: Content): Record<number, Migration> {
     // Schema 19 (D-130): friendship with each kind of kid, which starts now.
     18: (state) => ({ ...(state as object), friendship: {} }),
     // Schema 20 (D-130): the seven decorations every garden had become the player's own, where they stood.
-    19: (state) => ({ ...(state as object), decor: { owned: Object.fromEntries(FIRST_SEVEN.map((d) => [d.id, 1])), placed: FIRST_SEVEN.map((d) => ({ ...d })) } }),
+    19: (state) => ({ ...(state as object), decor: { owned: Object.fromEntries(FIRST_SEVEN.map((d) => [d.id, 1])), placed: FIRST_SEVEN.map((d) => ({ ...d })), recent: [] } }),
   };
 }
 

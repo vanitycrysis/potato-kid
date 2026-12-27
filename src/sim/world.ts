@@ -86,6 +86,8 @@ export interface Obstacle {
   box: { minX: number; minY: number; maxX: number; maxY: number };
   /** A decoration's (index into the game's sites): only its own visitors may cross it (D-090). */
   site?: number;
+  /** What it is, where a decoration refused there says so (D-130); else scenery. */
+  what?: 'edge' | 'water' | 'plot' | 'field' | 'door';
 }
 
 /** A point in the world. */
@@ -114,6 +116,8 @@ export interface Site {
   /** Where a drop of a held kid lands it in a slot (the raw pointer). */
   drop: { minX: number; minY: number; maxX: number; maxY: number };
   slots: SiteSlot[];
+  /** The player has it in the hand (D-130): nobody sits down there. */
+  closed?: true;
 }
 
 export interface World {

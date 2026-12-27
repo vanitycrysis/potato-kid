@@ -1,11 +1,12 @@
 import { giveGrace, moveClear, takeGround, type SimContext } from './context';
 import type { Command, GameEvent, RejectReason } from './game';
 import { standsIn, standsInAny } from './space';
+import { heartsFor } from './friendship';
 import { visitOf } from './visits';
 import type { Obstacle, Point, Site } from './world';
 
 // A garden of the player's own (D-130, ROADMAP step 3): decorations are bought, put where there is
-// room, moved and put away. Each that stands keeps its place in the list for good: a kid's visit
+// room, moved and put away; a kind's keepsake comes with its fourth heart. Each that stands keeps its place in the list for good: a kid's visit
 // names a decoration by it, so one put away leaves an empty place, which the next one takes.
 
 type Sides = readonly number[];
@@ -31,6 +32,8 @@ export interface DecorState {
   owned: Record<string, number>;
   /** By place; null: an empty one. */
   placed: (PlacedDecor | null)[];
+  /** What the player last got, placed, moved or put away, newest first: the page shows them in this order. */
+  recent: string[];
 }
 
 export interface DecorOptions {
@@ -41,10 +44,21 @@ export interface DecorOptions {
   reserved: readonly Obstacle[];
 }
 
-/** Why a decoration may not stand somewhere: something is there, or a kid's way would be shut. */
-export type Misfit = 'taken' | 'blocks';
+/**
+ * Why a decoration may not stand somewhere: what is there (`Obstacle.what`, another decoration, or
+ * else scenery), a seat it would shut (`of`: whose), no way out of its own, or a part of the garden
+ * it would close off.
+ */
+export interface Misfit {
+  why: NonNullable<Obstacle['what']> | 'scenery' | 'decoration' | 'seat' | 'exit' | 'way';
+  of?: string;
+}
 
-export type DecorCommand = Extract<Command, { type: 'buyDecoration' | 'placeDecoration' | 'moveDecoration' | 'storeDecoration' }>;
+export type DecorCommand = Extract<Command, { type: 'placeDecoration' | 'moveDecoration' | 'storeDecoration' | 'holdDecoration' | 'undoDecoration' }>;
+
+/** The keepsake a kind gives with its fourth heart (D-130). */
+export const keepsakeOf = (type: string): string => `keepsake_${type}`;
+const KEEPSAKE_HEART = 4;
 
 const about = ([l, t, r, b]: Sides, { x, y }: Point) => ({ minX: x + l!, minY: y + t!, maxX: x + r!, maxY: y + b! });
 
@@ -71,6 +85,8 @@ const STRIDE = 32;
 const MARGIN = 12;
 
 export class Decor {
+  /** The last change, while it can be undone: where it was before (null: put away), and what was paid. Never saved. */
+  private last: { site: number; id: string; from: Point | null; paid: number } | null = null;
   /** Where kids can walk without the decoration in hand: asked again and again while it is dragged. */
   private open: { n: number; last: Obstacle | undefined; site: number | null; cells: Set<number> } | null = null;
 
@@ -94,6 +110,24 @@ export class Decor {
       this.sites.push(p ? siteAt(p.id, this.options.shapes[p.id]!, p) : nowhere());
       if (p) world.obstacles.push(this.ground(p, site));
     });
+    decor.recent = decor.recent.filter((id) => this.options.shapes[id]);
+    // Hearts filled before their keepsakes were drawn are owed them.
+    for (const type of Object.keys(this.ctx.state.friendship)) this.keepsake(type);
+  }
+
+  /** A kind's keepsake, once it has the hearts for it: put away, and never a second one. */
+  keepsake(type: string): string | null {
+    const { decor, friendship } = this.ctx.state;
+    const id = keepsakeOf(type);
+    if (!this.options.shapes[id] || decor.owned[id] || heartsFor(friendship[type]?.points ?? 0, this.ctx.content.balance.friendship) < KEEPSAKE_HEART) return null;
+    decor.owned[id] = 1;
+    this.touched(id);
+    return id;
+  }
+
+  /** Whether the last change can still be taken back. */
+  get undoable(): boolean {
+    return this.last !== null;
   }
 
   /** How many of these are put away. */
@@ -102,51 +136,104 @@ export class Decor {
     return (owned[id] ?? 0) - placed.filter((p) => p?.id === id).length;
   }
 
-  apply(c: DecorCommand, events: GameEvent[]): void {
+  /** The place it changed, or null: a refusal changes nothing. */
+  apply(c: DecorCommand, events: GameEvent[]): number | null {
     const { state, content } = this.ctx;
     const { decor } = state;
-    const reject = (reason: RejectReason) => void events.push({ type: 'rejected', command: c.type, reason });
-    if (c.type === 'buyDecoration') {
-      const offer = content.balance.decorations.shop[c.id];
-      if (!offer || !this.options.shapes[c.id]) return reject('invalid');
-      if ((decor.owned[c.id] ?? 0) >= offer.most) return reject('maxLevel');
-      if (state.materials < offer.price) return reject('cost');
-      state.materials -= offer.price;
-      decor.owned[c.id] = (decor.owned[c.id] ?? 0) + 1;
-      events.push({ type: 'decorationBought', id: c.id });
-      return;
+    const reject = (reason: RejectReason): null => {
+      events.push({ type: 'rejected', command: c.type, reason });
+      return null;
+    };
+    const done = (site: number, id: string, last: typeof this.last): number => {
+      this.last = last;
+      this.touched(id);
+      return site;
+    };
+    if (c.type === 'holdDecoration') {
+      for (const s of this.sites) delete s.closed;
+      const s = c.site === null ? undefined : this.sites[c.site];
+      if (!s || c.site === null) return null;
+      s.closed = true;
+      this.standUp(c.site);
+      return c.site;
     }
+    if (c.type === 'undoDecoration') return this.undo(reject, events);
     if (c.type === 'placeDecoration') {
-      if (!this.options.shapes[c.id] || !Number.isFinite(c.x) || !Number.isFinite(c.y) || this.stored(c.id) < 1) return reject('invalid');
+      const price = c.buy ? content.balance.decorations.shop[c.id] : 0;
+      if (price === undefined || !this.options.shapes[c.id] || !Number.isFinite(c.x) || !Number.isFinite(c.y) || (!c.buy && this.stored(c.id) < 1)) return reject('invalid');
       if (decor.placed.filter(Boolean).length >= content.balance.decorations.mostPlaced) return reject('gardenFull');
+      if (state.materials < price) return reject('cost');
       const free = decor.placed.indexOf(null);
       const site = free < 0 ? decor.placed.length : free;
       const at = { id: c.id, x: c.x, y: c.y };
       if (this.misfit(c.id, at) || !takeGround(this.ctx, this.ground(at, site))) return reject('noRoom');
+      state.materials -= price;
+      if (c.buy) decor.owned[c.id] = (decor.owned[c.id] ?? 0) + 1;
       this.put(site, at);
-      events.push({ type: 'decorationPlaced', id: c.id, site });
-      return;
+      events.push({ type: 'decorationPlaced', id: c.id, site, paid: price });
+      return done(site, c.id, { site, id: c.id, from: null, paid: price });
     }
     const was = decor.placed[c.site];
     if (!was) return reject('gone');
     if (c.type === 'storeDecoration') {
-      this.lift(c.site);
-      this.put(c.site, null);
-      this.standUp(c.site);
+      this.store(c.site);
       events.push({ type: 'decorationStored', id: was.id, site: c.site });
-      return;
+      return done(c.site, was.id, { site: c.site, id: was.id, from: { x: was.x, y: was.y }, paid: 0 });
     }
-    const at = { id: was.id, x: c.x, y: c.y };
     if (!Number.isFinite(c.x) || !Number.isFinite(c.y)) return reject('invalid');
-    if (this.misfit(was.id, at, c.site)) return reject('noRoom');
-    const old = this.lift(c.site)!;
-    if (!takeGround(this.ctx, this.ground(at, c.site))) {
-      state.world.obstacles.push(old);
-      return reject('noRoom');
-    }
-    this.put(c.site, at);
-    this.standUp(c.site);
+    if (this.misfit(was.id, c, c.site) || !this.move(c.site, c)) return reject('noRoom');
     events.push({ type: 'decorationMoved', id: was.id, site: c.site });
+    return done(c.site, was.id, { site: c.site, id: was.id, from: { x: was.x, y: was.y }, paid: 0 });
+  }
+
+  /** Takes the last change back: one bought is paid back, one that moved or was put away stands where it stood. */
+  private undo(reject: (reason: RejectReason) => null, events: GameEvent[]): number | null {
+    const { last } = this;
+    const { state } = this.ctx;
+    const { decor } = state;
+    if (!last) return reject('gone');
+    const { site, id, from, paid } = last;
+    const stands = decor.placed[site];
+    if (from && stands) {
+      if (!this.move(site, from)) return reject('noRoom');
+    } else if (from) {
+      const at = { id, ...from };
+      if (!takeGround(this.ctx, this.ground(at, site))) return reject('noRoom');
+      this.put(site, at);
+    } else {
+      this.store(site);
+      state.materials += paid;
+      if (paid > 0) decor.owned[id] = decor.owned[id]! - 1;
+      if (!decor.owned[id]) delete decor.owned[id];
+    }
+    this.last = null;
+    if (!decor.owned[id]) decor.recent = decor.recent.filter((r) => r !== id);
+    events.push({ type: 'decorationUndone', id, site });
+    return site;
+  }
+
+  private store(site: number): void {
+    this.lift(site);
+    this.put(site, null);
+    this.standUp(site);
+  }
+
+  /** Whether everybody there could step aside: if not, it stays where it stood. */
+  private move(site: number, to: Point): boolean {
+    const at = { id: this.ctx.state.decor.placed[site]!.id, x: to.x, y: to.y };
+    const old = this.lift(site)!;
+    if (!takeGround(this.ctx, this.ground(at, site))) {
+      this.ctx.state.world.obstacles.push(old);
+      return false;
+    }
+    this.put(site, at);
+    this.standUp(site);
+    return true;
+  }
+
+  private touched(id: string): void {
+    const { decor } = this.ctx.state;
+    decor.recent = [id, ...decor.recent.filter((r) => r !== id)];
   }
 
   /**
@@ -156,24 +243,26 @@ export class Decor {
    */
   misfit(id: string, at: Point, site: number | null = null): Misfit | null {
     const shape = this.options.shapes[id];
-    if (!shape) return 'taken';
+    if (!shape) return { why: 'scenery' };
     // Where it stands already it may stay: the map itself tucks the pond under a bush.
     const now = site === null ? null : this.ctx.state.decor.placed[site];
     if (now && now.x === at.x && now.y === at.y) return null;
     const { bounds, obstacles } = this.ctx.state.world;
     const mine = { box: about(shape.solid, at) };
     const b = mine.box;
-    if (b.minX < bounds.minX || b.minY < bounds.minY || b.maxX > bounds.maxX || b.maxY > bounds.maxY) return 'taken';
+    if (b.minX < bounds.minX || b.minY < bounds.minY || b.maxX > bounds.maxX || b.maxY > bounds.maxY) return { why: 'edge' };
     const meets = (o: Obstacle, by: number) => b.minX < o.box.maxX + by && b.maxX > o.box.minX - by && b.minY < o.box.maxY + by && b.maxY > o.box.minY - by;
     const others = obstacles.filter((o) => site === null || o.site !== site);
-    if (others.some((o) => meets(o, o.site === undefined ? 0 : MARGIN)) || this.options.reserved.some((o) => meets(o, 0))) return 'taken';
+    const there = this.options.reserved.find((o) => meets(o, 0)) ?? others.find((o) => meets(o, o.site === undefined ? 0 : MARGIN));
+    if (there) return { why: there.what ?? (there.site === undefined ? 'scenery' : 'decoration') };
     // Its own seats' ways are clear, and it is in nobody else's.
-    for (const s of siteAt(id, shape, at).slots) if (way(s.path).some((p) => standsInAny(others, p.x, p.y))) return 'blocks';
-    for (const [i, s] of this.sites.entries()) if (i !== site && s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y)))) return 'blocks';
+    const seats = siteAt(id, shape, at).slots;
+    for (const s of seats) if (way(s.path).some((p) => standsInAny(others, p.x, p.y))) return { why: 'exit' };
+    for (const [i, s] of this.sites.entries()) if (i !== site && s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y)))) return { why: 'seat', of: s.id };
     const before = this.walkable(others, site);
     const after = this.flood([...others, mine]);
-    for (const c of before) if (!after.has(c) && !standsIn(mine, (c >> 12) * STRIDE, (c & 4095) * STRIDE)) return 'blocks';
-    for (const s of siteAt(id, shape, at).slots) if (!near(after, s.approach)) return 'blocks';
+    for (const c of before) if (!after.has(c) && !standsIn(mine, (c >> 12) * STRIDE, (c & 4095) * STRIDE)) return { why: 'way' };
+    for (const s of seats) if (!near(after, s.approach)) return { why: 'exit' };
     return null;
   }
 

@@ -266,7 +266,7 @@ export function validateState(state: unknown, content: Content): string[] {
   };
   const placed = Array.isArray(de?.placed) ? (de.placed as unknown[]) : null;
   const ownedOk = (o: unknown) => typeof o === 'object' && o !== null && !Array.isArray(o) && Object.values(o).every(whole);
-  if (!de || !placed?.every(placedOk) || !ownedOk(de.owned) || (placed as ({ id: string } | null)[]).some((q) => q && placed.filter((r) => (r as { id: string } | null)?.id === q.id).length > ((de.owned as Record<string, number>)[q.id] ?? 0)))
+  if (!de || !placed?.every(placedOk) || !ownedOk(de.owned) || !Array.isArray(de.recent) || !de.recent.every((id) => typeof id === 'string') || (placed as ({ id: string } | null)[]).some((q) => q && placed.filter((r) => (r as { id: string } | null)?.id === q.id).length > ((de.owned as Record<string, number>)[q.id] ?? 0)))
     p.push('decor is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');

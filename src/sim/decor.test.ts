@@ -5,11 +5,19 @@ import { mapOptions, mapSites } from '../content/artRules';
 import { Game, type Command, type GameEvent, type PersistedState } from './game';
 import { createRng } from './rng';
 import { isFree, standsIn } from './space';
-import { visitOf } from './visits';
+import { dropSlot, visitOf } from './visits';
 import { addKid, defaultBox } from './world';
 
 // A garden of the player's own, on the real map (D-130, ROADMAP step 3).
-const options = mapOptions(mapData!);
+const map = mapOptions(mapData!);
+/** Some of the shop's and a keepsake, in Astra's proposed sizes, whether or not they are drawn yet. */
+const extra = {
+  daisy_pot: { name: 'Daisy pot', solid: [-37, -31, 37, 0], drop: [0, 0, 0, 0], clip: '', seats: [], up: 0 },
+  toadstool: { name: 'Toadstool', solid: [-71, -50, 71, 0], drop: [-90, -200, 90, 80], clip: 'decoration_sitting', seats: [[0, -89]], up: 125 },
+  rose_pavilion: { name: 'Rose pavilion', solid: [-220, -94, 220, 0], drop: [-230, -260, 230, 80], clip: 'decoration_sitting', seats: [[-100, -42], [100, -42]], up: 125 },
+  keepsake_flower: { name: 'Petal post', solid: [-30, -31, 30, 0], drop: [0, 0, 0, 0], clip: '', seats: [], up: 0 },
+};
+const options = { ...map, decor: { ...map.decor, shapes: { ...map.decor.shapes, ...extra } } };
 const box = defaultBox(content.balance.body.radius);
 const shop = content.balance.decorations.shop;
 const [BENCH, POND, SWING] = [0, 1, 6];
@@ -49,50 +57,109 @@ describe('decorations of the player\'s own (D-130)', () => {
     }
   });
 
-  it('sells only decorations the map can draw', () => {
-    for (const id of Object.keys(shop)) expect(options.decor.shapes[id], id).toBeDefined();
-  });
-
-  it('buys one, which is put away until it is placed, up to the most of its kind', () => {
+  it('buys one only by placing it: one press of the finger pays, and only where it stands', () => {
     const g = game();
     const before = g.state.materials;
-    expect(run(g, { type: 'buyDecoration', id: 'bench' })).toEqual([{ type: 'decorationBought', id: 'bench' }]);
-    expect(g.state.materials).toBe(before - shop.bench!.price);
-    expect(g.decorStored('bench')).toBe(1);
-    expect(g.sites).toHaveLength(7);
-    for (let n = 2; n < shop.bench!.most; n++) run(g, { type: 'buyDecoration', id: 'bench' });
-    expect(run(g, { type: 'buyDecoration', id: 'bench' })).toEqual([{ type: 'rejected', command: 'buyDecoration', reason: 'maxLevel' }]);
-    g.state.materials = shop.swing!.price - 1;
-    expect(run(g, { type: 'buyDecoration', id: 'swing' })).toEqual([{ type: 'rejected', command: 'buyDecoration', reason: 'cost' }]);
-    expect(run(g, { type: 'buyDecoration', id: 'rocket' })).toEqual([{ type: 'rejected', command: 'buyDecoration', reason: 'invalid' }]);
-  });
-
-  it('places one where there is room: solid, with seats kids can take', () => {
-    const g = game();
-    run(g, { type: 'buyDecoration', id: 'bench' });
-    const at = room(g, 'bench')[0]!;
-    expect(run(g, { type: 'placeDecoration', id: 'bench', ...at })).toEqual([{ type: 'decorationPlaced', id: 'bench', site: 7 }]);
-    expect(g.decorStored('bench')).toBe(0);
+    const at = room(g, 'toadstool')[0]!;
+    expect(run(g, { type: 'placeDecoration', id: 'toadstool', ...options.spawnAt, buy: true })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'noRoom' }]);
+    expect(g.state.materials).toBe(before);
+    expect(run(g, { type: 'placeDecoration', id: 'toadstool', ...at, buy: true })).toEqual([{ type: 'decorationPlaced', id: 'toadstool', site: 7, paid: shop.toadstool }]);
+    expect(g.state.materials).toBe(before - shop.toadstool!);
+    expect(g.decorStored('toadstool')).toBe(0);
+    // It is solid, and a kid can take its seat.
     expect(isFree(g.state.world, box, at.x, at.y)).toBe(false);
     const kid = add(g, 'plain', 1536, 2800);
     run(g, { type: 'pickUp', kidId: kid.id });
-    expect(run(g, { type: 'drop', kidId: kid.id, ...at, pointer: at })).toContainEqual({ type: 'visited', kid: { id: kid.id, type: 'plain' }, site: 7, slot: expect.any(String) });
-    // There is no second one to place.
-    expect(run(g, { type: 'placeDecoration', id: 'bench', ...room(g, 'bench')[0]! })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'invalid' }]);
+    expect(run(g, { type: 'drop', kidId: kid.id, ...at, pointer: at })).toContainEqual({ type: 'visited', kid: { id: kid.id, type: 'plain' }, site: 7, slot: 'left' });
+    // None is put away to place for free; the seven were never sold; the rest isn't there.
+    for (const c of [{ id: 'toadstool' }, { id: 'bench', buy: true as const }, { id: 'rocket', buy: true as const }]) {
+      expect(run(g, { type: 'placeDecoration', ...room(g, 'toadstool')[0]!, ...c })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'invalid' }]);
+    }
+    g.state.materials = shop.rose_pavilion! - 1;
+    expect(run(g, { type: 'placeDecoration', id: 'rose_pavilion', ...room(g, 'rose_pavilion')[0]!, buy: true })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'cost' }]);
+  });
+
+  it('takes the last change back: a purchase, a move, and one put away', () => {
+    const g = game();
+    const [owned, materials] = [structuredClone(g.state.decor.owned), g.state.materials];
+    expect(g.decorUndoable).toBe(false);
+    expect(run(g, { type: 'undoDecoration' })).toEqual([{ type: 'rejected', command: 'undoDecoration', reason: 'gone' }]);
+    run(g, { type: 'placeDecoration', id: 'toadstool', ...room(g, 'toadstool')[0]!, buy: true });
+    expect(run(g, { type: 'undoDecoration' })).toEqual([{ type: 'decorationUndone', id: 'toadstool', site: 7 }]);
+    expect([g.state.decor.owned, g.state.materials, g.state.decor.recent]).toEqual([owned, materials, []]);
+    // Even the pond, whose corner lies where nothing new may stand.
+    const pond = { ...g.state.decor.placed[POND]! };
+    for (const c of [{ type: 'moveDecoration', site: POND, ...room(g, 'shallow_pond', POND)[0]! }, { type: 'storeDecoration', site: POND }] as const) {
+      run(g, c);
+      expect(g.state.decor.placed[POND]).not.toEqual(pond);
+      run(g, { type: 'undoDecoration' });
+      expect(g.state.decor.placed[POND]).toEqual(pond);
+      expect(solids(g)).toEqual(solids(game()));
+      expect(g.decorUndoable).toBe(false);
+    }
+    // One of the player's own that was placed is put away again, not lost.
+    run(g, { type: 'storeDecoration', site: BENCH });
+    run(g, { type: 'placeDecoration', id: 'bench', ...room(g, 'bench')[0]! });
+    run(g, { type: 'undoDecoration' });
+    expect(g.decorStored('bench')).toBe(1);
+  });
+
+  it('in the hand its kids hop off and nobody sits down, until it is let go', () => {
+    const g = game();
+    const s = g.sites[BENCH]!;
+    const seat = s.slots[0]!;
+    const kid = add(g, 'plain', seat.x, seat.y);
+    kid.activity = { kind: 'visit', site: BENCH, slot: seat.id, phase: 'stay', left: 99, leg: 1 };
+    run(g, { type: 'holdDecoration', site: BENCH });
+    expect(visitOf(kid)).toBeNull();
+    expect(isFree(g.state.world, kid.box, kid.x, kid.y, kid.id)).toBe(true);
+    expect(dropSlot(g.state.world, g.sites, seat, kid.id)).toBeNull();
+    run(g, { type: 'holdDecoration', site: null });
+    expect(dropSlot(g.state.world, g.sites, seat, kid.id)?.site).toBe(BENCH);
+    run(g, { type: 'holdDecoration', site: BENCH });
+    run(g, { type: 'moveDecoration', site: BENCH, ...room(g, 'bench', BENCH)[0]! });
+    expect(g.sites[BENCH]!.closed).toBeUndefined();
+  });
+
+  it('a kind gives its keepsake with its fourth heart, once, also to a save from before it was drawn', () => {
+    const g = game();
+    const F = content.balance.friendship;
+    const kid = add(g, 'flower', 1536, 2800);
+    g.state.friendship.flower = { points: F.hearts[3]! - 1, rest: {} };
+    g.state.pantry = { [content.personality.flower!.favouriteFood]: 5 };
+    expect(g.decorStored('keepsake_flower')).toBe(0);
+    run(g, { type: 'feed', kidId: kid.id, food: content.personality.flower!.favouriteFood });
+    expect(g.decorStored('keepsake_flower')).toBe(1);
+    expect(g.state.decor.recent[0]).toBe('keepsake_flower');
+    expect(run(g, { type: 'placeDecoration', id: 'keepsake_flower', ...room(g, 'keepsake_flower')[0]! })[0]!.type).toBe('decorationPlaced');
+    const again = game(g.persisted());
+    expect(again.state.decor.owned.keepsake_flower).toBe(1);
+    const older = g.persisted();
+    older.decor = { owned: {}, placed: [], recent: [] };
+    expect(game(older).state.decor).toEqual({ owned: { keepsake_flower: 1 }, placed: [], recent: ['keepsake_flower'] });
+  });
+
+  it('lists what was last got, placed, moved or put away first', () => {
+    const g = game();
+    run(g, { type: 'storeDecoration', site: SWING });
+    run(g, { type: 'placeDecoration', id: 'daisy_pot', ...room(g, 'daisy_pot')[0]!, buy: true });
+    run(g, { type: 'storeDecoration', site: BENCH });
+    run(g, { type: 'placeDecoration', id: 'swing', ...room(g, 'swing')[0]! });
+    expect(g.state.decor.recent).toEqual(['swing', 'bench', 'daisy_pot']);
   });
 
   it('refuses the plots and fields, bought or not, the way out of the cottage, the brook, another decoration and the edge', () => {
     const g = game();
     const middle = ({ box: b }: { box: { minX: number; minY: number; maxX: number; maxY: number } }) => [(b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2] as const;
-    for (const o of [...options.plotGrounds, ...options.fieldBays]) expect(g.decorMisfit('bench', ...middle(o))).toBe('taken');
-    expect(g.decorMisfit('bench', options.spawnAt.x, options.spawnAt.y)).toBe('taken');
+    for (const o of [...options.plotGrounds, ...options.fieldBays]) expect(g.decorMisfit('bench', ...middle(o))?.why).toBe(options.plotGrounds.includes(o) ? 'plot' : 'field');
+    expect(g.decorMisfit('bench', options.spawnAt.x, options.spawnAt.y)?.why).toBe('door');
     const brook = mapData!.water[Math.floor(mapData!.water.length / 2)]!;
-    expect(g.decorMisfit('bench', brook[0]!, brook[1]!)).toBe('taken');
+    expect(g.decorMisfit('bench', brook[0]!, brook[1]!)?.why).toBe('water');
     const pond = g.state.decor.placed[POND]!;
-    expect(g.decorMisfit('bench', pond.x, pond.y)).toBe('taken');
+    expect(g.decorMisfit('toadstool', pond.x, pond.y - 60)?.why).toBe('decoration');
     // But not itself, when it is the one that moves.
     expect(beside(g, pond, POND)).toBeDefined();
-    expect(g.decorMisfit('bench', 5, 5)).toBe('taken');
+    expect(g.decorMisfit('bench', 5, 5)?.why).toBe('edge');
     expect(run(g, { type: 'moveDecoration', site: BENCH, x: pond.x, y: pond.y })).toEqual([{ type: 'rejected', command: 'moveDecoration', reason: 'noRoom' }]);
     expect(run(g, { type: 'moveDecoration', site: BENCH, x: NaN, y: 0 })).toEqual([{ type: 'rejected', command: 'moveDecoration', reason: 'invalid' }]);
     expect(solids(g)).toEqual(solids(game()));
@@ -102,22 +169,21 @@ describe('decorations of the player\'s own (D-130)', () => {
     const g = game();
     const seat = g.sites[BENCH]!.slots[0]!;
     // Its ground clears the bench's, and would shut the seat's way in.
-    expect(g.decorMisfit('bird_bath', seat.approach.x, seat.approach.y + 10)).not.toBeNull();
+    expect(g.decorMisfit('daisy_pot', seat.approach.x, seat.approach.y + 10)).toEqual({ why: 'seat', of: 'bench' });
   });
 
   it('leaves every seat within reach and every kid free, wherever forty of them go', () => {
     const g = game();
     let n = 0;
     const rng = createRng(11);
-    for (const id of Object.keys(shop)) {
-      while (run(g, { type: 'buyDecoration', id })[0]!.type === 'decorationBought') {
-        const spots = room(g, id);
-        if (!spots.length) break;
-        expect(run(g, { type: 'placeDecoration', id, ...spots[Math.floor(rng.next() * spots.length)]! })[0]!.type).toBe('decorationPlaced');
-        n++;
-      }
+    for (let i = 0; n < 33 && i < 60; i++) {
+      const id = Object.keys(extra)[i % 3]!;
+      const spots = room(g, id);
+      if (!spots.length) continue;
+      expect(run(g, { type: 'placeDecoration', id, ...spots[Math.floor(rng.next() * spots.length)]!, buy: true })[0]!.type).toBe('decorationPlaced');
+      n++;
     }
-    expect(n).toBeGreaterThan(12);
+    expect(n).toBe(33);
     // Walk the whole garden from the cottage.
     const step = 32;
     const seen = new Set<string>();
@@ -166,7 +232,7 @@ describe('decorations of the player\'s own (D-130)', () => {
     expect(g.sites[SWING]).toBe(swing);
     expect(run(g, { type: 'storeDecoration', site: POND })).toEqual([{ type: 'rejected', command: 'storeDecoration', reason: 'gone' }]);
     const back = beside(g, { id: 'shallow_pond', ...at })!;
-    expect(run(g, { type: 'placeDecoration', id: 'shallow_pond', ...back })).toEqual([{ type: 'decorationPlaced', id: 'shallow_pond', site: POND }]);
+    expect(run(g, { type: 'placeDecoration', id: 'shallow_pond', ...back })).toEqual([{ type: 'decorationPlaced', id: 'shallow_pond', site: POND, paid: 0 }]);
     expect(g.sites.map((s) => s.id)).toEqual(mapSites(mapData!).map((s) => s.id));
   });
 
@@ -185,16 +251,14 @@ describe('decorations of the player\'s own (D-130)', () => {
 
   it('holds no more than the most', () => {
     const g = game();
-    run(g, { type: 'buyDecoration', id: 'bench' });
+    const at = room(g, 'toadstool')[0]!;
     g.state.decor.placed.push(...Array.from({ length: 33 }, () => ({ id: 'bench', x: 0, y: 0 })));
-    g.state.decor.owned.bench = 99;
-    expect(run(g, { type: 'placeDecoration', id: 'bench', ...room(g, 'bench')[0]! })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'gardenFull' }]);
+    expect(run(g, { type: 'placeDecoration', id: 'toadstool', ...at, buy: true })).toEqual([{ type: 'rejected', command: 'placeDecoration', reason: 'gardenFull' }]);
   });
 
   it('is there again when the game is loaded, empty places and all', () => {
     const g = game();
-    run(g, { type: 'buyDecoration', id: 'swing' });
-    run(g, { type: 'placeDecoration', id: 'swing', ...room(g, 'swing')[0]! }, { type: 'storeDecoration', site: BENCH });
+    run(g, { type: 'placeDecoration', id: 'toadstool', ...room(g, 'toadstool')[0]!, buy: true }, { type: 'storeDecoration', site: BENCH });
     run(g, { type: 'moveDecoration', site: POND, ...room(g, 'shallow_pond', POND)[0]! });
     const again = game(g.persisted());
     expect(again.state.decor).toEqual(g.state.decor);

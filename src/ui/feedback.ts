@@ -164,7 +164,7 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
     case 'cost':
       return currency === 'materials' ? 'Not enough Materials.' : currency === 'potatokens' ? 'Not enough Potatokens.' : 'Not enough currency.';
     case 'maxLevel':
-      return command === 'buyDecoration' ? 'You have as many of these as the garden needs.' : 'This building is fully upgraded.';
+      return 'This building is fully upgraded.';
     case 'full':
       return 'Garden is full. Make room for a kid.';
     case 'noRoom':

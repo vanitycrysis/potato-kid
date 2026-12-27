@@ -163,13 +163,18 @@
     "happyMultiplier": 1.25,
     "mostPlaced": 40,
     "shop": {
-      "bench": { "price": 250, "most": 4 },
-      "sitting_log": { "price": 250, "most": 4 },
-      "picnic_blanket": { "price": 400, "most": 4 },
-      "flower_bench": { "price": 700, "most": 4 },
-      "bird_bath": { "price": 1200, "most": 3 },
-      "shallow_pond": { "price": 3000, "most": 2 },
-      "swing": { "price": 5000, "most": 2 }
+      "daisy_pot": 6,
+      "carp_windsock": 36,
+      "toadstool": 72,
+      "book_swap": 108,
+      "deck_chair": 144,
+      "berry_barrow": 180,
+      "party_flags": 288,
+      "shell_pool": 432,
+      "rabbit_topiary": 576,
+      "hay_wagon": 648,
+      "moon_cradle": 972,
+      "rose_pavilion": 2592
     }
   },
   "wishes": { "maxOpen": 3, "everySeconds": 3600, "openRiddles": 3, "potatokens": 1 },

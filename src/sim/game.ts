@@ -99,12 +99,17 @@ export type Command =
   | { type: 'emptyField'; field: number; kidIds?: number[] }
   /** Name a kid for Materials (D-057), or clear its name (`null`), which is free. */
   | { type: 'name'; kidId: number; name: string | null }
-  /** Buy a decoration with Materials (D-130): it is put away until it is placed. */
-  | { type: 'buyDecoration'; id: string }
-  /** Put one the player has where there is room, move one that stands at place `site`, or put it away. */
-  | { type: 'placeDecoration'; id: string; x: number; y: number }
+  /**
+   * Put a decoration where there is room (D-130): one the player has, or a new one, bought only if
+   * it stands. Move one that stands at place `site`, or put it away.
+   */
+  | { type: 'placeDecoration'; id: string; x: number; y: number; buy?: true }
   | { type: 'moveDecoration'; site: number; x: number; y: number }
-  | { type: 'storeDecoration'; site: number };
+  | { type: 'storeDecoration'; site: number }
+  /** The player has one in the hand: its kids hop off, and nobody sits down there. null: let go. */
+  | { type: 'holdDecoration'; site: number | null }
+  /** Take the last of these back; what was bought is paid back. */
+  | { type: 'undoDecoration' };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -309,8 +314,8 @@ export type GameEvent =
   /** A kind of kid gained its nth heart (D-130), by what was done for this kid of it. */
   | { type: 'heart'; kid: KidRef; heart: number }
   /** Decorations (D-130): `site` is the place in the garden. */
-  | { type: 'decorationBought'; id: string }
-  | { type: 'decorationPlaced' | 'decorationMoved' | 'decorationStored'; id: string; site: number }
+  | { type: 'decorationPlaced'; id: string; site: number; paid: number }
+  | { type: 'decorationMoved' | 'decorationStored' | 'decorationUndone'; id: string; site: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -501,7 +506,7 @@ export class Game {
       pantry: {},
       wishes: noWishes(content.balance.wishes.everySeconds),
       friendship: {},
-      decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })) },
+      decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })), recent: [] },
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -599,6 +604,11 @@ export class Game {
   /** Whether decoration `id` may stand there, or why not (D-130): the drag asks as it goes. */
   decorMisfit(id: string, x: number, y: number, site: number | null = null): Misfit | null {
     return this.decor?.misfit(id, { x, y }, site) ?? null;
+  }
+
+  /** Whether the garden's last change can be taken back. */
+  get decorUndoable(): boolean {
+    return this.decor?.undoable ?? false;
   }
 
   /** How many of a decoration are put away. */
@@ -771,6 +781,7 @@ export class Game {
     this.wishes.step(dt, events);
     // After the wishes: one granted counts toward its kind's hearts.
     this.friendship.step(dt, events);
+    for (const e of [...events]) if (e.type === 'heart') this.decor?.keepsake(e.kid.type);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -921,10 +932,10 @@ export class Game {
         this.farming.unfarm(c, events);
         continue;
       }
-      if (c.type === 'buyDecoration' || c.type === 'placeDecoration' || c.type === 'moveDecoration' || c.type === 'storeDecoration') {
-        this.decor?.apply(c, events);
-        // A kid in the hand has no seat to go back to any more.
-        if (c.type !== 'buyDecoration') for (const [id, l] of this.lifted) if (this.state.decor.placed[l.visit.site] == null || (c.type === 'moveDecoration' && c.site === l.visit.site)) this.lifted.delete(id);
+      if (c.type === 'placeDecoration' || c.type === 'moveDecoration' || c.type === 'storeDecoration' || c.type === 'holdDecoration' || c.type === 'undoDecoration') {
+        const site = this.decor?.apply(c, events) ?? null;
+        // A kid in the hand has no seat to go back to there any more.
+        for (const [id, l] of this.lifted) if (l.visit.site === site) this.lifted.delete(id);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);

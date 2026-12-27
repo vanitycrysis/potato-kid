@@ -1,3 +1,4 @@
+import type { DecorCommand } from '../sim/decor';
 import { type Application, Container, type FederatedPointerEvent, Graphics } from 'pixi.js';
 import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
 import type { MapOptions } from '../content/artRules';
@@ -543,7 +544,7 @@ export class MapScene {
   command(
     cmd: Extract<
       Command,
-      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'buyDecoration' | 'placeDecoration' | 'moveDecoration' | 'storeDecoration' }
+      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | DecorCommand['type'] }
     >,
   ): void {
     this.pending.push(cmd);
