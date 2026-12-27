@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boot } from './helpers';
+import { boot, frames } from './helpers';
 
 // Wishes on the screen (D-130): the bubble over a kid, its page, the note and the Notebook's page.
 test.use({ viewport: { width: 412, height: 891 } });
@@ -40,6 +40,36 @@ test('a bubble over the kid shows its wish, and a tap on it opens the kid', asyn
   await shot(page, 'kid');
 });
 
+test('zoomed out, a press on a bubble is its kid’s, not a neighbour’s whose target reaches there (Codex review, #172)', async ({ page }) => {
+  const id = await wishing(page, 'flower', { kind: 'food', food: 'berry_jam' });
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('[data-row=mapview]').click();
+  const out = page.getByRole('button', { name: 'Zoom out' });
+  while ((await out.getAttribute('aria-disabled')) !== 'true') await out.click();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect.poll(() => bubble(page, id)).not.toBeNull();
+  const { rect: r } = (await bubble(page, id))!;
+  // A Mini whose drawn body ends just beside the bubble: its 44 px target reaches onto it.
+  const near = await page.evaluate(
+    ({ x, y, at }) => {
+      const pk = window.__PK__!;
+      const [a, b] = [pk.worldToScreen(at.x, at.y), pk.worldToScreen(at.x + 100, at.y)];
+      const k = (b.x - a.x) / 100;
+      return pk.debugAdd!('plain', at.x + (x - a.x) / k, at.y + (y - a.y) / k, { body: 'round', scale: 0.5 });
+    },
+    { x: r.right + 12, y: r.bottom - 6, at: ALONE },
+  );
+  await expect.poll(() => bubble(page, id)).not.toBeNull();
+  await page.waitForTimeout(300);
+  // Down for a few frames, as a finger is: what is drawn meanwhile must not change whose tap it is.
+  await page.mouse.move(r.right - 3, r.bottom - 14);
+  await page.mouse.down();
+  await frames(page, 4);
+  await page.mouse.up();
+  await expect(page.getByRole('dialog', { name: 'Flower Kid' })).toBeVisible();
+  expect(near).not.toBe(id);
+});
+
 test('fed what it wished for, the kid says thanks on its page and gives a clue, once', async ({ page }) => {
   const id = await wishing(page, 'flower', { kind: 'food', food: 'berry_jam' });
   const { rect: r } = await expect.poll(() => bubble(page, id)).not.toBeNull().then(async () => (await bubble(page, id))!);
@@ -73,7 +103,8 @@ test('granted on the map, a note gives the clue, stays to be read, and leads to 
     window.__PK__!.debugCommand!({ type: 'name', kidId: k, name: 'Posy' });
   }, id);
   const note = page.locator('.wish-note');
-  await expect(note).toContainText('Wish granted');
+  // The milestone of the kids found above may be up first.
+  await expect(note).toContainText('Wish granted', { timeout: 10_000 });
   await expect(note).toContainText('New recipe clue');
   await expect.poll(() => bubble(page, id)).toBeNull();
   await page.waitForTimeout(700);

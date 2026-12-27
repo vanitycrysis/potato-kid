@@ -152,6 +152,8 @@ export function migrations(content: Content): Record<number, Migration> {
       const from = (state as { cosmeticRngState?: number }).cosmeticRngState ?? 0;
       return { ...(state as object), wishRngState: (from ^ 0xc2b2ae35) >>> 0, wishes: { open: [], progress: everySeconds, granted: 0, clues: [] } };
     },
+    // Schema 18 (D-130): a lesson about wishes, an id an older build refuses. Nothing to change.
+    17: (state) => state,
   };
 }
 

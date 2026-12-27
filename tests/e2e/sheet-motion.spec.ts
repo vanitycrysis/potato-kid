@@ -29,7 +29,7 @@ test('the Notebook counts the pantry while it is open', async ({ page }) => {
   await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => window.__PK__!.debugGive!({ pantry: { apple: 2 } }));
   await page.locator('[data-nav=notebook]').click();
-  const note = page.locator('.sheet[role=dialog] .notebook-note');
+  const note = page.locator('.sheet[role=dialog] [data-row=pantry] .notebook-note');
   await expect(note).toHaveText('2 bites stored');
   await page.evaluate(() => window.__PK__!.debugGive!({ pantry: { apple: 3 } }));
   await expect(note).not.toHaveText('2 bites stored');

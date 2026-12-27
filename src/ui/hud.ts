@@ -842,7 +842,8 @@ export class Hud {
         item.kind === 'planted' ? this.sentHomeCard(item) : item.kind === 'wish' ? this.wishNote(item) : { item, node: this.card(item, text), remaining: FEEDBACK_MS, notBefore };
       // Refusals are never dropped: they wait like any card, but ahead of rewards.
       const firstReward = this.queue.findIndex((c) => c.item.kind !== 'refusal');
-      if (item.kind === 'refusal' && firstReward >= 0) this.queue.splice(firstReward, 0, card);
+      // A wish come true goes before other good news: it belongs to what the player just did (D-130).
+      if ((item.kind === 'refusal' || item.kind === 'wish') && firstReward >= 0) this.queue.splice(firstReward, 0, card);
       else this.queue.push(card);
     }
   }
