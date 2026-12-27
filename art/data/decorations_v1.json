@@ -165,6 +165,102 @@
       "shadow": [0, -9, 58, 15],
       "solid": [-51, -33, 51, 0],
       "seats": []
+    },
+    "keepsake_blizzard": {
+      "name": "Map sledge",
+      "shadow": [0, -13, 56, 15],
+      "solid": [-46, -39, 46, 0],
+      "seats": []
+    },
+    "keepsake_builder": {
+      "name": "Practice bridge",
+      "shadow": [0, -8, 63, 14],
+      "solid": [-55, -34, 55, 0],
+      "seats": []
+    },
+    "keepsake_forge": {
+      "name": "Frog latch",
+      "shadow": [0, -6, 37, 11],
+      "solid": [-27, -26, 27, 0],
+      "seats": []
+    },
+    "keepsake_kite": {
+      "name": "Borrowed string",
+      "shadow": [0, -8, 52, 13],
+      "solid": [-43, -36, 43, 0],
+      "seats": []
+    },
+    "keepsake_hero": {
+      "name": "Pantry medal",
+      "shadow": [0, -5, 34, 10],
+      "solid": [-20, -22, 20, 0],
+      "seats": []
+    },
+    "keepsake_sundae": {
+      "name": "Half-price chair",
+      "shadow": [0, -8, 57, 14],
+      "solid": [-47, -33, 47, 0],
+      "seats": []
+    },
+    "keepsake_raincloud": {
+      "name": "Breakfast jug",
+      "shadow": [0, -7, 44, 13],
+      "solid": [-36, -31, 36, 0],
+      "seats": []
+    },
+    "keepsake_glassblower": {
+      "name": "Leaning vase",
+      "shadow": [0, -6, 49, 12],
+      "solid": [-44, -24, 44, 0],
+      "seats": []
+    },
+    "keepsake_tea": {
+      "name": "Crumb procession",
+      "shadow": [0, -10, 62, 15],
+      "solid": [-56, -32, 56, 0],
+      "seats": []
+    },
+    "keepsake_cocoa": {
+      "name": "Aunt May’s portrait",
+      "shadow": [0, -6, 43, 11],
+      "solid": [-34, -22, 34, 0],
+      "seats": []
+    },
+    "keepsake_cactus": {
+      "name": "Porch divider",
+      "shadow": [0, -10, 62, 15],
+      "solid": [-56, -30, 56, 0],
+      "seats": []
+    },
+    "keepsake_mushroom": {
+      "name": "Mossback",
+      "shadow": [0, -6, 54, 12],
+      "solid": [-44, -32, 44, 0],
+      "seats": []
+    },
+    "keepsake_potter": {
+      "name": "Thumb nest",
+      "shadow": [0, -8, 52, 14],
+      "solid": [-44, -38, 44, 0],
+      "seats": []
+    },
+    "keepsake_crystal": {
+      "name": "Paw prism",
+      "shadow": [0, -12, 62, 17],
+      "solid": [-55, -36, 55, 0],
+      "seats": []
+    },
+    "keepsake_blacksmith": {
+      "name": "Shod rocking horse",
+      "shadow": [0, -8, 57, 14],
+      "solid": [-48, -33, 48, 0],
+      "seats": []
+    },
+    "keepsake_lighthouse": {
+      "name": "Fog sign",
+      "shadow": [0, -6, 32, 11],
+      "solid": [-19, -25, 19, 0],
+      "seats": []
     }
   }
 }
