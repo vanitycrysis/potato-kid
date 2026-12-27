@@ -7,8 +7,8 @@ import type { Candidate, Rect } from './nameplates';
 // the world and under the HUD, like the nicknames. The same size at every zoom. It is a picture: a
 // tap on it is a tap on its kid (`at`).
 
-/** The bubble, CSS px (Astra's `wish_bubble` at 38 × 43), and its place over the kid; `target`: what a tap on it hits. */
-export const BUBBLE = { width: 38, height: 43, gap: 2, clear: 2, finger: 44, target: 44 } as const;
+/** The bubble, CSS px (Astra's `wish_bubble` at 38 × 45), and its place over the kid; `target`: what a tap on it hits. */
+export const BUBBLE = { width: 38, height: 45, gap: 2, clear: 2, finger: 44, target: 44 } as const;
 /** How far over its place it may stand, CSS px, when that is taken. */
 const LIFTS = [0, 12, 24] as const;
 /** One that was in the way shows again only after this long clear, so it never flickers. */

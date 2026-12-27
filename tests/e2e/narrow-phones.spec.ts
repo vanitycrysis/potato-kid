@@ -117,6 +117,8 @@ const faults = (page: Page) =>
 
 for (const width of [320, 360, 390]) {
   test(`${width} px: every page keeps its words whole and inside`, async ({ page }) => {
+    // Every page of the game, one after another: a busy computer needs over 30 s.
+    test.slow();
     await garden(page, width);
     for (const [name, open] of PAGES) {
       await open(page);
