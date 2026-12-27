@@ -425,3 +425,32 @@ test('a second finger on a pressed piece zooms and moves nothing, and a press st
   expect(await bench()).toEqual(held);
   await page.mouse.up();
 });
+
+test('moved by keys, a bench lets its kid off too, and is free to sit on again when it is left (Codex review, #174)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const id = await page.evaluate((b) => {
+    window.__PK__!.centerOn(b.x, b.y + 200);
+    return window.__PK__!.debugAdd!('plain', b.x - 98, b.y + 125);
+  }, BENCH);
+  await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+  const kid = () => page.evaluate((k) => window.__PK__!.kids().find((q) => q.id === k)!, id);
+  const sit = async () => {
+    const k = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
+    const seat = await page.evaluate((b) => window.__PK__!.worldToScreen(b.x - 98, b.y - 44), BENCH);
+    await drag(page, { x: k.x, y: k.y - 20 }, seat);
+    await expect.poll(async () => (await kid()).activity).toBe('visit');
+  };
+  await sit();
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  await page.getByRole('dialog', { name: 'Decorations' }).getByRole('button', { name: 'Find Bench in the garden' }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  await expect(note).toContainText('Bench');
+  await note.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(async () => (await kid()).activity).not.toBe('visit');
+  await note.getByRole('button', { name: 'Leave here' }).click();
+  await note.getByRole('button', { name: 'Done' }).click();
+  expect(await page.evaluate(() => window.__PK__!.garden()[0])).toEqual({ id: 'bench', ...BENCH });
+  await sit();
+});
