@@ -25,6 +25,7 @@ import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
+import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
 
 /** Player input, applied at the start of the next sim step. */
@@ -291,8 +292,12 @@ export type GameEvent =
   | { type: 'upgraded'; building: BuildingId; level: number }
   | { type: 'biasSet'; kidType: KidId | null }
   | { type: 'rejected'; command: Command['type']; reason: RejectReason }
+  /** A kid has a wish (D-130). */
+  | { type: 'wished'; wish: Wish }
+  /** Its wish came true: the clue it gave, as it is now, or the Potatokens instead. */
+  | { type: 'wishGranted'; wish: Wish; kid: KidRef; clue: Clue | null; potatokens: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
-  | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' };
+  | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
 /**
  * Everything a save needs (plan §4). The world's bounds and scenery come from the map
@@ -307,6 +312,8 @@ export interface GameState {
   cosmeticRngState: number;
   /** Separate stream for which type the Garden spawns next, independent of wandering and cosmetics. */
   spawnRngState: number;
+  /** Separate stream for wishes and clues (D-130). */
+  wishRngState: number;
   /** Seconds accumulated toward the next spawn, in [0, interval]. Persisted (plan §3). */
   spawnProgress: number;
   /** Garden spawns so far, online and offline: the first few make the tutorial (D-052). */
@@ -317,6 +324,8 @@ export interface GameState {
   fields: Field[];
   /** Whole bites of each food, from the fields (D-069). */
   pantry: Record<string, number>;
+  /** Open wishes, and the clues they gave (D-130). */
+  wishes: WishState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -402,6 +411,7 @@ export class Game {
   private readonly rng: Rng;
   private readonly cosmetic: Rng;
   private readonly spawnRng: Rng;
+  private readonly wishRng: Rng;
   private readonly recipes: Map<string, KidId>;
   private readonly spawnTable: { id: KidId; weight: number }[];
   private readonly tiers: Map<KidId, number>;
@@ -420,6 +430,7 @@ export class Game {
   private readonly ctx: SimContext;
   private readonly planting: Planting;
   private readonly farming: Farming;
+  private readonly wishes: Wishes;
 
   constructor(
     private readonly content: Content,
@@ -431,6 +442,7 @@ export class Game {
     this.rng = createRng(seed);
     this.cosmetic = createRng((seed ^ 0x9e3779b9) >>> 0);
     this.spawnRng = createRng((seed ^ 0x85ebca6b) >>> 0);
+    this.wishRng = createRng((seed ^ 0xc2b2ae35) >>> 0);
     this.recipes = new Map(content.recipes.map((r) => [pairKey(r.a, r.b), r.result]));
     this.spawnTable = Object.entries(content.balance.spawnWeights).map(([id, weight]) => ({ id, weight }));
     this.tiers = new Map(content.kids.map((k) => [k.id, k.tier]));
@@ -451,11 +463,13 @@ export class Game {
       rngState: this.rng.state,
       cosmeticRngState: this.cosmetic.state,
       spawnRngState: this.spawnRng.state,
+      wishRngState: this.wishRng.state,
       spawnProgress: 0,
       gardenSpawns: 0,
       plots: Array.from({ length: content.balance.planting.startPlots }, () => ({ seed: null })),
       fields: [],
       pantry: {},
+      wishes: noWishes(content.balance.wishes.everySeconds),
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -482,6 +496,7 @@ export class Game {
     };
     this.planting = new Planting(this.ctx);
     this.farming = new Farming(this.ctx, options.fieldBays ?? []);
+    this.wishes = new Wishes(this.ctx, this.sites, this.wishRng, (n, events) => this.earn(n, 'wish', events));
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -541,6 +556,8 @@ export class Game {
     this.rng.setState(copy.rngState);
     this.cosmetic.setState(copy.cosmeticRngState);
     this.spawnRng.setState(copy.spawnRngState);
+    this.wishRng.setState(copy.wishRngState);
+    this.wishes.settle();
   }
 
   /**
@@ -704,6 +721,8 @@ export class Game {
     // Started seeds grow; a ready one waits for the player's tap (D-088).
     this.planting.advance(dt);
     this.advanceSpawn(dt, events);
+    // Last: what this step did may have granted a wish (D-130).
+    this.wishes.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -791,6 +810,8 @@ export class Game {
         this.ctx.isRecipe,
       );
     }
+    // Wishes come while away too, from the kids here now (D-130).
+    this.wishes.advance(away, []);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
@@ -1431,7 +1452,7 @@ export class Game {
     return this.content.balance.economy.dexMilestones.filter((m) => n >= m.kids).length;
   }
 
-  private earn(potatokens: number, reason: 'discovery' | 'milestone', events?: GameEvent[]): void {
+  private earn(potatokens: number, reason: 'discovery' | 'milestone' | 'wish', events?: GameEvent[]): void {
     if (potatokens <= 0) return;
     this.state.potatokens += potatokens;
     events?.push({ type: 'earned', potatokens, reason });
@@ -1441,6 +1462,7 @@ export class Game {
     this.state.rngState = this.rng.state;
     this.state.cosmeticRngState = this.cosmetic.state;
     this.state.spawnRngState = this.spawnRng.state;
+    this.state.wishRngState = this.wishRng.state;
   }
 }
 

@@ -162,6 +162,18 @@ export interface FeedingBalance {
   favouriteMultiplier: number;
 }
 
+/** Wishes (D-130): small requests from kids that give clues to recipes. */
+export interface WishBalance {
+  /** Wishes open at once; 0 turns them off. */
+  maxOpen: number;
+  /** Seconds between two new ones, online and offline, while there is a place. */
+  everySeconds: number;
+  /** Riddles open before a clue goes further with one instead of starting another. */
+  openRiddles: number;
+  /** Potatokens for a wish when there is no clue to give. */
+  potatokens: number;
+}
+
 /** Naming (D-057): what a name costs and how long it may be. */
 export interface NamingBalance {
   price: number;
@@ -192,6 +204,7 @@ export interface Balance {
   farming: FarmingBalance;
   naming: NamingBalance;
   decorations: DecorationBalance;
+  wishes: WishBalance;
 }
 
 export interface Content {

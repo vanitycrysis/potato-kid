@@ -1,39 +1,66 @@
-# The next phase (proposal, 2026-12-26)
+# The next phase: reasons to come back
 
-**For the owner to approve or change. Nothing here has started.** It begins when the MVP is approved (gate 4, `PROJECT_BRIEF.md`). It builds on decisions already made: about 500 kids in the long run, in waves (D-046, D-081), the trophy map (D-064) and the rewarded ad (D-102).
+The owner asked for this plan and for the work to start on 2026-12-26 (D-130, D-131). The garden stays the heart of the game. Everything here either gives a player something to do in it, or something to bring home to it.
 
-## Where the game is
-
-The MVP's features are all built, and most of the polish that was planned for later is already in: the new map, Field notes, motion, the page turn. There are 98 kids and 62 recipes. As far as these pages show, only the owner has played it, and it cannot be put in a store yet.
-
-## The aim
-
-**Let people who have never seen the game play it for two weeks, and give them enough to find in that time.**
+**What each part is for:** wishes bring a player back today, friendship over weeks, the garden of their own over months, and trails are the side activity that feeds all three.
 
 ## The steps
 
-| | Step | What it is | Done when |
-|---|---|---|---|
-| 0 | **Finish the playtest** | The owner's notes from playing, in small rounds, one build for each | The owner approves the MVP |
-| 1 | **Smooth on the phone** | Measure frame time, heat and battery on the S26 Ultra with a full map, find the short hitch about 13 seconds after the start, and settle the outlines (LINE-BOIL, SHIMMER) | No visible hitch in ten minutes of play on the device |
-| 2 | **Pacing** | Run the simulator again for the first hour, day and two weeks, beside what the owner really had after the same time. Fix where a player waits with nothing to do | Something new to do or find in every session of the first two weeks |
-| 3 | **Content, wave 1** | About 40 new kids with recipes (98 → about 140), most of them low and middle tiers, where a new player looks first. In batches of eight, sketches to the owner first if they like. Accordion's place (NEW-SPECIAL) is in it | All are in the game, on the permanent art check |
-| 4 | **Ready for testers** | The app's icon, name and start screen; a version number that goes up; saves that survive a new phone; a way to send a problem report; a privacy page; the store's own forms and pictures | A closed test on Google Play that friends can install |
-| 5 | **The closed test** | Two weeks with 12 or more people. Their questions and what they got stuck on decide wave 2 | The owner has a short report |
+Each step is its own set of pull requests and ends with a build for the owner. Numbers are starting values, to be tuned with the simulator and by playing.
 
-Steps 1 and 2 come first because they can change what the rest should be. Codex can draw step 3 while Claude does 1, 2 and 4, so they overlap.
+| | Step | Done when |
+|---|---|---|
+| 1 | **Wishes and clues** | There is nearly always a wish to grant, and a clue leads a player to a recipe without giving it away |
+| 2 | **Friendship** | Every kind of kid has hearts that fill, survive a fusion, and unlock something at each heart |
+| 3 | **A garden of your own** | The player buys decorations, places and moves them, and kids use them |
+| 4 | **Surprises** | Something is different on most days: rain, a visitor, a kid of the weather |
+| 5 | **Trails, the trial** | One trail, 12 kids, five enemies. **The owner plays it and says whether it is fun.** Nothing more of it is built before that |
+| 6 | **Trails, in full** | All 98 kids have an ability, several trails, and rewards found nowhere else |
 
-## After that, in this order
+A garden of your own moved ahead of surprises: trails and visitors need decorations to give.
 
-1. **Trophy map** (D-064): the long goal for dedicated players. It needs a design and a price, and it is worth more once people own specials to show.
-2. **Rewarded ad** (D-102): only when there are players; it needs the owner's ad account.
-3. **Content, wave 2**, and small seasonal kids if the testers ask for more to find.
+Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch about 13 seconds after the start, the outlines), and the pacing of the first two weeks.
 
-Not planned: expeditions (D-065) and starting over for a bonus ("prestige"). Both change what the game is, so they should wait for what testers say.
+### 1. Wishes and clues
 
-## What is needed from the owner
+- **A wish** is a small request from one kid on the map, shown by a bubble over it, on its page and in Field notes. Up to three are open; a new one comes about every hour, also while the player is away. They start after the first fusion.
+- **What a kid wishes for** fits who it is, and is always possible with what the player has: its favourite food (once there is a field or a bite of it), a seat on one of the decorations, a seat beside a certain other kid, or a name.
+- **Nothing is lost by not granting one.** No timer, no sad kid. If the kid leaves the map, another of its kind takes the wish over; without one it goes, and a new one comes.
+- **The reward is a clue** to a recipe the player has not found, whose parents they have both met. The first clue shows one parent and a riddle. The second shows three kids, one of which is the other parent. The player still makes the discovery. With no clue left to give, it is a Potatoken.
+- A clue about the wishing kid's own recipes comes first.
 
-1. Approval of the MVP, when the playing is done.
-2. A yes or a change to this plan: above all, whether **testers** are the aim, or **more kids first**.
-3. For step 4: a Google Play developer account. A personal account made after 13 November 2023 must first run a closed test in which at least 12 testers stay for 14 days in a row ([Google's rule](https://support.google.com/googleplay/android-developer/answer/14151465), read on 2026-12-26).
-4. For step 3, if they like: three favourite and three least favourite kids (O-007), which would guide the new ones.
+### 2. Friendship
+
+- Hearts belong to the **kind** of kid, not to one kid, so fusing or planting never costs any.
+- They fill from wishes, favourite food, seats and names. Five hearts for each kind.
+- Hearts unlock, in order: a line about it, a second habit or a new pose on its page, a short story, a keepsake for the garden, a golden frame in the Dex.
+- Hearts are also what makes a kind stronger on trails.
+
+### 3. A garden of your own
+
+- The player buys decorations with Materials, places them where there is room, and moves them. The seven there now can be moved too.
+- Some are only found: from friendship, visitors and trails.
+- The trophy map (D-064) belongs here, later.
+
+### 4. Surprises
+
+- Weather that changes the light and what kids do; a visitor at the gate with a small trade or a wish; a kind of kid that comes only in some weather.
+- Never a streak, never a loss for staying away (D-080).
+
+### 5 and 6. Trails
+
+An idle battler (owner, D-131), as a side activity.
+
+- **A team of four** walks a trail and fights by itself, also while the app is closed. What it finds piles up until the player collects it. Enemies are bugs and foods in the same doodle style.
+- **Watching is worth it:** each kid's ability charges, and the player taps to use it at the right moment, or leaves it to the kids.
+- **Every kid has an ability of its own**, built from shared parts (hit, shield, heal, slow, stun, boost) with its own twist, name and animation. Specials and Rares have ones that bend the rules.
+- **Recipes are team moves:** two kids whose recipe the player has found can attack together.
+- **Friendship is the level.** Abilities and team moves count for more than tier, so a Fire Kid stays useful. A simulator plays thousands of battles to check it: no team of four may win everywhere.
+- **No kid is lost or hurt.** A beaten one flops over, naps and comes home.
+- **Worth it:** trails give what the garden can't. Decorations and keepsakes from each place, seeds that better a plot's chance of a Special or Rare, clues, friends who come to visit, and later kids found only there. Each trail shows what waits at its end. Materials are few, so that trails never become the way to earn.
+
+## After that
+
+A closed test with players who have never seen the game (icon, start screen, version numbers, moving a save to a new phone, a problem report, a privacy page). A personal Google Play account made after 13 November 2023 must first have at least 12 testers for 14 days in a row ([Google's rule](https://support.google.com/googleplay/android-developer/answer/14151465), read on 2026-12-26). Then the rewarded ad (D-102), and more kids in waves: 98 are enough for now, not in general (D-130).
+
+Not planned: daily streaks, and starting over for a bonus ("prestige").

@@ -145,6 +145,13 @@ export function migrations(content: Content): Record<number, Migration> {
       }
       return s;
     },
+    // Schema 17 (D-130): wishes and clues. None yet; the first comes soon after loading, if the
+    // player has found a recipe. Its random stream starts from the save's own.
+    16: (state) => {
+      const { everySeconds } = content.balance.wishes;
+      const from = (state as { cosmeticRngState?: number }).cosmeticRngState ?? 0;
+      return { ...(state as object), wishRngState: (from ^ 0xc2b2ae35) >>> 0, wishes: { open: [], progress: everySeconds, granted: 0, clues: [] } };
+    },
   };
 }
 
