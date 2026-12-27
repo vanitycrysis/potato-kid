@@ -191,6 +191,8 @@ export function migrations(content: Content): Record<number, Migration> {
       const s = state as { trail: { bag: object } };
       return { ...s, trail: { ...s.trail, where: 'bramble_lane', rest: {}, next: null, bag: { ...s.trail.bag, specials: [] } } };
     },
+    // Schema 27 (D-139): Lily Pad Kid. Nothing changes; a build that doesn't know them must refuse the save.
+    26: (state) => state,
   };
 }
 

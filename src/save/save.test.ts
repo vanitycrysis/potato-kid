@@ -1037,6 +1037,18 @@ describe('schema 26: several trails (D-139)', () => {
   });
 });
 
+describe('schema 27: Lily Pad Kid (D-139)', () => {
+  it('a save of before is the same after; one that has met them is not for an older build', async () => {
+    const now = newGame().persisted();
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(26, 4, 1, now));
+    expect((await new SaveManager(storage, content).load()).state).toEqual(now);
+    storage.data.set('slotA', encode(SAVE_SCHEMA, 5, 1, { ...now, trail: { ...now.trail, bag: { ...now.trail.bag, specials: ['lily_pad'] } } }));
+    const older = await new SaveManager(storage, content, { schema: 26 }).load();
+    expect(older.mode).toBe('readOnly');
+  });
+});
+
 describe('the introduction and lessons (schema 12, D-086, GUI_MVP §27.3)', () => {
   const fresh = () => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 2000, maxY: 2000 }, spawnAt: { x: 1000, y: 300 } }, 1).persisted();
 

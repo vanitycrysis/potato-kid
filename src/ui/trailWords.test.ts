@@ -94,6 +94,25 @@ describe('the trail’s words (D-137)', () => {
     expect(said('rubber_duck', 5, 'throw')).toContain(words.foes.dart!.advice!.throw!.rubber_duck);
   });
 
+  it('still says what helps when whoever gathers itself is slowed (Codex review, #186)', () => {
+    const lily = defs[1]!;
+    const battle = new Battle(lily, team(['plain', 'fire', 'stone', 'snow']), 11, null);
+    const lit = () => battle.friends.forEach((b) => Object.assign(b, { charge: b.kind === 'stone' ? lily.friends.stone!.charge : 0, ready: 0, energy: b.most }));
+    while (battle.warning?.act.do !== 'jump') {
+      lit();
+      battle.step([]);
+    }
+    lit();
+    // Two seconds and more to go at that pace: as long as a wall stands.
+    const left = (battle.warning.left = 1.3);
+    for (const f of battle.foes) Object.assign(f, { slow: { by: 0.45, left: 9 }, shield: null });
+    expect(battle.ahead(null)!.harm).toBeGreaterThan(10);
+    expect(battle.ahead(2)!.harm).toBeLessThan(battle.ahead(null)!.harm - 10);
+    // Only a copy was played.
+    expect(battle.warning.left).toBe(left);
+    expect(adviceLine({ ...names, def: lily }, battle)).toBe(words.foes.admiral!.advice!.jump!.stone);
+  });
+
   it('says a trick by its name, and what a team move is', () => {
     const four: KidId[] = ['fire', 'water', 'wind', 'stone'];
     const tricked = until(four, 2, (_, e) => e.some((x) => x.type === 'trick'));
