@@ -363,6 +363,108 @@
       "shadow": [2, -5, 38, 10],
       "solid": [-26, -20, 26, 0],
       "seats": []
+    },
+    "keepsake_steamboat": {
+      "name": "Paddle ticket mill",
+      "shadow": [0, -10, 60, 15],
+      "solid": [-52, -32, 52, 0],
+      "seats": []
+    },
+    "keepsake_lifeguard": {
+      "name": "Towel tent",
+      "shadow": [0, -10, 64, 17],
+      "solid": [-56, -37, 56, 0],
+      "seats": []
+    },
+    "keepsake_kiln": {
+      "name": "Key tile",
+      "shadow": [0, -7, 53, 12],
+      "solid": [-46, -28, 46, 0],
+      "seats": []
+    },
+    "keepsake_aurora": {
+      "name": "Dusk ribbon",
+      "shadow": [0, -6, 61, 10],
+      "solid": [-51, -18, 51, 0],
+      "seats": []
+    },
+    "keepsake_bee": {
+      "name": "Honey trail",
+      "shadow": [0, -23, 65, 29],
+      "solid": [-56, -53, 56, 0],
+      "seats": []
+    },
+    "keepsake_sleepy": {
+      "name": "Bed boat",
+      "shadow": [0, -8, 47, 15],
+      "solid": [-38, -36, 38, 0],
+      "seats": []
+    },
+    "keepsake_umbrella": {
+      "name": "Cherry catcher",
+      "shadow": [0, -7, 43, 13],
+      "solid": [-31, -28, 31, 0],
+      "seats": []
+    },
+    "keepsake_festival": {
+      "name": "Ribbon gate",
+      "shadow": [0, -6, 65, 11],
+      "solid": [-56, -21, 56, 0],
+      "seats": []
+    },
+    "keepsake_observatory": {
+      "name": "Six-legged moon",
+      "shadow": [-2, -8, 47, 14],
+      "solid": [-38, -30, 38, 0],
+      "seats": []
+    },
+    "keepsake_botanical_garden": {
+      "name": "Feather label",
+      "shadow": [1, -5, 23, 8],
+      "solid": [-10, -15, 10, 0],
+      "seats": []
+    },
+    "keepsake_moon_garden": {
+      "name": "Silver heel",
+      "shadow": [0, -29, 66, 36],
+      "solid": [-55, -69, 55, 0],
+      "seats": []
+    },
+    "keepsake_patisserie": {
+      "name": "Liz in icing",
+      "shadow": [0, -9, 46, 14],
+      "solid": [-37, -27, 37, 0],
+      "seats": []
+    },
+    "keepsake_winter_market": {
+      "name": "Mitten stall",
+      "shadow": [0, -8, 57, 14],
+      "solid": [-50, -32, 50, 0],
+      "seats": []
+    },
+    "keepsake_harbor": {
+      "name": "Walking dinghy",
+      "shadow": [0, -16, 60, 22],
+      "solid": [-46, -42, 46, 0],
+      "seats": []
+    },
+    "keepsake_sky_fair": {
+      "name": "Pigeon portrait",
+      "shadow": [0, -4, 24, 9],
+      "solid": [-11, -16, 11, 0],
+      "seats": []
+    },
+    "keepsake_rescue_station": {
+      "name": "Sandal rack",
+      "shadow": [0, -6, 46, 11],
+      "solid": [-37, -19, 37, 0],
+      "seats": []
+    },
+    "keepsake_sculpture_park": {
+      "name": "Visiting plinth",
+      "shadow": [0, -15, 61, 21],
+      "solid": [-52, -48, 52, 0],
+      "seats": []
     }
   }
 }
