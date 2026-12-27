@@ -13,8 +13,8 @@ export interface SheetSpec {
   title: string;
   /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx); a panel is as tall as what it says, up to it. */
   requestedHeight: number;
-  /** A loose note instead of the bound book (Welcome back). */
-  look?: 'panel';
+  /** A loose note instead of the bound book: over the garden (Welcome back), or in the tray's place, the garden in view (a visitor). */
+  look?: 'panel' | 'note';
   /** Called every frame while open, so live values (balances, levels) stay current. */
   update?: () => void;
   /** Escape: the sheet's own step back (e.g. closing an inline confirmation). True if handled. */
@@ -60,6 +60,8 @@ export const SCROLLER_CHANGE = 'scrollerchange';
 
 /** The HUD's row and the gap under it, which a sheet leaves in view. */
 const HUD_ROOM = 60;
+/** Above a loose note: the counters, and whoever it is about in full view. */
+const NOTE_ROOM = 146;
 
 /** Least body height beside a fixed bar: one 44 px control and its label (GUI_MVP §§2, 6). */
 const BODY_MIN = 22 + 4 + 44 + 16;
@@ -130,6 +132,12 @@ export class Sheets {
 
   get isOpen(): boolean {
     return this.current !== null;
+  }
+
+  /** Where an open note begins, CSS px from the top at rest; null: none is open. */
+  get noteTop(): number | null {
+    const c = this.current;
+    return c?.spec.look === 'note' ? c.sheet.offsetTop : null;
   }
 
   get openKey(): string | null {
@@ -226,6 +234,7 @@ export class Sheets {
     for (const t of [scrim, sheet]) t.addEventListener('pointerdown', (e) => e.stopPropagation());
     document.body.append(scrim, sheet);
     document.documentElement.dataset.sheetOpen = 'true';
+    if (spec.look === 'note') document.documentElement.dataset.noteOpen = 'true';
     for (const b of this.background()) b.inert = true;
     document.addEventListener('keydown', this.onKey, true);
 
@@ -234,7 +243,7 @@ export class Sheets {
     const watch = new ResizeObserver(() => this.place());
     watch.observe(bar);
     watch.observe(footer);
-    if (spec.look === 'panel') new MutationObserver(() => this.place()).observe(body, { childList: true });
+    if (spec.look) new MutationObserver(() => this.place()).observe(body, { childList: true });
     this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null, way: 0 };
     this.announcedRoot = undefined;
     this.place();
@@ -286,6 +295,7 @@ export class Sheets {
     this.current = null;
     c.watch.disconnect();
     delete document.documentElement.dataset.sheetOpen;
+    delete document.documentElement.dataset.noteOpen;
     document.removeEventListener('keydown', this.onKey, true);
     for (const b of this.background()) b.inert = false;
     this.scene.inputPaused = false;
@@ -344,20 +354,24 @@ export class Sheets {
     const ml = Math.max(8, inset.left);
     const mr = Math.max(8, inset.right);
     const ua = h - st - sb - this.bannerSpace();
-    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
     const panel = c.spec.look === 'panel';
+    const note = c.spec.look === 'note';
+    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : note ? NOTE_ROOM : HUD_ROOM));
     const room = w - ml - mr;
     // It is a little narrower than the book where there is room, before its words are counted.
-    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : Math.min(600, room);
+    // What the reader has scrolled, before anything is measured.
+    const tight = c.sheet.dataset.tight === 'true';
+    const before = { tight, scroll: tight ? c.sheet.scrollTop : c.body.scrollTop };
+    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : note ? Math.min(460, room - 10) : Math.min(600, room);
     c.sheet.style.width = `${width}px`;
     // A loose note ends where its words do, and lies a little below the middle of the garden.
-    const height = panel ? this.wanted(c, most) : most;
-    const lift = panel && !compact ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : 0;
+    const height = panel || note ? this.wanted(c, most) : most;
+    const lift = compact ? 0 : panel ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : note ? Math.max(0, Math.max(26, inset.bottom + 8) - sb) : 0;
     c.sheet.style.height = `${Math.max(0, height)}px`;
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
     c.sheet.style.bottom = `${sb + hidden + lift}px`;
     c.sheet.dataset.compact = String(compact);
-    this.fitBar(c);
+    this.fitBar(c, before);
     // Lists watching for visibility must re-target before the next intersection check, or
     // it measures against an element that no longer clips and loads everything.
     const root = this.scrollRoot;
@@ -370,6 +384,9 @@ export class Sheets {
   /** How tall a panel is with all of its body in view, at most `most`. */
   private wanted(c: { sheet: HTMLElement; body: HTMLElement }, most: number): number {
     c.sheet.style.height = `${Math.max(0, most)}px`;
+    // As a sheet with room is laid out; `fitBar` looks again.
+    c.sheet.dataset.tight = 'false';
+    c.sheet.dataset.flow = 'false';
     // Its words' own height: the body's box is stretched to fill the sheet.
     const last = c.body.lastElementChild as HTMLElement | null;
     if (!last) return most;
@@ -385,11 +402,10 @@ export class Sheets {
    * search and every card. Then the bar scrolls with the body under a sticky header and
    * footer, so every control stays reachable (GUI_MVP §2 required-action visibility; Codex
    * review, PR #41). If even that leaves no room, the footer scrolls in the flow too, below
-   * the content (§15.3: "all in flow"; Codex review, PR #72).
+   * the content (§15.3: "all in flow"; Codex review, PR #72). `before`: how it was laid out and
+   * where the reader was in it, which stays (Codex review, #176).
    */
-  private fitBar(c: { sheet: HTMLElement; bar: HTMLElement; body: HTMLElement }): void {
-    const was = c.sheet.dataset.tight === 'true';
-    const scroll = was ? c.sheet.scrollTop : c.body.scrollTop;
+  private fitBar(c: { sheet: HTMLElement; bar: HTMLElement; body: HTMLElement }, before: { tight: boolean; scroll: number }): void {
     const header = c.sheet.querySelector<HTMLElement>(':scope > .sheet-header');
     const footer = c.sheet.querySelector<HTMLElement>(':scope > .sheet-footer');
     c.sheet.dataset.tight = 'false';
@@ -400,7 +416,9 @@ export class Sheets {
     // A header that leaves the body too little room crowds it as well: a stat help sheet's
     // wrapped title and value on a tiny screen (Codex review, #105).
     const crowded = pageNav || c.bar.childElementCount > 0 || (footer?.childElementCount ?? 0) > 0 || (header?.offsetHeight ?? 0) + BODY_MIN > c.sheet.clientHeight;
-    const tight = crowded && c.body.clientHeight < BODY_MIN;
+    // A loose note is as low as its few words: it is tight only when they don't fit.
+    const fits = c.sheet.dataset.look === 'note' && c.body.scrollHeight <= c.body.clientHeight + 1;
+    const tight = crowded && !fits && c.body.clientHeight < BODY_MIN;
     c.sheet.dataset.tight = String(tight);
     const flow = tight && c.sheet.clientHeight - (header?.offsetHeight ?? 0) - (footer?.offsetHeight ?? 0) < BODY_MIN;
     c.sheet.dataset.flow = String(flow);
@@ -408,7 +426,8 @@ export class Sheets {
     // sticky header and footer, never under them (Codex review, PR #54).
     c.sheet.style.scrollPaddingTop = tight && !flow && header ? `${header.offsetHeight}px` : '';
     c.sheet.style.scrollPaddingBottom = tight && !flow && footer ? `${footer.offsetHeight}px` : '';
-    if (tight !== was) (tight ? c.sheet : c.body).scrollTop = scroll;
+    const scroller = tight ? c.sheet : c.body;
+    if (tight !== before.tight || scroller.scrollTop !== before.scroll) scroller.scrollTop = before.scroll;
   }
 
   /** The book comes up over the garden and settles. */

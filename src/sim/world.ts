@@ -87,7 +87,7 @@ export interface Obstacle {
   /** A decoration's (index into the game's sites): only its own visitors may cross it (D-090). */
   site?: number;
   /** What it is, where a decoration refused there says so (D-130); else scenery. */
-  what?: 'edge' | 'water' | 'plot' | 'field' | 'door';
+  what?: 'edge' | 'water' | 'plot' | 'field' | 'door' | 'visitor';
 }
 
 /** A point in the world. */

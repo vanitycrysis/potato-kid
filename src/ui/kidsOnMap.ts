@@ -24,6 +24,8 @@ interface Entry {
 export interface ListOptions {
   /** Only these kids (a tap's candidates); every kid on the map when absent. */
   ids?: number[];
+  /** Why there is a choice, if not a tap that reached several (a visitor's favour). */
+  why?: string;
   /** The page's way back, when it is a page of another sheet (the Dex). */
   back?: { label: string; run: () => void };
   query?: string;
@@ -100,7 +102,7 @@ export class KidsOnMap {
     };
     for (const k of [...this.scene.game.state.world.kids].sort((a, b) => a.id - b.id)) number(k);
 
-    sheet.setSubtitle(choosing ? 'Your tap reached more than one kid.' : 'Every kid on your map, wherever it is.');
+    sheet.setSubtitle(choosing ? (options.why ?? 'Your tap reached more than one kid.') : 'Every kid on your map, wherever it is.');
     const search = el('input', 'comp-search kids-search') as HTMLInputElement;
     search.type = 'search';
     search.id = 'kids-search';

@@ -6,12 +6,28 @@ import type { Sheets } from './sheet';
 // The offline-return summary (docs/archive/GUI_MVP.md §8, Codex's design, D-036). It reports what
 // the catch-up already credited; dismissing it changes nothing.
 
+export interface News {
+  line: string;
+  /** Who it is about, and the way there. */
+  find?: { picture: HTMLElement; go: () => void };
+}
+
+function newsLine({ line, find }: News): HTMLElement {
+  if (!find) return el('p', 'sheet-body-text offline-sky', line);
+  find.picture.setAttribute('aria-hidden', 'true');
+  const b = el('button', 'ui-button offline-visitor', find.picture, el('span', '', line), icon('icon_next', '', 'ui-icon-20'));
+  b.type = 'button';
+  b.addEventListener('click', find.go);
+  return b;
+}
+
 /**
  * One report, shown once. `onClose` runs when the player dismisses it, by any path.
  * `newKinds`: kinds first found while away, each already shown in its own popup (§27.5).
- * `sky`: the weather's one line (D-130), if there is one.
+ * `news`: one line about the garden (D-130), if there is one: the weather's, or who waits at the
+ * arch, with a way there.
  */
-export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0, sky: string | null = null): void {
+export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0, news: News | null = null): void {
   const s = sheets.open({ key: 'offline', title: 'Welcome back', look: 'panel', requestedHeight: 720, onClose }, null);
   s.setSubtitle('Your garden kept growing.');
 
@@ -47,7 +63,7 @@ export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonl
       ? [el('p', 'sheet-body-text offline-plots', report.plotsWaiting === 1 ? '1 plot is ready to sprout.' : `${formatExact(report.plotsWaiting)} plots are ready to sprout.`)]
       : []),
     ...food,
-    ...(sky ? [el('p', 'sheet-body-text offline-sky', sky)] : []),
+    ...(news ? [newsLine(news)] : []),
     el('p', 'sheet-body-text', 'Kids wandered in. Recipes wait for you.'),
   );
   const done = el('button', 'ui-button ui-primary sheet-action', el('span', 'action-label', 'Back to the garden'));

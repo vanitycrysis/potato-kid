@@ -55,6 +55,7 @@ export function validateContent(content: Content): string[] {
   errors.push(...validateFeeding(content));
   errors.push(...validateWishes(content.balance.wishes));
   errors.push(...validateWeather(content.balance.weather));
+  errors.push(...validateVisitors(content.balance.visitors, new Set(content.balance.feeding.foods.map((f) => f.id))));
   errors.push(...validateFriendship(content.balance.friendship));
 
   // Special kids (D-063) and rare kids (D-072): apex, tier 5 or above, in no recipe, never
@@ -151,6 +152,31 @@ function validateWeather(w: unknown): string[] {
       return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? [] : [`balance.weather.${sky}.${crop} must be a finite number >= 0`];
     }),
   );
+}
+
+/** Visitors (D-130): each is here for something the game knows. */
+function validateVisitors(v: unknown, foods: ReadonlySet<string>): string[] {
+  if (typeof v !== 'object' || v === null) return ['balance.visitors is missing'];
+  const { firstSeconds, gapSeconds, staySeconds, guests } = v as Record<string, unknown>;
+  const errors: string[] = [];
+  const more = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n > 0;
+  if (!more(firstSeconds)) errors.push('balance.visitors.firstSeconds must be > 0');
+  if (!more(staySeconds)) errors.push('balance.visitors.staySeconds must be > 0');
+  if (!Array.isArray(gapSeconds) || gapSeconds.length === 0 || !gapSeconds.every(more)) errors.push('balance.visitors.gapSeconds must be a list of numbers > 0');
+  if (typeof guests !== 'object' || guests === null) return [...errors, 'balance.visitors.guests is missing'];
+  for (const [who, raw] of Object.entries(guests)) {
+    const { business: b, gift } = (raw ?? {}) as { business?: Record<string, unknown>; gift?: unknown };
+    const whole = (n: unknown) => more(n) && Number.isInteger(n);
+    const ok =
+      (b?.kind === 'bites' && foods.has(b.food as string) && whole(b.count)) ||
+      (b?.kind === 'feed' && foods.has(b.food as string)) ||
+      (b?.kind === 'materials' && whole(b.least) && more(b.seconds)) ||
+      (b?.kind === 'seat' && Array.isArray(b.decorations) && b.decorations.length > 0 && b.decorations.every((d) => typeof d === 'string')) ||
+      b?.kind === 'letter';
+    if (!ok) errors.push(`balance.visitors.guests.${who} has no business the game knows`);
+    if (gift !== null && typeof gift !== 'string') errors.push(`balance.visitors.guests.${who}.gift must be a decoration or null`);
+  }
+  return errors;
 }
 
 function validateFriendship(f: unknown): string[] {

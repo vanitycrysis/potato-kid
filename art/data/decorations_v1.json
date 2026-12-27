@@ -75,6 +75,30 @@
       "shadow": [0, -7, 119, 17],
       "solid": [-115, -63, 115, 0],
       "seats": [[0, -73]]
+    },
+    "berry_pincushion": {
+      "name": "Berry pincushion",
+      "shadow": [0, -6, 53, 13],
+      "solid": [-45, -37, 45, 0],
+      "seats": []
+    },
+    "log_engine": {
+      "name": "Log engine",
+      "shadow": [0, -6, 78, 14],
+      "solid": [-67, -42, 67, 0],
+      "seats": []
+    },
+    "pond_chime": {
+      "name": "Pond chime",
+      "shadow": [-1, -4, 32, 10],
+      "solid": [-18, -29, 18, 0],
+      "seats": []
+    },
+    "jam_lantern": {
+      "name": "Jam lantern",
+      "shadow": [0, -5, 48, 12],
+      "solid": [-41, -37, 41, 0],
+      "seats": []
     }
   }
 }

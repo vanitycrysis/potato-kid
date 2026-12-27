@@ -29,6 +29,7 @@ import { Puddles } from './puddles';
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
+import { noVisitors, Visitors, type VisitorOptions, type VisitorState } from './visitors';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
 
@@ -111,7 +112,9 @@ export type Command =
   /** The player has one in the hand: its kids hop off, and nobody sits down there. null: let go. */
   | { type: 'holdDecoration'; site: number | null }
   /** Take the last of these back; what was bought is paid back. */
-  | { type: 'undoDecoration' };
+  | { type: 'undoDecoration' }
+  /** To the visitor at the arch: see what it asks, make the trade or hand over the letter's wish, or send it on. */
+  | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -319,6 +322,9 @@ export type GameEvent =
   | { type: 'decorationPlaced'; id: string; site: number; paid: number }
   | { type: 'decorationMoved' | 'decorationStored' | 'decorationUndone'; id: string; site: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
+  /** Somebody came to the flower arch (D-130); did what it came for, or was sent on; and went. */
+  | { type: 'visitorCame' | 'visitorLeft'; who: string }
+  | { type: 'visitorDone'; who: string; passed: boolean; gift: string | null; clue: Clue | null }
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
 /**
@@ -336,6 +342,8 @@ export interface GameState {
   spawnRngState: number;
   /** Separate stream for wishes and clues (D-130). */
   wishRngState: number;
+  /** Separate stream for who visits, and when (D-130). */
+  visitorRngState: number;
   /** Seconds accumulated toward the next spawn, in [0, interval]. Persisted (plan §3). */
   spawnProgress: number;
   /** Garden spawns so far, online and offline: the first few make the tutorial (D-052). */
@@ -354,6 +362,8 @@ export interface GameState {
   friendship: FriendshipState;
   /** The decorations the player has, and where they stand (D-130). */
   decor: DecorState;
+  /** Who is at the flower arch, and when somebody comes next (D-130). */
+  visitors: VisitorState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -436,6 +446,8 @@ export interface GameOptions {
   skyOffset?: number;
   /** Where water stands on the paths in the rain: kids jump in it. */
   puddles?: readonly { x: number; y: number }[];
+  /** Where visitors stand (D-130): with it, they come. */
+  visitors?: VisitorOptions;
 }
 
 export { plantsHappy } from './planting';
@@ -453,6 +465,7 @@ export class Game {
   private readonly cosmetic: Rng;
   private readonly spawnRng: Rng;
   private readonly wishRng: Rng;
+  private readonly visitorRng: Rng;
   private readonly recipes: Map<string, KidId>;
   private readonly spawnTable: { id: KidId; weight: number }[];
   private readonly tiers: Map<KidId, number>;
@@ -474,6 +487,7 @@ export class Game {
   private readonly farming: Farming;
   private readonly wishes: Wishes;
   private readonly friendship: Friendship;
+  private readonly visitors: Visitors | null;
   /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
   readonly weather: Weather;
   private readonly puddles: Puddles;
@@ -489,6 +503,7 @@ export class Game {
     this.cosmetic = createRng((seed ^ 0x9e3779b9) >>> 0);
     this.spawnRng = createRng((seed ^ 0x85ebca6b) >>> 0);
     this.wishRng = createRng((seed ^ 0xc2b2ae35) >>> 0);
+    this.visitorRng = createRng((seed ^ 0x27d4eb2f) >>> 0);
     this.recipes = new Map(content.recipes.map((r) => [pairKey(r.a, r.b), r.result]));
     this.spawnTable = Object.entries(content.balance.spawnWeights).map(([id, weight]) => ({ id, weight }));
     this.tiers = new Map(content.kids.map((k) => [k.id, k.tier]));
@@ -510,6 +525,7 @@ export class Game {
       cosmeticRngState: this.cosmetic.state,
       spawnRngState: this.spawnRng.state,
       wishRngState: this.wishRng.state,
+      visitorRngState: this.visitorRng.state,
       spawnProgress: 0,
       gardenSpawns: 0,
       plots: Array.from({ length: content.balance.planting.startPlots }, () => ({ seed: null })),
@@ -519,6 +535,7 @@ export class Game {
       wishes: noWishes(content.balance.wishes.everySeconds),
       friendship: {},
       decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })), recent: [] },
+      visitors: noVisitors(content.balance.visitors.firstSeconds),
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -548,6 +565,14 @@ export class Game {
     this.wishes = new Wishes(this.ctx, this.sites, this.wishRng, (n, events) => this.earn(n, 'wish', events));
     this.friendship = new Friendship(this.ctx);
     this.decor = options.decor ? new Decor(this.ctx, options.decor, this.sites, this.spawnAt) : null;
+    this.visitors = options.visitors
+      ? new Visitors(this.ctx, options.visitors, this.sites, this.visitorRng, {
+          income: () => this.income,
+          hasClue: () => this.wishes.hasClue,
+          giveClue: () => this.wishes.letter(),
+          give: (id) => this.decor?.give(id),
+        })
+      : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -584,6 +609,7 @@ export class Game {
     Object.assign(this.state, copy, { world: { ...this.state.world, kids: copy.world.kids, nextKidId: copy.world.nextKidId } });
     // The garden as the player left it, before its kids are placed.
     this.decor?.settle();
+    this.visitors?.settle();
     for (const kid of this.state.world.kids) {
       // Nobody is mid-drag in a loaded game, and the box always follows the current art.
       kid.held = false;
@@ -614,6 +640,7 @@ export class Game {
     this.cosmetic.setState(copy.cosmeticRngState);
     this.spawnRng.setState(copy.spawnRngState);
     this.wishRng.setState(copy.wishRngState);
+    this.visitorRng.setState(copy.visitorRngState);
     this.wishes.settle();
   }
 
@@ -645,6 +672,11 @@ export class Game {
   /** The Garden's schedule at `level`, after the tutorial: what an upgrade buys. */
   gardenInterval(level: number): number {
     return this.content.balance.spawn.intervalSeconds * this.content.balance.economy.gardenIntervalFactor ** (level - 1);
+  }
+
+  /** Whether a visitor's letter has a clue to bring now (D-130). */
+  get canGiveClue(): boolean {
+    return this.wishes.hasClue;
   }
 
   /** Map capacity: `base + perLevel·(level−1)` (plan §3). */
@@ -802,6 +834,8 @@ export class Game {
     // After the wishes: one granted counts toward its kind's hearts.
     this.friendship.step(dt, events);
     for (const e of [...events]) if (e.type === 'heart') this.decor?.keepsake(e.kid.type);
+    // A visitor's favour may have been done in this step, too.
+    this.visitors?.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -836,8 +870,11 @@ export class Game {
     // Each kid earns its base rate for the whole absence, and its happy extra only until the
     // happiness wears off (D-056), which it does offline too.
     let materials = 0;
+    /** What each earns a second: its base from when it came, and more until its happiness wore off. */
+    const earning: { base: number; from: number; more: number; until: number }[] = [];
     for (const kid of s.world.kids) {
       const base = this.baseIncomeOfKid(kid);
+      earning.push({ base, from: 0, more: base * (this.happyMultiplier(kid) - 1), until: kid.happy?.left ?? 0 });
       materials += base * away + base * (this.happyMultiplier(kid) - 1) * Math.min(away, kid.happy?.left ?? 0);
       if (kid.happy) {
         kid.happy.left -= away;
@@ -852,6 +889,7 @@ export class Game {
       kid.grace = 0; // it has been around for a while
       spawned.push(kid);
       arrived.set(kid.id, at);
+      earning.push({ base: this.incomeOfKid(kid), from: at, more: 0, until: 0 });
       materials += this.incomeOfKid(kid) * Math.max(0, away - at);
     };
     // Started seeds keep growing (D-061); a ripe one waits for the player's tap (D-088).
@@ -862,14 +900,25 @@ export class Game {
     // stops; once no spot near the outlet is free, nothing more arrives either.
     let t = Math.max(0, this.interval - s.spawnProgress);
     let last: number | undefined;
+    // Up to each arrival in turn, so a visitor finds the garden as it was when it came: who had been
+    // met, and what the garden earned (Codex review). One due together with a kid comes after it.
+    let seen = 0;
+    const earned = (at: number) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0);
+    const visitorsUntil = (at: number) => {
+      const from = seen;
+      if (at <= from) return;
+      seen = at;
+      this.visitors?.advance(at - from, [], (x) => earned(from + x));
+    };
     // Tolerance absorbs float drift, as in advanceSpawn.
     while (s.world.kids.length < this.capacity && t <= away + 1e-6) {
+      visitorsUntil(t - 1e-3);
       const before = events.length;
       const kid = this.spawnAtOutlet(() => this.rollSpawnType(), 'offline', events);
       if (!kid) break;
       // What this arrival earned (a Dex milestone, D-087): its popup says so.
-      const earned = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
-      if (earned > 0) awards[kid.id] = earned;
+      const award = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
+      if (award > 0) awards[kid.id] = award;
       s.gardenSpawns++;
       admit(kid, t);
       last = t;
@@ -895,6 +944,7 @@ export class Game {
     // Wishes come while away too, from the kids here now (D-130).
     this.wishes.advance(away, []);
     this.friendship.advance(away);
+    visitorsUntil(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
@@ -959,6 +1009,10 @@ export class Game {
         const site = this.decor?.apply(c, events) ?? null;
         // A kid in the hand has no seat to go back to there any more.
         for (const [id, l] of this.lifted) if (l.visit.site === site) this.lifted.delete(id);
+        continue;
+      }
+      if (c.type === 'visitor') {
+        this.visitors?.apply(c, events);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);
@@ -1562,6 +1616,7 @@ export class Game {
     this.state.cosmeticRngState = this.cosmetic.state;
     this.state.spawnRngState = this.spawnRng.state;
     this.state.wishRngState = this.wishRng.state;
+    this.state.visitorRngState = this.visitorRng.state;
   }
 }
 
