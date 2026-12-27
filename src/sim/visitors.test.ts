@@ -141,6 +141,21 @@ describe('what they came for', () => {
     expect(g.state.visitors.here!.price).toBe(price);
   });
 
+  it('Dell’s price is of the moment Dell came, however long the player was away (Codex review)', () => {
+    const price = (parts: number[]) => {
+      const g = only('dell');
+      for (let i = 0; i < 60; i++) kid(g, 400 + 40 * i, 3000);
+      // Happy until well after Dell came, but not until the player is back.
+      for (const k of g.state.world.kids) k.happy = { left: firstSeconds + 100, favourite: true };
+      for (const seconds of parts) wait(g, seconds);
+      return g.state.visitors.here!.price;
+    };
+    const there = price([firstSeconds]);
+    expect(there).toBeGreaterThan(guests.dell!.business.kind === 'materials' ? guests.dell!.business.least : 0);
+    expect(price([firstSeconds + 200])).toBe(there);
+    expect(price([firstSeconds - 1, 201])).toBe(there);
+  });
+
   it('a favour counts once the player has seen what is asked, and only the right one', () => {
     const g = only('dot');
     g.state.pantry = { apple: 9, soup: 9 };

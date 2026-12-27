@@ -107,8 +107,11 @@ export class Visitors {
     this.advance(dt, events);
   }
 
-  /** Time passes, here or away. However long, one guest at most comes and waits. */
-  advance(dt: number, events: GameEvent[]): void {
+  /**
+   * Time passes, here or away. However long, one guest at most comes and waits. `income`: materials a
+   * second, `at` seconds into this time: a price is that of the moment its guest came (Codex review).
+   */
+  advance(dt: number, events: GameEvent[], income: (at: number) => number = this.game.income): void {
     const s = this.state;
     let left = dt;
     if (s.here) {
@@ -122,8 +125,9 @@ export class Visitors {
     }
     // They hear of the garden with its first recipe.
     if (this.ctx.state.discoveredRecipes.length === 0) return;
+    const at = dt - left + s.wait;
     s.wait = Math.max(0, s.wait - left);
-    if (s.wait <= 1e-6) this.arrive(events);
+    if (s.wait <= 1e-6) this.arrive(events, income(Math.min(dt, at)));
   }
 
   apply(c: VisitorCommand, events: GameEvent[]): void {
@@ -148,7 +152,7 @@ export class Visitors {
     this.finish(here, events);
   }
 
-  private arrive(events: GameEvent[]): void {
+  private arrive(events: GameEvent[], income: number): void {
     const s = this.state;
     const can = Object.keys(this.guests).filter((who) => this.suits(this.guests[who]!.business));
     let next = can.filter((who) => !s.round.includes(who));
@@ -161,7 +165,7 @@ export class Visitors {
     if (!next.length) return;
     const who = next[this.rng.int(0, next.length - 1)]!;
     const { business } = this.guests[who]!;
-    const price = business.kind === 'bites' ? business.count : business.kind === 'materials' ? Math.max(business.least, Math.round((this.game.income() * business.seconds) / 10) * 10) : 0;
+    const price = business.kind === 'bites' ? business.count : business.kind === 'materials' ? Math.max(business.least, Math.round((income * business.seconds) / 10) * 10) : 0;
     s.here = { who, asked: false, price, spot: this.stand(), lines: this.rng.int(0, 15), left: null };
     s.round.push(who);
     s.last = who;

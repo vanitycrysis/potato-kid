@@ -8,8 +8,8 @@ const { guests } = content.balance.visitors;
 const { visitors } = visitorsData!;
 
 type State = Parameters<typeof termsOf>[1];
-const garden = (over: { pantry?: Record<string, number>; materials?: number; placed?: unknown[]; kids?: unknown[] } = {}) =>
-  ({ pantry: over.pantry ?? {}, materials: over.materials ?? 0, decor: { placed: over.placed ?? [] }, world: { kids: over.kids ?? [] } }) as unknown as State;
+const garden = (over: { pantry?: Record<string, number>; materials?: number; placed?: unknown[]; kids?: unknown[]; farming?: unknown[] } = {}) =>
+  ({ pantry: over.pantry ?? {}, materials: over.materials ?? 0, decor: { placed: over.placed ?? [] }, fields: [{ workers: over.farming ?? [] }], world: { kids: over.kids ?? [] } }) as unknown as State;
 const terms = (who: string, state: State, price = 0, clue = false) => termsOf(content, state, { who, price }, visitors[who]!.name, shapes, clue);
 
 describe('what a visitor says and asks (D-130)', () => {
@@ -72,6 +72,8 @@ describe('what a visitor says and asks (D-130)', () => {
     const hates = Object.entries(content.personality).find(([, p]) => p.hatedFood === 'apple')![0];
     const kids = [{ id: 4, type: hates, activity: {} }, { id: 7, type: 'plain', activity: {} }];
     expect(terms('dot', garden({ pantry: { apple: 1 }, kids })).go).toEqual({ feed: [7] });
+    // One in a field eats there (Codex review).
+    expect(terms('dot', garden({ pantry: { apple: 1 }, farming: kids })).go).toEqual({ feed: [7] });
     const nobody = terms('dot', garden({ pantry: { apple: 1 }, kids: kids.slice(0, 1) }));
     expect([nobody.act.ready, nobody.foot]).toEqual([false, 'No one wants apple just now.']);
     const bare = terms('dot', garden({ kids }));
