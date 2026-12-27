@@ -1,4 +1,6 @@
 import { takeGround, type SimContext } from './context';
+import { way } from './decor';
+import { standsIn } from './space';
 import type { Clue } from './wishes';
 import type { Command, GameEvent, RejectReason } from './game';
 import type { Rng } from './rng';
@@ -89,7 +91,7 @@ export class Visitors {
     if (s.here && !this.guests[s.here.who]) s.here = null;
     if (!s.here) return;
     if (!this.options.spots[s.here.spot]) s.here.spot = 0;
-    this.ctx.state.world.obstacles.push(this.ground(s.here.spot));
+    this.settleOn(s.here.spot);
   }
 
   /** One step, after everything else in it: a favour done in `events` counts, then time passes. */
@@ -182,16 +184,29 @@ export class Visitors {
     return true;
   }
 
-  /** Takes the first spot that is free, kids stepping aside; with none, it stands at the arch all the same. */
+  /**
+   * Takes the first spot that is free and in no seat's way, kids stepping aside; with none, it
+   * stands at the arch all the same.
+   */
   private stand(): number {
     const { obstacles } = this.ctx.state.world;
     for (let spot = 0; spot < this.options.spots.length; spot++) {
       const { box } = this.ground(spot);
       if (obstacles.some((o) => o.box.minX < box.maxX && o.box.maxX > box.minX && o.box.minY < box.maxY && o.box.maxY > box.minY)) continue;
-      if (takeGround(this.ctx, this.ground(spot))) return spot;
+      if (!this.inWay(spot) && takeGround(this.ctx, this.ground(spot))) return spot;
     }
-    obstacles.push(this.ground(0));
+    this.settleOn(0);
     return 0;
+  }
+
+  /** On this spot whatever is there; in a seat's way it takes no ground, so kids still get to it (Codex review). */
+  private settleOn(spot: number): void {
+    if (!this.inWay(spot)) this.ctx.state.world.obstacles.push(this.ground(spot));
+  }
+
+  private inWay(spot: number): boolean {
+    const mine = this.ground(spot);
+    return this.sites.some((s) => s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y))));
   }
 
   private ground(spot: number): Obstacle {
