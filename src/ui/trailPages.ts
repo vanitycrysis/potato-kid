@@ -142,7 +142,8 @@ export class TrailPages {
 
   /** "5 finds", as many as the bag has rows. */
   private finds(bag: Bag): string {
-    const n = this.haul(bag, bag.clues, () => '').length;
+    // Each bite and each Material is one (Astra's words). No row is made for it: it is asked every frame.
+    const n = bag.specials.length + bag.kids.length + bag.pieces.length + bag.seeds + bag.clues + bag.materials + Object.values(bag.food).reduce((sum, k) => sum + k, 0);
     return n === 0 ? this.c.bagEmpty! : n === 1 ? this.c.oneFind! : fill(this.c.finds!, { count: n });
   }
 

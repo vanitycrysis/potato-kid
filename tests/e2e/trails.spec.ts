@@ -292,6 +292,31 @@ test('the friend at the end of Lily Steps comes home from that trail’s own bag
   expect(errors).toEqual([]);
 });
 
+test('closed and opened again while another trail’s drawings load, it draws both sheets (Codex review, #186)', async ({ page }) => {
+  const errors = await start(page);
+  await walking(page);
+  await watch(page);
+  const shown = () => page.evaluate(() => window.__PK__!.trail().shown?.friends.length ?? 0);
+  await expect.poll(shown).toBe(4);
+  // The other trail's sheet takes its time.
+  let send = () => {};
+  const held = new Promise<void>((done) => (send = done));
+  await page.route(/trail_lily_steps.*\.png/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  const asked = page.waitForRequest(/trail_lily_steps.*\.png/);
+  await walking(page, { where: 'lily_steps', rest: { bramble_lane: { done: 12, stop: 0, tries: 0, again: 0, lucky: 0, bag: { food: {}, materials: 0, clues: 0, seeds: 0, pieces: [], kids: [], specials: [] } } } });
+  await asked;
+  await page.getByRole('button', { name: /Trail$/ }).first().click();
+  await page_(page, 'Lily Steps').getByRole('button', { name: 'Watch', exact: true }).click();
+  send();
+  await expect.poll(shown).toBe(4);
+  // Long enough for marks of the sheet they share.
+  await page.waitForTimeout(2500);
+  expect(errors).toEqual([]);
+});
+
 test('what the garden did meanwhile is not acted out later (Codex review, #179)', async ({ page }) => {
   await start(page);
   await walking(page);
