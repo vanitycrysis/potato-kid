@@ -374,6 +374,28 @@ describe('the friends out on the trail', () => {
     expect(g.state.trail.done).toBe(T.stops.length);
   });
 
+  it('who follows them home is one the player knew by then, not one who came later in the same absence (Codex review, #182)', () => {
+    const { kid } = T.rules.again;
+    const about = () => {
+      const g = game(undefined, 5);
+      g.step([walk()]);
+      had(g);
+      // The follower comes at the first stop, a kid of the Garden's a while after it, one the player hasn't met.
+      Object.assign(g.state.trail, { done: T.stops.length, stop: 0, again: kid - 1 });
+      g.state.discoveredKids = [...FOUR];
+      g.state.gardenSpawns = 1000; // past the quick first ones
+      g.state.spawnProgress = g.interval - 600;
+      return g;
+    };
+    const [here, away] = [about(), about()];
+    steps(here, 1200);
+    away.reconcile(away.state.accountedUntil + 1200 * 1000);
+    expect(away.state.trail.bag.kids).toHaveLength(1);
+    expect(away.state.discoveredKids).toHaveLength(FOUR.length + 1);
+    expect(away.state.discoveredKids).toEqual(here.state.discoveredKids);
+    expect(away.state.trail).toMatchObject({ ...here.state.trail, spare: expect.any(Number) });
+  });
+
   it('a wish to walk makes its kind stronger from the same stop on, here and away (Codex review, #182)', () => {
     const wishing = () => {
       const g = game();

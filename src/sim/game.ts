@@ -960,6 +960,8 @@ export class Game {
       const from = seen;
       if (at <= from) return;
       seen = at;
+      // The friends' trail in step with them: who may follow it home is who was known by then (Codex review, #182).
+      this.trails?.advance(at - from);
       this.visitors?.advance(at - from, [], (x) => earned(from + x));
     };
     // The weather's kids came in between, each in its own spell (D-130).
@@ -1015,7 +1017,6 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
-    this.trails?.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
