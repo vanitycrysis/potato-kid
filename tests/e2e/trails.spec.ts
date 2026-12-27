@@ -28,6 +28,25 @@ async function openLane(page: Page) {
 async function walking(page: Page, patch: object = {}) {
   await page.evaluate((p) => window.__PK__!.debugTrail!({ team: ['water', 'fire', 'plain', 'stone'], pair: 'steam', leg: 'walk', ticks: 25, ...p }), patch);
 }
+/**
+ * At their stop, a moment before the fight is over. A fight lasts some twenty seconds of the game's
+ * time, and CI's slowest runner drew one frame a second, each a quarter of a second at most: a test
+ * that waits for a whole fight does not see its end there. The same team fights the same fight, so
+ * the last tick at which it still goes on can be looked up.
+ */
+async function nearEnd(page: Page) {
+  const ticks = await page.evaluate(() => {
+    const pk = window.__PK__!;
+    const { hearts, taps, tries } = pk.trail().state;
+    const at = (n: number) => pk.debugTrail!({ leg: 'fight', ticks: n, hearts, taps, tries });
+    let n = 0;
+    do at((n += 10));
+    while (pk.trail().state.leg === 'fight' && n < 3000);
+    at(n - 10);
+    return pk.trail().state.leg === 'fight' ? n - 10 : -1;
+  });
+  expect(ticks).toBeGreaterThan(50);
+}
 async function watch(page: Page) {
   await openLane(page);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Watch' }).click();
@@ -54,6 +73,8 @@ test('four friends are chosen, walk, and one tap does a trick', async ({ page })
   await expect(page.locator('.trail-watch')).toBeVisible();
   await expect(page.locator('.tray')).toBeHidden();
   await expect.poll(async () => (await trail(page)).state).toMatchObject({ team: FOUR, pair: 'steam' });
+  // At the first stop, soon after its start: Water's trick comes first, some eight seconds in.
+  await page.evaluate(() => window.__PK__!.debugTrail!({ leg: 'fight', ticks: 70 }));
   await expect.poll(async () => (await trail(page)).shown?.foes.length, { timeout: FOUGHT }).toBe(1);
   // A trick is lit for three seconds, and a click of Playwright's takes several frames: on a computer
   // that draws five a second it comes too late. So the lit button is found, seen to be uncovered and
@@ -86,6 +107,7 @@ test('a stop done says what was found; the bag goes home once', async ({ page })
   const errors = await start(page);
   await walking(page);
   await watch(page);
+  await nearEnd(page);
   const paper = page.locator('.trail-receipt');
   await expect(paper).toContainText('Stop 1 done!', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Open bag' }).click();
@@ -104,6 +126,7 @@ test('all four napping: they try again by themselves, or at once', async ({ page
   await start(page);
   await walking(page, { team: ['stone', 'wind', 'fire', 'plain'], pair: null, done: 9, stop: 10 });
   await watch(page);
+  await nearEnd(page);
   const paper = page.locator('.trail-receipt');
   await expect(paper).toContainText('All four are napping', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Try again now' }).click();
