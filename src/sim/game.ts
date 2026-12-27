@@ -297,8 +297,8 @@ export type GameEvent =
   | { type: 'wished'; wish: Wish }
   /** Its wish came true: the clue it gave, as it is now, or the Potatokens instead. */
   | { type: 'wishGranted'; wish: Wish; kid: KidRef; clue: Clue | null; potatokens: number }
-  /** A kind of kid gained its nth heart (D-130). */
-  | { type: 'heart'; kidType: KidId; heart: number }
+  /** A kind of kid gained its nth heart (D-130), by what was done for this kid of it. */
+  | { type: 'heart'; kid: KidRef; heart: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 

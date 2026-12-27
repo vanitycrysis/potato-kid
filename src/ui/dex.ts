@@ -7,6 +7,8 @@ import type { BuildingSheets } from './buildings';
 import { BookTurn, type Way } from './bookTurn';
 import { el, icon, shortName, tierLabel, tierName } from './dom';
 import { homeSection, type HomeSection } from './dexHome';
+import { heartsFor } from '../sim/friendship';
+import { friendshipSection, heartsRow, type Friendship } from './friendship';
 import { formatRate } from './format';
 import { besideFacts, LazyPortraits, portrait, withSleeve } from './portrait';
 import { SCROLLER_CHANGE, type OpenSheet, type Sheets } from './sheet';
@@ -56,6 +58,8 @@ interface KidsPanel {
   foundShown: number;
   /** Send home for this kid's live copies (§13.4). */
   home: HomeSection | null;
+  /** This kind's hearts (D-130). */
+  friendship: Friendship | null;
   update(): void;
   /** Opens the search field, or puts it away with its word. */
   search(): void;
@@ -113,6 +117,8 @@ export class Dex {
     private readonly readOnly: () => boolean = () => false,
     /** Opens Kids on map as a page of the Dex; `back` returns here (GUI_MVP §19.2). */
     private readonly openKidsOnMap: (launcher: HTMLElement | null, back: { label: string; run: () => void }) => void = () => {},
+    /** A kind's story, with the way back to its detail (D-130). */
+    private readonly openStory: (type: KidId, launcher: HTMLElement | null, back: { label: string; run: () => void }) => void = () => {},
   ) {}
 
   /** What opened the Dex: focus returns there when it, or a kid card it opened, closes. */
@@ -404,7 +410,7 @@ export class Dex {
     // Cells are kept and reordered, never rebuilt: discovered kids in roster order, then
     // identical packets. Interleaving packets in roster order would give away each unknown
     // kid's tier by its position (GUI_MVP §7).
-    const knownCells = new Map<KidId, { cell: HTMLElement; name: string }>();
+    const knownCells = new Map<KidId, { cell: HTMLElement; name: string; hearts(): void }>();
     const unknownCells: HTMLElement[] = [];
     const cell = (node: HTMLElement) => {
       const item = el('div', 'dex-cell', node);
@@ -442,8 +448,12 @@ export class Dex {
       refreshFound: null,
       foundShown: -1,
       home: null,
+      friendship: null,
       update: () => {
         panel.home?.update();
+        panel.friendship?.update();
+        // Kids go on taking seats and granting hearts behind the open book.
+        for (const c of knownCells.values()) c.hearts();
         // Discoveries made under the open detail join its list (Codex review, PR #43).
         if (panel.showing && panel.foundShown !== this.game.state.discoveredRecipes.length) panel.refreshFound?.();
         // Five columns on a wide compact sheet, three from 360 px, else two (GUI_MVP §7).
@@ -467,7 +477,9 @@ export class Dex {
           if (!this.discovered(kid.id)) continue;
           let c = knownCells.get(kid.id);
           if (!c) {
-            c = { cell: cell(this.kidTile(kid.id, portraits)), name: kid.name };
+            const tile = this.kidTile(kid.id, portraits);
+            c = { cell: cell(tile.node), name: kid.name, hearts: tile.hearts };
+            c.hearts();
             knownCells.set(kid.id, c);
           }
           order.push(c.cell);
@@ -500,21 +512,45 @@ export class Dex {
     return panel;
   }
 
-  private kidTile(type: KidId, portraits: LazyPortraits): HTMLElement {
+  private kidTile(type: KidId, portraits: LazyPortraits): { node: HTMLElement; hearts(): void } {
     const k = this.kid(type);
+    const hearts = el('span', 'dex-tile-hearts');
+    let shown = -1;
     const b = el(
       'button',
       `dex-tile${k.special ? ' is-special' : k.rare ? ' is-rare' : ''}`,
-      portraits.add(type),
+      el('span', 'dex-tile-picture', portraits.add(type)),
       el('span', 'dex-tile-name', shortName(k.name)),
       // The Special and Rare tiers by name (D-082): a plain label, never colour alone (§16.4).
       tierLabel(k),
+      hearts,
     );
     b.type = 'button';
     b.dataset.kid = type;
-    b.setAttribute('aria-label', `${k.name}, ${tierName(k)}`);
     b.addEventListener('click', () => this.turnTo('forward', pageKey('kids', this.segment, type), () => this.showDetail(type)));
-    return b;
+    return {
+      node: b,
+      hearts: () => {
+        const points = this.points(type);
+        if (points === shown) return;
+        shown = points;
+        const full = this.framed(b, type);
+        hearts.replaceChildren(heartsRow(this.content, points, 16, k.name));
+        b.setAttribute('aria-label', `${k.name}, ${tierName(k)}${full ? `, ${full} ${full === 1 ? 'heart' : 'hearts'}` : ''}`);
+      },
+    };
+  }
+
+  private points(type: KidId): number {
+    return this.game.state.friendship[type]?.points ?? 0;
+  }
+
+  /** The golden frame round a kind's picture once it has every heart (D-130); returns its hearts. */
+  private framed(node: HTMLElement, type: KidId): number {
+    const b = this.content.balance.friendship;
+    const full = heartsFor(this.points(type), b);
+    node.classList.toggle('is-framed', full === b.hearts.length);
+    return full;
   }
 
   /** The same packet for every unknown kid: no tier, number or name (GUI_MVP §7). */
@@ -553,6 +589,27 @@ export class Dex {
       this.openKid(kidId, launcher, { label: `Back to ${k.name}`, go: () => this.open(launcher, undefined, kidId) }, ordinal);
     });
     const name = el('h3', 'dex-detail-name', k.name);
+    const top = el('div', 'kid-top');
+    const friendship = friendshipSection({
+      content: this.content,
+      type,
+      name: k.name,
+      points: () => this.points(type),
+      openStory: () => {
+        this.remember();
+        const launcher = this.launcher;
+        this.openStory(type, launcher, { label: k.name, run: () => this.open(launcher) });
+      },
+      seeInDex: null,
+    });
+    p.friendship = {
+      node: friendship.node,
+      update: () => {
+        this.framed(top, type);
+        friendship.update();
+      },
+    };
+    p.friendship.update();
     // Apex kids (§16.4): from planting, no recipes, never sold; no recipe list.
     const apex = k.rare || k.special;
     const recipes = apex
@@ -562,10 +619,7 @@ export class Dex {
           el('p', 'sheet-helper', 'Cannot be bought.'),
         ]
       : [el('hr', 'page-rule'), this.fold('Found recipes', foundBox)];
-    p.detail.replaceChildren(
-      el(
-        'div',
-        'kid-top',
+    top.append(
         // A rare kid's portrait moves in its sleeve (D-094).
         el('div', 'kid-top-picture', k.rare ? besideFacts(withSleeve(kidRig!, portrait(kidRig!, type, DETAIL_PX, undefined, undefined, { sleeve: false }), DETAIL_PX, this.scene.game.boxOf({ body: 'round', face: 'classic', scale: 1 }, type))) : portrait(kidRig!, type, DETAIL_PX)),
         el(
@@ -576,7 +630,11 @@ export class Dex {
           // Per hour: at the slow pacing (D-052) a per-second rate would round to 0.
           el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials\u00a0/\u00a0h`),
         ),
-      ),
+    );
+    p.detail.replaceChildren(
+      top,
+      el('hr', 'page-rule'),
+      friendship.node,
       el('hr', 'page-rule'),
       // The type's personality, as on a kid's card (GUI_MVP §18.1); never one kid's name or mood.
       el('section', 'dex-personality', ...personalityBlocks(this.content, type)),
@@ -603,6 +661,7 @@ export class Dex {
     p.refreshFound = null;
     p.home?.dispose();
     p.home = null;
+    p.friendship = null;
     p.detailPortraits?.dispose();
     p.detailPortraits = null;
     p.detail.hidden = true;

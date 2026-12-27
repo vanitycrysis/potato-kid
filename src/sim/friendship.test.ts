@@ -83,7 +83,7 @@ describe('friendship (D-130)', () => {
   it('says each new heart once, two at once too, and stops at the last', () => {
     const g = game((c) => (c.balance.friendship = { ...c.balance.friendship, hearts: [1, 3, 5] }));
     const id = add(g, 'fire', 600);
-    const hearts = (events: GameEvent[]) => events.flatMap((e) => (e.type === 'heart' ? [[e.kidType, e.heart]] : []));
+    const hearts = (events: GameEvent[]) => events.flatMap((e) => (e.type === 'heart' ? [[e.kid.type, e.heart]] : []));
     expect(hearts(run(g, { type: 'feed', kidId: id, food: taste('fire').favouriteFood }))).toEqual([['fire', 1], ['fire', 2]]);
     expect(hearts(run(g, { type: 'name', kidId: id, name: 'Ember' }))).toEqual([['fire', 3]]);
     g.reconcile(g.state.accountedUntil + F.restSeconds * 1000);

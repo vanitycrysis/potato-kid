@@ -1,6 +1,6 @@
 import type { FriendshipBalance, KidId } from '../content/types';
 import type { SimContext } from './context';
-import type { GameEvent } from './game';
+import type { GameEvent, KidRef } from './game';
 
 // Friendship (D-130, ROADMAP step 2): the player and a kind of kid grow closer through what they do
 // for it. It belongs to the kind, so fusing, planting or farming a kid never costs any.
@@ -34,10 +34,10 @@ export class Friendship {
     const { points } = this.ctx.content.balance.friendship;
     // `earn` adds to the events: only those of the step itself are read.
     for (const e of [...events]) {
-      if (e.type === 'fed') this.earn(e.kid.type, e.favourite ? points.favourite : points.food, 'food', events);
-      else if (e.type === 'visited') this.earn(e.kid.type, points.seat, 'seat', events);
-      else if (e.type === 'named' && e.name !== null) this.earn(e.kid.type, points.name, 'name', events);
-      else if (e.type === 'wishGranted') this.earn(e.kid.type, points.wish, null, events);
+      if (e.type === 'fed') this.earn(e.kid, e.favourite ? points.favourite : points.food, 'food', events);
+      else if (e.type === 'visited') this.earn(e.kid, points.seat, 'seat', events);
+      else if (e.type === 'named' && e.name !== null) this.earn(e.kid, points.name, 'name', events);
+      else if (e.type === 'wishGranted') this.earn(e.kid, points.wish, null, events);
     }
   }
 
@@ -52,7 +52,7 @@ export class Friendship {
     }
   }
 
-  private earn(type: KidId, points: number, deed: Deed | null, events: GameEvent[]): void {
+  private earn({ id, type }: KidRef, points: number, deed: Deed | null, events: GameEvent[]): void {
     const b = this.ctx.content.balance.friendship;
     const bond = (this.ctx.state.friendship[type] ??= { points: 0, rest: {} });
     if (deed && bond.rest[deed] !== undefined) return;
@@ -61,6 +61,6 @@ export class Friendship {
     bond.points = Math.min(most(b), bond.points + points);
     const hearts = heartsFor(bond.points, b);
     // Each new heart is said, though two may come at once.
-    for (let heart = before + 1; heart <= hearts; heart++) events.push({ type: 'heart', kidType: type, heart });
+    for (let heart = before + 1; heart <= hearts; heart++) events.push({ type: 'heart', kid: { id, type }, heart });
   }
 }

@@ -56,12 +56,15 @@ export class WishBubbles {
   readonly root = el('div', 'wish-bubbles');
   private readonly shown = new Map<number, { node: HTMLElement; key: string; rect: Rect & { lift: number } }>();
   private readonly blocked = new Map<number, number>();
+  /** Kids whose heart rises at the next frame. */
+  private readonly rising = new Set<number>();
 
   constructor() {
     this.root.setAttribute('aria-hidden', 'true');
   }
 
   update(wishes: readonly Wish[], kids: readonly Candidate[], band: Rect, exclusions: readonly Rect[], finger: { x: number; y: number } | null, now: number): void {
+    this.rise(kids, band, exclusions);
     if (!wishes.length && !this.shown.size) return;
     const placed = layoutBubbles(kids, new Set(wishes.map((w) => w.kidId)), band, exclusions, finger, new Map([...this.shown].map(([id, b]) => [id, b.rect.lift])));
     for (const [id, b] of this.shown) {
@@ -118,6 +121,41 @@ export class WishBubbles {
     const rise = play(glint, 420, (u) => ({ transform: `translateY(${5 - 18 * Q(u, 80, 420)}px) scale(${0.45 + 0.69 * Q(u, 80, 420)})`, opacity: u < 199 ? F(u, 80, 199) : 1 - F(u, 199, 420) }), { fill: 'both' });
     if (rise) rise.onfinish = rise.oncancel = () => b.node.remove();
     else b.node.remove();
+  }
+
+  /** Whether a frame has anything to do here without an open wish. */
+  get busy(): boolean {
+    return this.shown.size > 0 || this.rising.size > 0;
+  }
+
+  /** A heart of its kind filled (D-130): one rises over the kid, where there is room for it. */
+  heart(kidId: number): void {
+    this.rising.add(kidId);
+  }
+
+  private rise(kids: readonly Candidate[], band: Rect, exclusions: readonly Rect[]): void {
+    if (!this.rising.size) return;
+    const taken = [...exclusions, ...[...this.shown.values()].map((b) => b.rect)];
+    for (const id of this.rising) {
+      const k = kids.find((o) => o.id === id);
+      if (!k || k.held) continue;
+      // All of its way: from 13 px under its rest to 21 px over it, the spark at its side.
+      const bottom = k.box.top - 4;
+      const r = { left: k.feet.x - 24, right: k.feet.x + 34, top: bottom - 36 - 27, bottom };
+      if (r.left < band.left || r.right > band.right || r.top < band.top || r.bottom > band.bottom) continue;
+      if (kids.some((o) => o.id !== id && meets(r, o.box)) || taken.some((b) => meets(r, b))) continue;
+      const node = el('div', 'heart-rise', icon('icon_heart_full', '', ''), icon('icon_discovery', '', 'heart-rise-spark'));
+      node.style.left = `${Math.round(k.feet.x - 18)}px`;
+      node.style.top = `${Math.round(bottom - 36)}px`;
+      this.root.append(node);
+      const gone = play(node, 780, (u) => {
+        const [up, settle, off] = [Q(u, 0, 211), Q(u, 211, 530), F(u, 530, 780)];
+        return { opacity: Math.min(F(u, 0, 150), 1 - off), transform: `translateY(${13 - 10 * up - 3 * settle - 21 * off}px) scale(${0.6 + 0.52 * up - 0.12 * settle - 0.18 * off})` };
+      });
+      if (gone) gone.onfinish = gone.oncancel = () => node.remove();
+      else node.remove();
+    }
+    this.rising.clear();
   }
 
   /** Test hook: the bubbles up now. */

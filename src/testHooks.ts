@@ -108,6 +108,8 @@ declare global {
       wishes: () => { state: WishState; bubbles: { id: number; icon: string; rect: { left: number; top: number; right: number; bottom: number } }[] };
       /** Only with `?debug=1`: these wishes, and these clues, instead of what there is. */
       debugWishes?: (patch: Partial<WishState>) => void;
+      /** Only with `?debug=1`: how close these kinds are, in points (D-130). */
+      debugFriends?: (points: Record<string, number>) => void;
       /** Only with `?debug=1`: Android's Back, as the native button calls it (returns whether the UI took it). */
       debugBack?: () => boolean;
       /** The new-kid popup up now (D-087), and how many arrivals wait, the one up included. */
@@ -231,6 +233,9 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugSaveStatus: (status: SaveStatus) => deps.forceStatus(status),
           debugKnown: () => hud.knownKids,
           debugWishes: (patch: Partial<WishState>) => void Object.assign(scene.game.state.wishes, patch),
+          debugFriends: (points: Record<string, number>) => {
+            for (const [type, n] of Object.entries(points)) scene.game.state.friendship[type] = { points: n, rest: {} };
+          },
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),
           debugMeet: (type: string, look: { body: string; face: string; scale?: number }, more: { source?: 'garden' | 'plot' | 'fusion'; isNew?: boolean; potatokens?: number } = {}) => hud.debugMeet({ source: 'garden', type, look, isNew: true, potatokens: 0, ...more }),
