@@ -75,6 +75,96 @@
       "shadow": [0, -7, 119, 17],
       "solid": [-115, -63, 115, 0],
       "seats": [[0, -73]]
+    },
+    "keepsake_plain": {
+      "name": "Beetle crossing",
+      "shadow": [0, -17, 62, 21],
+      "solid": [-52, -49, 52, 0],
+      "seats": []
+    },
+    "keepsake_fire": {
+      "name": "Story stump",
+      "shadow": [0, -9, 58, 14],
+      "solid": [-48, -40, 48, 0],
+      "seats": []
+    },
+    "keepsake_water": {
+      "name": "Duck prints",
+      "shadow": [0, -43, 61, 31],
+      "solid": [-56, -90, 56, 0],
+      "seats": []
+    },
+    "keepsake_snow": {
+      "name": "Nodding bobble",
+      "shadow": [0, -8, 48, 13],
+      "solid": [-39, -33, 39, 0],
+      "seats": []
+    },
+    "keepsake_wind": {
+      "name": "Sunday washing",
+      "shadow": [0, -4, 64, 9],
+      "solid": [-56, -24, 56, 0],
+      "seats": []
+    },
+    "keepsake_stone": {
+      "name": "Ivy stool",
+      "shadow": [0, -8, 51, 14],
+      "solid": [-42, -36, 42, 0],
+      "seats": []
+    },
+    "keepsake_chef": {
+      "name": "Pea race plate",
+      "shadow": [0, -6, 42, 11],
+      "solid": [-33, -23, 33, 0],
+      "seats": []
+    },
+    "keepsake_firefighter": {
+      "name": "Shed kettle",
+      "shadow": [0, -8, 47, 14],
+      "solid": [-37, -36, 37, 0],
+      "seats": []
+    },
+    "keepsake_snowman": {
+      "name": "Guest setting",
+      "shadow": [0, -22, 62, 26],
+      "solid": [-53, -51, 53, 0],
+      "seats": []
+    },
+    "keepsake_steam": {
+      "name": "Mouse pane",
+      "shadow": [0, -6, 59, 12],
+      "solid": [-51, -21, 51, 0],
+      "seats": []
+    },
+    "keepsake_sprout": {
+      "name": "Caterpillar arch",
+      "shadow": [0, -15, 59, 19],
+      "solid": [-52, -37, 52, 0],
+      "seats": []
+    },
+    "keepsake_sail": {
+      "name": "Corked greeting",
+      "shadow": [9, -10, 53, 16],
+      "solid": [-47, -34, 47, 0],
+      "seats": []
+    },
+    "keepsake_flower": {
+      "name": "Petal post",
+      "shadow": [0, -5, 32, 10],
+      "solid": [-20, -24, 20, 0],
+      "seats": []
+    },
+    "keepsake_baker": {
+      "name": "Cat loaf",
+      "shadow": [0, -8, 62, 13],
+      "solid": [-55, -30, 55, 0],
+      "seats": []
+    },
+    "keepsake_gardener": {
+      "name": "Old boot planter",
+      "shadow": [0, -9, 58, 15],
+      "solid": [-51, -33, 51, 0],
+      "seats": []
     }
   }
 }
