@@ -4,12 +4,12 @@
   <path d="M19 -112L-46 -19L-21 -18L48 -111Z" fill="#dc965c" stroke="#464638" stroke-width="4.7"/>
   <path d="M-218 -67L218 -67L217 -48Q14 -43 -218 -48Z" fill="#dc965c" stroke="#464638" stroke-width="4.7"/>
   <path d="M-218 -67L-209 -94Q-5 -91 209 -95L218 -67Q15 -62 -218 -67Z" fill="#ffc870" stroke="#464638" stroke-width="4.7"/>
-  <path d="M-213 -81Q-5 -77 213 -81" fill="none" stroke="#ad6638" stroke-width="3.6"/>
+  <path d="M-204 -81Q-5 -77 204 -81" fill="none" stroke="#ad6638" stroke-width="3.6"/>
   <path d="M-185 -56H-177M178 -56H186" fill="none" stroke="#995936" stroke-width="4.4"/>
   <path d="M-62 -115L62 -115L61 -97Q8 -94 -61 -97Z" fill="#dc965c" stroke="#464638" stroke-width="4.7"/>
   <path d="M-62 -115L-56 -157Q-1 -159 56 -157L62 -115Q6 -111 -62 -115Z" fill="#ffc870" stroke="#464638" stroke-width="4.7"/>
   <path d="M-42 -157H42L52 -113L54 -69Q44 -58 32 -68Q22 -58 11 -68Q1 -58 -11 -68Q-22 -58 -33 -68Q-44 -58 -54 -69L-52 -114Z" fill="#fff3d2" stroke="#464638" stroke-width="4.4"/>
-  <path d="M-41 -112L-42 -72M-21 -112L-22 -71M0 -112V-71M21 -112L22 -71M41 -112L42 -72M-49 -102Q3 -100 49 -102M-49 -87Q0 -85 49 -87M-50 -73Q-4 -71 50 -73" fill="none" stroke="#ed9a81" stroke-width="4.6"/>
+  <path d="M-41 -112L-42 -72M-21 -112L-22 -71M0 -112V-71M21 -112L22 -71M41 -112L42 -72M-47 -102Q3 -100 47 -102M-48 -87Q0 -85 48 -87M-49 -73Q-4 -71 49 -73" fill="none" stroke="#ed9a81" stroke-width="4.6"/>
   <path d="M-52 -114Q0 -111 52 -114" fill="none" stroke="#464638" stroke-width="3.8"/>
   <ellipse cx="0" cy="-132" rx="56" ry="14" fill="#91c5b6" stroke="#464638" stroke-width="4.4"/>
   <path d="M-53 -159L-43 -132Q-4 -120 43 -132L53 -159Z" fill="#dc965c" stroke="#464638" stroke-width="4.2"/>
