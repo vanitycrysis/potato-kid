@@ -48,9 +48,11 @@ With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms long
 
 ## The weather (D-133)
 
-A sky is a wash over the ground (`WeatherView`), a tint on whatever stands on the map, and small marks from one pool of sprites. Things to keep:
+A sky is a wash over the ground (`WeatherView`), the same wash on whatever stands on the map (`washed.ts`), and small marks from one pool of sprites. Things to keep:
 
-- **Kids are never tinted** and nothing of the weather is drawn over a face. The tint goes to everything in the kids' layer but the kids and the lights, so a new thing in that layer gets it by itself. Falling stars lie over everything, choose a way that passes no kid, and go out if one gets in it.
+- **Kids are never washed** and nothing of the weather is drawn over a face. What stands in the kids' layer is mixed with the wash in the shader that draws it, exactly as the ground is: a tint can only darken, so trees kept their full colours in the mist and pale things turned bright blue at night. `washAll` marks everything in that layer but the kids and what is labelled `LIT`, so a new thing in it takes the wash by itself. It must be marked before it is first drawn.
+- **`roundPixels` means "washed" in this game.** It is the one flag Pixi hands its batch shader for each sprite. Never set it to round. `installWash` also takes hold of how Pixi makes its batchers, which an upgrade of Pixi may change: `weather.spec.ts` measures the colours and says so.
+- **Banks, half the rain and falling stars pass over the map** (`above`). A bank slips under it wherever a kid is, a streak keeps off kids, and a star chooses a way that passes none.
 - **Marks are formulas of time in cells of the world** (`scatter`), not particles: only those in view are drawn. Zooming out fades some of each cell away, so that a view holds about as many at every zoom; none ever moves for it.
 - A Rare's night (`night.ts`) takes the weather's place while it is down.
 

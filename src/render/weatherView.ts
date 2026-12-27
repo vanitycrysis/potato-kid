@@ -19,23 +19,10 @@ export interface WeatherData {
 const DAMP = 90;
 const FILL = 2.4;
 const DRY = 30;
-/** A thing's own colour, for what the wash makes of what stands on the map: the middle of its greens and browns. */
-const STANDING = [138, 160, 104] as const;
-
 const channels = (hex: string): [number, number, number] => {
   const c = parseInt(hex.replace('#', ''), 16);
   return [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 };
-
-/**
- * The colour that what stands on the map is multiplied by, so that it goes with a ground under this
- * wash. The wash itself lies on the ground: trees, kids and the cottage are sorted in one layer, and
- * a kid keeps its own colours in any weather (D-045). It can only darken, so mist leaves a tree as it is.
- */
-export function tintUnder(wash: readonly [number, number, number], alpha: number): number {
-  const part = (i: 0 | 1 | 2) => Math.round(255 * Math.min(1, Math.max(0.2, 1 - alpha + (alpha * wash[i]) / STANDING[i])));
-  return (part(0) << 16) | (part(1) << 8) | part(2);
-}
 
 /** The washes of the skies there are now, by how much each is there: one colour, one opacity. */
 export function blend(data: WeatherData['sky'], amount: Record<Sky, number>): { colour: [number, number, number]; alpha: number } {
@@ -51,11 +38,16 @@ export function blend(data: WeatherData['sky'], amount: Record<Sky, number>): { 
   return { colour: alpha > 0 ? [sum[0] / alpha, sum[1] / alpha, sum[2] / alpha] : [255, 255, 255], alpha };
 }
 
-/** The weather on the map (D-130): a wash and what falls, drifts and shines, all on the ground under whatever stands there. */
+/**
+ * The weather on the map (D-130): a wash on the ground, and what falls, drifts and shines. What stands
+ * there takes the same wash as it is drawn (washed.ts).
+ */
 export class WeatherView {
   readonly root = new Container({ label: 'weather', eventMode: 'none' });
-  /** Falling stars, over everything on the map: they keep off the kids themselves. */
-  readonly above = new Container({ label: 'fallingStars', eventMode: 'none' });
+  /** Banks, rain and falling stars that pass over what stands on the map: they keep off the kids themselves. */
+  readonly above = new Container({ label: 'weatherAbove', eventMode: 'none' });
+  /** How far each of those banks is over the map, 0 to 1: it slips under where a kid is. */
+  private readonly over = new Map<number, number>();
   private readonly wash = new Sprite({ texture: Texture.WHITE });
   private readonly wet = new Container();
   private readonly marksLayer = new Container();
@@ -79,7 +71,7 @@ export class WeatherView {
   private falling: { x: number; y: number; age: number; size: number }[] = [];
   private nextStar = 5;
   private stars = 0;
-  private tint = 0xffffff;
+  private laid: { colour: readonly [number, number, number]; alpha: number } = { colour: [255, 255, 255], alpha: 0 };
 
   constructor(
     private readonly data: WeatherData,
@@ -97,10 +89,9 @@ export class WeatherView {
     });
     const k = data.bow.scale * (data.scale.bow ?? 1);
     for (const side of [1, -1]) {
-      const half = sheet.sprite('weather_bow');
+      // Cut where it is still whole, so the two meet edge to edge: no seam at any zoom.
+      const half = sheet.half('weather_bow');
       half.scale.set(side * k, k);
-      // Each reaches a hair over the middle: no seam at any zoom.
-      half.x = -0.15 * side;
       this.bow.addChild(half);
     }
     this.bow.position.set(data.bow.x, data.bow.y);
@@ -139,9 +130,9 @@ export class WeatherView {
     return 1 - Math.min(1, this.amount.rain + this.amount.stars);
   }
 
-  /** The colour of what stands on the map. */
-  get standing(): number {
-    return this.tint;
+  /** What lies on the ground, for what stands on it. */
+  get washing(): { colour: readonly [number, number, number]; alpha: number } {
+    return this.laid;
   }
 
   /** How full the puddles are, 0 to 1. */
@@ -151,7 +142,9 @@ export class WeatherView {
 
   /** How many of each drawing are out. */
   get inUse(): Record<string, number> {
-    return Object.fromEntries([...this.pool].map(([part, all]) => [part, all.filter((s) => s.visible).length]));
+    const out: Record<string, number> = {};
+    for (const [key, all] of this.pool) out[key.replace('^', '')] = (out[key.replace('^', '')] ?? 0) + all.filter((s) => s.visible).length;
+    return out;
   }
 
   get puddleSpots(): readonly { x: number; y: number }[] {
@@ -193,7 +186,7 @@ export class WeatherView {
     this.wash.alpha = alpha * day;
     this.wash.position.set(view.left, view.top);
     this.wash.setSize(view.right - view.left, view.bottom - view.top);
-    this.tint = tintUnder(colour, alpha * day);
+    this.laid = { colour, alpha: alpha * day };
 
     const deep = change(this.water, 1);
     this.wet.visible = deep > 0;
@@ -204,7 +197,7 @@ export class WeatherView {
     this.bow.visible = this.amount.rainbow > 0;
     this.bow.alpha = this.amount.rainbow * this.data.bow.alpha * day;
     // Nothing of it is drawn while a Rare's night is all the way down.
-    this.draw(day > 0 ? this.marks(t, dt, view, kids) : [], day);
+    this.draw(day > 0 ? this.keepOff(this.marks(t, dt, view, kids), t, dt, kids) : [], day);
   }
 
   private marks(t: number | null, dt: number, view: View, kids: readonly { x: number; y: number }[]): Mark[] {
@@ -221,14 +214,14 @@ export class WeatherView {
       for (let i = from; i < out.length; i++) out[i]!.alpha *= k;
     };
     const inView = (p: { x: number; y: number }) => p.x > view.left && p.x < view.right && p.y > view.top && p.y < view.bottom;
-    add('breeze', (o) => leaves(now, t === null ? 3 : count('breeze', 'leaf'), t === null ? 0 : count('breeze', 'curl'), view, o));
+    add('breeze', (o) => leaves(now, t === null ? 6 : count('breeze', 'leaf'), t === null ? 2 : count('breeze', 'curl'), view, o));
     add('rain', (o) => {
       // Half of them fall behind trees and beds.
       rain(now, t === null ? 12 : 1.5 * count('rain', 'drop'), view, this.brook.has, o);
       // A kid in a puddle makes its own.
       const free = (p: { x: number; y: number }) => !kids.some((q) => Math.hypot(q.x - p.x, 3 * (q.y - p.y)) < 110);
       const sites = [...this.brook.sites.filter(inView).map((s) => ({ ...s, across: 60, up: 40 })), ...this.puddles.filter((p) => inView(p) && free(p)).map((p) => ({ x: p.x, y: p.y, across: 45 * p.scale, up: 10 * p.scale }))];
-      rings(now, t === null ? 3 : count('rain', 'ring'), sites, o);
+      rings(t, t === null ? 3 : count('rain', 'ring'), sites, o);
     });
     add('mist', (o) => banks(now, count('mist', 'bank'), view, o));
     add('rainbow', (o) => {
@@ -243,7 +236,15 @@ export class WeatherView {
 
   /** A star now and then from the left edge, never from beside a kid; one in four has a companion. */
   private fall(t: number | null, dt: number, view: View, kids: readonly { x: number; y: number }[], out: Mark[]): void {
-    if (t === null) return;
+    if (t === null) {
+      // Held still: one, caught high on its way.
+      const [w, h] = [view.right - view.left, view.bottom - view.top];
+      for (const v of [0.2, 0.3, 0.4, 0.5]) {
+        const at = { x: view.left + 0.2 * w, y: view.top + v * h };
+        if (!crosses(at.x, at.y, kids)) return star(0.6, at.x, at.y, 1, out);
+      }
+      return;
+    }
     this.nextStar -= dt;
     if (this.nextStar <= 0) {
       this.stars++;
@@ -264,17 +265,47 @@ export class WeatherView {
     for (const s of this.falling) star(s.age, s.x, s.y, s.size, out);
   }
 
+  /** What passes over the map goes under it wherever a kid is: a bank gently, a streak at once. */
+  private keepOff(marks: Mark[], t: number | null, dt: number, kids: readonly { x: number; y: number }[]): Mark[] {
+    const out: Mark[] = [];
+    const seen = new Set<number>();
+    for (const m of marks) {
+      if (m.part === 'weather_drop') {
+        // None ends between a kid's feet, where it would look like a third leg.
+        if (kids.some((k) => Math.abs(k.x - m.x) < 80 && Math.abs(k.y - m.y) < 45)) continue;
+        if (m.over !== undefined && kids.some((k) => Math.abs(k.x - m.x) < 125 && m.y < k.y + 60 && m.y > k.y - 260)) delete m.over;
+      } else if (m.over !== undefined) {
+        const b = this.sheet.bounds(m.part);
+        const s = this.data.scale[m.part.slice(8)] ?? 1;
+        const [across, up] = [((b.right - b.left) / 2) * s + 110, ((b.bottom - b.top) / 2) * s + 40];
+        const free = !kids.some((k) => Math.abs(k.x - m.x) < across && m.y - up < k.y + 10 && m.y + up > k.y - 210) ? 1 : 0;
+        const was = t === null ? undefined : this.over.get(m.over);
+        const now = was === undefined ? free : was + (free - was) * (1 - Math.exp(-dt / (free ? 0.9 : 0.22)));
+        seen.add(m.over);
+        this.over.set(m.over, now);
+        if (now < 0.99) out.push({ part: m.part, x: m.x, y: m.y, across: m.across, up: m.up, turn: m.turn, alpha: m.alpha * (1 - now) });
+        if (now <= 0.01) continue;
+        m.alpha *= now;
+      }
+      out.push(m);
+    }
+    for (const id of this.over.keys()) if (!seen.has(id)) this.over.delete(id);
+    return out;
+  }
+
   private draw(marks: readonly Mark[], day: number): void {
     const used = new Map<string, number>();
     for (const m of marks) {
-      const i = used.get(m.part) ?? 0;
-      used.set(m.part, i + 1);
-      let sprites = this.pool.get(m.part);
-      if (!sprites) this.pool.set(m.part, (sprites = []));
+      const above = m.over !== undefined || m.part === 'weather_star';
+      const key = above ? `${m.part}^` : m.part;
+      const i = used.get(key) ?? 0;
+      used.set(key, i + 1);
+      let sprites = this.pool.get(key);
+      if (!sprites) this.pool.set(key, (sprites = []));
       let s = sprites[i];
       if (!s) {
         sprites.push((s = this.sheet.sprite(m.part)));
-        (m.part === 'weather_star' ? this.above : this.marksLayer).addChild(s);
+        (above ? this.above : this.marksLayer).addChild(s);
       }
       const k = this.data.scale[m.part.slice(8)] ?? 1;
       s.visible = true;

@@ -391,6 +391,8 @@ for level in (1, 5, 10):
     if level == 5:
         shut = [a for a in re.findall(r'<g transform="translate\(0 0\) rotate\(0\) scale\(1 1\)" opacity="1">(.*?)</g>', art, re.S) if '579d83' in a]
         DEFS['cottage_door'] = shut[0]
+# The flowers of a window box again, alone: they stand before the lit glass (D-133).
+DEFS['window_flowers'] = bare(expand(g(o['bed'](3), 0, -34, .49)))
 DEFS['sprout'] = o['sprout'](1)
 DEFS['growing'] = g(o['sprout'](.69), t=-7)
 DEFS['ripe'] = o['crown'](4)
