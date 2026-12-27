@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -124 131 128" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M-59 -52Q-5 -80 58 -53Q36 -3 0 -3Q-37 -6 -59 -52Z" fill="#4786a2" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-59 -52Q-5 -80 58 -53Q30 -22 0 -19Q-35 -21 -59 -52Z" fill="#4786a2" stroke="#464638" stroke-width="4.7"/>
   <path d="M-2 -43L-3 -93C-3 -118 32 -119 29 -96Q29 -89 22 -88" fill="none" stroke="#464638" stroke-width="14.2"/>
   <path d="M-2 -43L-3 -93C-3 -118 32 -119 29 -96Q29 -89 22 -88" fill="none" stroke="#e9b975" stroke-width="6"/>
   <path d="M0 -104Q3 -110 10 -110" fill="none" stroke="#fff8e2" stroke-width="3.6"/>
@@ -15,7 +15,9 @@
   <path d="M29 -51q1 -4 5 -4" fill="none" stroke="#fff8e2" stroke-width="3.4"/>
   <path d="M-40 -61Q-42 -75 -32 -83Q-24 -81 -21 -73M36 -57Q47 -69 41 -79Q27 -78 20 -72" fill="none" stroke="#464638" stroke-width="4"/>
   <path d="M-33 -82Q-49 -79 -54 -92Q-38 -95 -33 -82Z" fill="#94c667" stroke="#464638" stroke-width="3.5"/>
-  <path d="M-59 -52Q-39 -40 -21 -50Q-3 -38 17 -49Q42 -40 58 -53Q44 -12 5 -6L0 -3L-5 -6Q-44 -14 -59 -52Z" fill="#5ba4c8" stroke="#464638" stroke-width="4.7"/>
-  <path d="M-50 -45Q-43 -42 -35 -43Q-25 -19 -9 -10Q-37 -18 -50 -45ZM-20 -46Q-11 -41 -3 -42L-3 -8Q-14 -17 -20 -46ZM18 -46Q26 -42 36 -43Q25 -18 3 -9Q16 -26 18 -46Z" fill="#fff8e2"/>
-  <path d="M-21 -49Q-16 -20 -4 -10M17 -48Q16 -26 4 -10" fill="none" stroke="#40758b" stroke-width="3.3"/>
+  <path d="M41 -79Q49 -94 61 -88Q56 -76 41 -79Z" fill="#94c667" stroke="#464638" stroke-width="3.5"/>
+  <path d="M-59 -52Q-39 -40 -21 -50Q-3 -38 17 -49Q42 -40 58 -53Q44 -12 5 -6L0 -3L-5 -6Q-44 -14 -59 -52Z" fill="#5ba4c8"/>
+  <path d="M-59 -52Q-49 -46 -39 -46Q-26 -18 0 -4Q-44 -14 -59 -52ZM-21 -50Q-12 -44 -2 -44Q-4 -24 0 -4Q-16 -20 -21 -50ZM17 -49Q27 -45 38 -46Q25 -20 0 -4Q15 -24 17 -49Z" fill="#fff8e2"/>
+  <path d="M-39 -46Q-26 -18 0 -4M-21 -50Q-16 -20 0 -4M-2 -44Q-4 -24 0 -4M17 -49Q15 -24 0 -4M38 -46Q25 -20 0 -4" fill="none" stroke="#40758b" stroke-width="3.1"/>
+  <path d="M-59 -52Q-39 -40 -21 -50Q-3 -38 17 -49Q42 -40 58 -53Q44 -12 5 -6L0 -3L-5 -6Q-44 -14 -59 -52Z" fill="none" stroke="#464638" stroke-width="4.7"/>
 </svg>
