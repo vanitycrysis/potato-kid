@@ -92,7 +92,12 @@ export class Planting {
       events.push({ type: 'rejected', command: 'startGrowing', reason: reason ?? 'plotsBusy' });
       return;
     }
+    const { trail } = this.ctx.state;
     seed.sprout = this.rollSprout(seed.planted);
+    if (trail.seeds > 0) {
+      trail.seeds--;
+      seed.lucky = true;
+    }
     events.push({ type: 'growing', plot: index });
   }
 
@@ -100,8 +105,9 @@ export class Planting {
    * The chances a seed of these kids sprouts a special (D-063) and a rare (D-062) (D-061):
    * from the floor (minKids kids, all below tier 3) to the ceiling (maxKids kids of tier 5
    * or above), at x = the average of a count factor and a tier factor, each clamped to 0..1.
+   * `lucky`: with a lucky seed from the trail (D-131); if not said, whether one waits for the next plot.
    */
-  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[]): { special: number; rare: number } {
+  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[], lucky = this.ctx.state.trail.seeds > 0): { special: number; rare: number } {
     const p = this.ctx.content.balance.planting;
     const n = planted.length;
     // A kid happy when added counts one tier higher; the curve's caps still hold (D-056, §15.3).
@@ -110,7 +116,8 @@ export class Planting {
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const x = (clamp((n - p.minKids) / Math.max(1, p.maxKids - p.minKids)) + clamp((meanTier - 2) / 3)) / 2;
     const at = ([lo, hi]: readonly [number, number]) => lo + (hi - lo) * x;
-    return { special: at(p.specialOdds), rare: at(p.rareOdds) };
+    const more = lucky ? this.ctx.content.trail?.rules.seed : undefined;
+    return { special: at(p.specialOdds) + (more?.special ?? 0), rare: at(p.rareOdds) + (more?.rare ?? 0) };
   }
 
   /**

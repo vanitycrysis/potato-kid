@@ -51,6 +51,54 @@
         "idea": "A squat three-legged stool with a single ivy vine curling up one leg and across the seat."
       }
     },
+    "watermelon": {
+      "line": "I can tell which bit of a melon sat on the ground. It has a little pale bottom.",
+      "story": "Watermelon Kid floated a bit of rind down the brook. A beetle climbed in. At the bend it climbed out, walked all the way back and got in line for another ride.",
+      "keepsake": {
+        "name": "Melon ferry",
+        "idea": "A green arc of striped melon rind with a little triangular sail full of black pips."
+      }
+    },
+    "dandelion": {
+      "line": "I sent myself a very small letter. It’s come up yellow.",
+      "story": "A seed landed on Dandelion Kid’s arm. “Where to?” asked the kid. The seed hung on. They went to the brook, the bench and the apple trees together. At home it got off.",
+      "keepsake": {
+        "name": "Air mail",
+        "idea": "A plump blue envelope sealed with red wax, hanging from one enormous dandelion seed tuft."
+      }
+    },
+    "raincoat": {
+      "line": "If I pull my hat down far enough, it sounds like I’m inside a drum.",
+      "story": "Raincoat Kid found a yellow boot floating in a puddle. It quacked. A duckling poked its head out, yawned and went back to sleep. Raincoat Kid carried the boot home.",
+      "keepsake": {
+        "name": "Quacking boot",
+        "idea": "A yellow wellington boot whose toe ends in a duck’s orange bill."
+      }
+    },
+    "flashlight": {
+      "line": "I say goodnight to the little light before I click it off.",
+      "story": "A moth kept bumping into the light. Flashlight Kid pointed it at a stone so the moth could sit down. In the morning there was a little print on the stone, just like a pair of wings.",
+      "keepsake": {
+        "name": "Moth light",
+        "idea": "A low glowing bedside lamp with a single dark moth spread across its golden shade."
+      }
+    },
+    "paintbox": {
+      "line": "I made a colour called Under the Bench. You need quite a lot of blue.",
+      "story": "Paintbox Kid painted the fence green. A snail walked right across the wet bit and left a silver road. The kid dipped the brush in blue and put a tiny house at the end.",
+      "keepsake": {
+        "name": "Runaway paint",
+        "idea": "An open tin with a rainbow of wet paint running down one side and pooling on the grass."
+      }
+    },
+    "quilt": {
+      "line": "The crooked square was my first one. I put it where I can always find it.",
+      "story": "Quilt Kid left a corner turned down for the moon. By morning a pale crescent lay in the fold. It was a bit of apple peel. The kid tucked it back in for another hour.",
+      "keepsake": {
+        "name": "Moon pillow",
+        "idea": "A plump lilac pillow with a little golden crescent tucked into a stitched pocket."
+      }
+    },
     "chef": {
       "line": "I lick the bowl before I call anyone in to help with the washing up.",
       "story": "Chef Kid served a single pea on the biggest plate in the cupboard. It rolled away from the fork, round the rim and straight into a waiting mouth. The next course was a race between two peas.",
@@ -136,7 +184,7 @@
       "story": "A cry for help came from inside the pantry. Hero Kid yanked at the door. No luck. A small voice suggested pushing. The door swung in. Halfway through a very good hug, Hero Kid tucked the cape round both of them.",
       "keepsake": {
         "name": "Pantry medal",
-        "idea": "A round biscuit tin lid stamped with a heart, hung from a blue ribbon on a peg."
+        "idea": "A round biscuit tin lid stamped with a biscuit, hung from a blue ribbon on a peg."
       }
     },
     "sundae": {

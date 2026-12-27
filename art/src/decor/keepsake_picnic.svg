@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -84 133 89" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-45 -65Q-3 -63 44 -66Q51 -36 58 -5Q22 -1 -3 -3L-58 -4Q-53 -35 -45 -65Z" fill="#fff1d5" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-43 -63L-23 -62L-28 -6L-55 -6ZM0 -62L21 -63L27 -5L0 -5Z" fill="#f4a48e"/>
+  <path d="M-43 -63Q0 -61 42 -64L45 -51Q3 -48 -46 -50ZM-49 -36Q0 -34 49 -37L52 -22Q6 -18 -52 -21Z" fill="#f4a48e"/>
+  <path d="M-43 -63L-23 -62L-24 -49L-46 -50ZM0 -62L21 -63L22 -50L0 -49ZM-49 -36L-25 -35L-27 -20L-52 -21ZM0 -35L24 -36L26 -20L0 -20Z" fill="#e65e48"/>
+  <path d="M-43 -65l-1 -7" fill="none" stroke="#464638" stroke-width="5"/>
+  <circle cx="-44" cy="-72" r="4.5" fill="#e7b570" stroke="#464638" stroke-width="3.4"/>
+  <path d="M43 -65l-1 -7" fill="none" stroke="#464638" stroke-width="5"/>
+  <circle cx="42" cy="-72" r="4.5" fill="#e7b570" stroke="#464638" stroke-width="3.4"/>
+  <path d="M-54 -6l-1 -7" fill="none" stroke="#464638" stroke-width="5"/>
+  <circle cx="-55" cy="-13" r="4.5" fill="#e7b570" stroke="#464638" stroke-width="3.4"/>
+  <path d="M54 -7l-1 -7" fill="none" stroke="#464638" stroke-width="5"/>
+  <circle cx="53" cy="-14" r="4.5" fill="#e7b570" stroke="#464638" stroke-width="3.4"/>
+  <ellipse cx="-27" cy="-48" rx="11" ry="7.5" fill="#e7b570" stroke="#794f3b" stroke-width="3.5"/>
+  <path d="M-35 -49q6 -9 16 0" fill="none" stroke="#ffdb80" stroke-width="4"/>
+  <circle cx="-29" cy="-50" r="2" fill="#794f3b"/>
+  <ellipse cx="24" cy="-32" rx="11" ry="7.5" fill="#e7b570" stroke="#794f3b" stroke-width="3.5"/>
+  <path d="M16 -33q6 -9 16 0" fill="none" stroke="#ffdb80" stroke-width="4"/>
+  <circle cx="22" cy="-34" r="2" fill="#794f3b"/>
+  <ellipse cx="-10" cy="-16" rx="11" ry="7.5" fill="#e7b570" stroke="#794f3b" stroke-width="3.5"/>
+  <path d="M-18 -17q6 -9 16 0" fill="none" stroke="#ffdb80" stroke-width="4"/>
+  <circle cx="-12" cy="-18" r="2" fill="#794f3b"/>
+  <path d="M-6 -37L-11 -45M-3 -39L-4 -47M0 -38L3 -45M-7 -34L-11 -28M-4 -34L-2 -28M0 -35L6 -29M6 -40L10 -46M6 -39L11 -39" fill="none" stroke="#464638" stroke-width="3"/>
+  <circle cx="-12" cy="-36" r="5.7" fill="#464638"/>
+  <circle cx="-4" cy="-37" r="3.6" fill="#464638"/>
+  <circle cx="4" cy="-38" r="4.4" fill="#464638"/>
+</svg>

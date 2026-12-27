@@ -4107,6 +4107,316 @@
         }
       ]
     },
+    "watermelon": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_watermelon_front_slice",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.96,
+              0.96
+            ],
+            "squat": [
+              0.94,
+              0.93
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "dandelion": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_dandelion_front_clock",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              1,
+              1
+            ],
+            "squat": [
+              0.95,
+              0.97
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_dandelion_front_fluff",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.87,
+              0.93
+            ],
+            "squat": [
+              1.055,
+              1
+            ],
+            "bean": [
+              0.78,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_dandelion_front_seeds",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.94
+            ],
+            "tall": [
+              0.9,
+              0.77
+            ],
+            "squat": [
+              1.06,
+              0.97
+            ],
+            "bean": [
+              0.88,
+              0.94
+            ]
+          }
+        }
+      ]
+    },
+    "raincoat": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_raincoat_front_oilskin",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.79,
+              1.09
+            ],
+            "squat": [
+              1.14,
+              0.76
+            ],
+            "bean": [
+              0.96,
+              0.96
+            ]
+          }
+        },
+        {
+          "asset": "kid_raincoat_front_sou_wester",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "head_top",
+          "sourcePivot": [
+            128,
+            55
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              0.94
+            ],
+            "tall": [
+              0.81,
+              0.8
+            ],
+            "squat": [
+              1.13,
+              0.75
+            ],
+            "bean": [
+              1.16,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "flashlight": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_flashlight_back_beam",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.95,
+              0.94
+            ],
+            "squat": [
+              0.91,
+              0.93
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "asset": "kid_flashlight_front_torch",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.95,
+              0.94
+            ],
+            "squat": [
+              0.91,
+              0.93
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "paintbox": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_paintbox_front_paints",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.79,
+              1.08
+            ],
+            "squat": [
+              1.095,
+              0.86
+            ],
+            "bean": [
+              0.98,
+              0.94
+            ]
+          }
+        }
+      ]
+    },
+    "quilt": {
+      "status": "final",
+      "components": [
+        {
+          "asset": "kid_quilt_front_patchwork",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            128,
+            166
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.79,
+              1.08
+            ],
+            "squat": [
+              1.095,
+              0.86
+            ],
+            "bean": [
+              0.98,
+              0.94
+            ]
+          }
+        }
+      ]
+    },
     "sail": {
       "status": "final",
       "components": [

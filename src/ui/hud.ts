@@ -1,4 +1,5 @@
-import { kidRig, uiData } from '../content/artData';
+import { onTheStep } from './weatherWords';
+import { kidRig, trailWords, uiData } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import type { SettingsStore } from '../save/settings';
@@ -35,6 +36,8 @@ import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
 import { DecoratingNote } from './decoratingNote';
 import { DecorationsPage } from './decorationsPage';
+import { TRAIL_PAGES, TrailPages } from './trailPages';
+import { TrailWatch } from './trailWatch';
 import { VisitorNote } from './visitorNote';
 import { waitingLine } from './visitorWords';
 import { keepsakeOf } from '../sim/decor';
@@ -129,6 +132,9 @@ export class Hud {
   private readonly decorations: DecorationsPage;
   private readonly decorating: DecoratingNote;
   private readonly visitor: VisitorNote;
+  /** The friends' trail: its pages, and what stands over it while it is watched (D-137). */
+  private readonly trailPages: TrailPages | null = null;
+  private readonly watch: TrailWatch | null = null;
   /** The navigation row: Garden, Dex, Notebook (GUI_MVP §19.1). */
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
   /** The offline summary is up; and the sheet it interrupted, to bring back after (§8). */
@@ -208,7 +214,7 @@ export class Hud {
       () => scene.game.state.presentation.arrivals,
       () => matchMedia('(prefers-reduced-motion: reduce)').matches,
       // Save banners stay usable above it (§27.3).
-      () => [this.top, tray, this.decorating.root, this.decorating.undo, this.feedback, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, this.watch?.root, this.feedback, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
       (paused) => (scene.inputPaused = paused),
       () => this.trayCells.get('garden') ?? null,
       () => this.persist(),
@@ -217,7 +223,7 @@ export class Hud {
     this.tutorial = new Tutorial(
       scene,
       () => scene.game.state.lessons!,
-      () => [this.top, tray, this.decorating.root, this.decorating.undo, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, this.watch?.root, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
       () => this.trayCells.get('garden') ?? null,
       matchMedia('(prefers-reduced-motion: reduce)').matches,
       () => this.sheets.isOpen,
@@ -241,7 +247,7 @@ export class Hud {
     this.lessonNotes = new LessonNotes(() => scene.game.state.lessons, tray, () => this.top.getBoundingClientRect().bottom, () => this.trayCells.get('garden') ?? null, () => this.persist());
     this.sheets = new Sheets(
       scene,
-      () => [this.top, tray, this.decorating.root, this.decorating.undo, document.getElementById('app')!].filter(Boolean),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, this.watch?.root, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
       () => (this.banners.childElementCount ? this.banners.getBoundingClientRect().height + 8 : 0),
       matchMedia('(prefers-reduced-motion: reduce)').matches,
       options.pageTurn ?? true,
@@ -262,6 +268,7 @@ export class Hud {
       }),
       (launcher, scrollTop) => wishes.open(launcher, scrollTop),
       (launcher, scrollTop) => this.decorations.open(launcher, scrollTop),
+      scene.trail && trailWords ? () => this.trailPages! : undefined,
     );
     const wishes = new WishesPage(scene, content, this.sheets, (kidId, launcher, back) => this.kidCard.open(kidId, launcher, back), (launcher, scrollTop) => this.notebook.openRow('wishes', launcher, undefined, { scrollTop }));
     // The page of decorations, and the note that takes the tray's place while they are arranged (D-130).
@@ -275,6 +282,31 @@ export class Hud {
       arrange: () => toMap(() => this.decorating.begin()),
       readOnly: () => this.save.readOnly,
     });
+    if (scene.trail && trailWords) {
+      const cell = () => this.trayCells.get('notebook') ?? null;
+      const lane = (launcher: HTMLElement | null) => this.notebook.openRow('trails', launcher, 0);
+      const pages = new TrailPages({
+        scene,
+        content,
+        words: trailWords,
+        sheets: this.sheets,
+        readOnly: () => this.save.readOnly,
+        picture: (id, size) => this.decorations.picture(id, size),
+        watch: () => toMap(() => this.watch!.begin()),
+        reopen: lane,
+        openClues: (launcher) => {
+          this.watch!.end();
+          this.notebook.openRow('wishes', launcher, 0);
+        },
+      });
+      this.trailPages = pages;
+      const out = (then: () => void) => () => {
+        this.watch!.end();
+        then();
+      };
+      this.watch = new TrailWatch({ scene, sheets: this.sheets, words: trailWords, pages, leave: out(() => lane(cell())), change: out(() => pages.choose(cell())), readOnly: () => this.save.readOnly, changed: () => measure() });
+      document.body.insertBefore(this.watch.root, this.shield);
+    }
     const keepsake: KeepsakeRoute = (type, from) => {
       const id = keepsakeOf(type);
       const { decor } = scene.game.state;
@@ -302,6 +334,7 @@ export class Hud {
       chooseKid: (ids) => this.kidsOnMap.open(this.trayCells.get('dex') ?? null, { ids, why: 'Who would like a bite?' }),
     });
     scene.listenVisitorTap(() => this.visitor.open());
+    scene.listenStepTap(() => this.buildings.openArrivals(this.trayCells.get('garden') ?? null));
     scene.visitorNameAt = (x, y) => this.visitor.plateAt(x, y);
     this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back), keepsake);
     this.storyPage = new StoryPage(content, this.sheets);
@@ -690,6 +723,7 @@ export class Hud {
       return true;
     }
     if (!this.sheets.isOpen && this.decorating.back()) return true;
+    if (!this.sheets.isOpen && this.watch?.back()) return true;
     if (this.visitor.stepBack()) return true;
     return this.sheets.back();
   }
@@ -746,7 +780,7 @@ export class Hud {
     );
   }
 
-  /** One line of news for a return: who waits at the arch, else what the weather did. */
+  /** One line of news for a return: who waits at the arch, else who is on the step, else what the weather did. */
   private news(recap: Recap): News | null {
     const { here } = this.scene.game.state.visitors;
     if (here?.left === null && this.scene.visitorSpot()) {
@@ -757,6 +791,15 @@ export class Hud {
         this.scene.findVisitor();
       };
       return { line: waitingLine(this.visitor.nameOf(here.who), this.scene.game.weather.at(this.scene.game.state.accountedUntil).sky), find: { picture: this.scene.visitorPicture(here.who, 40, 36), go } };
+    }
+    const waiting = this.scene.game.state.weatherKids.waiting[0];
+    if (waiting !== undefined) {
+      const go = () => {
+        this.interrupted = null;
+        this.sheets.close();
+        this.scene.findStep();
+      };
+      return { line: onTheStep(this.content.kids.find((k) => k.id === waiting)!.name), find: { picture: portrait(kidRig!, waiting, 40), go } };
     }
     const line = this.skyLine(recap);
     return line === null ? null : { line };
@@ -794,6 +837,7 @@ export class Hud {
       // A field's pages come back as the Garden's Fields (D-069).
       else if (back.key === 'field' || back.key === 'field-food' || back.key === 'field-pick') this.buildings.openFields(back.launcher);
       // Every Notebook tool comes back as a page of it, with its way back (Codex review, PR #87).
+      else if (TRAIL_PAGES.has(back.key)) this.notebook.openRow('trails', back.launcher, 0);
       else if (Notebook.isTool(back.key)) this.notebook.openRow(back.key, back.launcher, undefined, { scrollTop: back.scrollTop, search: back.search, plots: back.plots });
       // A stat's help sheet comes back on the same stat (Codex review, #105).
       else if (back.key === 'lessons') this.lessonsSheet.reopen(back.launcher, this.lessonsBack, back.scrollTop);
@@ -824,8 +868,8 @@ export class Hud {
     root.dataset.compact = h <= 520 ? 'true' : 'false';
     root.dataset.hudFit = 'usual';
     for (const e of [this.hud, tray]) if (e) e.style.height = '';
-    // Read-only hides the HUD and freezes the world: nothing to fit.
-    if (this.save.readOnly) return;
+    // Read-only hides the HUD and freezes the world, and the trail hides it too: nothing to fit.
+    if (this.save.readOnly || this.watch?.on) return;
     const band = () => (tray?.getBoundingClientRect().top ?? h) - 8 - (this.hud.getBoundingClientRect().bottom + 8);
     // Too narrow for the 156 px tray or for three 44 px chips: the labelled scroll windows,
     // whatever the height (§23.1; Codex review, #105).
@@ -888,34 +932,37 @@ export class Hud {
     // name bubble, tutorial card or unanswered recovery warning) and its kid is drawn.
     // An unanswered recovery notice comes first, but only while it is on screen: the unsaved
     // warning hides it, and the player can't answer what they can't see (Codex review round 5, #117).
+    // Out on the trail nothing of the garden's comes up: it waits until the player is back (D-137).
+    const away = this.watch?.on ?? false;
     const urgent = this.save.recovery && !this.recoveryDismissed && !this.save.unsaved;
     // An arrival found while the tutorial is up comes first: it steps aside, keeping its step,
     // and comes back after (§27.3). One previewed over a sheet waits with the sheet.
     if (this.popup.waiting > 0 && this.tutorial.isOpen && !this.sheets.isOpen) this.tutorial.stepAside();
     this.popup.tick(
       now,
-      !this.sheets.isOpen && !this.summaryOpen && !this.scene.busy && this.bubble.openKey === null && !this.tutorial.isOpen && !this.save.readOnly && !urgent,
+      !away && !this.sheets.isOpen && !this.summaryOpen && !this.scene.busy && this.bubble.openKey === null && !this.tutorial.isOpen && !this.save.readOnly && !urgent,
       (m) => m.kidId === undefined || this.scene.viewState(m.kidId) !== 'pending',
     );
     // Then the return summaries waiting, oldest first, each once its popups are seen (§27.5).
     const recaps = this.scene.game.state.presentation.recaps;
-    if (recaps.length && !this.summaryOpen && this.popup.waiting === 0 && !this.sheets.isOpen && !this.scene.busy && !this.save.readOnly && !urgent) this.openSummary(recaps[0]!);
-    this.tickFeedback(now, dt);
+    if (recaps.length && !away && !this.summaryOpen && this.popup.waiting === 0 && !this.sheets.isOpen && !this.scene.busy && !this.save.readOnly && !urgent) this.openSummary(recaps[0]!);
+    if (!away) this.tickFeedback(now, dt);
     // The first-run offer, and a tutorial put aside, wait for every popup and return summary,
     // an unanswered recovery banner, a sheet or a name bubble to be out of the way; a read-only
     // save gets none (§24.1, §27.3).
     const returning = this.summaryOpen || this.popup.waiting > 0 || recaps.length > 0;
-    if (!returning && this.sheets.openKey === null && this.bubble.openKey === null && !urgent && !this.scene.busy) this.tutorial.maybeOffer(this.options.tutorialAuto && !this.save.readOnly);
+    if (!returning && !away && this.sheets.openKey === null && this.bubble.openKey === null && !urgent && !this.scene.busy) this.tutorial.maybeOffer(this.options.tutorialAuto && !this.save.readOnly);
     // One put aside for the return comes back once it is over (over any sheet it brought back).
     if (this.tutorial.waiting && !returning) this.tutorial.comeBack();
     // Last, a lesson (§27.3): only with the introduction behind the player and nothing ahead of
     // it (a sheet, gesture, bubble, popup, summary, award card, the introduction, an urgent
     // banner); a read-only save shows none.
-    const quiet = !returning && !this.sheets.isOpen && !this.scene.busy && this.bubble.openKey === null && !this.tutorial.isOpen && !this.tutorial.waiting && !urgent && !this.save.readOnly && !this.showing && this.queue.length === 0;
+    const quiet = !returning && !away && !this.sheets.isOpen && !this.scene.busy && this.bubble.openKey === null && !this.tutorial.isOpen && !this.tutorial.waiting && !urgent && !this.save.readOnly && !this.showing && this.queue.length === 0;
     if (now - this.lessonsAt >= 250 && !this.save.readOnly) this.evaluateLessons([]);
     this.lessonNotes.tick(now, this.options.lessons && this.tutorial.settled && quiet && !this.decorating.on);
     this.sheets.tick();
     this.decorating.tick(now);
+    this.watch?.tick(now);
     const sheet = this.sheets.openKey;
     const selected = sheet === null ? null : NOTEBOOK_KEYS.has(sheet) ? 'notebook' : sheet === 'dex' || sheet === 'kid' ? 'dex' : sheet === 'garden' ? 'garden' : null;
     for (const [key, cell] of this.trayCells) cell.classList.toggle('is-selected', selected === key);
@@ -933,7 +980,8 @@ export class Hud {
   private onStep(events: GameEvent[]): void {
     for (const e of events) if (e.type === 'wishGranted') this.bubbles.grant(e.wish.kidId);
     // A sheet shows its own command's refusal inline; the world never repeats it (GUI_MVP §9).
-    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events), ...this.decorating.onStep(events), ...this.visitor.onStep(events)]);
+    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events), ...this.decorating.onStep(events), ...this.visitor.onStep(events), ...(this.watch?.onStep(events) ?? [])]);
+    this.trailPages?.onStep(events);
     const outside = events.filter((e) => !inSheet.has(e));
     if (!this.sheets.isOpen) for (const e of outside) if (e.type === 'heart') this.bubbles.heart(e.kid.id);
     const items = feedbackFor(

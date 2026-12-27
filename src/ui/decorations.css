@@ -644,3 +644,31 @@
   font-size: 19px;
   line-height: 23px;
 }
+
+/* Who waits on the cottage's step while the map is full (D-130). */
+.step-waiting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 10px;
+  padding: 8px 14px 10px;
+}
+.step-waiting[hidden] {
+  display: none;
+}
+.step-pictures {
+  flex: none;
+}
+.step-words {
+  min-width: 0;
+}
+.step-words > * {
+  margin: 0;
+}
+.step-title {
+  font-size: 21px;
+  line-height: 25px;
+}
+.step-names {
+  line-height: 23px;
+}

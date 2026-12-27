@@ -249,15 +249,16 @@ export class KidRigView {
 
   /**
    * Debug and review captures: holds the kid on clip `clipName` at `t` seconds, marks and all.
-   * A wild kid shows a motion clip on its own body; any other clip it has no drawing for.
+   * A wild kid shows a motion clip on its own body; any other clip it has no drawing for. With `dt`,
+   * the seconds since the last, it blinks as it does (the trail's friends, D-137).
    */
-  updatePosed(x: number, y: number, clipName: string, t: number): void {
+  updatePosed(x: number, y: number, clipName: string, t: number, dt?: number): void {
     this.place(x, y, y);
     this.lastClip = clipName;
     const clip = this.rig.clips[clipName];
     if (!clip || (this.wildType && !clip.motion)) return;
     const frame = frameAt(clip, t, false);
-    this.apply(frame, undefined, 0);
+    this.apply(frame, dt === undefined ? undefined : this.blink(dt), 0);
     this.drawMarks(this.poseMissing ? undefined : frame.marks);
     // With what the event plays over it: a fusion's child comes up out of the puff.
     this.showEffects(this.effects.at(clipName === 'fusion_child' ? 'fusion' : clipName, t));

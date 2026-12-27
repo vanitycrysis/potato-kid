@@ -30,6 +30,9 @@ import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
 import { marksDepth } from './marksDepth';
 import { KID, KidRigView } from './rigView';
+import { STEP_LOOK } from '../sim/weatherKids';
+import { StepView } from './stepView';
+import { TrailView, type TrailArt } from './trailView';
 import { VISITOR, VisitorView } from './visitorView';
 import { setWash, washAll } from './washed';
 
@@ -56,6 +59,8 @@ export interface SceneArt {
   weather?: WeatherData | undefined;
   /** Who calls at the flower arch (D-130): with them, somebody does. */
   visitors?: Record<string, VisitorArt> | undefined;
+  /** The trail's own drawings and words (D-137). */
+  trail?: Pick<TrailArt, 'parts' | 'words'> | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
@@ -184,6 +189,10 @@ export class MapScene {
   private readonly weather: WeatherView | null;
   /** When this sky began, and whether it follows rain. */
   private readonly visitor: VisitorView | null;
+  /** The friends out on the trail, watched in the garden's place (D-137); null without its drawings. */
+  readonly trail: TrailView | null;
+  /** The kid of the weather waiting in the cottage's door while the map is full (D-130). */
+  private readonly step: StepView;
   /** Somebody came or went while the player was here. */
   private visitorSeen = false;
   private skySince: number | null = null;
@@ -207,6 +216,8 @@ export class MapScene {
   private readonly standing: Container[] = [];
   /** Kids whose costume is still loading, each with the token of the load that will draw it. */
   private readonly pendingViews = new Map<number, object>();
+  /** Whose costume is on its way for the cottage's step. */
+  private stepLoading: KidId | null = null;
   /**
    * The parents of a fusion, for the moment they stay on screen (D-101, rig `meetSeconds`):
    * gone from the sim, their views slide together into the puff and are then destroyed.
@@ -239,6 +250,7 @@ export class MapScene {
   private tap: { pointerId: number; x: number; y: number; t: number; view: string; wishing: number | null } | null = null;
   private readonly plotTapListeners = new Set<(plot: number) => void>();
   private readonly visitorTapListeners = new Set<() => void>();
+  private readonly stepTapListeners = new Set<() => void>();
   private readonly fieldTapListeners = new Set<(field: number) => void>();
   private readonly workerTapListeners = new Set<(kidId: number) => void>();
   /**
@@ -370,6 +382,25 @@ export class MapScene {
       this.still = e.matches;
       this.rareLayer.reducedMotion = e.matches;
     });
+    this.step = new StepView(
+      this.kidLayer,
+      this.mapView.cottage,
+      art.map.garden,
+      (kid) => {
+        if (art.textures.ready(kid.type)) return new KidRigView(kid, art.rig, art.textures.map, art.reducedMotion, art.wild);
+        // Asked for each frame until it is there: one load for each that waits.
+        if (this.stepLoading !== kid.type) {
+          this.stepLoading = kid.type;
+          this.loadCostume(
+            kid.type,
+            () => this.stepLoading === kid.type && this.game.state.weatherKids.waiting[0] === kid.type,
+            () => (this.stepLoading = null),
+          );
+        }
+        return null;
+      },
+      (type) => this.game.boxOf(STEP_LOOK, type),
+    );
     this.visitor = art.visitors ? new VisitorView(sheet, art.visitors, this.kidLayer, this.mapView.ground.under, this.mapView.scenery) : null;
     this.stepListeners.add((events) => {
       if (events.some((e) => e.type === 'visitorCame' || e.type === 'visitorLeft')) this.visitorSeen = true;
@@ -390,7 +421,15 @@ export class MapScene {
     this.partnerMark.label = 'partner';
     this.kidLayer.addChild(this.partnerMark);
     app.stage.addChild(this.camera);
+    this.trail =
+      this.game.trails && art.trail
+        ? new TrailView(this.game.trails, { ...art.trail, sheet, map: art.map, rig: art.rig, ...(art.wild ? { wild: art.wild } : {}), textures: art.textures, reducedMotion: art.reducedMotion }, () => app.screen)
+        : null;
+    this.stepListeners.add((events) => {
+      for (const e of events) if (e.type === 'trail') this.trail?.onEvents(e.events);
+    });
     this.night = new Night(app.stage, this.camera, () => this.mapView.lamps());
+    if (this.trail) app.stage.addChild(this.trail.root);
     warmGraphics(app);
     for (const kid of this.game.state.world.kids) this.addView(kid);
 
@@ -475,6 +514,26 @@ export class MapScene {
   /** Calls `fn` when the visitor on the map is tapped (D-130). */
   listenVisitorTap(fn: () => void): void {
     this.visitorTapListeners.add(fn);
+  }
+
+  /** Calls `fn` when the kid waiting in the cottage's door is tapped (D-130). */
+  listenStepTap(fn: () => void): void {
+    this.stepTapListeners.add(fn);
+  }
+
+  /** Whether a press at (sx, sy) is on the kid in the door: at least 44 px each way. */
+  private onStep(sx: number, sy: number): boolean {
+    const s = this.step.shown;
+    if (!s) return false;
+    const z = this.cam.zoom;
+    const reach = Math.max(TAP_TARGET / 2, s.half * z);
+    return Math.hypot(sx - (s.x - this.cam.x) * z, sy - (s.y - this.cam.y) * z) <= reach;
+  }
+
+  /** Brings the cottage's door into the middle of the play band. */
+  findStep(): void {
+    const { x, y } = this.art.map.garden;
+    this.showAt(x, y - 60);
   }
 
   /** The visitor as it is drawn now, in screen px, or null: its feet, its sides, and whether it stands and waits. */
@@ -680,11 +739,29 @@ export class MapScene {
     this.stepOnce(0);
   }
 
+  /** The garden goes on unseen: births, fusions and arrivals there are not acted out later (Codex review, #179). */
+  private get away(): boolean {
+    return this.trail?.on ?? false;
+  }
+
+  /** Shows the trail in the garden's place, or the garden again. */
+  watchTrail(on: boolean): void {
+    if (!this.trail || on === this.trail.on) return;
+    this.cancelDrag();
+    if (on) {
+      this.trail.open();
+      // What was still coming to an end in the garden has ended when the player is back.
+      for (const id of [...this.arriving.keys()]) this.arrived(id);
+      for (const g of this.ghosts.splice(0)) g.view.destroy();
+    } else this.trail.close();
+    for (const c of this.app.stage.children) if (c !== this.trail.root) c.renderable = !on;
+  }
+
   /** Queues a UI command (purchase, upgrade, bias) for the next sim step. */
   command(
     cmd: Extract<
       Command,
-      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'visitor' | DecorCommand['type'] }
+      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'visitor' | 'trail' | DecorCommand['type'] }
     >,
   ): void {
     this.pending.push(cmd);
@@ -746,6 +823,9 @@ export class MapScene {
     for (const type of posing) if (!this.posingBefore.has(type)) this.art.textures.wantPoses(type, posing);
     for (const f of this.game.state.fields) for (const w of f.workers) present.add(w.type);
     for (const g of this.ghosts) present.add(g.type);
+    const inDoor = this.game.state.weatherKids.waiting[0];
+    if (inDoor !== undefined) present.add(inDoor);
+    for (const type of this.trail?.kinds ?? []) present.add(type);
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);
@@ -1036,21 +1116,31 @@ export class MapScene {
     }
     const pending = {};
     this.pendingViews.set(kid.id, pending);
-    // A failed load is retried with backoff while the kid still needs a view, so a
-    // transient fetch failure never leaves it invisible for good (Codex review, PR #35).
+    this.loadCostume(
+      kid.type,
+      () => this.pendingViews.get(kid.id) === pending, // not consumed while loading
+      () => {
+        this.pendingViews.delete(kid.id);
+        const live = this.game.state.world.kids.find((k) => k.id === kid.id);
+        if (!live) return;
+        const view = this.createView(live);
+        onDrawn?.(view);
+      },
+    );
+  }
+
+  /**
+   * Loads a kind's costume. A failed load is retried with backoff while it is still `wanted`, so a
+   * transient fetch failure never leaves a kid invisible for good (Codex review, PR #35).
+   */
+  private loadCostume(type: KidId, wanted: () => boolean, done: () => void): void {
     const attempt = (delay: number) => {
-      this.art.textures.ensure(kid.type).then(
+      this.art.textures.ensure(type).then(
         () => {
-          if (this.pendingViews.get(kid.id) !== pending) return; // consumed while loading
-          this.pendingViews.delete(kid.id);
-          const live = this.game.state.world.kids.find((k) => k.id === kid.id);
-          if (!live) return;
-          const view = this.createView(live);
-          onDrawn?.(view);
+          if (wanted()) done();
         },
         () => {
-          if (this.pendingViews.get(kid.id) !== pending) return;
-          window.setTimeout(() => attempt(Math.min(delay * 2, 30_000)), delay);
+          if (wanted()) window.setTimeout(() => attempt(Math.min(delay * 2, 30_000)), delay);
         },
       );
     };
@@ -1337,6 +1427,10 @@ export class MapScene {
         }
         if (this.onVisitor(e.global.x, e.global.y)) {
           for (const fn of this.visitorTapListeners) fn();
+          return;
+        }
+        if (this.onStep(e.global.x, e.global.y)) {
+          for (const fn of this.stepTapListeners) fn();
           return;
         }
         // A farming kid first: an actual kid's hit comes before its field's (§20.1, §22.2).
@@ -1651,6 +1745,12 @@ export class MapScene {
       this.acc -= STEP;
     }
     if (this.debugHoldSteps) this.acc = 0;
+    // Out on the trail with the friends: the garden goes on, unseen (D-137).
+    if (this.trail?.on) {
+      this.trail.update(dt, this.acc);
+      for (const fn of this.frameListeners) fn();
+      return;
+    }
     const alpha = this.acc / STEP;
     // This frame's drawn positions first (interpolated, overlap-free), then the held kid
     // resolves against exactly those (Codex review, PR #14), then everything is drawn.
@@ -1817,6 +1917,10 @@ export class MapScene {
       const v = this.views.get(id);
       if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
     }
+    this.step.update(this.game.state.weatherKids.waiting[0] ?? null, this.arriving.size === 0, dt);
+    const inDoor = this.step.shown;
+    // It is drawn before the wall and its lights, so they stay lit behind it.
+    if (inDoor) add(inDoor.x, this.mapView.cottage.cover.y + COTTAGE_FRONT + 1, inDoor.face, null);
     const { here } = this.game.state.visitors;
     this.visitor?.update(here && { who: here.who, ...VISITOR_PLACE.spots[here.spot]! }, wind, dt, this.visitorSeen);
     this.visitorSeen = false;
@@ -1910,8 +2014,8 @@ export class MapScene {
   }
 
   /** Test hook: how many things are faded over a kid now, how open the cottage's door is, and how large a kid in it is drawn. */
-  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null } {
-    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null };
+  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null; onStep: { type: KidId; k: number } | null } {
+    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null, onStep: this.step.shown && { type: this.step.shown.type, k: this.step.shown.k } };
   }
 
   /** Test hook: the rares drawn now. */
@@ -1970,9 +2074,9 @@ export class MapScene {
   private handle(e: GameEvent): void {
     switch (e.type) {
       case 'spawned':
-        this.addView(e.kid, (v) => (e.source === 'sprout' ? v.play('spawn') : this.arrive(v, e.kid)));
+        this.addView(e.kid, (v) => void (this.away || (e.source === 'sprout' ? v.play('spawn') : this.arrive(v, e.kid))));
         // A rare or special newborn's burst, once it is on the map (GUI_MVP §15.5).
-        if (e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
+        if (!this.away && e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
         break;
       case 'planted': {
         // Gone from the sim and the map at once (GUI_MVP §15.5: no ghost or wave); its plot
@@ -1983,7 +2087,7 @@ export class MapScene {
       }
       case 'unplanted':
         // Back from a plot by the Garden (D-074), as a sprout comes up; no burst.
-        this.addView(e.kid, (v) => v.play('spawn'));
+        this.addView(e.kid, (v) => void (this.away || v.play('spawn')));
         break;
       case 'farming':
         // Off the map, into its field, at once (GUI_MVP §22.1): the field draws it from now.
@@ -2006,10 +2110,11 @@ export class MapScene {
         const cue = { childDrawn: false };
         for (const p of e.parents) {
           if (this.drag?.kidId === p.id) this.endHeld();
-          this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
+          if (!this.away) this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
         }
         this.addView(e.child, (child) => {
           cue.childDrawn = true;
+          if (this.away) return;
           child.play(meet > 0 && this.art.rig.clips.fusion_child ? 'fusion_child' : 'spawn');
           child.startEffect('fusion');
           if (e.firstDiscovery) child.startEffect('discovery', meet);

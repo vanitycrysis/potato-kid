@@ -7,12 +7,14 @@ import { el, icon } from './dom';
 import { formatExact } from './format';
 import { openSettings } from './settings';
 import type { Sheets } from './sheet';
+import { TRAIL_PAGES, type TrailPages } from './trailPages';
 
 /** Notebook's tools, in order (GUI_MVP §23.3). */
 const ROWS = [
   { key: 'pantry', label: 'Pantry', icon: 'icon_pantry', as: 'wide' },
   { key: 'wishes', label: 'Wishes and clues', icon: 'icon_wish', as: 'wide' },
   { key: 'decorations', label: 'Decorations', icon: 'icon_decorations', as: 'wide' },
+  { key: 'trails', label: 'Trails', icon: 'icon_trails', as: 'wide' },
   { key: 'capacity', label: 'Capacity', icon: 'icon_capacity', as: 'card' },
   { key: 'bias', label: 'Spawn bias', icon: 'icon_bias', as: 'card' },
   { key: 'compendium', label: 'Compendium', icon: 'icon_compendium', as: 'card' },
@@ -23,7 +25,7 @@ const ROWS = [
 type Row = (typeof ROWS)[number]['key'];
 
 /** Every sheet the Notebook's navigation control stands for while it is open. */
-export const NOTEBOOK_KEYS: ReadonlySet<string> = new Set(['notebook', ...ROWS.map((r) => r.key)]);
+export const NOTEBOOK_KEYS: ReadonlySet<string> = new Set(['notebook', ...ROWS.map((r) => r.key), ...TRAIL_PAGES]);
 
 /** `Replay tutorial`, as a line of the page (§23.3). */
 export function replayButton(replay: (launcher: HTMLElement) => void): HTMLButtonElement {
@@ -58,6 +60,8 @@ export class Notebook {
     private readonly openWishes?: (launcher: HTMLElement | null, scrollTop?: number) => void,
     /** Decorations (D-130). */
     private readonly openDecorations?: (launcher: HTMLElement | null, scrollTop?: number) => void,
+    /** The friends' trail (D-131). */
+    private readonly trails?: () => TrailPages,
   ) {}
 
   /** The Notebook's scroll when its open tool was opened. */
@@ -72,7 +76,9 @@ export class Notebook {
     const stored = el('span', 'notebook-note');
     // How many kids wish for something, and the clues still to solve (D-130).
     const wished = el('span', 'notebook-note');
-const garden = el('span', 'notebook-note');
+    const garden = el('span', 'notebook-note');
+    const trail = el('span', 'notebook-note');
+    const offered = this.trails?.().offered ?? false;
     const update = () => {
       const bites = Object.values(this.scene.game.state.pantry).reduce((sum, n) => sum + n, 0);
       const text = `${formatExact(bites)} ${bites === 1 ? 'bite' : 'bites'} stored`;
@@ -86,14 +92,16 @@ const garden = el('span', 'notebook-note');
       const away = Object.values(owned).reduce((sum, n) => sum + n, 0) - stand;
       const have = `${stand} in the garden${away ? ` · ${away} put away` : ''}`;
       if (garden.textContent !== have) garden.textContent = have;
+      const out = offered ? this.trails!().note : '';
+      if (trail.textContent !== out) trail.textContent = out;
     };
     update();
     const sheet = this.sheets.open({ key: 'notebook', title: 'Notebook', requestedHeight: 794, update }, launcher);
     sheet.setSubtitle('Tools for your garden.');
-    const rows = ROWS.map((r) => {
+    const rows = ROWS.filter((r) => r.key !== 'trails' || offered).map((r) => {
       const b = el('button', `notebook-row is-${r.as}`, icon(r.icon, '', 'notebook-icon'), el('span', 'notebook-label', r.label));
       b.type = 'button';
-      if (r.as === 'wide') b.append(r.key === 'wishes' ? wished : r.key === 'decorations' ? garden : stored);
+      if (r.as === 'wide') b.append(r.key === 'wishes' ? wished : r.key === 'decorations' ? garden : r.key === 'trails' ? trail : stored);
       if (r.as !== 'card') b.append(icon('icon_next', '', 'notebook-next'));
       b.dataset.row = r.key;
       if (locked(r.key)) {
@@ -138,6 +146,7 @@ const garden = el('span', 'notebook-note');
     else if (row === 'pantry') this.openPantry?.(launcher);
     else if (row === 'wishes') this.openWishes?.(launcher, restore?.scrollTop);
     else if (row === 'decorations') this.openDecorations?.(launcher, restore?.scrollTop);
+    else if (row === 'trails') this.trails?.().open(launcher, restore?.scrollTop);
     else if (row === 'iconguide') this.openIconGuide(launcher, restore?.scrollTop);
     else this.buildings.open(row, launcher, restore);
   }

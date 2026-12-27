@@ -1,3 +1,4 @@
+import { comesOut } from './weatherWords';
 import { personalityBlocks } from './kidCard';
 import { kidRig } from '../content/artData';
 import type { Content, KidId, RecipeDef } from '../content/types';
@@ -636,6 +637,7 @@ export class Dex {
           tierLabel(k),
           // Per hour: at the slow pacing (D-052) a per-second rate would round to 0.
           el('p', 'sheet-helper', `Earns ${formatRate(this.game.incomeOf(type) * 3600)} Materials\u00a0/\u00a0h`),
+          ...(comesOut(this.content, type) ? [el('p', 'sheet-helper dex-comes-out', comesOut(this.content, type)!)] : []),
         ),
     );
     p.detail.replaceChildren(

@@ -387,6 +387,58 @@ test('taking back what is picked out again follows it, or lets go of what is gon
   await expect.poll(async () => { const h = await hand(); return h && [h.x, h.y]; }).toEqual([stood.x, stood.y]);
 });
 
+test('a keepsake: from the fourth heart to its place in the garden, and back to the friend', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const id = await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.centerOn(1100, 2600);
+    pk.debugFriends!({ flower: 69 });
+    pk.debugGive!({ materials: 1000 });
+    return pk.debugAdd!('flower', 1100, 2700);
+  });
+  await command(page, { type: 'name', kidId: id, name: 'Petal' });
+  const open = async () => {
+    const at = await page.evaluate((k) => window.__PK__!.screenPointOf(k)!, id);
+    await page.mouse.click(at.x, at.y - 20);
+  };
+  // The note about the heart goes first, wherever it stands.
+  await expect(page.locator('.heart-note')).toBeVisible({ timeout: 15_000 });
+  await shot(page, 'own-60-heart');
+  await expect(page.locator('.heart-note')).toBeHidden({ timeout: 15_000 });
+  await open();
+  const card = page.getByRole('dialog', { name: 'Petal' });
+  const kept = card.locator('.friendship-kept', { hasText: 'Petal post' });
+  await kept.scrollIntoViewIfNeeded();
+  await shot(page, 'own-61-kid');
+  await kept.getByRole('button', { name: 'Place in garden' }).click();
+  const book = page.getByRole('dialog', { name: 'Decorations' });
+  await expect(book.getByRole('button', { name: 'Keepsakes', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(book.locator('.decor-row')).toHaveCount(1);
+  await expect(book.locator('.decor-row')).toContainText('From Flower Kid');
+  await shot(page, 'own-62-keepsakes');
+  await book.getByRole('button', { name: 'Petal', exact: true }).click();
+  await expect(card).toBeVisible();
+  await kept.getByRole('button', { name: 'Place in garden' }).click();
+  await book.getByRole('button', { name: /^Place Petal post/ }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  await expect(note).toContainText('Petal post');
+  await frames(page, 5);
+  await shot(page, 'own-63-place');
+  const hand = (await page.evaluate(() => window.__PK__!.hand()))!;
+  const from = await page.evaluate((h) => window.__PK__!.worldToScreen(h.x, h.y - 40), hand);
+  const materials = await page.evaluate(() => window.__PK__!.wallet().materials);
+  await drag(page, from, { x: from.x + 10, y: from.y + 50 });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden().filter((d) => d?.id === 'keepsake_flower').length)).toBe(1);
+  // It costs nothing.
+  expect(await page.evaluate(() => window.__PK__!.wallet().materials)).toBeGreaterThanOrEqual(materials);
+  await note.getByRole('button', { name: 'Done' }).click();
+  await frames(page, 20);
+  await shot(page, 'own-64-placed');
+  await open();
+  await kept.getByRole('button', { name: 'Find in garden' }).click();
+  await expect(book.locator('.decor-row')).toContainText('1 in garden');
+});
+
 test('a second finger on a pressed piece zooms and moves nothing, and a press stops a gliding map (Codex review, #174)', async ({ page }) => {
   await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => window.__PK__!.centerOn(781, 2500));

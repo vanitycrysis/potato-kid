@@ -1,4 +1,4 @@
-import { kidRig } from '../content/artData';
+import { kidRig, trailWords } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import { plantsHappy, type GameEvent, type PlantedKid, type RejectReason } from '../sim/game';
@@ -112,6 +112,8 @@ export class GardenPlots {
     private readonly closeSheet: () => void,
     /** The Fields section (D-069), after the plots (GUI_MVP §22.2). */
     private readonly fields?: { node: HTMLElement; heading: HTMLElement; update(): void },
+    /** Who waits on the cottage's step (D-130), under the arrivals. */
+    private readonly step?: HTMLElement,
   ) {
     this.tierOf = new Map(content.kids.map((k) => [k.id, k.tier]));
     this.overview = this.buildOverview(spawnRate);
@@ -458,9 +460,11 @@ export class GardenPlots {
 
     const plots = el('section', 'garden-plots', plotsHeading, helpers, ...rows.map((r) => r.node));
     const rate = el('section', 'garden-rate', rateHeading, ...spawnRate);
-    const nodes = [this.arrivals.node, plots, more, ...(this.fields ? [this.fields.node] : []), rate];
+    // It hides itself with nobody there: its page is hidden round it.
+    const step = el('div', '', ...(this.step ? [this.step] : []));
+    const nodes = [this.arrivals.node, step, plots, more, ...(this.fields ? [this.fields.node] : []), rate];
     const on: Record<GardenTab, HTMLElement[]> = {
-      arrivals: [this.arrivals.node],
+      arrivals: [this.arrivals.node, step],
       plots: [this.arrivals.node, plots, more],
       fields: this.fields ? [this.fields.node] : [],
       rate: [rate],
@@ -645,13 +649,13 @@ export class GardenPlots {
     return list;
   }
 
-  /** The plot's two rolls now (§15.3): "Need n more" below 3. */
+  /** The plot's two rolls now (§15.3): "Need n more" below 3; and that a lucky seed waits for it (D-131). */
   private rolls(planted: readonly PlantedKid[]): string[] {
     const p = this.planting;
     // Kids added while happy count one tier higher, for good (D-056, §15.3).
     const odds = this.game.oddsFor(planted);
     const n = planted.length;
-    return [`Special roll: ${chance(n, odds.special, p.minKids, p.specialOdds[1])}`, `Rare roll: ${chance(n, odds.rare, p.minKids, p.rareOdds[1])}`];
+    return [`Special roll: ${chance(n, odds.special, p.minKids, p.specialOdds[1])}`, `Rare roll: ${chance(n, odds.rare, p.minKids, p.rareOdds[1])}`, ...(this.game.state.trail.seeds > 0 && trailWords ? [trailWords.captions.nextPlot!] : [])];
   }
 
   private detail(i: number): { update(): void; escape(): boolean } {

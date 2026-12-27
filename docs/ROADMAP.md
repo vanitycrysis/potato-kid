@@ -15,7 +15,7 @@ Each step is its own set of pull requests and ends with a build for the owner. N
 | 3 | **A garden of your own** | The player buys decorations, places and moves them, and kids use them |
 | 4 | **Surprises** | Something is different on most days: rain, a visitor, a kid of the weather |
 | 5 | **Trails, the trial** | One trail, 12 kids, five enemies. **The owner plays it and says whether it is fun.** Nothing more of it is built before that |
-| 6 | **Trails, in full** | All 98 kids have an ability, several trails, and rewards found nowhere else |
+| 6 | **Trails, in full** | Every kid has an ability, several trails, and rewards found nowhere else |
 
 A garden of your own moved ahead of surprises: trails and visitors need decorations to give.
 
@@ -45,12 +45,14 @@ Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch a
 
 ### 4. Surprises
 
-- **Weather** that changes the light and what kids do: built (D-133), how it works is in `GAME.md`. **A visitor** at the flower arch with a small trade, a favour or a letter: built (D-134). **A kind of kid** that comes only in some weather: being drawn. Each is a pull request of its own.
+- **Weather** that changes the light and what kids do: built (D-133), how it works is in `GAME.md`. **A visitor** at the flower arch with a small trade, a favour or a letter: built (D-134). **A kind of kid** that comes only in some weather: six of them, built (D-135). Each is a pull request of its own.
 - Never a streak, never a loss for staying away (D-080).
 
 ### 5 and 6. Trails
 
 An idle battler (owner, D-131), as a side activity.
+
+The trial, Bramble Lane, is built (D-137; `GAME.md`, "The trail"). **Whether there is more of it is the owner's to say after playing it.**
 
 - **A team of four** walks a trail and fights by itself, also while the app is closed. What it finds piles up until the player collects it. Enemies are bugs and foods in the same doodle style.
 - **Watching is worth it:** each kid's ability charges, and the player taps to use it at the right moment, or leaves it to the kids.

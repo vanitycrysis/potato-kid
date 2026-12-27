@@ -12,7 +12,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 
 ## Kids
 
-- **98 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 68 ordinary kids in tiers 1 to 5, 19 **Special** kids (the place of the twentieth, Accordion, is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
+- **104 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 74 ordinary kids in tiers 1 to 5, six of them kids of the weather (below), 19 **Special** kids (the place of the twentieth, Accordion, is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
 - **Six tier 1 kids** come from the Garden: Potato, Fire, Water, Snow, Wind, Stone, weighted 30/16/16/16/12/10.
 - **Recipes are hidden** until found. A recipe's result is always a higher tier than both parents. Nothing in the game hints at an unfound recipe (D-033).
 - **Specials and Rares** come only from planting. No recipe uses or makes them. They are "wild": the kid is the object (a music box, a blimp) with the face on it (D-072, D-073).
@@ -64,7 +64,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## Economy
 
 - **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, decorations, names and Compendium respawns.
-- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87 and all 98 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
+- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87, 98 and all 104 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
 - **Buildings** (Materials, no timers):
 
 | Building | Does | Levels | Price |
@@ -83,12 +83,29 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - Every sky but the clear one helps what grows a little: 4 to 10 % faster in the plots, the fields or both. None ever slows anything, and every fortnight holds the same hours of each, so staying away costs nothing.
 - "Welcome back" says what the sky is doing, in one line. A Rare that is met brings its own night, whatever the weather. Under reduced motion the weather is there and stands still.
 
+## The kids of the weather
+
+- Six ordinary kids come out only in their own weather (D-135): **Watermelon Kid** when it is clear, **Dandelion** in a breeze, **Raincoat** in the rain, **Flashlight** in the mist, **Paintbox** under a rainbow, **Quilt** on a night of falling stars. No recipe makes them, and the Garden's timer, the plots and the Spawn bias never bring them.
+- They begin with the first recipe. Each spell of a kid's weather may bring it, and the third one does for certain; a rainbow and a night of stars bring theirs the first time. A kind the player knows comes again now and then, where there is room.
+- **None can be missed.** They come while the player is away, too. With the garden full, a kind that comes for the first time waits in the cottage's door for as long as it takes, and walks out when a place opens. A tap on it opens the Garden, where Arrivals says who waits; "Welcome back" says it too.
+- Once met, it stays whatever the weather, its page in the Dex says when it comes out, and the Compendium can call it back like any other.
+
 ## Visitors
 
 - Now and then somebody calls at the flower arch (D-134): **Pip** the hedgehog, **Dell** the beaver, **Moss** the frog, **Dot** the rabbit or **Folio** the snail. One at a time: the first some hours after the first recipe, the next one and a half to three days after the last has gone. Only somebody the player can help comes, and everybody has a turn before anybody comes again.
 - A tap opens a loose note: hello, then what it asks. Pip gives a berry pincushion for some apple, Dell a log engine for some Materials, Moss a pond chime for a kid on a bench, Dot a jam lantern for a kid fed with apple. Folio reads a granted wish and leaves a clue; the wish is not used up.
 - **An offer never runs out.** Later leaves it as it was, Pass sends the guest on and costs nothing, and it can bring the same again. After its business it stays ten minutes and walks off.
 - Its gift is put away in Decorations, "From Pip", and can stand in the garden. "Welcome back" says who waits and finds them; so does Map view.
+
+## The trail (a trial, D-137)
+
+- **Bramble Lane** is a page of the Notebook once the player knows four kinds that can walk: Potato, Fire, Water, Snow, Wind, Stone, Chef, Firefighter, Snowman, Kite, Rubber Duck and Jelly. Friends are chosen by kind; every kid stays in the garden.
+- **Four friends** walk from stop to stop and take on whoever is there: Cobb jumps on everybody, Tuck hides in its shell, the three Pipkins bounce, Pollen pours for its friends, Pepper throws at one friend, Big Crumble jumps twice. They do it by themselves, also while the game is closed.
+- **Watching:** each friend's trick charges. A lit one works with a tap; left alone the friends use it themselves, a little later. A warning says what is coming and how long there is, and what helps if a friend has it.
+- **Team moves:** two friends whose recipe has been found move together once at each stop, after both have used a trick.
+- **Hearts** make a friend stronger. When all four nap they wake up and try again; after two tries they start over from the first stop.
+- **The bag** keeps what they find until it is taken home: food, a few Materials, a clue, lucky seeds, and the Beetle cart and the Blackberry table, which are found nowhere else. The page shows what waits at each stop and, from the second time round, how near the next bite, Material and lucky seed are.
+- The numbers are in `src/content/trail.json`. `node scripts/trail.mjs` plays every team through every stop.
 
 ## Away from the game
 
@@ -99,7 +116,7 @@ Time away is credited in full, however long (D-080): Materials, Garden spawns up
 A DOM overlay over the Pixi map (D-022), in the notebook look with Patrick Hand:
 
 - **HUD:** Materials, Potatokens, kids on the map out of capacity. Icons, not buttons (D-077).
-- **Tray:** Garden (find it, spawn now), the Potato-Dex, the Notebook (Capacity, Spawn bias, Compendium, Map view, Settings).
+- **Tray:** Garden (find it, spawn now), the Potato-Dex, the Notebook (Trails, Capacity, Spawn bias, Compendium, Map view, Settings).
 - **Sheets:** each building, the plots, the fields and pantry, the Dex, a kid's card (personality, feeding, naming), the offline summary, Settings.
 - **Lessons:** a short first-run introduction, then one short lesson when each mechanic first matters (D-086). Settings replays them.
 - **New-kid popup:** a kid the player has never seen arrives with a large popup, its wave and one of ten lines (D-087).

@@ -76,6 +76,10 @@ The checker is a floor under the review, not the review. It cannot judge whether
 3. With a seat, it also needs `art/src/ui/icon_<id>.svg` for the wish bubble and lines under `lines.seat` in `art/data/wishes_v1.json`.
 4. `python -X utf8 art/applebrook/compile.py`, `npm run map:build`, `npm run art:export`. What is for sale has a price in `balance.decorations.shop`; the tests in `artRules.test.ts` name whatever is missing.
 
+## The trail's drawings
+
+`art/src/trail/` holds the opponents (`foe_<id>_rest`, `_tell`, `_hit`, `_beaten`, feet on y = 0, a kid is about 150 units high beside them) and the marks (`mark_<name>`). They must not look like kids. `npm run map:build` packs them with the trick icons (`art/src/ui/icon_trick_<kid>.svg`) into a sheet of their own, `assets/trail/trail_parts.png`. The scenery of the lane is the map's own.
+
 ## Adding a kid
 
 1. Draw its components in `art/src/kids/` as `kid_<id>_<back|front>_<part>.svg` (a wild kid: `art/src/kids/wild/kid_body_wild<id>_stand.svg`).

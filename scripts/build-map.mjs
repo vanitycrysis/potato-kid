@@ -1,7 +1,7 @@
 // Draws Applebrook's parts (art/applebrook/parts.json, from compile.py) into one atlas, its soft
 // ground and its brook, and writes the layout the game reads. Usage: npm run map:build
 import { chromium } from '@playwright/test';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SRC = 'art/applebrook';
 const OUT = 'assets/maps/applebrook';
@@ -12,6 +12,7 @@ const GROUND_SCALE = 0.25;
 /** The lawn past the map's edges: the same lawn without its paths, softer still. */
 const LAWN_SCALE = 1 / 16;
 const WIDTH = 2048;
+const TRAIL_WIDTH = 1024;
 /** World units in a cell of a part's silhouette, which says what it hides. */
 const CELL = 6;
 
@@ -49,43 +50,46 @@ await page.addScriptTag({
 `,
 });
 
-const sizes = {};
-for (const [name, p] of Object.entries(parts)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale, CELL])), k: p.scale };
-
-// Packed on a skyline, the tallest first: the lowest place it fits, then the leftmost.
-const sky = [{ x: 0, y: 0, w: WIDTH }];
-const frames = {};
-let height = 0;
-for (const [name, s] of Object.entries(sizes).sort((a, b) => b[1].h - a[1].h || a[0].localeCompare(b[0]))) {
-  const w = s.w + GAP;
-  const h = s.h + GAP;
-  let best = null;
-  for (let i = 0; i < sky.length; i++) {
-    const x = sky[i].x;
-    if (x + w > WIDTH) break;
-    let y = 0;
-    for (let j = i, left = w; left > 0; left -= sky[j].w, j++) y = Math.max(y, sky[j].y);
-    if (!best || y < best.y) best = { x, y };
-  }
-  const { x, y } = best;
-  frames[name] = [x + GAP / 2, y + GAP / 2, s.w, s.h, +s.x.toFixed(2), +s.y.toFixed(2), s.k];
-  height = Math.max(height, y + h);
-  const next = [];
-  for (const q of sky) {
-    if (q.x + q.w <= x || q.x >= x + w) next.push(q);
-    else {
-      if (q.x < x) next.push({ x: q.x, y: q.y, w: x - q.x });
-      if (q.x + q.w > x + w) next.push({ x: x + w, y: q.y, w: q.x + q.w - x - w });
+/** Draws the parts, each `{ svg, scale }` with its own origin at (0,0), and packs them on a skyline, the tallest first: the lowest place it fits, then the leftmost. */
+async function sheet(all, WIDTH) {
+  const sizes = {};
+  for (const [name, p] of Object.entries(all)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale, CELL])), k: p.scale };
+  const sky = [{ x: 0, y: 0, w: WIDTH }];
+  const frames = {};
+  let height = 0;
+  for (const [name, s] of Object.entries(sizes).sort((a, b) => b[1].h - a[1].h || a[0].localeCompare(b[0]))) {
+    const w = s.w + GAP;
+    const h = s.h + GAP;
+    let best = null;
+    for (let i = 0; i < sky.length; i++) {
+      const x = sky[i].x;
+      if (x + w > WIDTH) break;
+      let y = 0;
+      for (let j = i, left = w; left > 0; left -= sky[j].w, j++) y = Math.max(y, sky[j].y);
+      if (!best || y < best.y) best = { x, y };
     }
+    const { x, y } = best;
+    frames[name] = [x + GAP / 2, y + GAP / 2, s.w, s.h, +s.x.toFixed(2), +s.y.toFixed(2), s.k];
+    height = Math.max(height, y + h);
+    const next = [];
+    for (const q of sky) {
+      if (q.x + q.w <= x || q.x >= x + w) next.push(q);
+      else {
+        if (q.x < x) next.push({ x: q.x, y: q.y, w: x - q.x });
+        if (q.x + q.w > x + w) next.push({ x: x + w, y: q.y, w: q.x + q.w - x - w });
+      }
+    }
+    next.push({ x, y: y + h, w });
+    sky.splice(0, sky.length, ...next.sort((a, b) => a.x - b.x));
   }
-  next.push({ x, y: y + h, w });
-  sky.splice(0, sky.length, ...next.sort((a, b) => a.x - b.x));
+  height = Math.ceil(height / 4) * 4;
+  return { sizes, frames, height, png: await page.evaluate((a) => window.sheet(...a), [WIDTH, height, Object.entries(frames).map(([n, f]) => [n, f[0], f[1]])]) };
 }
-height = Math.ceil(height / 4) * 4;
+const { sizes, frames, height, png } = await sheet(parts, WIDTH);
 
 mkdirSync(OUT, { recursive: true });
 const write = (name, data) => writeFileSync(`${OUT}/${name}.png`, Buffer.from(data, 'base64'));
-write('applebrook_parts', await page.evaluate((a) => window.sheet(...a), [WIDTH, height, Object.entries(frames).map(([n, f]) => [n, f[0], f[1]])]));
+write('applebrook_parts', png);
 
 const [w, h] = layout.world;
 const gw = w * GROUND_SCALE;
@@ -116,6 +120,18 @@ const small = (out, uses) => page.evaluate((a) => window.picture(...a), [`<svg x
 });
 await small('fx_plant_plot', [['plot', 0, 0]]);
 await small('fx_plant_ready', [['plot', 0, 0], ['plot_foot', 0, 0], ['ripe', 0, -75], ['ripe_sign', 98, -141]]);
+
+// The trail's own sheet (D-137): the bunch and the marks, in the same units, and the twelve tricks' pictures,
+// which are icons (48 across) about their middle. The game loads it only while the trail is watched.
+const inside = (file) => readFileSync(file, 'utf8').replace(/^[^]*?<svg([^>]*)>/, (_, a) => `<g${(a.match(/ (fill|stroke[\w-]*)="[^"]*"/g) ?? []).join('')}>`).replace(/<\/svg>\s*$/, '</g>');
+const trail = Object.fromEntries(readdirSync('art/src/trail').sort().map((f) => [f.slice(0, -4), { svg: inside(`art/src/trail/${f}`), scale: f.startsWith('mark_') ? 1.4 : 1.1 }]));
+for (const f of readdirSync('art/src/ui').sort()) if (f.startsWith('icon_trick_')) trail[f.slice(5, -4)] = { svg: `<g transform="translate(-24 -24)">${inside(`art/src/ui/${f}`)}</g>`, scale: 2.4 };
+const bunch = await sheet(trail, TRAIL_WIDTH);
+mkdirSync('assets/trail', { recursive: true });
+mkdirSync('assets/data', { recursive: true });
+writeFileSync('assets/trail/trail_parts.png', Buffer.from(bunch.png, 'base64'));
+const about = JSON.stringify({ size: [TRAIL_WIDTH, bunch.height], frames: bunch.frames }) + '\n';
+for (const d of ['art/data', 'assets/data']) writeFileSync(`${d}/trail_parts_v1.json`, about);
 await browser.close();
 
 delete layout.section;
@@ -135,6 +151,6 @@ const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)
 layout.shapes = { cell: CELL, of: Object.fromEntries([...stands].sort().map((n) => [n, [sizes[n].cols, sizes[n].bits]])) };
 for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...r]);
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
-mkdirSync('assets/data', { recursive: true });
 writeFileSync('assets/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
+console.log(`The trail's: ${Object.keys(trail).length} parts in ${TRAIL_WIDTH} x ${bunch.height} (${((TRAIL_WIDTH * bunch.height * 4) / 2 ** 20).toFixed(1)} MiB)`);
 console.log(`${names.length} parts in ${WIDTH} x ${height} (${((WIDTH * height * 4) / 2 ** 20).toFixed(1)} MiB, ${((WIDTH * height * 4 * 4) / 3 / 2 ** 20).toFixed(1)} with its smaller copies), ground ${gw} x ${gh} (${((gw * gh * 4) / 2 ** 20).toFixed(1)} MiB)`);

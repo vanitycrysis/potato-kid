@@ -1,10 +1,10 @@
-import { visitorsData } from '../content/artData';
+import { trailWords, visitorsData } from '../content/artData';
 import type { Content } from '../content/types';
 import type { InHand } from '../render/decorating';
 import type { MapScene } from '../render/scene';
 import type { DecorCommand } from '../sim/decor';
 import type { GameEvent } from '../sim/game';
-import { giverOf, misfitLine, seatsLine } from './catalogue';
+import { foundOn, giverOf, misfitLine, seatsLine } from './catalogue';
 import { el } from './dom';
 import { formatExact } from './format';
 
@@ -234,7 +234,7 @@ export class DecoratingNote {
       parts.push(this.actions(this.act(`Browse · ${n}/${most}`, 'ui-second', () => this.deps.browse()), this.act('Done', 'ui-primary', () => this.end())));
     } else {
       const { seats } = scene.decorShapes[h.id]!;
-      const from = giverOf(h.id, (type) => this.kid(type), this.deps.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '');
+      const from = giverOf(h.id, (type) => this.kid(type), this.deps.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '', { finds: foundOn(this.deps.content.trail), name: trailWords?.name ?? '' });
       const giver = from && `From ${from}`;
       const about = [giver || seatsLine({ seats: seats.length }), ...(h.buy ? [this.price(h)] : []), ...(sitting.length ? [`${sitting.join(' and ')} ${sitting.length > 1 ? 'are' : 'is'} here`] : [])].join(' · ');
       const head = el('div', 'decorating-head', el('span', 'decorating-picture', this.deps.picture(h.id, [54, 48])), el('div', 'decorating-words', el('h2', 'decorating-title', this.name(h.id)), el('p', 'decorating-about', about)));

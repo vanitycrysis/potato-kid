@@ -1,4 +1,6 @@
 import type { Business } from '../sim/visitors';
+import type { TrailDef } from '../trail/types';
+import type { Sky } from '../sim/weather';
 export type KidId = string;
 
 export interface KidDef {
@@ -206,6 +208,19 @@ export interface Personality {
   hobbies: string;
 }
 
+export interface WeatherKidBalance {
+  /** Its sky, by kid. */
+  kinds: Record<KidId, Sky>;
+  /** Chance that a spell brings a kind for the first time. */
+  firstChance: number;
+  /** The spell that brings it for certain, counted from the first recipe. */
+  sureBy: number;
+  /** The same for skies that are seldom. */
+  sure: Partial<Record<Sky, number>>;
+  /** Chance that a spell brings a kind the player knows, where there is room. */
+  againChance: number;
+}
+
 export interface Balance {
   spawnWeights: Record<KidId, number>;
   spawn: SpawnBalance;
@@ -223,6 +238,8 @@ export interface Balance {
   friendship: FriendshipBalance;
   /** Who calls at the flower arch, what for and how often (D-130). */
   visitors: VisitorBalance;
+  /** The kids of the weather (D-130): which sky brings each, and how often. */
+  weatherKids: WeatherKidBalance;
   /** How much faster plots and fields grow under each sky (D-130). */
   weather: Record<'breeze' | 'rain' | 'mist' | 'rainbow' | 'stars', { plots: number; fields: number }>;
 }
@@ -244,4 +261,6 @@ export interface Content {
   balance: Balance;
   /** Every type's personality and foods, by type. */
   personality: Record<KidId, Personality>;
+  /** The trail (D-131); a game without one has none. */
+  trail?: TrailDef;
 }

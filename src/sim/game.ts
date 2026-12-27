@@ -26,9 +26,11 @@ import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
 import { Puddles } from './puddles';
+import { noWeatherKids, STEP_LOOK, WeatherKids, type WeatherKidState } from './weatherKids';
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
+import { type Bag, noTrail, type TrailEvent, Trails, type TrailState } from '../trail/trails';
 import { noVisitors, Visitors, type VisitorOptions, type VisitorState } from './visitors';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
@@ -114,7 +116,12 @@ export type Command =
   /** Take the last of these back; what was bought is paid back. */
   | { type: 'undoDecoration' }
   /** To the visitor at the arch: see what it asks, make the trade or hand over the letter's wish, or send it on. */
-  | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' };
+  | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' }
+  /** The trail (D-131): who walks, from the back to the front, and what two of them make together. */
+  | { type: 'trail'; act: 'walk'; team: KidId[]; pair: KidId | null }
+  /** A friend's trick, now; a nap cut short; the bag home. */
+  | { type: 'trail'; act: 'trick'; friend: number }
+  | { type: 'trail'; act: 'again' | 'take' };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -150,7 +157,7 @@ export type RejectReason =
   /** As many decorations as the garden holds stand in it (D-130). */
   | 'gardenFull';
 
-export type SpawnSource = 'garden' | 'instant' | 'compendium' | 'offline' | 'sprout';
+export type SpawnSource = 'garden' | 'weather' | 'instant' | 'compendium' | 'offline' | 'sprout';
 
 /** Who a card's action was for: a kid on the map, or one farming (D-069). */
 export type KidRef = Pick<Kid, 'id' | 'type'> & { name?: string };
@@ -246,6 +253,8 @@ export interface Seed {
   planted: PlantedKid[];
   /** Null while the plot is still filling; set when the player starts it growing. */
   sprout: Sprout | null;
+  /** A lucky seed went in as it started (D-131). */
+  lucky?: true;
   /** Seconds grown since it started, online and offline; ready at `balance.planting.growSeconds`. */
   grown: number;
 }
@@ -324,6 +333,10 @@ export type GameEvent =
   /** Potatokens earned (spends are implied by the command that caused them). */
   /** Somebody came to the flower arch (D-130); did what it came for, or was sent on; and went. */
   | { type: 'visitorCame' | 'visitorLeft'; who: string }
+  /** What happened on the trail in this step. */
+  | { type: 'trail'; events: TrailEvent[] }
+  /** The bag came home, with these clues. */
+  | { type: 'bagTaken'; bag: Bag; clues: Clue[] }
   | { type: 'visitorDone'; who: string; passed: boolean; gift: string | null; clue: Clue | null }
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -364,6 +377,10 @@ export interface GameState {
   decor: DecorState;
   /** Who is at the flower arch, and when somebody comes next (D-130). */
   visitors: VisitorState;
+  /** The friends out on the trail, and their bag (D-131). */
+  trail: TrailState;
+  /** The kids of the weather (D-130): who waits on the step, and how long each has kept the player waiting. */
+  weatherKids: WeatherKidState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -488,6 +505,9 @@ export class Game {
   private readonly wishes: Wishes;
   private readonly friendship: Friendship;
   private readonly visitors: Visitors | null;
+  /** Null for content without a trail. */
+  readonly trails: Trails | null;
+  private readonly weatherKids: WeatherKids;
   /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
   readonly weather: Weather;
   private readonly puddles: Puddles;
@@ -536,6 +556,8 @@ export class Game {
       friendship: {},
       decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })), recent: [] },
       visitors: noVisitors(content.balance.visitors.firstSeconds),
+      trail: noTrail(),
+      weatherKids: noWeatherKids(),
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -573,6 +595,7 @@ export class Game {
           give: (id) => this.decor?.give(id),
         })
       : null;
+    this.trails = content.trail ? new Trails(this.ctx, content.trail, { giveClue: () => this.wishes.letter(), give: (id) => this.decor?.give(id) }) : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -582,6 +605,12 @@ export class Game {
     // The garden's own sky begins once and stays: also in a save from before there was any.
     if (options.skyOffset !== undefined) this.state.sky ??= { seed, offset: options.skyOffset };
     this.weather = new Weather(this.state.sky, content.balance.weather);
+    this.weatherKids = new WeatherKids(
+      this.ctx,
+      this.weather,
+      () => this.state.world.kids.length < this.capacity,
+      (type, source, events, waited) => this.spawnAtOutlet(() => type, source, events, type, waited ? STEP_LOOK : undefined),
+    );
     this.puddles = new Puddles(options.puddles ?? []);
     if (saved) return;
     for (let i = 0; i < content.balance.spawn.startingKids; i++) {
@@ -610,6 +639,7 @@ export class Game {
     // The garden as the player left it, before its kids are placed.
     this.decor?.settle();
     this.visitors?.settle();
+    this.trails?.settle();
     for (const kid of this.state.world.kids) {
       // Nobody is mid-drag in a loaded game, and the box always follows the current art.
       kid.held = false;
@@ -828,6 +858,11 @@ export class Game {
     separate(world);
     // Started seeds grow; a ready one waits for the player's tap (D-088).
     this.planting.advance(grown('plots'));
+    // Whoever waits on the step first, then the weather's, then the Garden's own: in the order they
+    // come in while away, so the last free spot goes to the same kid either way.
+    this.weatherKids.letIn('weather', events);
+    const moment = this.weatherKids.next(now, now + dt * 1000);
+    if (moment) this.weatherKids.call(moment, 'weather', events);
     this.advanceSpawn(dt, events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
@@ -836,6 +871,7 @@ export class Game {
     for (const e of [...events]) if (e.type === 'heart') this.decor?.keepsake(e.kid.type);
     // A visitor's favour may have been done in this step, too.
     this.visitors?.step(dt, events);
+    this.trails?.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -910,19 +946,37 @@ export class Game {
       seen = at;
       this.visitors?.advance(at - from, [], (x) => earned(from + x));
     };
+    // The weather's kids came in between, each in its own spell (D-130).
+    let from = since;
+    const weatherUntil = (at: number) => {
+      const to = Math.min(s.accountedUntil, since + at * 1000);
+      for (let m; (m = this.weatherKids.next(from, to)); from = m.at) {
+        const came = (m.at - since) / 1000;
+        visitorsUntil(came - 1e-3);
+        const kid = this.weatherKids.call(m, 'offline', events);
+        if (kid) admit(kid, came);
+      }
+      from = Math.max(from, to);
+    };
+    for (const kid of this.weatherKids.letIn('offline', events)) admit(kid, 0);
     // Tolerance absorbs float drift, as in advanceSpawn.
-    while (s.world.kids.length < this.capacity && t <= away + 1e-6) {
+    while (t <= away + 1e-6) {
+      weatherUntil(t);
+      if (s.world.kids.length >= this.capacity) break;
       visitorsUntil(t - 1e-3);
-      const before = events.length;
       const kid = this.spawnAtOutlet(() => this.rollSpawnType(), 'offline', events);
       if (!kid) break;
-      // What this arrival earned (a Dex milestone, D-087): its popup says so.
-      const award = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
-      if (award > 0) awards[kid.id] = award;
       s.gardenSpawns++;
       admit(kid, t);
       last = t;
       t += this.interval;
+    }
+    weatherUntil(away);
+    // What each arrival earned (a Dex milestone, D-087): its popup says so.
+    let newest: Kid | null = null;
+    for (const e of events) {
+      if (e.type === 'spawned') newest = e.kid;
+      else if (e.type === 'earned' && newest) awards[newest.id] = (awards[newest.id] ?? 0) + e.potatokens;
     }
     // Phase rule (plan §3): after a spawn, progress restarts from the last one; otherwise
     // it keeps accumulating, holding at the interval (one banked spawn) when full.
@@ -945,6 +999,7 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
+    this.trails?.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
@@ -1013,6 +1068,10 @@ export class Game {
       }
       if (c.type === 'visitor') {
         this.visitors?.apply(c, events);
+        continue;
+      }
+      if (c.type === 'trail') {
+        this.trails?.apply(c, events);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);
@@ -1135,9 +1194,9 @@ export class Game {
   }
 
   /** A newborn at the Garden outlet, if a spot is free; the type is drawn only then. */
-  private spawnAtOutlet(type: () => KidId, source: SpawnSource, events: GameEvent[], known?: KidId): Kid | null {
+  private spawnAtOutlet(type: () => KidId, source: SpawnSource, events: GameEvent[], known?: KidId, as?: Partial<Look>): Kid | null {
     // A type known already (a sprout) finds room for its own box: a wild kid's is its own.
-    const look = known ? this.typed(known, this.peekLook()) : this.peekLook();
+    const look = known ? this.typed(known, this.forceLook(this.peekLook(), as)) : this.peekLook();
     const p = this.freeSpot(look.box, this.spawnAt.x, this.spawnAt.y);
     if (!p) return null;
     this.rollLook(); // commit the peeked roll
@@ -1253,8 +1312,8 @@ export class Game {
   }
 
   /** The chances a seed of these kids sprouts a special (D-063) and a rare (D-062). */
-  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[]): { special: number; rare: number } {
-    return this.planting.oddsFor(planted);
+  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[], lucky?: boolean): { special: number; rare: number } {
+    return this.planting.oddsFor(planted, lucky);
   }
 
   /** The next field's price (D-069), or null at the most fields. */

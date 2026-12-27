@@ -6,11 +6,11 @@ import { kidRig, kidWild, trimData, wildAssets, wildPoses, wildStand } from '../
 import { POSE_BYTES } from './art';
 import { BIRD_BYTES } from './birdsView';
 
-// ROSTER-SCALE texture budget (D-132: decoded textures under 56 MiB, D-046: ~500 types).
+// ROSTER-SCALE texture budget (D-137: decoded textures under 72 MiB, D-046: ~500 types).
 // Sizes come from the exported PNGs' own headers, so this measures what the game loads.
 
 const MiB = 1024 * 1024;
-const BUDGET = 56 * MiB;
+const BUDGET = 72 * MiB;
 
 function pngs(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -24,7 +24,7 @@ function size(file: string): [number, number] {
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 }
 
-const files = [...pngs('assets/sprites'), ...pngs('assets/maps')];
+const files = [...pngs('assets/sprites'), ...pngs('assets/maps'), ...pngs('assets/trail')];
 /** The map's sheet has its smaller copies too (`art.ts`): a third more. */
 const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f)) * (f.includes('applebrook_parts') ? 4 / 3 : 1)]));
 const rig = kidRig!;
@@ -45,14 +45,15 @@ describe('texture budget (ROSTER-SCALE)', () => {
     }
   });
 
-  it('shared art, the worst-case costumes on a full map with full fields, the robins and the poses’ store fit in 56 MiB', () => {
+  it('shared art, the worst-case costumes on a full map with full fields, the robins and the poses’ store fit in 72 MiB, with the trail’s sheet while it is watched', () => {
     const shared = [...bytes].filter(([n]) => !costumeAssets.has(n)).reduce((s, [, b]) => s + b, 0);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);
     // Every kid a different type, and the heaviest types at that: the most a full map can need.
     // Kids in the fields make room on it for others (Codex review, #162); the Garden's kinds stay
     // loaded whether or not one is there; the wild kids' extra frames share one capped store.
-    const residents = maxCapacity + b.farming.maxFields * b.farming.kidsPerField;
+    // The friends on the trail are four more kinds (D-137).
+    const residents = 4 + maxCapacity + b.farming.maxFields * b.farming.kidsPerField;
     const garden = Object.keys(b.spawnWeights);
     const heaviest = types.filter((t) => !garden.includes(t)).map(costumeBytes).sort((x, y) => y - x).slice(0, residents);
     const worst = [...garden.map(costumeBytes), ...heaviest].reduce((s, x) => s + x, 0);

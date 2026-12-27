@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../sim/game';
+import { emptyBag } from '../trail/trails';
 import { cueFor, SpawnLimiter } from './cues';
 
 const kid = { id: 1, type: 'plain' } as never;
@@ -21,6 +22,14 @@ describe('audio cues (ART_AUDIO_PLAN priorities)', () => {
     expect(cueFor([{ type: 'plotUnlocked', plots: 2 }])).toBe('sfx_upgrade');
     // Planting frees a slot; a Garden kid arriving in the same step doesn't drown it out.
     expect(cueFor([{ type: 'planted', kid, plot: 0, count: 1 }, { type: 'spawned', kid, source: 'garden' }])).toBe('sfx_plant');
+  });
+
+  it('on the trail only what is seen there sounds; the bag taken home always does (D-137)', () => {
+    const done: GameEvent = { type: 'trail', events: [{ type: 'stopDone', stop: 0, first: true, finds: [] }] };
+    const pair: GameEvent = { type: 'trail', events: [{ type: 'pair', who: [0, 1], result: 'steam' }] };
+    expect([cueFor([done]), cueFor([done], true), cueFor([pair]), cueFor([pair], true)]).toEqual([null, 'sfx_upgrade', null, 'sfx_fusion']);
+    expect(cueFor([fused(true)], true)).toBeNull();
+    expect(cueFor([{ type: 'bagTaken', bag: emptyBag(), clues: [] }])).toBe('sfx_upgrade');
   });
 
   it('is silent for offline arrivals, income and refusals', () => {
