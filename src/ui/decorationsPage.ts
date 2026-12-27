@@ -257,8 +257,10 @@ export class DecorationsPage {
     const { canvas, drawn } = cut;
     const copy = document.createElement('canvas');
     [copy.width, copy.height] = [canvas.width, canvas.height];
-    // At once if it is there, or as soon as it is.
-    const show = () => copy.getContext('2d')!.drawImage(canvas, 0, 0);
+    // At once if it is there, or as soon as it is; in place of what was shown, never over it.
+    const pen = copy.getContext('2d')!;
+    pen.globalCompositeOperation = 'copy';
+    const show = () => pen.drawImage(canvas, 0, 0);
     show();
     void drawn.then(show, () => {});
     const k = Math.min(w / PICTURE[0], h / PICTURE[1]);

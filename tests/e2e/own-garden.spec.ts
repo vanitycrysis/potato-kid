@@ -86,11 +86,18 @@ test('a decoration\'s picture is loaded while it stands in the garden, and the b
   await page.getByRole('button', { name: 'Notebook' }).click();
   await expect(page.getByRole('dialog', { name: 'Notebook' })).toBeVisible();
   await page.waitForTimeout(3000);
-  const drawn = await page.evaluate(() => {
+  const drawn = await page.evaluate(async () => {
     [...document.querySelectorAll<HTMLElement>('[data-row]')].find((b) => b.dataset.row === 'decorations')!.click();
-    return [...document.querySelectorAll<HTMLCanvasElement>('.decor-picture canvas')].slice(0, 5).map((c) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some(Boolean));
+    const pictures = [...document.querySelectorAll<HTMLCanvasElement>('.decor-picture canvas')].slice(0, 5);
+    // All of its ink: soft edges too, which would darken if it were drawn over itself.
+    const ink = () => pictures.map((c) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((n, v) => n + v, 0));
+    const first = ink();
+    await new Promise((r) => setTimeout(r, 300));
+    return { first, later: ink() };
   });
-  expect(drawn).toEqual([true, true, true, true, true]);
+  expect(drawn.first).toHaveLength(5);
+  for (const ink of drawn.first) expect(ink).toBeGreaterThan(0);
+  expect(drawn.later).toEqual(drawn.first);
   // And they hold nothing: what the page shows was only borrowed.
   await expect.poll(loaded, { timeout: 15_000 }).toEqual([]);
 });
