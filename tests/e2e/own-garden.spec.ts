@@ -25,7 +25,7 @@ test('a bench that moves takes its seats, its shadow and its sitter\'s leave wit
   const kid = () => page.evaluate((i) => window.__PK__!.kids().find((q) => q.id === i)!, id);
   await expect.poll(async () => (await kid()).activity).toBe('visit');
   await shot(page, 'own-1-before');
-  const to = { x: 960, y: 2520 };
+  const to = { x: 840, y: 2440 };
   await command(page, { type: 'moveDecoration', site: 0, ...to });
   await expect.poll(() => page.evaluate(() => window.__PK__!.garden()[0])).toEqual({ id: 'bench', ...to });
   await expect.poll(async () => (await kid()).activity).not.toBe('visit');
@@ -117,7 +117,7 @@ test('the player moves the bench by hand, is told where it can\'t go, and takes 
   await page.mouse.up();
   expect((await bench()).at).toEqual(was.at);
   // Onto the lawn: a tick, and it stays.
-  const lawn = await page.evaluate(() => window.__PK__!.worldToScreen(960, 2540));
+  const lawn = await page.evaluate(() => window.__PK__!.worldToScreen(840, 2440));
   await drag(page, was, { x: lawn.x, y: lawn.y + 40 }, false);
   await expect(note.locator('.decorating-status')).toHaveText(/Let go to place it\./);
   await frames(page, 8);
@@ -229,11 +229,11 @@ test('the other eight stand in the garden, sat on, and none hides a kid behind i
   await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => window.__PK__!.debugGive!({ materials: 1e5 }));
   for (let site = 0; site < 7; site++) await command(page, { type: 'storeDecoration', site });
-  const put: [string, number, number][] = [['hay_wagon', 1100, 2840], ['moon_cradle', 1160, 2600], ['deck_chair', 960, 3080], ['berry_barrow', 860, 2560], ['party_flags', 1260, 3080], ['rabbit_topiary', 800, 2800], ['book_swap', 1400, 2840], ['carp_windsock', 1040, 2320]];
+  const put: [string, number, number][] = [['hay_wagon', 1180, 2840], ['moon_cradle', 1160, 2600], ['deck_chair', 880, 2920], ['berry_barrow', 1180, 3080], ['party_flags', 1500, 2900], ['rabbit_topiary', 860, 2560], ['book_swap', 880, 3160], ['carp_windsock', 1480, 3140]];
   for (const [id, x, y] of put) await command(page, { type: 'placeDecoration', id, x, y, buy: true });
   await expect.poll(() => page.evaluate(() => window.__PK__!.garden().map((d) => d?.id))).toEqual(expect.arrayContaining(put.map(([id]) => id)));
   // Each seat takes the kid let go over it.
-  const seats: [string, number, number][] = [['plain', 1000, 2722], ['lifeguard', 1200, 2722], ['flower', 1160, 2527], ['fire', 960, 3049]];
+  const seats: [string, number, number][] = [['plain', 1080, 2722], ['lifeguard', 1280, 2722], ['flower', 1160, 2527], ['fire', 880, 2889]];
   for (const [type, x, y] of seats) {
     await page.evaluate(([cx, cy]) => window.__PK__!.centerOn(cx!, cy!), [x, y + 60]);
     const id = await page.evaluate((t) => window.__PK__!.debugAdd!(t.type, t.x, t.y + 190), { type, x, y });
@@ -242,11 +242,11 @@ test('the other eight stand in the garden, sat on, and none hides a kid behind i
     await drag(page, { x: kid!.x, y: kid!.y - 20 }, seat!);
     await expect.poll(() => page.evaluate((k) => window.__PK__!.kids().find((o) => o.id === k)!.activity, id), { message: type }).toBe('visit');
   }
-  for (const [x, y] of [[800, 2735], [1400, 2783], [860, 2490]]) await page.evaluate((p) => window.__PK__!.debugAdd!('plain', p.x!, p.y!), { x, y });
+  for (const [x, y] of [[860, 2495], [880, 3103], [1180, 3010]]) await page.evaluate((p) => window.__PK__!.debugAdd!('plain', p.x!, p.y!), { x, y });
   await page.evaluate(() => window.__PK__!.centerOn(1000, 2680));
   await frames(page, 40);
   await shot(page, 'own-23-pieces');
-  await page.evaluate(() => window.__PK__!.centerOn(1200, 2960));
+  await page.evaluate(() => window.__PK__!.centerOn(1200, 3060));
   await frames(page, 40);
   await shot(page, 'own-24-pieces');
 });
@@ -320,4 +320,66 @@ test('a full garden says so, and Back leads out one step at a time', async ({ pa
   expect(await back()).toBe(true);
   await expect(note).toBeHidden();
   expect(await back()).toBe(false);
+});
+
+test('the Notebook shows that it goes on under the cards, and all of it on a taller phone', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const lines = async (height: number) => {
+    await page.setViewportSize({ width: 412, height });
+    await page.locator('[data-nav=notebook]').click();
+    await page.waitForTimeout(700);
+    await shot(page, `own-50-notebook-${height}`);
+    const seen = await page.evaluate(() => {
+      const body = document.querySelector(".sheet[data-key='notebook'] .sheet-body")!.getBoundingClientRect();
+      return [...document.querySelectorAll('.notebook-row.is-line')].map((r) => { const b = r.getBoundingClientRect(); return Math.min(1, Math.max(0, (body.bottom - b.top) / b.height)); });
+    });
+    await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Close' }).click();
+    return seen;
+  };
+  expect((await lines(839))[0]).toBeGreaterThan(0.5);
+  for (const share of await lines(891)) expect(share).toBeGreaterThan(0.95);
+});
+
+test('taking back what is picked out again follows it, or lets go of what is gone (Codex review, #174)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => {
+    window.__PK__!.debugGive!({ materials: 100 });
+    window.__PK__!.centerOn(1000, 2600);
+  });
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  await page.getByRole('dialog', { name: 'Decorations' }).getByRole('button', { name: 'Buy Toadstool for 72 Materials' }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  const undo = page.locator('.decorating-undo').getByRole('button', { name: 'Undo' });
+  const hand = () => page.evaluate(() => window.__PK__!.hand());
+  const point = (p: { x: number; y: number }) => page.evaluate((q) => window.__PK__!.worldToScreen(q.x, q.y - 40), p);
+  // Bought where it is offered: moved a little, and let go.
+  const offered = (await hand())!;
+  const from = await point(offered);
+  await drag(page, from, { x: from.x, y: from.y + 60 });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden().length)).toBe(8);
+  await expect(undo).toBeVisible();
+  const stood = await page.evaluate(() => window.__PK__!.garden()[7]!);
+  const pick = async () => {
+    const at = await point(await page.evaluate(() => window.__PK__!.garden()[7]!));
+    await page.mouse.click(at.x, at.y);
+    await expect.poll(async () => (await hand())?.id).toBe('toadstool');
+  };
+  await frames(page, 20);
+  await pick();
+  // Bought and taken back while it is picked out: nothing is held.
+  await undo.click();
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden()[7] ?? null)).toBeNull();
+  await expect.poll(hand).toBeNull();
+  await expect(note).toContainText('Tap a decoration to move it or put it away.');
+  // Moved and taken back: it is picked out where it stands again.
+  await command(page, { type: 'placeDecoration', id: 'toadstool', x: stood.x, y: stood.y, buy: true });
+  await pick();
+  const at = await point(stood);
+  await drag(page, at, { x: at.x, y: at.y - 40 });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden()[7]!.y)).not.toBe(stood.y);
+  await frames(page, 20);
+  await pick();
+  await undo.click();
+  await expect.poll(async () => { const h = await hand(); return h && [h.x, h.y]; }).toEqual([stood.x, stood.y]);
 });

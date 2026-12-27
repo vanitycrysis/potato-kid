@@ -207,6 +207,12 @@ export class Decorating {
 
   /** What the game made of it. */
   heard(events: readonly GameEvent[]): void {
+    for (const e of events) {
+      // The one picked out was just taken back: it stands elsewhere now, or not at all.
+      if (e.type !== 'decorationUndone' || this.hand?.site !== e.site) continue;
+      this.letGo();
+      this.select(e.site);
+    }
     const h = this.hand;
     if (!h || h.state !== 'sent') return;
     for (const e of events) {

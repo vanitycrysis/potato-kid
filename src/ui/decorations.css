@@ -202,6 +202,10 @@
 }
 .decor-empty > p {
   margin: 0 0 14px;
+  text-wrap: balance;
+}
+.sheet[data-key='decorations'] .sheet-footer {
+  border-top: 1px solid #d6c7a2;
 }
 .ui-button.decor-move {
   width: 100%;
@@ -222,6 +226,7 @@
   }
   .decor-row {
     grid-template-columns: 1fr;
+    row-gap: 8px;
   }
   .decor-main .ui-button {
     width: 100%;
@@ -229,9 +234,6 @@
 }
 
 /* --- The Notebook's three cards ------------------------------------------------------------------ */
-.notebook-row.is-wide {
-  height: 88px;
-}
 .notebook-row.is-wide .notebook-icon {
   width: 68px;
   height: 68px;

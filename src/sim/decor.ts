@@ -255,12 +255,20 @@ export class Decor {
     const others = obstacles.filter((o) => site === null || o.site !== site);
     const there = this.options.reserved.find((o) => meets(o, 0)) ?? others.find((o) => meets(o, o.site === undefined ? 0 : MARGIN));
     if (there) return { why: there.what ?? (there.site === undefined ? 'scenery' : 'decoration') };
+    // What kids walk round, with every plot and field there may ever be: buying one shuts no seat off.
+    const later = this.options.reserved.filter((o) => o.what !== 'door');
+    const shut = [...others, ...later];
     // Its own seats' ways are clear, and it is in nobody else's.
     const seats = siteAt(id, shape, at).slots;
-    for (const s of seats) if (way(s.path).some((p) => standsInAny(others, p.x, p.y))) return { why: 'exit' };
+    for (const s of seats) {
+      for (const p of way(s.path)) {
+        const ground = later.find((o) => standsIn(o, p.x, p.y));
+        if (ground || standsInAny(others, p.x, p.y)) return { why: ground?.what ?? 'exit' };
+      }
+    }
     for (const [i, s] of this.sites.entries()) if (i !== site && s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y)))) return { why: 'seat', of: s.id };
-    const before = this.walkable(others, site);
-    const after = this.flood([...others, mine]);
+    const before = this.walkable(shut, site);
+    const after = this.flood([...shut, mine]);
     for (const c of before) if (!after.has(c) && !standsIn(mine, (c >> 12) * STRIDE, (c & 4095) * STRIDE)) return { why: 'way' };
     for (const s of seats) if (!near(after, s.approach)) return { why: 'exit' };
     return null;

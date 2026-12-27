@@ -4,7 +4,7 @@ import { mapData } from '../content/artData';
 import { mapOptions, mapSites } from '../content/artRules';
 import { Game, type Command, type GameEvent, type PersistedState } from './game';
 import { createRng } from './rng';
-import { isFree, standsIn } from './space';
+import { isFree, standsIn, standsInAny } from './space';
 import { dropSlot, visitOf } from './visits';
 import { addKid, defaultBox } from './world';
 
@@ -185,6 +185,27 @@ describe('decorations of the player\'s own (D-130)', () => {
     const seat = g.sites[BENCH]!.slots[0]!;
     // Its ground clears the bench's, and would shut the seat's way in.
     expect(g.decorMisfit('daisy_pot', seat.approach.x, seat.approach.y + 10)).toEqual({ why: 'seat', of: 'bench' });
+  });
+
+  it('keeps the way to a seat clear of plots and fields not bought yet (Codex review, #174)', () => {
+    const g = game();
+    const later = options.decor.reserved.filter((o) => o.what !== 'door');
+    // Behind an unbought field: its own ground is free, but its kid would step off into the field.
+    expect(g.decorMisfit('toadstool', 1370, 780)).not.toBeNull();
+    let n = 0;
+    for (const id of ['toadstool', 'rose_pavilion'] as const) {
+      for (const f of later) {
+        for (let y = f.box.minY - 60; y < f.box.maxY + 200; y += 20) {
+          for (let x = f.box.minX - 60; x < f.box.maxX + 60; x += 60) {
+            if (g.decorMisfit(id, x, y) !== null) continue;
+            n++;
+            const shape = options.decor.shapes[id]!;
+            for (const [sx, sy] of shape.seats) expect(standsInAny(later, x + sx!, y + sy!), `${id} at ${x}, ${y}`).toBe(false);
+          }
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(20);
   });
 
   it('leaves every seat within reach and every kid free, wherever forty of them go', () => {
