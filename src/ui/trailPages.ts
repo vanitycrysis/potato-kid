@@ -66,8 +66,9 @@ export class TrailPages {
     this.onSteps?.(events);
   }
 
+  /** A kind's name in a few letters: "Fire". */
   kid(kind: KidId): string {
-    return this.deps.content.kids.find((k) => k.id === kind)?.name ?? kind;
+    return (this.deps.content.kids.find((k) => k.id === kind)?.name ?? kind).replace(/ Kid$/, '');
   }
 
   private food(id: string): string {
@@ -91,9 +92,11 @@ export class TrailPages {
     return pic;
   }
 
-  /** A friend as it walks, `size` px across. */
+  /** A friend as it walks, `size` px across; a Rare without its sparkles, which would cover its hearts. */
   face(kind: KidId, size: number): HTMLElement {
-    return portrait(kidRig!, kind, size, trailLook(kind, Object.keys(this.trails.def.friends)));
+    const pic = portrait(kidRig!, kind, size, trailLook(kind, Object.keys(this.trails.def.friends)), undefined, { sleeve: false });
+    pic.classList.add('trail-face');
+    return pic;
   }
 
   private button(label: string, className: string, run: () => void, disabled = false): HTMLButtonElement {
@@ -126,7 +129,7 @@ export class TrailPages {
       if (!first) sheet.scrollTo(at);
       if (lost) sheet.body.querySelector<HTMLElement>(`[data-part="${lost}"]`)?.focus({ preventScroll: true });
     };
-    const sheet = this.deps.sheets.open({ key: 'trails', title: words.name, requestedHeight: 794, update }, launcher);
+    const sheet = this.deps.sheets.open({ key: 'trails', title: words.name, requestedHeight: 820, update }, launcher);
     sheet.footer.classList.add('trail-footer');
     this.onSteps = null;
     update();
@@ -204,7 +207,7 @@ export class TrailPages {
     if (fresh) [this.team, this.pair] = [trails.now.team.filter((k) => known.includes(k)), trails.now.pair];
     this.focus ??= this.team[0] ?? known[0] ?? null;
     deps.sheets.asPage(this.toLane(launcher));
-    const sheet = deps.sheets.open({ key: 'trailteam', title: this.c.four!, requestedHeight: 794 }, launcher);
+    const sheet = deps.sheets.open({ key: 'trailteam', title: this.c.four!, requestedHeight: 820 }, launcher);
     const count = el('span', '');
     const moves = this.button(this.c.moves!, 'ui-link', () => this.moves(launcher));
     const about = el('div', 'trail-about');
@@ -264,7 +267,7 @@ export class TrailPages {
     const { deps, trails } = this;
     const pairs = trails.pairs(this.team);
     deps.sheets.asPage({ label: this.c.four!, run: () => this.choose(launcher, false) });
-    const sheet = deps.sheets.open({ key: 'trailpair', title: this.c.moves!, requestedHeight: 794 }, launcher);
+    const sheet = deps.sheets.open({ key: 'trailpair', title: this.c.moves!, requestedHeight: 820 }, launcher);
     const back = () => this.choose(launcher, false);
     if (!pairs.length) {
       sheet.body.append(el('p', 'trail-none', el('strong', '', this.c.noMove!), this.c.stillWalk!));
@@ -326,7 +329,7 @@ export class TrailPages {
     };
     const take = this.button(this.c.take!, 'sheet-action ui-primary', () => deps.scene.command({ type: 'trail', act: 'take' }), deps.readOnly());
     take.dataset.cue = 'success';
-    const sheet = deps.sheets.open({ key: 'trailbag', title: this.c.trailBag!, requestedHeight: 794, update }, launcher);
+    const sheet = deps.sheets.open({ key: 'trailbag', title: this.c.trailBag!, requestedHeight: 820, update }, launcher);
     this.onSteps = (events) => {
       if (deps.sheets.openKey !== 'trailbag') return void (this.onSteps = null);
       for (const e of events)

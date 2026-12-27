@@ -47,6 +47,8 @@ declare global {
       debugVisitor?: (who: string | null, patch?: Partial<Guest>) => void;
       /** The friends' trail (D-137): the state, a copy; what is drawn while it is watched; who gathers itself, and who may be tapped. */
       trail: () => { state: TrailState; shown: NonNullable<MapScene['trail']>['shown'] | null; warning: string | null; ready: boolean[] };
+      /** Only with `?debug=1`: these pairs' recipes are found ("fire|water"). */
+      debugRecipes?: (keys: string[]) => void;
       /** Only with `?debug=1`: the trail stands like this. */
       debugTrail?: (patch: Partial<TrailState>) => void;
       /** Bites stored, by food (D-069). */
@@ -273,6 +275,7 @@ export function installTestHooks(deps: TestHookDeps): void {
             visitors.here = who ? { who, asked: false, price: 0, spot: 0, lines: 0, left: null, ...patch } : null;
             if (who) world.obstacles.push({ box: { minX: at.x + l, minY: at.y + t, maxX: at.x + r, maxY: at.y + b }, what: 'visitor' });
           },
+          debugRecipes: (keys: string[]) => void scene.game.state.discoveredRecipes.push(...keys.filter((k) => !scene.game.state.discoveredRecipes.includes(k))),
           debugTrail: (patch: Partial<TrailState>) => {
             const { trails, state } = scene.game;
             Object.assign(state.trail, patch);

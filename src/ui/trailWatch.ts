@@ -36,10 +36,10 @@ interface Trick {
 export class TrailWatch {
   readonly root = el('section', 'trail-watch');
   private readonly progress = el('small', '');
-  private readonly cue = el('p', 'trail-cue');
+  private readonly cue = el('p', 'trail-cue is-empty');
   private readonly cueText = el('span', '');
   private readonly fuse = el('i', '');
-  private readonly line = el('p', 'trail-line');
+  private readonly line = el('p', 'trail-line is-empty');
   private readonly dock = el('div', 'trail-dock');
   private readonly row = el('div', 'trail-tricks');
   private readonly pairNote = el('p', 'trail-pair-note');
@@ -52,6 +52,7 @@ export class TrailWatch {
   private spoken: { cue: string; until: number; line: string; lineUntil: number } = { cue: '', until: 0, line: '', lineUntil: 0 };
   /** What the receipt is about; the player may put it away. */
   private paper = '';
+  private paperOf = 0;
   private met = false;
   private room = '';
 
@@ -176,6 +177,7 @@ export class TrailWatch {
     const { pages, words } = this.deps;
     const c = words.captions;
     const last = stop === this.trails.def.stops.length - 1;
+    this.paperOf = stop;
     this.show(
       'done',
       el('div', 'trail-win', pages.prize(find, 63), el('div', 'trail-receipt-words', el('h2', '', fill(c.done!, { stop: stop + 1 })), el('p', '', fill(c.found!, { find: pages.find(find) })))),
@@ -259,12 +261,12 @@ export class TrailWatch {
       this.shown.pair = note;
       this.pairNote.replaceChildren(...(note ? [icon(battle?.paired ? 'icon_check' : 'icon_friend', '', battle?.paired ? 'is-check' : ''), note] : []));
     }
-    // The stop they are at, or on the way to; a receipt still speaks of the last.
-    const progress = `Stop ${trail.stop + 1} of ${def.stops.length}`;
-    if (this.shown.progress !== progress) this.progress.textContent = this.shown.progress = progress;
     // It is put away as they walk on, or by the player.
     if (this.paper === 'done' && trail.leg === 'fight') this.paper = '';
     if (this.paper === 'nap' && trail.leg !== 'nap') this.paper = '';
+    // The stop they are at, or on the way to; while a receipt speaks of the last, that.
+    const progress = `Stop ${(this.paper === 'done' ? this.paperOf : trail.stop) + 1} of ${def.stops.length}`;
+    if (this.shown.progress !== progress) this.progress.textContent = this.shown.progress = progress;
     const paper = this.paper !== '';
     if (this.receipt.hidden === paper) {
       const held = this.receipt.contains(document.activeElement);
@@ -292,9 +294,10 @@ export class TrailWatch {
     this.room = key;
     const beside = dock.left > window.innerWidth * 0.3;
     // Under the bar there is room for one warning; above the buttons, for one line.
-    const top = bar.bottom + (beside ? 52 : 74);
-    this.root.style.setProperty('--trail-cue', `${bar.bottom + 10}px`);
+    const top = bar.bottom + 66;
+    // On a long screen it hangs a little lower, nearer to what it is about.
+    this.root.style.setProperty('--trail-cue', `${bar.bottom + (beside ? 4 : 8) + (beside ? 0 : Math.min(48, Math.max(0, (window.innerHeight - 780) * 0.4)))}px`);
     this.root.style.setProperty('--trail-side', `${beside ? window.innerWidth - dock.left : 0}px`);
-    this.deps.scene.trail?.fit(beside ? { left: 0, top, right: dock.left - 8, bottom: window.innerHeight - 30 } : { left: 0, top, right: window.innerWidth, bottom: dock.top - 42 });
+    this.deps.scene.trail?.fit(beside ? { left: 0, top, right: dock.left - 8, bottom: window.innerHeight - 36 } : { left: 0, top, right: window.innerWidth, bottom: dock.top - 42 });
   }
 }

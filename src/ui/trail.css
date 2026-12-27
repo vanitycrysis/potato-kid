@@ -14,6 +14,7 @@
 }
 .trail-heading {
   margin: 0;
+  color: var(--ui-green);
   font-size: 22px;
   line-height: 26px;
 }
@@ -171,8 +172,9 @@
   display: flex;
   justify-content: space-evenly;
 }
-.trail-footer {
+.sheet-footer.trail-footer {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 12px;
 }
@@ -205,8 +207,8 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 102px;
-  padding: 4px 2px;
+  min-height: 99px;
+  padding: 3px 2px;
 }
 .trail-tile small {
   font-size: 18px;
@@ -252,8 +254,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 64px;
-  margin-top: 8px;
+  min-height: 56px;
+  margin-top: 6px;
 }
 .trail-about p {
   margin: 0;
@@ -348,6 +350,7 @@
 }
 .trail-row strong {
   display: block;
+  color: var(--ui-green);
   font-weight: 400;
   font-size: 22px;
   line-height: 25px;
@@ -667,6 +670,7 @@
 }
 .trail-receipt h2 {
   margin: 0;
+  color: var(--ui-green);
   font-size: 30px;
   line-height: 36px;
 }
@@ -735,9 +739,76 @@
     height: 112px;
   }
   .trail-line {
-    bottom: calc(6px + env(safe-area-inset-bottom));
+    bottom: calc(4px + env(safe-area-inset-bottom));
   }
   .trail-bar {
     top: calc(8px + env(safe-area-inset-top));
+  }
+}
+
+/* A short phone: less air. */
+@media (max-height: 700px) and (max-aspect-ratio: 5/4) {
+  .trail-bar {
+    top: calc(8px + env(safe-area-inset-top));
+  }
+  .trail-dock {
+    min-height: 0;
+    bottom: calc(9px + env(safe-area-inset-bottom));
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+  .trail-trick-button {
+    height: 108px;
+  }
+  .trail-pair-note {
+    margin-top: 4px;
+  }
+  .trail-pair-note:empty {
+    min-height: 6px;
+  }
+  .trail-line {
+    bottom: calc(172px + env(safe-area-inset-bottom));
+  }
+}
+/* A narrow one: smaller faces, the words as large as ever. */
+@media (max-width: 374px) {
+  .trail-dock {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .trail-tricks {
+    gap: 4px;
+  }
+  .trail-token {
+    zoom: 0.76;
+  }
+  .trail-tile .trail-face,
+  .trail-lineup,
+  .trail-order .trail-face {
+    zoom: 0.8;
+  }
+  .trail-tile .trail-face {
+    translate: 6px 0;
+  }
+  .trail-tile .trail-check {
+    width: 18px;
+    height: 18px;
+  }
+  .trail-tile-button {
+    min-width: 0;
+    padding-right: 7px;
+    font-size: 19px;
+  }
+  .trail-tile-button img {
+    width: 26px;
+    height: 26px;
+  }
+  .trail-title {
+    padding: 8px 8px 6px;
+    font-size: 21px;
+    white-space: nowrap;
+  }
+  .trail-order {
+    justify-content: space-between;
   }
 }

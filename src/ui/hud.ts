@@ -868,8 +868,8 @@ export class Hud {
     root.dataset.compact = h <= 520 ? 'true' : 'false';
     root.dataset.hudFit = 'usual';
     for (const e of [this.hud, tray]) if (e) e.style.height = '';
-    // Read-only hides the HUD and freezes the world: nothing to fit.
-    if (this.save.readOnly) return;
+    // Read-only hides the HUD and freezes the world, and the trail hides it too: nothing to fit.
+    if (this.save.readOnly || this.watch?.on) return;
     const band = () => (tray?.getBoundingClientRect().top ?? h) - 8 - (this.hud.getBoundingClientRect().bottom + 8);
     // Too narrow for the 156 px tray or for three 44 px chips: the labelled scroll windows,
     // whatever the height (§23.1; Codex review, #105).

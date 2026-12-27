@@ -140,8 +140,11 @@ class Friend extends Actor {
     super(true, 68);
     const kid = { id: 0, type: kind, look: trailLook(kind, kinds), x: 0, y: 0, heading: 0, activity: { kind: 'pause', left: 1e9 }, grace: 0, held: false, box: defaultBox(60) } as unknown as Kid;
     this.view = new KidRigView(kid, rig, textures, reduced, wild);
-    this.view.root.scale.set(K);
-    this.body.addChild(this.view.root);
+    // Its view sets its own scale as it moves.
+    const small = new Container();
+    small.scale.set(K);
+    small.addChild(this.view.root);
+    this.body.addChild(small);
   }
 
   get top(): number {
@@ -521,7 +524,7 @@ export class TrailView {
       if (!to || !from || e.amount <= 0) return;
       const at: XY = to.friend ? [to.x + 27, to.y - 8] : this.side(to);
       this.fly(to.friend ? 'trick_' + (this.spotted && this.healing(this.spotted.kind) ? this.spotted.kind : 'water') : 'trick_water', this.side(from), at, { size: 22, seconds: 0.28, after: to.friend ? 0.12 : 0, arc: 22 });
-      this.pop('mark_spark', [at[0] + 6, at[1] - 14], 13, 0.36);
+      this.pop('mark_spark', [at[0] + 6, at[1] - 14], 24, 0.36);
       return;
     }
     if (e.type !== 'hit') return;
@@ -531,23 +534,23 @@ export class TrailView {
     const felt = e.amount > 0.5;
     if (e.cause === 'tap') {
       from.move('poke');
-      if (from.friend) this.fly('mark_pip', this.side(from), at, { size: 9, seconds: 0.12, after: 0.08, arc: 0 });
+      if (from.friend) this.fly('mark_pip', this.side(from), at, { size: 12, seconds: 0.12, after: 0.08, arc: 0 });
       if (felt) to.move('flinch', 0.2);
-      this.pop('mark_pop', [at[0] + (to.friend ? 4 : -8), at[1] - 6], 11, 0.2);
+      this.pop('mark_pop', [at[0] + (to.friend ? 4 : -8), at[1] - 6], 20, 0.2);
     } else if (e.cause === 'trick' || e.cause === 'pair') {
       const nth = e.to - 4;
       const roll = this.spotted?.kind === 'snowman' && e.cause === 'trick';
       const after = e.cause === 'pair' ? 0.26 : 0.1 + (roll ? 0.16 * Math.max(0, nth) : 0);
       this.fly(e.cause === 'pair' ? 'mark_puff' : (this.spotted?.parts ?? 'mark_pip'), e.cause === 'pair' ? this.side(from) : this.caster(), at, { size: e.cause === 'pair' ? 46 : roll ? 26 + 8 * nth : 34, seconds: 0.2, after, arc: 14 });
       to.move('flinch', after + 0.18);
-      this.pop('mark_pop', [at[0] - 8, at[1] - 10], 20, after + 0.18);
+      this.pop('mark_pop', [at[0] - 8, at[1] - 10], 32, after + 0.18);
     } else if (e.cause === 'back') {
       this.fly('mark_seed', this.side(from), at, { size: 16, seconds: 0.22, arc: 30 });
       to.move('flinch', 0.2);
-      this.pop('mark_pop', [at[0] - 8, at[1] - 8], 22, 0.2);
+      this.pop('mark_pop', [at[0] - 8, at[1] - 8], 32, 0.2);
     } else {
       if (felt) to.move('flinch');
-      if (felt) this.pop('mark_pop', [at[0] + 2, at[1] - 4], 13, 0);
+      if (felt) this.pop('mark_pop', [at[0] + 2, at[1] - 4], 24, 0);
       if (e.cause === 'jump' && !still) {
         // Once for its landing, not for everybody it shook.
         if (!this.marks.some((m) => m.node.label === 'ring' && m.t < 0.02)) for (const [i, y] of [4, 13].entries()) this.grow('mark_ring', [from.x, from.y + y], (from as Foe).width * (1.05 - 0.25 * i), 0.3, 'ring');
@@ -608,7 +611,7 @@ export class TrailView {
       const sign = has('sign', up && b.telling, () => this.part('mark_warn', 28));
       if (sign) {
         sign.position.set(a.x, a.y + a.top - 24 - (a as Foe).lift);
-        sign.scale.set(this.size('mark_warn', 28) * (still ? 1 : 0.7 + 0.3 * age(sign) + 0.05 * Math.sin(this.clock * 9)));
+        sign.scale.set(this.size('mark_warn', 34) * (still ? 1 : 0.7 + 0.3 * age(sign) + 0.05 * Math.sin(this.clock * 9)));
       }
       const doze = has('doze', a.down && !a.friend, () => {
         const c = new Container();
