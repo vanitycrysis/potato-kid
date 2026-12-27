@@ -25,6 +25,7 @@ import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
+import { Friendship, type FriendshipState } from './friendship';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
 
@@ -296,6 +297,8 @@ export type GameEvent =
   | { type: 'wished'; wish: Wish }
   /** Its wish came true: the clue it gave, as it is now, or the Potatokens instead. */
   | { type: 'wishGranted'; wish: Wish; kid: KidRef; clue: Clue | null; potatokens: number }
+  /** A kind of kid gained its nth heart (D-130), by what was done for this kid of it. */
+  | { type: 'heart'; kid: KidRef; heart: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -326,6 +329,8 @@ export interface GameState {
   pantry: Record<string, number>;
   /** Open wishes, and the clues they gave (D-130). */
   wishes: WishState;
+  /** How close the player and each kind of kid are (D-130). */
+  friendship: FriendshipState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -431,6 +436,7 @@ export class Game {
   private readonly planting: Planting;
   private readonly farming: Farming;
   private readonly wishes: Wishes;
+  private readonly friendship: Friendship;
 
   constructor(
     private readonly content: Content,
@@ -470,6 +476,7 @@ export class Game {
       fields: [],
       pantry: {},
       wishes: noWishes(content.balance.wishes.everySeconds),
+      friendship: {},
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -497,6 +504,7 @@ export class Game {
     this.planting = new Planting(this.ctx);
     this.farming = new Farming(this.ctx, options.fieldBays ?? []);
     this.wishes = new Wishes(this.ctx, this.sites, this.wishRng, (n, events) => this.earn(n, 'wish', events));
+    this.friendship = new Friendship(this.ctx);
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -723,6 +731,8 @@ export class Game {
     this.advanceSpawn(dt, events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
+    // After the wishes: one granted counts toward its kind's hearts.
+    this.friendship.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -812,6 +822,7 @@ export class Game {
     }
     // Wishes come while away too, from the kids here now (D-130).
     this.wishes.advance(away, []);
+    this.friendship.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

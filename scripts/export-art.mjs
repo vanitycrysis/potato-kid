@@ -25,6 +25,7 @@ const FAMILIES = [
   { prefix: 'badge_', dir: 'assets/ui', copySvg: true },
   { prefix: 'ui_', dir: 'assets/ui', copySvg: true },
   { prefix: 'wish_bubble', dir: 'assets/ui', copySvg: true },
+  { prefix: 'doodle_', dir: 'assets/doodles', copySvg: true },
   // Adaptive icon: transparent foreground over an opaque background (ASSETS.md).
   { prefix: 'android_launcher_foreground', dir: 'art/exports/android', size: [432, 432], padding: 0, opaque: false },
   { prefix: 'android_launcher_background', dir: 'art/exports/android', size: [432, 432], padding: 0, opaque: true },
@@ -38,7 +39,7 @@ const MAP_DATA = 'applebrook_v1.json';
 const DATA_SRC = join(ROOT, 'art/data');
 const DATA_OUT = 'assets/data';
 /** Any string in a sidecar that looks like an asset ID must name a delivered source. */
-const ASSET_REF = /^(kid|fx|icon|ui|badge)_[a-z0-9_]+$/;
+const ASSET_REF = /^(kid|fx|icon|ui|badge|doodle)_[a-z0-9_]+$/;
 /** Generated files from the previous run, so removed or renamed sources don't leave stale PNGs. */
 const MANIFEST = join(ROOT, 'art/.export-manifest.json');
 /**
@@ -124,6 +125,11 @@ function kidNameProblem(name) {
 }
 
 const sourceNames = new Set(svgs.map((f) => basename(f, '.svg')));
+const doodleData = 'doodles_v1.json';
+const doodles = new Set(roster.map((id) => `doodle_${id}`));
+for (const name of doodles) {
+  if (!sourceNames.has(name)) problems.push(`Missing art/src/doodles/${name}.svg`);
+}
 
 for (const file of svgs) {
   const name = basename(file, '.svg');
@@ -135,9 +141,13 @@ for (const file of svgs) {
   }
   if (fam.copySvg) {
     const text = readFileSync(file, 'utf8');
+    const doodle = fam.prefix === 'doodle_';
+    if (doodle && (!doodles.has(name) || dirname(file) !== join(SRC, 'doodles'))) {
+      problems.push(`${name}: expected art/src/doodles/doodle_<roster id>.svg`);
+    }
     // Parse as XML in the browser (Codex review, PR #13): substring checks would accept
     // a truncated file the DOM can't render.
-    const check = await page.evaluate(async (src) => {
+    const check = await page.evaluate(async ({ src, doodle }) => {
       const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
       if (doc.getElementsByTagName('parsererror').length) return 'is not well-formed XML';
       const root = doc.documentElement;
@@ -147,6 +157,28 @@ for (const file of svgs) {
       if (doc.getElementsByTagName('script').length) return 'may not contain scripts';
       for (const el of doc.getElementsByTagName('*')) {
         for (const a of el.attributes) if (/^on/i.test(a.name)) return 'may not contain event handlers';
+      }
+      if (doodle) {
+        if (root.getAttribute('viewBox') !== '0 0 96 48' || root.textContent.trim() ||
+            root.getAttributeNames().some((a) => !['xmlns', 'viewBox'].includes(a)) ||
+            root.children.length < 1 || root.children.length > 5) return 'expected 1–5 paths in a 96 × 48 viewBox';
+        const ink = { fill: 'none', stroke: '#332f26', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+        // Measure in the live SVG tree. Round caps and joins extend the box by half the pen width.
+        const svg = document.body.appendChild(document.importNode(root, true));
+        try {
+          for (const p of svg.children) {
+            const d = p.getAttribute('d');
+            const width = Number(p.getAttribute('stroke-width'));
+            if (!(p instanceof window.SVGPathElement) || p.children.length || p.attributes.length !== 6 ||
+                Object.entries(ink).some(([k, v]) => p.getAttribute(k) !== v) ||
+                !(width >= 2 && width <= 2.6) || !d || !window.CSS.supports('d', `path("${d}")`) ||
+                !p.getTotalLength()) return 'invalid doodle stroke';
+            const { x, y, width: w, height: h } = p.getBBox();
+            if (Math.min(x, y, 96 - x - w, 48 - y - h) < 2 + width / 2) return 'ink inside the 2 unit margin';
+          }
+        } finally {
+          svg.remove();
+        }
       }
       // Still deliver the original SVG, but it must actually draw something
       // (Codex review, PR #13): an empty or fully transparent icon would pass otherwise.
@@ -165,7 +197,7 @@ for (const file of svgs) {
       const { data } = ctx.getImageData(0, 0, c.width, c.height);
       for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return null;
       return 'renders nothing visible';
-    }, text);
+    }, { src: text, doodle });
     if (check) problems.push(`${name}: GUI SVG ${check}`);
     pending.push({ out: join(ROOT, fam.dir, `${name}.svg`), text });
     continue;
@@ -256,6 +288,7 @@ pending.push({
 // Authored sidecars: parse, check every asset reference resolves to a delivered source,
 // and check the rig's clips only use body frames every body actually has.
 const dataFiles = existsSync(DATA_SRC) ? readdirSync(DATA_SRC).filter((f) => f.endsWith('.json') && f !== MAP_DATA) : [];
+if (!dataFiles.includes(doodleData)) problems.push(`Missing art/data/${doodleData}`);
 for (const f of dataFiles) {
   const label = `art/data/${f}`;
   let json;
@@ -279,6 +312,18 @@ for (const f of dataFiles) {
   walk(Array.isArray(json) ? json : rest);
   for (const m of missing) problems.push(`${label}: references "${m}", which has no source in art/src`);
   if (f === 'kid_rig_v2.json') problems.push(...rigProblems(json, label));
+  if (f === doodleData) {
+    const titles = new Set();
+    if (json?.schemaVersion !== 1 || json.revision !== 'doodles-v1' || json.status !== 'review' ||
+        Object.keys(json.kinds ?? {}).length !== roster.length) problems.push(`${label}: invalid metadata or roster size`);
+    for (const id of roster) {
+      const title = json?.kinds?.[id]?.title;
+      if (typeof title !== 'string' || !title.trim() || title !== title.trim() || [...title].length > 40 || titles.has(title)) {
+        problems.push(`${label}: ${id} needs a unique title of 1–40 characters`);
+      }
+      titles.add(title);
+    }
+  }
   pending.push({ out: join(ROOT, DATA_OUT, f), text: JSON.stringify(json, null, 2) + '\n' });
 }
 
@@ -315,6 +360,20 @@ function rigProblems(rig, label) {
     for (const [i, asset] of (fx.assets ?? []).entries()) need(`effect "${fxName}" frame ${i}`, asset);
   }
   return out;
+}
+
+if (checkOnly) {
+  const manifest = new Set(existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : []);
+  for (const { out, text } of pending) {
+    const rel = out.slice(ROOT.length + 1).replaceAll('\\', '/');
+    if (!rel.startsWith('assets/doodles/') && rel !== `${DATA_OUT}/${doodleData}`) continue;
+    if (!manifest.delete(rel) || !existsSync(out) || readFileSync(out, 'utf8') !== text) {
+      problems.push(`${rel}: missing or stale doodle export, run npm run art:export`);
+    }
+  }
+  for (const rel of manifest) {
+    if (rel.startsWith('assets/doodles/')) problems.push(`${rel}: stale doodle manifest entry`);
+  }
 }
 
 // All-or-nothing (Codex review, PR #6): a rejected delivery must not replace or delete

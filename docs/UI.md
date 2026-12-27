@@ -64,6 +64,7 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | Feedback cards (a new recipe, Potatokens, refusals) | `feedback.ts` | §9 |
 | Wishes: the bubble over a kid on the map | `wishBubbles.ts` | D-130 |
 | Wishes and clues, a page of the Notebook; a wish on its kid's page; the note when one comes true | `wishesPage.ts`, `wishCards.ts`, `kidCard.ts`, `hud.ts` (`wishNote`), `wishes.css` | D-130; words in `art/data/wishes_v1.json` |
+| Friendship: the hearts on a kid's page, in the Dex and over the garden; a story's page; the golden frame | `friendship.ts`, `storyPage.ts`, `kidCard.ts`, `dex.ts`, `hud.ts` (`heartNote`), `wishBubbles.ts` (`heart`), `friendship.css` | D-130; words in `art/data/friendship_v1.json` |
 | Nicknames under kids on the map | `nameplates.ts` | §27.7 |
 | New-kid popup: a photo for an ordinary kid, a sunburst for a Special, nightfall for a Rare | `newKidPopup.ts`, `newKidShow.ts`, `animatedPortrait.ts` | §27.4, §27.5 |
 | Dex milestone: the kids it took, and what it paid | `milestone.ts` | §9, its look D-126 |
@@ -80,6 +81,7 @@ On the map itself (Pixi, `src/render/`): plots (`plotsView.ts`), fields (`fields
 - One modal sheet at a time; the world's input pauses under it.
 - Hit targets are at least 44 CSS px. Labels are 18 px, dense text at least 16.
 - Nothing shown to the player hints at an unfound recipe: an undiscovered kid or recipe is a seed packet with no tier or name (D-033). The one exception is a clue the player earned with a wish (D-130): it shows only kids they have met, never the result.
+- A heart that fills is said once too: on the kid's page if that is open, on the note of the wish that filled it, or else in a short note of its own, which opens the kind in the Dex; a heart rises over the kid where there is room.
 - A wish come true is said once: on the kid's page if that is open, else in a note over the garden, which stays at least 8 s and then until the player goes on.
 - "Special" and "Rare" are shown by name, never as a tier number (D-082).
 - Reduced motion is honoured: clips show their still frame, effects and marks are off.

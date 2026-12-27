@@ -174,6 +174,16 @@ export interface WishBalance {
   potatokens: number;
 }
 
+/** Friendship with a kind of kid (D-130). */
+export interface FriendshipBalance {
+  /** Points for its favourite food, another food, a seat on a decoration, a name, and a granted wish. */
+  points: { favourite: number; food: number; seat: number; name: number; wish: number };
+  /** Seconds before food, a seat or a name counts again for the same kind. */
+  restSeconds: number;
+  /** Points each heart takes, in all, rising. */
+  hearts: number[];
+}
+
 /** Naming (D-057): what a name costs and how long it may be. */
 export interface NamingBalance {
   price: number;
@@ -205,6 +215,7 @@ export interface Balance {
   naming: NamingBalance;
   decorations: DecorationBalance;
   wishes: WishBalance;
+  friendship: FriendshipBalance;
 }
 
 export interface Content {

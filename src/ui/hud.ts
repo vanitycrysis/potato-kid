@@ -32,10 +32,13 @@ import { Sheets, type SheetSnapshot } from './sheet';
 import { F, play, Q } from './motion';
 import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
+import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow } from './friendship';
+import { StoryPage, type StorySnapshot } from './storyPage';
 import { WishesPage } from './wishesPage';
 import './hud.css';
 import './book.css';
 import './wishes.css';
+import './friendship.css';
 // Patrick Hand (D-031), chosen by Codex, bundled locally under the SIL OFL (assets/PROVENANCE.md).
 import fontUrl from '../../assets/fonts/patrick-hand/PatrickHand-Regular.ttf?url';
 
@@ -43,6 +46,8 @@ import fontUrl from '../../assets/fonts/patrick-hand/PatrickHand-Regular.ttf?url
 const FEEDBACK_MS = 2500;
 /** A granted wish's note has a riddle to read: it stays this long, then until the player goes on (D-130). */
 const WISH_NOTE_MS = 8000;
+/** A new heart's note (D-130). */
+const HEART_NOTE_MS = 3000;
 
 export interface SaveStatus {
   /** "Progress can't be saved right now": unsaved session, or three failed writes. */
@@ -107,6 +112,7 @@ export class Hud {
   private readonly notebook: Notebook;
   private readonly fields: FieldSheets;
   private readonly kidsOnMap: KidsOnMap;
+  private readonly storyPage: StoryPage;
   /** What map nicknames kept clear of in the last frame (test hook). */
   nameExclusions: { left: number; top: number; right: number; bottom: number }[] = [];
   /** Map nicknames (D-091); a test hook reads them. */
@@ -118,7 +124,7 @@ export class Hud {
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
   /** The offline summary is up; and the sheet it interrupted, to bring back after (§8). */
   private summaryOpen = false;
-  private interrupted: (SheetSnapshot & { search: string; plots: PlotsSnapshot | null; card: CardSnapshot | null; farm: ((scrollTop: number) => void) | null; gardenBack: { label: string; run: () => void } | null }) | null = null;
+  private interrupted: (SheetSnapshot & { search: string; plots: PlotsSnapshot | null; card: CardSnapshot | null; story: StorySnapshot | null; farm: ((scrollTop: number) => void) | null; gardenBack: { label: string; run: () => void } | null }) | null = null;
 
   /** The first-run introduction and its previews (D-086, GUI_MVP §27.1). */
   private readonly tutorial: Tutorial;
@@ -235,13 +241,17 @@ export class Hud {
       (launcher, scrollTop) => wishes.open(launcher, scrollTop),
     );
     const wishes = new WishesPage(scene, content, this.sheets, (kidId, launcher, back) => this.kidCard.open(kidId, launcher, back), (launcher, scrollTop) => this.notebook.openRow('wishes', launcher, undefined, { scrollTop }));
-    this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }));
+    this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back));
+    this.storyPage = new StoryPage(content, this.sheets);
     // A tap on a kid opens its card (GUI_MVP §18.1). Closed, focus goes to the Dex control
     // (world kids are no focus targets); a read-only save can still browse it.
     this.kidCard = new KidCard(scene, content, this.sheets, this.buildings, this.notes, () => this.save.readOnly, (field, launcher) => this.fields.openField(field, launcher, { gardenBack: null }), {
       openPantry: (launcher, back) => this.fields.openPantry(launcher, back),
       openFields: (launcher, back) => this.buildings.openFields(launcher, back),
-    }, (launcher) => this.notebook.openRow('wishes', launcher, 0));
+    }, (launcher) => this.notebook.openRow('wishes', launcher, 0), {
+      openStory: (type, launcher, back) => this.storyPage.open(type, launcher, back),
+      openDex: (type, launcher) => this.dex.open(launcher, type),
+    });
     scene.listenKidTap((kidId) => this.kidCard.open(kidId, dex));
     // Every kid on the map, and a tap's candidates (GUI_MVP §§19.2, 20.1).
     this.kidsOnMap = new KidsOnMap(scene, content, this.sheets, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal));
@@ -312,7 +322,7 @@ export class Hud {
     });
     scene.listenFrame(() => {
       const wished = scene.game.state.wishes.open;
-      if (!showNames && !wished.length && !this.bubbles.visible().length) return;
+      if (!showNames && !wished.length && !this.bubbles.busy) return;
       const n = scene.namedOnScreen();
       const now = performance.now();
       // Nor any drop target or recipe window on screen (Codex review round 4, #114).
@@ -634,7 +644,7 @@ export class Hud {
     this.tutorial.stepAside();
     if (this.asideForReturn || this.summaryOpen) return;
     const open = this.sheets.snapshot();
-    this.interrupted = open && { ...open, search: this.buildings.searchText, plots: this.buildings.plotsSnapshot, card: this.kidCard.snapshot(), farm: this.fields.snapshot(), gardenBack: this.buildings.fieldsBack };
+    this.interrupted = open && { ...open, search: this.buildings.searchText, plots: this.buildings.plotsSnapshot, card: this.kidCard.snapshot(), story: this.storyPage.snapshot(), farm: this.fields.snapshot(), gardenBack: this.buildings.fieldsBack };
     // Gone at once: it comes back after the return, and must not still be fading out then.
     if (this.sheets.isOpen) this.sheets.close(false, true);
     this.asideForReturn = true;
@@ -677,6 +687,7 @@ export class Hud {
       if (back.farm) back.farm(back.scrollTop);
       else if (back.key === 'dex') this.dex.open(back.launcher);
       else if (back.key === 'kid' && back.card) this.kidCard.restore(back.card, back.launcher, back.scrollTop);
+      else if (back.key === 'story' && back.story) this.storyPage.open(back.story.type, back.launcher, back.story.back, back.scrollTop);
       else if (back.key === 'notebook') this.notebook.open(back.launcher, undefined, back.scrollTop);
       else if (KidsOnMap.isList(back.key)) this.kidsOnMap.reopen(back.scrollTop);
       // A field's pages come back as the Garden's Fields (D-069).
@@ -821,8 +832,10 @@ export class Hud {
     for (const e of events) if (e.type === 'wishGranted') this.bubbles.grant(e.wish.kidId);
     // A sheet shows its own command's refusal inline; the world never repeats it (GUI_MVP §9).
     const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events)]);
+    const outside = events.filter((e) => !inSheet.has(e));
+    if (!this.sheets.isOpen) for (const e of outside) if (e.type === 'heart') this.bubbles.heart(e.kid.id);
     const items = feedbackFor(
-      events.filter((e) => !inSheet.has(e)),
+      outside,
       this.known,
       this.scene.game.state.discoveredKids.length,
     );
@@ -839,7 +852,7 @@ export class Hud {
       const currency = item.kind === 'refusal' ? ({ instantSpawn: 'potatokens', upgrade: 'materials' } as const)[item.command as 'instantSpawn' | 'upgrade'] : undefined;
       const text = item.kind === 'refusal' ? refusalText(item.reason, item.command, currency) : undefined;
       const card: Card =
-        item.kind === 'planted' ? this.sentHomeCard(item) : item.kind === 'wish' ? this.wishNote(item) : { item, node: this.card(item, text), remaining: FEEDBACK_MS, notBefore };
+        item.kind === 'planted' ? this.sentHomeCard(item) : item.kind === 'wish' ? this.wishNote(item) : item.kind === 'heart' ? this.heartNote(item) : { item, node: this.card(item, text), remaining: FEEDBACK_MS, notBefore };
       // Refusals are never dropped: they wait like any card, but ahead of rewards.
       const firstReward = this.queue.findIndex((c) => c.item.kind !== 'refusal');
       // A wish come true goes before other good news: it belongs to what the player just did (D-130).
@@ -963,7 +976,7 @@ export class Hud {
   }
 
   /** One feedback card, per GUI_MVP §9. */
-  private card(item: Exclude<FeedbackItem, { kind: 'meet' | 'wish' }>, text?: string): HTMLElement {
+  private card(item: Exclude<FeedbackItem, { kind: 'meet' | 'wish' | 'heart' }>, text?: string): HTMLElement {
     switch (item.kind) {
       case 'discovery': {
         // A new recipe for a kind already found (a new kind is a popup, D-087).
@@ -1108,18 +1121,53 @@ export class Hud {
         this.notebook.openRow('wishes', this.trayCells.get('notebook') ?? null, 0);
       }),
     );
+    // The heart it filled, on the same note: never two notes for one deed (Astra's design).
+    const filled = item.heart ? this.heartLine(item.granted.kid.type, item.heart) : null;
+    if (filled) card.node.append(filled.node);
     // Once it has had its time, going on with the garden puts it away.
     const goOn = (e: PointerEvent) => {
       if (card.remaining <= 0 && !card.node.contains(e.target as Node)) leave();
     };
     card.mounted = () => {
       document.addEventListener('pointerdown', goOn, true);
+      filled?.beat(500);
       play(card.node, 440, (u) => {
         const [up, settle] = [Q(u, 140, 350), Q(u, 350, 440)];
         return { opacity: F(u, 140, 350), transform: `translateY(${16 - 18 * up + 2 * settle}px) rotate(${-2 + 2.5 * up - 0.5 * settle}deg) scale(${0.94 + 0.06 * up})` };
       });
     };
     card.gone = () => document.removeEventListener('pointerdown', goOn, true);
+    return card;
+  }
+
+  /** A kind's hearts and the gift of the newest, for a note. */
+  private heartLine(type: KidId, heart: number): { node: HTMLElement; beat(after: number): void } {
+    const row = heartsRow(this.content, this.scene.game.state.friendship[type]?.points ?? 0, 26, this.name(type));
+    const node = el('div', 'heart-line', heart === GIFTS.length ? framedKid(type) : icon(giftIcon(heart), '', 'heart-gift'), el('span', 'heart-words', el('strong', '', this.name(type)), el('span', '', giftName(heart))), row);
+    return { node, beat: (after) => beat(row, heart, after, 16) };
+  }
+
+  /** A heart filled out in the garden: a short note, and a tap opens what it gave (D-130, Astra's design). */
+  private heartNote(item: Extract<FeedbackItem, { kind: 'heart' }>): Card {
+    const line = this.heartLine(item.kidType, item.heart);
+    const node = el('button', 'toast toast-button heart-note', line.node);
+    node.type = 'button';
+    node.addEventListener('click', () => {
+      // Gone at once: under an open page the queue stands still, and it would still be there after.
+      node.remove();
+      if (this.showing === card) this.showing = null;
+      this.dex.open(this.trayCells.get('dex') ?? null, item.kidType);
+    });
+    const card: Card = {
+      item,
+      node,
+      remaining: HEART_NOTE_MS,
+      notBefore: 0,
+      mounted: () => {
+        play(node, 270, (u) => ({ opacity: F(u, 0, 270), transform: `translateY(${-12 * (1 - Q(u, 0, 270))}px)` }));
+        line.beat(270);
+      },
+    };
     return card;
   }
 

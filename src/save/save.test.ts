@@ -52,10 +52,11 @@ function shifted<T extends { world: { kids: { x: number; y: number }[] } }>(old:
 /** Schema 10's move (D-076): the Garden from (2160, 3500) on map v3 to (1536, 2348) on v4. */
 const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): T => shifted(old, -624, -1152);
 
-/** What schema 17 adds to an older state: no wishes yet, and a stream of their own from its cosmetic one (D-130). */
+/** What schemas 17 and 19 add to an older state: no wishes yet, a stream of their own from its cosmetic one, and no friendship (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
   wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
   wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
+  friendship: {},
 });
 
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
@@ -874,6 +875,7 @@ describe('schema 17: wishes and clues (D-130)', () => {
       const old = g.persisted() as Partial<PersistedState>;
       delete old.wishes;
       delete old.wishRngState;
+      delete old.friendship;
       const storage = new TestStorage();
       storage.data.set('slotA', encode(16, 4, 1, old as PersistedState));
       const state = (await new SaveManager(storage, content).load()).state!;
@@ -893,13 +895,25 @@ describe('schema 17: wishes and clues (D-130)', () => {
 
 describe('schema 18: the lesson about wishes (D-130)', () => {
   it('a schema-17 save loads as it was, and the new lesson is saved like the others', async () => {
-    const old = newGame().persisted();
+    const { friendship: _, ...old } = newGame().persisted();
+    void _;
     const storage = new TestStorage();
-    storage.data.set('slotA', encode(17, 4, 1, old));
+    storage.data.set('slotA', encode(17, 4, 1, old as PersistedState));
     const state = (await new SaveManager(storage, content).load()).state!;
-    expect(state).toEqual(old);
+    expect(state).toEqual({ ...old, friendship: {} });
     state.lessons = { version: 2, intro: 'completed', introPage: 3, seen: ['garden'], pending: ['wishes'], firstFusion: true };
     expect(validateState(state, content)).toEqual([]);
+  });
+});
+
+describe('schema 19: friendship (D-130)', () => {
+  it('is saved with the game, and a malformed one is refused', () => {
+    const state = newGame().persisted();
+    state.friendship = { plain: { points: 7, rest: { food: 12.5 } } };
+    expect(validateState(state, content)).toEqual([]);
+    for (const bad of [undefined, [], { nobody: { points: 1, rest: {} } }, { plain: { points: 1.5, rest: {} } }, { plain: { points: 1 } }, { plain: { points: 1, rest: { food: -1 } } }, { plain: { points: 1, rest: { hug: 1 } } }]) {
+      expect(validateState({ ...state, friendship: bad } as unknown as PersistedState, content)).toContain('friendship is invalid');
+    }
   });
 });
 

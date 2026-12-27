@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "revision": "friendship-v1",
+  "status": "review",
+  "kinds": {
+    "plain": {
+      "line": "I know the way home by the things I can see through the gaps in the fence.",
+      "story": "Potato Kid stopped to let a beetle cross the path. Halfway over, the beetle stopped too. They stood like that till lunch, when it became clear they’d both been waiting for the other to go first.",
+      "keepsake": {
+        "name": "Beetle crossing",
+        "idea": "Two short white stripes on a flat bit of bark, with a black beetle just stepping off."
+      }
+    },
+    "fire": {
+      "line": "I get a bit shy while it’s just me and the first one here.",
+      "story": "“Once upon a time,” Fire Kid began. A late arrival sat down. “Once upon a time,” began Fire Kid again. By dusk the whole crowd knew the first bit by heart. They did it together, very loud.",
+      "keepsake": {
+        "name": "Story stump",
+        "idea": "A low round stump with a little red cushion and two hollows worn into the front for feet."
+      }
+    },
+    "water": {
+      "line": "I can tell which duck went by. One of them walks with a little skip.",
+      "story": "A duck took a running jump into the best puddle. When the drops came down, Water Kid went round with a bit of chalk. One big puddle before breakfast. Twenty-six little ones after.",
+      "keepsake": {
+        "name": "Duck prints",
+        "idea": "Three shiny blue webbed footprints in a row with a long gap before the last one."
+      }
+    },
+    "snow": {
+      "line": "I tuck warm toast in my pockets. You can warm your hands in there too.",
+      "story": "At the gate Snow Kid pulled a loose thread. The bobble on the hat dipped. Another pull, another dip. From up in the hedge a round little bird started nodding back.",
+      "keepsake": {
+        "name": "Nodding bobble",
+        "idea": "A woolly red pompom on a curled spring, mounted on a chunky wooden spool."
+      }
+    },
+    "wind": {
+      "line": "I’ve been all the way to the hilltop in somebody’s pillowcase.",
+      "story": "A gust tossed a pair of bloomers over the hedge. Wind Kid raced round to fetch them and found two rabbits, each trying to back out of a different leg.",
+      "keepsake": {
+        "name": "Sunday washing",
+        "idea": "A forked clothes prop and a short line holding one enormous pair of striped bloomers."
+      }
+    },
+    "stone": {
+      "line": "I like it when a cat sits on me. Then I have a very good reason to stay.",
+      "story": "A painter asked Stone Kid to sit for a portrait. The ivy crept up the stool, up the sitter and into the picture. When the painting went on show, a little gap in the leaves was the only way to spot the smile.",
+      "keepsake": {
+        "name": "Ivy stool",
+        "idea": "A squat three-legged stool with a single ivy vine curling up one leg and across the seat."
+      }
+    },
+    "chef": {
+      "line": "I lick the bowl before I call anyone in to help with the washing up.",
+      "story": "Chef Kid served a single pea on the biggest plate in the cupboard. It rolled away from the fork, round the rim and straight into a waiting mouth. The next course was a race between two peas.",
+      "keepsake": {
+        "name": "Pea race plate",
+        "idea": "A big white plate propped on edge with twin green peas painted on a looping blue track."
+      }
+    },
+    "firefighter": {
+      "line": "I keep a spare pair of socks in my helmet. You can borrow them.",
+      "story": "Three sharp blasts sent Firefighter Kid hurtling out of the shed, kit packed, boots on. The kettle did it again. Back went the kit. Out came the mugs.",
+      "keepsake": {
+        "name": "Shed kettle",
+        "idea": "A round scarlet kettle with a brass flip cap on its short spout and a high black handle."
+      }
+    },
+    "snowman": {
+      "line": "I practise my bow in front of the geese. They bow quite deep.",
+      "story": "The invitation said to bring a guest. Snowman Kid brought a shadow. The host laid an extra place on the lawn, and every time the sun came out the guest reached right across the table.",
+      "keepsake": {
+        "name": "Guest setting",
+        "idea": "A saucer and tiny cup all in flat blue silhouette on a scalloped white mat."
+      }
+    },
+    "steam": {
+      "line": "I draw doors on misted windows in case somebody tiny wants to come in.",
+      "story": "Steam Kid drew a mouse in the mist on the pane. A real mouse pressed its nose to the other side. There was just time to give the drawing a fine pair of whiskers before the two noses met.",
+      "keepsake": {
+        "name": "Mouse pane",
+        "idea": "A little freestanding window filmed pale blue, with a mouse traced in the mist and a pink nose behind it."
+      }
+    },
+    "sprout": {
+      "line": "I lie flat to see what the world looks like to something an inch tall.",
+      "story": "Under a dock leaf Sprout Kid found a path, a tunnel and a great high arch. The arch moved. A caterpillar took one step and there was the whole arch again, a bit further on.",
+      "keepsake": {
+        "name": "Caterpillar arch",
+        "idea": "A fat green caterpillar looping high between two chewed edges of a leaf."
+      }
+    },
+    "sail": {
+      "line": "I get seasick on swings. In a boat I can eat a whole jar of pickles.",
+      "story": "Sail Kid sent a message in a bottle across the tub. It came back with a reply. A snail had slipped in through the neck and eaten a neat little hole through the word “hello”.",
+      "keepsake": {
+        "name": "Corked greeting",
+        "idea": "A squat green bottle on its side with a rolled note sticking out and a snail perched on the cork."
+      }
+    },
+    "blizzard": {
+      "line": "I hide biscuits along the route. On the way back I’m a very good tracker.",
+      "story": "Blizzard Kid drew a map of the quickest way home. At the top of the drift the map made an excellent sledge. Blizzard Kid went back up eleven times for another go at the quick bit.",
+      "keepsake": {
+        "name": "Map sledge",
+        "idea": "A little paper map with a dotted red route and the front edge curled up into the nose of a sledge."
+      }
+    },
+    "builder": {
+      "line": "I leave a gap under every gate so a hedgehog can get through.",
+      "story": "Both halves of the new bridge met exactly in the middle. Builder Kid tried it from either end. Perfect. Now for the tricky bit. How to get the bridge out of the shed?",
+      "keepsake": {
+        "name": "Practice bridge",
+        "idea": "A little humpback plank bridge with one railing, just long enough to span a patch of clover."
+      }
+    },
+    "forge": {
+      "line": "I can play a tune on the gate if you do the squeaky bit.",
+      "story": "Forge Kid fitted a new latch at dusk. Click, clack. From the reeds came a croak. Click, clack, croak. By the time the latch was properly tested it was well past bedtime in the reeds.",
+      "keepsake": {
+        "name": "Frog latch",
+        "idea": "A bronze latch on a short post. The thumb piece is shaped like a sitting frog."
+      }
+    },
+    "kite": {
+      "line": "I tie a bow in the tail for each place I’ve seen from up a tree.",
+      "story": "A very small tug came down the line. Kite Kid gave a small tug back. Up in the oak, a magpie went on weaving a nest. Every few minutes a fresh length of string arrived, just as ordered.",
+      "keepsake": {
+        "name": "Borrowed string",
+        "idea": "A twig nest with a bright red length of string woven through it and a bow hanging below."
+      }
+    },
+    "hero": {
+      "line": "I hum when I run. It sounds much more daring if you hum along.",
+      "story": "A cry for help came from inside the pantry. Hero Kid yanked at the door. No luck. A small voice suggested pushing. The door swung in. Halfway through a very good hug, Hero Kid tucked the cape round both of them.",
+      "keepsake": {
+        "name": "Pantry medal",
+        "idea": "A round biscuit tin lid stamped with a heart, hung from a blue ribbon on a peg."
+      }
+    },
+    "sundae": {
+      "line": "I eat the cherry first so I can stop worrying about it falling off.",
+      "story": "Sundae Kid paid a button for the shady half of a deckchair. By the second scoop the shade had slipped onto the grass. The chair went up for sale. The grass was free.",
+      "keepsake": {
+        "name": "Half-price chair",
+        "idea": "A tiny folding deckchair in pink stripes with a big button sewn to the canvas."
+      }
+    },
+    "gardener": {
+      "line": "I’ve named all the worms. I do hope I’m getting them right.",
+      "story": "Gardener Kid planted a lettuce in a worn-out boot. For weeks there was nothing to see at the top. Then a frilly green head poked out through the toe, just where the old sock used to come through.",
+      "keepsake": {
+        "name": "Old boot planter",
+        "idea": "A mud-brown lace-up boot with a whole curly head of lettuce spilling out of the toe."
+      }
+    },
+    "raincloud": {
+      "line": "I sing under the porch roof. The louder it gets, the better I sound.",
+      "story": "Raincloud Kid put a tin under a leak. Plonk. A second leak got a bowl. Ping. Then the ceiling joined in all over and Raincloud Kid had to eat breakfast out of a measuring jug.",
+      "keepsake": {
+        "name": "Breakfast jug",
+        "idea": "A blue measuring jug with red ticks and a spoon leaning out of a heap of cereal."
+      }
+    },
+    "glassblower": {
+      "line": "There’s a blue vase I talk into when I want to sound very important.",
+      "story": "The blue vase came out crooked. Glassblower Kid tipped the shelf to show how straight it could look. Six perfectly straight vases leaned in for a look too.",
+      "keepsake": {
+        "name": "Leaning vase",
+        "idea": "A cobalt vase with a neck bent sharply to one side, on a little wedge of wood."
+      }
+    },
+    "baker": {
+      "line": "I baked a pair of slippers. I ate the right one on the stairs.",
+      "story": "Baker Kid shaped a roll like a sleeping cat. As the dough rose the cat uncurled, stretched across the tray and nudged six buns over the edge. Baker Kid gave it a tray of its own.",
+      "keepsake": {
+        "name": "Cat loaf",
+        "idea": "A long golden loaf with pointed ears, closed eyes and a curled bread tail on a wooden board."
+      }
+    },
+    "tea": {
+      "line": "I turn the handle towards you as soon as I hear your steps.",
+      "story": "A guest fell quiet halfway through a sentence. Tea Kid topped up both cups. They watched a long line of ants carry a crumb up the wall, over a picture and down the other side. “As I was saying,” the guest went on.",
+      "keepsake": {
+        "name": "Crumb procession",
+        "idea": "Three black ants carrying one giant golden crumb overhead on a strip of bark."
+      }
+    },
+    "cocoa": {
+      "line": "Sometimes I save a marshmallow in my cheek the whole walk home.",
+      "story": "Cocoa Kid sneezed into a full mug. A brown spot landed on the portrait of Great Aunt May, just below her left ear. With the tip of a spoon, Cocoa Kid gave her a matching earring.",
+      "keepsake": {
+        "name": "Aunt May’s portrait",
+        "idea": "A little oval portrait of a very proper hen with two round chocolate earrings in a gilt frame."
+      }
+    },
+    "flower": {
+      "line": "I still have the scrap of paper you tried your pen on.",
+      "story": "Flower Kid posted a letter so fat it stuck halfway through the slot. A tug from the other side split the envelope. For a moment the hall was full of pink petals. Then a voice through the slot said, “Do it again.”",
+      "keepsake": {
+        "name": "Petal post",
+        "idea": "A low green letterbox on a post with a cream envelope wedged in the slot and pink petals spilling out."
+      }
+    },
+    "cactus": {
+      "line": "I like sitting near you. Could we keep exactly this much space?",
+      "story": "The cat tried the sunny corner. Cactus Kid moved over an inch. The cat stretched an inch. By noon they’d travelled the length of the porch together without once touching.",
+      "keepsake": {
+        "name": "Porch divider",
+        "idea": "A narrow upright row of smooth clay tiles, a cat paw stamped into the end one."
+      }
+    },
+    "mushroom": {
+      "line": "I take my best naps where the grass tickles just one foot.",
+      "story": "A rustle woke Mushroom Kid. The whole patch of moss was on the move, heading slowly downhill. At the first bend a wrinkly head poked out to check the way. Mushroom Kid rode the tortoise to the gate.",
+      "keepsake": {
+        "name": "Mossback",
+        "idea": "A little clay tortoise with a thick domed cushion of real green moss for a shell."
+      }
+    },
+    "potter": {
+      "line": "I made a cup with two handles so we can share the last sip.",
+      "story": "Potter Kid pressed a thumb deep into a lump of clay. Too small for a bowl. Too deep for a plate. A passing sparrow settled the matter by laying an egg in it.",
+      "keepsake": {
+        "name": "Thumb nest",
+        "idea": "A dimpled terracotta pinch pot with a single speckled blue egg nestled in the hollow."
+      }
+    },
+    "crystal": {
+      "line": "I can put a rainbow on your sleeve. Hold still a second.",
+      "story": "Crystal Kid sent a spot of light skimming over the floor. The kitten pounced. When it lifted a paw the spot was gone. For the rest of the afternoon it walked very carefully on three legs.",
+      "keepsake": {
+        "name": "Paw prism",
+        "idea": "A clear triangular wedge with a gold paw print on one face and a stripe of colours along the base."
+      }
+    },
+    "blacksmith": {
+      "line": "I keep a little magnet in my pocket. You should see what comes home.",
+      "story": "Blacksmith Kid laid four new shoes in a row. The pony lifted a hoof. All four would fit on it, with room to spare. Back at the shop, a rocking horse got its first full set.",
+      "keepsake": {
+        "name": "Shod rocking horse",
+        "idea": "A stubby wooden rocking horse on red runners with four bright silver shoes."
+      }
+    },
+    "lighthouse": {
+      "line": "I turn round at every bend to see how it’ll look coming home.",
+      "story": "Fog swallowed the sign. “Over here!” called Lighthouse Kid. “Keep talking!” called a voice from the lane. Lighthouse Kid got through the entire shopping list before two muddy boots appeared. “You forgot milk,” said the voice.",
+      "keepsake": {
+        "name": "Fog sign",
+        "idea": "A thick yellow arrow on a striped post, the last few inches still unpainted with a brush across the top."
+      }
+    },
+    "captain": {
+      "line": "I say “steady as she goes” when I’m carrying a very full plate.",
+      "story": "Captain Kid ordered all loose cargo tied down. At lunch the crew found the sandwiches lashed firmly to the bench. The knots were excellent. The crew sat on the ground and ate up to the string.",
+      "keepsake": {
+        "name": "Stowed lunch",
+        "idea": "A triangular sandwich tied to a short slatted bench with two crisscross lengths of red cord."
+      }
+    },
+    "whistle": {
+      "line": "I always give the littlest one the loudest part.",
+      "story": "Whistle Kid gave the signal for the band to halt. The drums stopped. The horns stopped. One more squeak came from the back. They tried again. This time everybody watched the left shoe of the last drummer.",
+      "keepsake": {
+        "name": "Last squeak",
+        "idea": "A polished red marching shoe with a brass buckle and a little concertina heel."
+      }
+    },
+    "pinwheel": {
+      "line": "I once ran round the house in my socks just to see the colours mix.",
+      "story": "At the birthday table Pinwheel Kid leaned in to watch the candles go out. One great puff spun the wheel so fast that all four colours turned white. In the sudden quiet a small voice asked for another birthday.",
+      "keepsake": {
+        "name": "Birthday spinner",
+        "idea": "A slice of wooden birthday cake with a four-colour paper wheel in place of the candle."
+      }
+    },
+    "lantern": {
+      "line": "I leave a light on inside my book so the people can keep going.",
+      "story": "Lantern Kid found a moth asleep on page twelve and read round it. What had the prince lost? A boot? A kingdom? At dusk the moth flew away. It had been sitting on the word “trousers”.",
+      "keepsake": {
+        "name": "Page twelve",
+        "idea": "An open book on a low sloping stand, with a brown moth settled squarely on a line of ink."
+      }
+    },
+    "picnic": {
+      "line": "I cut your sandwiches into triangles and eat the odd bits on the way.",
+      "story": "The blanket was scarcely down when an ant stepped onto a check. Picnic Kid put a crumb two squares ahead. The ant moved diagonally and took it. By lunch the ants had won every single crumb.",
+      "keepsake": {
+        "name": "Crumb board",
+        "idea": "A square of red checked cloth pegged flat with three biscuit counters and one tiny ant."
+      }
+    },
+    "greenhouse": {
+      "line": "I breathe on the cold bit of the window where the shyest pot sits.",
+      "story": "Greenhouse Kid marked the height of the bean on the doorpost. By morning it had shrunk half an inch. The pot had lost its saucer. Back went the saucer and up came the bean, right to the pencil mark.",
+      "keepsake": {
+        "name": "Bean ruler",
+        "idea": "A tall slim wooden strip with pencil marks and a bean vine twining up past the highest one."
+      }
+    },
+    "bouquet": {
+      "line": "I save the crinkly paper from your presents. It still sounds like you.",
+      "story": "Bouquet Kid pulled the bow on a parcel. The ribbon ran on and on, out of the door and round the house. At the far end the postman was still trying to untie his bicycle.",
+      "keepsake": {
+        "name": "Parcel bike",
+        "idea": "A small blue bicycle with a huge pink bow tied through the spokes and a parcel on the rack."
+      }
+    },
+    "bonsai": {
+      "line": "I’m growing a shady spot just big enough for your thumb.",
+      "story": "Bonsai Kid set a tiny chair beneath the tree. It stayed empty all summer. Come autumn, down sailed the first yellow leaf. It landed bolt upright in the chair, stem neatly over one arm.",
+      "keepsake": {
+        "name": "Leaf armchair",
+        "idea": "A matchstick armchair in a shallow tray, with a yellow leaf sitting up like a guest."
+      }
+    },
+    "terrarium": {
+      "line": "I’ve put a bend in the path so there’s somewhere to be out of sight.",
+      "story": "Terrarium Kid spent the morning looking for the highest hill in the jar. Every path led downhill. After a long climb home the mist cleared. There was the whole world spread out below the front step.",
+      "keepsake": {
+        "name": "Pocket milepost",
+        "idea": "A forked twig sign in a cork base, both arrows pointing round the same clump of moss."
+      }
+    },
+    "teapot": {
+      "line": "I have a favourite cup. You’re drinking out of it.",
+      "story": "Teapot Kid poured six equal cups and found a seventh guest standing at the door. A spoonful from each cup filled a tiny seventh one. The guest dipped both feelers in and drank for a very long time.",
+      "keepsake": {
+        "name": "Beetle service",
+        "idea": "A thimble with a gold loop handle standing on a white button for a saucer."
+      }
+    },
+    "cookie": {
+      "line": "I’ve been taking bites out of the broken ones to even them up.",
+      "story": "The lid wouldn’t come off. Cookie Kid tugged till both feet left the ground. From inside came a polite knock. A second knock. Then the lid sprang up and out popped the missing clockwork frog.",
+      "keepsake": {
+        "name": "Pop-up tin",
+        "idea": "A red round tin tipped sideways with a green toy frog halfway out, key sticking up behind it."
+      }
+    },
+    "pretzel": {
+      "line": "I can undo a knot behind my back. I can’t do it if you watch.",
+      "story": "Pretzel Kid met a worm sticking out of both ends of a knot. Half an hour of patient coaxing got the knot undone. Off went two worms in opposite directions.",
+      "keepsake": {
+        "name": "Loose ends",
+        "idea": "Two pink ceramic worms poking up from the soil with their tails loosely looped together."
+      }
+    },
+    "soup": {
+      "line": "I look for your initial in my bowl before I start eating.",
+      "story": "Soup Kid fished all the letters for HAPPY BIRTHDAY out of the broth and lined them up round the rim. A hungry guest ate both Ps. The birthday song came out with two very funny gaps.",
+      "keepsake": {
+        "name": "Alphabet bowl",
+        "idea": "A wide yellow bowl of broth with a pair of big noodle Ps leaning against the rim."
+      }
+    },
+    "snowglobe": {
+      "line": "One flake always lands last. I think it likes the view.",
+      "story": "Snowglobe Kid cleared the front walk and piled every last flake beside the little house. Up went the globe for a closer look. When it came down, the walk was spotless. The house was missing.",
+      "keepsake": {
+        "name": "Buried cottage",
+        "idea": "A white dome of fresh drifts with a crooked red chimney and just the tip of a roof showing."
+      }
+    },
+    "ice_sculptor": {
+      "line": "I keep the first chip from each block till it melts in my hand.",
+      "story": "Ice Sculptor Kid carved a hare with one ear up and one ear down. The hare posing on the bank had them the other way round. Just as the chisel came up again, the hare kindly swapped.",
+      "keepsake": {
+        "name": "Sitting hare",
+        "idea": "A little hare carved from a single piece of ice, one long ear upright and the other flopped over."
+      }
+    },
+    "weather_vane": {
+      "line": "I say “west” a bit louder. That’s where my favourite aunt lives.",
+      "story": "Weather Vane Kid called “East!” and the hens ran east. “South!” Off they went. Then the rooster spun a full circle. The hens sat down and waited for a second opinion.",
+      "keepsake": {
+        "name": "Compass coop",
+        "idea": "A low round henhouse with four arched exits and one baffled hen in the doorway."
+      }
+    },
+    "balloon": {
+      "line": "When I’m a bit nervous I hold the string with both hands.",
+      "story": "A child handed Balloon Kid a doll for a trip over the hedge. The doll fitted snugly in the walnut shell basket. Halfway across the garden the child was still feeding out the doll’s long plait.",
+      "keepsake": {
+        "name": "Flying plait",
+        "idea": "A striped balloon lifting a walnut shell basket with a doll’s long golden plait trailing over the rim."
+      }
+    },
+    "steamboat": {
+      "line": "I punch an extra hole in your ticket so it looks like a little face.",
+      "story": "Halfway across the pond a passenger dropped a ticket overboard. The paddle wheel scooped it up, slapped it against the hull and handed it back. Steamboat Kid marked the return trip paid.",
+      "keepsake": {
+        "name": "Paddle ticket mill",
+        "idea": "A red paddle wheel in a narrow trough, with a pink ticket caught on the top paddle."
+      }
+    },
+    "lifeguard": {
+      "line": "I put my feet in first so I can tell you exactly how cold it is.",
+      "story": "A striped towel at the far end of the row began to wriggle. Lifeguard Kid peeled back a corner. Five ducklings blinked up. A sixth came running, so the corner stayed up a moment longer.",
+      "keepsake": {
+        "name": "Towel tent",
+        "idea": "A blue striped towel draped over a low rail with six orange bills peeking out along the hem."
+      }
+    },
+    "kiln": {
+      "line": "My thumbprint’s on the back of every tile. Even the posh ones.",
+      "story": "Kiln Kid pressed the shed key into soft clay and put the tile on the drying shelf. At closing time the key was gone. One by one the tiles came down. The one with the prettiest pattern still had the key in it.",
+      "keepsake": {
+        "name": "Key tile",
+        "idea": "A terracotta square propped in a stand with an old brass key pressed deep into the surface."
+      }
+    },
+    "aurora": {
+      "line": "I stay out till the green comes back. Sometimes it comes back twice.",
+      "story": "Aurora Kid tried to show a friend a new shade of violet. Too late. Green already. Then the friend pointed down. In a puddle sheltered by the hedge the very last strip of violet was still sliding past.",
+      "keepsake": {
+        "name": "Dusk ribbon",
+        "idea": "A long strip of painted silk, violet at one end and sea green at the other, looped between two pegs."
+      }
+    },
+    "bee": {
+      "line": "I like to hum against a big hollow log. It hums right into my tummy.",
+      "story": "Bee Kid dipped a foot in honey and left a trail of sticky dots across the porch. By lunchtime every dot wore a tiny pair of wings. When the door banged shut the whole trail flew away.",
+      "keepsake": {
+        "name": "Honey trail",
+        "idea": "A winding row of amber beads on a short plank with two blue butterflies feeding at the end."
+      }
+    },
+    "sleepy": {
+      "line": "If I’m talking in my sleep, ask me where I put the other slipper.",
+      "story": "Sleepy Kid dreamt of rowing across a lake all night. At dawn the pillow was wedged against the footboard, the quilt lay in waves on the floor and two wooden spoons were tucked under the mattress.",
+      "keepsake": {
+        "name": "Bed boat",
+        "idea": "A little wooden bed with a patchwork quilt and a pair of spoon oars sticking out at the sides."
+      }
+    },
+    "umbrella": {
+      "line": "I always walk a little crooked to keep your side dry.",
+      "story": "Umbrella Kid stretched up to shake hands with a cherry tree. One cherry dropped onto the canopy, rolled to the edge and fell neatly into an open palm. Several handshakes later the pie dish was full.",
+      "keepsake": {
+        "name": "Cherry catcher",
+        "idea": "An upturned striped parasol full of red cherries, curved handle poking out of the middle."
+      }
+    },
+    "festival": {
+      "line": "I get butterflies just before the first beat. Then they dance.",
+      "story": "Festival Kid cut the ribbon to open the new gate. The gate swung shut. That seemed worth a closing ceremony, so out came the drum again. A queue formed for the next opening.",
+      "keepsake": {
+        "name": "Ribbon gate",
+        "idea": "A little green picket gate with cut ends of a red satin ribbon curled round the posts."
+      }
+    },
+    "observatory": {
+      "line": "I’ve saved a patch of sky for you to name.",
+      "story": "Observatory Kid spotted a new moon with six legs. It grew larger, filled the sky and went black. A ladybird had reached the far end of the telescope.",
+      "keepsake": {
+        "name": "Six-legged moon",
+        "idea": "A short brass telescope angled up on a tripod, a bright red ladybird perched on its rim."
+      }
+    },
+    "botanical_garden": {
+      "line": "I’ve been teaching myself which leaves I can tell apart in the dark.",
+      "story": "Botanical Garden Kid labelled a handsome new fern. The next morning the label stood alone. Across the path a peacock spread its tail, and there was the fern, twenty times over.",
+      "keepsake": {
+        "name": "Feather label",
+        "idea": "An upright peacock feather with a little cream name tag tied round the quill in green thread."
+      }
+    },
+    "moon_garden": {
+      "line": "I know which stones I can step on without waking the crickets.",
+      "story": "At dusk Moon Garden Kid heard somebody following close behind. Step. Clip. Step. Clip. At the gate a silvery pebble shaped like a crescent moon fell from the heel of Moon Garden Kid’s own shoe.",
+      "keepsake": {
+        "name": "Silver heel",
+        "idea": "A pale paving slab with a single dark footprint and a shiny crescent-shaped stone set in the heel."
+      }
+    },
+    "patisserie": {
+      "line": "I pipe a little dot of icing on my wrist to taste on the way out.",
+      "story": "Patisserie Kid iced a magnificent E on the cake. There was barely room for two more letters. Elizabeth took a spoon, ate the E and said, “My friends call me Liz.”",
+      "keepsake": {
+        "name": "Liz in icing",
+        "idea": "Three looping pink sugar letters spelling Liz on a white cake pedestal."
+      }
+    },
+    "winter_market": {
+      "line": "I warm the coins in my pocket before I give you your change.",
+      "story": "The first customer held out a mitten with a hole in it. Winter Market Kid handed over a bag of hot chestnuts. Back through the hole came one bare finger. It pointed firmly at the mittens for sale.",
+      "keepsake": {
+        "name": "Mitten stall",
+        "idea": "A short wooden counter under a striped awning with bright pairs of mittens clipped along the front."
+      }
+    },
+    "harbor": {
+      "line": "I sleep best when I can hear the ropes knock against the masts.",
+      "story": "Harbor Kid tied up the dinghy and stepped ashore. The knot held beautifully. The post came too. All the way to the shops the dinghy followed along the canal like a dog on a lead.",
+      "keepsake": {
+        "name": "Walking dinghy",
+        "idea": "A tiny green rowing boat with a long rope tied to a loose red post lying beside it."
+      }
+    },
+    "sky_fair": {
+      "line": "I go up alone after closing time to watch the lights come on below.",
+      "story": "Sky Fair Kid sent a photographer up for a picture of the whole fair. The prints came back on Friday. Four views of the sky, one excellent close-up of a knee and a perfect portrait of the pigeon on the axle.",
+      "keepsake": {
+        "name": "Pigeon portrait",
+        "idea": "A square photo clipped to a stake, a plump grey pigeon framed by the spokes of the big wheel."
+      }
+    },
+    "rescue_station": {
+      "line": "I pack the softest towel for whoever says they’re fine.",
+      "story": "The emergency bell rang. Rescue Station Kid found a stranded sandal in the reeds, fished it out and hung it up to dry. The bell rang again. On the far bank stood a barefoot owner, hopping and pointing at the other sandal.",
+      "keepsake": {
+        "name": "Sandal rack",
+        "idea": "Two short driftwood pegs with a dripping yellow sandal on one and a dry one on the other."
+      }
+    },
+    "sculpture_park": {
+      "line": "The dove knows exactly where I’m ticklish. We have an agreement.",
+      "story": "A visitor struck the very same pose as Sculpture Park Kid on the next plinth. For ten minutes the pair were perfectly matched. Then the dove changed sides. The visitor sneezed.",
+      "keepsake": {
+        "name": "Visiting plinth",
+        "idea": "A low square stone pedestal with two painted footprints and a real feather laid between them."
+      }
+    },
+    "windmill": {
+      "line": "I counted two hundred turns this morning. You slept through most of them.",
+      "story": "A seam split as Windmill Kid carried a sack across the yard. Weeks later a thin green line came up, tracing every step of the journey, including the detour for a look in the biscuit tin.",
+      "keepsake": {
+        "name": "Grain trail",
+        "idea": "A curved row of wheat thinning to a few stray grains at the mouth of a patched sack."
+      }
+    },
+    "mosaic": {
+      "line": "I always put one piece in upside down. I’ll show you which one.",
+      "story": "Mosaic Kid finished a splendid tiled fish. A single blue chip was left on the table. It went above the fish’s mouth. Suddenly the fish was breathing.",
+      "keepsake": {
+        "name": "One bubble",
+        "idea": "A round plaque of blue and yellow chips forming a fish, with one separate blue circle near its mouth."
+      }
+    },
+    "wizard": {
+      "line": "I whisper the hard bit of a spell so nobody hears me get it wrong.",
+      "story": "Wizard Kid pointed the wand at a cabbage and asked it to disappear. There was a pop. The cabbage stayed put. On the way home Wizard Kid walked straight into an invisible gate.",
+      "keepsake": {
+        "name": "Practice cabbage",
+        "idea": "A leafy cabbage on a low crate with a chalk circle round it and one singed outer leaf."
+      }
+    },
+    "rainbow": {
+      "line": "I made up a colour for you. It’s halfway between peach and a blush.",
+      "story": "Rainbow Kid lent the sky a little red for sunset. Then a little orange. Then all the pink there was. It was a long walk home in blue and green pyjamas.",
+      "keepsake": {
+        "name": "Borrowed sunset",
+        "idea": "A half sun sitting in a half-empty paint tin, with bands of red, orange and pink running down the sides."
+      }
+    },
+    "blimp": {
+      "line": "From up here I can tell it’s you just by the way you turn a corner.",
+      "story": "Blimp Kid passed over a game of hide-and-seek. Six pairs of feet stuck out from under six bushes. When the seeker looked up for help, Blimp Kid drifted very slowly in the wrong direction.",
+      "keepsake": {
+        "name": "Decoy arrow",
+        "idea": "A fat silver airship on a slender stand pointing one way, its dotted trail curving back the other."
+      }
+    },
+    "spool": {
+      "line": "There’s a bit of my thread in the hem of every curtain on this street.",
+      "story": "Spool Kid stitched up a long tear in the puppet theatre curtain. At the next show the curtain rose, carrying the king three feet into the air by his sleeve. The crowd demanded the flying king again.",
+      "keepsake": {
+        "name": "Royal curtain",
+        "idea": "A parted velvet curtain on a small stage with a crowned finger puppet dangling by one sleeve."
+      }
+    },
+    "paper_fan": {
+      "line": "I can keep a feather up for ages if nobody makes me laugh.",
+      "story": "Paper Fan Kid took a seat in the front row at the concert. One little flutter to cool off, and the pianist’s pages turned. The audience heard the first two bars and a magnificent ending.",
+      "keepsake": {
+        "name": "Short concert",
+        "idea": "A black music stand with pages flying up at one corner, held in place by a single yellow peg."
+      }
+    },
+    "jelly": {
+      "line": "I feel the music a little while after it stops.",
+      "story": "Jelly Kid gave a deep bow. The front came up first. When the bow reached the back, the guests on that side bowed too. It went all the way round the table before anyone thought to clap.",
+      "keepsake": {
+        "name": "Curtain call",
+        "idea": "A scalloped pink dessert mould turned upside down on a little dais with red theatre curtains."
+      }
+    },
+    "cushion": {
+      "line": "There’s a cool side I’ve been saving for you.",
+      "story": "Cushion Kid slipped between the sofa seats and found a comb, nine coins and the last page of a book. For years Grandad had been making up the ending. His was much better.",
+      "keepsake": {
+        "name": "Sofa treasure",
+        "idea": "A dog-eared last page held flat by a little stack of copper coins, with a red comb down one side."
+      }
+    },
+    "seashell": {
+      "line": "I like the sound your feet make on wet sand. I can pick it out for miles.",
+      "story": "Seashell Kid told the tide a secret. The tide withdrew without a word. Six hours later it came rushing back and whispered the whole thing up and down the beach.",
+      "keepsake": {
+        "name": "Whispering shore",
+        "idea": "A long curl of blue surf in a shallow sand tray, its foamy lip almost touching a pink shell."
+      }
+    },
+    "flying_saucer": {
+      "line": "I tried to park on the moon once. It looked a lot closer.",
+      "story": "Flying Saucer Kid lowered a beam onto the lawn and called for the leader. A terrier dropped a ball into the light. After forty throws there was very little doubt who was in charge.",
+      "keepsake": {
+        "name": "Fetch beam",
+        "idea": "A silver disc balanced on a cone of pale yellow light with a red ball suspended halfway up."
+      }
+    },
+    "ring_planet": {
+      "line": "I get a little dizzy watching you come round again.",
+      "story": "Ring Planet Kid took a shortcut through a hoop race. One hoop slipped neatly into orbit. Its owner jogged alongside for the last hundred yards, took a bow at the finish and waited for the hoop to come round again.",
+      "keepsake": {
+        "name": "Spare orbit",
+        "idea": "A broad orange hoop slanted around a blue stone ball, propped up by a forked stick."
+      }
+    },
+    "wind_up_key": {
+      "line": "I can make one turn last till morning if I tiptoe.",
+      "story": "Wind-Up Key Kid wound the toy drummer for one last march. The drummer marched off the stage, out of the tent and down the lane. The audience followed in single file, still clapping.",
+      "keepsake": {
+        "name": "Marching drum",
+        "idea": "A toy drum with two little wooden boots, a key at the back and sticks tucked under the cord."
+      }
+    },
+    "star": {
+      "line": "When you point me out, I point right back.",
+      "story": "Star Kid promised a wish to the first person to spot a falling star. A long, cloudy evening went by. At last Star Kid climbed up on the bench, made sure someone was watching and jumped.",
+      "keepsake": {
+        "name": "Wishing step",
+        "idea": "A low blue step with a gold star on the edge and two tiny landing prints in the sand below."
+      }
+    },
+    "gift": {
+      "line": "I love the bit when you shake the box and guess completely wrong.",
+      "story": "Gift Kid wrapped a box inside a box inside a box. At the very centre lay a scrap of paper that said “Your new puppy is hiding behind the sofa.” By then the puppy was fast asleep in the biggest box.",
+      "keepsake": {
+        "name": "Box bed",
+        "idea": "A floppy-eared puppy asleep in a big open box, chin on the rim and a bow on one ear."
+      }
+    },
+    "origami": {
+      "line": "I was folded out of a letter. There’s a kiss under my left wing.",
+      "story": "Origami Kid folded a shopping list into a flock and let it go. At supper a small white bird fluttered down onto the table and unfolded just enough to show what everybody had forgotten. Peas.",
+      "keepsake": {
+        "name": "Shopping flock",
+        "idea": "Three white paper birds perched on a wire, pencil ticks along their wings and a pea pod below."
+      }
+    },
+    "puzzle": {
+      "line": "I like the edge pieces best. I know where I stand with them.",
+      "story": "Puzzle Kid squeezed into the last gap in a picture of a farm. A lovely fit. Only when the box lid came out did anyone notice that the cow was supposed to have a head.",
+      "keepsake": {
+        "name": "Farm corner",
+        "idea": "A square wooden picture of a cow with one jigsaw piece sticking up on a little red knob."
+      }
+    },
+    "rubber_duck": {
+      "line": "I do my very best squeak underwater. It comes up in instalments.",
+      "story": "Rubber Duck Kid slipped into the tub behind a row of ducklings. Their mother counted the line twice, tested the newcomer with a gentle peck and waited. Squeak. Close enough. Off they went.",
+      "keepsake": {
+        "name": "Duck queue",
+        "idea": "Three fuzzy ducklings and one shiny yellow bath toy in a line on a pale blue base."
+      }
+    },
+    "handbell": {
+      "line": "I pretend my reflection in the brass is my rounder twin.",
+      "story": "Handbell Kid entered the quiet contest with a sock over the clapper. A whole minute passed in silence. Then came the results. Handbell Kid won, jumped for joy and lost a sock.",
+      "keepsake": {
+        "name": "Quiet trophy",
+        "idea": "A brass cup on a dark wooden block with a striped wool sock hanging over one handle."
+      }
+    },
+    "fossil": {
+      "line": "I tell the fish about all the new things. Today I explained trousers.",
+      "story": "Fossil Kid lined up beside the ancient fish in the museum. Nose to tail, a perfect shoal. The guide counted thirteen fish on the way in and twelve on the way out. Number thirteen was on the bus by then, enjoying a window seat.",
+      "keepsake": {
+        "name": "School trip",
+        "idea": "A grey slab with a row of pale fish imprints and an empty fish-shaped space at the end."
+      }
+    },
+    "pocket_watch": {
+      "line": "I let a minute slip by sometimes when you say you can only stay for five.",
+      "story": "Pocket Watch Kid timed a snail from the tip of a leaf to the stem. Half an hour out. Six seconds back. The tip had sagged in the meantime and made a very fine slide.",
+      "keepsake": {
+        "name": "Snail slide",
+        "idea": "A long glossy leaf arched over a twig, a snail at the foot and a silver streak all the way down."
+      }
+    },
+    "storybook": {
+      "line": "I put you in the best bits. You get a horse and everything.",
+      "story": "The dragon was just about to open its mouth when Storybook Kid felt a corner fold over. All night the dragon held its breath. Next evening the page turned. Out came the biggest hiccup in the history of the kingdom.",
+      "keepsake": {
+        "name": "Dragon corner",
+        "idea": "A triangular green dragon bookmark with its mouth over the corner of a thick red book."
+      }
+    },
+    "yo_yo": {
+      "line": "I call the trick where it stays down there “walking the worm”.",
+      "story": "Yo-Yo Kid sent the toy down a rabbit hole by mistake. One tug brought it up with a loop of grass round the middle. Down it went again. This time the little bundle held a radish.",
+      "keepsake": {
+        "name": "Radish parcel",
+        "idea": "A red radish with a grassy bow tied round its waist on top of a blue wooden yo-yo."
+      }
+    },
+    "acorn": {
+      "line": "I’ve got a good hiding place. Promise you won’t tell the squirrels?",
+      "story": "Acorn Kid woke to a squirrel patting the ground flat overhead. A muffled cough. Two quick paws dug straight back down. The squirrel set a small flag by the hole and backed away without breaking eye contact.",
+      "keepsake": {
+        "name": "Squirrel’s warning",
+        "idea": "A twig flag with a crossed-out nut drawn on it, stuck into a mound with two fresh paw prints."
+      }
+    },
+    "postcard": {
+      "line": "I leave the best corner for the stamp. You like the ones with birds.",
+      "story": "Postcard Kid sent a view of the lane to the house next door. It came back with a tiny face drawn in an upstairs window. For the price of another stamp Postcard Kid added a hand waving from the road.",
+      "keepsake": {
+        "name": "Return address",
+        "idea": "A postcard standing in a grooved block, with a waving hand in the foreground and a face at a window."
+      }
+    },
+    "music_box": {
+      "line": "I turn the handle backwards when I miss the beginning.",
+      "story": "Music Box Kid played the first notes of a waltz. The wooden dancer stood still. Another turn, still nothing. Then a tiny cough came from under the lid. The dancer held out a hand. This was a dance for two.",
+      "keepsake": {
+        "name": "Waltz for two",
+        "idea": "Two small carved dancers holding hands on a round green base with a winding handle."
+      }
+    },
+    "magic_slate": {
+      "line": "I draw a light in the upstairs window when I know you’re coming.",
+      "story": "Magic Slate Kid slid the tab till the whole house was rubbed out except for the front door. A good door like that ought to open onto something. By teatime it opened straight into the sea.",
+      "keepsake": {
+        "name": "High tide door",
+        "idea": "A blue drawing slate with a gold slider underneath and a lone door drawn ankle-deep in waves."
+      }
+    },
+    "marble_run": {
+      "line": "I polish the blue one on my tummy before a big race.",
+      "story": "Marble Run Kid sent the champion down the track to beat the record. A red blur, a click and there it sat in the tray. Then the champion arrived. A button had been hiding in the last bend.",
+      "keepsake": {
+        "name": "Photo finish",
+        "idea": "A short curved wooden track ending in a tray with a red two-hole button just ahead of a striped marble."
+      }
+    },
+    "toy_train": {
+      "line": "I slow down at the long fence. I love the flicker between the boards.",
+      "story": "A passenger asked Toy Train Kid to stop at the big oak. There was no oak left, just a stump. The passenger hopped out, counted the rings and pointed to the smallest one. “That’s how big it was when I left.”",
+      "keepsake": {
+        "name": "Oak station",
+        "idea": "A cut stump with clear growth rings, a little red station roof and a bench tucked under it."
+      }
+    },
+    "puppet_theatre": {
+      "line": "I let the rabbit say the things I’m too shy to say myself.",
+      "story": "The cloth rabbit asked for a volunteer. A real rabbit hopped up, sniffed the painted carrot and sat down. Puppet Theatre Kid had to send out for fresh scenery before the show could go on.",
+      "keepsake": {
+        "name": "Edible scenery",
+        "idea": "A painted field on a little stage with a real carrot poking through a hole in the backdrop."
+      }
+    },
+    "toy_castle": {
+      "line": "I’ve left the best room empty. You can see the moat from the bed.",
+      "story": "A visitor knocked three times. Toy Castle Kid called for the guard. No answer. For the cook. Nothing. At last a voice from outside asked if the entire royal household might please come in out of the rain.",
+      "keepsake": {
+        "name": "Household knocker",
+        "idea": "A big brass ring on a tiny oak door with three wet pairs of boots on the step."
+      }
+    },
+    "paper_town": {
+      "line": "When I fold up, the two houses at opposite ends can share a doorstep.",
+      "story": "The grocer leaned out to borrow an onion from across the street. Paper Town Kid folded up for the night just as the onion left the window. In the morning it was on the church roof.",
+      "keepsake": {
+        "name": "Rooftop onion",
+        "idea": "A steep folded blue roof with a golden onion caught between the chimney and the weathervane."
+      }
+    },
+    "treasure_chest": {
+      "line": "I keep the first pebble you gave me under the lining, where it’s quiet.",
+      "story": "Treasure Chest Kid buried a map for safekeeping. Then came the problem of finding the map. A week later a mole pushed it up, folded into quarters, with a much better route pencilled in underneath.",
+      "keepsake": {
+        "name": "Mole’s map",
+        "idea": "A folded map poking out of a molehill with a red dotted path leading to a tiny spade."
+      }
+    }
+  }
+}

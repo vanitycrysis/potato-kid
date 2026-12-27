@@ -110,7 +110,18 @@ describe('a wish come true (D-130)', () => {
 
   it('is one card, whose Potatokens are never shown as a Dex milestone', () => {
     const e = granted(1);
-    expect(feedbackFor([e, { type: 'earned', potatokens: 1, reason: 'wish' }], new Set(['plain']), 5)).toEqual([{ kind: 'wish', granted: e }]);
+    expect(feedbackFor([e, { type: 'earned', potatokens: 1, reason: 'wish' }], new Set(['plain']), 5)).toEqual([{ kind: 'wish', granted: e, heart: 0 }]);
+  });
+
+  it('carries the heart it filled: one note, not two', () => {
+    const e = granted(0);
+    expect(feedbackFor([e, { type: 'heart', kid, heart: 1 }], new Set(['plain']), 5)).toEqual([{ kind: 'wish', granted: e, heart: 1 }]);
+  });
+
+  it('a heart from anything else has its own note: one for a kind, however many filled', () => {
+    const other = { id: 5, type: 'fire' };
+    const items = feedbackFor([{ type: 'heart', kid, heart: 1 }, { type: 'heart', kid, heart: 2 }, { type: 'heart', kid: other, heart: 1 }], new Set(['plain', 'fire']), 5);
+    expect(items).toEqual([{ kind: 'heart', kidType: 'plain', heart: 2 }, { kind: 'heart', kidType: 'fire', heart: 1 }]);
   });
 
   it('comes after what granted it', () => {

@@ -1,0 +1,360 @@
+/* Friendship (D-130), Astra's look: a kind's hearts on its page, in the Dex and over the garden, and
+   the page of its story. */
+
+.hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.heart {
+  position: relative;
+  display: block;
+  width: var(--heart);
+  height: var(--heart);
+}
+.heart > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heart > img.heart-glint {
+  inset: auto auto 60% 64%;
+  height: auto;
+}
+
+/* --- On the kid's page and in the Dex --------------------------------------------------------- */
+.friendship {
+  display: flex;
+  flex-direction: column;
+  color: var(--ui-ink);
+}
+.friendship p {
+  margin: 0;
+}
+.friendship [hidden] {
+  display: none;
+}
+.friendship-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: -7px 0 -4px;
+}
+.friendship-top h3 {
+  margin: 0;
+}
+.friendship-heading {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-green);
+  font: 25px / 30px var(--ui-font);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.friendship-heading:focus-visible {
+  outline: 3px solid var(--ui-yellow);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px var(--ui-ink);
+}
+.friendship-more {
+  width: 18px;
+  height: 18px;
+  transition: transform 160ms var(--ease-out);
+}
+.friendship-heading[aria-expanded='true'] > .friendship-more {
+  transform: rotate(90deg);
+}
+.friendship-hearts {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+}
+.friendship-help {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--ui-ink);
+  font: 18px / 22px var(--ui-font);
+}
+.friendship-secret {
+  font: 20px / 24px var(--ui-font);
+}
+.friendship-gifts {
+  display: grid;
+  gap: 10px;
+}
+.friendship-actions {
+  display: flex;
+  gap: 10px;
+}
+.friendship .friendship-gift {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 8px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  color: var(--ui-green);
+  font: 18px / 22px var(--ui-font);
+  -webkit-text-stroke: 0.3px currentColor;
+}
+/* Paper, not the game's yellow plate. */
+.friendship .friendship-gift::before,
+.friendship .friendship-gift::after {
+  content: none;
+}
+.friendship .friendship-gift:active {
+  transform: translateY(2px);
+}
+.friendship .friendship-gift > img {
+  width: 28px;
+  height: 28px;
+}
+.friendship .friendship-gift.is-new {
+  border-color: #709371;
+  background: #e4edcb;
+}
+.doodle-paper {
+  justify-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 270px;
+  padding: 10px 12px 8px;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 3px;
+  background: var(--ui-white);
+  box-shadow: 1px 3px 0 var(--ui-cardShade);
+  transform: rotate(-1.2deg);
+  text-align: center;
+}
+.doodle-paper svg {
+  display: block;
+  width: 192px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  fill: none;
+  stroke: var(--ui-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doodle-paper p {
+  color: var(--ui-muted);
+  font: 17px / 21px var(--ui-font);
+  text-wrap: balance;
+}
+/* A long name goes on under itself, never under its picture. */
+.friendship-kept {
+  display: flex;
+  align-items: center;
+  gap: 0 9px;
+  font: 18px / 24px var(--ui-font);
+}
+.friendship-kept > img {
+  flex: none;
+  width: 29px;
+  height: 29px;
+}
+.friendship-kept strong {
+  color: var(--ui-green);
+  font-weight: 400;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.friendship-framed {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 -4px 0 -3px;
+}
+.friendship-framed > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heart-line > .friendship-framed {
+  margin: 0;
+}
+.friendship-see {
+  flex: none;
+  min-height: 44px;
+  margin: -9px 0;
+}
+.friendship-next {
+  color: var(--ui-muted);
+  font: 18px / 22px var(--ui-font);
+}
+.friendship-gifts:not(:empty) + .friendship-next {
+  margin-top: 11px;
+}
+@media (max-width: 350px) {
+  .friendship-actions {
+    flex-direction: column;
+  }
+}
+
+/* --- The golden frame ------------------------------------------------------------------------- */
+.dex-tile-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: -2px 0 -6px;
+}
+.dex-tile-hearts {
+  display: flex;
+  justify-content: center;
+}
+.dex-tile-hearts .hearts {
+  gap: 0;
+}
+.dex-tile.is-framed .dex-tile-picture::after,
+.kid-top.is-framed .kid-top-picture::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--frame);
+  height: var(--frame);
+  background: url('../../assets/ui/ui_frame_gold.svg') center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.dex-tile.is-framed .dex-tile-picture {
+  --frame: 83px;
+  margin: 1px 0 -2px;
+}
+.dex-tile.is-framed .dex-tile-picture > * {
+  /* 80% of the frame: at 84% the widest kids touch the gold. */
+  transform: scale(0.83);
+}
+.kid-top.is-framed .kid-top-picture {
+  --frame: 140px;
+  position: relative;
+}
+.kid-top.is-framed .kid-top-picture .portrait {
+  transform: scale(0.835);
+}
+/* The gold takes the place of a Rare's sleeve: its stars would show from under the frame. */
+.is-framed .portrait-sleeve {
+  display: none;
+}
+.kid-top.is-framed:has(.portrait-wrap) {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+.kid-top.is-framed .portrait-wrap {
+  margin: 0 !important;
+  zoom: 1;
+}
+
+/* --- Over the garden -------------------------------------------------------------------------- */
+.heart-rise {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 1px 1px rgb(51 47 38 / 40%));
+}
+.heart-rise > img {
+  width: 36px;
+  height: 36px;
+}
+.heart-rise > img.heart-rise-spark {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  width: 20px;
+  height: 20px;
+}
+.heart-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  text-align: left;
+}
+.heart-line .hearts {
+  gap: 1px;
+  margin-left: auto;
+}
+.heart-gift {
+  flex: none;
+  width: 39px;
+  height: 39px;
+}
+.heart-words {
+  display: flex;
+  flex-direction: column;
+  color: var(--ui-ink);
+  font: 18px / 21px var(--ui-font);
+}
+.heart-words strong {
+  color: var(--ui-green);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 24px;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.toast.heart-note {
+  padding: 10px 14px 11px;
+}
+.wish-note > .heart-line {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ui-cardEdge);
+}
+
+/* --- The story -------------------------------------------------------------------------------- */
+.story-picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 16px 0 9px;
+}
+.story-picture > img {
+  width: 64px;
+  height: 64px;
+  margin: 0 0 13px -13px;
+  transform: rotate(9deg);
+}
+.story-name {
+  margin: 0 0 15px;
+  color: var(--ui-green);
+  font: 25px / 30px var(--ui-font);
+  text-align: center;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.story-words {
+  margin: 0 15px;
+  color: var(--ui-ink);
+  font: 23px / 32px var(--ui-font);
+  text-wrap: pretty;
+}
+.story-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 24px 0 16px;
+}
+.story-end > img {
+  width: 38px;
+}
+.story-end::before,
+.story-end::after {
+  content: '';
+  width: 66px;
+  border-bottom: 1px solid var(--ui-line);
+}

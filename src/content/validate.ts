@@ -54,6 +54,7 @@ export function validateContent(content: Content): string[] {
   errors.push(...validatePlanting(content.balance));
   errors.push(...validateFeeding(content));
   errors.push(...validateWishes(content.balance.wishes));
+  errors.push(...validateFriendship(content.balance.friendship));
 
   // Special kids (D-063) and rare kids (D-072): apex, tier 5 or above, in no recipe, never
   // from the Garden; a kid is one or the other.
@@ -137,6 +138,17 @@ function validateWishes(w: unknown): string[] {
     if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) errors.push(`balance.wishes.${key} must be a whole number >= 0`);
   }
   if (typeof o.everySeconds !== 'number' || !Number.isFinite(o.everySeconds) || o.everySeconds <= 0) errors.push('balance.wishes.everySeconds must be > 0');
+  return errors;
+}
+
+function validateFriendship(f: unknown): string[] {
+  if (typeof f !== 'object' || f === null) return ['balance.friendship is missing'];
+  const { points, restSeconds, hearts } = f as Record<string, unknown>;
+  const errors: string[] = [];
+  const count = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v > 0;
+  for (const key of ['favourite', 'food', 'seat', 'name', 'wish']) if (!count((points as Record<string, unknown> | undefined)?.[key])) errors.push(`balance.friendship.points.${key} must be a whole number > 0`);
+  if (typeof restSeconds !== 'number' || !Number.isFinite(restSeconds) || restSeconds <= 0) errors.push('balance.friendship.restSeconds must be > 0');
+  if (!Array.isArray(hearts) || !hearts.length || !hearts.every((h, i) => count(h) && (i === 0 || h > hearts[i - 1]))) errors.push('balance.friendship.hearts must be rising whole numbers > 0');
   return errors;
 }
 

@@ -19,7 +19,7 @@ export function cueFor(events: GameEvent[]): Cue | null {
   };
   for (const e of events) {
     if (e.type === 'fused') consider(e.firstDiscovery ? 'sfx_discovery' : 'sfx_fusion');
-    else if (e.type === 'upgraded' || e.type === 'plotUnlocked' || e.type === 'wishGranted') consider('sfx_upgrade');
+    else if (e.type === 'upgraded' || e.type === 'plotUnlocked' || e.type === 'wishGranted' || e.type === 'heart') consider('sfx_upgrade');
     else if (e.type === 'planted') consider('sfx_plant');
     else if (e.type === 'spawned' && e.source !== 'offline') consider('sfx_spawn');
     else if (e.type === 'dropped') consider('sfx_place');

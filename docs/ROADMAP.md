@@ -33,7 +33,7 @@ Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch a
 
 - Hearts belong to the **kind** of kid, not to one kid, so fusing or planting never costs any.
 - They fill from wishes, favourite food, seats and names. Five hearts for each kind.
-- Hearts unlock, in order: a line about it, a second habit or a new pose on its page, a short story, a keepsake for the garden, a golden frame in the Dex.
+- Hearts unlock, in order: a line about it, a doodle it drew for the player (Astra's idea, in place of a second habit: 98 small drawings, no new poses), a short story, a keepsake for the garden, a golden frame in the Dex.
 - Hearts are also what makes a kind stronger on trails.
 
 ### 3. A garden of your own

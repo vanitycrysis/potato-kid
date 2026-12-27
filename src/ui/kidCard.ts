@@ -9,6 +9,7 @@ import type { BuildingSheets } from './buildings';
 import { el, icon, tierLabel } from './dom';
 import { grantedParts, myWish, type Granted } from './wishCards';
 import { refusalText } from './feedback';
+import { friendshipSection, giftName } from './friendship';
 import { formatDuration, formatExact, formatRate, formatTimeLeft } from './format';
 import type { PlantingNotes } from './plantingNotes';
 import { chosenPlotRefusal, kindMark, plotRoute } from './plotRoute';
@@ -117,6 +118,11 @@ export class KidCard {
     },
     /** Wishes and clues (D-130). */
     private readonly openWishes: (launcher: HTMLElement | null) => void,
+    /** A kind's story, with the way back to this card; and the kind in the Dex, for its golden frame (D-130). */
+    private readonly friendRoutes: {
+      openStory: (type: KidId, launcher: HTMLElement | null, back: { label: string; run: () => void }) => void;
+      openDex: (type: KidId, launcher: HTMLElement | null) => void;
+    },
   ) {
     this.tierOf = new Map(content.kids.map((k) => [k.id, k.tier]));
   }
@@ -297,7 +303,7 @@ export class KidCard {
    * so the world shows no second card or refusal for them.
    */
   onStep(events: GameEvent[]): GameEvent[] {
-    const answered = this.commandAnswers(events);
+    const answered = [...this.commandAnswers(events), ...this.newHearts(events)];
     // Its own wish come true is said here, on the card, where the wish was (D-130).
     const granted = this.sheet && events.find((e): e is Granted => e.type === 'wishGranted' && e.kid.id === this.kidId);
     if (!granted) return answered;
@@ -306,6 +312,17 @@ export class KidCard {
     this.current?.update();
     this.sheet!.scrollTo(0);
     return [...answered, granted];
+  }
+
+  /** Hearts of this card's kind (D-130): its page shows them fill, and any other page of the card says so. */
+  private newHearts(events: GameEvent[]): GameEvent[] {
+    const hearts = this.sheet ? events.filter((e) => e.type === 'heart' && e.kid.type === this.seen!.type) : [];
+    const last = hearts[hearts.length - 1];
+    if (last?.type !== 'heart') return [];
+    const line = `Heart ${last.heart} with ${this.typeName(last.kid.type)}! ${giftName(last.heart)}.`;
+    if (this.status && !this.status.warn) this.status = { ...this.status, lines: [...this.status.lines, line], until: this.status.until + STATUS_MS };
+    else if (!this.status) this.say([line], false);
+    return hearts;
   }
 
   private commandAnswers(events: GameEvent[]): GameEvent[] {
@@ -479,6 +496,21 @@ export class KidCard {
     wish.setAttribute('aria-live', 'polite');
     wish.hidden = true;
 
+    // Its kind's hearts and what they gave (D-130).
+    const friendship = friendshipSection({
+      content: this.content,
+      type,
+      name: this.typeName(type),
+      points: () => this.game.state.friendship[type]?.points ?? 0,
+      openStory: () => {
+        const snap = this.snapshot();
+        const scroll = this.sheets.snapshot()?.scrollTop ?? 0;
+        const launcher = this.launcher;
+        this.friendRoutes.openStory(type, launcher, { label: this.displayName(), run: () => snap && this.restore(snap, launcher, scroll) });
+      },
+      seeInDex: () => this.friendRoutes.openDex(type, this.launcher),
+    });
+
     // Planting (§15.6): what it does, then Choose a plot, in this sheet.
     let route: ReturnType<typeof plotRoute> | null = null;
     /** Opens the plot route; `plot`: a plot chosen before an interruption, chosen again. */
@@ -530,7 +562,7 @@ export class KidCard {
       if (at && at.field !== null) this.openField(at.field, this.launcher);
     });
 
-    s.body.replaceChildren(status.node, el('div', 'kid-top is-card', pic, el('div', 'kid-top-facts', tier, where, income, farmLines, happy)), wish, el('hr', 'page-rule'), ...personality, planting);
+    s.body.replaceChildren(status.node, el('div', 'kid-top is-card', pic, el('div', 'kid-top-facts', tier, where, income, farmLines, happy)), wish, el('hr', 'page-rule'), friendship.node, el('hr', 'page-rule'), ...personality, planting);
     const feed = this.button('', 'ui-primary sheet-action kid-card-action', () => this.show('feed'));
     const taste = this.content.personality[type]?.favouriteFood;
     feed.append(...(taste ? [icon(`icon_food_${taste}`, '', 'ui-icon-32')] : []), el('span', 'action-label', 'Feed'));
@@ -552,6 +584,7 @@ export class KidCard {
           wish.classList.toggle('is-granted', !!this.granted);
           wish.replaceChildren(...(this.granted ? grantedParts(this.content, this.granted.e, this.granted.nth, () => this.openWishes(this.launcher)) : open ? myWish(this.content, open) : []));
         }
+        friendship.update();
         const kid = at?.field === null ? at.kid : undefined;
         // Farming now: its field and food, kept while it farms (§22.6).
         const farm = at && at.field !== null ? { field: at.field, food: this.game.state.fields[at.field]!.food } : null;
