@@ -225,6 +225,32 @@ test('the four new pieces stand in the garden with kids on them', async ({ page 
   await shot(page, 'own-22-pieces');
 });
 
+test('the other eight stand in the garden, sat on, and none hides a kid behind it', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 1e5 }));
+  for (let site = 0; site < 7; site++) await command(page, { type: 'storeDecoration', site });
+  const put: [string, number, number][] = [['hay_wagon', 1100, 2840], ['moon_cradle', 1160, 2600], ['deck_chair', 960, 3080], ['berry_barrow', 860, 2560], ['party_flags', 1260, 3080], ['rabbit_topiary', 800, 2800], ['book_swap', 1400, 2840], ['carp_windsock', 1040, 2320]];
+  for (const [id, x, y] of put) await command(page, { type: 'placeDecoration', id, x, y, buy: true });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden().map((d) => d?.id))).toEqual(expect.arrayContaining(put.map(([id]) => id)));
+  // Each seat takes the kid let go over it.
+  const seats: [string, number, number][] = [['plain', 1000, 2722], ['lifeguard', 1200, 2722], ['flower', 1160, 2527], ['fire', 960, 3049]];
+  for (const [type, x, y] of seats) {
+    await page.evaluate(([cx, cy]) => window.__PK__!.centerOn(cx!, cy!), [x, y + 60]);
+    const id = await page.evaluate((t) => window.__PK__!.debugAdd!(t.type, t.x, t.y + 190), { type, x, y });
+    await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+    const [kid, seat] = await page.evaluate(([k, sx, sy]) => [window.__PK__!.screenPointOf(k!)!, window.__PK__!.worldToScreen(sx!, sy!)], [id, x, y]);
+    await drag(page, { x: kid!.x, y: kid!.y - 20 }, seat!);
+    await expect.poll(() => page.evaluate((k) => window.__PK__!.kids().find((o) => o.id === k)!.activity, id), { message: type }).toBe('visit');
+  }
+  for (const [x, y] of [[800, 2735], [1400, 2783], [860, 2490]]) await page.evaluate((p) => window.__PK__!.debugAdd!('plain', p.x!, p.y!), { x, y });
+  await page.evaluate(() => window.__PK__!.centerOn(1000, 2680));
+  await frames(page, 40);
+  await shot(page, 'own-23-pieces');
+  await page.evaluate(() => window.__PK__!.centerOn(1200, 2960));
+  await frames(page, 40);
+  await shot(page, 'own-24-pieces');
+});
+
 for (const [width, height] of [[320, 568], [640, 360], [915, 412]] as const) {
   test(`${width}x${height}: the page and the note stay on the screen, and the piece in sight`, async ({ page }) => {
     await page.setViewportSize({ width, height });

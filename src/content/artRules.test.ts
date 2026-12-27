@@ -98,6 +98,16 @@ describe('Applebrook as kids walk it (D-125)', () => {
     }
   });
 
+  it('has a picture for every decoration, and offers everything that has a price', () => {
+    const { seats } = map.play;
+    for (const id of Object.keys(seats)) {
+      expect(Object.keys(map.atlas.frames), id).toContain(id);
+      // Its silhouette: what tells the map that it covers a face (D-045).
+      expect(Object.keys(map.shapes.of), id).toContain(id);
+    }
+    for (const id of Object.keys(content.balance.decorations.shop)) expect(Object.keys(seats), id).toContain(id);
+  });
+
   it('sells what is drawn at a price, and nothing the garden starts with', () => {
     const { shop } = content.balance.decorations;
     for (const d of map.decorations) expect(shop[d.definition], d.definition).toBeUndefined();

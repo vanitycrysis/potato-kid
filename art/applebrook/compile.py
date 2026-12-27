@@ -609,7 +609,7 @@ play = dict(outlet=outlet, cottage=[-228, -118, 228, 8], camera=[1536, 2688], se
             bay=[-262, -262, 262, 7], farm=FARM, tub=[-164, -142, 164, 13])
 
 used = {q[0] for ob in objects for q in ob['parts']} | {f[0] for f in flat + glints + lilies} | {'shade'}
-keep = used | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}
+keep = used | set(drawn) | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}
 # Drawn at the zoom the map opens at, a world unit is under one pixel of the screen; the things
 # looked at up close keep every pixel, the woods and hedges a little less.
 SCALE = [(('tree', 'fir', 'bush'), .8), (('shade',), 1), (('disc',), 1), (('ripe_glow',), .5),
