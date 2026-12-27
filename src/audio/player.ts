@@ -94,8 +94,8 @@ export class AudioPlayer {
   }
 
   /** A sim step: its one cue (see cueFor). */
-  onStep(events: GameEvent[]): void {
-    const cue = cueFor(events);
+  onStep(events: GameEvent[], onTrail = false): void {
+    const cue = cueFor(events, onTrail);
     if (cue) this.play(cue);
   }
 

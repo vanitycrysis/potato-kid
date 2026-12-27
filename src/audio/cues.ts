@@ -10,15 +10,23 @@ export type Cue = 'sfx_discovery' | 'sfx_fusion' | 'sfx_upgrade' | 'sfx_plant' |
 // A bite or a name accepted is a quiet UI tap, below everything else (GUI_MVP §17.2, §18.2).
 const PRIORITY: Cue[] = ['sfx_discovery', 'sfx_fusion', 'sfx_upgrade', 'sfx_plant', 'sfx_spawn', 'sfx_place', 'sfx_pick_up', 'sfx_ui_tap'];
 
-/** The one cue for a step's events, or null. Offline arrivals are silent. */
-export function cueFor(events: GameEvent[]): Cue | null {
+/**
+ * The one cue for a step's events, or null. Offline arrivals are silent. `onTrail`: the friends on
+ * the trail are watched, so theirs sound, and the garden's, unseen, do not (D-137).
+ */
+export function cueFor(events: GameEvent[], onTrail = false): Cue | null {
   let best = -1;
   const consider = (c: Cue) => {
     const i = PRIORITY.length - PRIORITY.indexOf(c);
     if (i > best) best = i;
   };
   for (const e of events) {
-    if (e.type === 'fused') consider(e.firstDiscovery ? 'sfx_discovery' : 'sfx_fusion');
+    if (e.type === 'bagTaken') consider('sfx_upgrade');
+    else if (e.type === 'trail') {
+      if (onTrail && e.events.some((x) => x.type === 'pair')) consider('sfx_fusion');
+      if (onTrail && e.events.some((x) => x.type === 'stopDone' && x.first)) consider('sfx_upgrade');
+    } else if (onTrail) continue;
+    else if (e.type === 'fused') consider(e.firstDiscovery ? 'sfx_discovery' : 'sfx_fusion');
     else if (e.type === 'upgraded' || e.type === 'plotUnlocked' || e.type === 'wishGranted' || e.type === 'heart') consider('sfx_upgrade');
     else if (e.type === 'planted') consider('sfx_plant');
     else if (e.type === 'spawned' && e.source !== 'offline') consider('sfx_spawn');

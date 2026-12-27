@@ -236,7 +236,6 @@ export class TrailPages {
       deps.scene.command({ type: 'trail', act: 'walk', team: this.team, pair: this.pair });
       deps.watch();
     });
-    go.dataset.cue = 'success';
     const draw = () => {
       const { team } = this;
       count.textContent = `${fill(this.c.picked!, { count: team.length })} · ${this.c.hearts}`;
