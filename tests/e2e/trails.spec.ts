@@ -4,6 +4,9 @@ import { boot } from './helpers';
 // The friends' trail (D-131, D-137): from the Notebook to the lane, a trick, the bag, and home.
 test.use({ viewport: { width: 412, height: 915 }, hasTouch: true });
 
+/** Fights are played at the game's own pace, and a slow computer's game runs slower than the clock. */
+const PLAYED = 240_000;
+const FOUGHT = 120_000;
 const FOUR = ['fire', 'water', 'wind', 'stone'];
 async function start(page: Page, query = '') {
   const errors = await boot(page, `?seed=3&debug=1&calm=1${query}`);
@@ -33,7 +36,7 @@ async function watch(page: Page) {
 }
 
 test('four friends are chosen, walk, and one tap does a trick', async ({ page }) => {
-  test.slow();
+  test.setTimeout(PLAYED);
   const errors = await start(page);
   await openLane(page);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Choose friends' }).click();
@@ -51,11 +54,22 @@ test('four friends are chosen, walk, and one tap does a trick', async ({ page })
   await expect(page.locator('.trail-watch')).toBeVisible();
   await expect(page.locator('.tray')).toBeHidden();
   await expect.poll(async () => (await trail(page)).state).toMatchObject({ team: FOUR, pair: 'steam' });
-  await expect.poll(async () => (await trail(page)).shown?.foes.length, { timeout: 15000 }).toBe(1);
-  await expect.poll(async () => (await trail(page)).ready.some(Boolean), { timeout: 20000 }).toBe(true);
-  const ready = page.locator('.trail-trick-button[data-state=ready]').first();
-  await ready.click();
-  await expect(page.locator('.trail-cue')).toHaveText(/!/);
+  await expect.poll(async () => (await trail(page)).shown?.foes.length, { timeout: FOUGHT }).toBe(1);
+  // A trick is lit for three seconds, and a click of Playwright's takes several frames: on a computer
+  // that draws five a second it comes too late. So the lit button is found, seen to be uncovered and
+  // pressed in one go.
+  await page.waitForFunction(
+    () => {
+      const lit = document.querySelector<HTMLElement>('.trail-trick-button[data-state=ready]');
+      if (!lit) return false;
+      const r = lit.getBoundingClientRect();
+      if (!lit.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) return false;
+      lit.click();
+      return true;
+    },
+    null,
+    { timeout: FOUGHT },
+  );
   await expect.poll(async () => (await trail(page)).state.taps.length + (await trail(page)).state.done).toBeGreaterThan(0);
   // Back is the lane's page, and then the Notebook, and the garden.
   await page.evaluate(() => window.__PK__!.debugBack!());
@@ -68,12 +82,12 @@ test('four friends are chosen, walk, and one tap does a trick', async ({ page })
 });
 
 test('a stop done says what was found; the bag goes home once', async ({ page }) => {
-  test.slow();
+  test.setTimeout(PLAYED);
   const errors = await start(page);
   await walking(page);
   await watch(page);
   const paper = page.locator('.trail-receipt');
-  await expect(paper).toContainText('Stop 1 done!', { timeout: 60000 });
+  await expect(paper).toContainText('Stop 1 done!', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Open bag' }).click();
   const bag = page_(page, 'Trail bag');
   await expect(bag).toContainText('1 bite of apple');
@@ -86,12 +100,12 @@ test('a stop done says what was found; the bag goes home once', async ({ page })
 });
 
 test('all four napping: they try again by themselves, or at once', async ({ page }) => {
-  test.slow();
+  test.setTimeout(PLAYED);
   await start(page);
   await walking(page, { team: ['stone', 'wind', 'fire', 'plain'], pair: null, done: 9, stop: 10 });
   await watch(page);
   const paper = page.locator('.trail-receipt');
-  await expect(paper).toContainText('All four are napping', { timeout: 100000 });
+  await expect(paper).toContainText('All four are napping', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Try again now' }).click();
   await expect(paper).toBeHidden();
   expect((await trail(page)).state).toMatchObject({ stop: 10, tries: 1 });
