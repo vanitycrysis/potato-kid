@@ -56,7 +56,7 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | The modal sheet shell: one sheet at a time, focus, Back, scrim | `sheet.ts` | §2 |
 | Garden sheet: who is on the map, the next arrival, Spawn now, the plots | `arrivals.ts`, `gardenPlots.ts` | §4, §15, §19.2, §21 |
 | Planting: the popup while a kid is held over a plot or a field, and only then (D-129); one kid into a plot by tapping; success notes | `homeOverlay.ts`, `plotRoute.ts`, `plantingNotes.ts` | §15, §21 |
-| Notebook: Capacity, Spawn bias, Compendium, Map view, Settings | `notebook.ts`, `buildings.ts` | §4 to §6, §23.3 |
+| Notebook: Wishes and clues, Decorations, Capacity, Spawn bias, Compendium, Map view, Settings | `notebook.ts`, `buildings.ts` | §4 to §6, §23.3 |
 | Food fields, their kids and the pantry | `fields.ts` | §22 |
 | Potato-Dex: Kids (Ordinary, Specials, Rares), Recipes, Compendium tab; a kid's detail and its live copies | `dex.ts`, `dexHome.ts`, `kidsOnMap.ts` | §7, §16.4, §15.6 |
 | Kid card: the kid performing its animations, a tap for the next (D-129); personality, feeding from the pantry, naming | `kidCard.ts`, `actingPortrait.ts` | §17, §18, §22.6 |
@@ -65,6 +65,7 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | Wishes: the bubble over a kid on the map | `wishBubbles.ts` | D-130 |
 | Wishes and clues, a page of the Notebook; a wish on its kid's page; the note when one comes true | `wishesPage.ts`, `wishCards.ts`, `kidCard.ts`, `hud.ts` (`wishNote`), `wishes.css` | D-130; words in `art/data/wishes_v1.json` |
 | Friendship: the hearts on a kid's page, in the Dex and over the garden; a story's page; the golden frame | `friendship.ts`, `storyPage.ts`, `kidCard.ts`, `dex.ts`, `hud.ts` (`heartNote`), `wishBubbles.ts` (`heart`), `friendship.css` | D-130; words in `art/data/friendship_v1.json` |
+| Decorations, a page of the Notebook: All, Put away, Shop, Keepsakes; and the note at the bottom while decorating | `decorationsPage.ts`, `catalogue.ts` (what it lists, its order and words), `decoratingNote.ts`, `decorations.css`; the hand on the map is `src/render/decorating.ts` | D-130 |
 | Nicknames under kids on the map | `nameplates.ts` | §27.7 |
 | New-kid popup: a photo for an ordinary kid, a sunburst for a Special, nightfall for a Rare | `newKidPopup.ts`, `newKidShow.ts`, `animatedPortrait.ts` | §27.4, §27.5 |
 | Dex milestone: the kids it took, and what it paid | `milestone.ts` | §9, its look D-126 |

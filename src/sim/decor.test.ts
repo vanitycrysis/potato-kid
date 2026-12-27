@@ -121,6 +121,21 @@ describe('decorations of the player\'s own (D-130)', () => {
     expect(g.sites[BENCH]!.closed).toBeUndefined();
   });
 
+  it('where two decorations reach the same ground, a kid dropped there takes a free seat of either', () => {
+    const g = game();
+    // One over the other, near enough that what they reach overlaps.
+    const site = g.sites.length;
+    const at = room(g, 'toadstool').find((p) => g.decorMisfit('toadstool', p.x, p.y + 240) === null)!;
+    for (const y of [at.y, at.y + 240]) run(g, { type: 'placeDecoration', id: 'toadstool', x: at.x, y, buy: true });
+    // A point that both reach.
+    const [a, b] = [g.sites[site]!, g.sites[site + 1]!];
+    const p = { x: (Math.max(a.drop.minX, b.drop.minX) + Math.min(a.drop.maxX, b.drop.maxX)) / 2, y: (Math.max(a.drop.minY, b.drop.minY) + Math.min(a.drop.maxY, b.drop.maxY)) / 2 };
+    expect(dropSlot(g.state.world, g.sites, p)?.site).toBe(site);
+    const sitter = add(g, 'plain', a.slots[0]!.x, a.slots[0]!.y);
+    sitter.activity = { kind: 'visit', site, slot: a.slots[0]!.id, phase: 'stay', left: 99, leg: 1 };
+    expect(dropSlot(g.state.world, g.sites, p)?.site).toBe(site + 1);
+  });
+
   it('a kind gives its keepsake with its fourth heart, once, also to a save from before it was drawn', () => {
     const g = game();
     const F = content.balance.friendship;
@@ -176,11 +191,12 @@ describe('decorations of the player\'s own (D-130)', () => {
     const g = game();
     let n = 0;
     const rng = createRng(11);
-    for (let i = 0; n < 33 && i < 60; i++) {
-      const id = Object.keys(extra)[i % 3]!;
-      const spots = room(g, id);
-      if (!spots.length) continue;
-      expect(run(g, { type: 'placeDecoration', id, ...spots[Math.floor(rng.next() * spots.length)]!, buy: true })[0]!.type).toBe('decorationPlaced');
+    // Anywhere at random that is free.
+    for (let i = 0; n < 33 && i < 3000; i++) {
+      const id = Object.keys(extra)[n % 3]!;
+      const at = { x: Math.round(200 + rng.next() * (options.bounds.maxX - 400)), y: Math.round(200 + rng.next() * (options.bounds.maxY - 400)) };
+      if (g.decorMisfit(id, at.x, at.y) !== null) continue;
+      expect(run(g, { type: 'placeDecoration', id, ...at, buy: true })[0]!.type).toBe('decorationPlaced');
       n++;
     }
     expect(n).toBe(33);
