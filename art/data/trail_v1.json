@@ -1,7 +1,72 @@
 {
   "version": 1,
   "name": "Bramble Lane",
+  "places": {
+    "bramble_lane": {
+      "name": "Bramble Lane",
+      "about": "Twelve stops through the orchard",
+      "twist": null
+    },
+    "lily_steps": {
+      "name": "Lily Steps",
+      "about": "Cross the millpond on lily pads.",
+      "twist": "A bubble shields the nearest rival. Aim past it or blow it to the back."
+    },
+    "toast_hill": {
+      "name": "Toast Hill",
+      "about": "Picnic on the hill above the bakery.",
+      "twist": "Two squares heat up under your friends. Cover them, or share a snack."
+    }
+  },
   "friends": {
+    "watermelon": {
+      "trick": "Seed spit",
+      "line": "Hits the one at the back."
+    },
+    "sail": {
+      "trick": "Wake",
+      "line": "Slows and splashes the ones behind."
+    },
+    "dandelion": {
+      "trick": "Fluff",
+      "line": "Stops the whole bunch for a beat."
+    },
+    "whistle": {
+      "trick": "Roll call",
+      "line": "Calls the last one up. Friends tap faster."
+    },
+    "steam": {
+      "trick": "Puff",
+      "line": "Hits the one about to act. A sip for all."
+    },
+    "yo_yo": {
+      "trick": "There and back",
+      "line": "Swaps the ends and taps both."
+    },
+    "quilt": {
+      "trick": "Tuck in",
+      "line": "Covers all and perks up the sleepiest."
+    },
+    "tea": {
+      "trick": "Steep",
+      "line": "Slows the first. A sip for the sleepiest."
+    },
+    "sprout": {
+      "trick": "Three sips",
+      "line": "Three drinks in turn for the sleepiest."
+    },
+    "builder": {
+      "trick": "Brick by brick",
+      "line": "Blocks a bump and taps the first."
+    },
+    "picnic": {
+      "trick": "Lunch rush",
+      "line": "A bite for all and faster taps."
+    },
+    "pocket_watch": {
+      "trick": "Borrow time",
+      "line": "Slows the one about to act. Charges tricks."
+    },
     "plain": {
       "trick": "Spud thud",
       "line": "Stops a big bump before it lands."
@@ -52,6 +117,79 @@
     }
   },
   "foes": {
+    "skim": {
+      "name": "Skim",
+      "about": "A water strider. Six feet, six tiny boats.",
+      "trick": "Skips onto the friend up front.",
+      "tell": "Skim skips up front!",
+      "hint": "Fluff stops all the skips.",
+      "advice": {
+        "bounce": {
+          "dandelion": "Fluff stops all the skips.",
+          "plain": "Spud thud stops one skip."
+        }
+      }
+    },
+    "dart": {
+      "name": "Dart",
+      "about": "A damselfly. Saves a drop for later.",
+      "trick": "Flings a drop at the friend at the back.",
+      "tell": "Dart flings a drop!",
+      "hint": "Squeak sends the drop back.",
+      "advice": {
+        "throw": {
+          "rubber_duck": "Squeak sends the drop back.",
+          "stone": "Wall up keeps the drop out.",
+          "water": "Save Refill for after the drop."
+        }
+      }
+    },
+    "drip": {
+      "name": "Drip",
+      "about": "A little cloud with a big drink to share.",
+      "trick": "Gives the sleepiest pal a drink.",
+      "tell": "Drip fills a friend up!",
+      "hint": "Roll call brings Drip to the front.",
+      "advice": {
+        "pour": {
+          "whistle": "Roll call brings Drip to the front."
+        }
+      }
+    },
+    "pleat": {
+      "name": "Pleat",
+      "about": "A dumpling. Gets very flat before a hop.",
+      "trick": "Springs up and lands on all four.",
+      "tell": "Pleat springs up!",
+      "hint": "Spud thud stops the jump.",
+      "advice": {
+        "jump": {
+          "plain": "Spud thud stops the jump."
+        }
+      }
+    },
+    "admiral": {
+      "name": "Admiral",
+      "about": "A banana split. Three scoops on board.",
+      "trick": "Tosses a scoop, then splashes all four.",
+      "tell": "Here comes a scoop!",
+      "tells": {
+        "throw": "Here comes a scoop!",
+        "jump": "A big banana splash!"
+      },
+      "hint": "Send the scoop back. Cover the splash.",
+      "advice": {
+        "throw": {
+          "rubber_duck": "Squeak returns the scoop.",
+          "stone": "Wall up blocks the scoop."
+        },
+        "jump": {
+          "stone": "Wall up catches the splash.",
+          "dandelion": "Fluff stops the splash.",
+          "plain": "Spud thud stops the splash."
+        }
+      }
+    },
     "tuck": {
       "name": "Tuck",
       "about": "A woodlouse. Packs a little tent.",
@@ -104,27 +242,118 @@
   },
   "advice": {
     "jump": {
+      "dandelion": "Fluff stops the jump.",
+      "sprout": "Try Three sips for the sleepiest friend.",
+      "picnic": "Lunch rush shares a bite before the jump.",
+      "quilt": "Tuck in softens the landing.",
+      "builder": "Brick by brick softens the bump.",
+      "pocket_watch": "Borrow time slows the jump.",
+      "tea": "Steep slows a jumper up front.",
+      "sail": "Wake slows a lone jumper.",
       "plain": "Spud thud stops a jump.",
       "stone": "Wall up catches the bump for everybody.",
       "snow": "Snow day gives you a little more time."
     },
     "pour": {
+      "dandelion": "Fluff stops the pour.",
+      "whistle": "Roll call stops a pour at the back.",
+      "yo_yo": "There and back stops a pour at the ends.",
+      "pocket_watch": "Borrow time slows the pour.",
+      "tea": "Steep slows the one up front.",
+      "sail": "Wake slows a pour at the back.",
+      "watermelon": "Seed spit hits the one at the back.",
+      "steam": "Puff hits the one about to pour.",
       "plain": "Spud thud stops the pour.",
       "wind": "Shoo stops a pour at the front.",
       "firefighter": "Hose down stops a pour at the back."
     },
     "throw": {
+      "dandelion": "Fluff stops the throw.",
+      "whistle": "Roll call stops a throw from the back.",
+      "yo_yo": "There and back stops a throw at the back.",
+      "quilt": "Tuck in helps the friend at the back.",
+      "builder": "Brick by brick softens the hit.",
+      "pocket_watch": "Borrow time slows the throw.",
+      "sail": "Wake slows a throw from the back.",
+      "tea": "Steep slows a thrower up front.",
+      "watermelon": "Seed spit hits the one at the back.",
+      "steam": "Puff hits the thrower and shares a sip.",
       "rubber_duck": "Squeak sends the seed right back.",
       "stone": "Wall up keeps the seed out.",
       "plain": "Spud thud stops the throw."
     },
     "bounce": {
+      "dandelion": "Fluff stops all the bounces.",
+      "quilt": "Tuck in helps up front.",
+      "builder": "Brick by brick guards the front.",
+      "tea": "Steep slows the first one.",
+      "whistle": "Roll call stops one bounce at the back.",
       "plain": "Spud thud stops one bounce.",
       "stone": "Wall up covers everybody."
     },
     "shut": "Save a trick for when Tuck peeks out."
   },
   "captions": {
+    "oneTeam": "One team walks at a time.",
+    "lockLily": "Finish Bramble Lane to open this trail.",
+    "lockToast": "Finish Lily Steps to open this trail.",
+    "openLily": "Lily Steps is open!",
+    "openToast": "Toast Hill is open!",
+    "start": "Start at stop 1",
+    "backTo": "Back to stop {stop}",
+    "allDone": "All 12 stops done",
+    "onTrail": "Walking",
+    "card": "Walking · Stop {stop} of 12 · {count} finds",
+    "bagEmpty": "Bag empty",
+    "oneFind": "1 find",
+    "finds": "{count} finds",
+    "outAt": "Out at {place}",
+    "outStop": "Out walking · Stop {stop}",
+    "goodHere": "Good here",
+    "chargeTime": "Time to charge",
+    "nextAt": "Next at {destination}",
+    "when": "They go when this stop at {place} ends.",
+    "pick": "Pick friends",
+    "useFour": "Use these four",
+    "switchTo": "Switch to {place}",
+    "switchNow": "These four can start here now.",
+    "queued": "Off to {place} after this stop.",
+    "undo": "Undo switch",
+    "staying": "Still walking at {place}.",
+    "arrived": "Next stop · {place} · Stop {stop} of 12",
+    "fromPlace": "From {place}",
+    "newFriend": "A new friend",
+    "special": "Special",
+    "onlyHere": "Only here",
+    "onlyAt": "Only at {place}",
+    "lilyPad": "Lily Pad Kid",
+    "lilyLine": "Gives dragonflies a lift.",
+    "toast": "Toast Kid",
+    "toastLine": "Eats the crusts first.",
+    "takeFriend": "Take your new friend home from the bag.",
+    "waitFriend": "Your new friend will wait in the bag.",
+    "picnicLap": "Back to the picnic for another lap.",
+    "bubble": "A bubble up front!",
+    "waitPop": "Wait for the bubble to pop.",
+    "afterDrop": "Save Refill for after the drop.",
+    "wait": "Wait",
+    "shooBubble": "Use Shoo to move the bubble to the back.",
+    "pop": "Pop!",
+    "backAt": "Right back at {who}!",
+    "drink": "Drip has a sip for {who}!",
+    "skims": "the Skims",
+    "darts": "the Darts",
+    "twoHot": "Two hot squares!",
+    "oneHot": "One hot square!",
+    "steamNote": "Watch the steaming squares.",
+    "wallBoth": "Wall up covers both.",
+    "bothCovered": "Both friends are covered.",
+    "cool": "All cool again.",
+    "tuckPuff": "Tuck in softens the puff.",
+    "brickBoth": "Brick by brick covers both.",
+    "crumbs": "the Crumbs",
+    "curls": "the Curls",
+    "pancakes": "Pancakes in the air!",
     "idle": "Tap a lit trick or let your friends do it.",
     "stopped": "Stopped it in time!",
     "covered": "Everybody’s covered.",
