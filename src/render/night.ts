@@ -4,10 +4,12 @@ import { ColorMatrixFilter, Container, Graphics, Sprite, Texture } from 'pixi.js
 export interface Lamp {
   x: number;
   y: number;
-  pane: { across: number; up: number } | null;
+  pane: { across: number; up: number; /** Its drawing for the weather (windows.ts), and that one's radius. */ part: string; r: number; /** The flowers in its window box, before the glass. */ box?: { y: number; across: number; up: number } } | null;
   glow: { across: number; up: number };
   /** A pane's wall stands here: a kid lower down is before it, one higher up behind it. */
   ground?: number;
+  /** Light on the grass, under everyone. */
+  pool?: boolean;
 }
 
 /** Half a kid's width, and its height, in world px: a large one's. */
@@ -24,6 +26,11 @@ export function paneOver(l: Lamp, k: { x: number; y: number; faceX: number; face
   const { across, up } = l.pane;
   if (k.y >= (l.ground ?? l.y)) return Math.abs(k.x - l.x) < KID.across + across && l.y - up < k.y && l.y + up > k.y - KID.up;
   return Math.abs(k.faceX - l.x) < FACE.across + across && Math.abs(k.faceY - l.y) < FACE.up + up;
+}
+
+/** Whether a lamp's light would lie over the face of a kid behind it: the light is sorted by its wall. */
+export function glowOver(l: Lamp, k: { y: number; faceX: number; faceY: number }): boolean {
+  return k.y < (l.ground ?? l.y) && Math.abs(k.faceX - l.x) < FACE.across + l.glow.across && Math.abs(k.faceY - l.y) < FACE.up + l.glow.up;
 }
 
 /**
@@ -133,7 +140,7 @@ export class Night {
   }
 }
 
-function paint(width: number, height: number, fill: (g: CanvasRenderingContext2D) => CanvasGradient): Texture {
+export function paint(width: number, height: number, fill: (g: CanvasRenderingContext2D) => CanvasGradient): Texture {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;

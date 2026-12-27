@@ -54,6 +54,7 @@ export function validateContent(content: Content): string[] {
   errors.push(...validatePlanting(content.balance));
   errors.push(...validateFeeding(content));
   errors.push(...validateWishes(content.balance.wishes));
+  errors.push(...validateWeather(content.balance.weather));
   errors.push(...validateFriendship(content.balance.friendship));
 
   // Special kids (D-063) and rare kids (D-072): apex, tier 5 or above, in no recipe, never
@@ -139,6 +140,17 @@ function validateWishes(w: unknown): string[] {
   }
   if (typeof o.everySeconds !== 'number' || !Number.isFinite(o.everySeconds) || o.everySeconds <= 0) errors.push('balance.wishes.everySeconds must be > 0');
   return errors;
+}
+
+/** Weather (D-130) only ever helps: a share of 0 or more. */
+function validateWeather(w: unknown): string[] {
+  if (typeof w !== 'object' || w === null) return ['balance.weather is missing'];
+  return ['breeze', 'rain', 'mist', 'rainbow', 'stars'].flatMap((sky) =>
+    ['plots', 'fields'].flatMap((crop) => {
+      const v = ((w as Record<string, unknown>)[sky] as Record<string, unknown> | undefined)?.[crop];
+      return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? [] : [`balance.weather.${sky}.${crop} must be a finite number >= 0`];
+    }),
+  );
 }
 
 function validateFriendship(f: unknown): string[] {

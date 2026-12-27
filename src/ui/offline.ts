@@ -9,8 +9,9 @@ import type { Sheets } from './sheet';
 /**
  * One report, shown once. `onClose` runs when the player dismisses it, by any path.
  * `newKinds`: kinds first found while away, each already shown in its own popup (§27.5).
+ * `sky`: the weather's one line (D-130), if there is one.
  */
-export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0): void {
+export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonly { id: string; name: string }[], onClose: (replaced: boolean) => void, newKinds = 0, sky: string | null = null): void {
   const s = sheets.open({ key: 'offline', title: 'Welcome back', look: 'panel', requestedHeight: 720, onClose }, null);
   s.setSubtitle('Your garden kept growing.');
 
@@ -46,6 +47,7 @@ export function openOfflineSummary(sheets: Sheets, report: Recap, foods: readonl
       ? [el('p', 'sheet-body-text offline-plots', report.plotsWaiting === 1 ? '1 plot is ready to sprout.' : `${formatExact(report.plotsWaiting)} plots are ready to sprout.`)]
       : []),
     ...food,
+    ...(sky ? [el('p', 'sheet-body-text offline-sky', sky)] : []),
     el('p', 'sheet-body-text', 'Kids wandered in. Recipes wait for you.'),
   );
   const done = el('button', 'ui-button ui-primary sheet-action', el('span', 'action-label', 'Back to the garden'));

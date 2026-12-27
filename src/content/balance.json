@@ -182,5 +182,12 @@
     "points": { "favourite": 3, "food": 1, "seat": 1, "name": 2, "wish": 5 },
     "restSeconds": 3600,
     "hearts": [5, 15, 35, 70, 120]
+  },
+  "weather": {
+    "breeze": { "plots": 0, "fields": 0.04 },
+    "rain": { "plots": 0.08, "fields": 0.08 },
+    "mist": { "plots": 0.06, "fields": 0 },
+    "rainbow": { "plots": 0.1, "fields": 0.1 },
+    "stars": { "plots": 0.1, "fields": 0.1 }
   }
 }

@@ -48,6 +48,17 @@ export class Sheet {
     return s;
   }
 
+  /** The right half of a part that is drawn as one half, cut inside its middle edge: beside its mirror there is no seam. */
+  half(name: string): Sprite {
+    const [x, y, w, h, ox, oy, k] = this.frame(name);
+    const off = Math.ceil(-ox * k) + 1;
+    const t = new Texture({ source: this.texture.source, frame: new Rectangle(x + off, y, w - off, h), orig: new Rectangle(0, 0, (w - off) / k, h / k) });
+    const s = new Sprite(t);
+    s.anchor.set(0, (-oy * k) / h);
+    s.eventMode = 'none';
+    return s;
+  }
+
   /** The soft shadow of a plot, a field, the cottage or a decoration, for the ground under every kid. */
   shadow(of: string): Container {
     const all = new Container({ eventMode: 'none' });

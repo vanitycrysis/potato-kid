@@ -391,6 +391,8 @@ for level in (1, 5, 10):
     if level == 5:
         shut = [a for a in re.findall(r'<g transform="translate\(0 0\) rotate\(0\) scale\(1 1\)" opacity="1">(.*?)</g>', art, re.S) if '579d83' in a]
         DEFS['cottage_door'] = shut[0]
+# The flowers of a window box again, alone: they stand before the lit glass (D-133).
+DEFS['window_flowers'] = bare(expand(g(o['bed'](3), 0, -34, .49)))
 DEFS['sprout'] = o['sprout'](1)
 DEFS['growing'] = g(o['sprout'](.69), t=-7)
 DEFS['ripe'] = o['crown'](4)
@@ -519,6 +521,12 @@ for name, svg in drawn.items():
     # Only what can be sat on takes a kid that is dropped there: over its seats, and a little round it.
     SEATS[name] = dict(solid=[l, t, r, b], drop=[l - 17, min(s[1] for s in seats) - 150, r + 17, 70] if seats else [0, 0, 0, 0],
                        clip='decoration_splash' if wet else 'decoration_sitting', seats=seats, up=125 if len(seats) > 1 else 92, name=d['name'], **({'water': d['water']} if wet else {}))
+# The weather (D-130): one drawing of each thing that falls, drifts or shines, moved by the game.
+for f in sorted(glob.glob('../src/weather/*.svg')):
+    name = 'weather_' + os.path.basename(f)[:-4]
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', open(f, encoding='utf-8-sig').read(), re.S).group(1)
+    assert not re.search(r'<(?!/?(?:path|rect|ellipse|circle|line|g)\b)', inner), name
+    DEFS[name] = re.sub(r'\s*\n\s*', '', inner)
 swing = next(q for q in objects if q['kind'] == 'swing')
 swing['solid'] = []
 # Saves count decorations by place in this list: the six of the map before keep theirs.

@@ -1,6 +1,7 @@
 import { Container, type Sprite } from 'pixi.js';
 import type { MapData } from '../content/artData';
 import type { Plot } from '../sim/game';
+import { LIT } from './washed';
 import { breeze, firstMark, GROWTH, HARVEST_SECONDS, MARK_LEAD, MARK_SECONDS, marking, MARKS, twinkle } from './breeze';
 import { coverOf, reshape, type Cover } from './scenery';
 import { Seedling } from './seedling';
@@ -363,6 +364,8 @@ export class PlotsView {
     node.glints = [0, 1].map(() => put('star_gold', { x: 0, y: 0, scale: 0 }));
     node.stars = STARS.map((s) => put(s.part, s));
     node.sign = put('ripe_sign', { ...SIGN, scale: 1 });
+    // They shine, and the sign says something: both keep their colours in any weather.
+    for (const s of [...node.glints, ...node.stars, node.sign]) s.label = LIT;
   }
 
   /** Test hook: what each plot shows now. */

@@ -1,4 +1,4 @@
-# Handoff (2026-12-26)
+# Handoff (2026-12-27)
 
 For the next session. **To start:** read `CLAUDE.md`, `docs/README.md` (the reading order), then this page.
 
@@ -50,9 +50,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **1. Everything the owner approved on 2026-12-26 is in the game** (D-128): Field notes (#166), the page turn (#167), the robins, plots A and the bending motion (#168). Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. 
 
-**The owner is playing it** and sends notes as they go. The first three are built (D-129, PLAY-NOTES-1): no fade when a kid is put on a decoration, the popup only over a plot, a kid that performs on its page. **The next phase has begun** (D-130, D-131): `ROADMAP.md` is the plan. Step 1, WISHES, is merged (#171, #172). Step 2, FRIENDSHIP, is merged (#173). Step 3, OWN-GARDEN, is #174: the engine, the Decorations page, the hand on the map and the shop's twelve pieces; the owner gets a build of it next. Its design is Astra's, in `../potato-kid-chatgpt/.review/mockups-3/own-garden/`. Going on now: the 98 keepsakes in batches (`chatgpt/keepsakes`, `claude/keepsakes`), and Astra's design of step 4, SURPRISES (`../potato-kid-chatgpt/.review/mockups-4/surprises/`).
+**The owner is playing it** and sends notes as they go. The first three are built (D-129, PLAY-NOTES-1): no fade when a kid is put on a decoration, the popup only over a plot, a kid that performs on its page. **The next phase has begun** (D-130, D-131): `ROADMAP.md` is the plan. Step 1, WISHES, is merged (#171, #172). Step 2, FRIENDSHIP, is merged (#173). Step 3, OWN-GARDEN, is merged (#174). Step 4, SURPRISES, comes in three pull requests: the weather (WEATHER, branch `claude/weather`), then the visitors, then the six kids of the weather. Astra's design of all three is in `../potato-kid-chatgpt/.review/mockups-4/surprises/`; the drawings are on `chatgpt/surprises`. Beside it the 98 keepsakes come in batches (`chatgpt/keepsakes`, `claude/keepsakes`).
 
-**2. The owner has the build** `potato-kid-2026-12-26-e.apk`, made from `main` at c8e5330: `-d` (Field notes, the page turn, the robins, the play notes, wishes) and friendship. Wait for what they say about it on the S26 Ultra: the look, the pace of wishes and hearts, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
+**2. The owner has the build** `potato-kid-2026-12-27-a.apk`, made from `main` at 330b1e2: the one before (`2026-12-26-e`: Field notes, the page turn, the robins, wishes, friendship) and the garden of their own. Wait for what they say about it on the S26 Ultra: the look, the pace of wishes and hearts, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
 
 **3. Remarks, not started:**
 

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "scale": {
+    "bank_1": 2,
+    "bank_2": 2,
+    "bank_3": 2,
+    "bow": 2,
+    "beam": 2
+  },
+  "sky": {
+    "clear": {
+      "wash": [
+        "#ffdd83",
+        0
+      ],
+      "marks": {},
+      "seconds": {
+        "in": 4,
+        "out": 3
+      }
+    },
+    "breeze": {
+      "wash": [
+        "#b1e4d5",
+        0.11
+      ],
+      "marks": {
+        "leaf_1": 6,
+        "leaf_2": 6,
+        "leaf_3": 5,
+        "curl_1": 1,
+        "curl_2": 1,
+        "curl_3": 1
+      },
+      "seconds": {
+        "in": 3,
+        "out": 3
+      }
+    },
+    "rain": {
+      "wash": [
+        "#75a0d1",
+        0.25
+      ],
+      "marks": {
+        "drop": 25,
+        "ring": 4,
+        "tick": 4,
+        "puddle_1": 1,
+        "puddle_2": 2,
+        "puddle_3": 1,
+        "beam": 6,
+        "pane": 2,
+        "porthole": 2,
+        "glass": 1
+      },
+      "seconds": {
+        "in": 8,
+        "out": 4
+      }
+    },
+    "mist": {
+      "wash": [
+        "#c1d6e4",
+        0.49
+      ],
+      "marks": {
+        "bank_1": 3,
+        "bank_2": 3,
+        "bank_3": 3,
+        "beam": 6,
+        "pane": 2,
+        "porthole": 2,
+        "glass": 1
+      },
+      "seconds": {
+        "in": 6,
+        "out": 5
+      }
+    },
+    "rainbow": {
+      "wash": [
+        "#ffd692",
+        0.09
+      ],
+      "marks": {
+        "bow": 2,
+        "glint": 6,
+        "puddle_1": 1,
+        "puddle_2": 2,
+        "puddle_3": 1
+      },
+      "seconds": {
+        "in": 3,
+        "out": 4
+      }
+    },
+    "stars": {
+      "wash": [
+        "#152955",
+        0.73
+      ],
+      "marks": {
+        "star": 2,
+        "light": 10,
+        "glint": 6,
+        "beam": 6,
+        "pane": 2,
+        "porthole": 2,
+        "glass": 1
+      },
+      "seconds": {
+        "in": 5,
+        "out": 5
+      }
+    }
+  },
+  "puddles": [
+    [
+      1110,
+      785,
+      "puddle_3",
+      0.83
+    ],
+    [
+      1367,
+      1190,
+      "puddle_2",
+      0.62
+    ],
+    [
+      1990,
+      1506,
+      "puddle_1",
+      0.65
+    ],
+    [
+      426,
+      2370,
+      "puddle_2",
+      0.61
+    ],
+    [
+      2342,
+      2387,
+      "puddle_3",
+      0.47
+    ],
+    [
+      1376,
+      2728,
+      "puddle_1",
+      0.89
+    ],
+    [
+      1914,
+      2965,
+      "puddle_2",
+      0.96
+    ],
+    [
+      865,
+      3043,
+      "puddle_3",
+      0.85
+    ],
+    [
+      1390,
+      3654,
+      "puddle_3",
+      0.97
+    ],
+    [
+      2080,
+      3720,
+      "puddle_2",
+      0.58
+    ],
+    [
+      710,
+      4048,
+      "puddle_1",
+      0.55
+    ],
+    [
+      2221,
+      4542,
+      "puddle_2",
+      0.69
+    ]
+  ],
+  "bow": {
+    "x": 1508,
+    "y": 2190,
+    "scale": 1,
+    "alpha": 0.63
+  }
+}
