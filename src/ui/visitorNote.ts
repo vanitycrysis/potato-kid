@@ -73,6 +73,7 @@ export class VisitorNote {
     this.owesThanks = false;
     this.guest = { ...here };
     this.shown = '';
+    this.live = null;
     this.top = 0;
     this.sent = false;
     this.sheet = this.deps.sheets.open(
@@ -174,11 +175,15 @@ export class VisitorNote {
   private show(view: View): void {
     this.view = view;
     this.shown = '';
+    this.live = null;
     this.sent = false;
     this.update();
     // What was pressed is gone: the reader starts at the top of what is new.
     this.root?.querySelector<HTMLElement>('.sheet-title')?.focus({ preventScroll: true });
   }
+
+  /** The terms on the page, and how to write new ones over them; false: they are of another shape. */
+  private live: { view: View; who: string; write: (terms: ReturnType<typeof termsOf>) => boolean } | null = null;
 
   private get root(): HTMLElement | null {
     return this.sheet?.body.closest<HTMLElement>('.sheet') ?? null;
@@ -214,6 +219,9 @@ export class VisitorNote {
     const key = `${this.view}|${this.sent}|${terms ? JSON.stringify(terms) : ''}`;
     if (key === this.shown) return;
     this.shown = key;
+    // The same terms with other numbers: written over, so a press on a button is never lost (Codex review).
+    if (terms && this.live?.view === this.view && this.live.who === guest.who && this.live.write(terms)) return;
+    this.live = null;
     const held = (document.activeElement as HTMLElement | null)?.dataset.act;
     const close = () => sheets.close();
     const picture = (p: { icon: string } | { piece: string }, size: readonly [number, number]) => el('span', 'visitor-picture', 'icon' in p ? icon(p.icon, '', 'ui-icon-48') : this.deps.picture(p.piece, size));
@@ -231,9 +239,27 @@ export class VisitorNote {
       }));
     } else if (terms) {
       pass = this.act('Pass', 'ui-link visitor-pass', () => this.show('pass'), `Pass on ${art.name}’s offer`);
-      body.push(say('asking'), el('div', 'visitor-rows', ...terms.rows.map((r) => el('div', 'visitor-row', picture(r.picture, [48, 48]), el('div', '', el('strong', '', r.title), el('span', '', r.line))))), el('p', 'visitor-foot', terms.foot));
-      const go = this.act(terms.act.face, 'ui-primary', () => this.go(terms.go), terms.act.label);
+      const rows = terms.rows.map((r) => ({ title: el('strong', '', r.title), line: el('span', '', r.line), picture: r.picture }));
+      const last = el('p', 'visitor-foot', terms.foot);
+      body.push(say('asking'), el('div', 'visitor-rows', ...rows.map((r) => el('div', 'visitor-row', picture(r.picture, [48, 48]), el('div', '', r.title, r.line)))), last);
+      let to = terms.go;
+      const go = this.act(terms.act.face, 'ui-primary', () => this.go(to), terms.act.label);
       go.disabled = !terms.act.ready || this.sent;
+      this.live = {
+        view: this.view,
+        who: guest.who,
+        write: (now) => {
+          if (JSON.stringify(now.rows.map((r) => r.picture)) !== JSON.stringify(rows.map((r) => r.picture)) || now.act.face !== terms.act.face || now.act.label !== terms.act.label) return false;
+          now.rows.forEach((r, i) => {
+            rows[i]!.title.textContent = r.title;
+            rows[i]!.line.textContent = r.line;
+          });
+          last.textContent = now.foot;
+          to = now.go;
+          go.disabled = !now.act.ready || this.sent;
+          return true;
+        },
+      };
       foot.push(this.act('Later', 'ui-second', close), go);
     } else if (this.view === 'pass') {
       title = `Let ${art.name} go on?`;

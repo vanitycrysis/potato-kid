@@ -84,6 +84,8 @@ export function wayThrough(points: readonly (readonly [number, number])[]): { x:
 
 interface Here {
   who: string;
+  /** Where it stands, or will once it is there. */
+  at: { x: number; y: number };
   art: VisitorArt;
   way: { x: number; y: number }[];
   root: Container;
@@ -119,7 +121,9 @@ export class VisitorView {
    */
   update(guest: { who: string; x: number; y: number } | null, t: number | null, dt: number, seen: boolean): void {
     const n = this.now;
-    if (n && n.phase !== 'going' && guest?.who !== n.who) {
+    // It went and came again while nobody looked: perhaps to another spot (Codex review).
+    const elsewhere = !!n && !!guest && (guest.x !== n.at.x || guest.y !== n.at.y);
+    if (n && n.phase !== 'going' && (guest?.who !== n.who || elsewhere)) {
       if (!seen || t === null || guest) this.clear();
       else [n.phase, n.age] = ['going', 0];
     } else if (n?.phase === 'going' && guest) this.clear();
@@ -146,7 +150,7 @@ export class VisitorView {
     this.under.addChild(shadow);
     this.layer.addChild(root);
     this.covers.addCover(cover);
-    this.now = { who: guest.who, art, way: wayThrough([...PATH, [guest.x, guest.y]]), root, poses, shadow, cover, phase: walks ? 'coming' : 'waiting', age: 0 };
+    this.now = { who: guest.who, at: { x: guest.x, y: guest.y }, art, way: wayThrough([...PATH, [guest.x, guest.y]]), root, poses, shadow, cover, phase: walks ? 'coming' : 'waiting', age: 0 };
   }
 
   private move(t: number | null, dt: number): void {
