@@ -25,6 +25,7 @@ import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
+import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
@@ -342,6 +343,8 @@ export interface GameState {
   plots: Plot[];
   /** Bought food fields, in order (D-069). */
   fields: Field[];
+  /** What the garden's weather is worked out from (D-130); null for a garden without any. */
+  sky: SkyState | null;
   /** Whole bites of each food, from the fields (D-069). */
   pantry: Record<string, number>;
   /** Open wishes, and the clues they gave (D-130). */
@@ -428,6 +431,8 @@ export interface GameOptions {
   sites?: Site[];
   /** Decorations the player may move and buy (D-130): with it, `sites` follow the state. */
   decor?: DecorOptions;
+  /** Ms from UTC to the player's own time of day: with it, the garden has weather (D-130). */
+  skyOffset?: number;
 }
 
 export { plantsHappy } from './planting';
@@ -466,6 +471,8 @@ export class Game {
   private readonly farming: Farming;
   private readonly wishes: Wishes;
   private readonly friendship: Friendship;
+  /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
+  readonly weather: Weather;
 
   constructor(
     private readonly content: Content,
@@ -503,6 +510,7 @@ export class Game {
       gardenSpawns: 0,
       plots: Array.from({ length: content.balance.planting.startPlots }, () => ({ seed: null })),
       fields: [],
+      sky: null,
       pantry: {},
       wishes: noWishes(content.balance.wishes.everySeconds),
       friendship: {},
@@ -541,8 +549,11 @@ export class Game {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
       for (let i = 0; i < saved.fields.length; i++) this.farming.addBay(i);
       this.restore(saved);
-      return;
     }
+    // The garden's own sky begins once and stays: also in a save from before there was any.
+    if (options.skyOffset !== undefined) this.state.sky ??= { seed, offset: options.skyOffset };
+    this.weather = new Weather(this.state.sky, content.balance.weather);
+    if (saved) return;
     for (let i = 0; i < content.balance.spawn.startingKids; i++) {
       // Starting kids appear around the spawn outlet, each on a free spot (D-039).
       const look = this.rollLook();
@@ -760,7 +771,9 @@ export class Game {
       if (kid.happy.left <= 0) delete kid.happy;
     }
     wearOffAway(this.state, dt);
-    this.farming.advance(dt, events);
+    const now = this.state.accountedUntil;
+    const grown = (crop: Crop) => dt + this.weather.extra(now, now + dt * 1000, crop);
+    this.farming.advance(grown('fields'), events);
     // Visits first (D-090): walking to, sitting at and leaving decorations.
     stepVisits(world, this.sites, this.content.balance.wander.speed, this.content.balance.decorations, dt, this.rng, (kid, x, y) => blockedByScenery(world, x, y), (kid) => this.cheer(kid));
     stepWander(
@@ -775,7 +788,7 @@ export class Game {
     this.resolveFusions(events);
     separate(world);
     // Started seeds grow; a ready one waits for the player's tap (D-088).
-    this.planting.advance(dt);
+    this.planting.advance(grown('plots'));
     this.advanceSpawn(dt, events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
@@ -800,7 +813,10 @@ export class Game {
   reconcile(now: number): OfflineReport {
     const s = this.state;
     const away = Math.max(0, (now - s.accountedUntil) / 1000);
+    const since = s.accountedUntil;
     s.accountedUntil = Math.max(s.accountedUntil, now);
+    // What grows also has the weather it had while the player was away (D-130).
+    const grown = (crop: Crop) => away + this.weather.extra(since, s.accountedUntil, crop);
     // A visit the absence outlasts ends (D-090): its kid is back at its slot's approach, or the
     // nearest free spot, walking. A kid seated for longer than that (a reload) stays.
     if (away > 0) this.endVisits(away);
@@ -824,7 +840,7 @@ export class Game {
     wearOffAway(this.state, away);
     // Fields keep growing while away, for the credited time (D-069).
     const food: Record<string, number> = {};
-    for (const e of this.farming.advance(away, [])) if (e.type === 'harvested') food[e.food] = (food[e.food] ?? 0) + e.bites;
+    for (const e of this.farming.advance(grown('fields'), [])) if (e.type === 'harvested') food[e.food] = (food[e.food] ?? 0) + e.bites;
     const admit = (kid: Kid, at: number) => {
       kid.grace = 0; // it has been around for a while
       spawned.push(kid);
@@ -832,7 +848,7 @@ export class Game {
       materials += this.incomeOfKid(kid) * Math.max(0, away - at);
     };
     // Started seeds keep growing (D-061); a ripe one waits for the player's tap (D-088).
-    this.planting.advance(away);
+    this.planting.advance(grown('plots'));
     // First spawn when the current interval completes; a banked spawn (progress at the
     // interval) is due at once. The interval is read per spawn: the tutorial can end
     // partway through (D-052). Nothing leaves the map offline, so once it's full the Garden

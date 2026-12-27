@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 20;
+export const SAVE_SCHEMA = 21;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -268,6 +268,8 @@ export function validateState(state: unknown, content: Content): string[] {
   const ownedOk = (o: unknown) => typeof o === 'object' && o !== null && !Array.isArray(o) && Object.values(o).every(whole);
   if (!de || !placed?.every(placedOk) || !ownedOk(de.owned) || !Array.isArray(de.recent) || !de.recent.every((id) => typeof id === 'string') || (placed as ({ id: string } | null)[]).some((q) => q && placed.filter((r) => (r as { id: string } | null)?.id === q.id).length > ((de.owned as Record<string, number>)[q.id] ?? 0)))
     p.push('decor is invalid');
+  const sky = s.sky as Record<string, unknown> | null | undefined;
+  if (sky !== null && !(typeof sky === 'object' && whole(sky.seed) && finite(sky.offset))) p.push('sky is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

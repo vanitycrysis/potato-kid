@@ -11,6 +11,7 @@ import { SaveManager } from './save/manager';
 import { SettingsStore, type Settings } from './save/settings';
 import { PreferencesStorage } from './save/storage';
 import type { GameEvent, OfflineReport } from './sim/game';
+import { SKIES } from './sim/weather';
 import { AudioPlayer } from './audio/player';
 import { Hud, type SaveStatus } from './ui/hud';
 import { installTestHooks } from './testHooks';
@@ -57,6 +58,11 @@ async function boot(): Promise<void> {
   // every picture different, and it costs CI's software renderer a screen-sized pass a frame.
   const boil = params.has('boil') ? params.get('boil') === '1' : params.get('debug') !== '1' && params.get('calm') !== '1';
 
+  // The weather (D-130) as well: a test asks for one sky (`sky=rain`), or for the garden's own (`sky=own`).
+  const asked = params.get('sky');
+  const plain = params.get('debug') === '1' || params.get('calm') === '1';
+  const sky = SKIES.find((s) => s === asked) ?? (plain && asked !== 'own' ? undefined : -new Date().getTimezoneOffset() * 60_000);
+
   // Load before building the world (plan §4): nothing is written until this resolves.
   const storage = new PreferencesStorage();
   const saves = new SaveManager(storage, content);
@@ -88,6 +94,7 @@ async function boot(): Promise<void> {
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       boil,
+      sky,
       holdMs: (uiData?.mvp as { sendHome?: { target: { dwellMs: number } } } | undefined)?.sendHome?.target.dwellMs,
     },
     loaded.state ?? undefined,

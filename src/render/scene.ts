@@ -14,6 +14,7 @@ import { COTTAGE_FRONT, MapView } from './mapView';
 import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { Night } from './night';
+import type { Sky } from '../sim/weather';
 import { kidUnder } from './dropTarget';
 import { birdPlaces, BirdsView } from './birdsView';
 import { Decorating } from './decorating';
@@ -44,6 +45,8 @@ export interface SceneArt {
   reducedMotion: boolean;
   /** Whether the kids' outlines boil (D-108); reduced motion always stills them. */
   boil: boolean;
+  /** The garden's weather (D-130): the player's own time of day, in ms from UTC, or one sky for good. None: always clear. */
+  sky?: number | Sky | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
@@ -282,10 +285,12 @@ export class MapScene {
         ambient: art.ambient,
         // A new game is accounted up to now (plan §3), never from the epoch.
         now: Date.now(),
+        ...(typeof art.sky === 'number' ? { skyOffset: art.sky } : {}),
       },
       seed,
       saved,
     );
+    if (typeof art.sky === 'string') this.game.weather.pin(art.sky);
     this.resident = new Set(Object.keys(content.balance.spawnWeights));
     this.targets = new DropTargets({
       game: this.game,

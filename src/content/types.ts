@@ -220,6 +220,8 @@ export interface Balance {
   decorations: DecorationBalance;
   wishes: WishBalance;
   friendship: FriendshipBalance;
+  /** How much faster plots and fields grow under each sky (D-130). */
+  weather: Record<'breeze' | 'rain' | 'mist' | 'rainbow' | 'stars', { plots: number; fields: number }>;
 }
 
 export interface Content {

@@ -55,12 +55,13 @@ const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): 
 /** What schema 20 adds (D-130): the seven decorations Applebrook had, as the player's own. */
 const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })), recent: [] } };
 
-/** What schemas 17, 19 and 20 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, and the seven decorations (D-130). */
+/** What schemas 17, 19, 20 and 21 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, the seven decorations, and no sky yet (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
   wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
   wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
   friendship: {},
   ...firstSeven,
+  sky: null,
 });
 
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
@@ -946,6 +947,21 @@ describe('schema 20: decorations (D-130)', () => {
     const recent: string[] = [];
     for (const bad of [undefined, null, [], { owned: {}, placed: [at], recent }, { owned: { bench: 1 }, placed: [at, at], recent }, { owned: { bench: 1.5 }, placed: [], recent }, { owned: { bench: 1 }, placed: [{ id: 'bench', x: 1 }], recent }, { owned: [], placed: [], recent }, { owned: { bench: 1 }, recent }, { owned: {}, placed: [] }, { owned: {}, placed: [], recent: [3] }]) {
       expect(validateState({ ...state, decor: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('decor is invalid');
+    }
+  });
+});
+
+describe('schema 21: the weather (D-130)', () => {
+  it('an older save has no sky until the game opens, and a malformed one is refused', async () => {
+    const { sky, ...old } = newGame().persisted();
+    expect(sky).toBeNull();
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(20, 4, 1, old as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.sky).toBeNull();
+    expect(validateState({ ...state, sky: { seed: 4_294_967_295, offset: -18_000_000 } }, content)).toEqual([]);
+    for (const bad of [undefined, 3, {}, { seed: 1 }, { seed: -1, offset: 0 }, { seed: 1, offset: null }]) {
+      expect(validateState({ ...state, sky: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('sky is invalid');
     }
   });
 });
