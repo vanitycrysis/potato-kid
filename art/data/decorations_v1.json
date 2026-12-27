@@ -76,6 +76,18 @@
       "solid": [-115, -63, 115, 0],
       "seats": [[0, -73]]
     },
+    "beetle_cart": {
+      "name": "Beetle cart",
+      "shadow": [1, -8, 104, 17],
+      "solid": [-88, -55, 93, 0],
+      "seats": []
+    },
+    "blackberry_table": {
+      "name": "Blackberry table",
+      "shadow": [0, -12, 220, 25],
+      "solid": [-210, -111, 210, 0],
+      "seats": [[-153, -68], [153, -68]]
+    },
     "berry_pincushion": {
       "name": "Berry pincushion",
       "shadow": [0, -6, 53, 13],
