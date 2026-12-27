@@ -147,6 +147,12 @@ export class Decorating {
     return true;
   }
 
+  /** The finger on what is in the hand while it hasn't dragged it yet: with a second one, a pinch. */
+  get pressing(): ({ id: number } & Point) | null {
+    const f = this.finger;
+    return f && !this.dragging ? { id: f.pointerId, x: f.x, y: f.y } : null;
+  }
+
   holds(pointerId: number): boolean {
     return this.finger?.pointerId === pointerId;
   }

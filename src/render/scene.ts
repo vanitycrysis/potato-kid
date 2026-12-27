@@ -881,6 +881,9 @@ export class MapScene {
     else if (this.drag && this.kidTap && e.pointerId !== this.drag.pointerId) {
       first = { id: this.drag.pointerId, x: this.dragScreen.x, y: this.dragScreen.y };
       this.cancelActiveDrag();
+    } else if (this.decorating.pressing && e.pointerId !== this.decorating.pressing.id) {
+      first = this.decorating.pressing;
+      this.decorating.cancel();
     }
     if (!first) return false;
     this.tap = null;
@@ -1135,7 +1138,8 @@ export class MapScene {
     // A second finger lets go of what the first one drags.
     if (this.decorating.dragging) return this.decorating.cancel();
     this.tap = null;
-    if (this.cam.panning || this.inputPaused || this.decorating.press(e.pointerId, e.global)) return;
+    if (this.cam.panning || this.inputPaused) return;
+    if (this.decorating.press(e.pointerId, e.global)) return this.cam.stopCoasting();
     if (!this.cam.coasting) this.tap = { pointerId: e.pointerId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key(), wishing: null };
     this.cam.startPan(e.pointerId, e.global, performance.now());
   }
