@@ -916,13 +916,25 @@ export class Game {
     // stops; once no spot near the outlet is free, nothing more arrives either.
     let t = Math.max(0, this.interval - s.spawnProgress);
     let last: number | undefined;
+    // Up to each arrival in turn, so a visitor finds the garden as it was when it came: who had been
+    // met, and what the garden earned (Codex review). One due together with a kid comes after it.
+    let seen = 0;
+    const earned = (at: number) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0);
+    const visitorsUntil = (at: number) => {
+      const from = seen;
+      if (at <= from) return;
+      seen = at;
+      this.visitors?.advance(at - from, [], (x) => earned(from + x));
+    };
     // The weather's kids came in between, each in its own spell (D-130).
     let from = since;
     const weatherUntil = (at: number) => {
       const to = Math.min(s.accountedUntil, since + at * 1000);
       for (let m; (m = this.weatherKids.next(from, to)); from = m.at) {
+        const came = (m.at - since) / 1000;
+        visitorsUntil(came - 1e-3);
         const kid = this.weatherKids.call(m, 'offline', events);
-        if (kid) admit(kid, (m.at - since) / 1000);
+        if (kid) admit(kid, came);
       }
       from = Math.max(from, to);
     };
@@ -931,6 +943,7 @@ export class Game {
     while (t <= away + 1e-6) {
       weatherUntil(t);
       if (s.world.kids.length >= this.capacity) break;
+      visitorsUntil(t - 1e-3);
       const kid = this.spawnAtOutlet(() => this.rollSpawnType(), 'offline', events);
       if (!kid) break;
       s.gardenSpawns++;
@@ -965,7 +978,7 @@ export class Game {
     // Wishes come while away too, from the kids here now (D-130).
     this.wishes.advance(away, []);
     this.friendship.advance(away);
-    this.visitors?.advance(away, [], (at) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0));
+    visitorsUntil(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

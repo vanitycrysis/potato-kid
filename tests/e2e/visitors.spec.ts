@@ -155,6 +155,26 @@ test('a trade is saved at once, and the note is back after the return summary, o
   await expect(n).toContainText('Put away · From Pip');
 });
 
+test('the phone turned while the guest walks off, its thanks still open (Codex review)', async ({ page }) => {
+  const errors = await visit(page, 'pip', { price: 2 });
+  await tapVisitor(page);
+  const n = note(page, 'Pip the hedgehog');
+  await n.getByRole('button', { name: 'Have a look' }).click();
+  await n.getByRole('button', { name: 'Trade 2 bites of apple for Berry pincushion' }).click();
+  await expect(n).toContainText('Put away · From Pip');
+  // Its last half second here.
+  await page.evaluate(() => window.__PK__!.debugVisitor!('pip', { price: 2, asked: true, left: 0.5 }));
+  await expect.poll(() => here(page)).toBeNull();
+  expect(await page.evaluate(() => window.__PK__!.visitor().shown)).not.toBeNull();
+  await page.evaluate(() => window.__PK__!.centerOn(1900, 3000)); // out of view: the note wants to show it
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.waitForTimeout(600);
+  // The counters still follow the game.
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 1000 }));
+  await expect(page.locator('[aria-label^="Materials: 3"]')).toBeAttached();
+  expect(errors).toEqual([]);
+});
+
 for (const [w, h, text] of [[320, 568, 1], [360, 640, 1.4], [568, 320, 1], [1200, 800, 1]] as const) {
   test(`every word and button of the note is reached at ${w}x${h}${text > 1 ? ', large text' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });

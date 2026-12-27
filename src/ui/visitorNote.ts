@@ -284,9 +284,10 @@ export class VisitorNote {
       this.top = top;
       this.deps.changed();
       const v = scene.visitorOnScreen();
+      const to = scene.visitorSpot(); // null once it is on its way out, though still in the picture
       const band = scene.playBand;
-      if (v && (v.left < ROOM || v.right > window.innerWidth - ROOM || v.top < band.top + ROOM || v.bottom > band.bottom - ROOM)) {
-        this.glide = { from: scene.bandCentre(), to: scene.visitorSpot()!, at: performance.now() };
+      if (v && to && (v.left < ROOM || v.right > window.innerWidth - ROOM || v.top < band.top + ROOM || v.bottom > band.bottom - ROOM)) {
+        this.glide = { from: scene.bandCentre(), to, at: performance.now() };
       }
     }
     if (!this.glide) return;
