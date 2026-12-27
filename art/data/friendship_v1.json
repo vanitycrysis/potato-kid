@@ -763,6 +763,14 @@
         "idea": "A twig flag with a crossed-out nut drawn on it, stuck into a mound with two fresh paw prints."
       }
     },
+    "lily_pad": {
+      "line": "I saved you the sunny spot. Shall we go the long way?",
+      "story": "Every morning a dragonfly asked for a lift to the far bank. One day Lily Pad Kid asked what was over there. “Nothing much,” said the dragonfly. “I like the bit in the middle.”",
+      "keepsake": {
+        "name": "Ferry stop",
+        "idea": "A little wooden jetty with a blue sign showing a dragonfly with four pale wings."
+      }
+    },
     "postcard": {
       "line": "I leave the best corner for the stamp. You like the ones with birds.",
       "story": "Postcard Kid sent a view of the lane to the house next door. It came back with a tiny face drawn in an upstairs window. For the price of another stamp Postcard Kid added a hand waving from the road.",

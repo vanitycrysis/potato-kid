@@ -160,6 +160,61 @@
       "solid": [-41, -37, 41, 0],
       "seats": []
     },
+    "reed_pipes": {
+      "name": "Reed pipes",
+      "shadow": [1, -6, 88, 14],
+      "solid": [-76, -39, 76, 0],
+      "seats": []
+    },
+    "dew_mobile": {
+      "name": "Dew mobile",
+      "shadow": [0, -8, 104, 15],
+      "solid": [-94, -35, 94, 0],
+      "seats": []
+    },
+    "life_ring": {
+      "name": "Life ring",
+      "shadow": [0, -7, 104, 16],
+      "solid": [-93, -47, 93, 0],
+      "seats": []
+    },
+    "lily_lamp": {
+      "name": "Lily lamp",
+      "shadow": [0, -11, 60, 16],
+      "solid": [-52, -36, 52, 0],
+      "seats": []
+    },
+    "bubble_bath": {
+      "name": "Bubble bath",
+      "shadow": [0, -14, 139, 27],
+      "solid": [-134, -99, 134, 0],
+      "seats": [[0, -70]],
+      "water": 30
+    },
+    "frog_fountain": {
+      "name": "Frog fountain",
+      "shadow": [0, -13, 102, 24],
+      "solid": [-90, -68, 90, 0],
+      "seats": []
+    },
+    "heron_clock": {
+      "name": "Heron clock",
+      "shadow": [9, -12, 86, 17],
+      "solid": [-67, -38, 87, 0],
+      "seats": []
+    },
+    "little_weir": {
+      "name": "Little weir",
+      "shadow": [1, -10, 104, 19],
+      "solid": [-94, -54, 94, 0],
+      "seats": []
+    },
+    "watermill": {
+      "name": "Watermill",
+      "shadow": [3, -10, 134, 22],
+      "solid": [-118, -77, 125, 0],
+      "seats": []
+    },
     "keepsake_watermelon": {
       "name": "Melon ferry",
       "shadow": [0, -6, 44, 11],
@@ -728,6 +783,12 @@
       "name": "Squirrel’s warning",
       "shadow": [0, -8, 61, 14],
       "solid": [-51, -32, 51, 0],
+      "seats": []
+    },
+    "keepsake_lily_pad": {
+      "name": "Ferry stop",
+      "shadow": [0, -7, 66, 14],
+      "solid": [-62, -48, 62, 0],
       "seats": []
     },
     "keepsake_postcard": {

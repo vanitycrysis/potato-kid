@@ -102,5 +102,6 @@
   {"id": "puppet_theatre", "tier": 5, "name": "Puppet Theatre Kid", "special": true},
   {"id": "toy_castle", "tier": 5, "name": "Toy Castle Kid", "special": true},
   {"id": "paper_town", "tier": 5, "name": "Paper Town Kid", "special": true},
-  {"id": "treasure_chest", "tier": 5, "name": "Treasure Chest Kid", "special": true}
+  {"id": "treasure_chest", "tier": 5, "name": "Treasure Chest Kid", "special": true},
+  {"id": "lily_pad", "tier": 5, "name": "Lily Pad Kid", "special": true, "found": "lily_steps"}
 ]
