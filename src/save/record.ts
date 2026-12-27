@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 16;
+export const SAVE_SCHEMA = 17;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns']);
@@ -72,7 +72,7 @@ export function validateState(state: unknown, content: Content): string[] {
   const uint32 = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 0xffffffff;
   const whole = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 
-  for (const k of ['rngState', 'cosmeticRngState', 'spawnRngState'] as const) if (!uint32(s[k])) p.push(`${k} is not a uint32`);
+  for (const k of ['rngState', 'cosmeticRngState', 'spawnRngState', 'wishRngState'] as const) if (!uint32(s[k])) p.push(`${k} is not a uint32`);
   if (!finite(s.spawnProgress) || (s.spawnProgress as number) < 0) p.push('spawnProgress is invalid');
   if (!finite(s.materials) || (s.materials as number) < 0) p.push('materials is invalid');
   if (!whole(s.potatokens)) p.push('potatokens is invalid');
@@ -219,6 +219,37 @@ export function validateState(state: unknown, content: Content): string[] {
     )
   )
     p.push('lessons is invalid');
+  // Wishes and clues (D-130), only that each can be read. Whether a wish can still come true, and
+  // whether a clue's recipe is still in the game, the game sorts out.
+  const known = (v: unknown) => typeof v === 'string' && kidIds.has(v);
+  const wi = s.wishes as Record<string, unknown> | undefined;
+  const wishOk = (raw: unknown) => {
+    const o = raw as Record<string, unknown> | null;
+    const want = o?.want as Record<string, unknown> | undefined;
+    if (!o || !whole(o.kidId) || !known(o.type) || typeof want !== 'object' || want === null) return false;
+    if (want.kind === 'food') return typeof want.food === 'string' && foodIds.has(want.food);
+    if (want.kind === 'seat') return typeof want.site === 'string';
+    if (want.kind === 'friend') return known(want.type);
+    return want.kind === 'name';
+  };
+  const clueOk = (raw: unknown) => {
+    const o = raw as Record<string, unknown> | null;
+    return !!o && typeof o.recipe === 'string' && known(o.known) && (o.options === undefined || (Array.isArray(o.options) && o.options.length > 0 && o.options.every(known)));
+  };
+  if (
+    typeof wi !== 'object' ||
+    wi === null ||
+    !Array.isArray(wi.open) ||
+    !wi.open.every(wishOk) ||
+    new Set(wi.open.map((w: { kidId: number }) => w.kidId)).size !== wi.open.length ||
+    !finite(wi.progress) ||
+    (wi.progress as number) < 0 ||
+    !whole(wi.granted) ||
+    !Array.isArray(wi.clues) ||
+    !wi.clues.every(clueOk) ||
+    new Set(wi.clues.map((c: { recipe: string }) => c.recipe)).size !== wi.clues.length
+  )
+    p.push('wishes is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

@@ -52,6 +52,12 @@ function shifted<T extends { world: { kids: { x: number; y: number }[] } }>(old:
 /** Schema 10's move (D-076): the Garden from (2160, 3500) on map v3 to (1536, 2348) on v4. */
 const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): T => shifted(old, -624, -1152);
 
+/** What schema 17 adds to an older state: no wishes yet, and a stream of their own from its cosmetic one (D-130). */
+const unwished = (old: { cosmeticRngState: number }) => ({
+  wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
+  wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
+});
+
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
 const v3 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): T => v4(shifted(old, 1080, 2880));
 
@@ -390,7 +396,7 @@ describe('schema 2: the tutorial counter (D-052)', () => {
     const old = schema1();
     storage.data.set('slotA', encode(1, 4, 1, old as PersistedState));
     const r = await new SaveManager(storage, content).load();
-    expect(r.state).toMatchObject({ ...v3(old), gardenSpawns: content.balance.spawn.tutorialSpawns, lessons: null });
+    expect(r.state).toMatchObject({ ...v3(old), ...unwished(old), gardenSpawns: content.balance.spawn.tutorialSpawns, lessons: null });
     // It plays on the slow schedule at once.
     const game = new Game(structuredClone(content), options, 5, r.state!);
     expect(game.interval).toBe(content.balance.spawn.intervalSeconds * content.balance.economy.gardenIntervalFactor ** (game.state.buildings.garden - 1));
@@ -414,7 +420,7 @@ describe('schema 3: plots (D-061)', () => {
     storage.data.set('slotA', encode(2, 4, 1, old as PersistedState));
     const r = await new SaveManager(storage, content).load();
     // Schema 4 added the variants found, and schema 7 retired them (D-072).
-    expect(r.state).toEqual({ ...v3(old as PersistedState), plots: Array.from({ length: content.balance.planting.startPlots }, () => ({ seed: null })), lessons: null });
+    expect(r.state).toEqual({ ...v3(old as PersistedState), ...unwished(old as PersistedState), plots: Array.from({ length: content.balance.planting.startPlots }, () => ({ seed: null })), lessons: null });
   });
 
   it('a schema-3 save must carry valid plots (D-061)', () => {
@@ -522,7 +528,7 @@ describe('schema 7: rare variants retired (D-072)', () => {
     expect(r.state!.world.kids.map((k) => [k.id, k.x, k.y])).toEqual(old.world.kids.map((k) => [k.id, k.x + 1080 - 624, k.y + 2880 - 1152]));
     // Planted kids have no position; everything else is as it was.
     expect(r.state!.plots).toEqual(old.plots);
-    expect({ ...r.state!, world: null, fields: null, pantry: null }).toEqual({ ...old, world: null, fields: null, pantry: null, lessons: null });
+    expect({ ...r.state!, world: null, fields: null, pantry: null }).toEqual({ ...old, ...unwished(old), world: null, fields: null, pantry: null, lessons: null });
   });
 
   it('a schema-8 save loads with no fields and an empty pantry, all else as it was (D-069)', async () => {
@@ -533,7 +539,7 @@ describe('schema 7: rare variants retired (D-072)', () => {
     const storage = new TestStorage();
     storage.data.set('slotA', encode(8, 4, 1, old as PersistedState));
     const r = await new SaveManager(storage, content).load();
-    expect(r.state).toEqual({ ...v4(old as PersistedState), fields: [], pantry: {}, lessons: null });
+    expect(r.state).toEqual({ ...v4(old as PersistedState), ...unwished(old as PersistedState), fields: [], pantry: {}, lessons: null });
   });
 
   it('a schema-9 save keeps its kids beside the Garden, which moved with map v4 (D-076); fields and plots as they were', async () => {
@@ -546,7 +552,7 @@ describe('schema 7: rare variants retired (D-072)', () => {
     storage.data.set('slotA', encode(9, 4, 1, old));
     const r = await new SaveManager(storage, content).load();
     expect(r.state!.world.kids.map((k) => [k.id, k.x, k.y])).toEqual(old.world.kids.map((k) => [k.id, k.x - 624, k.y - 1152]));
-    expect(r.state).toEqual({ ...v4(old), lessons: null });
+    expect(r.state).toEqual({ ...v4(old), ...unwished(old), lessons: null });
   });
 
   it('loading puts a kid the smaller map left outside (D-076) back inside, on a free spot', () => {
@@ -596,7 +602,7 @@ describe('schema 5: names and happiness (D-056, D-057)', () => {
     const storage = new TestStorage();
     storage.data.set('slotA', encode(4, 4, 1, old));
     const r = await new SaveManager(storage, content).load();
-    expect(r.state).toEqual({ ...v3(old), lessons: null });
+    expect(r.state).toEqual({ ...v3(old), ...unwished(old), lessons: null });
   });
 
   it('a kid may carry a normalized, allowed name and some happiness; a planted kid whether it was happy', () => {
@@ -857,6 +863,31 @@ describe('schema 16: Applebrook (D-125)', () => {
     const k = g.state.world.kids[0]!;
     expect(isFree(g.state.world, k.box, k.x, k.y, k.id)).toBe(true);
     expect(Math.hypot(k.x - old.world.kids[0]!.x, k.y - old.world.kids[0]!.y)).toBeLessThan(400);
+  });
+});
+
+describe('schema 17: wishes and clues (D-130)', () => {
+  it('a schema-16 save loads with none, all else as it was; the first comes as soon as it plays, if a recipe was found', async () => {
+    for (const found of [[], ['fire|water']]) {
+      const g = newGame();
+      g.state.discoveredRecipes = found;
+      const old = g.persisted() as Partial<PersistedState>;
+      delete old.wishes;
+      delete old.wishRngState;
+      const storage = new TestStorage();
+      storage.data.set('slotA', encode(16, 4, 1, old as PersistedState));
+      const state = (await new SaveManager(storage, content).load()).state!;
+      expect(validateState(state, content)).toEqual([]);
+      expect(state).toEqual({ ...old, ...unwished(old as PersistedState) });
+      const withWishes = structuredClone(content);
+      withWishes.balance.wishes.maxOpen = 3;
+      const played = new Game(withWishes, options, 5, state);
+      played.step([], 0.1);
+      // A wish needs a kid with something to wish for: this map has no decorations.
+      played.state.materials = 1000;
+      played.step([], 0.1);
+      expect(played.state.wishes.open.length > 0).toBe(found.length > 0);
+    }
   });
 });
 

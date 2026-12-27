@@ -53,6 +53,7 @@ export function validateContent(content: Content): string[] {
   errors.push(...validateEconomy(content.balance, content.kids.length));
   errors.push(...validatePlanting(content.balance));
   errors.push(...validateFeeding(content));
+  errors.push(...validateWishes(content.balance.wishes));
 
   // Special kids (D-063) and rare kids (D-072): apex, tier 5 or above, in no recipe, never
   // from the Garden; a kid is one or the other.
@@ -123,6 +124,19 @@ function validateWander(w: unknown): string[] {
   ) {
     errors.push('balance.wander.idleSeconds must be [min, max] with 0 <= min <= max');
   }
+  return errors;
+}
+
+/** Wishes (D-130): whole counts, and a wait that ends. */
+function validateWishes(w: unknown): string[] {
+  if (typeof w !== 'object' || w === null) return ['balance.wishes is missing'];
+  const o = w as Record<string, unknown>;
+  const errors: string[] = [];
+  for (const key of ['maxOpen', 'openRiddles', 'potatokens'] as const) {
+    const v = o[key];
+    if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) errors.push(`balance.wishes.${key} must be a whole number >= 0`);
+  }
+  if (typeof o.everySeconds !== 'number' || !Number.isFinite(o.everySeconds) || o.everySeconds <= 0) errors.push('balance.wishes.everySeconds must be > 0');
   return errors;
 }
 
