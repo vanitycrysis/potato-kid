@@ -27,6 +27,7 @@ import { el, icon, tierLabel, ui } from './dom';
 import { NOTEBOOK_KEYS, Notebook } from './notebook';
 import { openMilestone } from './milestone';
 import { openOfflineSummary } from './offline';
+import { skyLine } from './skyLine';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
 import { F, play, Q } from './motion';
@@ -714,7 +715,16 @@ export class Hud {
         else this.returnDone();
       },
       recap.newKinds,
+      this.skyLine(recap),
     );
+  }
+
+  /** The weather's line for a return: what grew then is what grows now, or is ready. */
+  private skyLine(recap: Recap): string | null {
+    const { state, weather } = this.scene.game;
+    const plots = state.plots.filter((p) => p.seed?.sprout).length;
+    const fields = state.fields.filter((f) => f.food !== null && f.workers.length > 0).length;
+    return skyLine(weather, state.accountedUntil, recap.seconds, { plots, fields });
   }
 
   /** Every popup and summary of a return seen: the sheet it put aside comes back. */

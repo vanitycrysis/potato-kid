@@ -3007,6 +3007,10 @@ button.dex-tile:active {
 .offline-food-lines .stat-value {
   font-size: 22px;
 }
+.offline-sky {
+  color: var(--ui-green);
+  font-size: 20px;
+}
 .sheet[data-key='offline'] .sheet-body-text:last-child {
   color: var(--ui-muted);
   font-size: 18px;

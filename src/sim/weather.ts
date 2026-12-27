@@ -45,6 +45,8 @@ const LENGTHS: Record<'breeze' | 'rain' | 'mist', readonly number[]> = {
 const BOW = { nights: 2, rain: 4, bow: 1 };
 const STARS = { nights: 2, from: 20, hours: 4 };
 
+const mod = (v: number, by: number): number => ((v % by) + by) % by;
+
 const mix = (a: number, b: number): number => {
   let h = Math.imul((a ^ 0x9e3779b9) >>> 0, 0x85ebca6b) ^ Math.imul((b | 0) + 0x7f4a7c15, 0xc2b2ae35);
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
@@ -138,6 +140,11 @@ export class Weather {
       if (after.sky === spell.sky) spell = { ...spell, to: after.to };
     }
     return (this.last = spell);
+  }
+
+  /** The garden's own hour, 0 to 24. */
+  hour(ms: number): number {
+    return mod(ms + (this.state?.offset ?? 0), 24 * HOUR) / HOUR;
   }
 
   /** How much faster `crop` grows under the sky at a moment: 0.08 is 8% faster. */
