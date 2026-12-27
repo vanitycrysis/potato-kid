@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-83 -137 163 141" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M34.5 -66L27 -102M54 -64.5L64.5 -105" fill="none" stroke="#372e26" stroke-width="5.76"/>
+  <ellipse cx="25.5" cy="-103.5" rx="9" ry="10.5" fill="#ffcf69" stroke="#372e26" stroke-width="4.32"/>
+  <ellipse cx="64.5" cy="-106.5" rx="9" ry="10.5" fill="#ffcf69" stroke="#372e26" stroke-width="4.32"/>
+  <path d="M-66 -12Q0 -24 15 -60Q19.5 -85.5 48 -76.5Q73.5 -70.5 64.5 -46.5Q55.5 1.5 31.5 -3L-54 -3Q-72 -3 -66 -12Z" fill="#ffcf69" stroke="#372e26" stroke-width="4.8"/>
+  <circle cx="40.5" cy="-58.5" r="4.8" fill="#372e26"/>
+  <path d="M51 -43.5q4.5 4.5 12 0" fill="none" stroke="#372e26" stroke-width="3.31"/>
+  <path d="M-39 -18Q-81 -37.5 -64.5 -79.5Q-48 -109.5 -18 -97.5Q18 -85.5 18 -49.5Q10.5 -13.5 -39 -18Z" fill="#e78063" stroke="#372e26" stroke-width="4.8"/>
+  <path d="M0 -30C-43.5 1.5 -64.5 -57 -36 -73.5C-7.5 -91.5 6 -43.5 -19.5 -43.5Q-33 -43.5 -27 -57" fill="none" stroke="#372e26" stroke-width="5.76"/>
+  <path d="M-75 -109.5L-6 -130.5Q7.5 -126 4.5 -105L-66 -85.5Q-79.5 -90 -75 -109.5Z" fill="#fff1d5" stroke="#372e26" stroke-width="4.32"/>
+  <ellipse cx="-69" cy="-97.5" rx="7.5" ry="12" fill="#ffcf69" stroke="#372e26" stroke-width="4.32"/>
+  <path d="M-43.5 -119.1L-36 -93.75C3 -90 19.5 -57 -9 -21Q9 -25.5 16.5 -39C34.5 -76.5 6 -96 -21 -97.95L-28.5 -123.75Z" fill="#8ec7b7" stroke="#372e26" stroke-width="4.32"/>
+</svg>
