@@ -51,6 +51,18 @@
       "rose_pavilion": [
         "I’d love a seat in the rose pavilion. Smells lovely!",
         "Can I sit in the rose pavilion? I’ll save you a spot."
+      ],
+      "deck_chair": [
+        "I’d like to sit in the deck chair and warm my toes.",
+        "Can I put my feet up in the stripy deck chair?"
+      ],
+      "hay_wagon": [
+        "I want to sit on the hay wagon. I hope it tickles.",
+        "Can I sit on the hay wagon? I’ll take the whole bale."
+      ],
+      "moon_cradle": [
+        "Can I sit in the moon cradle? I know a lullaby.",
+        "I’d like to try the blue cushion in the moon cradle."
       ]
     },
     "friend": [
