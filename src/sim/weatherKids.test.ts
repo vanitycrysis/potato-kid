@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { content } from '../content';
 import { Game, type GameEvent } from './game';
 import { type Sky, Weather } from './weather';
@@ -45,6 +45,20 @@ describe('when a spell may bring its kid', () => {
     expect(count('clear')).toBe(28);
     expect(new Set(list.filter((m) => m.sky === 'clear').map((m) => m.day)).size).toBe(count('clear'));
     expect(list.map((m) => m.at)).toEqual([...list.map((m) => m.at)].sort((a, b) => a - b));
+  });
+
+  it('once for a spell that runs over a fortnight’s edge (Codex review)', () => {
+    let over = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const w = new Weather({ seed, offset: 0 }, content.balance.weather);
+      const edge = Math.ceil(at0 / (14 * 24 * HOUR)) * 14 * 24 * HOUR;
+      const s = w.at(edge);
+      if (s.sky === 'clear' || s.from === edge) continue;
+      over++;
+      expect(w.next(s.from, s.to)?.at).toBe(s.from + 20 * 60_000);
+      expect(w.next(s.from + 20 * 60_000, s.to)).toBeNull();
+    }
+    expect(over).toBeGreaterThan(0);
   });
 
   it('the same whether asked once or in steps', () => {
@@ -183,6 +197,19 @@ describe('the kids of the weather (D-130)', () => {
     g.reconcile(at0 + 365 * 24 * HOUR);
     expect(performance.now() - t).toBeLessThan(1000);
     expect(met(g).sort()).toEqual([...types].sort());
+  });
+
+  it('with room on the map but no spot at the cottage, a year away asks little more than a day (Codex review)', () => {
+    const asked = (days: number) => {
+      const g = garden(5);
+      g.state.discoveredKids.push(...types);
+      g.state.world.obstacles.push({ box: { minX: 0, minY: 0, maxX: 4000, maxY: 4000 }, what: 'water' });
+      const next = vi.spyOn(g.weather, 'next');
+      g.reconcile(at0 + days * 24 * HOUR);
+      expect(g.state.world.kids.length).toBeLessThan(g.capacity);
+      return next.mock.calls.length;
+    };
+    expect(asked(365)).toBeLessThan(60);
   });
 
   it('never from the Garden, a bias or a plot', () => {
