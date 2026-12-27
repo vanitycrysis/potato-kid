@@ -532,6 +532,16 @@ export class MapScene {
     return Math.abs(sx - cx) <= Math.max(least, v.right - v.left) / 2 && Math.abs(sy - cy) <= Math.max(least, v.bottom - v.top) / 2;
   }
 
+  /** Whether the visitor's drawing covers this kid at (sx, sy): the press is the visitor's (Codex review). */
+  private underVisitor(kidId: number, sx: number, sy: number): boolean {
+    const v = this.visitorOnScreen();
+    const here = this.game.state.visitors.here;
+    const kid = this.game.state.world.kids.find((k) => k.id === kidId);
+    if (!v?.ready || !here || !kid || !VISITOR_PLACE.spots[here.spot] || kid.y >= VISITOR_PLACE.spots[here.spot]!.y) return false;
+    const [rx, ry] = [(v.right - v.left) / 2, (v.bottom - v.top) / 2];
+    return ((sx - v.left - rx) / rx) ** 2 + ((sy - v.top - ry) / ry) ** 2 < 1;
+  }
+
   /** Calls `fn` when a plot on the map is tapped (GUI_MVP §15.2): its 0-based index. */
   /** Calls `fn` with the bought field a tap landed on (D-069, GUI_MVP §22.2). */
   listenFieldTap(fn: (field: number) => void): void {
@@ -1058,6 +1068,7 @@ export class MapScene {
       // A second finger, on a kid or not, pinches instead (D-071).
       if (this.decorating.on) return this.startPan(e);
       if (this.startPinch(e)) return;
+      if (!this.drag && this.underVisitor(kid.id, e.global.x, e.global.y)) return this.startPan(e);
       // Nor part of a tap: a finger on a kid cancels a plot tap in progress (Codex review, PR #72),
       // and a second finger cancels a kid tap.
       this.tap = null;
