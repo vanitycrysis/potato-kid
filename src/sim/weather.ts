@@ -26,6 +26,20 @@ export interface Spell {
   to: number;
 }
 
+/** One spell's moment for its kid (`weatherKids.ts`): the same however often the game is opened. */
+export interface Moment {
+  sky: Sky;
+  /** Wall-clock ms. */
+  at: number;
+  /** The garden's own day, counted from long ago. */
+  day: number;
+  /** 0 to 1, this spell's own. */
+  luck: number;
+}
+
+/** A kid comes out this long after its weather began, ms. */
+const COMES_AFTER = 20 * 60_000;
+
 const HOUR = 3_600_000;
 const DAYS = 14;
 const FORTNIGHT = DAYS * 24 * HOUR;
@@ -108,6 +122,8 @@ export class Weather {
   /** The fortnights last asked about: the present one, and one beside it. */
   private readonly known = new Map<number, Spell[]>();
   private last: Spell | null = null;
+  /** The next kid's moment, kept while the clock is before it. */
+  private soon: { after: number; moment: Moment } | null = null;
   /** One sky for good, for tests and pictures; null for the garden's own. */
   private pinned: Spell | null = null;
 
@@ -192,6 +208,36 @@ export class Weather {
       if (s.sky !== 'clear') sum += ((Math.min(ms, s.to) - s.from) / 1000) * this.balance[s.sky][crop];
     }
     return sum;
+  }
+
+  /**
+   * The next moment after `from`, up to and with `to`, at which a spell may bring its kid: twenty
+   * minutes into each, and for the clear sky once a day, in the day's first clear hours.
+   */
+  next(from: number, to: number): Moment | null {
+    if (!this.state || this.pinned || !(to > from)) return null;
+    if (this.soon && from >= this.soon.after && from < this.soon.moment.at) return this.soon.moment.at <= to ? this.soon.moment : null;
+    for (let n = this.fortnight(from); ; n++) {
+      const moment = this.moments(n).find((m) => m.at > from);
+      if (!moment) continue;
+      this.soon = { after: from, moment };
+      return moment.at <= to ? moment : null;
+    }
+  }
+
+  private moments(n: number): Moment[] {
+    const { seed, offset } = this.state!;
+    const dayOf = (ms: number) => Math.floor((ms + offset) / (24 * HOUR));
+    const out: Moment[] = [];
+    const add = (sky: Sky, at: number) => out.push({ sky, at, day: dayOf(at), luck: mix(mix(seed, 0x51ed270b), Math.floor((at + offset) / 60_000)) / 2 ** 32 });
+    const start = n * FORTNIGHT - offset;
+    for (let d = 0; d < DAYS; d++) {
+      const [from, to] = [start + d * 24 * HOUR, start + (d + 1) * 24 * HOUR];
+      const clear = this.spells(n).find((s) => s.sky === 'clear' && Math.min(s.to, to) - Math.max(s.from, from) > COMES_AFTER);
+      if (clear) add('clear', Math.max(clear.from, from) + COMES_AFTER);
+    }
+    for (const s of this.spells(n)) if (s.sky !== 'clear') add(s.sky, s.from + COMES_AFTER);
+    return out.sort((a, b) => a.at - b.at);
   }
 
   private fortnight(ms: number): number {

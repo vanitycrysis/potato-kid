@@ -176,6 +176,8 @@ export function migrations(content: Content): Record<number, Migration> {
       const from = (state as { cosmeticRngState?: number }).cosmeticRngState ?? 0;
       return { ...(state as object), visitorRngState: (from ^ 0x27d4eb2f) >>> 0, visitors: { here: null, wait: content.balance.visitors.firstSeconds, round: [], last: null, read: 0 } };
     },
+    // Schema 23 (D-130): the kids of the weather, who begin to come now.
+    22: (state) => ({ ...(state as object), weatherKids: { waiting: [], tried: {}, day: null } }),
   };
 }
 

@@ -84,6 +84,10 @@
       {
         "kids": 98,
         "potatokens": 20
+      },
+      {
+        "kids": 104,
+        "potatokens": 20
       }
     ],
     "offlineSummaryMinSeconds": 60
@@ -189,6 +193,23 @@
     "mist": { "plots": 0.06, "fields": 0 },
     "rainbow": { "plots": 0.1, "fields": 0.1 },
     "stars": { "plots": 0.1, "fields": 0.1 }
+  },
+  "weatherKids": {
+    "kinds": {
+      "watermelon": "clear",
+      "dandelion": "breeze",
+      "raincoat": "rain",
+      "flashlight": "mist",
+      "paintbox": "rainbow",
+      "quilt": "stars"
+    },
+    "firstChance": 0.3334,
+    "sureBy": 3,
+    "sure": {
+      "rainbow": 1,
+      "stars": 1
+    },
+    "againChance": 0.1
   },
   "visitors": {
     "firstSeconds": 21600,

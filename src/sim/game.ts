@@ -26,6 +26,7 @@ import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
 import { Puddles } from './puddles';
+import { noWeatherKids, WeatherKids, type WeatherKidState } from './weatherKids';
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
@@ -150,7 +151,7 @@ export type RejectReason =
   /** As many decorations as the garden holds stand in it (D-130). */
   | 'gardenFull';
 
-export type SpawnSource = 'garden' | 'instant' | 'compendium' | 'offline' | 'sprout';
+export type SpawnSource = 'garden' | 'weather' | 'instant' | 'compendium' | 'offline' | 'sprout';
 
 /** Who a card's action was for: a kid on the map, or one farming (D-069). */
 export type KidRef = Pick<Kid, 'id' | 'type'> & { name?: string };
@@ -364,6 +365,8 @@ export interface GameState {
   decor: DecorState;
   /** Who is at the flower arch, and when somebody comes next (D-130). */
   visitors: VisitorState;
+  /** The kids of the weather (D-130): who waits on the step, and how long each has kept the player waiting. */
+  weatherKids: WeatherKidState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -488,6 +491,7 @@ export class Game {
   private readonly wishes: Wishes;
   private readonly friendship: Friendship;
   private readonly visitors: Visitors | null;
+  private readonly weatherKids: WeatherKids;
   /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
   readonly weather: Weather;
   private readonly puddles: Puddles;
@@ -536,6 +540,7 @@ export class Game {
       friendship: {},
       decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })), recent: [] },
       visitors: noVisitors(content.balance.visitors.firstSeconds),
+      weatherKids: noWeatherKids(),
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -582,6 +587,12 @@ export class Game {
     // The garden's own sky begins once and stays: also in a save from before there was any.
     if (options.skyOffset !== undefined) this.state.sky ??= { seed, offset: options.skyOffset };
     this.weather = new Weather(this.state.sky, content.balance.weather);
+    this.weatherKids = new WeatherKids(
+      this.ctx,
+      this.weather,
+      () => this.state.world.kids.length < this.capacity,
+      (type, source, events) => this.spawnAtOutlet(() => type, source, events, type),
+    );
     this.puddles = new Puddles(options.puddles ?? []);
     if (saved) return;
     for (let i = 0; i < content.balance.spawn.startingKids; i++) {
@@ -828,7 +839,11 @@ export class Game {
     separate(world);
     // Started seeds grow; a ready one waits for the player's tap (D-088).
     this.planting.advance(grown('plots'));
+    // Whoever waits on the step first, then the Garden's own, then the weather's.
+    this.weatherKids.letIn('weather', events);
     this.advanceSpawn(dt, events);
+    const moment = this.weatherKids.next(now, now + dt * 1000);
+    if (moment) this.weatherKids.call(moment, 'weather', events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
     // After the wishes: one granted counts toward its kind's hearts.
@@ -896,18 +911,34 @@ export class Game {
     // stops; once no spot near the outlet is free, nothing more arrives either.
     let t = Math.max(0, this.interval - s.spawnProgress);
     let last: number | undefined;
+    // The weather's kids came in between, each in its own spell (D-130).
+    let from = since;
+    const weatherUntil = (at: number) => {
+      const to = Math.min(s.accountedUntil, since + at * 1000);
+      for (let m; (m = this.weatherKids.next(from, to)); from = m.at) {
+        const kid = this.weatherKids.call(m, 'offline', events);
+        if (kid) admit(kid, (m.at - since) / 1000);
+      }
+      from = Math.max(from, to);
+    };
+    for (const kid of this.weatherKids.letIn('offline', events)) admit(kid, 0);
     // Tolerance absorbs float drift, as in advanceSpawn.
-    while (s.world.kids.length < this.capacity && t <= away + 1e-6) {
-      const before = events.length;
+    while (t <= away + 1e-6) {
+      weatherUntil(t);
+      if (s.world.kids.length >= this.capacity) break;
       const kid = this.spawnAtOutlet(() => this.rollSpawnType(), 'offline', events);
       if (!kid) break;
-      // What this arrival earned (a Dex milestone, D-087): its popup says so.
-      const earned = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
-      if (earned > 0) awards[kid.id] = earned;
       s.gardenSpawns++;
       admit(kid, t);
       last = t;
       t += this.interval;
+    }
+    weatherUntil(away);
+    // What each arrival earned (a Dex milestone, D-087): its popup says so.
+    let newest: Kid | null = null;
+    for (const e of events) {
+      if (e.type === 'spawned') newest = e.kid;
+      else if (e.type === 'earned' && newest) awards[newest.id] = (awards[newest.id] ?? 0) + e.potatokens;
     }
     // Phase rule (plan §3): after a spawn, progress restarts from the last one; otherwise
     // it keeps accumulating, holding at the interval (one banked spawn) when full.

@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 22;
+export const SAVE_SCHEMA = 23;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -276,6 +276,9 @@ export function validateState(state: unknown, content: Content): string[] {
   const atLeast0 = (v: unknown) => finite(v) && (v as number) >= 0;
   const guestOk = gu === null || (typeof gu === 'object' && typeof gu.who === 'string' && typeof gu.asked === 'boolean' && whole(gu.price) && whole(gu.spot) && whole(gu.lines) && (gu.left === null || atLeast0(gu.left)));
   if (!vi || !guestOk || !atLeast0(vi.wait) || !Array.isArray(vi.round) || !vi.round.every((w) => typeof w === 'string') || (vi.last !== null && typeof vi.last !== 'string') || !whole(vi.read)) p.push('visitors is invalid');
+  // The kids of the weather (D-130), only that they can be read.
+  const wk = s.weatherKids as Record<string, unknown> | undefined;
+  if (!wk || !Array.isArray(wk.waiting) || !wk.waiting.every((t) => typeof t === 'string' && kidIds.has(t)) || new Set(wk.waiting).size !== wk.waiting.length || !ownedOk(wk.tried) || (wk.day !== null && !Number.isInteger(wk.day))) p.push('weatherKids is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

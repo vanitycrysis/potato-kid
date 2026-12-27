@@ -1,3 +1,4 @@
+import { SKIES } from '../sim/weather';
 import { BUILDING_IDS, type Content, type KidDef } from './types';
 
 /** Unordered pair key, so `a+b` and `b+a` are the same recipe. */
@@ -76,8 +77,10 @@ export function validateContent(content: Content): string[] {
   if (rareTiers.length > 1) errors.push(`rare kids must share one tier (the Rare tier), found ${rareTiers.join(', ')}`);
   if (specialTiers.length && rareTiers.length && Math.min(...rareTiers) <= Math.max(...specialTiers)) errors.push('the Rare tier must be above the Special tier');
 
-  // Reachability: walk from the spawn pool, adding results whose parents are both reachable.
-  const reachable = new Set(weights.map(([id]) => id));
+  // The kids of the weather (D-130): ordinary kinds, each with a sky of its own, never from the Garden.
+  errors.push(...validateWeatherKids(content));
+  // Reachability: walk from the spawn pool and the weather, adding results whose parents are both reachable.
+  const reachable = new Set([...weights.map(([id]) => id), ...Object.keys(content.balance.weatherKids?.kinds ?? {})]);
   let changed = true;
   while (changed) {
     changed = false;
@@ -152,6 +155,25 @@ function validateWeather(w: unknown): string[] {
       return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? [] : [`balance.weather.${sky}.${crop} must be a finite number >= 0`];
     }),
   );
+}
+
+function validateWeatherKids(content: Content): string[] {
+  const w = content.balance.weatherKids as Partial<Content['balance']['weatherKids']> | undefined;
+  if (!w?.kinds) return ['balance.weatherKids is missing'];
+  const errors: string[] = [];
+  const chance = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
+  if (!chance(w.firstChance) || !chance(w.againChance)) errors.push('balance.weatherKids chances must be 0 to 1');
+  const whole = (v: unknown) => Number.isInteger(v) && (v as number) >= 1;
+  if (!whole(w.sureBy) || !Object.values(w.sure ?? { none: 0 }).every(whole)) errors.push('balance.weatherKids.sureBy and sure must be whole numbers >= 1');
+  const skies = Object.values(w.kinds);
+  if (new Set(skies).size !== skies.length || !skies.every((s) => SKIES.includes(s))) errors.push('balance.weatherKids.kinds: each needs a sky of its own');
+  for (const id of Object.keys(w.kinds)) {
+    const kid = content.kids.find((k) => k.id === id);
+    if (!kid || kid.special || kid.rare) errors.push(`weather kid "${id}" must be an ordinary kid`);
+    if (id in content.balance.spawnWeights) errors.push(`weather kid "${id}" must not be in the spawn pool`);
+    if (content.recipes.some((r) => r.result === id)) errors.push(`weather kid "${id}" must not be a recipe's result`);
+  }
+  return errors;
 }
 
 /** Visitors (D-130): each is here for something the game knows. */
