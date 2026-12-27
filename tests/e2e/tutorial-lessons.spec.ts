@@ -12,17 +12,18 @@ test.describe('Tutorial & lessons (D-086, GUI_MVP §27.3)', () => {
     return page.getByRole('dialog', { name: 'Tutorial & lessons' });
   }
 
-  test('Replay tutorial opens the list: the introduction, then all twelve lessons by name, Seen or Not seen', async ({ page }) => {
+  test('Replay tutorial opens the list: the introduction, then all thirteen lessons by name, Seen or Not seen', async ({ page }) => {
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.evaluate(() => window.__PK__!.debugLessons!({ seen: ['garden'] }));
     const sheet = await openFromIconGuide(page);
     const rows = sheet.locator('.lessons-row');
-    await expect(rows).toHaveCount(13);
+    await expect(rows).toHaveCount(14);
     await expect(rows.nth(0)).toHaveText('Introduction · 3 short cards');
     await expect(rows.nth(1)).toContainText('Plant a surprise');
     await expect(rows.nth(1)).toContainText('Not seen');
     await expect(sheet.locator('[data-lesson="garden"]')).toContainText('Seen');
     await expect(sheet.locator('[data-lesson="returns"]')).toContainText('Choose how to pay');
+    await expect(sheet.locator('[data-lesson="wishes"]')).toContainText('A little wish');
     // Its way back is to the Icon guide.
     await sheet.getByRole('button', { name: 'Back to Icon guide' }).click();
     await expect(page.getByRole('dialog', { name: 'Icon guide' })).toBeVisible();
@@ -93,7 +94,7 @@ test.describe('Tutorial & lessons (D-086, GUI_MVP §27.3)', () => {
     expect(scrolled).toBeGreaterThan(0);
     await page.evaluate(() => window.__PK__!.debugAway!(120_000));
     await page.getByRole('dialog', { name: 'Welcome back' }).getByRole('button', { name: 'Back to the garden' }).click();
-    await expect(sheet.locator('.lessons-row')).toHaveCount(13);
+    await expect(sheet.locator('.lessons-row')).toHaveCount(14);
     await expect
       .poll(() =>
         page.evaluate(() => {
