@@ -1,3 +1,4 @@
+import type { Rect } from '../sim/space';
 // How the weather moves (D-130), as functions of time after Astra's motion study
 // (`mockups-4/surprises/motion.md`): what falls, drifts and shines, with nothing remembered from
 // frame to frame. Places are the world's own, so the map can be moved and zoomed under the weather:
@@ -193,6 +194,13 @@ export function jump(t: number, id: number): { lift: number; squash: number; pus
   // It gathers itself, and gives again where it lands.
   const squash = age < 0.2 ? 0.05 * Math.sin((Math.PI * age) / 0.2) : u >= 1 && age < JUMP ? 0.06 * Math.sin((Math.PI * (age - 0.6)) / 0.18) : 0;
   return { lift, squash, pushed: age - 0.2, landed: age - 0.6 };
+}
+
+/** How far up a kid whose sides are `me` can go before it comes to one of the `others` (D-039): never into a neighbour's feet. */
+export function roomAbove(me: Rect, others: Iterable<Rect>): number {
+  let room = Infinity;
+  for (const o of others) if (o.maxX > me.minX && o.minX < me.maxX && o.minY < me.minY) room = Math.min(room, Math.max(0, me.minY - o.maxY));
+  return room;
 }
 
 /** The water a jump sends up beside its feet, never under the belly, where it would look like more legs. */

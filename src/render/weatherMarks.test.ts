@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { banks, crosses, leaves, lights, type Mark, rain, rings, star, STAR_SECONDS, type View } from './weatherMarks';
+import { banks, crosses, leaves, lights, type Mark, rain, rings, roomAbove, star, STAR_SECONDS, type View } from './weatherMarks';
 
 const view: View = { left: 900, top: 1800, right: 1980, bottom: 4200 };
 const at = (dx: number, dy: number): View => ({ left: view.left + dx, top: view.top + dy, right: view.right + dx, bottom: view.bottom + dy });
@@ -11,6 +11,18 @@ const all = (t: number, v: View): Mark[] => {
   lights(t, 8, 6, v, out);
   return out;
 };
+
+describe('a jump in a puddle', () => {
+  it('goes no higher than the nearest kid above it, touching or not (Codex review, #175)', () => {
+    const me = { minX: 0, maxX: 100, minY: 200, maxY: 300 };
+    const above = (gap: number, dx = 0) => ({ minX: 60 + dx, maxX: 160 + dx, minY: 100 - gap, maxY: 200 - gap });
+    expect(roomAbove(me, [])).toBe(Infinity);
+    expect(roomAbove(me, [above(30), above(12)])).toBe(12);
+    expect(roomAbove(me, [above(0)])).toBe(0);
+    // Beside it, or below: nobody it could come into.
+    expect(roomAbove(me, [above(5, 40), { minX: 0, maxX: 100, minY: 300, maxY: 400 }])).toBe(Infinity);
+  });
+});
 
 describe('how the weather moves (D-130)', () => {
   it('stays on the ground as the map is moved: a mark still in view is where it was', () => {
