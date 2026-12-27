@@ -73,11 +73,11 @@ export function adviceLine(n: Names, battle: Battle): string {
   if (!foe || !without) return '';
   const able = battle.friends.filter((b) => {
     if (!lines[b.kind]) return false;
-    const { charge, parts } = n.def.friends[b.kind]!;
-    if (charge - b.charge > warning.left) return false;
+    const { parts } = n.def.friends[b.kind]!;
+    const then = battle.ahead(b.id)!;
+    if (!then.used) return false;
     // A sip kept for afterwards: it goes to the one who was hit only if that one is the sleepiest then.
     if (lines[b.kind] === w.captions.afterDrop) return warning.at !== null && without.sleepiest === warning.at;
-    const then = battle.ahead(b.id)!;
     if (then.harm < without.harm - 1 || then.poured < without.poured - 1) return true;
     if (parts.some((p) => p.do === 'heal') && then.eased > 1) return true;
     return then.struck && parts.every((p) => p.do === 'hit' || p.do === 'heal');

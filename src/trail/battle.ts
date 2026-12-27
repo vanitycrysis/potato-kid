@@ -71,6 +71,9 @@ export interface Warning {
   at: number | null;
 }
 
+/** No warning is played out further than this many ticks. */
+const LONGEST = 600;
+
 /** What comes of a warning (`Battle.ahead`): what it takes from the friends, what it gives a foe, and what the trick does. */
 export interface Ahead {
   /** Whether the trick was ready in time. */
@@ -182,7 +185,10 @@ export class Battle {
     for (const f of b.friends) if (f.id !== friend) Object.assign(f, { charge: 0, ready: 0 });
     const seen: BattleEvent[] = [];
     let used = false;
-    for (let i = 0; i <= Math.ceil(w.left / TICK) && !b.over; i++) {
+    // Until it has landed or was stopped, however long that takes whoever is slowed.
+    const next = () => (heat ? b.heat : b.warning);
+    const coming = next();
+    for (let i = 0; i < LONGEST && next() === coming && !b.over; i++) {
       const now = !used && friend !== null && b.ready(friend);
       if (now) used = true;
       seen.push(...b.step(now ? [friend] : []));
