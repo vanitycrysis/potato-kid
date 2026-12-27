@@ -25,6 +25,7 @@ import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
+import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
@@ -97,7 +98,13 @@ export type Command =
   /** `kidIds`: the roster the player reviewed; any other refuses (`changed`, GUI_MVP §22.5). */
   | { type: 'emptyField'; field: number; kidIds?: number[] }
   /** Name a kid for Materials (D-057), or clear its name (`null`), which is free. */
-  | { type: 'name'; kidId: number; name: string | null };
+  | { type: 'name'; kidId: number; name: string | null }
+  /** Buy a decoration with Materials (D-130): it is put away until it is placed. */
+  | { type: 'buyDecoration'; id: string }
+  /** Put one the player has where there is room, move one that stands at place `site`, or put it away. */
+  | { type: 'placeDecoration'; id: string; x: number; y: number }
+  | { type: 'moveDecoration'; site: number; x: number; y: number }
+  | { type: 'storeDecoration'; site: number };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -129,7 +136,9 @@ export type RejectReason =
   /** The field has no free place for that many kids (D-069). */
   | 'fieldFull'
   /** The field's food or roster changed since the player reviewed it (D-069, GUI_MVP §22.4-22.5). */
-  | 'changed';
+  | 'changed'
+  /** As many decorations as the garden holds stand in it (D-130). */
+  | 'gardenFull';
 
 export type SpawnSource = 'garden' | 'instant' | 'compendium' | 'offline' | 'sprout';
 
@@ -299,6 +308,9 @@ export type GameEvent =
   | { type: 'wishGranted'; wish: Wish; kid: KidRef; clue: Clue | null; potatokens: number }
   /** A kind of kid gained its nth heart (D-130), by what was done for this kid of it. */
   | { type: 'heart'; kid: KidRef; heart: number }
+  /** Decorations (D-130): `site` is the place in the garden. */
+  | { type: 'decorationBought'; id: string }
+  | { type: 'decorationPlaced' | 'decorationMoved' | 'decorationStored'; id: string; site: number }
   /** Potatokens earned (spends are implied by the command that caused them). */
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -331,6 +343,8 @@ export interface GameState {
   wishes: WishState;
   /** How close the player and each kind of kid are (D-130). */
   friendship: FriendshipState;
+  /** The decorations the player has, and where they stand (D-130). */
+  decor: DecorState;
   /**
    * What the player has yet to see (D-087, GUI_MVP §27.5): saved in the same write as the
    * births and the catch-up it shows, so neither can be saved without the other. The sim
@@ -407,9 +421,18 @@ export interface GameOptions {
   plotGrounds?: Obstacle[];
   /** Decorations kids use (D-090); their obstacles come with `obstacles`, marked by site. */
   sites?: Site[];
+  /** Decorations the player may move and buy (D-130): with it, `sites` follow the state. */
+  decor?: DecorOptions;
 }
 
 export { plantsHappy } from './planting';
+
+/** How many of each decoration are in a list. */
+function count(list: readonly { id: string }[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const { id } of list) out[id] = (out[id] ?? 0) + 1;
+  return out;
+}
 
 export class Game {
   readonly state: GameState;
@@ -426,6 +449,7 @@ export class Game {
   private readonly spawnAt: { x: number; y: number };
   private readonly ambient: Ambient | undefined;
   readonly sites: Site[];
+  private readonly decor: Decor | null;
   private readonly plotGrounds: readonly Obstacle[];
   /** Visits of kids held now, to put back if the press ends as a tap (D-090). */
   private readonly lifted = new Map<number, { visit: Visit; x: number; y: number }>();
@@ -456,7 +480,7 @@ export class Game {
     this.rares = new Set(content.kids.filter((k) => k.rare).map((k) => k.id));
     this.spawnAt = options.spawnAt;
     this.ambient = options.ambient;
-    this.sites = options.sites ?? [];
+    this.sites = [...(options.sites ?? [])];
     this.plotGrounds = options.plotGrounds ?? [];
     this.looks = options.looks ?? {
       bodies: [{ id: DEFAULT_LOOK.body, weight: 1, box: defaultBox(content.balance.body.radius) }],
@@ -477,6 +501,7 @@ export class Game {
       pantry: {},
       wishes: noWishes(content.balance.wishes.everySeconds),
       friendship: {},
+      decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })) },
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
       discoveredKids: [],
@@ -505,6 +530,7 @@ export class Game {
     this.farming = new Farming(this.ctx, options.fieldBays ?? []);
     this.wishes = new Wishes(this.ctx, this.sites, this.wishRng, (n, events) => this.earn(n, 'wish', events));
     this.friendship = new Friendship(this.ctx);
+    this.decor = options.decor ? new Decor(this.ctx, options.decor, this.sites, this.spawnAt) : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -535,6 +561,8 @@ export class Game {
   private restore(saved: PersistedState): void {
     const copy = structuredClone(saved);
     Object.assign(this.state, copy, { world: { ...this.state.world, kids: copy.world.kids, nextKidId: copy.world.nextKidId } });
+    // The garden as the player left it, before its kids are placed.
+    this.decor?.settle();
     for (const kid of this.state.world.kids) {
       // Nobody is mid-drag in a loaded game, and the box always follows the current art.
       kid.held = false;
@@ -566,6 +594,16 @@ export class Game {
     this.spawnRng.setState(copy.spawnRngState);
     this.wishRng.setState(copy.wishRngState);
     this.wishes.settle();
+  }
+
+  /** Whether decoration `id` may stand there, or why not (D-130): the drag asks as it goes. */
+  decorMisfit(id: string, x: number, y: number, site: number | null = null): Misfit | null {
+    return this.decor?.misfit(id, { x, y }, site) ?? null;
+  }
+
+  /** How many of a decoration are put away. */
+  decorStored(id: string): number {
+    return this.decor?.stored(id) ?? 0;
   }
 
   /**
@@ -881,6 +919,12 @@ export class Game {
       }
       if (c.type === 'unfarm' || c.type === 'emptyField') {
         this.farming.unfarm(c, events);
+        continue;
+      }
+      if (c.type === 'buyDecoration' || c.type === 'placeDecoration' || c.type === 'moveDecoration' || c.type === 'storeDecoration') {
+        this.decor?.apply(c, events);
+        // A kid in the hand has no seat to go back to any more.
+        if (c.type !== 'buyDecoration') for (const [id, l] of this.lifted) if (this.state.decor.placed[l.visit.site] == null || (c.type === 'moveDecoration' && c.site === l.visit.site)) this.lifted.delete(id);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);

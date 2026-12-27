@@ -206,6 +206,8 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
       return 'There are no bites of that food left. Grow more in a field.';
     case 'noCrop':
       return 'Choose a food for this field before assigning kids.';
+    case 'gardenFull':
+      return 'Your garden is full of decorations. Put one away first.';
     case 'fieldFull':
       return 'This field is full. Take a farming kid back, then try again.';
   }

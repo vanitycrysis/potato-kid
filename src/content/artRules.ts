@@ -1,3 +1,4 @@
+import { siteAt } from '../sim/decor';
 import type { Ambient, GameOptions, LookTable } from '../sim/game';
 import type { Obstacle, Site } from '../sim/world';
 import type { BoundsPx, EventEffect, FarmData, FarmField, KidRig, MapData, MotionData, Sides, UiData, WildData } from './artData';
@@ -121,9 +122,14 @@ export function mapOptions(map: MapData): MapOptions {
     fieldBays: fieldGrounds(map),
     plotGrounds: plotGrounds(map),
     sites: mapSites(map),
+    decor: {
+      shapes: map.play.seats,
+      start: map.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })),
+      reserved: [...fieldGrounds(map), ...plotGrounds(map), { box: { minX: map.play.outlet[0] - 130, minY: map.play.outlet[1] - 100, maxX: map.play.outlet[0] + 130, maxY: map.play.outlet[1] + 130 } }],
+    },
   };
 }
-export type MapOptions = Required<Pick<GameOptions, 'bounds' | 'spawnAt' | 'obstacles' | 'fieldBays' | 'plotGrounds' | 'sites'>>;
+export type MapOptions = Required<Pick<GameOptions, 'bounds' | 'spawnAt' | 'obstacles' | 'fieldBays' | 'plotGrounds' | 'sites' | 'decor'>>;
 
 /** Each planting plot's ground, in plot order: scenery once the plot is unlocked. */
 export function plotGrounds(map: MapData): Obstacle[] {
@@ -140,19 +146,7 @@ export function fieldGrounds(map: MapData): Obstacle[] {
 
 /** The map's decorations kids can use (D-090), in world coordinates; a save counts them in this order. */
 export function mapSites(map: Pick<MapData, 'decorations' | 'play'>): Site[] {
-  return map.decorations.map((d) => {
-    const s = map.play.seats[d.definition]!;
-    return {
-      id: d.definition,
-      name: s.name,
-      drop: boxOf(s.drop, d.x, d.y).box,
-      slots: s.seats.map(([x, y], i) => {
-        const seat = { x: d.x + x, y: d.y + y };
-        const approach = { x: seat.x, y: d.y + s.up };
-        return { id: i ? 'right' : 'left', ...seat, approach, path: [approach, seat], clip: s.clip };
-      }),
-    };
-  });
+  return map.decorations.map((d) => siteAt(d.definition, map.play.seats[d.definition]!, d));
 }
 
 /**
