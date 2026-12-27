@@ -76,7 +76,8 @@ test('the bath\'s robin goes with the bath', async ({ page }) => {
   await command(page, { type: 'storeDecoration', site: 3 });
   await expect.poll(async () => (await bath()).visible).toBe(false);
   await command(page, { type: 'placeDecoration', id: 'bird_bath', x: 2380, y: 3400 });
-  await expect.poll(async () => (await bath()).doing).toBe('there');
+  // It flies in: some seconds, and more on a slow computer.
+  await expect.poll(async () => (await bath()).doing, { timeout: 20_000 }).toBe('there');
 });
 
 /** Presses at one point, moves by steps, and lets go only if asked. */
