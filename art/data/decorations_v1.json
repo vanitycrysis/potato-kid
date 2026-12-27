@@ -567,6 +567,102 @@
       "shadow": [0, -7, 60, 13],
       "solid": [-50, -23, 50, 0],
       "seats": []
+    },
+    "keepsake_rubber_duck": {
+      "name": "Duck queue",
+      "shadow": [0, -32, 59, 35],
+      "solid": [-54, -71, 54, 0],
+      "seats": []
+    },
+    "keepsake_handbell": {
+      "name": "Quiet trophy",
+      "shadow": [0, -6, 46, 12],
+      "solid": [-36, -23, 36, 0],
+      "seats": []
+    },
+    "keepsake_fossil": {
+      "name": "School trip",
+      "shadow": [0, -21, 63, 26],
+      "solid": [-55, -59, 55, 0],
+      "seats": []
+    },
+    "keepsake_pocket_watch": {
+      "name": "Snail slide",
+      "shadow": [0, -6, 61, 12],
+      "solid": [-51, -20, 51, 0],
+      "seats": []
+    },
+    "keepsake_storybook": {
+      "name": "Dragon corner",
+      "shadow": [0, -17, 61, 22],
+      "solid": [-53, -56, 53, 0],
+      "seats": []
+    },
+    "keepsake_yo_yo": {
+      "name": "Radish parcel",
+      "shadow": [0, -7, 54, 13],
+      "solid": [-45, -26, 45, 0],
+      "seats": []
+    },
+    "keepsake_acorn": {
+      "name": "Squirrel’s warning",
+      "shadow": [0, -8, 61, 14],
+      "solid": [-51, -32, 51, 0],
+      "seats": []
+    },
+    "keepsake_postcard": {
+      "name": "Return address",
+      "shadow": [0, -6, 61, 12],
+      "solid": [-53, -19, 53, 0],
+      "seats": []
+    },
+    "keepsake_music_box": {
+      "name": "Waltz for two",
+      "shadow": [0, -7, 53, 13],
+      "solid": [-44, -27, 44, 0],
+      "seats": []
+    },
+    "keepsake_magic_slate": {
+      "name": "High tide door",
+      "shadow": [0, -6, 59, 12],
+      "solid": [-49, -20, 49, 0],
+      "seats": []
+    },
+    "keepsake_marble_run": {
+      "name": "Photo finish",
+      "shadow": [0, -7, 61, 13],
+      "solid": [-53, -23, 53, 0],
+      "seats": []
+    },
+    "keepsake_toy_train": {
+      "name": "Oak station",
+      "shadow": [0, -12, 62, 18],
+      "solid": [-55, -42, 55, 0],
+      "seats": []
+    },
+    "keepsake_puppet_theatre": {
+      "name": "Edible scenery",
+      "shadow": [0, -7, 62, 13],
+      "solid": [-52, -24, 52, 0],
+      "seats": []
+    },
+    "keepsake_toy_castle": {
+      "name": "Household knocker",
+      "shadow": [0, -10, 63, 16],
+      "solid": [-55, -30, 55, 0],
+      "seats": []
+    },
+    "keepsake_paper_town": {
+      "name": "Rooftop onion",
+      "shadow": [0, -8, 61, 14],
+      "solid": [-54, -35, 54, 0],
+      "seats": []
+    },
+    "keepsake_treasure_chest": {
+      "name": "Mole’s map",
+      "shadow": [0, -10, 62, 16],
+      "solid": [-55, -31, 55, 0],
+      "seats": []
     }
   }
 }
