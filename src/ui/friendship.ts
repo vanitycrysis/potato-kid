@@ -22,6 +22,11 @@ function strokes(type: KidId): { d: string; width: string }[] {
 
 /** What the gift of heart `n` is, once it is the player's. */
 export const giftName = (n: number): string => GIFTS[n - 1]!.replace(/^A /, 'New ');
+/** The golden frame, small, with its kid in it: empty at this size it reads as a tick box. */
+export function framedKid(type: KidId): HTMLElement {
+  return el('span', 'friendship-framed', portrait(kidRig!, type, 28, undefined, undefined, { sleeve: false }), icon('ui_frame_gold', '', ''));
+}
+
 export const giftIcon = (n: number): string => GIFT_ICONS[n - 1]!;
 
 /** Hearts in a row, read once: full, the next one filling, and the rest. */
@@ -171,7 +176,7 @@ export function friendshipSection(o: { content: Content; type: KidId; name: stri
       if (paper) parts.push(paper.node);
       if (hearts >= 4 && words) parts.push(el('p', 'friendship-kept', icon('icon_keepsake', '', ''), el('span', '', el('strong', '', words.keepsake.name), ' · Garden keepsake')));
       if (hearts >= 5) {
-        const row = el('p', 'friendship-kept', el('span', 'friendship-framed', portrait(kidRig!, o.type, 28, undefined, undefined, { sleeve: false }), icon('ui_frame_gold', '', '')), el('span', '', o.seeInDex ? 'Golden frame' : 'Golden frame · In the Dex'));
+        const row = el('p', 'friendship-kept', framedKid(o.type), el('span', '', o.seeInDex ? 'Golden frame' : 'Golden frame · In the Dex'));
         if (o.seeInDex) {
           const see = el('button', 'ui-button ui-link friendship-see', 'See in Dex');
           see.type = 'button';

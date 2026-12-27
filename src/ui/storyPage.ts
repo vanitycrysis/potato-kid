@@ -51,7 +51,7 @@ export class StoryPage {
     );
     this.shown = mine;
     sheet.body.append(
-      el('div', 'story-picture', portrait(kidRig!, type, 156), icon('icon_story', '', '')),
+      el('div', 'story-picture', portrait(kidRig!, type, 156, undefined, undefined, { sleeve: false }), icon('icon_story', '', '')),
       el('h3', 'story-name', name),
       el('p', 'story-words', words.story),
       el('div', 'story-end', icon('ui_book_flower', '', '')),

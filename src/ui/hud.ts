@@ -32,7 +32,7 @@ import { Sheets, type SheetSnapshot } from './sheet';
 import { F, play, Q } from './motion';
 import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
-import { beat, giftIcon, giftName, heartsRow } from './friendship';
+import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow } from './friendship';
 import { StoryPage, type StorySnapshot } from './storyPage';
 import { WishesPage } from './wishesPage';
 import './hud.css';
@@ -1143,7 +1143,7 @@ export class Hud {
   /** A kind's hearts and the gift of the newest, for a note. */
   private heartLine(type: KidId, heart: number): { node: HTMLElement; beat(after: number): void } {
     const row = heartsRow(this.content, this.scene.game.state.friendship[type]?.points ?? 0, 26, this.name(type));
-    const node = el('div', 'heart-line', icon(giftIcon(heart), '', 'heart-gift'), el('span', 'heart-words', el('strong', '', this.name(type)), el('span', '', giftName(heart))), row);
+    const node = el('div', 'heart-line', heart === GIFTS.length ? framedKid(type) : icon(giftIcon(heart), '', 'heart-gift'), el('span', 'heart-words', el('strong', '', this.name(type)), el('span', '', giftName(heart))), row);
     return { node, beat: (after) => beat(row, heart, after, 16) };
   }
 

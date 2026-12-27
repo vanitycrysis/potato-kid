@@ -1941,6 +1941,16 @@ button.dex-tile:active {
   text-align: left;
   -webkit-text-stroke: 0.45px currentColor;
 }
+/* The longest one-word name (Observatory) still fits beside its picture. */
+@media (max-width: 350px) {
+  .dex-detail .kid-top {
+    gap: 6px;
+  }
+  .dex-detail-name {
+    font-size: 21px;
+    line-height: 25px;
+  }
+}
 .dex-personality {
   display: flex;
   flex-direction: column;
