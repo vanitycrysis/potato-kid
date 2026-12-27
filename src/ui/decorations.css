@@ -628,8 +628,9 @@
   opacity: 1;
   outline: 3px solid var(--ui-yellow);
 }
-.offline-visitor {
+.ui-button.offline-visitor {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 10px;
