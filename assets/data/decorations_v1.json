@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "revision": "decorations-v1",
+  "status": "review",
+  "pieces": {
+    "daisy_pot": {
+      "name": "Daisy pot",
+      "shadow": [
+        0,
+        -6,
+        48,
+        12
+      ],
+      "solid": [
+        -37,
+        -31,
+        37,
+        0
+      ],
+      "seats": []
+    },
+    "toadstool": {
+      "name": "Toadstool",
+      "shadow": [
+        0,
+        -8,
+        84,
+        16
+      ],
+      "solid": [
+        -71,
+        -50,
+        71,
+        0
+      ],
+      "seats": [
+        [
+          0,
+          -89
+        ]
+      ]
+    },
+    "shell_pool": {
+      "name": "Shell pool",
+      "shadow": [
+        0,
+        -26,
+        153,
+        40
+      ],
+      "solid": [
+        -134,
+        -110,
+        134,
+        0
+      ],
+      "seats": [
+        [
+          0,
+          -34
+        ]
+      ],
+      "water": 30
+    },
+    "rose_pavilion": {
+      "name": "Rose pavilion",
+      "shadow": [
+        0,
+        -14,
+        269,
+        33
+      ],
+      "solid": [
+        -237,
+        -94,
+        237,
+        0
+      ],
+      "seats": [
+        [
+          -100,
+          -42
+        ],
+        [
+          100,
+          -42
+        ]
+      ]
+    }
+  }
+}

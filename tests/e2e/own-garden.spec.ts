@@ -96,10 +96,10 @@ test('the player moves the bench by hand, is told where it can\'t go, and takes 
   await page.locator('.notebook-row[data-row=decorations]').click();
   const book = page.getByRole('dialog', { name: 'Decorations' });
   await expect(book.locator('.decor-count')).toHaveText('7 of 40 in the garden');
-  await expect(book.locator('.decor-row')).toHaveCount(7);
+  await expect(book.locator('.decor-row').first()).toContainText('Daisy pot');
   await shot(page, 'own-11-page');
   await book.getByRole('searchbox').fill('water');
-  await expect(book.locator('.decor-name')).toHaveText(['Bird bath', 'Little pond']);
+  await expect(book.locator('.decor-name')).toHaveText(['Shell pool', 'Bird bath', 'Little pond']);
   await book.getByRole('button', { name: 'Clear the search' }).click();
   await book.getByRole('button', { name: 'Find Bench in the garden' }).click();
   await expect(book).toBeHidden();
@@ -155,4 +155,72 @@ test('the player moves the bench by hand, is told where it can\'t go, and takes 
   await expect(note).toBeHidden();
   await expect(page.locator('.tray')).toBeVisible();
   expect(await page.evaluate(() => window.__PK__!.garden()[0]?.id)).toBe('bench');
+});
+
+test('a toadstool is bought by letting go of it, and a kid sits on it', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.debugGive!({ materials: 100 });
+    pk.centerOn(940, 2640);
+  });
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  const book = page.getByRole('dialog', { name: 'Decorations' });
+  await book.getByRole('button', { name: 'Shop', exact: true }).click();
+  await expect(book.locator('.decor-row').first()).toContainText('Daisy pot');
+  await shot(page, 'own-20-shop');
+  // Too dear: the row says by how much, and nothing happens on the map.
+  await book.getByRole('button', { name: 'Buy Shell pool for 432 Materials' }).click({ force: true });
+  await expect(book.locator('.decor-row[data-piece=shell_pool]')).toContainText(/33\d more Materials needed\./);
+  await book.getByRole('button', { name: 'Buy Toadstool for 72 Materials' }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  await expect(note).toContainText('1 seat · 72 Materials');
+  const at = await page.evaluate(() => window.__PK__!.hand()!);
+  const from = await page.evaluate((h) => window.__PK__!.worldToScreen(h.x, h.y - 40), at);
+  const to = await page.evaluate(() => window.__PK__!.worldToScreen(1100, 2560));
+  // Its ground is carried a little above the finger: from where that is, the rest of the way.
+  await drag(page, from, to, false);
+  await frames(page, 3);
+  const held = await page.evaluate(() => { const h = window.__PK__!.hand()!; return window.__PK__!.worldToScreen(h.x, h.y); });
+  await page.mouse.move(2 * to.x - held.x, 2 * to.y - held.y, { steps: 4 });
+  await expect(note.locator('.decorating-status')).toHaveText(/Let go to buy for 72 Materials\./);
+  const before = await page.evaluate(() => window.__PK__!.wallet().materials);
+  await page.mouse.up();
+  await expect(page.locator('.decorating-undo')).toContainText('Toadstool · 72 Materials');
+  expect(await page.evaluate(() => window.__PK__!.wallet().materials)).toBeLessThan(before - 71);
+  const stood = await page.evaluate(() => window.__PK__!.garden()[7]!);
+  expect(stood.id).toBe('toadstool');
+  await note.getByRole('button', { name: 'Done' }).click();
+  const id = await page.evaluate((d) => window.__PK__!.debugAdd!('plain', d.x, d.y + 130), stood);
+  await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+  const kid = await page.evaluate((k) => window.__PK__!.screenPointOf(k)!, id);
+  const seat = await page.evaluate((d) => window.__PK__!.worldToScreen(d.x, d.y - 89), stood);
+  await drag(page, { x: kid.x, y: kid.y - 20 }, seat);
+  await expect.poll(() => page.evaluate((k) => { const q = window.__PK__!.kids().find((o) => o.id === k)!; return [Math.round(q.x), Math.round(q.y)]; }, id)).toEqual([stood.x, stood.y - 89]);
+  await frames(page, 20);
+  await shot(page, 'own-21-toadstool');
+});
+
+test('the four new pieces stand in the garden with kids on them', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    pk.debugGive!({ materials: 1e5 });
+    pk.centerOn(1140, 2820);
+  });
+  for (const site of [0, 4]) await command(page, { type: 'storeDecoration', site });
+  const put: [string, number, number][] = [['rose_pavilion', 1000, 2840], ['shell_pool', 1240, 2640], ['toadstool', 1300, 2940], ['daisy_pot', 1420, 2760]];
+  for (const [id, x, y] of put) await command(page, { type: 'placeDecoration', id, x, y, buy: true });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden().map((d) => d?.id))).toEqual(expect.arrayContaining(put.map(([id]) => id)));
+  const seats: [string, number, number][] = [['plain', 900, 2798], ['lifeguard', 1100, 2798], ['flower', 1240, 2606], ['fire', 1300, 2851]];
+  for (const [type, x, y] of seats) {
+    const id = await page.evaluate((t) => window.__PK__!.debugAdd!(t.type, t.x, t.y + 180), { type, x, y });
+    await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+    const [kid, seat] = await page.evaluate(([k, sx, sy]) => [window.__PK__!.screenPointOf(k!)!, window.__PK__!.worldToScreen(sx!, sy!)], [id, x, y]);
+    await drag(page, { x: kid!.x, y: kid!.y - 20 }, seat!);
+    await expect.poll(() => page.evaluate((k) => window.__PK__!.kids().find((o) => o.id === k)!.activity, id), { message: type }).toBe('visit');
+  }
+  await frames(page, 30);
+  await shot(page, 'own-22-pieces');
 });

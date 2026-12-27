@@ -32,6 +32,8 @@ declare global {
       wallet: () => { materials: number; potatokens: number };
       /** The decorations by place (D-130); null: an empty one. */
       garden: () => ({ id: string; x: number; y: number } | null)[];
+      /** What the player holds while decorating, and where. */
+      hand: () => { id: string; x: number; y: number } | null;
       /** Bites stored, by food (D-069). */
       pantry: () => Record<string, number>;
       /** What each bought field shows on the map: its food, crop stamps and kids on pads (D-069). */
@@ -187,6 +189,7 @@ export function installTestHooks(deps: TestHookDeps): void {
       })),
     discoveredRecipes: () => [...scene.game.state.discoveredRecipes],
     garden: () => scene.game.state.decor.placed.map((d) => d && { ...d }),
+    hand: () => { const h = scene.decorating.hand; return h && { id: h.id, x: h.x, y: h.y }; },
     wallet: () => ({ materials: scene.game.state.materials, potatokens: scene.game.state.potatokens }),
     pantry: () => ({ ...scene.game.state.pantry }),
     fields: () => scene.fieldsShown,

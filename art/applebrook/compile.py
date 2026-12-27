@@ -501,6 +501,24 @@ SEATS = {  # the ground point of a sitting kid about the decoration's own, and w
     'sitting_log': dict(solid=[-160, -70, 160, 8], drop=[-175, -200, 175, 80], clip='decoration_sitting', seats=[(-98, -62), (98, -62)], up=125, name='Fallen log'),
     'swing': dict(solid=[-196, -20, 196, 12], drop=[-190, -290, 190, 60], clip='decoration_sitting', seats=[(0, -40)], up=125, name='Swing'),
 }
+# The shop's and the friends' pieces (D-130): a drawing each about its own ground, and how it stands.
+import glob
+decor_data = json.load(open('../data/decorations_v1.json', encoding='utf-8-sig'))['pieces']
+drawn = {os.path.basename(f)[:-4]: open(f, encoding='utf-8-sig').read() for f in sorted(glob.glob('../src/decor/*.svg'))}
+assert set(drawn) == set(decor_data), set(drawn) ^ set(decor_data)
+for name, svg in drawn.items():
+    d = decor_data[name]
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', svg, re.S).group(1)
+    assert not re.search(r'<(?!/?(?:path|rect|ellipse|circle|line|g)\b)', inner), name
+    DEFS[name] = re.sub(r'\s*\n\s*', '', inner)
+    x, y, w, h = d['shadow']
+    under[name] = [['shade', r3((w / 32, 0, 0, h / 32, x, y)), None, 1.0]]
+    l, t, r, b = d['solid']
+    seats = [tuple(s) for s in d['seats']]
+    wet = 'water' in d
+    # Only what can be sat on takes a kid that is dropped there: over its seats, and a little round it.
+    SEATS[name] = dict(solid=[l, t, r, b], drop=[l - 17, min(s[1] for s in seats) - 150, r + 17, 70] if seats else [0, 0, 0, 0],
+                       clip='decoration_splash' if wet else 'decoration_sitting', seats=seats, up=125 if len(seats) > 1 else 92, name=d['name'], **({'water': d['water']} if wet else {}))
 swing = next(q for q in objects if q['kind'] == 'swing')
 swing['solid'] = []
 # Saves count decorations by place in this list: the six of the map before keep theirs.

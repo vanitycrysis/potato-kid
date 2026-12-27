@@ -56,7 +56,8 @@ export function dropSlot(world: World, sites: readonly Site[], p: Point, except?
       const dist = Math.hypot(slot.x - p.x, slot.y - p.y);
       if (dist < bestD - EPS) [best, bestD] = [slot, dist];
     }
-    return best ? { site: i, slot: best } : null;
+    // Decorations stand close together (D-130): where this one is full, the next may reach here too.
+    if (best) return { site: i, slot: best };
   }
   return null;
 }

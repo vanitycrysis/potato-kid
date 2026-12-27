@@ -11,7 +11,7 @@ import type { Sheets } from './sheet';
 const ROWS = [
   { key: 'pantry', label: 'Pantry', icon: 'icon_pantry', as: 'wide' },
   { key: 'wishes', label: 'Wishes and clues', icon: 'icon_wish', as: 'wide' },
-  { key: 'decorations', label: 'Decorations', icon: 'icon_flower_bench', as: 'wide' },
+  { key: 'decorations', label: 'Decorations', icon: 'icon_decorations', as: 'wide' },
   { key: 'capacity', label: 'Capacity', icon: 'icon_capacity', as: 'card' },
   { key: 'bias', label: 'Spawn bias', icon: 'icon_bias', as: 'card' },
   { key: 'compendium', label: 'Compendium', icon: 'icon_compendium', as: 'card' },
