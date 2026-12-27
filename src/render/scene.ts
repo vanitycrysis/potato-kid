@@ -307,6 +307,7 @@ export class MapScene {
       camera: this.camera,
       cam: this.cam,
       screen: () => app.screen,
+      world: art.map.world,
       view: this.decorationsView,
       ground: this.mapView.ground.under,
       send: (c) => this.pending.push(c),

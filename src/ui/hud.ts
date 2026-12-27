@@ -34,7 +34,8 @@ import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
 import { DecoratingNote } from './decoratingNote';
 import { DecorationsPage } from './decorationsPage';
-import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow } from './friendship';
+import { keepsakeOf } from '../sim/decor';
+import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow, type KeepsakeRoute } from './friendship';
 import { StoryPage, type StorySnapshot } from './storyPage';
 import { WishesPage } from './wishesPage';
 import './hud.css';
@@ -224,6 +225,7 @@ export class Hud {
       scene,
       content,
       picture: (id, size) => this.decorations.picture(id, size),
+      top: () => this.top.getBoundingClientRect().bottom,
       browse: () => {
         this.decorating.end();
         this.notebook.openRow('decorations', this.trayCells.get('notebook')!, 0);
@@ -269,7 +271,20 @@ export class Hud {
       arrange: () => toMap(() => this.decorating.begin()),
       readOnly: () => this.save.readOnly,
     });
-    this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back));
+    const keepsake: KeepsakeRoute = (type, from) => {
+      const id = keepsakeOf(type);
+      const { decor } = scene.game.state;
+      if (!decor.owned[id]) return null;
+      return {
+        label: decor.placed.some((d) => d?.id === id) ? 'Find in garden' : 'Place in garden',
+        run: () => {
+          const { launcher, back } = from();
+          this.sheets.asPage(back);
+          this.decorations.open(launcher, undefined, id);
+        },
+      };
+    };
+    this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back), keepsake);
     this.storyPage = new StoryPage(content, this.sheets);
     // A tap on a kid opens its card (GUI_MVP §18.1). Closed, focus goes to the Dex control
     // (world kids are no focus targets); a read-only save can still browse it.
@@ -278,6 +293,7 @@ export class Hud {
       openFields: (launcher, back) => this.buildings.openFields(launcher, back),
     }, (launcher) => this.notebook.openRow('wishes', launcher, 0), {
       openStory: (type, launcher, back) => this.storyPage.open(type, launcher, back),
+      keepsake,
       openDex: (type, launcher) => this.dex.open(launcher, type),
     });
     scene.listenKidTap((kidId) => this.kidCard.open(kidId, dex));

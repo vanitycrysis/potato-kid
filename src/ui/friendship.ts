@@ -96,6 +96,12 @@ function doodle(type: KidId): { node: HTMLElement; draw(): void } | null {
   };
 }
 
+/**
+ * The way from a kind's page to its keepsake among the decorations, and back to that page as it was;
+ * null while the player can't place it.
+ */
+export type KeepsakeRoute = (type: KidId, from: () => { launcher: HTMLElement | null; back: { label: string; run: () => void } }) => { label: string; run: () => void } | null;
+
 export interface Friendship {
   readonly node: HTMLElement;
   update(): void;
@@ -105,7 +111,7 @@ export interface Friendship {
  * The Friendship section: hearts, how they fill, what they opened and the name of the next gift. It
  * follows the kind's points while it is open; a heart that fills meanwhile beats.
  */
-export function friendshipSection(o: { content: Content; type: KidId; name: string; points: () => number; openStory: () => void; seeInDex: (() => void) | null }): Friendship {
+export function friendshipSection(o: { content: Content; type: KidId; name: string; points: () => number; openStory: () => void; seeInDex: (() => void) | null; keepsake: () => { label: string; run: () => void } | null }): Friendship {
   const words = friendWords?.kinds[o.type];
   const node = el('section', 'friendship');
   const heading = el('button', 'friendship-heading', 'Friendship', icon('icon_next', '', 'friendship-more'));
@@ -174,7 +180,18 @@ export function friendshipSection(o: { content: Content; type: KidId; name: stri
       if (hearts >= 3 && words) buttons.push(button(fresh(3) ? 'New story' : 'My story', 'icon_story', `friendship-story${fresh(3) ? ' is-new' : ''}`, o.openStory));
       if (buttons.length) parts.push(el('div', 'friendship-actions', ...buttons));
       if (paper) parts.push(paper.node);
-      if (hearts >= 4 && words) parts.push(el('p', 'friendship-kept', icon('icon_keepsake', '', ''), el('span', '', el('strong', '', words.keepsake.name), ' · Garden keepsake')));
+      if (hearts >= 4 && words) {
+        const row = el('p', 'friendship-kept', icon('icon_keepsake', '', ''), el('span', '', el('strong', '', words.keepsake.name), ' · Garden keepsake'));
+        // Once it is drawn, it can stand in the garden.
+        const go = o.keepsake();
+        if (go) {
+          const b = el('button', 'ui-button ui-link friendship-see', go.label);
+          b.type = 'button';
+          b.addEventListener('click', go.run);
+          row.append(b);
+        }
+        parts.push(row);
+      }
       if (hearts >= 5) {
         const row = el('p', 'friendship-kept', framedKid(o.type), el('span', '', o.seeInDex ? 'Golden frame' : 'Golden frame · In the Dex'));
         if (o.seeInDex) {

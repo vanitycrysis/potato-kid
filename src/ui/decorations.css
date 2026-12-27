@@ -212,7 +212,14 @@
   color: var(--ui-muted);
   font-size: 18px;
 }
+/* Where the whole page scrolls, the button goes with it: it would cover the list. */
+.sheet[data-key='decorations'][data-tight='true'] .sheet-footer {
+  position: static;
+}
 @media (max-width: 350px) {
+  .decor-tab {
+    flex-basis: 40%;
+  }
   .decor-row {
     grid-template-columns: 1fr;
   }

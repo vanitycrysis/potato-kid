@@ -44,6 +44,8 @@ const DOWN_SECONDS = 0.11;
 const AWAY_SECONDS = 0.14;
 /** A finger held in the map's edge moves the map: the strip, the wait, and the speed (CSS px, seconds). */
 const EDGE = { strip: 28, wait: 0.25, speed: 160 };
+/** The most places asked about for a new piece, the nearest first. */
+const NEAREST = 400;
 const COLOURS = { yes: 0x236451, no: 0xa53f2c, cream: 0xfffcf0 };
 
 export interface DecoratingDeps {
@@ -53,6 +55,8 @@ export interface DecoratingDeps {
   camera: Container;
   cam: MapCamera;
   screen: () => { width: number; height: number };
+  /** The garden's size. */
+  world: readonly [number, number];
   view: DecorationsView;
   /** Under every kid: the footprint is drawn there. */
   ground: Container;
@@ -329,16 +333,27 @@ export class Decorating {
     if (this.edge >= EDGE.wait) cam.moveBy((dx * EDGE.speed * dt) / cam.zoom, (dy * EDGE.speed * dt) / cam.zoom);
   }
 
-  /** The nearest free ground to `c` that the view shows, or null. */
+  /**
+   * The nearest free ground to `c` where the whole piece is in view, or else the nearest in the
+   * garden, and the view goes there. Null: none near enough to look for.
+   */
   private freeNear(id: string, c: Point): Point | null {
-    const { cam, camera, game } = this.deps;
+    const { cam, camera, game, world } = this.deps;
     const { width, height } = this.deps.screen();
-    const [a, z] = [camera.toLocal({ x: 24, y: cam.insets.top + 24 }), camera.toLocal({ x: width - 24, y: height - cam.insets.bottom - 24 })];
     const b = this.deps.view.boundsOf(id);
-    const spots: Point[] = [];
-    for (let y = Math.max(a.y - b.top, a.y); y <= z.y; y += 40) for (let x = a.x - b.left; x <= z.x - b.right; x += 40) spots.push({ x: Math.round(x), y: Math.round(y) });
-    spots.sort((p, q) => Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y));
-    return spots.find((p) => game.decorMisfit(id, p.x, p.y) === null) ?? null;
+    // The search has to end soon where nothing fits: only so many places, the nearest first.
+    const search = (left: number, top: number, right: number, bottom: number, step: number) => {
+      const spots: Point[] = [];
+      for (let y = top - b.top; y <= bottom; y += step) for (let x = left - b.left; x <= right - b.right; x += step) spots.push({ x: Math.round(x), y: Math.round(y) });
+      spots.sort((p, q) => Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y));
+      return spots.slice(0, NEAREST).find((p) => game.decorMisfit(id, p.x, p.y) === null) ?? null;
+    };
+    const [a, z] = [camera.toLocal({ x: 24, y: cam.insets.top + 24 }), camera.toLocal({ x: width - 24, y: height - cam.insets.bottom - 24 })];
+    const seen = search(a.x, a.y, z.x, z.y, 40);
+    if (seen) return seen;
+    const far = search(0, 0, world[0], world[1], 80);
+    if (far) cam.zoomAround({ x: far.x, y: far.y + b.top / 2 }, cam.factor);
+    return far;
   }
 
   /** Its solid ground: outlined where it may stand, broken and hatched where not. */

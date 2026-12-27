@@ -9,7 +9,7 @@ import type { BuildingSheets } from './buildings';
 import { el, icon, tierLabel } from './dom';
 import { grantedParts, myWish, type Granted } from './wishCards';
 import { refusalText } from './feedback';
-import { friendshipSection, giftName } from './friendship';
+import { friendshipSection, giftName, type KeepsakeRoute } from './friendship';
 import { formatDuration, formatExact, formatRate, formatTimeLeft } from './format';
 import type { PlantingNotes } from './plantingNotes';
 import { chosenPlotRefusal, kindMark, plotRoute } from './plotRoute';
@@ -121,6 +121,7 @@ export class KidCard {
     /** A kind's story, with the way back to this card; and the kind in the Dex, for its golden frame (D-130). */
     private readonly friendRoutes: {
       openStory: (type: KidId, launcher: HTMLElement | null, back: { label: string; run: () => void }) => void;
+      keepsake: KeepsakeRoute;
       openDex: (type: KidId, launcher: HTMLElement | null) => void;
     },
   ) {
@@ -509,6 +510,14 @@ export class KidCard {
         this.friendRoutes.openStory(type, launcher, { label: this.displayName(), run: () => snap && this.restore(snap, launcher, scroll) });
       },
       seeInDex: () => this.friendRoutes.openDex(type, this.launcher),
+      keepsake: () => {
+        const snap = this.snapshot();
+        const launcher = this.launcher;
+        return this.friendRoutes.keepsake(type, () => {
+          const scroll = this.sheets.snapshot()?.scrollTop ?? 0;
+          return { launcher, back: { label: this.displayName(), run: () => snap && this.restore(snap, launcher, scroll) } };
+        });
+      },
     });
 
     // Planting (§15.6): what it does, then Choose a plot, in this sheet.

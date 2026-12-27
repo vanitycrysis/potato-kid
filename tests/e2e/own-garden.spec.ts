@@ -224,3 +224,74 @@ test('the four new pieces stand in the garden with kids on them', async ({ page 
   await frames(page, 30);
   await shot(page, 'own-22-pieces');
 });
+
+for (const [width, height] of [[320, 568], [640, 360], [915, 412]] as const) {
+  test(`${width}x${height}: the page and the note stay on the screen, and the piece in sight`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await boot(page, '?seed=3&debug=1&calm=1');
+    await page.evaluate(() => {
+      window.__PK__!.debugGive!({ materials: 1e4 });
+      window.__PK__!.centerOn(1000, 2600);
+    });
+    await page.locator('[data-nav=notebook]').click();
+    await page.locator('.notebook-row[data-row=decorations]').click();
+    const book = page.getByRole('dialog', { name: 'Decorations' });
+    await expect(book.locator('.decor-row').first()).toBeVisible();
+    expect(await book.evaluate((b) => [...b.querySelectorAll('.decor-row, .decor-tabs, .decor-search')].every((r) => r.scrollWidth <= r.clientWidth + 1 && r.getBoundingClientRect().right <= innerWidth))).toBe(true);
+    await page.waitForTimeout(700);
+    await shot(page, `own-30-page-${width}`);
+    await book.getByRole('button', { name: 'Buy Rose pavilion for 2,592 Materials' }).click();
+    const note = page.getByRole('region', { name: 'Decorating' });
+    await expect(note).toBeVisible();
+    await frames(page, 5);
+    await shot(page, `own-31-note-${width}`);
+    const n = (await note.boundingBox())!;
+    const hud = (await page.locator('.hud').boundingBox())!;
+    expect(n.x).toBeGreaterThanOrEqual(0);
+    expect(n.x + n.width).toBeLessThanOrEqual(width);
+    expect(n.y + n.height).toBeLessThanOrEqual(height);
+    expect(n.y).toBeGreaterThan(hud.y + hud.height + 44);
+    const at = await page.evaluate(() => { const h = window.__PK__!.hand()!; return window.__PK__!.worldToScreen(h.x, h.y); });
+    expect(at.y).toBeLessThan(n.y);
+    expect(at.y).toBeGreaterThan(hud.y + hud.height);
+    // It is shown where it may stand, wherever the nearest such ground is.
+    await expect(note.locator('.decorating-status')).not.toHaveClass(/is-no/);
+    // Back: to the page it came from, and nothing was bought.
+    await note.getByRole('button', { name: 'Cancel' }).click();
+    await expect(book).toBeVisible();
+    expect(await page.evaluate(() => window.__PK__!.garden().length)).toBe(7);
+  });
+}
+
+test('a full garden says so, and Back leads out one step at a time', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1&open=1');
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 1e6 }));
+  // Pots, row by row, wherever one fits.
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    for (let y = 1000; y < 4900; y += 130) for (let x = 400; x < 2800; x += 260) pk.debugCommand!({ type: 'placeDecoration', id: 'daisy_pot', x, y, buy: true });
+  });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden().filter(Boolean).length)).toBe(40);
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  const book = page.getByRole('dialog', { name: 'Decorations' });
+  await expect(book.locator('.decor-count')).toHaveText('40 of 40 in the garden');
+  await book.getByRole('button', { name: 'Shop', exact: true }).click();
+  await book.getByRole('button', { name: 'Buy Toadstool for 72 Materials' }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  await expect(note).toContainText('40 of 40 in the garden');
+  await shot(page, 'own-40-full');
+  await note.getByRole('button', { name: 'Choose on map' }).click();
+  await expect(note).toContainText('Tap a decoration to move it or put it away.');
+  await note.getByRole('button', { name: 'Browse · 40/40' }).click();
+  await book.getByRole('button', { name: 'All', exact: true }).click();
+  await book.getByRole('button', { name: 'Find Daisy pot in the garden' }).click();
+  await note.getByRole('button', { name: 'Next · 1 of 33' }).click();
+  await expect(note.getByRole('button', { name: 'Next · 2 of 33' })).toBeVisible();
+  const back = () => page.evaluate(() => window.__PK__!.debugBack!());
+  expect(await back()).toBe(true);
+  await expect(note).toContainText('Decorating');
+  expect(await back()).toBe(true);
+  await expect(note).toBeHidden();
+  expect(await back()).toBe(false);
+});

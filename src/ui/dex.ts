@@ -8,7 +8,7 @@ import { BookTurn, type Way } from './bookTurn';
 import { el, icon, shortName, tierLabel, tierName } from './dom';
 import { homeSection, type HomeSection } from './dexHome';
 import { heartsFor } from '../sim/friendship';
-import { friendshipSection, heartsRow, type Friendship } from './friendship';
+import { friendshipSection, heartsRow, type Friendship, type KeepsakeRoute } from './friendship';
 import { formatRate } from './format';
 import { besideFacts, LazyPortraits, portrait, withSleeve } from './portrait';
 import { SCROLLER_CHANGE, type OpenSheet, type Sheets } from './sheet';
@@ -119,6 +119,7 @@ export class Dex {
     private readonly openKidsOnMap: (launcher: HTMLElement | null, back: { label: string; run: () => void }) => void = () => {},
     /** A kind's story, with the way back to its detail (D-130). */
     private readonly openStory: (type: KidId, launcher: HTMLElement | null, back: { label: string; run: () => void }) => void = () => {},
+    private readonly keepsake: KeepsakeRoute = () => null,
   ) {}
 
   /** What opened the Dex: focus returns there when it, or a kid card it opened, closes. */
@@ -601,6 +602,12 @@ export class Dex {
         this.openStory(type, launcher, { label: k.name, run: () => this.open(launcher) });
       },
       seeInDex: null,
+      keepsake: () =>
+        this.keepsake(type, () => {
+          this.remember();
+          const launcher = this.launcher;
+          return { launcher, back: { label: k.name, run: () => this.open(launcher) } };
+        }),
     });
     p.friendship = {
       node: friendship.node,

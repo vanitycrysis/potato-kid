@@ -22,6 +22,8 @@ export interface NoteDeps {
   scene: MapScene;
   content: Content;
   picture: (id: string, size: readonly [number, number]) => HTMLElement;
+  /** Where the map begins under the counters, CSS px. */
+  top: () => number;
   /** Back to the book. */
   browse: () => void;
   /** The mode began or ended, or the note's height changed. */
@@ -293,7 +295,8 @@ export class DecoratingNote {
       if (this.sign.textContent !== mark) this.sign.textContent = mark;
       const y = b.top + (b.bottom - b.top) * 0.4 - SIGN / 2;
       put(this.sign, b.right + SIGN + 4 > window.innerWidth ? b.left - SIGN + 4 : b.right - 4, y);
-      put(this.tip, (b.left + b.right) / 2, b.top - 38);
+      // Under the counters, however high the piece reaches.
+      put(this.tip, (b.left + b.right) / 2, Math.max(b.top - 38, this.deps.top() + 6));
     }
   }
 
