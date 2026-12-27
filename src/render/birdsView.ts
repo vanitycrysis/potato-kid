@@ -46,7 +46,7 @@ class Drawn {
   /** Its picture's pixels, read only when a kid's face is somewhere under it. */
   private pixels: Uint8ClampedArray | null = null;
 
-  constructor(readonly place: Spot) {
+  constructor(private place: Spot) {
     this.cover = {
       nodes: [this.sprite],
       x: place.x,
@@ -54,6 +54,13 @@ class Drawn {
       sides: { left: 0, top: 0, right: 0, bottom: 0 },
       shapes: [(x, y) => this.solid(this.cover.x + x, this.cover.y + y)],
     };
+  }
+
+  /** Its place is elsewhere now. */
+  settle(place: Spot): void {
+    this.hide();
+    this.place = place;
+    [this.cover.x, this.cover.y] = [place.x, place.y];
   }
 
   hide(): void {
@@ -175,24 +182,28 @@ function paint(c: CanvasRenderingContext2D, b: Bird): void {
 
 /** The map's soft shadow at a robin's feet, as Astra drew it: half its width and height, and how far above them. */
 const SHADOW = { rx: 73.8, ry: 16.8, y: -3 };
-/** The lawn the two hop on, where nothing stands. */
+/** World units a robin keeps between itself and a decoration's ground. */
+const ROOM = 50;
+/** The lawn the two hop on, where nothing stands at first. */
 const LAWN = { x: 1385, y: 2999 };
 
-/** Where the robins live on this map: its bird bath, its birdhouse and the lawn. */
+/** Where the robins live on this map: its birdhouse and the lawn. The bath's robin goes with the bath (`settle`). */
 export function birdPlaces(map: MapData): BirdPlaces {
   const at = (o: Spot | undefined) => (o ? { x: o.x, y: o.y } : LAWN);
-  return { bath: at(map.decorations.find((d) => d.definition === 'bird_bath')), house: at(map.objects.find((o) => o.kind === 'birdhouse')), grass: LAWN };
+  return { house: at(map.objects.find((o) => o.kind === 'birdhouse')), grass: LAWN };
 }
 
 export interface BirdPlaces {
-  bath: Spot;
   house: Spot;
   grass: Spot;
 }
 
 export class BirdsView {
-  private readonly bath: { visitor: Visitor; drawn: Drawn };
-  private readonly grass: { visitor: Visitor; drawn: Drawn; shadow: Sprite; size: Spot }[];
+  /** The visitor: null while no bird bath stands anywhere. */
+  private readonly bath: { visitor: Visitor | null; drawn: Drawn };
+  /** The first garden is there from the start; what stands later, the player put there. */
+  private settled = false;
+  private readonly grass: { visitor: Visitor; drawn: Drawn; shadow: Sprite; size: Spot; shut: boolean }[];
   private readonly lodger: { lodger: Lodger; drawn: Drawn };
 
   constructor(
@@ -211,29 +222,46 @@ export class BirdsView {
       addCover(drawn.cover);
       return drawn;
     };
-    // Two rounds at the bath and it is off for a while; the pair in the grass stays until someone comes.
-    this.bath = { visitor: new Visitor('birds-bath', places.bath, 0, 2), drawn: make(places.bath) };
+    this.bath = { visitor: null, drawn: make(places.grass) };
+    // The pair in the grass stays until someone comes.
     this.grass = [0, 1].map((i) => {
       const shadow = makeShadow();
       shadow.visible = false;
       ground.addChild(shadow);
       const { width, height } = shadow;
-      return { visitor: new Visitor('birds-grass', places.grass, i), drawn: make(places.grass), shadow, size: { x: (2 * SHADOW.rx) / width, y: (2 * SHADOW.ry) / height } };
+      return { visitor: new Visitor('birds-grass', places.grass, i), drawn: make(places.grass), shadow, size: { x: (2 * SHADOW.rx) / width, y: (2 * SHADOW.ry) / height }, shut: false };
     });
     this.lodger = { lodger: new Lodger(places.house), drawn: make(places.house) };
+  }
+
+  /** The garden has changed (D-130): `bath`, where a bird bath stands, if one does, and the ground of everything that stands. */
+  settle(bath: Spot | null, grounds: readonly { minX: number; minY: number; maxX: number; maxY: number }[]): void {
+    const was = this.bath.visitor?.place;
+    if (bath?.x !== was?.x || bath?.y !== was?.y) {
+      // Two rounds at the bath and it is off for a while.
+      this.bath.visitor = bath && new Visitor('birds-bath', { x: bath.x, y: bath.y }, 0, 2);
+      if (this.settled) this.bath.visitor?.come();
+      this.bath.drawn.settle(bath ?? LAWN);
+    }
+    this.settled = true;
+    for (const g of this.grass) {
+      const [x, y] = [g.visitor.place.x + g.visitor.home.x, g.visitor.place.y];
+      g.shut = grounds.some((b) => x > b.minX - ROOM && x < b.maxX + ROOM && y > b.minY - ROOM && y < b.maxY + ROOM);
+    }
   }
 
   /** One frame. `zoom`: screen px per world unit; `kids`: where kids stand, or are held; `still`: reduced motion. */
   update(dt: number, view: View, zoom: number, kids: readonly Spot[], still: boolean): void {
     const scale = Math.min(SHARPEST, Math.max(STEP, Math.ceil(zoom / STEP) * STEP));
     const { bath, lodger } = this;
-    const b = bath.visitor.update(dt, view, kids, still);
-    if (b) {
+    const b = bath.visitor?.update(dt, view, kids, still);
+    if (b && bath.visitor) {
       const there = bath.visitor.doing === 'there' || still;
       bath.drawn.show(b, there ? BATH : null, scale, view, over(b, there, bath.visitor.place.y));
     } else bath.drawn.hide();
     for (const [i, g] of this.grass.entries()) {
-      const bird = g.visitor.update(dt, view, kids, still);
+      // Something stands where it would hop: as good as somebody.
+      const bird = g.visitor.update(dt, view, g.shut ? [g.visitor.place, ...kids] : kids, still);
       g.shadow.visible = bird !== null;
       if (!bird) {
         g.drawn.hide();
@@ -259,7 +287,7 @@ export class BirdsView {
   /** Test hook: what each robin does, and whether it is drawn. */
   shown(): { place: 'bath' | 'grass' | 'house'; doing: string; visible: boolean }[] {
     return [
-      { place: 'bath', doing: this.bath.visitor.doing, visible: this.bath.drawn.sprite.visible },
+      { place: 'bath', doing: this.bath.visitor?.doing ?? 'away', visible: this.bath.drawn.sprite.visible },
       ...this.grass.map((g) => ({ place: 'grass' as const, doing: g.visitor.doing, visible: g.drawn.sprite.visible })),
       { place: 'house', doing: 'there', visible: this.lodger.drawn.sprite.visible },
     ];

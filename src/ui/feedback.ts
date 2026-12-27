@@ -164,10 +164,11 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
     case 'cost':
       return currency === 'materials' ? 'Not enough Materials.' : currency === 'potatokens' ? 'Not enough Potatokens.' : 'Not enough currency.';
     case 'maxLevel':
-      return 'This building is fully upgraded.';
+      return command === 'buyDecoration' ? 'You have as many of these as the garden needs.' : 'This building is fully upgraded.';
     case 'full':
       return 'Garden is full. Make room for a kid.';
     case 'noRoom':
+      if (command === 'placeDecoration' || command === 'moveDecoration') return 'It doesn\'t fit there. Try more open ground.';
       // A ready plot's tap (D-088, §27.6).
       return command === 'harvest' ? 'No clear spot near the Garden. Try again after kids move.' : 'No clear spot by the Garden. Move a kid aside.';
     case 'locked':

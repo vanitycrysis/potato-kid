@@ -64,8 +64,14 @@ export class Visitor {
     private readonly stays = 0,
   ) {}
 
+  /** It isn't there yet: it comes flying, even with everybody watching. */
+  come(): this {
+    this.started = true;
+    return this;
+  }
+
   /** Where it stands at the start of its loop, and how it faces. */
-  private get home(): RobinPose {
+  get home(): RobinPose {
     return robin(this.scene, 0, this.i);
   }
 

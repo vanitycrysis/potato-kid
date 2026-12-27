@@ -1,10 +1,11 @@
 import { type Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
-import type { MapData, Placed } from '../content/artData';
+import type { Placed } from '../content/artData';
+import type { PlacedDecor } from '../sim/decor';
 import { ropeBow, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, splashRing, swinging, waterRing, type Weight } from './breeze';
 import { Bending, coverOf, type Cover } from './scenery';
 import { gridTriangles, type Sheet } from './sheet';
 
-// The decorations kids use (D-090), as Applebrook has them. Each stands among the kids at its
+// The decorations of the player's garden (D-090, D-130), wherever they stand now. Each stands among the kids at its
 // ground: a walker behind it is covered and one in front is not. A kid in a slot draws over it; one
 // in water shows only down to the ring it makes there. The swing goes with whoever rides it.
 
@@ -82,121 +83,157 @@ export function swingNext(much: number, dt: number, on: { rider: Standing; other
   return on ? Math.min(eased, swingRoom(on.rider, on.others.filter((o) => !o.held))) : eased;
 }
 
-export class DecorationsView {
-  private readonly depths: number[] = [];
-  /** Each slot's water, by site and slot, made when first needed. */
-  private readonly baths = new Map<string, Bath>();
-  private readonly bends: Bending[] = [];
-  private readonly floating: { node: Sprite; y: number }[] = [];
-  private readonly rings: Sprite[] = [];
-  private swing: { site: number; x: number; y: number; seat: Sprite; ropes: Mesh<MeshGeometry>[]; much: number } | null = null;
-  private pose = { x: 0, y: 0, k: 1, lean: 0, squash: 0, shift: 0 };
+/** The swing as it hangs and goes. */
+interface Swing {
+  x: number;
+  y: number;
+  seat: Sprite;
+  ropes: Mesh<MeshGeometry>[];
+  much: number;
+  /** How its rider moves with it now. */
+  pose: { x: number; y: number; k: number } & Weight;
+}
+
+/** What draws one decoration where it stands, and what of it can hide a kid. */
+class Piece {
+  readonly bends: Bending[] = [];
+  readonly floating: { node: Sprite; y: number }[] = [];
+  readonly rings: Sprite[] = [];
+  readonly covers: Cover[] = [];
+  readonly swing: Swing | null = null;
+  private readonly nodes: Container[] = [];
 
   constructor(
-    map: MapData,
+    /** The decoration it draws: another object in its place is another piece. */
+    readonly of: PlacedDecor,
     private readonly sheet: Sheet,
-    /** The sorted layer kids are in. */
-    private readonly kidLayer: Container,
-    /** Takes what can hide a kid behind it. */
-    addCover: (c: Cover) => void,
+    private readonly layer: Container,
+    private readonly site: number,
+    ground: Container,
   ) {
-    map.decorations.forEach((d, site) => {
-      this.depths.push(d.y);
-      const add = (part: string, depth: number) => {
-        const s = sheet.sprite(part);
-        s.position.set(d.x, d.y);
-        s.zIndex = d.y + depth;
-        kidLayer.addChild(s);
-        return s;
-      };
-      const drawn: Container[] = [add(d.definition, 0)];
-      const covers: { name: string; at: Placed }[] = [{ name: d.definition, at: [1, 0, 0, 1, 0, 0] }];
-      const cover = () => addCover(coverOf(sheet, drawn, d.x, d.y, covers, site));
-      if (d.definition === 'shallow_pond') this.furnishPond(d.x, d.y, site, addCover);
-      if (d.definition !== 'swing') return cover();
+    const { id, x, y } = of;
+    const shadow = sheet.shadow(id);
+    shadow.position.set(x, y);
+    ground.addChild(shadow);
+    this.nodes.push(shadow);
+    const drawn: Container[] = [this.add(sheet.sprite(id), x, y, 0)];
+    const parts: { name: string; at: Placed }[] = [{ name: id, at: [1, 0, 0, 1, 0, 0] }];
+    if (id === 'shallow_pond') this.furnishPond();
+    if (id === 'swing') {
       const ropes = [-1, 1].map(() => {
-        const g = ropeGeometry(sheet);
-        const rope = new Mesh({ geometry: g, texture: sheet.texture });
+        const rope = new Mesh({ geometry: ropeGeometry(sheet), texture: sheet.texture });
         rope.eventMode = 'none';
-        rope.zIndex = d.y + 0.1;
-        kidLayer.addChild(rope);
-        return rope;
+        return this.add(rope, 0, 0, 0.1, y);
       });
-      this.swing = { site, x: d.x, y: d.y, seat: add('swing_seat', 0.11), ropes, much: IDLE };
-      this.placeSwing(0);
-      drawn.push(this.swing.seat, ...ropes);
-      covers.push({ name: 'swing_seat', at: [1, 0, 0, 1, 0, SEAT_Y] });
+      const seat = this.add(sheet.sprite('swing_seat'), x, y, 0.11);
+      this.swing = { x, y, seat, ropes, much: IDLE, pose: { x: 0, y: 0, k: 1, lean: 0, squash: 0, shift: 0 } };
+      placeSwing(this.swing, 0);
+      drawn.push(seat, ...ropes);
+      parts.push({ name: 'swing_seat', at: [1, 0, 0, 1, 0, SEAT_Y] });
       // The ropes as they hang; they sway a little about that.
       const rope = sheet.bounds('swing_rope');
       const long = (SEAT_Y - 12 - HOOK.y) / (rope.bottom - rope.top);
-      for (const side of [-1, 1]) for (const sway of [-4, 0, 4]) covers.push({ name: 'swing_rope', at: [1, 0, 0, long, side * HOOK.x + sway, HOOK.y - rope.top * long] });
-      cover();
-    });
+      for (const side of [-1, 1]) for (const sway of [-4, 0, 4]) parts.push({ name: 'swing_rope', at: [1, 0, 0, long, side * HOOK.x + sway, HOOK.y - rope.top * long] });
+    }
+    this.covers.push(coverOf(sheet, drawn, x, y, parts, site));
   }
 
-  private furnishPond(x: number, y: number, site: number, addCover: (c: Cover) => void): void {
-    const put = (name: string, [dx, dy]: readonly [number, number], depth: number) => {
-      const node = this.sheet.sprite(name);
-      node.position.set(x + dx, y + dy);
-      node.zIndex = y + depth;
-      this.kidLayer.addChild(node);
-      return node;
-    };
+  /** Puts `node` at (x, y), `depth` in front of that ground. */
+  private add<T extends Container>(node: T, x: number, y: number, depth: number, ground = y): T {
+    node.position.set(x, y);
+    node.zIndex = ground + depth;
+    this.layer.addChild(node);
+    this.nodes.push(node);
+    return node;
+  }
+
+  private furnishPond(): void {
+    const { x, y } = this.of;
+    const put = (name: string, [dx, dy]: readonly [number, number], depth: number) => this.add(this.sheet.sprite(name), x + dx, y + dy, depth, y);
     this.rings.push(put('pond_ring', POND.ring, 0.01));
     for (const at of POND.lilies) this.floating.push({ node: put('pond_lily', at, 0.02), y: y + at[1] });
     this.floating.push({ node: put('pond_flower', POND.flower, 0.03), y: y + POND.flower[1] });
     for (const [plants, depth] of [[POND.behind, 0.04], [POND.before, 0.35]] as const) {
       for (const p of plants) {
         const part = { ...p, at: [...p.at] as Placed };
-        const b = new Bending(this.sheet, [part], x, y);
-        b.mesh.zIndex = y + depth;
-        this.kidLayer.addChild(b.mesh);
-        this.bends.push(b);
-        addCover(coverOf(this.sheet, [b.mesh], x, y, [part], site));
+        const bending = new Bending(this.sheet, [part], x, y);
+        this.bends.push(bending);
+        this.covers.push(coverOf(this.sheet, [this.add(bending.mesh, x, y, depth)], x, y, [part], this.site));
       }
     }
   }
 
-  /** Where a kid in slot `order` (0, 1) of site `site` sorts among the kids. */
-  slotDepth(site: number, order: number): number {
-    return (this.depths[site] ?? 0) + 0.2 + order * 0.01;
+  destroy(): void {
+    for (const node of this.nodes) {
+      // A mesh's geometry is its own; every texture is the map's sheet.
+      if (node instanceof Mesh) node.geometry.destroy();
+      node.destroy({ children: true });
+    }
+  }
+}
+
+export class DecorationsView {
+  /** By place, as the game's list has them. */
+  private readonly pieces: (Piece | null)[] = [];
+  /** Each slot's water, by site and slot, made when first needed. */
+  private readonly baths = new Map<string, Bath>();
+
+  constructor(
+    private readonly sheet: Sheet,
+    /** The sorted layer kids are in. */
+    private readonly kidLayer: Container,
+    /** Where shadows lie: under every kid. */
+    private readonly ground: Container,
+    /** What can hide a kid behind it. */
+    private readonly covers: { addCover: (c: Cover) => void; removeCover: (c: Cover) => void },
+  ) {}
+
+  /** Draws what stands in the garden now (D-130). Whether anything has changed since the last time. */
+  follow(placed: readonly (PlacedDecor | null)[]): boolean {
+    let changed = false;
+    for (let site = 0; site < Math.max(placed.length, this.pieces.length); site++) {
+      const [is, was] = [placed[site] ?? null, this.pieces[site] ?? null];
+      if ((was?.of ?? null) === is) continue;
+      changed = true;
+      if (was) {
+        for (const c of was.covers) this.covers.removeCover(c);
+        was.destroy();
+      }
+      const piece = is ? new Piece(is, this.sheet, this.kidLayer, site, this.ground) : null;
+      for (const c of piece?.covers ?? []) this.covers.addCover(c);
+      this.pieces[site] = piece;
+    }
+    return changed;
   }
 
-  /** One frame of the swing and the pond, at `t` seconds (null: still); `riding`: who sits on it, and everybody else. */
+  /** Where a kid in slot `order` (0, 1) of site `site` sorts among the kids. */
+  slotDepth(site: number, order: number): number {
+    return (this.pieces[site]?.of.y ?? 0) + 0.2 + order * 0.01;
+  }
+
+  /** One frame of the swings and ponds, at `t` seconds (null: still); `riding`: who sits on one, and everybody else. */
   update(t: number | null, dt: number, riding: (site: number) => { rider: Standing; others: readonly Standing[] } | null): void {
     for (const b of this.baths.values()) b.used = false;
     if (t === null) return;
-    for (const b of this.bends) b.update(t);
-    this.floating.forEach(({ node, y }, i) => (node.y = y + 2 * Math.sin((2 * Math.PI * t) / SPLASH_SECONDS + Math.min(i, 3))));
-    for (const r of this.rings) {
-      const age = (t / RING_SECONDS) % 1;
-      r.scale.set(0.7 + 0.38 * (1 - (1 - age) ** 1.5));
-      r.alpha = Math.sin(Math.PI * age) ** 1.4;
+    for (const [site, piece] of this.pieces.entries()) {
+      if (!piece) continue;
+      for (const b of piece.bends) b.update(t);
+      piece.floating.forEach(({ node, y }, i) => (node.y = y + 2 * Math.sin((2 * Math.PI * t) / SPLASH_SECONDS + Math.min(i, 3))));
+      for (const r of piece.rings) {
+        const age = (t / RING_SECONDS) % 1;
+        r.scale.set(0.7 + 0.38 * (1 - (1 - age) ** 1.5));
+        r.alpha = Math.sin(Math.PI * age) ** 1.4;
+      }
+      const s = piece.swing;
+      if (!s) continue;
+      s.much = swingNext(s.much, dt, riding(site));
+      placeSwing(s, t);
     }
-    const s = this.swing;
-    if (!s) return;
-    s.much = swingNext(s.much, dt, riding(s.site));
-    this.placeSwing(t);
   }
 
   /** How a kid seated at `site` moves with it now, or null where it sits still. */
   ride(site: number): ({ x: number; y: number; k: number } & Weight) | null {
-    return this.swing?.site === site ? this.pose : null;
-  }
-
-  private placeSwing(t: number): void {
-    const s = this.swing!;
-    const full = swinging(t);
-    const much = s.much;
-    this.pose = { x: full.x * much, y: full.y * much, k: 1 + (full.k - 1) * much, lean: full.lean * much, squash: full.squash * much, shift: 0 };
-    const { x, y, k, lean } = this.pose;
-    s.seat.position.set(s.x + x, s.y + SEAT_Y + y);
-    s.seat.scale.set(k);
-    s.seat.rotation = lean * 0.4;
-    s.ropes.forEach((rope, i) => {
-      const side = i ? 1 : -1;
-      hang(rope, s.x + side * HOOK.x, s.y + HOOK.y, s.x + x + side * HOOK.x * k, s.y + SEAT_Y - 12 + y, (u) => ropeBow(t, u, side) * much);
-    });
+    return this.pieces[site]?.swing?.pose ?? null;
   }
 
   /**
@@ -214,6 +251,21 @@ export class DecorationsView {
   settle(): void {
     for (const b of this.baths.values()) if (!b.used) b.leave();
   }
+}
+
+/** The swing `t` seconds into its round, as far as it goes now. */
+function placeSwing(s: Swing, t: number): void {
+  const full = swinging(t);
+  const { much } = s;
+  s.pose = { x: full.x * much, y: full.y * much, k: 1 + (full.k - 1) * much, lean: full.lean * much, squash: full.squash * much, shift: 0 };
+  const { x, y, k, lean } = s.pose;
+  s.seat.position.set(s.x + x, s.y + SEAT_Y + y);
+  s.seat.scale.set(k);
+  s.seat.rotation = lean * 0.4;
+  s.ropes.forEach((rope, i) => {
+    const side = i ? 1 : -1;
+    hang(rope, s.x + side * HOOK.x, s.y + HOOK.y, s.x + x + side * HOOK.x * k, s.y + SEAT_Y - 12 + y, (u) => ropeBow(t, u, side) * much);
+  });
 }
 
 /** The water about one kid in it: a ring, the drops it throws up, and the edge it is hidden below. */

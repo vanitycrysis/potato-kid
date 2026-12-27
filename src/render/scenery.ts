@@ -151,6 +151,12 @@ export class Scenery {
     this.extra.push(c);
   }
 
+  /** What it was is gone: put away, or standing elsewhere. */
+  removeCover(c: Cover): void {
+    const i = this.extra.indexOf(c);
+    if (i >= 0) this.extra.splice(i, 1);
+  }
+
   /** What is drawn of the thing at (x, y): a robin in the birdhouse fades with it. */
   at(x: number, y: number): Container | undefined {
     return this.things.find((s) => s.cover.x === x && s.cover.y === y && s.hides)?.cover.nodes[0];

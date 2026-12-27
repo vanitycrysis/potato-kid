@@ -233,6 +233,8 @@ def alias(name):
 
 
 shadows = []
+# The swing's are its own: it is the player's to move, as the other decorations are (D-130).
+under_swing = []
 # Moved a step aside: the bush left of the flower bench stood on the way to its left seat.
 ASIDE = {(322, 3804): (-17, 0)}
 for p in ns['PLACED']:
@@ -255,7 +257,9 @@ for p in ns['PLACED']:
     placed = mul((p['k'] * math.cos(math.radians(p['t'])), 0, 0, p['k'], 0, 0), ID)
     own = [(n, m, c, a) for n, m, c, a in parts if n != 'shade']
     for n, m, c, a in parts:
-        if n == 'shade':
+        if n == 'shade' and lib.get(at) == 'swing':
+            under_swing.append(['shade', r3(mul((p['k'], 0, 0, p['k'], 0, 0), m)), None, round(a, 3)])
+        elif n == 'shade':
             shadows.append(['shade', r3(mul((p['k'], 0, 0, p['k'], p['x'], p['y']), m)), None, round(a, 3)])
     kind = 'plant'
     if left:
@@ -419,8 +423,8 @@ for food in ('apple', 'berry_jam', 'cheese', 'cocoa', 'cracker', 'pickle', 'soup
 DEFS['crop_foot'] = o['e'](0, 5, 38, 8, '915133')
 for name, fn in (('bench', lambda: o['bench']()), ('flower_bench', lambda: o['bench'](True)), ('bird_bath', o['bath']), ('picnic_blanket', o['rug']), ('shallow_pond', lambda: o['pond'](1)), ('sitting_log', o['log'])):
     DEFS[name] = bare(fn())
-    for d in (d for d in decorations if d['definition'] == name):
-        shadows += shades(fn(), d['x'], d['y'], d['scale'])
+    under[name] = shades(fn())
+under['swing'] = under_swing
 # What swings, apart from what holds it.
 whole = bare(o['swing'](0))
 DEFS['swing'] = o['line']('M-193 0 l36 -264 35 260', o['D'], 21) + o['line']('M-193 0 l36 -264 35 260', o['H'], 11) + o['line']('M121 0 l36 -264 35 260', o['D'], 21) + o['line']('M121 0 l36 -264 35 260', o['H'], 11) + o['r'](-184, -278, 368, 27, 9, o['P']) + ''.join(o['dot'](q, -248, 7, o['H'], o['D']) for q in (-69, 69)) + expand(g(o['bed'](7), -206, -2, .39))

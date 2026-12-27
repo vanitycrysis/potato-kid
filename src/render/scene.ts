@@ -295,7 +295,7 @@ export class MapScene {
           return false;
         }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
-    this.decorationsView = new DecorationsView(art.map, sheet, this.kidLayer, (c) => this.mapView.scenery.addCover(c));
+    this.decorationsView = new DecorationsView(sheet, this.kidLayer, this.mapView.ground.under, this.mapView.scenery);
     this.birdsView = new BirdsView(
       birdPlaces(art.map),
       () => sheet.sprite('shade'),
@@ -543,7 +543,7 @@ export class MapScene {
   command(
     cmd: Extract<
       Command,
-      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' }
+      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'buyDecoration' | 'placeDecoration' | 'moveDecoration' | 'storeDecoration' }
     >,
   ): void {
     this.pending.push(cmd);
@@ -1421,6 +1421,16 @@ export class MapScene {
     if (this.kidTap && (performance.now() - this.kidTap.t > TAP_MS || this.cam.key() !== this.kidTap.view)) this.promoteToDrag();
   }
 
+  /** Draws the decorations where they stand now (D-130); the robins mind them too. */
+  private followGarden(): void {
+    const { decor, world } = this.game.state;
+    if (!this.decorationsView.follow(decor.placed)) return;
+    this.birdsView.settle(
+      decor.placed.find((p) => p?.id === 'bird_bath') ?? null,
+      world.obstacles.filter((o) => o.site !== undefined).map((o) => o.box),
+    );
+  }
+
   private frame(dt: number): void {
     this.clock += dt * 1000;
     this.promoteExpiredTap();
@@ -1439,6 +1449,7 @@ export class MapScene {
     // resolves against exactly those (Codex review, PR #14), then everything is drawn.
     const kids = this.game.state.world.kids;
     // The game's scenery, bought fields' bays included.
+    this.followGarden();
     const drawn = this.positions.resolve(kids, this.prev, alpha, this.placing, this.game.state.world.obstacles);
     if (this.drag) {
       this.resolveHeld();
@@ -1487,7 +1498,7 @@ export class MapScene {
       const order = site && v ? site.slots.findIndex((s) => s.id === v.slot) : -1;
       if (v && site && order >= 0) {
         const slot = site.slots[order]!;
-        const water = this.art.map.play.seats[this.art.map.decorations[v.site]!.definition]!.water;
+        const water = this.art.map.play.seats[site.id]!.water;
         const wet = water === undefined ? null : this.decorationsView.bathe(v.site, order, k.id, k.x, k.y, water, view.root, wind);
         // Its hands are on the water while it hits it: the clip's second frame.
         view.updateVisiting(k.x, k.y, slot.clip, this.decorationsView.slotDepth(v.site, order), performance.now(), dt, wet ? (wet.hit > 0.31 ? 0.15 : 0) : undefined);
