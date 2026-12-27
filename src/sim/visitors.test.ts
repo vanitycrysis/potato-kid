@@ -5,7 +5,7 @@ import { mapOptions, VISITOR_PLACE } from '../content/artRules';
 import { pairKey } from '../content/validate';
 import { Game, type Command, type GameEvent, type PersistedState } from './game';
 import { createRng } from './rng';
-import { isFree } from './space';
+import { isFree, standsIn } from './space';
 import { addKid, defaultBox } from './world';
 
 // Visitors at the flower arch (D-130, ROADMAP step 4), on the real map.
@@ -17,13 +17,13 @@ const HOUR = 3600;
 const FIRST = pairKey(content.recipes[0]!.a, content.recipes[0]!.b);
 const [KID_BOX, ALL] = [defaultBox(content.balance.body.radius), Object.keys(guests)];
 
-function game(change: (c: typeof content) => void = () => {}, saved?: PersistedState, seed = 3): Game {
+function game(change: (c: typeof content) => void = () => {}, saved?: PersistedState, seed = 3, spots = VISITOR_PLACE.spots): Game {
   const c = structuredClone(content);
   c.balance.wander = { speed: 0, turnChancePerSecond: 0, idleChancePerSecond: 0, idleSeconds: [1, 1], ambientChance: 0 };
   c.balance.spawn = { ...c.balance.spawn, tutorialSpawns: 0, startingKids: 0, intervalSeconds: 1e12 };
   c.balance.wishes.maxOpen = 0;
   change(c);
-  const g = new Game(c, { ...map, decor: { ...map.decor, shapes }, visitors: VISITOR_PLACE, now: 0 }, seed, saved);
+  const g = new Game(c, { ...map, decor: { ...map.decor, shapes }, visitors: { ...VISITOR_PLACE, spots }, now: 0 }, seed, saved);
   if (!saved) g.state.discoveredRecipes.push(FIRST);
   return g;
 }
@@ -253,6 +253,25 @@ describe('where they stand', () => {
     const [mine] = solids(g);
     const others = g.state.world.obstacles.filter((o) => o !== mine);
     expect(others.some((o) => o.box.minX < mine!.box.maxX && o.box.maxX > mine!.box.minX && o.box.minY < mine!.box.maxY && o.box.maxY > mine!.box.minY)).toBe(false);
+  });
+
+  it('never in the way to a seat, even with every spot by one (Codex review)', () => {
+    const g = only('dell');
+    g.state.materials = 1e6;
+    expect(run(g, { type: 'placeDecoration', id: 'deck_chair', x: 1360, y: 1580, buy: true }).map((e) => e.type)).toContain('decorationPlaced');
+    const ways = () => g.sites.flatMap((s) => s.slots.flatMap((q) => q.path));
+    const shut = (all: Game) => ways().filter((p) => solids(all).some((o) => standsIn(o, p.x, p.y)));
+    wait(g, firstSeconds);
+    expect(g.state.visitors.here!.spot).toBeGreaterThan(0);
+    expect([solids(g).length, shut(g)]).toEqual([1, []]);
+    // With no other spot it stands there all the same, and nobody has to go round it; so too once loaded.
+    const one = game((c) => (c.balance.visitors.guests = { dell: guests.dell! }), undefined, 3, [VISITOR_PLACE.spots[0]!]);
+    one.state.materials = 1e6;
+    run(one, { type: 'placeDecoration', id: 'deck_chair', x: 1360, y: 1580, buy: true });
+    wait(one, firstSeconds);
+    expect(one.state.visitors.here).toMatchObject({ spot: 0 });
+    expect(solids(one)).toEqual([]);
+    expect(solids(game(undefined, one.persisted(), 3, [VISITOR_PLACE.spots[0]!]))).toEqual([]);
   });
 
   it('a save keeps the guest, its terms and its ground; a guest the game no longer has is gone', () => {

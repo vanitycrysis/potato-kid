@@ -358,7 +358,7 @@ const corners = (p: Point): [number, number][] => {
 const near = (cells: Set<number>, p: Point): boolean => corners(p).some(([i, j]) => cells.has((i << 12) | j));
 
 /** Points along a seat's path, close enough together that nothing fits between. */
-function way(path: readonly Point[]): Point[] {
+export function way(path: readonly Point[]): Point[] {
   const out: Point[] = [path[0]!];
   for (let i = 1; i < path.length; i++) {
     const [a, b] = [path[i - 1]!, path[i]!];
