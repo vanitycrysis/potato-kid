@@ -56,7 +56,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **3. Remarks, not started:**
 
-- One frame of about 55 ms some 13 seconds after the start (computer slowed four times). It was there before MAP-LIFE; `docs/RENDERING.md`.
 - The widest big kids lean less at work than Astra drew, so that they never touch the kid beside them (`leanWithin`, Codex's review of #168).
 - Field notes: a hard edge where a scrolled page is cut, sideways phones, the page height that jumps from Notebook to Capacity.
 

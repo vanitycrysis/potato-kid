@@ -1,5 +1,5 @@
 import type { DecorCommand } from '../sim/decor';
-import { type Application, Container, type FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
+import { type Application, Container, type FederatedPointerEvent, Graphics, Rectangle, RenderTexture } from 'pixi.js';
 import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
 import type { MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
@@ -124,6 +124,19 @@ const ARRIVE_WAIT = 0.74;
 const ARRIVE_WALK = 1.25;
 const ARRIVE_REACH = 700;
 const WALKING: Kid['activity'] = { kind: 'walk' };
+
+/**
+ * Draws one speck nobody sees. Pixi makes the shader for larger graphics at their first use, which
+ * was the first kid in the water: a frame of 50 ms on a slow phone. Now it is made while loading.
+ */
+function warmGraphics(app: Application): void {
+  const speck = new Graphics().rect(0, 0, 1, 1).fill('#ffffff');
+  speck.context.batchMode = 'no-batch';
+  const target = RenderTexture.create({ width: 1, height: 1 });
+  app.renderer.render({ container: speck, target });
+  speck.destroy();
+  target.destroy(true);
+}
 
 export class MapScene {
   readonly game: Game;
@@ -340,6 +353,7 @@ export class MapScene {
     this.kidLayer.addChild(this.partnerMark);
     app.stage.addChild(this.camera);
     this.night = new Night(app.stage, this.camera, () => this.mapView.lamps());
+    warmGraphics(app);
     for (const kid of this.game.state.world.kids) this.addView(kid);
 
     app.stage.eventMode = 'static';
