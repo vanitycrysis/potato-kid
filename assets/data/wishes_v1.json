@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "revision": "wishes-v1",
+  "status": "review",
+  "lines": {
+    "food": [
+      "{food}! I saved a little room.",
+      "I know what I’d pick from the pantry. {food}!",
+      "{food} for me! I like the last little bit best.",
+      "I made a lunch list. Just one thing on it. {food}!",
+      "I’d like my favourite snack. {food}!",
+      "My tummy just said “{food}”. I heard it quite clearly."
+    ],
+    "seat": {
+      "bench": [
+        "I’d like to sit on the bench with two planks for a back.",
+        "I want to sit on the plain bench and count the nails."
+      ],
+      "flower_bench": [
+        "I’d love a seat on the bench with the yellow flower.",
+        "I’d like to sit on the green bench by the flower."
+      ],
+      "bird_bath": [
+        "I’d like a dip in the bird bath. I can chirp a bit.",
+        "I wonder how I’d look sitting in the bird bath."
+      ],
+      "picnic_blanket": [
+        "I’d like to sit on the picnic blanket by the basket.",
+        "I wonder how many picnic blanket squares I can sit on."
+      ],
+      "shallow_pond": [
+        "I’d like a dip in the little pond by the lily pads.",
+        "I want to sit in the pond and make some circles."
+      ],
+      "sitting_log": [
+        "I’d like a seat on the fallen log by the mushroom.",
+        "I want to sit on that log with the one little leaf."
+      ],
+      "swing": [
+        "I’d like a turn on the swing. Up where the bees go!",
+        "I want to sit on the swing and wave at the clouds."
+      ]
+    },
+    "friend": [
+      "I’d like to sit by {friend} and swap stories.",
+      "I’d share a seat with {friend}. I can scoot!",
+      "I’d love to sit next to {friend} for a bit.",
+      "I want to sit by {friend} and count birds.",
+      "I have a joke for {friend}. Can we sit together?",
+      "I’d like a quiet seat beside {friend}."
+    ],
+    "name": [
+      "I’d like a name I can write in the dirt.",
+      "I wonder what name you’d pick for me.",
+      "I’d love a name of my own. Even a tiny one.",
+      "I want a name so I can sign my drawings."
+    ]
+  },
+  "granted": [
+    "Thank you! I want to remember today.",
+    "Just what I wished for. Thanks!",
+    "Oh, I like this. Thank you!",
+    "Thanks! I’m happy all the way round.",
+    "I’m glad I told you. Thanks!",
+    "Thank you! I’m doing a little dance inside.",
+    "I think I’ll draw this day. Thank you!",
+    "Thanks! I got my wish!"
+  ],
+  "clues": {
+    "firefighter": "No hat, no gear, just two free hands. Can a giant drop fill a hose to put out flames?",
+    "chef": "Take the one who wears and carries nothing. Add a flame under a pan. Who makes dinner?",
+    "snowman": "Roll the one with no outfit in fresh white flakes. Swap a woolly cap for a black top hat.",
+    "steam": "What curls up when a bright flame heats a clear drop until it boils?",
+    "hero": "A flame blocks the way. Who wears a red helmet and carries a hose to save the day?",
+    "sundae": "The cook in a tall white hat puts a cherry on a frozen friend in a black top hat.",
+    "sprout": "A drop drips from a woolly hat as the white flakes melt. What green tip pokes up?",
+    "gardener": "Two new leaves need care. Who has a bare head for a straw hat and free hands for a spade?",
+    "raincloud": "Where does a big drop go when hot mist from a bath pail lifts it into the sky?",
+    "glassblower": "A flame melts sand. Hot mist from a bath pail puffs it into a bubble on a pipe.",
+    "lantern": "The one in a cape needs a light for night patrol. Who can shape a clear case on a pipe?",
+    "picnic": "Take a bowl of ice cream with a cherry out to the one with a trowel. Lunch on the grass!",
+    "sail": "A breeze fills a striped sock. Can it pull a little boat across a giant drop?",
+    "blizzard": "A breeze fills a striped sock. White flakes race past a woolly hat and hide the path.",
+    "builder": "Three rocks in a stack. Give the one with no costume a hard hat to start a wall.",
+    "forge": "A flame heats three stacked rocks. Where can you work the metal that melts out?",
+    "kite": "A striped sock fills with air. Who has a bare head and free hands to fly a paper diamond?",
+    "baker": "The cook in the tall hat kneads dough. A dancing flame heats the oven.",
+    "tea": "The cook in the tall hat sees hot mist above a pail. Which leaves go in a cup?",
+    "cocoa": "A woolly cap meets a tall cook’s hat on a frosty day. Which drink gets two marshmallows?",
+    "flower": "A giant drop lands on a shoot with two leaves. What opens above them, petal by petal?",
+    "cactus": "A bright flame dries the soil under two new leaves. What grows spikes to guard its juice?",
+    "mushroom": "Shake white flakes off a woolly hat onto two new leaves. What spotted cap grows below?",
+    "potter": "A big drop softens clay meant for bricks. Can the one in a hard hat make a jug?",
+    "crystal": "A white flake falls from a woolly cap onto an anvil. What if it hardened into a gem?",
+    "blacksmith": "An anvil needs a pair of hands. Who has no costume yet and could try a hammer and apron?",
+    "lighthouse": "A boat with a cloth triangle is lost at night. Where on shore should a flame go?",
+    "captain": "A cloth triangle pulls a little boat. Who has no hat and two hands free to steer?",
+    "whistle": "Hot mist from a pail and a breeze from a striped sock rush through a hole. Hear it sing?",
+    "pinwheel": "A breeze fills a striped sock. Can it spin a paper diamond on a stick instead of a string?",
+    "greenhouse": "The one with a trowel needs a warm roof for seedlings. Who makes clear vases on a pipe?",
+    "bouquet": "The one with a trowel finds a pink bloom. How many more can one ribbon hold?",
+    "bonsai": "The one with a trowel trims a shoot with two leaves. Can a whole tree fit in a dish?",
+    "terrarium": "A spotted cap needs a tiny forest. Who can puff a clear jar into shape on a pipe?",
+    "teapot": "A little cup with a bag on a string needs a refill. Who shapes clay jugs with handles?",
+    "cookie": "The one wearing a loaf borrows chocolate from a mug with two marshmallows. Crunch!",
+    "pretzel": "The one wearing a loaf rolls a rope of dough. A heavy hammer bends both ends into hooks.",
+    "soup": "The cook with the tall hat slices a spotted cap. What bubbles in the big bowl?",
+    "snowglobe": "Who turns a clear vase on a pipe? Trap a storm of swirling white flakes inside it.",
+    "ice_sculptor": "The clay jug maker tries carving a frozen block to look like a friend in a black top hat.",
+    "weather_vane": "A toy with four spinning petals meets a heavy hammer. Now a metal bird turns on a roof.",
+    "balloon": "The one at the ship’s wheel puts a flame below a bag of air. Up goes the basket!",
+    "steamboat": "A sharp toot from a red mouthpiece! The one at the ship’s wheel starts the paddles.",
+    "lifeguard": "The one in a cape joins the one at the ship’s wheel. Who watches over the swimmers?",
+    "kiln": "The clay jug maker borrows heat from the anvil shop. Where do the soft cups harden?",
+    "aurora": "A cut gem scatters light above a storm of whirling flakes. Colours dance in the north.",
+    "festival": "Lunch on a checked cloth lasts past dark. Hang a little lamp by its handle. Cue the drum!",
+    "observatory": "Use a cut gem as a lens in the clear roof over the plants. How close are the stars?",
+    "botanical_garden": "A tiny tree in a shallow dish joins the plants under a clear roof. Give each a label.",
+    "moon_garden": "A lamp with a handle lights a corked jar of moss. What blooms under a silver crescent?",
+    "patisserie": "A green spout fills a cup beside a bitten biscuit. Which shop serves these with cake?",
+    "winter_market": "A mug of hot chocolate beside a tiny storm in a glass ball. What else is for sale?",
+    "harbor": "A striped tower shines on a ship with a paddle wheel. Where can it drop anchor?",
+    "sky_fair": "A bag of air on a string lifts a toy with four spinning petals. Put a seat on each tip!",
+    "rescue_station": "A watcher with a red and white ring hangs a lamp by its handle. Where can swimmers rest?",
+    "sculpture_park": "One carves a fir from a frozen block. Northern lights shine on the outdoor show.",
+    "windmill": "A rooster on a roof points into the breeze. The one wearing a loaf needs flour.",
+    "mosaic": "Tiles from a hot brick arch shine like a cut gem. Put the pieces together to see the sun.",
+    "bee": "A breeze fills a striped sock and carries pollen from a pink bloom. Who else can do that?",
+    "sleepy": "White flakes drift past a woolly hat. A mug with two marshmallows, a yawn… Then what?",
+    "umbrella": "A grey puff starts to drip. Pull a paper diamond down by its string for shelter.",
+    "wizard": "A lamp with a handle shines through a cut gem. What if the ray came out of a wand?"
+  }
+}
