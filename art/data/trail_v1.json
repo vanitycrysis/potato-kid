@@ -102,6 +102,28 @@
     "shield": "Hit + shield",
     "heal": "Hit + heal"
   },
+  "advice": {
+    "jump": {
+      "plain": "Spud thud stops a jump.",
+      "stone": "Wall up catches the bump for everybody.",
+      "snow": "Snow day gives you a little more time."
+    },
+    "pour": {
+      "plain": "Spud thud stops the pour.",
+      "wind": "Shoo stops a pour at the front.",
+      "firefighter": "Hose down stops a pour at the back."
+    },
+    "throw": {
+      "rubber_duck": "Squeak sends the seed right back.",
+      "stone": "Wall up keeps the seed out.",
+      "plain": "Spud thud stops the throw."
+    },
+    "bounce": {
+      "plain": "Spud thud stops one bounce.",
+      "stone": "Wall up covers everybody."
+    },
+    "shut": "Save a trick for when Tuck peeks out."
+  },
   "captions": {
     "idle": "Tap a lit trick or let your friends do it.",
     "stopped": "Stopped it in time!",
@@ -117,6 +139,13 @@
     "echo": "Once more!",
     "intro": "Your friends take turns on their own.",
     "arrival": "Here comes {who}!",
+    "arrivals": "Here come {who}!",
+    "friends": "Hello again, {who}!",
+    "tired": "{who} needs a nap.",
+    "togetherAll": "One hop bumps the whole bunch!",
+    "togetherBig": "Two friends, one big thump!",
+    "togetherShield": "Bump! A shield for every friend.",
+    "togetherHeal": "Bump! A sip for friends still awake.",
     "missed": "Cobb missed a jump.",
     "blocked": "The shield took the bump.",
     "second": "Another bounce!",
@@ -189,6 +218,7 @@
     "garden": "For the garden",
     "take": "Take everything home",
     "home": "Home in Applebrook.",
+    "bagHome": "All home! Not a crumb left in the bag.",
     "tucked": "Lucky seed tucked in.",
     "nextPlot": "Your next plot gets a lucky seed.",
     "nextBite": "Next bite",
