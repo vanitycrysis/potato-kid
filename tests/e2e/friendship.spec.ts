@@ -100,6 +100,20 @@ test('a heart that fills in the garden brings a note, which opens the kind in th
   await expect(dex.getByRole('button', { name: 'My story' })).toBeVisible();
 });
 
+test('a wish that fills a heart says both on one note', async ({ page }) => {
+  const id = await friends(page, 0);
+  await page.evaluate((kidId) => {
+    const pk = window.__PK__!;
+    pk.debugWishes!({ open: [{ kidId, type: 'flower', want: { kind: 'food', food: 'berry_jam' } } as never] });
+    pk.debugCommand!({ type: 'feed', kidId, food: 'berry_jam' });
+  }, id);
+  const note = page.locator('.wish-note');
+  await expect(note.locator('.heart-line')).toContainText('New secret');
+  await page.waitForTimeout(1100);
+  await shot(page, 'friend-wish');
+  await expect(page.locator('.heart-note')).toHaveCount(0);
+});
+
 test('five hearts: every gift, and the golden frame in the Dex', async ({ page }) => {
   await friends(page, 120);
   const card = await openKid(page);

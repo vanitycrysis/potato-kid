@@ -1,8 +1,9 @@
-import { doodleWords, friendWords } from '../content/artData';
+import { doodleWords, friendWords, kidRig } from '../content/artData';
 import type { Content, KidId } from '../content/types';
 import { heartsFor } from '../sim/friendship';
 import { el, icon } from './dom';
 import { A, F, play, Q } from './motion';
+import { portrait } from './portrait';
 
 // Friendship on the page (D-130, Astra's design): a kind's hearts and what they opened. The same on
 // a kid's page and in the Dex; the note over the garden and the Dex's tiles show the hearts alone.
@@ -170,7 +171,7 @@ export function friendshipSection(o: { content: Content; type: KidId; name: stri
       if (paper) parts.push(paper.node);
       if (hearts >= 4 && words) parts.push(el('p', 'friendship-kept', icon('icon_keepsake', '', ''), el('span', '', el('strong', '', words.keepsake.name), ' · Garden keepsake')));
       if (hearts >= 5) {
-        const row = el('p', 'friendship-kept', icon('ui_frame_gold', '', ''), el('span', '', o.seeInDex ? 'Golden frame' : 'Golden frame · In the Dex'));
+        const row = el('p', 'friendship-kept', el('span', 'friendship-framed', portrait(kidRig!, o.type, 30, undefined, undefined, { sleeve: false }), icon('ui_frame_gold', '', '')), el('span', '', o.seeInDex ? 'Golden frame' : 'Golden frame · In the Dex'));
         if (o.seeInDex) {
           const see = el('button', 'ui-button ui-link friendship-see', 'See in Dex');
           see.type = 'button';
