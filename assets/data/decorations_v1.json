@@ -233,6 +233,166 @@
           -73
         ]
       ]
+    },
+    "berry_pincushion": {
+      "name": "Berry pincushion",
+      "shadow": [
+        0,
+        -6,
+        53,
+        13
+      ],
+      "solid": [
+        -45,
+        -37,
+        45,
+        0
+      ],
+      "seats": []
+    },
+    "log_engine": {
+      "name": "Log engine",
+      "shadow": [
+        0,
+        -6,
+        78,
+        14
+      ],
+      "solid": [
+        -67,
+        -42,
+        67,
+        0
+      ],
+      "seats": []
+    },
+    "pond_chime": {
+      "name": "Pond chime",
+      "shadow": [
+        0,
+        -4,
+        24,
+        10
+      ],
+      "solid": [
+        -18,
+        -29,
+        18,
+        0
+      ],
+      "seats": []
+    },
+    "jam_lantern": {
+      "name": "Jam lantern",
+      "shadow": [
+        0,
+        -5,
+        48,
+        12
+      ],
+      "solid": [
+        -41,
+        -37,
+        41,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_watermelon": {
+      "name": "Melon ferry",
+      "shadow": [
+        0,
+        -6,
+        44,
+        11
+      ],
+      "solid": [
+        -36,
+        -23,
+        36,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_dandelion": {
+      "name": "Air mail",
+      "shadow": [
+        0,
+        -5,
+        41,
+        10
+      ],
+      "solid": [
+        -32,
+        -21,
+        32,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_raincoat": {
+      "name": "Quacking boot",
+      "shadow": [
+        0,
+        -6,
+        46,
+        12
+      ],
+      "solid": [
+        -37,
+        -26,
+        37,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_flashlight": {
+      "name": "Moth light",
+      "shadow": [
+        0,
+        -6,
+        35,
+        10
+      ],
+      "solid": [
+        -27,
+        -21,
+        27,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_paintbox": {
+      "name": "Runaway paint",
+      "shadow": [
+        0,
+        -9,
+        52,
+        15
+      ],
+      "solid": [
+        -39,
+        -34,
+        46,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_quilt": {
+      "name": "Moon pillow",
+      "shadow": [
+        0,
+        -9,
+        52,
+        14
+      ],
+      "solid": [
+        -43,
+        -33,
+        43,
+        0
+      ],
+      "seats": []
     }
   }
 }
