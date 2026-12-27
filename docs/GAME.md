@@ -44,6 +44,12 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - A wish never runs out. If its kid leaves the map, another of its type takes it over, else a new wish comes at once.
 - Granting one gives a **clue** to an unfound recipe whose parents the player has both met: first a riddle and one parent, then three kids of which one is the other parent. Up to three riddles are open before a clue goes further with one. With no clue left it gives 1 Potatoken. Rules: `src/sim/wishes.ts`.
 
+## Friendship (engine built, its screens are being designed)
+
+- Each **kind** of kid has five hearts (D-130). They belong to the kind, not to one kid, so fusing, planting or farming never costs any, and a heart is never lost.
+- Points come from its favourite food (3), another food (1), a seat on a decoration (1), a name (2) and a granted wish (5). Food, seats and names each count again for a kind after an hour, here or away; a wish always counts.
+- The hearts take 5, 15, 35, 70 and 120 points in all: about a week of care for one kind. The numbers are in `balance.friendship`, the rules in `src/sim/friendship.ts`.
+
 ## Economy
 
 - **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, names and Compendium respawns.
