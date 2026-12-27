@@ -45,7 +45,7 @@ Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch a
 
 ### 4. Surprises
 
-- **Weather** that changes the light and what kids do: built (D-133), how it works is in `GAME.md`. **A visitor** at the flower arch with a small trade or a wish: drawn. **A kind of kid** that comes only in some weather: being drawn. Each is a pull request of its own.
+- **Weather** that changes the light and what kids do: built (D-133), how it works is in `GAME.md`. **A visitor** at the flower arch with a small trade, a favour or a letter: built (D-134). **A kind of kid** that comes only in some weather: being drawn. Each is a pull request of its own.
 - Never a streak, never a loss for staying away (D-080).
 
 ### 5 and 6. Trails

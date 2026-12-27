@@ -83,6 +83,13 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - Every sky but the clear one helps what grows a little: 4 to 10 % faster in the plots, the fields or both. None ever slows anything, and every fortnight holds the same hours of each, so staying away costs nothing.
 - "Welcome back" says what the sky is doing, in one line. A Rare that is met brings its own night, whatever the weather. Under reduced motion the weather is there and stands still.
 
+## Visitors
+
+- Now and then somebody calls at the flower arch (D-134): **Pip** the hedgehog, **Dell** the beaver, **Moss** the frog, **Dot** the rabbit or **Folio** the snail. One at a time: the first some hours after the first recipe, the next one and a half to three days after the last has gone. Only somebody the player can help comes, and everybody has a turn before anybody comes again.
+- A tap opens a loose note: hello, then what it asks. Pip gives a berry pincushion for some apple, Dell a log engine for some Materials, Moss a pond chime for a kid on a bench, Dot a jam lantern for a kid fed with apple. Folio reads a granted wish and leaves a clue; the wish is not used up.
+- **An offer never runs out.** Later leaves it as it was, Pass sends the guest on and costs nothing, and it can bring the same again. After its business it stays ten minutes and walks off.
+- Its gift is put away in Decorations, "From Pip", and can stand in the garden. "Welcome back" says who waits and finds them; so does Map view.
+
 ## Away from the game
 
 Time away is credited in full, however long (D-080): Materials, Garden spawns up to capacity, plots ripening, fields growing, happiness wearing off, kids wandering. Nothing fuses while away (D-018). A "Welcome back" summary shows after 60 seconds or more (D-049).
