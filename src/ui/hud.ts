@@ -29,13 +29,20 @@ import { openMilestone } from './milestone';
 import { openOfflineSummary } from './offline';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
+import { F, play, Q } from './motion';
+import { WishBubbles } from './wishBubbles';
+import { grantedParts } from './wishCards';
+import { WishesPage } from './wishesPage';
 import './hud.css';
 import './book.css';
+import './wishes.css';
 // Patrick Hand (D-031), chosen by Codex, bundled locally under the SIL OFL (assets/PROVENANCE.md).
 import fontUrl from '../../assets/fonts/patrick-hand/PatrickHand-Regular.ttf?url';
 
 /** How long a feedback card stays up (GUI_MVP §9). */
 const FEEDBACK_MS = 2500;
+/** A granted wish's note has a riddle to read: it stays this long, then until the player goes on (D-130). */
+const WISH_NOTE_MS = 8000;
 
 export interface SaveStatus {
   /** "Progress can't be saved right now": unsaved session, or three failed writes. */
@@ -59,6 +66,8 @@ interface Card {
   refresh?: () => void;
   /** Runs once the card is actually visible. */
   mounted?: (() => void) | undefined;
+  /** Runs once it has left for good. */
+  gone?: () => void;
 }
 
 /**
@@ -102,6 +111,8 @@ export class Hud {
   nameExclusions: { left: number; top: number; right: number; bottom: number }[] = [];
   /** Map nicknames (D-091); a test hook reads them. */
   private nameplates: Nameplates | null = null;
+  /** The bubbles over kids that wish for something (D-130). */
+  private readonly bubbles = new WishBubbles();
   private readonly arrivals: Arrivals;
   /** The navigation row: Garden, Dex, Notebook (GUI_MVP §19.1). */
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
@@ -221,14 +232,16 @@ export class Hud {
           this.notebook.open(launcher, 'pantry');
         },
       }),
+      (launcher, scrollTop) => wishes.open(launcher, scrollTop),
     );
+    const wishes = new WishesPage(scene, content, this.sheets, (kidId, launcher, back) => this.kidCard.open(kidId, launcher, back), (launcher, scrollTop) => this.notebook.openRow('wishes', launcher, undefined, { scrollTop }));
     this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }));
     // A tap on a kid opens its card (GUI_MVP §18.1). Closed, focus goes to the Dex control
     // (world kids are no focus targets); a read-only save can still browse it.
     this.kidCard = new KidCard(scene, content, this.sheets, this.buildings, this.notes, () => this.save.readOnly, (field, launcher) => this.fields.openField(field, launcher, { gardenBack: null }), {
       openPantry: (launcher, back) => this.fields.openPantry(launcher, back),
       openFields: (launcher, back) => this.buildings.openFields(launcher, back),
-    });
+    }, (launcher) => this.notebook.openRow('wishes', launcher, 0));
     scene.listenKidTap((kidId) => this.kidCard.open(kidId, dex));
     // Every kid on the map, and a tap's candidates (GUI_MVP §§19.2, 20.1).
     this.kidsOnMap = new KidsOnMap(scene, content, this.sheets, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal));
@@ -290,17 +303,25 @@ export class Hud {
     // world, under every control.
     const names = new Nameplates();
     document.body.insertBefore(names.root, this.shield);
+    document.body.insertBefore(this.bubbles.root, this.shield);
+    scene.bubbleAt = (x, y, near) => this.bubbles.at(x, y, near);
     let showNames = settings.value.showNicknames;
     settings.onChange(() => {
       showNames = settings.value.showNicknames;
       if (!showNames) names.clear();
     });
     scene.listenFrame(() => {
-      if (!showNames) return;
+      const wished = scene.game.state.wishes.open;
+      if (!showNames && !wished.length && !this.bubbles.visible().length) return;
       const n = scene.namedOnScreen();
+      const now = performance.now();
       // Nor any drop target or recipe window on screen (Codex review round 4, #114).
-      this.nameExclusions = [...n.exclusions, ...home.visibleRects(), ...recipe.visibleRects()];
-      names.update(n.kids, n.band, this.nameExclusions, n.finger, performance.now());
+      const taken = [...n.exclusions, ...home.visibleRects(), ...recipe.visibleRects()];
+      // Wishes take their places first (D-130); a name goes round them like the rest.
+      this.bubbles.update(wished, n.kids, n.band, taken, n.finger, now);
+      if (!showNames) return;
+      this.nameExclusions = [...taken, ...this.bubbles.visible().map((b) => b.rect)];
+      names.update(n.kids, n.band, this.nameExclusions, n.finger, now);
     });
     this.nameplates = names;
 
@@ -373,6 +394,11 @@ export class Hud {
   /** Test hook: the map nicknames shown now (D-091). */
   get nameplatesShown(): { id: number; text: string; rect: DOMRect }[] {
     return this.nameplates?.shown() ?? [];
+  }
+
+  /** Test hook: the wish bubbles up now (D-130). */
+  get bubblesShown(): ReturnType<WishBubbles['visible']> {
+    return this.bubbles.visible();
   }
 
   /** Test hook: the lesson note up now, if any (§27.3). */
@@ -792,6 +818,7 @@ export class Hud {
   // --- feedback ---------------------------------------------------------------------
 
   private onStep(events: GameEvent[]): void {
+    for (const e of events) if (e.type === 'wishGranted') this.bubbles.grant(e.wish.kidId);
     // A sheet shows its own command's refusal inline; the world never repeats it (GUI_MVP §9).
     const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events)]);
     const items = feedbackFor(
@@ -812,7 +839,7 @@ export class Hud {
       const currency = item.kind === 'refusal' ? ({ instantSpawn: 'potatokens', upgrade: 'materials' } as const)[item.command as 'instantSpawn' | 'upgrade'] : undefined;
       const text = item.kind === 'refusal' ? refusalText(item.reason, item.command, currency) : undefined;
       const card: Card =
-        item.kind === 'planted' ? this.sentHomeCard(item) : { item, node: this.card(item, text), remaining: FEEDBACK_MS, notBefore };
+        item.kind === 'planted' ? this.sentHomeCard(item) : item.kind === 'wish' ? this.wishNote(item) : { item, node: this.card(item, text), remaining: FEEDBACK_MS, notBefore };
       // Refusals are never dropped: they wait like any card, but ahead of rewards.
       const firstReward = this.queue.findIndex((c) => c.item.kind !== 'refusal');
       if (item.kind === 'refusal' && firstReward >= 0) this.queue.splice(firstReward, 0, card);
@@ -864,7 +891,10 @@ export class Hud {
     if (this.showing) {
       if (!this.hover && !this.feedback.contains(document.activeElement)) this.showing.remaining -= dt;
       if (this.showing.remaining > 0) return;
+      // Read or not, a wish's note stays until another card waits or the player goes on (D-130).
+      if (this.showing.item.kind === 'wish' && !this.queue.length) return;
       this.showing.node.remove();
+      this.showing.gone?.();
       this.showing = null;
     }
     // A card still waiting for its kid never holds up the ones behind it; one whose kid
@@ -932,7 +962,7 @@ export class Hud {
   }
 
   /** One feedback card, per GUI_MVP §9. */
-  private card(item: Exclude<FeedbackItem, { kind: 'meet' }>, text?: string): HTMLElement {
+  private card(item: Exclude<FeedbackItem, { kind: 'meet' | 'wish' }>, text?: string): HTMLElement {
     switch (item.kind) {
       case 'discovery': {
         // A new recipe for a kind already found (a new kind is a popup, D-087).
@@ -1050,6 +1080,45 @@ export class Hud {
       node.append(close);
       card.mounted = () => this.notes.markShown();
     }
+    return card;
+  }
+
+  /**
+   * A wish come true, as a loose note under the HUD (D-130, Astra's design): the thanks and the
+   * clue. It comes up after its bubble has popped, and gives time to read a riddle.
+   */
+  private wishNote(item: Extract<FeedbackItem, { kind: 'wish' }>): Card {
+    const card: Card = { item, node: el('div', 'toast wish-note'), remaining: WISH_NOTE_MS, notBefore: 0 };
+    // At once, also as a sheet opens over it, when the queue stands still.
+    const leave = () => {
+      if (this.showing !== card) return;
+      card.node.remove();
+      card.gone?.();
+      this.showing = null;
+    };
+    const close = el('button', 'ui-button card-close', icon('icon_close', '', 'ui-icon-24'));
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.addEventListener('click', leave);
+    card.node.append(
+      close,
+      ...grantedParts(this.content, item.granted, this.scene.game.state.wishes.granted, () => {
+        leave();
+        this.notebook.openRow('wishes', this.trayCells.get('notebook') ?? null, 0);
+      }),
+    );
+    // Once it has had its time, going on with the garden puts it away.
+    const goOn = (e: PointerEvent) => {
+      if (card.remaining <= 0 && !card.node.contains(e.target as Node)) leave();
+    };
+    card.mounted = () => {
+      document.addEventListener('pointerdown', goOn, true);
+      play(card.node, 440, (u) => {
+        const [up, settle] = [Q(u, 140, 350), Q(u, 350, 440)];
+        return { opacity: F(u, 140, 350), transform: `translateY(${16 - 18 * up + 2 * settle}px) rotate(${-2 + 2.5 * up - 0.5 * settle}deg) scale(${0.94 + 0.06 * up})` };
+      });
+    };
+    card.gone = () => document.removeEventListener('pointerdown', goOn, true);
     return card;
   }
 

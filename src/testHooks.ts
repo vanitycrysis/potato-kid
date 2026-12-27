@@ -1,3 +1,4 @@
+import type { WishState } from './sim/wishes';
 import type { Application } from 'pixi.js';
 import type { AudioPlayer } from './audio/player';
 import type { MapScene } from './render/scene';
@@ -103,6 +104,10 @@ declare global {
       nameExclusions: () => { left: number; top: number; right: number; bottom: number }[];
       /** Map nicknames shown now (D-091, §27.7): kid id, text and screen box. */
       nameplates: () => { id: number; text: string; left: number; top: number; width: number; height: number }[];
+      /** Wishes (D-130): the state, a copy, and the bubbles over the map now. */
+      wishes: () => { state: WishState; bubbles: { id: number; icon: string; rect: { left: number; top: number; right: number; bottom: number } }[] };
+      /** Only with `?debug=1`: these wishes, and these clues, instead of what there is. */
+      debugWishes?: (patch: Partial<WishState>) => void;
       /** Only with `?debug=1`: Android's Back, as the native button calls it (returns whether the UI took it). */
       debugBack?: () => boolean;
       /** The new-kid popup up now (D-087), and how many arrivals wait, the one up included. */
@@ -191,6 +196,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     nameExclusions: () => hud.nameExclusions,
     nameplates: () => hud.nameplatesShown.map((n) => ({ id: n.id, text: n.text, left: n.rect.left, top: n.rect.top, width: n.rect.width, height: n.rect.height })),
     arrival: () => hud.arrivalShown,
+    wishes: () => ({ state: structuredClone(scene.game.state.wishes), bubbles: hud.bubblesShown }),
     lessons: () => structuredClone(scene.game.state.lessons),
     lessonShown: () => hud.lessonShown,
     layers: () => scene.layerNames,
@@ -224,6 +230,7 @@ export function installTestHooks(deps: TestHookDeps): void {
           },
           debugSaveStatus: (status: SaveStatus) => deps.forceStatus(status),
           debugKnown: () => hud.knownKids,
+          debugWishes: (patch: Partial<WishState>) => void Object.assign(scene.game.state.wishes, patch),
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),
           debugMeet: (type: string, look: { body: string; face: string; scale?: number }, more: { source?: 'garden' | 'plot' | 'fusion'; isNew?: boolean; potatokens?: number } = {}) => hud.debugMeet({ source: 'garden', type, look, isNew: true, potatokens: 0, ...more }),

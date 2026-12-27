@@ -11,7 +11,7 @@ import type { PersistedState } from '../sim/game';
 export const SAVE_SCHEMA = 17;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
-const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns']);
+const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
 
 export interface SaveRecord {
   schema: number;

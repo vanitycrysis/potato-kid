@@ -37,9 +37,10 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 | Name | Tap a kid | 50 Materials; the name shows under the kid (a setting hides names, D-091) and ends when the kid fuses or is planted (D-057) |
 | Sit a kid down | Drop a kid on a decoration | It sits or splashes for a while and is a little happy (×1.25 for 10 minutes). Wandering kids use them on their own too (D-090) |
 
-## Wishes and clues (engine built, switched off until its screens are in)
+## Wishes and clues
 
-- After the first recipe is found, a kid now and then has a **wish** (D-130): its favourite food, a seat on a decoration, a seat beside a certain other kid, or a name. Only what the player can do with what they have. Up to three at once, a new one every hour, also while away. `balance.wishes.maxOpen` is 0 for now, which turns them off.
+- After the first recipe is found, a kid now and then has a **wish** (D-130): its favourite food, a seat on a decoration, a seat beside a certain other kid, or a name. Only what the player can do with what they have. Up to three at once, a new one every hour, also while away. The numbers are in `balance.wishes`.
+- The player sees it in a bubble over the kid (a tap opens the kid), on the kid's page, and in the Notebook under Wishes and clues, which keeps every clue.
 - A wish never runs out. If its kid leaves the map, another of its type takes it over, else a new wish comes at once.
 - Granting one gives a **clue** to an unfound recipe whose parents the player has both met: first a riddle and one parent, then three kids of which one is the other parent. Up to three riddles are open before a clue goes further with one. With no clue left it gives 1 Potatoken. Rules: `src/sim/wishes.ts`.
 

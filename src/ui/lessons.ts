@@ -5,8 +5,8 @@ import type { Game, GameEvent, LessonId, Lessons } from '../sim/game';
 // quiet note per mechanic, queued when it first becomes relevant, only after the player's first
 // fusion discovery. These are the rules; the notes themselves are drawn by `lessonNotes.ts`.
 
-/** The twelve lessons, in the table's order (§27.2): ties in the queue go by this. */
-export const LESSON_IDS: readonly LessonId[] = ['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns'];
+/** The lessons, in the table's order (§27.2), then wishes (D-130): ties in the queue go by this. */
+export const LESSON_IDS: readonly LessonId[] = ['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes'];
 
 /** A new save's lessons: no introduction yet, nothing seen or waiting, the gate closed. */
 export function freshLessons(): Lessons {
@@ -46,6 +46,7 @@ export function relevantNow(game: Game, b: Balance): Set<LessonId> {
     const ordinary = s.discoveredKids.filter((t) => !game.isSpecial(t) && !game.isRare(t));
     if (ordinary.some((t) => M >= game.respawnCost(t).materials || P >= game.respawnCost(t).potatokens)) out.add('returns');
   }
+  if (s.wishes.open.length) out.add('wishes');
   return out;
 }
 
@@ -80,6 +81,8 @@ export function usedBy(e: GameEvent): LessonId | null {
       return 'feeding';
     case 'plotUnlocked':
       return 'plot-space';
+    case 'wishGranted':
+      return 'wishes';
     default:
       return null;
   }

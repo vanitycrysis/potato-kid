@@ -50,9 +50,9 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **1. Everything the owner approved on 2026-12-26 is in the game** (D-128): Field notes (#166), the page turn (#167), the robins, plots A and the bending motion (#168). Their notes, word for word: `.review/kit/owner-notes-mockups-2.md`. 
 
-**The owner is playing it** and sends notes as they go. The first three are built (D-129, PLAY-NOTES-1): no fade when a kid is put on a decoration, the popup only over a plot, a kid that performs on its page. **The next phase has begun** (D-130, D-131): `ROADMAP.md` is the plan, and step 1, WISHES, is being built.
+**The owner is playing it** and sends notes as they go. The first three are built (D-129, PLAY-NOTES-1): no fade when a kid is put on a decoration, the popup only over a plot, a kid that performs on its page. **The next phase has begun** (D-130, D-131): `ROADMAP.md` is the plan. Step 1, WISHES: the engine (#171) is merged, and the screens with Astra's drawings and words are on `claude/wishes-ui`. Next: a build for the owner, then step 2, FRIENDSHIP.
 
-**2. The owner has the build** `potato-kid-2026-12-26-b.apk`, made from `main` at 0b7bdcf, with a video each of the page turn and the birds (sent 2026-12-26). Wait for what they say about it on the S26 Ultra: the look, the page turn, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
+**2. The owner has the build** `potato-kid-2026-12-26-c.apk`, made from `main` at 5577c7a: Field notes, the page turn, the robins and the three play notes (sent 2026-12-26). Wait for what they say about it on the S26 Ultra: the look, the page turn, and how smoothly the map runs. **It is not the approval of the MVP**: gate 4 stays open.
 
 **3. Remarks, not started:**
 
@@ -96,6 +96,6 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 ## Housekeeping
 
 - Worktrees beside the repo: `potato-kid-claude`, `potato-kid-chatgpt` (Codex, `--write` tasks), `potato-kid-review-82`, `-83`, `-84` (reviews; no `node_modules`), `potato-kid-docs2` (documentation), `potato-kid-work2` (merged, free). The others are from earlier rounds and can be removed.
-- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-26-b.apk` (Field notes, the page turn, the robins). It is CI's `potato-kid-debug-apk` from `main`, a release build: compare it with `npm run build:release`, not with `npm run build`. Stop a preview server in a worktree before `npm ci` there, or it fails half way. The signing key's folder is `potato-kid-signing`, in the same place (D-110).
+- Builds for the owner are kept in `potato-kid-builds`, beside the worktrees; the newest is `potato-kid-2026-12-26-c.apk` (Field notes, the page turn, the robins, the three play notes). It is CI's `potato-kid-debug-apk` from `main`, a release build: compare it with `npm run build:release`, not with `npm run build`. Stop a preview server in a worktree before `npm ci` there, or it fails half way. The signing key's folder is `potato-kid-signing`, in the same place (D-110).
 - `.review/` is untracked scratch output from the captures.
 - Branch protection on `main`: required check `ci`, branch must be up to date, admins included.

@@ -7,6 +7,7 @@ import type { Kid } from '../sim/world';
 import { ActingPortrait, onStage } from './actingPortrait';
 import type { BuildingSheets } from './buildings';
 import { el, icon, tierLabel } from './dom';
+import { grantedParts, myWish, type Granted } from './wishCards';
 import { refusalText } from './feedback';
 import { formatDuration, formatExact, formatRate, formatTimeLeft } from './format';
 import type { PlantingNotes } from './plantingNotes';
@@ -96,6 +97,8 @@ export class KidCard {
   private plantingState: { get(): { open: boolean; plot: number | null }; open(plot: number | null): void } | null = null;
   /** Opened from the Dex: the way back to that kid's type detail (GUI_MVP §18.1). */
   private backTo: { label: string; go: () => void } | null = null;
+  /** This kid's wish, come true while its card is open (D-130): shown until the card closes. */
+  private granted: { e: Granted; nth: number } | null = null;
   private readonly tierOf: Map<KidId, number>;
 
   constructor(
@@ -112,6 +115,8 @@ export class KidCard {
       openPantry: (launcher: HTMLElement | null, back: { label: string; run: () => void }) => void;
       openFields: (launcher: HTMLElement | null, back: { label: string; run: () => void }) => void;
     },
+    /** Wishes and clues (D-130). */
+    private readonly openWishes: (launcher: HTMLElement | null) => void,
   ) {
     this.tierOf = new Map(content.kids.map((k) => [k.id, k.tier]));
   }
@@ -216,6 +221,7 @@ export class KidCard {
     this.kept = null;
     // An action still waiting for its result stays waiting: it answers here, or in the world.
     this.status = null;
+    this.granted = null;
     this.draft = null;
     this.sheet = this.sheets.open(
       {
@@ -291,6 +297,18 @@ export class KidCard {
    * so the world shows no second card or refusal for them.
    */
   onStep(events: GameEvent[]): GameEvent[] {
+    const answered = this.commandAnswers(events);
+    // Its own wish come true is said here, on the card, where the wish was (D-130).
+    const granted = this.sheet && events.find((e): e is Granted => e.type === 'wishGranted' && e.kid.id === this.kidId);
+    if (!granted) return answered;
+    this.granted = { e: granted, nth: this.game.state.wishes.granted };
+    if (this.view !== 'card') this.show('card');
+    this.current?.update();
+    this.sheet!.scrollTo(0);
+    return [...answered, granted];
+  }
+
+  private commandAnswers(events: GameEvent[]): GameEvent[] {
     const p = this.pending;
     if (!p) return [];
     const handled: GameEvent[] = [];
@@ -456,6 +474,11 @@ export class KidCard {
       ...personalityBlocks(this.content, type),
     ];
 
+    // What it wishes for, or its thanks (D-130).
+    const wish = el('section', 'wish-card');
+    wish.setAttribute('aria-live', 'polite');
+    wish.hidden = true;
+
     // Planting (§15.6): what it does, then Choose a plot, in this sheet.
     let route: ReturnType<typeof plotRoute> | null = null;
     /** Opens the plot route; `plot`: a plot chosen before an interruption, chosen again. */
@@ -507,7 +530,7 @@ export class KidCard {
       if (at && at.field !== null) this.openField(at.field, this.launcher);
     });
 
-    s.body.replaceChildren(status.node, el('div', 'kid-top is-card', pic, el('div', 'kid-top-facts', tier, where, income, farmLines, happy)), el('hr', 'page-rule'), ...personality, planting);
+    s.body.replaceChildren(status.node, el('div', 'kid-top is-card', pic, el('div', 'kid-top-facts', tier, where, income, farmLines, happy)), wish, el('hr', 'page-rule'), ...personality, planting);
     const feed = this.button('', 'ui-primary sheet-action kid-card-action', () => this.show('feed'));
     const taste = this.content.personality[type]?.favouriteFood;
     feed.append(...(taste ? [icon(`icon_food_${taste}`, '', 'ui-icon-32')] : []), el('span', 'action-label', 'Feed'));
@@ -517,9 +540,18 @@ export class KidCard {
     s.footer.replaceChildren(el('div', 'kid-card-links', pick, viewField, name), feed);
 
     let happyKey = '';
+    let wishKey = '';
     return {
       update: () => {
         const at = this.where();
+        const open = this.game.state.wishes.open.find((w) => w.kidId === this.kidId);
+        const wished = this.granted ? 'granted' : open ? JSON.stringify(open) : '';
+        if (wished !== wishKey) {
+          wishKey = wished;
+          wish.hidden = !wished;
+          wish.classList.toggle('is-granted', !!this.granted);
+          wish.replaceChildren(...(this.granted ? grantedParts(this.content, this.granted.e, this.granted.nth, () => this.openWishes(this.launcher)) : open ? myWish(this.content, open) : []));
+        }
         const kid = at?.field === null ? at.kid : undefined;
         // Farming now: its field and food, kept while it farms (§22.6).
         const farm = at && at.field !== null ? { field: at.field, food: this.game.state.fields[at.field]!.food } : null;

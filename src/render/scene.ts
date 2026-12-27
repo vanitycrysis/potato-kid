@@ -385,6 +385,12 @@ export class MapScene {
     for (const fn of this.gestureListeners) fn('drag');
   }
 
+  /**
+   * The kid whose wish bubble is at a point on the screen (D-130), set by the HUD that draws them:
+   * a tap there is a tap on that kid. `near`: within the bubble's 44 px target, not only on it.
+   */
+  bubbleAt: (x: number, y: number, near: boolean) => number | null = () => null;
+
   /** Calls `fn` when a kid on the map is tapped (GUI_MVP §18.1): its id. */
   /** Calls `fn` with the kids a tap could mean, nearest first, when it reached more than one (§20.1). */
   listenKidChoice(fn: (kidIds: number[]) => void): void {
@@ -1120,6 +1126,11 @@ export class MapScene {
       this.tap = null;
       if (kind === 'drop' && tap && !this.inputPaused && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
         this.cam.dropPan();
+        const wishing = this.bubbleAt(e.global.x, e.global.y, true);
+        if (wishing !== null) {
+          for (const fn of this.kidTapListeners) fn(wishing);
+          return;
+        }
         // A farming kid first: an actual kid's hit comes before its field's (§20.1, §22.2).
         const worker = this.fieldsView?.workerAt(e.global) ?? null;
         if (worker !== null) {
@@ -1169,7 +1180,9 @@ export class MapScene {
     if (tap && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
       this.cancelActiveDrag();
       for (const fn of this.gestureListeners) fn('tap');
-      if (tap.candidates) for (const fn of this.kidChoiceListeners) fn(tap.candidates);
+      const wishing = this.bubbleAt(e.global.x, e.global.y, false);
+      if (wishing !== null) for (const fn of this.kidTapListeners) fn(wishing);
+      else if (tap.candidates) for (const fn of this.kidChoiceListeners) fn(tap.candidates);
       else for (const fn of this.kidTapListeners) fn(tap.kidId);
       return;
     }

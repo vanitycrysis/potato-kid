@@ -161,6 +161,7 @@ describe('lesson queue (GUI_MVP §27.3)', () => {
       { type: 'fieldUnlocked', fields: 2 },
       { type: 'upgraded', building: 'compendium', level: 1 },
       { type: 'spawned', kid: {} as Kid, source: 'compendium' },
+      { type: 'wishGranted', wish: { kidId: 1, type: 'plain', want: { kind: 'name' } }, kid: { id: 1, type: 'plain' }, clue: null, potatokens: 1 },
     ];
     expect(events.map(usedBy)).toEqual([...LESSON_IDS]);
   });
