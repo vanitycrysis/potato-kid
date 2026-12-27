@@ -163,7 +163,7 @@ export class DecorationsPage {
     picture.append(this.picture(id));
     const counts = el('span', 'decor-line');
     const short = el('span', 'decor-line decor-short');
-    const about = el('button', 'decor-about', picture, el('span', 'decor-words', el('strong', 'decor-name', name, ...(first.giver ? [icon('icon_keepsake', '', 'decor-gift')] : [])), el('span', 'decor-line', from ? `From ${from}${first.seats ? ` · ${seatsLine(first)}` : ''}` : seatsLine(first)), counts, short));
+    const about = el('button', 'decor-about', picture, el('span', 'decor-words', el('strong', 'decor-name', name, ...(first.giver ? [icon('icon_keepsake', '', 'decor-gift')] : [])), el('span', 'decor-line', from ? `From ${from}${first.seats ? ` ·\u00a0${seatsLine(first).replace(' ', '\u00a0')}` : ''}` : seatsLine(first)), counts, short));
     about.type = 'button';
     about.setAttribute('aria-expanded', String(this.unfolded === id));
     const main = el('div', 'decor-main');
