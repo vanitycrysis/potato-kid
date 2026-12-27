@@ -28,6 +28,11 @@ export function paneOver(l: Lamp, k: { x: number; y: number; faceX: number; face
   return Math.abs(k.faceX - l.x) < FACE.across + across && Math.abs(k.faceY - l.y) < FACE.up + up;
 }
 
+/** Whether a lamp's light would lie over the face of a kid behind it: the light is sorted by its wall. */
+export function glowOver(l: Lamp, k: { y: number; faceX: number; faceY: number }): boolean {
+  return k.y < (l.ground ?? l.y) && Math.abs(k.faceX - l.x) < FACE.across + l.glow.across && Math.abs(k.faceY - l.y) < FACE.up + l.glow.up;
+}
+
 /**
  * Nightfall for a Rare (D-126; Astra's art/field-notes/evening.py): the garden in night ink under a
  * blue twilight, its windows and lantern lit. It is up only while the popup is, and costs nothing

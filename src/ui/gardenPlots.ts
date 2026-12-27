@@ -154,7 +154,7 @@ export class GardenPlots {
     const grow = this.game.growSeconds;
     if (!seed?.sprout) return { state: planted.length ? 'filling' : 'empty', planted, count: planted.length, progress: 0, left: grow };
     const progress = Math.min(1, seed.grown / grow);
-    return { state: progress >= 1 ? 'ready' : 'growing', planted, count: planted.length, progress, left: Math.max(0, grow - seed.grown) };
+    return { state: progress >= 1 ? 'ready' : 'growing', planted, count: planted.length, progress, left: this.game.growWait(grow - seed.grown) };
   }
 
   /** Whether the overview is showing (the Garden's own title and subtitle apply). */
@@ -266,7 +266,7 @@ export class GardenPlots {
         return handled;
       } else if (p.type === 'startGrowing' && e.type === 'growing' && e.plot === p.plot) {
         this.pending = null;
-        this.note = { plot: p.plot, note: { lines: [`Plot ${p.plot + 1} is growing.`, `One kid sprouts in ${formatDuration(this.game.growSeconds)}.`], warn: false } };
+        this.note = { plot: p.plot, note: { lines: [`Plot ${p.plot + 1} is growing.`, `One kid sprouts in ${formatDuration(Math.ceil(this.game.growWait(this.game.growSeconds)))}.`], warn: false } };
         handled.push(e);
       } else if (p.type === 'plant' && e.type === 'planted' && e.plot === p.plot) {
         handled.push(e);
@@ -927,7 +927,7 @@ export class GardenPlots {
             `All ${kids} will return by the Garden.`,
             'Growing time will be lost. Start again from the beginning if you plant them again.',
             'Nothing is charged or refunded.',
-            `Grown for ${formatDuration(this.game.growSeconds - p.left)}.`,
+            `Grown for ${formatDuration(this.game.growSeconds * p.progress)}.`,
           ]
         : [`All ${kids} will return by the Garden. Nothing is charged.`];
     // Room and the full-map reason are filled in each frame (see `detail`).
