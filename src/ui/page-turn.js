@@ -1,6 +1,8 @@
-// Astra's page turn for Field notes (D-126, D-128). As delivered, but for two things of Claude's:
+// Astra's page turn for Field notes (D-126, D-128). As delivered, but for four things of Claude's:
 // pictures are kept once they are embedded (`keepPictures`), or each tap would encode them all again;
-// and a copy's picture is taken from its original (`sameAs`), or one that is still loading is left out.
+// a copy's picture is taken from its original (`sameAs`), or one that is still loading is left out;
+// `footerState` tells how far the paper still lies (`edge`), for the shelf that leaves with it;
+// and a turn calls its `drawn` after each frame, so that what goes with the paper is not a frame late.
 // Field notes. Place opaque pages at inset:0 in the same positioned stack.
 // Its left edge is the hinge. Leave overflow visible. Stack the game's
 // unmodified brass at z-index 3, between the flat ink (2) and the curl (4).
@@ -695,7 +697,7 @@ export function footerState(turn,grids,{left=22,line=804,width=366}={}) {
   const landing=turn.active&&turn.base&&!grids.includes(turn.base)
     &&turn.leaves.find(s=>s.back)
   if(!turn.active||(!landing&&grids.includes(turn.from)===toGrid))
-    return {hidden:!toGrid,cssText:'',label:null,arrow:null}
+    return {hidden:!toGrid,cssText:'',label:null,arrow:null,edge:null}
 
   const sheet=landing||turn.sheet
   const edge=left+(sheet?.edge??(landing||toGrid?0:width))
@@ -708,7 +710,7 @@ export function footerState(turn,grids,{left=22,line=804,width=366}={}) {
   const clip='polygon(0 0,'+edge+'px 0,'+edge+'px '+y+',100% '+y+',100% 100%,0 100%)'
   const cssText='z-index:1;clip-path:'+clip+';mask-image:linear-gradient(90deg,'+
     ink(kids)+' '+at(141)+','+ink(recipes)+' '+at(148)+' '+at(245)+','+ink(comp)+' '+at(251)+')'
-  return {hidden:false,cssText,label:ease((120-reach)/45),arrow:ease((322-reach)/74)}
+  return {hidden:false,cssText,edge,label:ease((120-reach)/45),arrow:ease((322-reach)/74)}
 }
 
 /** Mount next and restore its scroll position first. The old node is consumed.
@@ -830,6 +832,7 @@ export function turnPage(oldPage,newPage,direction='forward',duration=350,bindin
     // Don't composite a transparent canvas while all the paper is
     // natively painted or has passed beyond the edge of the display.
     gpu.layer.style.opacity=leaves.length?'':String(ease(t/.015)*ease((1-t)/.012))
+    handle.drawn?.()
     frame=requestAnimationFrame(tick)
   }
   function begin(){

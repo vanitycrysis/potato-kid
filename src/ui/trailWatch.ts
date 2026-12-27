@@ -25,12 +25,16 @@ export interface WatchDeps {
 
 const CUE_MS = 1500;
 const LINE_MS = 2300;
+/** A press this long before the trick is ready still counts: it goes off as soon as it can. */
+const EARLY_MS = 700;
 
 interface Trick {
   node: HTMLButtonElement;
   fill: HTMLElement;
   state: HTMLElement;
   shown: string;
+  /** Until when a press waits for the trick to be ready. */
+  wanted: number;
 }
 
 export class TrailWatch {
@@ -202,19 +206,40 @@ export class TrailWatch {
   // --- each frame --------------------------------------------------------------------------
 
   private build(): void {
-    const { pages, words, scene } = this.deps;
+    const { pages, words } = this.deps;
     const { team } = this.trails.now;
     this.tricks = team.map((kind, i) => {
       const f = words.friends[kind]!;
       const [bar, state] = [el('i', ''), el('span', 'trail-state')];
       const node = el('button', 'trail-trick-button', el('span', 'trail-token', pages.face(kind, 52), icon(`icon_trick_${kind}`, '', '')), el('span', 'trail-word', f.trick), el('span', 'trail-charge', bar), state);
       node.type = 'button';
-      node.addEventListener('click', () => {
-        if (!this.deps.readOnly() && this.trails.battle?.ready(i)) scene.command({ type: 'trail', act: 'trick', friend: i });
+      const trick: Trick = { node, fill: bar, state, shown: '', wanted: 0 };
+      const press = () => {
+        trick.wanted = performance.now() + EARLY_MS;
+        this.use(trick, i);
+      };
+      // As the finger comes down, not when it has left again: a browser gives no click for two thumbs
+      // at once or a finger that slides a little, and the trick then went off by itself 3 s later
+      // (the owner's notes, D-138). A click of its own is the keyboard's, or a screen reader's.
+      let touched = -Infinity;
+      node.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        touched = performance.now();
+        press();
       });
-      return { node, fill: bar, state, shown: '' };
+      node.addEventListener('click', () => {
+        if (performance.now() - touched > 1000) press();
+      });
+      node.addEventListener('contextmenu', (e) => e.preventDefault());
+      return trick;
     });
     this.row.replaceChildren(...this.tricks.map((t) => t.node));
+  }
+
+  private use(t: Trick, i: number): void {
+    if (this.deps.readOnly() || !this.trails.battle?.ready(i)) return;
+    t.wanted = 0;
+    this.deps.scene.command({ type: 'trail', act: 'trick', friend: i });
   }
 
   tick(now: number): void {
@@ -230,6 +255,7 @@ export class TrailWatch {
       const b = battle?.bodies[i];
       const asleep = trail.leg === 'nap' || (!!b && b.energy <= 0);
       const ready = !!battle?.ready(i);
+      if (ready && now < t.wanted) this.use(t, i);
       const state = asleep ? 'asleep' : ready ? 'ready' : 'waiting';
       if (t.shown !== state) {
         t.shown = state;

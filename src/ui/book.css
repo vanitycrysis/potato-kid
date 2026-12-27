@@ -1812,13 +1812,27 @@ button.dex-tile:active {
 .sheet[data-key='dex'] > .sheet-shelf[hidden] {
   display: none;
 }
-/* The ribbons alone, over a page that has none, until the one they belong to has turned. */
+/* To or from a page that has no shelf, it goes and comes on the page it belongs to: up to that
+   page's edge (`--gone`, bookTurn.ts), over the other one and under the curl. */
 .sheet[data-key='dex'] > .sheet-shelf.is-leaving {
   position: absolute;
   margin: 0;
+  pointer-events: none;
+}
+.sheet[data-key='dex'] > .sheet-shelf.is-turning {
   border-color: transparent;
   background: none;
-  pointer-events: none;
+}
+.sheet[data-key='dex'] > .sheet-shelf.is-turning::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -1.6px 0 0;
+  border-top: 1.6px solid #867046;
+  border-radius: inherit;
+  background: var(--ui-bookmarkShelf);
+  --soft: min(24px, var(--gone, 0px));
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--gone, 0px) - var(--soft)), transparent calc(100% - var(--gone, 0px)));
 }
 .dex-tabs {
   position: absolute;

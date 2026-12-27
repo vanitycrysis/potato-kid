@@ -162,6 +162,50 @@ test('time away counts, the garden’s summary comes after the trail, and the sa
   expect((await trail(page)).state).toMatchObject({ team: before.team, done: before.done });
 });
 
+test('two thumbs at once, and a finger that slides, each do their trick (the owner, D-138)', async ({ page }) => {
+  await start(page);
+  await walking(page);
+  await watch(page);
+  // Real fingers: a browser gives no click for either of these.
+  const touch = await page.context().newCDPSession(page);
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...touchPoints: { x: number; y: number; id: number }[]) => touch.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const at = (i: number, id = 0) =>
+    page.locator('.trail-trick-button').nth(i).evaluate((e, touchId) => {
+      const r = e.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2, id: touchId };
+    }, id);
+  // Held there: all four are ready, and nobody uses a trick before the fingers come.
+  const ready = async () => {
+    await page.evaluate(() => {
+      const pk = window.__PK__!;
+      for (let n = 70; n < 140; n++) {
+        pk.debugTrail!({ leg: 'fight', ticks: n, taps: [] });
+        if (pk.trail().ready[0] && pk.trail().ready[1]) break;
+      }
+      pk.debugHoldSteps!(true);
+    });
+    await expect(page.locator('.trail-trick-button[data-state=ready]').nth(1)).toBeVisible();
+  };
+  const taps = async () => {
+    await page.evaluate(() => window.__PK__!.debugHoldSteps!(false));
+    await expect.poll(async () => (await trail(page)).state.taps.map(([, who]) => who).sort()).toEqual([0, 1]);
+  };
+  await ready();
+  const [a, b] = [await at(0), await at(1, 1)];
+  await send('touchStart', a);
+  await send('touchStart', a, b);
+  await send('touchEnd', a);
+  await send('touchEnd');
+  await taps();
+  await ready();
+  for (const p of [a, { ...b, id: 0 }]) {
+    await send('touchStart', p);
+    await send('touchMove', { ...p, x: p.x + 16, y: p.y + 14 });
+    await send('touchEnd');
+  }
+  await taps();
+});
+
 test('a warning that the game could not save leaves the way back and the bag free (Codex review, #179)', async ({ page }) => {
   await start(page);
   await walking(page);
