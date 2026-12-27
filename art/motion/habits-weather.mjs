@@ -32,23 +32,24 @@ export const weatherHabits = {
   // Pour a drop from the long back brim.
   raincoat: bake(2.25, (_, i) => {
     const hat = part('raincoat', 'front_sou_wester');
-    const pose = frame => {
-      const tip = keys([[0, 0], [5, 0.2], [10, -1, 'out'], [14, -0.9], [21, 0.09], [26, 0]])(frame);
-      return { rot: 4 * tip, pivotY: MID, parts: { [hat]: { rot: 10 * tip } } };
-    };
+    const tip = keys([[0, 0], [5, 0.2], [10, -1, 'out'], [14, -0.9], [21, 0.09], [26, 0]])(i);
+    // The resting left hand tracks the outside of the cheek, even on the bean.
+    const drop = cast('drop', ['hand_left', -22, -56], i - 10, 12, -1, 103, { size: 0.47, arc: 16 });
     return {
-      ...pose(i), face: i >= 9 && i <= 11 ? 'blink' : 'inherit',
-      marks: [cast('drop', onPart(pose(10), hat, 28, 92), i - 10, 12, -16, 103, { size: 0.6, arc: 16 })],
+      rot: 4 * tip, pivotY: MID, parts: { [hat]: { rot: 10 * tip, x: 12 * tip } },
+      face: i >= 9 && i <= 11 ? 'blink' : 'inherit',
+      marks: drop ? [{ ...drop, behind: true }] : [],
     };
   }),
 
   // Sweep the pool of light down to the toes of a passing snail.
   flashlight: bake(2.5, (_, i) => {
     const sweep = keys([[0, 0], [5, -0.09], [14, 1], [18, 1], [25, -0.04], [29, 0]])(i);
+    const torch = { rot: 26 * sweep, x: -20 * sweep, y: 2 * sweep };
     return {
       rot: 2.4 * sweep, pivotY: MID,
       face: i === 19 || i === 20 ? 'blink' : 'inherit',
-      parts: { [part('flashlight', 'front_torch')]: { rot: 26 * sweep, x: -20 * sweep, y: 2 * sweep } },
+      parts: { [part('flashlight', 'back_beam')]: torch, [part('flashlight', 'front_torch')]: torch },
     };
   }),
 

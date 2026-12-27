@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" stroke-linecap="round" stroke-linejoin="round">
-  <defs><linearGradient id="beam" x1="0" x2="1" y1=".5" y2=".3"><stop stop-color="#ffda62"/><stop offset="1" stop-color="#ffe787" stop-opacity=".1"/></linearGradient></defs>
-  <path d="M210 140 L236 114 Q238 143 236 187 L219 184Z" fill="url(#beam)"/>
   <g transform="translate(-7 3)">
   <path d="M153 173 L204 157 L211 181 L160 197 Q146 195 153 173Z" fill="#d66454" stroke-width="7.5" stroke="#1a1a1a"/>
   <path d="M195 158 L215 136 L230 188 L205 186Z" fill="#799bb5" stroke-width="7.5" stroke="#1a1a1a"/>
