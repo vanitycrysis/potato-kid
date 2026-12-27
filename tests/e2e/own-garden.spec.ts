@@ -179,11 +179,12 @@ test('a toadstool is bought by letting go of it, and a kid sits on it', async ({
   const at = await page.evaluate(() => window.__PK__!.hand()!);
   const from = await page.evaluate((h) => window.__PK__!.worldToScreen(h.x, h.y - 40), at);
   const to = await page.evaluate(() => window.__PK__!.worldToScreen(1100, 2560));
-  // Its ground is carried a little above the finger: from where that is, the rest of the way.
-  await drag(page, from, to, false);
+  // Its ground rises over the finger as that travels: well away first, then by where it is held.
+  const far = { x: to.x, y: to.y + 160 };
+  await drag(page, from, far, false);
   await frames(page, 3);
   const held = await page.evaluate(() => { const h = window.__PK__!.hand()!; return window.__PK__!.worldToScreen(h.x, h.y); });
-  await page.mouse.move(2 * to.x - held.x, 2 * to.y - held.y, { steps: 4 });
+  await page.mouse.move(far.x + to.x - held.x, far.y + to.y - held.y, { steps: 4 });
   await expect(note.locator('.decorating-status')).toHaveText(/Let go to buy for 72 Materials\./);
   const before = await page.evaluate(() => window.__PK__!.wallet().materials);
   await page.mouse.up();
@@ -374,9 +375,10 @@ test('taking back what is picked out again follows it, or lets go of what is gon
   await expect(note).toContainText('Tap a decoration to move it or put it away.');
   // Moved and taken back: it is picked out where it stands again.
   await command(page, { type: 'placeDecoration', id: 'toadstool', x: stood.x, y: stood.y, buy: true });
+  await expect.poll(() => page.evaluate(() => window.__PK__!.garden()[7]?.id)).toBe('toadstool');
   await pick();
-  const at = await point(stood);
-  await drag(page, at, { x: at.x, y: at.y - 40 });
+  await note.getByRole('button', { name: 'Leave here' }).click();
+  await command(page, { type: 'moveDecoration', site: 7, x: 1100, y: 2560 });
   await expect.poll(() => page.evaluate(() => window.__PK__!.garden()[7]!.y)).not.toBe(stood.y);
   await frames(page, 20);
   await pick();

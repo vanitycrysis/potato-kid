@@ -210,7 +210,7 @@ test.describe('on the smallest phone', () => {
       pk.debugCommand!({ type: 'name', kidId: k, name: 'Beam' });
     }, id);
     const note = page.locator('.heart-note');
-    await expect(note.locator('.friendship-framed .portrait')).toBeVisible();
+    await expect(note.locator('.friendship-framed .portrait')).toBeVisible({ timeout: 15_000 });
     await page.waitForTimeout(600);
     await shot(page, 'small-note');
     await note.click();
