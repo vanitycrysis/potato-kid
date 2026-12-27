@@ -59,11 +59,17 @@
   box-shadow: 0 0 0 2px var(--ui-ink);
 }
 
-/* Which trail (D-139). */
+/* Which trail (D-139): three of them and who is out, on one page. */
+.sheet[data-key='trails'] .sheet-body {
+  padding-top: 5px;
+}
+.trail-one {
+  margin: 0;
+}
 .trail-cards {
   display: grid;
-  gap: 12px;
-  margin: 6px 0 14px;
+  gap: 10px;
+  margin: 6px 0 9px;
 }
 .trail-card {
   display: block;
@@ -82,14 +88,14 @@
 .trail-card img.trail-banner {
   display: block;
   width: 100%;
-  height: 80px;
+  height: 72px;
   object-fit: cover;
 }
 .trail-card-words {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px 9px;
+  padding: 4px 12px 7px;
   border-top: 1.5px solid #c4ac80;
 }
 .trail-card-words > span {

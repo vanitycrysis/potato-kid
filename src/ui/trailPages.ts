@@ -184,7 +184,7 @@ export class TrailPages {
       sheet.body.replaceChildren(
         el('p', 'trail-one', this.c.oneTeam!),
         el('div', 'trail-cards', ...cards),
-        el('div', 'trail-who', el('h3', 'trail-heading', out ? fill(this.c.outAt!, { place: placeName(now.where) }) : this.c.coming!), out ? this.lineup(now.team) : el('p', '', this.c.chooseNote!)),
+        el('div', 'trail-who', el('h3', 'trail-heading', out ? fill(this.c.outAt!, { place: placeName(now.where) }) : this.c.coming!), out ? this.lineup(now.team, 56) : el('p', '', this.c.chooseNote!)),
       );
       sheet.footer.replaceChildren(
         ...(out && !bagEmpty(now.bag) ? [this.button(this.c.open!, 'ui-link trail-change', () => this.bag(launcher, 'page', now.where))] : []),
