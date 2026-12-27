@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 18;
+export const SAVE_SCHEMA = 19;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -250,6 +250,14 @@ export function validateState(state: unknown, content: Content): string[] {
     new Set(wi.clues.map((c: { recipe: string }) => c.recipe)).size !== wi.clues.length
   )
     p.push('wishes is invalid');
+  // Friendship (D-130). More points than the last heart takes do no harm: the numbers may be tuned.
+  const fr = s.friendship as Record<string, unknown> | undefined;
+  const bondOk = ([type, raw]: [string, unknown]) => {
+    const o = raw as Record<string, unknown> | null;
+    const rest = o?.rest as Record<string, unknown> | undefined;
+    return kidIds.has(type) && !!o && whole(o.points) && typeof rest === 'object' && rest !== null && Object.entries(rest).every(([k, v]) => ['food', 'seat', 'name'].includes(k) && finite(v) && (v as number) > 0);
+  };
+  if (typeof fr !== 'object' || fr === null || Array.isArray(fr) || !Object.entries(fr).every(bondOk)) p.push('friendship is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

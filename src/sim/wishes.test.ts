@@ -32,7 +32,6 @@ function game(edit: (c: Content) => void = () => {}, seed = 3): Game {
   const c = structuredClone(content);
   c.balance.wander = { speed: 0, turnChancePerSecond: 0, idleChancePerSecond: 0, idleSeconds: [1, 1], ambientChance: 0 };
   c.balance.spawn = { ...c.balance.spawn, tutorialSpawns: 0, startingKids: 0, intervalSeconds: 1e9 };
-  // Off in the game until their screens are in (WISHES).
   c.balance.wishes.maxOpen = 3;
   edit(c);
   return new Game(c, { bounds: { minX: 0, minY: 0, maxX: 3000, maxY: 3000 }, spawnAt: { x: 1000, y: 300 }, now: T0, sites: SITES }, seed);

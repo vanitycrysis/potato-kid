@@ -154,6 +154,8 @@ export function migrations(content: Content): Record<number, Migration> {
     },
     // Schema 18 (D-130): a lesson about wishes, an id an older build refuses. Nothing to change.
     17: (state) => state,
+    // Schema 19 (D-130): friendship with each kind of kid, which starts now.
+    18: (state) => ({ ...(state as object), friendship: {} }),
   };
 }
 
