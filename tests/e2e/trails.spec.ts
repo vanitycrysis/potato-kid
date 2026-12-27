@@ -158,7 +158,7 @@ test('all four napping: they try again by themselves, or at once', async ({ page
 
 test('the pieces found are the player’s, from Bramble Lane, and a plot tells of its lucky seed', async ({ page }) => {
   const errors = await start(page);
-  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'] } });
+  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'], kids: [] } });
   await openLane(page);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Open bag' }).click();
   await page_(page, 'Trail bag').getByRole('button', { name: 'Take everything home' }).click();
