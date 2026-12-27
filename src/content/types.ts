@@ -1,3 +1,4 @@
+import type { Business } from '../sim/visitors';
 export type KidId = string;
 
 export interface KidDef {
@@ -220,8 +221,21 @@ export interface Balance {
   decorations: DecorationBalance;
   wishes: WishBalance;
   friendship: FriendshipBalance;
+  /** Who calls at the flower arch, what for and how often (D-130). */
+  visitors: VisitorBalance;
   /** How much faster plots and fields grow under each sky (D-130). */
   weather: Record<'breeze' | 'rain' | 'mist' | 'rainbow' | 'stars', { plots: number; fields: number }>;
+}
+
+export interface VisitorBalance {
+  /** After the first recipe, until the first may come. */
+  firstSeconds: number;
+  /** Between one and the next, each as likely. */
+  gapSeconds: number[];
+  /** How long one stays once its business is done. */
+  staySeconds: number;
+  /** In the order the art names them; `gift`: a decoration of its own. */
+  guests: Record<string, { business: Business; gift: string | null }>;
 }
 
 export interface Content {

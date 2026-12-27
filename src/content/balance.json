@@ -189,5 +189,17 @@
     "mist": { "plots": 0.06, "fields": 0 },
     "rainbow": { "plots": 0.1, "fields": 0.1 },
     "stars": { "plots": 0.1, "fields": 0.1 }
+  },
+  "visitors": {
+    "firstSeconds": 21600,
+    "gapSeconds": [129600, 172800, 259200],
+    "staySeconds": 600,
+    "guests": {
+      "pip": { "business": { "kind": "bites", "food": "apple", "count": 2 }, "gift": "berry_pincushion" },
+      "dell": { "business": { "kind": "materials", "least": 90, "seconds": 1800 }, "gift": "log_engine" },
+      "moss": { "business": { "kind": "seat", "decorations": ["bench", "flower_bench"] }, "gift": "pond_chime" },
+      "dot": { "business": { "kind": "feed", "food": "apple" }, "gift": "jam_lantern" },
+      "folio": { "business": { "kind": "letter" }, "gift": null }
+    }
   }
 }

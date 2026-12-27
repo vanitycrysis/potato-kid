@@ -55,13 +55,15 @@ const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): 
 /** What schema 20 adds (D-130): the seven decorations Applebrook had, as the player's own. */
 const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })), recent: [] } };
 
-/** What schemas 17, 19, 20 and 21 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, the seven decorations, and no sky yet (D-130). */
+/** What schemas 17 and 19 to 22 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, the seven decorations, no sky yet, and no visitors (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
   wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
   wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
   friendship: {},
   ...firstSeven,
   sky: null,
+  visitorRngState: (old.cosmeticRngState ^ 0x27d4eb2f) >>> 0,
+  visitors: { here: null, wait: content.balance.visitors.firstSeconds, round: [], last: null, read: 0 },
 });
 
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
@@ -900,12 +902,12 @@ describe('schema 17: wishes and clues (D-130)', () => {
 
 describe('schema 18: the lesson about wishes (D-130)', () => {
   it('a schema-17 save loads as it was, and the new lesson is saved like the others', async () => {
-    const { friendship: _, ...old } = newGame().persisted();
-    void _;
+    const { friendship: _, visitors, visitorRngState: __, ...old } = newGame().persisted();
+    void [_, __];
     const storage = new TestStorage();
     storage.data.set('slotA', encode(17, 4, 1, old as PersistedState));
     const state = (await new SaveManager(storage, content).load()).state!;
-    expect(state).toEqual({ ...old, friendship: {}, ...firstSeven });
+    expect(state).toEqual({ ...old, friendship: {}, ...firstSeven, visitors, visitorRngState: (old.cosmeticRngState ^ 0x27d4eb2f) >>> 0 });
     state.lessons = { version: 2, intro: 'completed', introPage: 3, seen: ['garden'], pending: ['wishes'], firstFusion: true };
     expect(validateState(state, content)).toEqual([]);
   });
@@ -962,6 +964,23 @@ describe('schema 21: the weather (D-130)', () => {
     expect(validateState({ ...state, sky: { seed: 4_294_967_295, offset: -18_000_000 } }, content)).toEqual([]);
     for (const bad of [undefined, 3, {}, { seed: 1 }, { seed: -1, offset: 0 }, { seed: 1, offset: null }]) {
       expect(validateState({ ...state, sky: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('sky is invalid');
+    }
+  });
+});
+
+describe('schema 22: visitors (D-130)', () => {
+  it('an older save has none yet, and a malformed one is refused', async () => {
+    const { visitors, visitorRngState, ...old } = newGame().persisted();
+    expect(visitors.here).toBeNull();
+    expect(visitorRngState).toBeGreaterThanOrEqual(0);
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(21, 4, 1, old as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.visitors).toEqual({ here: null, wait: content.balance.visitors.firstSeconds, round: [], last: null, read: 0 });
+    const here = { who: 'pip', asked: false, price: 2, spot: 0, lines: 3, left: null };
+    expect(validateState({ ...state, visitors: { ...state.visitors, here } }, content)).toEqual([]);
+    for (const bad of [undefined, null, { ...state.visitors, wait: -1 }, { ...state.visitors, round: 'pip' }, { ...state.visitors, here: { ...here, left: 'soon' } }, { ...state.visitors, here: { ...here, price: -2 } }, { ...state.visitors, read: 0.5 }]) {
+      expect(validateState({ ...state, visitors: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('visitors is invalid');
     }
   });
 });

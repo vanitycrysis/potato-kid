@@ -78,6 +78,8 @@ export function misfitLine(m: Misfit, nameOf: (id: string) => string): string {
       return 'Leave the cottage door clear.';
     case 'decoration':
       return 'Something’s here already.';
+    case 'visitor':
+      return 'Leave room for the visitor.';
     case 'seat':
       return m.of ? `Leave room to get to the ${nameOf(m.of).toLowerCase()}.` : 'Leave room to get to it.';
     case 'exit':

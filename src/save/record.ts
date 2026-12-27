@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 21;
+export const SAVE_SCHEMA = 22;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -72,7 +72,7 @@ export function validateState(state: unknown, content: Content): string[] {
   const uint32 = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 0xffffffff;
   const whole = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 
-  for (const k of ['rngState', 'cosmeticRngState', 'spawnRngState', 'wishRngState'] as const) if (!uint32(s[k])) p.push(`${k} is not a uint32`);
+  for (const k of ['rngState', 'cosmeticRngState', 'spawnRngState', 'wishRngState', 'visitorRngState'] as const) if (!uint32(s[k])) p.push(`${k} is not a uint32`);
   if (!finite(s.spawnProgress) || (s.spawnProgress as number) < 0) p.push('spawnProgress is invalid');
   if (!finite(s.materials) || (s.materials as number) < 0) p.push('materials is invalid');
   if (!whole(s.potatokens)) p.push('potatokens is invalid');
@@ -270,6 +270,12 @@ export function validateState(state: unknown, content: Content): string[] {
     p.push('decor is invalid');
   const sky = s.sky as Record<string, unknown> | null | undefined;
   if (sky !== null && !(typeof sky === 'object' && whole(sky.seed) && finite(sky.offset))) p.push('sky is invalid');
+  // Visitors (D-130), only that they can be read: the game sends on one it no longer has.
+  const vi = s.visitors as Record<string, unknown> | undefined;
+  const gu = vi?.here as Record<string, unknown> | null | undefined;
+  const atLeast0 = (v: unknown) => finite(v) && (v as number) >= 0;
+  const guestOk = gu === null || (typeof gu === 'object' && typeof gu.who === 'string' && typeof gu.asked === 'boolean' && whole(gu.price) && whole(gu.spot) && whole(gu.lines) && (gu.left === null || atLeast0(gu.left)));
+  if (!vi || !guestOk || !atLeast0(vi.wait) || !Array.isArray(vi.round) || !vi.round.every((w) => typeof w === 'string') || (vi.last !== null && typeof vi.last !== 'string') || !whole(vi.read)) p.push('visitors is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

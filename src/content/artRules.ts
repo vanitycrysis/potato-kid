@@ -1,3 +1,4 @@
+import type { VisitorOptions } from '../sim/visitors';
 import { siteAt } from '../sim/decor';
 import type { Ambient, GameOptions, LookTable } from '../sim/game';
 import type { Obstacle, Site } from '../sim/world';
@@ -136,6 +137,12 @@ export function mapOptions(map: MapData): MapOptions {
   };
 }
 export type MapOptions = Required<Pick<GameOptions, 'bounds' | 'spawnAt' | 'obstacles' | 'fieldBays' | 'plotGrounds' | 'sites' | 'decor'>>;
+
+/** Where a visitor stands (D-130): under the flower arch, or near it where the player has put something. */
+export const VISITOR_PLACE: VisitorOptions = {
+  spots: [{ x: 1360, y: 1690 }, { x: 1360, y: 1775 }, { x: 1220, y: 1775 }, { x: 1500, y: 1775 }, { x: 1360, y: 1620 }],
+  solid: [-58, -26, 58, 6],
+};
 
 /** Each planting plot's ground, in plot order: scenery once the plot is unlocked. */
 export function plotGrounds(map: MapData): Obstacle[] {
