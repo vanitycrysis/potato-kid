@@ -568,13 +568,14 @@ export class MapScene {
   /** Whether a point on the screen is on the visitor's name, by whoever draws it (the HUD). */
   visitorNameAt: (x: number, y: number) => boolean = () => false;
 
-  /** Whether a press at (sx, sy) is on the visitor: at least 44 px each way. */
-  private onVisitor(sx: number, sy: number): boolean {
+  /** Whether a press at (sx, sy) is on the visitor: at least 44 px each way, unless not `grown`. */
+  private onVisitor(sx: number, sy: number, grown = true): boolean {
     const v = this.visitorOnScreen();
     if (!v?.ready) return false;
     if (this.visitorNameAt(sx, sy)) return true;
     const [cx, cy] = [(v.left + v.right) / 2, (v.top + v.bottom) / 2];
-    return Math.abs(sx - cx) <= Math.max(TAP_TARGET, v.right - v.left) / 2 && Math.abs(sy - cy) <= Math.max(TAP_TARGET, v.bottom - v.top) / 2;
+    const least = grown ? TAP_TARGET : 0;
+    return Math.abs(sx - cx) <= Math.max(least, v.right - v.left) / 2 && Math.abs(sy - cy) <= Math.max(least, v.bottom - v.top) / 2;
   }
 
   /** Calls `fn` when a plot on the map is tapped (GUI_MVP §15.2): its 0-based index. */
@@ -937,7 +938,8 @@ export class MapScene {
     // On a wish's bubble it is that kid's tap, whoever stands near (D-130; Codex review, #172).
     const { x, y } = e.global;
     const bubble = this.bubbleAt(x, y, false);
-    const small = bubble === null ? this.smallKidsAt(this.toWorld(e)) : [];
+    // A visitor's own picture and name come before a kid's grown target too (Codex review, #176).
+    const small = bubble === null && !this.onVisitor(x, y, false) ? this.smallKidsAt(this.toWorld(e)) : [];
     if (small.length) {
       // Kids farming near the press join a tap's choice; only an on-map kid is dragged (§22.2).
       const working = this.fieldsView?.workersNear(e.global, TAP_TARGET) ?? [];
