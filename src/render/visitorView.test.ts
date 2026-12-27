@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { along, gait, wayThrough } from './visitorView';
+import { Container, Sprite, Texture } from 'pixi.js';
+import { visitorsData } from '../content/artData';
+import { along, gait, VisitorView, wayThrough } from './visitorView';
 
 describe('how a visitor gets about (D-130)', () => {
   it('sets off and stops gently, and never goes back', () => {
@@ -25,6 +27,18 @@ describe('how a visitor gets about (D-130)', () => {
       expect(gait('folio', t)).toEqual({ pose: 'rest', lift: 0, lean: 0 });
       for (const who of ['pip', 'dell', 'moss', 'dot']) expect(gait(who, t).lift).toBeGreaterThanOrEqual(-1e-9);
     }
+  });
+
+  it('stands on its new spot when it went and came again while nobody looked (Codex review)', () => {
+    const sheet = { has: () => true, sprite: () => new Sprite(Texture.EMPTY) } as unknown as ConstructorParameters<typeof VisitorView>[0];
+    const covers = new Set<unknown>();
+    const view = new VisitorView(sheet, visitorsData!.visitors, new Container(), new Container(), { addCover: (c) => void covers.add(c), removeCover: (c) => void covers.delete(c) });
+    const at = (x: number, y: number) => view.update({ who: 'dell', x, y }, 0, 0.1, false);
+    at(1360, 1775);
+    expect(view.shown).toMatchObject({ x: 1360, y: 1775, ready: true });
+    at(1360, 1690);
+    expect(view.shown).toMatchObject({ x: 1360, y: 1690, ready: true });
+    expect(covers.size).toBe(1);
   });
 
   it('goes through every point of its path at an even pace', () => {
