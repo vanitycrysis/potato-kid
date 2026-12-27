@@ -643,6 +643,14 @@
       "hates": "spills inside the bag where the little nut is kept.",
       "hobbies": "Comparing acorn caps and finding a comfortable resting spot for each."
     },
+    "lily_pad": {
+      "description": "Gives dragonflies a lift. Knows every bend in the millpond and slows down at the sunny bits so the passengers can dry their wings.",
+      "favouriteFood": "apple",
+      "likes": "apple slices thin enough to see the sun through.",
+      "hatedFood": "berry_jam",
+      "hates": "sticky little footprints all over the deck.",
+      "hobbies": "Counting passengers by their feet and dividing by six."
+    },
     "postcard": {
       "description": "Collects broad postcards and thinks a nice afternoon is always worth writing about. Even a familiar path gets a card if the light is good.",
       "favouriteFood": "berry_jam",

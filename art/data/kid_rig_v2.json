@@ -8673,6 +8673,10 @@
         }
       ]
     },
+    "lily_pad": {
+      "status": "final",
+      "components": []
+    },
     "postcard": {
       "status": "final",
       "components": [

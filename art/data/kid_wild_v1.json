@@ -1827,6 +1827,52 @@
         "discovery"
       ]
     },
+    "lily_pad": {
+      "name": "Lily Pad Kid",
+      "collection": "special",
+      "tier": 5,
+      "tierAuthority": "D-139",
+      "concept": "A broad notched pad. A bead of dew rolls out from under the pink bloom and back.",
+      "frames": {
+        "stand": {
+          "asset": "kid_body_wildlily_pad_stand",
+          "boundsPx": [13, 10, 239, 228]
+        },
+        "rolling": {
+          "asset": "kid_body_wildlily_pad_rolling",
+          "boundsPx": [11, 10, 239, 228]
+        },
+        "rim": {
+          "asset": "kid_body_wildlily_pad_rim",
+          "boundsPx": [11, 10, 239, 228]
+        },
+        "return": {
+          "asset": "kid_body_wildlily_pad_return",
+          "boundsPx": [13, 11, 239, 228]
+        }
+      },
+      "faceAnchorPx": [114, 149],
+      "faceScale": 0.92,
+      "faceClearance": "All four shared faces stay on the leaf as the bead rolls along its far left edge.",
+      "lifetimeBoundsPx": [11, 7, 239, 228],
+      "clips": [
+        "idle",
+        "walk",
+        "blink",
+        "look_around",
+        "sit_down",
+        "seated",
+        "sleep",
+        "wake",
+        "wave",
+        "pick_up",
+        "held",
+        "drop",
+        "spawn",
+        "fusion",
+        "discovery"
+      ]
+    },
     "postcard": {
       "name": "Postcard Kid",
       "collection": "special",
