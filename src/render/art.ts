@@ -40,6 +40,12 @@ export function textureBytes(name: string, fullSize: [number, number]): number {
 /** The map's drawings, kept with smaller copies too: zoomed far out they'd shimmer without. */
 const shrunk = new Set(['applebrook_parts', 'applebrook_brook'].map((n) => byName.get(n)));
 
+/** A decoration's own picture loads and goes under this key, as a kid type's costume does under its type. */
+export const decorKey = (id: string) => `${id}#decor`;
+export const decorAsset = (id: string) => `decor_${id}`;
+const decorNames = [...byName.keys()].filter((n) => n.startsWith('decor_'));
+for (const n of decorNames) shrunk.add(byName.get(n));
+
 /** How textures are fetched and freed (Pixi's Assets; injectable for tests). */
 export interface TextureLoader {
   load(url: string): Promise<Texture>;
@@ -103,6 +109,7 @@ export class TextureStore {
       const poses = wildPoses(t.frames);
       if (poses.length) this.costumeAssets.set(posesOf(type), poses);
     }
+    for (const n of decorNames) this.costumeAssets.set(decorKey(n.slice('decor_'.length)), [n]);
   }
 
   /** Loads every non-costume asset: the shared art that is always on screen. */
@@ -196,9 +203,14 @@ export class TextureStore {
     this.owned.delete(type);
   }
 
+  /** The decorations whose pictures are loaded or loading. */
+  get loadedDecorations(): string[] {
+    return [...this.typeLoads.keys()].filter((k) => k.endsWith('#decor')).map((k) => k.slice(0, -'#decor'.length));
+  }
+
   /** Types whose costumes are loaded, partly loaded or loading. */
   get loadedTypes(): KidId[] {
-    return [...new Set([...this.typeLoads.keys(), ...[...this.owned].filter(([, set]) => set.size > 0).map(([t]) => t)])].filter((t) => !t.endsWith('#poses'));
+    return [...new Set([...this.typeLoads.keys(), ...[...this.owned].filter(([, set]) => set.size > 0).map(([t]) => t)])].filter((t) => !t.includes('#'));
   }
 
   private loadCostume(type: KidId, name: string, gen: number): Promise<void> {

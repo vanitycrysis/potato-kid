@@ -226,7 +226,8 @@ export interface MapData {
   objects: MapThing[];
   names: string[];
   /** Each part's place on the sheet [x, y, w, h], its corner about its own origin, and sheet px per unit. */
-  atlas: { size: Vec2; frames: Record<string, [number, number, number, number, number, number, number]> };
+  /** `alone`: the decorations with a picture of their own (`decor_<id>.png`), framed in it alike. */
+  atlas: { size: Vec2; frames: Record<string, [number, number, number, number, number, number, number]>; alone?: Record<string, [number, number, number, number, number, number, number]> };
   /** What each standing part covers: cells of `cell` units from its top left, so many to a row, a bit each. */
   shapes: { cell: number; of: Record<string, [number, string]> };
   play: {

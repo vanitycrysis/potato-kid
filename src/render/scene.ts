@@ -233,6 +233,8 @@ export class MapScene {
   readonly decorating: Decorating;
   private readonly fieldsView: FieldsView | null;
   private readonly decorationsView: DecorationsView;
+  /** The decorations' pictures for the book being drawn, one after another in six rows. */
+  private readonly picturing: Promise<void>[] = [];
   /** Test-only (`?debug=1`): no sim steps while set, so a frame shows what waits to be applied. */
   debugHoldSteps = false;
   private readonly prev = new Map<number, Prev>();
@@ -352,7 +354,7 @@ export class MapScene {
           return false;
         }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
-    this.decorationsView = new DecorationsView(sheet, this.kidLayer, this.mapView.ground.under, this.mapView.scenery);
+    this.decorationsView = new DecorationsView(sheet, this.kidLayer, this.mapView.ground.under, this.mapView.scenery, art.textures);
     this.decorating = new Decorating({
       game: this.game,
       shapes: art.map.play.seats,
@@ -856,6 +858,11 @@ export class MapScene {
     return this.fieldsView?.shown() ?? [];
   }
 
+  /** Test hook: decorations whose pictures are loaded now. */
+  get loadedDecorations(): string[] {
+    return this.art.textures.loadedDecorations;
+  }
+
   /** Test hook: costume types currently loaded. */
   get loadedCostumes(): KidId[] {
     return this.art.textures.loadedTypes;
@@ -927,17 +934,28 @@ export class MapScene {
   }
 
   /** A picture of a decoration that fits `width` by `height` CSS px (D-130). */
-  decorPicture(id: string, width: number, height: number): HTMLCanvasElement {
-    const all = this.decorationsView.whole(id);
+  decorPicture(id: string, width: number, height: number): { canvas: HTMLCanvasElement; drawn: Promise<void> } {
     const b = this.decorationsView.boundsOf(id);
     const [w, h] = [b.right - b.left, b.bottom - b.top];
     const k = Math.min(width / w, height / h);
+    const resolution = k * Math.min(3, window.devicePixelRatio || 1);
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [Math.ceil((w + 4) * resolution), Math.ceil((h + 4) * resolution)];
+    canvas.style.width = `${w * k}px`;
+    canvas.style.height = `${h * k}px`;
     const frame = new Rectangle(b.left - 2, b.top - 2, w + 4, h + 4);
-    const cut = this.app.renderer.extract.canvas({ target: all, frame, resolution: k * Math.min(3, window.devicePixelRatio || 1) }) as HTMLCanvasElement;
-    all.destroy({ children: true });
-    cut.style.width = `${w * k}px`;
-    cut.style.height = `${h * k}px`;
-    return cut;
+    const draw = () =>
+      this.decorationsView.whole(id, (all) => {
+        const cut = this.app.renderer.extract.canvas({ target: all, frame, resolution }) as HTMLCanvasElement;
+        canvas.getContext('2d')!.drawImage(cut, 0, 0, canvas.width, canvas.height);
+      });
+    // A few at a time: a page of them has every picture loaded only briefly.
+    const turn = this.picturing.length < 6 ? Promise.resolve() : this.picturing[this.picturing.length - 6]!;
+    const drawn = turn.then(draw);
+    const over = drawn.catch(() => {});
+    this.picturing.push(over);
+    void over.then(() => this.picturing.splice(this.picturing.indexOf(over), 1));
+    return { canvas, drawn };
   }
 
   /** The decorations of this map, by id: their names and seats. */

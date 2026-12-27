@@ -68,6 +68,40 @@ test('the pond and the swing go and come whole, and what is put away can be take
   await shot(page, 'own-6-pond-back');
 });
 
+test('a decoration\'s picture is loaded while it stands in the garden, and the book has its pictures before the page turns', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const loaded = () => page.evaluate(() => window.__PK__!.debugLoadedDecorations!().sort());
+  // The seven of a new garden are on the map's own sheet.
+  expect(await loaded()).toEqual([]);
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 100 }));
+  await command(page, { type: 'placeDecoration', id: 'daisy_pot', x: 1420, y: 2760, buy: true });
+  await expect.poll(loaded).toEqual(['daisy_pot']);
+  // It is in the garden's first picture after a reload, too.
+  await page.reload();
+  await page.waitForFunction(() => window.__PK__?.ready);
+  expect(await loaded()).toEqual(['daisy_pot']);
+  await command(page, { type: 'storeDecoration', site: 7 });
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual([]);
+  // Drawn while the Notebook is open: they are there as the page is, not a moment later.
+  await page.getByRole('button', { name: 'Notebook' }).click();
+  await expect(page.getByRole('dialog', { name: 'Notebook' })).toBeVisible();
+  await page.waitForTimeout(3000);
+  const drawn = await page.evaluate(async () => {
+    [...document.querySelectorAll<HTMLElement>('[data-row]')].find((b) => b.dataset.row === 'decorations')!.click();
+    const pictures = [...document.querySelectorAll<HTMLCanvasElement>('.decor-picture canvas')].slice(0, 5);
+    // All of its ink: soft edges too, which would darken if it were drawn over itself.
+    const ink = () => pictures.map((c) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((n, v) => n + v, 0));
+    const first = ink();
+    await new Promise((r) => setTimeout(r, 300));
+    return { first, later: ink() };
+  });
+  expect(drawn.first).toHaveLength(5);
+  for (const ink of drawn.first) expect(ink).toBeGreaterThan(0);
+  expect(drawn.later).toEqual(drawn.first);
+  // And they hold nothing: what the page shows was only borrowed.
+  await expect.poll(loaded, { timeout: 15_000 }).toEqual([]);
+});
+
 test('the bath\'s robin goes with the bath', async ({ page }) => {
   await boot(page, '?seed=3&debug=1&calm=1');
   await page.evaluate(() => window.__PK__!.centerOn(2380, 3391));

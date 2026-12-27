@@ -62,6 +62,8 @@ export class Notebook {
     private readonly openDecorations?: (launcher: HTMLElement | null, scrollTop?: number) => void,
     /** The friends' trail (D-131). */
     private readonly trails?: () => TrailPages,
+    /** Draws beforehand what the pages behind it show first. */
+    private readonly prepare?: () => void,
   ) {}
 
   /** The Notebook's scroll when its open tool was opened. */
@@ -96,6 +98,7 @@ export class Notebook {
       if (trail.textContent !== out) trail.textContent = out;
     };
     update();
+    this.prepare?.();
     const sheet = this.sheets.open({ key: 'notebook', title: 'Notebook', requestedHeight: 794, update }, launcher);
     sheet.setSubtitle('Tools for your garden.');
     const rows = ROWS.filter((r) => r.key !== 'trails' || offered).map((r) => {

@@ -35,7 +35,7 @@ export class DecorationsPage {
   private scrollTop = 0;
   /** The row whose other actions show. */
   private unfolded: string | null = null;
-  private readonly pictures = new Map<string, HTMLCanvasElement>();
+  private readonly pictures = new Map<string, ReturnType<MapScene['decorPicture']>>();
 
   constructor(
     private readonly scene: MapScene,
@@ -226,16 +226,46 @@ export class DecorationsPage {
     return b;
   }
 
+  /**
+   * Draws the pictures its page and the trail's would show first, one at a time while nothing else
+   * goes on: a page is printed as it begins to turn, and they should be on it.
+   */
+  prepare(): void {
+    const { state } = this.scene.game;
+    const first = listed(pieces(state.decor, this.scene.decorShapes, this.content.balance.decorations.shop), this.tab, state.decor.recent).slice(0, 8);
+    const left = [...first.map((p) => p.id), ...foundOn(this.content.trail)].filter((id) => !this.pictures.has(id) && this.scene.decorShapes[id]);
+    // A game that draws all the time is seldom idle: at most this long is waited for it.
+    const idle = (run: () => void) => (window.requestIdleCallback ? void window.requestIdleCallback(run, { timeout: 60 }) : void setTimeout(run, 30));
+    const next = () => {
+      const id = left.shift();
+      if (id === undefined) return;
+      this.picture(id);
+      void this.pictures.get(id)!.drawn.catch(() => {}).then(() => idle(next));
+    };
+    idle(next);
+  }
+
   /** Its picture, cut once from the map's drawing. */
   picture(id: string, [w, h]: readonly [number, number] = PICTURE): HTMLElement {
     let cut = this.pictures.get(id);
-    if (!cut) this.pictures.set(id, (cut = this.scene.decorPicture(id, ...PICTURE)));
+    if (!cut) {
+      const made = (cut = this.scene.decorPicture(id, ...PICTURE));
+      this.pictures.set(id, made);
+      // One that could not be drawn is tried again the next time it is asked for.
+      made.drawn.catch(() => this.pictures.delete(id));
+    }
+    const { canvas, drawn } = cut;
     const copy = document.createElement('canvas');
-    [copy.width, copy.height] = [cut.width, cut.height];
-    copy.getContext('2d')!.drawImage(cut, 0, 0);
+    [copy.width, copy.height] = [canvas.width, canvas.height];
+    // At once if it is there, or as soon as it is; in place of what was shown, never over it.
+    const pen = copy.getContext('2d')!;
+    pen.globalCompositeOperation = 'copy';
+    const show = () => pen.drawImage(canvas, 0, 0);
+    show();
+    void drawn.then(show, () => {});
     const k = Math.min(w / PICTURE[0], h / PICTURE[1]);
-    copy.style.width = `${parseFloat(cut.style.width) * k}px`;
-    copy.style.height = `${parseFloat(cut.style.height) * k}px`;
+    copy.style.width = `${parseFloat(canvas.style.width) * k}px`;
+    copy.style.height = `${parseFloat(canvas.style.height) * k}px`;
     copy.setAttribute('aria-hidden', 'true');
     return copy;
   }

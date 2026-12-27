@@ -25,8 +25,8 @@ function size(file: string): [number, number] {
 }
 
 const files = [...pngs('assets/sprites'), ...pngs('assets/maps'), ...pngs('assets/trail')];
-/** The map's sheet has its smaller copies too (`art.ts`): a third more. */
-const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f)) * (f.includes('applebrook_parts') ? 4 / 3 : 1)]));
+/** The map's sheet and the decorations' pictures have their smaller copies too (`art.ts`): a third more. */
+const bytes = new Map(files.map((f) => [f.slice(f.replace(/\\/g, '/').lastIndexOf('/') + 1, -4), (([w, h]) => w * h * 4)(size(f)) * (/applebrook_parts|decor_/.test(f) ? 4 / 3 : 1)]));
 const rig = kidRig!;
 const wild = kidWild!.types;
 const total = (assets: string[]) => [...new Set(assets)].reduce((s, a) => s + (bytes.get(a) ?? 0), 0);
@@ -45,8 +45,8 @@ describe('texture budget (ROSTER-SCALE)', () => {
     }
   });
 
-  it('shared art, the worst-case costumes on a full map with full fields, the robins and the poses’ store fit in 72 MiB, with the trail’s sheet while it is watched', () => {
-    const shared = [...bytes].filter(([n]) => !costumeAssets.has(n)).reduce((s, [, b]) => s + b, 0);
+  it('shared art, the worst-case costumes on a full map with full fields, every decoration that may stand, the robins and the poses’ store fit in 72 MiB, with the trail’s sheet while it is watched', () => {
+    const shared = [...bytes].filter(([n]) => !costumeAssets.has(n) && !n.startsWith('decor_')).reduce((s, [, b]) => s + b, 0);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);
     // Every kid a different type, and the heaviest types at that: the most a full map can need.
@@ -57,8 +57,11 @@ describe('texture budget (ROSTER-SCALE)', () => {
     const garden = Object.keys(b.spawnWeights);
     const heaviest = types.filter((t) => !garden.includes(t)).map(costumeBytes).sort((x, y) => y - x).slice(0, residents);
     const worst = [...garden.map(costumeBytes), ...heaviest].reduce((s, x) => s + x, 0);
-    const all = shared + worst + POSE_BYTES + BIRD_BYTES;
-    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${residents} heaviest costumes and the Garden's ${(worst / MiB).toFixed(2)} MiB + poses ${(POSE_BYTES / MiB).toFixed(2)} MiB + robins ${(BIRD_BYTES / MiB).toFixed(2)} MiB = ${(all / MiB).toFixed(2)} MiB`);
+    // As many decorations as may stand in the garden, each another one, one in the hand, and the few being pictured.
+    const decor = [...bytes].filter(([n]) => n.startsWith('decor_')).map(([, b]) => b).sort((x, y) => y - x);
+    const standing = decor.slice(0, b.decorations.mostPlaced + 1 + 6).reduce((s, x) => s + x, 0);
+    const all = shared + worst + standing + POSE_BYTES + BIRD_BYTES;
+    console.info(`shared ${(shared / MiB).toFixed(2)} MiB + ${residents} heaviest costumes and the Garden's ${(worst / MiB).toFixed(2)} MiB + decorations ${(standing / MiB).toFixed(2)} MiB + poses ${(POSE_BYTES / MiB).toFixed(2)} MiB + robins ${(BIRD_BYTES / MiB).toFixed(2)} MiB = ${(all / MiB).toFixed(2)} MiB`);
     expect(all).toBeLessThan(BUDGET);
   });
 

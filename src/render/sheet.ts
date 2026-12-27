@@ -11,6 +11,8 @@ export class Sheet {
   private readonly frames: MapData['atlas']['frames'];
   private readonly size: readonly [number, number];
   private readonly cut = new Map<string, Texture>();
+  /** The decorations with a picture of their own, which comes and goes (`give`). */
+  private readonly alone: MapData['atlas']['frames'];
   private readonly bits = new Map<string, Uint8Array>();
 
   constructor(
@@ -20,10 +22,35 @@ export class Sheet {
     this.texture = texture;
     this.frames = map.atlas.frames;
     this.size = map.atlas.size;
+    this.alone = map.atlas.alone ?? {};
   }
 
   has(name: string): boolean {
-    return name in this.frames;
+    return name in this.frames || name in this.alone;
+  }
+
+  /** Whether the part is a picture of its own: until `give` brings it, its sprites show nothing. */
+  isAlone(name: string): boolean {
+    return name in this.alone;
+  }
+
+  /** The picture of a part of its own has loaded, or goes (null): no sprite may show it any more then. */
+  give(name: string, picture: Texture | null): void {
+    this.cut.get(name)?.destroy(false);
+    this.cut.delete(name);
+    if (picture) this.cut.set(name, this.cutOf(name, picture));
+  }
+
+  /** Gives a sprite made before its picture had loaded what it shows. */
+  fill(sprite: Sprite, name: string): void {
+    const t = this.cut.get(name);
+    if (t) sprite.texture = t;
+  }
+
+  /** In world units whatever size it has in the picture, so `scale` is only ever how it is placed. */
+  private cutOf(name: string, from: Texture): Texture {
+    const [x, y, w, h, , , k] = this.frame(name);
+    return new Texture({ source: from.source, frame: new Rectangle(x, y, w, h), orig: new Rectangle(0, 0, w / k, h / k) });
   }
 
   nameOf(part: number): string {
@@ -38,11 +65,10 @@ export class Sheet {
 
   /** The part as a sprite whose position is the part's origin, in world units. */
   sprite(name: string): Sprite {
-    const [x, y, w, h, ox, oy, k] = this.frame(name);
+    const [, , w, h, ox, oy, k] = this.frame(name);
     let t = this.cut.get(name);
-    // In world units whatever size it has on the sheet, so `scale` is only ever how it is placed.
-    if (!t) this.cut.set(name, (t = new Texture({ source: this.texture.source, frame: new Rectangle(x, y, w, h), orig: new Rectangle(0, 0, w / k, h / k) })));
-    const s = new Sprite(t);
+    if (!t && !this.isAlone(name)) this.cut.set(name, (t = this.cutOf(name, this.texture)));
+    const s = new Sprite(t ?? Texture.EMPTY);
     s.anchor.set((-ox * k) / w, (-oy * k) / h);
     s.eventMode = 'none';
     return s;
@@ -111,7 +137,7 @@ export class Sheet {
   }
 
   private frame(name: string): MapData['atlas']['frames'][string] {
-    const f = this.frames[name];
+    const f = this.frames[name] ?? this.alone[name];
     if (!f) throw new Error(`The map's sheet has no part "${name}"`);
     return f;
   }

@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { content } from './index';
 import { kidRig, kidWild, mapData, uiData, wishWords } from './artData';
@@ -102,7 +102,9 @@ describe('Applebrook as kids walk it (D-125)', () => {
   it('has a picture for every decoration, and offers everything that has a price', () => {
     const { seats } = map.play;
     for (const id of Object.keys(seats)) {
-      expect(Object.keys(map.atlas.frames), id).toContain(id);
+      // On the map's sheet, or in a file of its own.
+      if (!map.atlas.alone?.[id]) expect(Object.keys(map.atlas.frames), id).toContain(id);
+      else expect(existsSync(`assets/maps/decor/decor_${id}.png`), id).toBe(true);
       // Its silhouette: what tells the map that it covers a face (D-045).
       expect(Object.keys(map.shapes.of), id).toContain(id);
     }

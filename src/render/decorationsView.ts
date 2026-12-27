@@ -1,6 +1,7 @@
-import { Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
+import { Container, Graphics, Mesh, MeshGeometry, type Sprite, type Texture } from 'pixi.js';
 import type { Placed } from '../content/artData';
 import type { PlacedDecor } from '../sim/decor';
+import { decorAsset, decorKey } from './art';
 import { ropeBow, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, splashRing, swinging, waterRing, type Weight } from './breeze';
 import { Bending, coverOf, type Cover } from './scenery';
 import { gridTriangles, type Sheet } from './sheet';
@@ -94,6 +95,83 @@ interface Swing {
   pose: { x: number; y: number; k: number } & Weight;
 }
 
+/** What `TextureStore` does for a decoration's picture. */
+export interface PictureStore {
+  readonly map: ReadonlyMap<string, Texture>;
+  ensure(key: string): Promise<void>;
+  release(key: string): void;
+}
+/** One put away and taken out again soon has not to load anew. */
+const KEEP_MS = 5000;
+const RETRY_MS = 2000;
+
+/**
+ * The decorations' own pictures: each is loaded while something shows it, so that the memory follows
+ * what stands in the garden (forty at most), not how many decorations there are.
+ */
+class Pictures {
+  private readonly uses = new Map<string, number>();
+  private readonly waiting = new Map<string, Set<Sprite>>();
+
+  constructor(
+    private readonly sheet: Sheet,
+    private readonly store: PictureStore,
+  ) {}
+
+  /** A sprite that shows it as soon as it can. Every `want` is ended by one `drop`. */
+  want(id: string): Sprite {
+    if (this.sheet.isAlone(id)) {
+      this.uses.set(id, (this.uses.get(id) ?? 0) + 1);
+      if (this.store.map.has(decorAsset(id))) this.arrived(id);
+    }
+    const sprite = this.sheet.sprite(id);
+    if (!this.sheet.isAlone(id) || this.shown.has(id)) return sprite;
+    const all = this.waiting.get(id) ?? new Set();
+    this.waiting.set(id, all.add(sprite));
+    this.load(id);
+    return sprite;
+  }
+
+  drop(id: string, sprite: Sprite, keep = KEEP_MS): void {
+    if (!this.sheet.isAlone(id)) return;
+    this.waiting.get(id)?.delete(sprite);
+    this.uses.set(id, this.uses.get(id)! - 1);
+    if (keep) setTimeout(() => this.free(id), keep);
+    else this.free(id);
+  }
+
+  /** Until its picture can be shown. */
+  async ready(id: string): Promise<void> {
+    if (!this.sheet.isAlone(id) || this.shown.has(id)) return;
+    await this.store.ensure(decorKey(id));
+    this.arrived(id);
+  }
+
+  /** Those whose picture the sheet has. */
+  private readonly shown = new Set<string>();
+
+  private load(id: string): void {
+    this.ready(id).catch(() => setTimeout(() => this.uses.get(id) && this.load(id), RETRY_MS));
+  }
+
+  private arrived(id: string): void {
+    const picture = this.store.map.get(decorAsset(id));
+    if (!picture || this.shown.has(id)) return;
+    this.shown.add(id);
+    this.sheet.give(id, picture);
+    for (const sprite of this.waiting.get(id) ?? []) this.sheet.fill(sprite, id);
+    this.waiting.delete(id);
+  }
+
+  private free(id: string): void {
+    if (this.uses.get(id) !== 0) return;
+    this.uses.delete(id);
+    this.shown.delete(id);
+    this.sheet.give(id, null);
+    this.store.release(decorKey(id));
+  }
+}
+
 /** What draws one decoration where it stands, and what of it can hide a kid. */
 class Piece {
   readonly bends: Bending[] = [];
@@ -102,11 +180,13 @@ class Piece {
   readonly covers: Cover[] = [];
   readonly swing: Swing | null = null;
   private readonly nodes: Container[] = [];
+  private readonly picture: Sprite;
 
   constructor(
     /** The decoration it draws: another object in its place is another piece. */
     readonly of: PlacedDecor,
     private readonly sheet: Sheet,
+    private readonly pictures: Pictures,
     private readonly layer: Container,
     private readonly site: number,
     ground: Container,
@@ -116,7 +196,8 @@ class Piece {
     shadow.position.set(x, y);
     ground.addChild(shadow);
     this.nodes.push(shadow);
-    const drawn: Container[] = [this.add(sheet.sprite(id), x, y, 0)];
+    this.picture = pictures.want(id);
+    const drawn: Container[] = [this.add(this.picture, x, y, 0)];
     const parts: { name: string; at: Placed }[] = [{ name: id, at: [1, 0, 0, 1, 0, 0] }];
     if (id === 'shallow_pond') this.furnishPond();
     if (id === 'swing') {
@@ -167,9 +248,11 @@ class Piece {
     for (const node of this.nodes) node.visible = on;
   }
 
-  destroy(): void {
+  /** `keep`: how long its picture may stay loaded for the next one. */
+  destroy(keep?: number): void {
+    this.pictures.drop(this.of.id, this.picture, keep);
     for (const node of this.nodes) {
-      // A mesh's geometry is its own; every texture is the map's sheet.
+      // A mesh's geometry is its own; every texture is the map's sheet or `pictures`'.
       if (node instanceof Mesh) node.geometry.destroy();
       node.destroy({ children: true });
     }
@@ -184,6 +267,7 @@ export class DecorationsView {
   /** The one in the player's hand, in one piece about its ground, and its shadow on the lawn (D-130). */
   private hand: { piece: Piece; at: Container; shadow: Container } | null = null;
   private hidden: number | null = null;
+  private readonly pictures: Pictures;
 
   constructor(
     private readonly sheet: Sheet,
@@ -193,7 +277,10 @@ export class DecorationsView {
     private readonly ground: Container,
     /** What can hide a kid behind it. */
     private readonly covers: { addCover: (c: Cover) => void; removeCover: (c: Cover) => void },
-  ) {}
+    store: PictureStore,
+  ) {
+    this.pictures = new Pictures(sheet, store);
+  }
 
   /** Draws what stands in the garden now (D-130). Whether anything has changed since the last time. */
   follow(placed: readonly (PlacedDecor | null)[]): boolean {
@@ -206,7 +293,7 @@ export class DecorationsView {
         for (const c of was.covers) this.covers.removeCover(c);
         was.destroy();
       }
-      const piece = is ? new Piece(is, this.sheet, this.kidLayer, site, this.ground) : null;
+      const piece = is ? new Piece(is, this.sheet, this.pictures, this.kidLayer, site, this.ground) : null;
       for (const c of piece?.covers ?? []) this.covers.addCover(c);
       this.pieces[site] = piece;
       if (piece && site === this.hidden) piece.visible = false;
@@ -237,16 +324,22 @@ export class DecorationsView {
     const [at, shadow] = [new Container({ eventMode: 'none', sortableChildren: true }), new Container({ eventMode: 'none' })];
     this.kidLayer.addChild(at);
     this.ground.addChild(shadow);
-    this.hand = { piece: new Piece({ id, x: 0, y: 0 }, this.sheet, at, -1, shadow), at, shadow };
+    this.hand = { piece: new Piece({ id, x: 0, y: 0 }, this.sheet, this.pictures, at, -1, shadow), at, shadow };
   }
 
-  /** A decoration as it stands, by itself, for a picture in the book. */
-  whole(id: string): Container {
+  /** A decoration as it stands, by itself, for a picture in the book: `use` gets it once it can be drawn. */
+  async whole(id: string, use: (all: Container) => void): Promise<void> {
     const all = new Container();
     const [shadow, at] = [new Container(), new Container({ sortableChildren: true })];
     all.addChild(shadow, at);
-    new Piece({ id, x: 0, y: 0 }, this.sheet, at, -1, shadow);
-    return all;
+    const piece = new Piece({ id, x: 0, y: 0 }, this.sheet, this.pictures, at, -1, shadow);
+    try {
+      await this.pictures.ready(id);
+      use(all);
+    } finally {
+      piece.destroy(0);
+      all.destroy({ children: true });
+    }
   }
 
   get carrying(): boolean {

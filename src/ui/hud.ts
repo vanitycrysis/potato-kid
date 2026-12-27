@@ -269,6 +269,7 @@ export class Hud {
       (launcher, scrollTop) => wishes.open(launcher, scrollTop),
       (launcher, scrollTop) => this.decorations.open(launcher, scrollTop),
       scene.trail && trailWords ? () => this.trailPages! : undefined,
+      () => this.decorations.prepare(),
     );
     const wishes = new WishesPage(scene, content, this.sheets, (kidId, launcher, back) => this.kidCard.open(kidId, launcher, back), (launcher, scrollTop) => this.notebook.openRow('wishes', launcher, undefined, { scrollTop }));
     // The page of decorations, and the note that takes the tray's place while they are arranged (D-130).
