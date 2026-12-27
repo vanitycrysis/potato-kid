@@ -27,6 +27,54 @@
       "shadow": [0, -14, 269, 33],
       "solid": [-237, -94, 237, 0],
       "seats": [[-100, -42], [100, -42]]
+    },
+    "carp_windsock": {
+      "name": "Carp windsock",
+      "shadow": [0, -5, 35, 10],
+      "solid": [-24, -31, 24, 0],
+      "seats": []
+    },
+    "book_swap": {
+      "name": "Book swap",
+      "shadow": [0, -6, 50, 12],
+      "solid": [-42, -42, 42, 0],
+      "seats": []
+    },
+    "deck_chair": {
+      "name": "Deck chair",
+      "shadow": [0, -9, 114, 19],
+      "solid": [-94, -58, 94, 0],
+      "seats": [[0, -31]]
+    },
+    "berry_barrow": {
+      "name": "Berry barrow",
+      "shadow": [-5, -7, 119, 16],
+      "solid": [-100, -55, 100, 0],
+      "seats": []
+    },
+    "party_flags": {
+      "name": "Party flags",
+      "shadow": [0, -5, 177, 10],
+      "solid": [-155, -37, 155, 0],
+      "seats": []
+    },
+    "rabbit_topiary": {
+      "name": "Rabbit topiary",
+      "shadow": [0, -7, 67, 15],
+      "solid": [-60, -50, 60, 0],
+      "seats": []
+    },
+    "hay_wagon": {
+      "name": "Hay wagon",
+      "shadow": [0, -9, 220, 21],
+      "solid": [-215, -84, 215, 0],
+      "seats": [[-100, -118], [100, -118]]
+    },
+    "moon_cradle": {
+      "name": "Moon cradle",
+      "shadow": [0, -7, 119, 17],
+      "solid": [-115, -63, 115, 0],
+      "seats": [[0, -73]]
     }
   }
 }

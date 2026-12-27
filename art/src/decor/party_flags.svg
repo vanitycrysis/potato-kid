@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-181 -187 362 193" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-155 -166Q-151 -81 -155 -8Q-155 -3 -150 -3H-143Q-139 -3 -139 -9Q-136 -83 -139 -166ZM139 -166Q138 -77 139 -7Q139 -3 144 -3H151Q155 -3 155 -8Q152 -79 155 -166Z" fill="#e7b570" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-148 -130L-148 -66M145 -130L144 -73" fill="none" stroke="#fff1d5" stroke-width="3.8"/>
+  <circle cx="-147" cy="-168" r="12" fill="#f9c559" stroke="#464638" stroke-width="4.7"/>
+  <circle cx="147" cy="-168" r="12" fill="#f9c559" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-153 -169Q-152 -174 -147 -174M141 -169Q142 -174 147 -174" fill="none" stroke="#fff8e2" stroke-width="3.5"/>
+  <path d="M-148 -3Q-173 -3 -174 -24Q-152 -25 -148 -3Q-145 -32 -120 -29Q-124 -5 -148 -3Z" fill="#87b958" stroke="#464638" stroke-width="4.1"/>
+  <path d="M148 -3Q122 -4 118 -26Q143 -29 148 -3Q150 -32 173 -34Q176 -9 148 -3Z" fill="#87b958" stroke="#464638" stroke-width="4.1"/>
+  <path d="M-129 -140Q-111 -131 -93 -124Q-112 -105 -127 -92Q-130 -117 -129 -140Z" fill="#e87759" stroke="#464638" stroke-width="4.1"/>
+  <path d="M-77 -119Q-57 -113 -38 -111Q-51 -88 -65 -72Q-73 -92 -77 -119Z" fill="#f9c559" stroke="#464638" stroke-width="4.1"/>
+  <path d="M-20 -109Q0 -107 21 -109Q14 -88 1 -64Q-12 -85 -20 -109Z" fill="#91d3c3" stroke="#464638" stroke-width="4.1"/>
+  <path d="M39 -111Q59 -114 77 -119Q74 -91 67 -72Q51 -90 39 -111Z" fill="#fff1d5" stroke="#464638" stroke-width="4.1"/>
+  <path d="M93 -124Q112 -132 129 -140Q131 -115 127 -92Q110 -106 93 -124Z" fill="#e87759" stroke="#464638" stroke-width="4.1"/>
+  <path d="M-147 -149Q0 -67 147 -149" fill="none" stroke="#464638" stroke-width="5"/>
+  <path d="M-156 -154L-137 -151L-138 -141L-157 -144ZM137 -151L156 -154L157 -144L138 -141Z" fill="#fff1d5" stroke="#464638" stroke-width="3.4"/>
+  <path d="M-121 -126L-111 -122M-67 -109L-56 -107M-9 -100L3 -100M111 -122L121 -127" fill="none" stroke="#fff1d5" stroke-width="3.8"/>
+  <path d="M54 -106L67 -109" fill="none" stroke="#e7b570" stroke-width="3.8"/>
+</svg>
