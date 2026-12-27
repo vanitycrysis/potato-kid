@@ -70,6 +70,18 @@ describe('who comes, and when', () => {
     expect(see(1)).toEqual(see(7));
   });
 
+  it('who may come is settled as they come, not by whom the player met later (Codex review)', () => {
+    const came = (seed: number, parts: number[]) => {
+      const g = game((c) => (c.balance.spawn.intervalSeconds = 1200), undefined, seed);
+      // A wish granted, but no clue to give before the Garden's next kid.
+      g.state.wishes.granted = 1;
+      g.state.visitors.wait = 100;
+      for (const p of parts) wait(g, p);
+      return g.state.visitors.here?.who;
+    };
+    for (let seed = 1; seed <= 25; seed++) expect(came(seed, [2400])).toBe(came(seed, [100, 2300]));
+  });
+
   it('everybody has a turn before anybody comes again, and never twice in a row', () => {
     const g = game();
     g.state.fields.push({ food: 'apple', workers: [], progress: 0 });

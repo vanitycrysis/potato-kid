@@ -136,6 +136,25 @@ describe('the kids of the weather (D-130)', () => {
     expect(g.state.weatherKids.tried[type]).toBeUndefined();
   });
 
+  it('has the last free spot before the Garden’s own, watched or away', () => {
+    const came = [true, false].map((watched) => {
+      const g = garden(7);
+      const m = g.weather.next(at0, Infinity)!;
+      const type = types.find((t) => skyOf[t] === m.sky)!;
+      g.state.weatherKids.tried[type] = sureBy - 1;
+      while (g.state.world.kids.length < g.capacity - 1) g.debugAddKid('plain', 1000, 2000);
+      // Both are due in the same step.
+      g.state.accountedUntil = m.at - 100;
+      g.state.spawnProgress = g.interval - 0.1;
+      if (watched) g.step([]);
+      else g.reconcile(m.at);
+      expect(g.state.world.kids).toHaveLength(g.capacity);
+      expect(g.state.weatherKids.waiting).toEqual([]);
+      return [g.state.world.kids.at(-1)!.type, type];
+    });
+    for (const [kid, type] of came) expect(kid).toBe(type);
+  });
+
   it('a kind already met comes again now and then, once a day at most, and never without room', () => {
     const g = garden(11);
     g.state.discoveredKids.push(...types);

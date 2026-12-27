@@ -211,6 +211,8 @@ export class MapScene {
   private readonly standing: Container[] = [];
   /** Kids whose costume is still loading, each with the token of the load that will draw it. */
   private readonly pendingViews = new Map<number, object>();
+  /** Whose costume is on its way for the cottage's step. */
+  private stepLoading: KidId | null = null;
   /**
    * The parents of a fusion, for the moment they stay on screen (D-101, rig `meetSeconds`):
    * gone from the sim, their views slide together into the puff and are then destroyed.
@@ -381,8 +383,15 @@ export class MapScene {
       art.map.garden,
       (kid) => {
         if (art.textures.ready(kid.type)) return new KidRigView(kid, art.rig, art.textures.map, art.reducedMotion, art.wild);
-        // Asked again each frame until it is there: the loader keeps one load for each.
-        art.textures.ensure(kid.type).catch(() => {});
+        // Asked for each frame until it is there: one load for each that waits.
+        if (this.stepLoading !== kid.type) {
+          this.stepLoading = kid.type;
+          this.loadCostume(
+            kid.type,
+            () => this.stepLoading === kid.type && this.game.state.weatherKids.waiting[0] === kid.type,
+            () => (this.stepLoading = null),
+          );
+        }
         return null;
       },
       (type) => this.game.boxOf(STEP_LOOK, type),
@@ -1063,21 +1072,31 @@ export class MapScene {
     }
     const pending = {};
     this.pendingViews.set(kid.id, pending);
-    // A failed load is retried with backoff while the kid still needs a view, so a
-    // transient fetch failure never leaves it invisible for good (Codex review, PR #35).
+    this.loadCostume(
+      kid.type,
+      () => this.pendingViews.get(kid.id) === pending, // not consumed while loading
+      () => {
+        this.pendingViews.delete(kid.id);
+        const live = this.game.state.world.kids.find((k) => k.id === kid.id);
+        if (!live) return;
+        const view = this.createView(live);
+        onDrawn?.(view);
+      },
+    );
+  }
+
+  /**
+   * Loads a kind's costume. A failed load is retried with backoff while it is still `wanted`, so a
+   * transient fetch failure never leaves a kid invisible for good (Codex review, PR #35).
+   */
+  private loadCostume(type: KidId, wanted: () => boolean, done: () => void): void {
     const attempt = (delay: number) => {
-      this.art.textures.ensure(kid.type).then(
+      this.art.textures.ensure(type).then(
         () => {
-          if (this.pendingViews.get(kid.id) !== pending) return; // consumed while loading
-          this.pendingViews.delete(kid.id);
-          const live = this.game.state.world.kids.find((k) => k.id === kid.id);
-          if (!live) return;
-          const view = this.createView(live);
-          onDrawn?.(view);
+          if (wanted()) done();
         },
         () => {
-          if (this.pendingViews.get(kid.id) !== pending) return;
-          window.setTimeout(() => attempt(Math.min(delay * 2, 30_000)), delay);
+          if (wanted()) window.setTimeout(() => attempt(Math.min(delay * 2, 30_000)), delay);
         },
       );
     };
