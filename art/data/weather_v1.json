@@ -9,7 +9,7 @@
   },
   "sky": {
     "clear": {
-      "wash": ["#ffdd83", 0.05],
+      "wash": ["#ffdd83", 0],
       "marks": {},
       "seconds": {
         "in": 4,

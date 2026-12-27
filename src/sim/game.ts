@@ -885,8 +885,11 @@ export class Game {
     // Each kid earns its base rate for the whole absence, and its happy extra only until the
     // happiness wears off (D-056), which it does offline too.
     let materials = 0;
+    /** What each earns a second: its base from when it came, and more until its happiness wore off. */
+    const earning: { base: number; from: number; more: number; until: number }[] = [];
     for (const kid of s.world.kids) {
       const base = this.baseIncomeOfKid(kid);
+      earning.push({ base, from: 0, more: base * (this.happyMultiplier(kid) - 1), until: kid.happy?.left ?? 0 });
       materials += base * away + base * (this.happyMultiplier(kid) - 1) * Math.min(away, kid.happy?.left ?? 0);
       if (kid.happy) {
         kid.happy.left -= away;
@@ -901,6 +904,7 @@ export class Game {
       kid.grace = 0; // it has been around for a while
       spawned.push(kid);
       arrived.set(kid.id, at);
+      earning.push({ base: this.incomeOfKid(kid), from: at, more: 0, until: 0 });
       materials += this.incomeOfKid(kid) * Math.max(0, away - at);
     };
     // Started seeds keep growing (D-061); a ripe one waits for the player's tap (D-088).
@@ -960,7 +964,7 @@ export class Game {
     // Wishes come while away too, from the kids here now (D-130).
     this.wishes.advance(away, []);
     this.friendship.advance(away);
-    this.visitors?.advance(away, []);
+    this.visitors?.advance(away, [], (at) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0));
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

@@ -44,7 +44,7 @@ export function lineOf(art: VisitorArt, guest: Pick<Guest, 'lines' | 'price'>, b
 const bites = (n: number) => `${formatExact(n)} ${n === 1 ? 'bite' : 'bites'}`;
 
 /** The terms as they are now: what it asks, what it gives, and whether the garden has it. */
-export function termsOf(content: Content, state: Pick<GameState, 'pantry' | 'materials' | 'decor' | 'world'>, guest: Pick<Guest, 'who' | 'price'>, name: string, shapes: Readonly<Record<string, { name: string; seats: readonly unknown[] }>>, hasClue: boolean): Terms {
+export function termsOf(content: Content, state: Pick<GameState, 'pantry' | 'fields' | 'materials' | 'decor' | 'world'>, guest: Pick<Guest, 'who' | 'price'>, name: string, shapes: Readonly<Record<string, { name: string; seats: readonly unknown[] }>>, hasClue: boolean): Terms {
   const { business, gift } = content.balance.visitors.guests[guest.who]!;
   const food = (id: string) => (content.balance.feeding.foods.find((f) => f.id === id)?.name ?? id).toLowerCase();
   const piece = gift ? (shapes[gift]?.name ?? gift) : '';
@@ -93,7 +93,8 @@ export function termsOf(content: Content, state: Pick<GameState, 'pantry' | 'mat
     }
     case 'feed': {
       const have = Math.floor(state.pantry[business.food] ?? 0);
-      const who = state.world.kids.filter((k) => content.personality[k.type]?.hatedFood !== business.food).map((k) => k.id);
+      // A kid in a field eats there, too.
+      const who = [...state.world.kids, ...state.fields.flatMap((f) => f.workers)].filter((k) => content.personality[k.type]?.hatedFood !== business.food).map((k) => k.id);
       return {
         rows: [{ picture: { icon: `icon_food_${business.food}` }, title: `Feed a kid some ${food(business.food)}`, line: have === 0 ? `No ${food(business.food)} in the pantry.` : `${bites(have)} in the pantry` }, get],
         foot: have > 0 && !who.length ? `No one wants ${food(business.food)} just now.` : 'I’ll wait here while you help.',
@@ -112,7 +113,7 @@ export function termsOf(content: Content, state: Pick<GameState, 'pantry' | 'mat
 }
 
 /** Under the gift, once it is the player's: where it is, whose it was, and what is left. */
-export function receipt(content: Content, state: Pick<GameState, 'pantry' | 'materials'>, who: string, name: string): string {
+export function receipt(content: Content, state: Pick<GameState, 'pantry' | 'fields' | 'materials'>, who: string, name: string): string {
   const business = content.balance.visitors.guests[who]?.business;
   const parts = ['Put away', `From ${name}`];
   if (business?.kind === 'bites') parts.push(`${bites(state.pantry[business.food] ?? 0)} left`);
