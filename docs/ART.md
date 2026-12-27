@@ -55,7 +55,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Take a
 
 | Command | What it does |
 |---|---|
-| `npm run art:export` | Rasterises `art/src/**/*.svg` to `assets/`, copies the sidecars in `art/data/` to `assets/data/`, and checks the asset contract. Run it after any art change |
+| `npm run art:export` | Rasterises sprites, copies UI SVGs and `art/src/doodles/doodle_<id>.svg` unchanged to `assets/ui/` and `assets/doodles/`, copies sidecars including `doodles_v1.json` to `assets/data/`, and checks the asset contract. Each friendship doodle uses 1–5 ordered pen paths on a 96 × 48 canvas. Run it after any art change |
 | `npm run map:build` | The garden map (D-125). `art/applebrook/` has Astra's drawing code (`draw.py`, `round2.py` and so on) and `compile.py`, which runs it and splits the picture into parts, places, shadows and what is solid (`python -X utf8 compile.py` there, writing `parts.json` and `layout.json`). `map:build` then draws the parts onto one sheet in `assets/maps/applebrook/` and writes `applebrook_v1.json`. The map before it is in `art/history/map-v5/` |
 | `npm run art:check` | The contract only, writing nothing |
 | `npm run art:kids` | Every kid listed in `art/kid_checks.json`, on every body in every pose: bounds, grip, joined parts, covered tips, face clearance. And for every kid in the roster, in every frame of its clips: its drawings inside box plus margin, no mark across a face, no costume part moved onto a face, every moved hand prop still on the arm, joined parts still joined, no glance that pushes an eye or the smirk into the body's outline. A kid the owner approved must be exactly as approved. Every kid is listed; a new one is added with its art |
