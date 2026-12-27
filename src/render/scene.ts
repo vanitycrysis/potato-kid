@@ -16,6 +16,7 @@ import { boilVariant } from './boil';
 import { Night } from './night';
 import type { Sky } from '../sim/weather';
 import { blow } from './breeze';
+import { roomAbove } from './weatherMarks';
 import { type WeatherData, WeatherView } from './weatherView';
 import { kidUnder } from './dropTarget';
 import { birdPlaces, BirdsView } from './birdsView';
@@ -1159,6 +1160,12 @@ export class MapScene {
     });
   }
 
+  /** How far up kid `k`, drawn at `at`, may jump: no kid's drawing ever comes into another's (D-039; Codex review, #175). */
+  private roomAbove(k: Kid, at: { x: number; y: number }, drawn: ReadonlyMap<number, { x: number; y: number }>): number {
+    const others = this.game.state.world.kids.filter((o) => o.id !== k.id && o.id !== this.drag?.kidId);
+    return roomAbove(rectAt(k.box, at.x, at.y), others.map((o) => { const p = drawn.get(o.id) ?? o; return rectAt(o.box, p.x, p.y); }));
+  }
+
   /** The kid is out, or was picked up on its way. */
   private arrived(kidId: number): void {
     const a = this.arriving.get(kidId);
@@ -1713,7 +1720,7 @@ export class MapScene {
       view.update(at.x, at.y, k.activity, false, dt);
       // Leaning with the gusts, and jumping in a puddle it stands in (D-130).
       const standing = k.activity.kind === 'pause' || k.activity.kind === 'look';
-      const m = wind !== null && (standing || k.activity.kind === 'walk') ? this.weather?.move(k.id, at.x, at.y, 0.36 * (k.box.right - k.box.left), standing, wind) : null;
+      const m = wind !== null && (standing || k.activity.kind === 'walk') ? this.weather?.move(k.id, at.x, at.y, 0.36 * (k.box.right - k.box.left), standing, () => this.roomAbove(k, at, drawn), wind) : null;
       if (m) view.weather(m.lean, m.squash, m.lift);
       // Sitting down, getting up, or just let go over a seat: on the decoration, not behind it.
       const seat = this.seatOf(k, at);
