@@ -78,7 +78,9 @@ The checker is a floor under the review, not the review. It cannot judge whether
 
 ## The trail's drawings
 
-`art/src/trail/` holds the opponents (`foe_<id>_rest`, `_tell`, `_hit`, `_beaten`, feet on y = 0, a kid is about 150 units high beside them) and the marks (`mark_<name>`). They must not look like kids. `npm run map:build` packs them with the trick icons (`art/src/ui/icon_trick_<kid>.svg`) into a sheet of their own, `assets/trail/trail_parts.png`. The scenery of the lane is the map's own.
+`art/src/trail/` holds the opponents (`foe_<id>_rest`, `_tell`, `_hit`, `_beaten`, feet on y = 0, a kid is about 150 units high beside them) (`_tell_jump` for one that does two things), the marks (`mark_<name>`) and the parts of a place (`scene_<first word of the trail>_<name>`, in the lane's units: the phone is 412 across, a friend 68). They must not look like kids. `npm run map:build` packs the marks and the trick icons (`art/src/ui/icon_trick_<kid>.svg`) into one sheet and each trail's opponents and parts into another (`assets/trail/`). What the game doesn't name yet in `trail.json` stays out.
+
+`art/data/trail_places_v1.json` composes a place: layers from the back to the front, each with its speed, its bands of colour and its things, which repeat after `round` units. `stand` is what everybody stands on and floats along with, `own` who stands on something else, a thing's `spin` the seconds of one turn. Bramble Lane is composed in `src/render/lane.ts` from the map's own parts. `art/src/ui/banner_<trail>.svg` (332 x 95) is its picture in the Notebook.
 
 ## Adding a kid
 
