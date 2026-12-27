@@ -23,6 +23,7 @@ const FAMILIES = [
   // GUI is native DOM SVG (ASSETS.md v2): validated and copied as SVG, never rasterized.
   { prefix: 'icon_', dir: 'assets/ui', copySvg: true },
   { prefix: 'badge_', dir: 'assets/ui', copySvg: true },
+  { prefix: 'banner_', dir: 'assets/ui', copySvg: true },
   { prefix: 'ui_', dir: 'assets/ui', copySvg: true },
   { prefix: 'wish_bubble', dir: 'assets/ui', copySvg: true },
   { prefix: 'doodle_', dir: 'assets/doodles', copySvg: true },

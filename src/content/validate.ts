@@ -64,6 +64,7 @@ export function validateContent(content: Content): string[] {
   for (const k of content.kids.filter((x) => x.special || x.rare)) {
     const kind = k.special ? 'special' : 'rare';
     if (k.special && k.rare) errors.push(`kid "${k.id}" can't be both special and rare`);
+    if (k.found && !(k.special && content.trail?.trails.some((t) => t.id === k.found && t.stops.some((s) => 'special' in s.find && s.find.special === k.id)))) errors.push(`kid "${k.id}" must be a special found on ${k.found}`);
     if (k.tier < 5) errors.push(`${kind} kid "${k.id}" must be tier 5 or above`);
     if (content.recipes.some((r) => r.a === k.id || r.b === k.id || r.result === k.id)) errors.push(`${kind} kid "${k.id}" must not be in a recipe`);
     if (k.id in content.balance.spawnWeights) errors.push(`${kind} kid "${k.id}" must not be in the spawn pool`);

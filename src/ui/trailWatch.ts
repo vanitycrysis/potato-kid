@@ -1,4 +1,4 @@
-import type { TrailWords } from '../content/artData';
+import { placeName, type TrailWords } from '../content/artData';
 import type { MapScene } from '../render/scene';
 import type { GameEvent } from '../sim/game';
 import type { TrailEvent, Trails } from '../trail/trails';
@@ -39,6 +39,7 @@ interface Trick {
 
 export class TrailWatch {
   readonly root = el('section', 'trail-watch');
+  private readonly place = el('span', '');
   private readonly progress = el('small', '');
   private readonly cue = el('p', 'trail-cue is-empty');
   private readonly cueText = el('span', '');
@@ -57,13 +58,13 @@ export class TrailWatch {
   /** What the receipt is about; the player may put it away. */
   private paper = '';
   private paperOf = 0;
+  private advised: { battle: unknown; tick: number; line: string } = { battle: null, tick: -1, line: '' };
   private met = false;
   private room = '';
 
   constructor(private readonly deps: WatchDeps) {
     const c = deps.words.captions;
     this.root.hidden = true;
-    this.root.setAttribute('aria-label', deps.words.name);
     this.root.tabIndex = -1;
     const tile = (glyph: string, label: string, run: () => void) => {
       const b = el('button', 'trail-tile-button', icon(glyph, '', ''), el('span', '', label));
@@ -75,7 +76,7 @@ export class TrailWatch {
     this.cue.append(el('b', 'trail-bang', '!'), this.cueText, el('b', 'trail-fuse', this.fuse));
     this.dock.append(this.row, this.pairNote);
     this.said.setAttribute('aria-live', 'polite');
-    this.root.append(el('div', 'trail-bar', tile('icon_back', c.trail!, () => deps.leave()), el('p', 'trail-title', deps.words.name, this.progress), this.bagButton), this.cue, this.line, this.dock, this.receipt, this.said);
+    this.root.append(el('div', 'trail-bar', tile('icon_back', c.trail!, () => deps.leave()), el('p', 'trail-title', this.place, this.progress), this.bagButton), this.cue, this.line, this.dock, this.receipt, this.said);
     for (const e of ['pointerdown', 'pointerup', 'wheel']) this.root.addEventListener(e, (ev) => ev.stopPropagation());
     this.receipt.hidden = true;
   }
@@ -150,13 +151,18 @@ export class TrailWatch {
           this.paper = '';
         } else if (x.type === 'stopDone') {
           this.spoken.until = this.spoken.lineUntil = 0;
-          if (x.first && x.finds[0]) this.done(x.stop, x.finds[0]);
+          if (x.first && x.finds[0]) this.done(x.where, x.stop, x.finds[0]);
           else {
             // The best of it is said: a seed, or a kid, before the bite or Material.
             const find = x.finds.at(-1);
             this.say(now, fill(c.done!, { stop: x.stop + 1 }), !find ? undefined : 'kid' in find ? fill(c.foundKid!, { kid: this.deps.pages.kidName(find.kid) }) : fill(c.found!, { find: this.deps.pages.find(find) }));
           }
         } else if (x.type === 'napping') this.asleep(x.stop, x.next);
+        else if (x.type === 'moved on') {
+          // What the last trail came to stays to be read; a nap there is over.
+          if (this.paper === 'nap') this.paper = '';
+          this.say(now, placeName(x.where), this.deps.words.places?.[x.where]?.about, 2600);
+        }
       }
     }
     return mine;
@@ -181,16 +187,30 @@ export class TrailWatch {
     this.said.textContent = this.receipt.querySelector('.trail-receipt-words')?.textContent ?? '';
   }
 
-  private done(stop: number, find: Parameters<TrailPages['find']>[0]): void {
+  private done(where: string, stop: number, find: Parameters<TrailPages['find']>[0]): void {
     const { pages, words } = this.deps;
     const c = words.captions;
-    const last = stop === this.trails.def.stops.length - 1;
+    const last = stop === this.trails.of(where).stops.length - 1;
+    const open = () => pages.bag(this.bagButton, 'watch', where);
+    const choices = el('div', 'trail-choices', this.button(c.keep!, 'ui-link', () => (this.paper = '')), this.button(c.open!, 'sheet-action ui-primary', open));
+    // The trail that opens with this one's last stop (D-139).
+    const opens = last ? pages.opens(where) : '';
     this.paperOf = stop;
+    if ('special' in find) {
+      const full = this.deps.scene.game.state.world.kids.length >= this.deps.scene.game.capacity;
+      return this.show(
+        'done',
+        el('div', 'trail-win', pages.prize(find, 88), el('div', 'trail-receipt-words', el('h2', '', pages.kidName(find.special)), el('p', '', `${c.special} · ${c.onlyHere}`))),
+        el('p', '', pages.about(find.special)),
+        el('p', '', [full ? c.waitFriend! : c.takeFriend!, opens].filter(Boolean).join(' ')),
+        choices,
+      );
+    }
     this.show(
       'done',
       el('div', 'trail-win', pages.prize(find, 63), el('div', 'trail-receipt-words', el('h2', '', fill(c.done!, { stop: stop + 1 })), el('p', '', fill(c.found!, { find: pages.find(find) })))),
-      el('p', '', last ? c.round! : fill(c.onward!, { stop: stop + 2 })),
-      el('div', 'trail-choices', this.button(c.keep!, 'ui-link', () => (this.paper = '')), this.button(c.open!, 'sheet-action ui-primary', () => pages.bag(this.bagButton, 'watch'))),
+      el('p', '', opens || (last ? c.round! : fill(c.onward!, { stop: stop + 2 }))),
+      choices,
     );
   }
 
@@ -251,6 +271,11 @@ export class TrailWatch {
     const { words, pages } = this.deps;
     const c = words.captions;
     const { now: trail, battle, def } = this.trails;
+    const name = placeName(trail.where);
+    if (this.place.textContent !== name) {
+      this.place.textContent = name;
+      this.root.setAttribute('aria-label', name);
+    }
     if (trail.team.join() !== this.team) {
       this.team = trail.team.join();
       this.build();
@@ -276,7 +301,11 @@ export class TrailWatch {
     let cue = warn ? warningLine(this.names, battle) : now < this.spoken.until ? this.spoken.cue : '';
     if (!cue && trail.leg === 'walk' && !this.paper) cue = `${c.next} · ${this.foes(trail.stop)}`;
     let line = now < this.spoken.lineUntil ? this.spoken.line : '';
-    if (battle && warn) line = adviceLine(this.names, battle) || line;
+    // Played out on a copy (`Battle.ahead`): once a tick of the fight, not once a frame.
+    if (battle && warn) {
+      if (this.advised.battle !== battle || this.advised.tick !== battle.ticks) this.advised = { battle, tick: battle.ticks, line: adviceLine(this.names, battle) };
+      line = this.advised.line || line;
+    }
     if (!line) line = trail.leg === 'walk' ? c.away! : this.tricks.some((t) => t.shown === 'ready') ? c.idle! : '';
     this.words(this.cue, this.cueText, 'cue', cue);
     this.words(this.line, this.line, 'line', line);

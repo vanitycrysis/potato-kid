@@ -71,6 +71,19 @@ export interface Warning {
   at: number | null;
 }
 
+/** What comes of a warning (`Battle.ahead`): what it takes from the friends, what it gives a foe, and what the trick does. */
+export interface Ahead {
+  /** Whether the trick was ready in time. */
+  used: boolean;
+  harm: number;
+  poured: number;
+  eased: number;
+  /** The trick hits whoever gathers itself. */
+  struck: boolean;
+  /** Who has the least left when it is over. */
+  sleepiest: number | null;
+}
+
 /** The two who move together, and what they would make. */
 export interface Pair {
   who: [KidId, KidId];
@@ -151,6 +164,36 @@ export class Battle {
   ready(i: number): boolean {
     const b = this.bodies[i];
     return !this.over && !!b?.friend && b.energy > 0 && this.charged(i) >= 1 - EPS;
+  }
+
+  /**
+   * How what gathers itself now goes, if a friend's trick goes off as soon as it can before it lands,
+   * or nobody's (null). It is played out on a copy, so advice is what is so, not a rule of thumb.
+   */
+  ahead(friend: number | null): Ahead | null {
+    const w = this.warning;
+    if (!w || this.over) return null;
+    const { def, ...rest } = this;
+    const b = Object.assign(Object.create(Battle.prototype) as Battle, structuredClone(rest), { def });
+    const tellers = this.foes.filter((f) => f.telling).map((f) => f.id);
+    // Only this one's trick is asked about.
+    for (const f of b.friends) if (f.id !== friend) Object.assign(f, { charge: 0, ready: 0 });
+    const seen: BattleEvent[] = [];
+    let used = false;
+    for (let i = 0; i <= Math.ceil(w.left / TICK) && !b.over; i++) {
+      const now = !used && friend !== null && b.ready(friend);
+      if (now) used = true;
+      seen.push(...b.step(now ? [friend] : []));
+    }
+    const sum = (of: (e: BattleEvent) => number) => seen.reduce((n, e) => n + of(e), 0);
+    return {
+      used,
+      harm: sum((e) => (e.type === 'hit' && e.cause === w.act.do ? e.amount : 0)),
+      poured: sum((e) => (e.type === 'heal' && e.from >= this.bodies.findIndex((x) => !x.friend) ? e.amount : 0)),
+      eased: sum((e) => (e.type === 'heal' && e.from === friend ? e.amount : 0)),
+      struck: seen.some((e) => e.type === 'hit' && e.cause === 'trick' && tellers.includes(e.to)),
+      sleepiest: b.weakest([...b.friends].reverse())?.id ?? null,
+    };
   }
 
   /** One tick; `taps`: the friends whose tricks the player used. */

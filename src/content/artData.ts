@@ -487,6 +487,8 @@ export interface TrailPlace {
   ground: string;
   /** What everybody there stands on and floats along with. */
   stand?: string;
+  /** Who stands on something of its own there, in the size it is drawn with itself. */
+  own?: Record<string, string>;
   layers: {
     speed: number;
     bands: { y: number; colour: string; uneven: number }[];

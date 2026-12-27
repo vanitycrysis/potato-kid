@@ -559,7 +559,7 @@ export class TrailView {
       f.home = this.big(kind) ? BIG : PLACES[all.length]![i]!;
       [f.x, f.y] = f.home;
       f.fade = 0;
-      this.carry(f, Math.max(92, f.width * 1.2));
+      this.carry(f, Math.max(92, f.width * 1.2), f.kind);
       this.actors.addChild(f.root);
       return f;
     });
@@ -571,8 +571,13 @@ export class TrailView {
     return of ? `scene_${this.place.split('_')[0]}_${of}` : null;
   }
 
-  private carry(a: Actor, wide: number): void {
-    if (this.stand && this.parts) a.standOn(this.parts.sprite(this.stand), wide, this.parts.bounds(this.stand));
+  private carry(a: Actor, wide: number, kind = ''): void {
+    if (!this.stand || !this.parts) return;
+    const own = `scene_${this.place.split('_')[0]}_${this.art.places[this.place]?.own?.[kind]}`;
+    if (this.parts.has(own)) {
+      const b = this.parts.bounds(own);
+      a.standOn(this.parts.sprite(own), (b.right - b.left) * K, b);
+    } else a.standOn(this.parts.sprite(this.stand), wide, this.parts.bounds(this.stand));
   }
 
   private actor(id: number): Actor | undefined {

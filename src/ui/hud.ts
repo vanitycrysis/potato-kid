@@ -305,7 +305,7 @@ export class Hud {
         this.watch!.end();
         then();
       };
-      this.watch = new TrailWatch({ scene, sheets: this.sheets, words: trailWords, pages, leave: out(() => lane(cell())), change: out(() => pages.choose(cell())), readOnly: () => this.save.readOnly, changed: () => measure() });
+      this.watch = new TrailWatch({ scene, sheets: this.sheets, words: trailWords, pages, leave: out(() => pages.place(cell())), change: out(() => pages.choose(cell())), readOnly: () => this.save.readOnly, changed: () => measure() });
       document.body.insertBefore(this.watch.root, this.shield);
     }
     const keepsake: KeepsakeRoute = (type, from) => {

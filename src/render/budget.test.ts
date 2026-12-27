@@ -46,7 +46,9 @@ describe('texture budget (ROSTER-SCALE)', () => {
   });
 
   it('shared art, the worst-case costumes on a full map with full fields, every decoration that may stand, the robins and the poses’ store fit in 72 MiB, with the trail’s sheet while it is watched', () => {
-    const shared = [...bytes].filter(([n]) => !costumeAssets.has(n) && !n.startsWith('decor_')).reduce((s, [, b]) => s + b, 0);
+    // One trail's own drawings at a time, with those of them all (D-139).
+    const lanes = [...bytes].filter(([n]) => n.startsWith('trail_') && n !== 'trail_all').map(([, b]) => b);
+    const shared = [...bytes].filter(([n]) => !costumeAssets.has(n) && !n.startsWith('decor_') && !(n.startsWith('trail_') && n !== 'trail_all')).reduce((s, [, b]) => s + b, 0) + Math.max(...lanes);
     const b = content.balance;
     const maxCapacity = b.spawn.capacity + b.economy.capacityPerLevel * (b.buildings.capacity.maxLevel - 1);
     // Every kid a different type, and the heaviest types at that: the most a full map can need.

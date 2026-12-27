@@ -14,6 +14,8 @@
         ]
       ],
       "ground": "#67afac",
+      "stand": "pad",
+      "own": {"skim": "feet"},
       "layers": [
         {
           "speed": 0.05,

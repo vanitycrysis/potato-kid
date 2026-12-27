@@ -128,7 +128,7 @@ export class Planting {
    */
   private rollSprout(kids: readonly PlantedKid[]): Sprout {
     const odds = this.oddsFor(kids);
-    const specials = this.ctx.content.kids.filter((k) => k.special);
+    const specials = this.ctx.content.kids.filter((k) => k.special && !k.found);
     const rares = this.ctx.content.kids.filter((k) => k.rare);
     const special = this.ctx.spawnRng.next() < odds.special && specials.length > 0;
     const rare = this.ctx.spawnRng.next() < odds.rare && rares.length > 0;
@@ -154,7 +154,9 @@ export class Planting {
       ? 'gone'
       : new Set(c.kidIds).size !== c.kidIds.length || c.kidIds.length === 0
         ? 'gone'
-        : plot === null || !target
+        : kids.some((k) => this.ctx.content.kids.find((d) => d.id === k!.type)?.found)
+          ? 'onlyOne'
+          : plot === null || !target
           ? this.ctx.state.plots.some((p) => p.seed && !p.seed.sprout) ? 'plotFull' : 'plotsBusy'
           : target.seed?.sprout
             ? 'plotsBusy'

@@ -338,6 +338,29 @@ describe('the odds (D-061)', () => {
   });
 });
 
+describe('a kid there is only one of (D-139)', () => {
+  const one = (x: Content) => {
+    x.kids.push({ id: 'only', tier: 5, name: 'Only', special: true, found: 'lily_steps' });
+    x.balance.planting.specialOdds = [1, 1];
+    x.balance.planting.rareOdds = [0, 0];
+  };
+
+  it('is in no plot’s roll, however good the odds', () => {
+    const g = game(one);
+    plantAll(g, ['plain', 'plain', 'plain']);
+    g.step([{ type: 'startGrowing', plot: 0 }], 0);
+    expect(pool).toContain(g.state.plots[0]!.seed!.sprout!.type);
+  });
+
+  it('stays in the garden: no plot takes it, nor the kids picked with it', () => {
+    const g = game(one);
+    const [a, b] = [place(g, 'only', 300, 1600), place(g, 'plain', 800, 1600)];
+    expect(g.step([{ type: 'plant', kidIds: [b.id, a.id], plot: 0 }], 0)).toEqual([{ type: 'rejected', command: 'plant', reason: 'onlyOne' }]);
+    expect(g.state.world.kids).toHaveLength(2);
+    expect(g.state.plots[0]!.seed).toBeNull();
+  });
+});
+
 describe('special kids are never sold (D-063)', () => {
   it('the Compendium refuses to bring one back', () => {
     const c = testContent((x) => x.kids.push({ id: 'special_a', tier: 5, name: 'Special A', special: true }));

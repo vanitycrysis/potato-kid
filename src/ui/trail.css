@@ -4,7 +4,7 @@
  */
 
 /* --- Pages ------------------------------------------------------------------------------ */
-.sheet:is([data-key='trails'], [data-key='trailteam'], [data-key='trailpair'], [data-key='trailbag']) .sheet-body {
+.sheet:is([data-key='trails'], [data-key='trailplace'], [data-key='trailteam'], [data-key='trailpair'], [data-key='trailbag']) .sheet-body {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -49,6 +49,7 @@
   height: 36px;
 }
 .trail-bag:focus-visible,
+.trail-card:focus-visible,
 .trail-tile:focus-visible,
 .trail-pair:focus-visible,
 .trail-tile-button:focus-visible,
@@ -56,6 +57,113 @@
   outline: 3px solid var(--ui-yellow);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--ui-ink);
+}
+
+/* Which trail (D-139). */
+.trail-cards {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+.trail-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #c4ac80;
+  border-radius: 13px;
+  background: var(--ui-white);
+  box-shadow: 0 3px 0 #dac699;
+  color: var(--ui-ink);
+  font: 19px / 22px var(--ui-font);
+  text-align: left;
+}
+.trail-card img.trail-banner {
+  display: block;
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+}
+.trail-card-words {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 9px;
+  border-top: 1.5px solid #c4ac80;
+}
+.trail-card-words > span {
+  flex: 1;
+  min-width: 0;
+}
+.trail-card-words > img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.trail-card strong {
+  display: block;
+  color: var(--ui-green);
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 27px;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+.trail-card.is-out {
+  border: 2.5px solid var(--ui-green);
+  background: var(--ui-sage);
+}
+.trail-card.is-shut {
+  background: #f3e7cf;
+  box-shadow: none;
+}
+.trail-card.is-shut .trail-banner {
+  filter: saturate(0.45) opacity(0.75);
+}
+.trail-place-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 332 / 95;
+  object-fit: cover;
+  border: 1.3px solid var(--ui-cardEdge);
+  border-radius: 12px;
+}
+.trail-twist {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+.trail-twist p {
+  margin: 0;
+  line-height: 21px;
+}
+.trail-twist i {
+  flex: none;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid #2b8aa6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 12%, #c4ecf3 13% 60%, #9fdbe8);
+}
+.trail-only {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  border-top: 1px solid var(--ui-line);
+}
+.trail-only p {
+  margin: 0;
+}
+.trail-only strong {
+  display: block;
+  color: var(--ui-green);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 26px;
+  -webkit-text-stroke: 0.35px currentColor;
 }
 
 /* Twelve stops, there and back again. */
@@ -269,6 +377,12 @@
   display: block;
   font-weight: 400;
   -webkit-text-stroke: 0.4px currentColor;
+}
+.trail-took {
+  margin-left: auto;
+  align-self: flex-start;
+  color: #94532c;
+  white-space: nowrap;
 }
 .trail-trick {
   flex: none;

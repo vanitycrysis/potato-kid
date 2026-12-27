@@ -10,6 +10,8 @@ export interface KidDef {
   name: string;
   /** A planting-only special kid (owner, 2026-10-04): in no recipe, not in the roster count. */
   special?: boolean;
+  /** A special kid there is one of, at the end of this trail (D-139): no plot brings it, and none takes it. */
+  found?: string;
   /** One of the ten planting-only rare kids (D-072), from the rare roll: in no recipe either. */
   rare?: boolean;
 }

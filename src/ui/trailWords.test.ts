@@ -7,7 +7,8 @@ import { Battle, type BattleEvent, type Member } from '../trail/battle';
 import { adviceLine, fill, findLine, saidOf, together, warningLine, type Names } from './trailWords';
 
 const words = trailWords!;
-const def: TrailDef = { ...content.trail!, ...content.trail!.trails[0]! };
+const defs: TrailDef[] = content.trail!.trails.map((t) => ({ ...content.trail!, ...t }));
+const def = defs[0]!;
 const names: Names = { words, def, kid: (k) => content.kids.find((x) => x.id === k)!.name.replace(/ Kid$/, '') };
 const team = (kinds: KidId[]): Member[] => kinds.map((kind) => ({ kind, hearts: 0, tier: 1 }));
 /** A fight, stepped until `when`. */
@@ -23,7 +24,14 @@ function until(kinds: KidId[], stop: number, when: (b: Battle, e: BattleEvent[])
 describe('the trail’s words (D-137)', () => {
   it('has words for every friend, opponent, move and stop the rules know', () => {
     for (const k of Object.keys(def.friends)) expect(words.friends[k]?.trick, k).toBeTruthy();
-    for (const s of def.stops) for (const [k] of s.foes) expect(words.foes[k]?.tell, k).toBeTruthy();
+    for (const d of defs) {
+      for (const s of d.stops) for (const [k] of s.foes) expect(words.foes[k]?.tell, k).toBeTruthy();
+      expect(words.places?.[d.id]?.name, d.id).toBeTruthy();
+      expect(!!words.places?.[d.id]?.twist, d.id).toBe(!!d.place);
+      const first = d.id.split('_')[0]!.replace(/^./, (x) => x.toUpperCase());
+      if (d.after) expect([words.captions[`lock${first}`], words.captions[`open${first}`]], d.id).not.toContain(undefined);
+      for (const s of d.stops) if ('special' in s.find) expect(words.captions[`${s.find.special.split('_')[0]}Line`], s.find.special).toBeTruthy();
+    }
     for (const m of new Set(Object.values(def.moves))) expect([words.pairs[m], words.captions[`together${m[0]!.toUpperCase()}${m.slice(1)}`]], m).not.toContain(undefined);
   });
 
@@ -35,8 +43,9 @@ describe('the trail’s words (D-137)', () => {
   });
 
   it('every warning fits its paper, whoever it is for, and names nobody by a gap', () => {
-    for (let stop = 0; stop < def.stops.length; stop++)
+    for (const [def, stop] of defs.flatMap((d) => d.stops.map((_, i) => [d, i] as const)))
       for (const four of [['plain', 'fire', 'firefighter', 'rubber_duck'], ['snowman', 'wind', 'kite', 'jelly']]) {
+        const names: Names = { words, def, kid: (k) => content.kids.find((x) => x.id === k)!.name.replace(/ Kid$/, '') };
         const battle = new Battle(def, team(four), stop, null);
         for (let i = 0; i < 900 && !battle.over; i++) {
           battle.step([]);
@@ -60,6 +69,29 @@ describe('the trail’s words (D-137)', () => {
     plain.charge = def.friends.plain!.charge;
     plain.energy = 0;
     expect(adviceLine(names, battle)).toBe('');
+  });
+
+  it('gives only advice that holds, played out: nobody is told to stop what the trick does not stop (D-139)', () => {
+    const lily = defs[1]!;
+    const own: Names = { ...names, def: lily };
+    /** What is said at stop `stop` as something gathers itself, with only `kind`’s trick lit. */
+    const said = (kind: KidId, stop: number, act: string, spare = 2): Set<string> => {
+      const four = [...['plain', 'fire', 'water', 'kite'].filter((k) => k !== kind).slice(0, 3), kind];
+      const battle = new Battle(lily, team(four), stop, null);
+      const lines = new Set<string>();
+      for (let i = 0; i < 400 && !battle.over; i++) {
+        battle.step([]);
+        // Lit, and never used by itself.
+        for (const b of battle.friends) Object.assign(b, { charge: b.kind === kind ? lily.friends[kind]!.charge : 0, ready: 0 });
+        for (const b of battle.friends) b.energy = Math.max(b.energy, b.most / spare);
+        if (battle.warning?.act.do === act) lines.add(adviceLine(own, battle));
+      }
+      return lines;
+    };
+    // Stop 6: Skim before Dart. Shoo moves Skim, and Dart throws all the same.
+    expect([...said('wind', 5, 'throw')]).toEqual(['']);
+    expect(said('dandelion', 5, 'throw')).toContain(words.advice.throw.dandelion);
+    expect(said('rubber_duck', 5, 'throw')).toContain(words.foes.dart!.advice!.throw!.rubber_duck);
   });
 
   it('says a trick by its name, and what a team move is', () => {
