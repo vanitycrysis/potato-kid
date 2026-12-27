@@ -76,7 +76,8 @@ test('the bath\'s robin goes with the bath', async ({ page }) => {
   await command(page, { type: 'storeDecoration', site: 3 });
   await expect.poll(async () => (await bath()).visible).toBe(false);
   await command(page, { type: 'placeDecoration', id: 'bird_bath', x: 2380, y: 3400 });
-  await expect.poll(async () => (await bath()).doing).toBe('there');
+  // It flies in: some seconds, and more on a slow computer.
+  await expect.poll(async () => (await bath()).doing, { timeout: 20_000 }).toBe('there');
 });
 
 /** Presses at one point, moves by steps, and lets go only if asked. */
@@ -436,4 +437,72 @@ test('a keepsake: from the fourth heart to its place in the garden, and back to 
   await open();
   await kept.getByRole('button', { name: 'Find in garden' }).click();
   await expect(book.locator('.decor-row')).toContainText('1 in garden');
+});
+
+test('a second finger on a pressed piece zooms and moves nothing, and a press stops a gliding map (Codex review, #174)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  await page.evaluate(() => window.__PK__!.centerOn(781, 2500));
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  await page.getByRole('dialog', { name: 'Decorations' }).getByRole('button', { name: 'Find Bench in the garden' }).click();
+  await expect.poll(() => page.evaluate(() => window.__PK__!.hand()?.id)).toBe('bench');
+  await frames(page, 20);
+  /** Touches in one task, so that nothing comes between them. */
+  const touches = (steps: [string, number, number, number][]) =>
+    page.evaluate((all) => {
+      const canvas = document.querySelector('canvas')!;
+      for (const [type, id, x, y] of all) canvas.dispatchEvent(new PointerEvent(type!, { pointerId: id, pointerType: 'touch', isPrimary: id === 1, clientX: x, clientY: y, buttons: type === 'pointerup' ? 0 : 1, bubbles: true }));
+    }, steps);
+  const bench = () => page.evaluate(() => { const d = window.__PK__!.garden()[0]!; return window.__PK__!.worldToScreen(d.x, d.y - 40); });
+  const was = await page.evaluate(() => window.__PK__!.garden()[0]);
+  const zoom = await page.evaluate(() => window.__PK__!.zoom());
+  const at = await bench();
+  await touches([['pointerdown', 1, at.x, at.y], ['pointerdown', 2, at.x + 80, at.y], ['pointermove', 1, at.x - 30, at.y], ['pointermove', 2, at.x + 110, at.y], ['pointerup', 1, at.x - 30, at.y], ['pointerup', 2, at.x + 110, at.y]]);
+  await frames(page, 10);
+  expect(await page.evaluate(() => window.__PK__!.zoom())).toBeGreaterThan(zoom * 1.3);
+  expect(await page.evaluate(() => window.__PK__!.garden()[0])).toEqual(was);
+  // Flung over free lawn, then caught by the bench.
+  await page.evaluate(() => window.__PK__!.centerOn(900, 2500));
+  await frames(page, 5);
+  const lawn = await bench();
+  await page.mouse.move(lawn.x + 150, lawn.y + 120);
+  await page.mouse.down();
+  for (let i = 1; i <= 5; i++) await page.mouse.move(lawn.x + 150 - i * 3, lawn.y + 120 - i * 14);
+  await page.mouse.up();
+  const now = await bench();
+  await page.mouse.move(now.x, now.y);
+  await page.mouse.down();
+  const held = await bench();
+  await frames(page, 20);
+  expect(await bench()).toEqual(held);
+  await page.mouse.up();
+});
+
+test('moved by keys, a bench lets its kid off too, and is free to sit on again when it is left (Codex review, #174)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1');
+  const id = await page.evaluate((b) => {
+    window.__PK__!.centerOn(b.x, b.y + 200);
+    return window.__PK__!.debugAdd!('plain', b.x - 98, b.y + 125);
+  }, BENCH);
+  await expect.poll(() => page.evaluate((k) => !!window.__PK__!.drawnOf!(k), id)).toBe(true);
+  const kid = () => page.evaluate((k) => window.__PK__!.kids().find((q) => q.id === k)!, id);
+  const sit = async () => {
+    const k = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
+    const seat = await page.evaluate((b) => window.__PK__!.worldToScreen(b.x - 98, b.y - 44), BENCH);
+    await drag(page, { x: k.x, y: k.y - 20 }, seat);
+    await expect.poll(async () => (await kid()).activity).toBe('visit');
+  };
+  await sit();
+  await page.locator('[data-nav=notebook]').click();
+  await page.locator('.notebook-row[data-row=decorations]').click();
+  await page.getByRole('dialog', { name: 'Decorations' }).getByRole('button', { name: 'Find Bench in the garden' }).click();
+  const note = page.getByRole('region', { name: 'Decorating' });
+  await expect(note).toContainText('Bench');
+  await note.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(async () => (await kid()).activity).not.toBe('visit');
+  await note.getByRole('button', { name: 'Leave here' }).click();
+  await note.getByRole('button', { name: 'Done' }).click();
+  expect(await page.evaluate(() => window.__PK__!.garden()[0])).toEqual({ id: 'bench', ...BENCH });
+  await sit();
 });

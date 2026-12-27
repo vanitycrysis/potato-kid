@@ -71,6 +71,8 @@ export class Decorating {
   hand: InHand | null = null;
   private finger: ({ pointerId: number; from: Point; grab: Point; travelled: number } & Point) | null = null;
   private lift = 0;
+  /** The one in the hand was taken from where it stood, and the game told so. */
+  private held = false;
   private edge = 0;
   private leaving: { id: string; x: number; y: number; t: number } | null = null;
   private readonly foot = new Graphics({ eventMode: 'none', visible: false });
@@ -116,6 +118,7 @@ export class Decorating {
   /** Nothing in the hand: a new one goes back, one that stands stays where it stood. */
   letGo(): void {
     this.dropFinger();
+    this.putDown();
     this.hand = null;
     this.lift = 0;
     this.deps.view.carry(null);
@@ -147,6 +150,12 @@ export class Decorating {
     return true;
   }
 
+  /** The finger on what is in the hand while it hasn't dragged it yet: with a second one, a pinch. */
+  get pressing(): ({ id: number } & Point) | null {
+    const f = this.finger;
+    return f && !this.dragging ? { id: f.pointerId, x: f.x, y: f.y } : null;
+  }
+
   holds(pointerId: number): boolean {
     return this.finger?.pointerId === pointerId;
   }
@@ -160,10 +169,21 @@ export class Decorating {
     h.dragging = true;
     h.refused = false;
     if (h.site === null) return;
-    // Its kids hop off, and it is carried from here on: what stood there is not drawn twice.
-    this.deps.send({ type: 'holdDecoration', site: h.site });
-    this.deps.view.hide(h.site);
-    this.deps.view.carry(h.id);
+    this.takeUp(h.site, h.id);
+  }
+
+  /** One that stands is carried from here on: its kids hop off, nobody sits down on it, and it is not drawn twice. */
+  private takeUp(site: number, id: string): void {
+    if (!this.held) this.deps.send({ type: 'holdDecoration', site });
+    this.held = true;
+    this.deps.view.hide(site);
+    this.deps.view.carry(id);
+  }
+
+  /** It is carried no more. */
+  private putDown(): void {
+    if (this.held) this.deps.send({ type: 'holdDecoration', site: null });
+    this.held = false;
   }
 
   /** The finger is up. Only on good ground does that do anything; `cancel`: the touch was taken away. */
@@ -187,10 +207,7 @@ export class Decorating {
   nudge(dx: number, dy: number): void {
     const h = this.hand;
     if (!h || h.state !== 'chosen' || this.finger) return;
-    if (h.site !== null) {
-      this.deps.view.hide(h.site);
-      this.deps.view.carry(h.id);
-    }
+    if (h.site !== null) this.takeUp(h.site, h.id);
     [h.x, h.y, h.refused] = [h.x + dx, h.y + dy, false];
     this.judge();
   }
@@ -200,6 +217,7 @@ export class Decorating {
     const h = this.hand;
     if (!h || h.state !== 'chosen' || h.misfit) return false;
     h.state = 'sent';
+    this.putDown();
     if (h.site === null) this.deps.send({ type: 'placeDecoration', id: h.id, x: h.x, y: h.y, ...(h.buy ? { buy: true as const } : {}) });
     else this.deps.send({ type: 'moveDecoration', site: h.site, x: h.x, y: h.y });
     return true;
@@ -283,12 +301,13 @@ export class Decorating {
     this.finger = null;
     if (!this.hand?.dragging) return;
     this.hand.dragging = false;
-    if (this.hand.site !== null) this.deps.send({ type: 'holdDecoration', site: null });
+    this.putDown();
   }
 
   /** One that stands goes back to its place, still picked out; a new one stays to be tried again. */
   private back(): void {
     const h = this.hand;
+    this.putDown();
     if (!h || h.site === null) return;
     const d = this.deps.game.state.decor.placed[h.site];
     if (!d) return this.letGo();

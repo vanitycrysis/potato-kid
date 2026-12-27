@@ -44,4 +44,4 @@ Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each on
 - **Faces:** what of a robin hides a kid's face is read from its drawn pixels, wings and all. A robin that is away has a cover without width, so no kid is checked against it (that alone was half of what the robins cost).
 - A robin comes from past the edge of the screen and leaves over it. Where nobody looks, it is simply there or gone.
 
-With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). Seen in the same test, before and after: one frame of about 55 ms some 13 seconds after the start (about 13 ms at full speed), not yet looked into.
+With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). The frame of about 55 ms seen some 13 seconds after the start was Pixi making its shader for larger graphics when the first kid got into the water; `warmGraphics` in `scene.ts` makes it while the game loads.
