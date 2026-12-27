@@ -24,6 +24,7 @@
     "motion:check": "node scripts/build-motion.mjs --check",
     "art:preview": "npm run build && playwright test -c playwright.preview.config.ts",
     "balance": "node scripts/balance.mjs",
+    "trail": "node scripts/trail.mjs",
     "audio:build": "node scripts/build-audio.mjs"
   },
   "dependencies": {
