@@ -447,3 +447,192 @@
   border-width: 0 2.7px 2.7px 0;
   border-bottom-right-radius: 5px;
 }
+
+/* --- A visitor at the arch (D-130; Astra's `mockups-4/surprises`, 16 to 26) --------------------- */
+[data-note-open] .tray {
+  visibility: hidden;
+}
+[data-note-open] .sheet-scrim {
+  background: none;
+}
+/* A sheet of the book over the garden, with its paper and its stitches. */
+.sheet[data-look='note'] {
+  padding: 16px 23px 22px;
+}
+.sheet[data-look='note'] .sheet-header {
+  justify-content: center;
+  padding: 0 48px;
+  text-align: center;
+}
+.sheet[data-look='note'] .sheet-title {
+  margin: 8px auto 0;
+  padding: 0 0 6px;
+  font-size: 32px;
+  line-height: 38px;
+}
+.sheet[data-look='note'] .sheet-title::after {
+  display: none;
+}
+.sheet[data-look='note'] .sheet-actions {
+  position: absolute;
+  top: 4px;
+  left: -8px;
+}
+.sheet[data-look='note'] .sheet-body {
+  padding: 0;
+}
+.sheet[data-look='note'] .sheet-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0 0;
+  border: 0;
+  background: none;
+}
+.sheet[data-look='note'] .sheet-footer > .ui-button {
+  flex: 1;
+  min-height: 51px;
+  font-size: 20px;
+}
+.sheet[data-look='note'] .sheet-footer > .ui-primary {
+  flex: 1.37;
+}
+.visitor-pass {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+}
+.visitor-says {
+  margin: 4px 0 10px;
+  font-size: 21px;
+  line-height: 25px;
+  text-align: center;
+  text-wrap: balance;
+}
+.visitor-hello {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 96px;
+}
+.visitor-hello > canvas {
+  flex: none;
+}
+.visitor-hello > .visitor-says {
+  margin: 0;
+  text-align: left;
+}
+.visitor-rows {
+  border-top: 1px solid var(--ui-line);
+}
+.visitor-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ui-line);
+}
+.visitor-row strong,
+.visitor-row span {
+  display: block;
+}
+.visitor-row strong {
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 26px;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.visitor-row div > span {
+  color: var(--ui-muted);
+  font-size: 18px;
+  line-height: 22px;
+}
+.visitor-row > .visitor-picture,
+.visitor-gift > .visitor-picture {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+}
+.visitor-gift > .visitor-picture {
+  width: auto;
+  height: 74px;
+}
+.visitor-foot {
+  margin: 12px 0 0;
+  color: var(--ui-muted);
+  font-size: 17px;
+  line-height: 22px;
+  text-align: center;
+}
+.visitor-item {
+  margin: 0;
+  color: var(--ui-green);
+  font-size: 24px;
+  line-height: 30px;
+  text-align: center;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+.visitor-item + .visitor-foot {
+  margin-top: 4px;
+}
+/* Its name on the map: under every control, and a tap goes through it to the map. */
+.visitor-plate {
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  min-width: 46px;
+  min-height: 30px;
+  padding: 2px 12px;
+  border: 1.4px solid var(--ui-ink);
+  border-radius: 10px;
+  background: var(--ui-paper);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+  font-size: 18px;
+  line-height: 22px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.visitor-plate[hidden] {
+  display: none;
+}
+.visitor-plate.is-covered {
+  opacity: 0;
+}
+.visitor-plate::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  transform: rotate(45deg);
+  border: solid var(--ui-ink);
+  border-width: 0 1.4px 1.4px 0;
+  background: var(--ui-paper);
+}
+.visitor-plate:focus-visible {
+  opacity: 1;
+  outline: 3px solid var(--ui-yellow);
+}
+.offline-visitor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ui-sage);
+  color: var(--ui-green);
+  font-size: 19px;
+  line-height: 23px;
+}

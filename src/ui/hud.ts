@@ -26,7 +26,7 @@ import { PlantingNotes } from './plantingNotes';
 import { el, icon, tierLabel, ui } from './dom';
 import { NOTEBOOK_KEYS, Notebook } from './notebook';
 import { openMilestone } from './milestone';
-import { openOfflineSummary } from './offline';
+import { openOfflineSummary, type News } from './offline';
 import { skyLine } from './skyLine';
 import { portrait } from './portrait';
 import { Sheets, type SheetSnapshot } from './sheet';
@@ -35,6 +35,8 @@ import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
 import { DecoratingNote } from './decoratingNote';
 import { DecorationsPage } from './decorationsPage';
+import { VisitorNote } from './visitorNote';
+import { waitingLine } from './visitorWords';
 import { keepsakeOf } from '../sim/decor';
 import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow, type KeepsakeRoute } from './friendship';
 import { StoryPage, type StorySnapshot } from './storyPage';
@@ -126,6 +128,7 @@ export class Hud {
   private readonly arrivals: Arrivals;
   private readonly decorations: DecorationsPage;
   private readonly decorating: DecoratingNote;
+  private readonly visitor: VisitorNote;
   /** The navigation row: Garden, Dex, Notebook (GUI_MVP §19.1). */
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
   /** The offline summary is up; and the sheet it interrupted, to bring back after (§8). */
@@ -285,6 +288,21 @@ export class Hud {
         },
       };
     };
+    // Whoever calls at the flower arch: the name over it, and the note a tap opens (D-130).
+    this.visitor = new VisitorNote({
+      scene,
+      content,
+      sheets: this.sheets,
+      picture: (id, size) => this.decorations.picture(id, size),
+      readOnly: () => this.save.readOnly,
+      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      changed: () => measure(),
+      openDecorations: (id) => this.giftPage(id),
+      openWishes: () => this.notebook.openRow('wishes', this.trayCells.get('notebook') ?? null, 0),
+      chooseKid: (ids) => this.kidsOnMap.open(this.trayCells.get('dex') ?? null, { ids, why: 'Who would like a bite?' }),
+    });
+    scene.listenVisitorTap(() => this.visitor.open());
+    scene.visitorNameAt = (x, y) => this.visitor.plateAt(x, y);
     this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back), keepsake);
     this.storyPage = new StoryPage(content, this.sheets);
     // A tap on a kid opens its card (GUI_MVP §18.1). Closed, focus goes to the Dex control
@@ -359,6 +377,7 @@ export class Hud {
     const names = new Nameplates();
     document.body.insertBefore(names.root, this.shield);
     document.body.insertBefore(this.bubbles.root, this.shield);
+    document.body.insertBefore(this.visitor.plate, this.shield);
     scene.bubbleAt = (x, y, near) => this.bubbles.at(x, y, near);
     let showNames = settings.value.showNicknames;
     settings.onChange(() => {
@@ -367,11 +386,18 @@ export class Hud {
     });
     scene.listenFrame(() => {
       const wished = scene.game.state.wishes.open;
-      if (!showNames && !wished.length && !this.bubbles.busy) return;
+      const guest = scene.visitorOnScreen();
+      if (!guest) this.visitor.follow([], { left: 0, top: 0, right: 0, bottom: 0 }, []);
+      if (!showNames && !wished.length && !this.bubbles.busy && !guest) return;
       const n = scene.namedOnScreen();
       const now = performance.now();
       // Nor any drop target or recipe window on screen (Codex review round 4, #114).
       const taken = [...n.exclusions, ...home.visibleRects(), ...recipe.visibleRects()];
+      // The visitor and its name first: bubbles and names stay off both (D-130).
+      if (guest) {
+        const plate = this.visitor.follow(n.kids, n.band, taken);
+        taken.push(guest, ...(plate ? [plate] : []));
+      }
       // Wishes take their places first (D-130); a name goes round them like the rest.
       this.bubbles.update(wished, n.kids, n.band, taken, n.finger, now);
       if (!showNames) return;
@@ -391,7 +417,7 @@ export class Hud {
       this.layout();
       // Page mode changes what scrolls an open sheet.
       this.sheets.place();
-      scene.setInsets(this.top.getBoundingClientRect().bottom, window.innerHeight - (this.decorating.on ? this.decorating.root : tray).getBoundingClientRect().top);
+      scene.setInsets(this.top.getBoundingClientRect().bottom, window.innerHeight - (this.sheets.noteTop ?? (this.decorating.on ? this.decorating.root : tray).getBoundingClientRect().top));
       document.documentElement.style.setProperty('--decorating', `${window.innerHeight - this.decorating.root.getBoundingClientRect().top}px`);
       // The tutorial's spotlight is measured on the new layout.
       this.tutorial.relayout();
@@ -664,6 +690,7 @@ export class Hud {
       return true;
     }
     if (!this.sheets.isOpen && this.decorating.back()) return true;
+    if (this.visitor.stepBack()) return true;
     return this.sheets.back();
   }
 
@@ -715,8 +742,24 @@ export class Hud {
         else this.returnDone();
       },
       recap.newKinds,
-      this.skyLine(recap),
+      this.news(recap),
     );
+  }
+
+  /** One line of news for a return: who waits at the arch, else what the weather did. */
+  private news(recap: Recap): News | null {
+    const { here } = this.scene.game.state.visitors;
+    if (here?.left === null && this.scene.visitorSpot()) {
+      const go = () => {
+        // To the arch, not back to the sheet the return put aside.
+        this.interrupted = null;
+        this.sheets.close();
+        this.scene.findVisitor();
+      };
+      return { line: waitingLine(this.visitor.nameOf(here.who), this.scene.game.weather.at(this.scene.game.state.accountedUntil).sky), find: { picture: this.scene.visitorPicture(here.who, 40, 36), go } };
+    }
+    const line = this.skyLine(recap);
+    return line === null ? null : { line };
   }
 
   /** The weather's line for a return: what grew then is what grows now, or is ready. */
@@ -889,7 +932,7 @@ export class Hud {
   private onStep(events: GameEvent[]): void {
     for (const e of events) if (e.type === 'wishGranted') this.bubbles.grant(e.wish.kidId);
     // A sheet shows its own command's refusal inline; the world never repeats it (GUI_MVP §9).
-    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events), ...this.decorating.onStep(events)]);
+    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events), ...this.decorating.onStep(events), ...this.visitor.onStep(events)]);
     const outside = events.filter((e) => !inSheet.has(e));
     if (!this.sheets.isOpen) for (const e of outside) if (e.type === 'heart') this.bubbles.heart(e.kid.id);
     const items = feedbackFor(
@@ -1029,6 +1072,11 @@ export class Hud {
     return tierLabel(def);
   }
 
+  /** The book open at a gift that is put away. */
+  private giftPage(id: string): void {
+    this.decorations.open(this.trayCells.get('notebook') ?? null, undefined, id);
+  }
+
   private coinLine(text: string): HTMLElement {
     return el('span', 'card-line', icon('icon_potatokens', '', 'ui-icon-18'), text);
   }
@@ -1047,6 +1095,17 @@ export class Hud {
         card.type = 'button';
         // The card is the launcher: closing the Dex returns focus to it (Codex review, PR #43).
         card.addEventListener('click', () => this.dex.open(card, item.childType));
+        return card;
+      }
+      case 'gift': {
+        const name = this.scene.decorShapes[item.gift]?.name ?? item.gift;
+        const card = el('button', 'toast toast-reward toast-button', this.decorations.picture(item.gift, [54, 48]), el('div', 'card-text', el('span', 'card-name', name), el('span', 'card-line', `From ${this.visitor.nameOf(item.who)} · Put away`)));
+        card.type = 'button';
+        card.addEventListener('click', () => {
+          card.remove();
+          if (this.showing?.node === card) this.showing = null;
+          this.giftPage(item.gift);
+        });
         return card;
       }
       case 'milestone':

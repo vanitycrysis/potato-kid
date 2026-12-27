@@ -674,6 +674,11 @@ export class Game {
     return this.content.balance.spawn.intervalSeconds * this.content.balance.economy.gardenIntervalFactor ** (level - 1);
   }
 
+  /** Whether a visitor's letter has a clue to bring now (D-130). */
+  get canGiveClue(): boolean {
+    return this.wishes.hasClue;
+  }
+
   /** Map capacity: `base + perLevel·(level−1)` (plan §3). */
   get capacity(): number {
     const e = this.content.balance.economy;

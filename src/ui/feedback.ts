@@ -24,6 +24,8 @@ export type FeedbackItem =
   | { kind: 'refusal'; command: string; reason: RejectReason }
   /** A wish come true where no kid's page showed it (D-130), and the heart it filled, or 0. */
   | { kind: 'wish'; granted: Extract<GameEvent, { type: 'wishGranted' }>; heart: number }
+  /** A visitor's favour done on the map, and its gift, where its note wasn't open (D-130). */
+  | { kind: 'gift'; who: string; gift: string }
   /** A kind's newest heart where no page showed it (D-130). */
   | { kind: 'heart'; kidType: KidId; heart: number }
   /** Kids added to a plot (D-061, GUI_MVP §15.6): one card per plot per step; `count` in it now. */
@@ -82,6 +84,9 @@ export function feedbackFor(events: GameEvent[], known: Set<KidId>, discovered: 
         }
         break;
       }
+      case 'visitorDone':
+        if (e.gift) out.push({ kind: 'gift', who: e.who, gift: e.gift });
+        break;
       case 'wishGranted':
         out.push({ kind: 'wish', granted: e, heart: 0 });
         break;

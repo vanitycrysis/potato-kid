@@ -5,7 +5,9 @@ import type { AudioPlayer } from './audio/player';
 import type { MapScene } from './render/scene';
 import type { SaveManager, SaveMode } from './save/manager';
 import type { Settings, SettingsStore } from './save/settings';
-import type { OfflineReport } from './sim/game';
+import type { GameState, OfflineReport } from './sim/game';
+import type { Guest } from './sim/visitors';
+import { VISITOR_PLACE } from './content/artRules';
 import type { Hud, SaveStatus } from './ui/hud';
 import { watchedSleeves } from './ui/portrait';
 
@@ -38,6 +40,10 @@ declare global {
       /** The weather as it is drawn: how much of each sky, how full the puddles are, how lit the windows, the sprites in use, and how high a kid in a puddle is now. */
       weather: () => { amount: Record<string, number>; wetness: number; lit: number; marks: Record<string, number>; puddles: { x: number; y: number }[]; jumping: number } | null;
       hand: () => { id: string; x: number; y: number } | null;
+      /** The visitor (D-130): the state, a copy, and where it is drawn. */
+      visitor: () => { state: GameState['visitors']; shown: ReturnType<MapScene['visitorOnScreen']> };
+      /** Only with `?debug=1`: this guest comes now, in place of any other; null: the arch is empty. */
+      debugVisitor?: (who: string | null, patch?: Partial<Guest>) => void;
       /** Bites stored, by food (D-069). */
       pantry: () => Record<string, number>;
       /** What each bought field shows on the map: its food, crop stamps and kids on pads (D-069). */
@@ -196,6 +202,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     weather: () => scene.weatherShown,
     sky: () => { const { sky, to } = scene.game.weather.at(scene.game.state.accountedUntil); return { sky, to }; },
     hand: () => { const h = scene.decorating.hand; return h && { id: h.id, x: h.x, y: h.y }; },
+    visitor: () => ({ state: structuredClone(scene.game.state.visitors), shown: scene.visitorOnScreen() }),
     wallet: () => ({ materials: scene.game.state.materials, potatokens: scene.game.state.potatokens }),
     pantry: () => ({ ...scene.game.state.pantry }),
     fields: () => scene.fieldsShown,
@@ -248,6 +255,14 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugWishes: (patch: Partial<WishState>) => void Object.assign(scene.game.state.wishes, patch),
           debugFriends: (points: Record<string, number>) => {
             for (const [type, n] of Object.entries(points)) scene.game.state.friendship[type] = { points: n, rest: {} };
+          },
+          debugVisitor: (who: string | null, patch: Partial<Guest> = {}) => {
+            const { visitors, world } = scene.game.state;
+            const [l, t, r, b] = VISITOR_PLACE.solid;
+            const at = VISITOR_PLACE.spots[patch.spot ?? 0]!;
+            world.obstacles.splice(0, world.obstacles.length, ...world.obstacles.filter((o) => o.what !== 'visitor'));
+            visitors.here = who ? { who, asked: false, price: 0, spot: 0, lines: 0, left: null, ...patch } : null;
+            if (who) world.obstacles.push({ box: { minX: at.x + l, minY: at.y + t, maxX: at.x + r, maxY: at.y + b }, what: 'visitor' });
           },
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),

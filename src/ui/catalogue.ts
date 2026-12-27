@@ -25,6 +25,13 @@ export interface Piece {
 type Shape = Pick<DecorShape, 'name' | 'seats'> & { water?: number };
 const GIFT = 'keepsake_';
 
+/** Whose gift a decoration is, in words: a friend's keepsake, or a visitor's (D-130); '' for the rest. */
+export function giverOf(id: string, kidName: (type: KidId) => string, guests: Readonly<Record<string, { gift: string | null }>>, guestName: (who: string) => string): string {
+  if (id.startsWith(GIFT)) return kidName(id.slice(GIFT.length));
+  const who = Object.keys(guests).find((g) => guests[g]!.gift === id);
+  return who ? guestName(who) : '';
+}
+
 /** Everything the player has or can buy. */
 export function pieces(decor: DecorState, shapes: Readonly<Record<string, Shape>>, shop: Readonly<Record<string, number>>): Piece[] {
   return Object.keys(shapes)

@@ -1,6 +1,6 @@
 import { Application } from 'pixi.js';
 import { content } from './content';
-import { farmData, mapData, mapRig, mapWild, uiData, weatherData } from './content/artData';
+import { farmData, mapData, mapRig, mapWild, uiData, visitorsData, weatherData } from './content/artData';
 import { ambientFrom, lookTable, mapOptions, rigCoverage, uiPaletteCoverage } from './content/artRules';
 import type { Content } from './content/types';
 import { handleBack } from './platform/back';
@@ -96,6 +96,8 @@ async function boot(): Promise<void> {
       boil,
       sky,
       weather: weatherData ?? undefined,
+      // Nobody calls in a test that doesn't ask (`visitors=1`).
+      visitors: !plain || params.get('visitors') === '1' ? visitorsData?.visitors : undefined,
       holdMs: (uiData?.mvp as { sendHome?: { target: { dwellMs: number } } } | undefined)?.sendHome?.target.dwellMs,
     },
     loaded.state ?? undefined,

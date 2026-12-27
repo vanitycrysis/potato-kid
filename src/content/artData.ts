@@ -433,6 +433,20 @@ export interface WishWords {
   clues: Record<string, string>;
 }
 export const wishWords = pick<WishWords>('wishes_v1.json');
+/** Who calls at the flower arch (D-130): how each stands, and its words. */
+export interface VisitorArt {
+  name: string;
+  /** "the hedgehog". */
+  kind: string;
+  /** Middle, half width and half depth, about its feet. */
+  shadow: [number, number, number, number];
+  /** The drawing's sides about its feet: left, top, right, bottom. */
+  box: [number, number, number, number];
+  gift: string | null;
+  lines: Record<'arrival' | 'asking' | 'thanks' | 'leaving', [string, string]>;
+}
+export const visitorsData = pick<{ faces: 'left' | 'right'; visitors: Record<string, VisitorArt> }>('visitors_v1.json');
+
 /** How the weather looks (D-130). */
 export const weatherData = pick<WeatherData>('weather_v1.json');
 

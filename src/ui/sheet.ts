@@ -13,8 +13,8 @@ export interface SheetSpec {
   title: string;
   /** Requested height before the §2 caps (GUI_MVP §2, ui_v2 mvp.sheets.requestedHeightsPx); a panel is as tall as what it says, up to it. */
   requestedHeight: number;
-  /** A loose note instead of the bound book (Welcome back). */
-  look?: 'panel';
+  /** A loose note instead of the bound book: over the garden (Welcome back), or in the tray's place, the garden in view (a visitor). */
+  look?: 'panel' | 'note';
   /** Called every frame while open, so live values (balances, levels) stay current. */
   update?: () => void;
   /** Escape: the sheet's own step back (e.g. closing an inline confirmation). True if handled. */
@@ -132,6 +132,12 @@ export class Sheets {
     return this.current !== null;
   }
 
+  /** Where an open note begins, CSS px from the top at rest; null: none is open. */
+  get noteTop(): number | null {
+    const c = this.current;
+    return c?.spec.look === 'note' ? c.sheet.offsetTop : null;
+  }
+
   get openKey(): string | null {
     return this.current?.spec.key ?? null;
   }
@@ -226,6 +232,7 @@ export class Sheets {
     for (const t of [scrim, sheet]) t.addEventListener('pointerdown', (e) => e.stopPropagation());
     document.body.append(scrim, sheet);
     document.documentElement.dataset.sheetOpen = 'true';
+    if (spec.look === 'note') document.documentElement.dataset.noteOpen = 'true';
     for (const b of this.background()) b.inert = true;
     document.addEventListener('keydown', this.onKey, true);
 
@@ -234,7 +241,7 @@ export class Sheets {
     const watch = new ResizeObserver(() => this.place());
     watch.observe(bar);
     watch.observe(footer);
-    if (spec.look === 'panel') new MutationObserver(() => this.place()).observe(body, { childList: true });
+    if (spec.look) new MutationObserver(() => this.place()).observe(body, { childList: true });
     this.current = { spec, scrim, sheet, subtitle, bar, body, footer, launcher, watch, opening: null, way: 0 };
     this.announcedRoot = undefined;
     this.place();
@@ -286,6 +293,7 @@ export class Sheets {
     this.current = null;
     c.watch.disconnect();
     delete document.documentElement.dataset.sheetOpen;
+    delete document.documentElement.dataset.noteOpen;
     document.removeEventListener('keydown', this.onKey, true);
     for (const b of this.background()) b.inert = false;
     this.scene.inputPaused = false;
@@ -346,13 +354,14 @@ export class Sheets {
     const ua = h - st - sb - this.bannerSpace();
     const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
     const panel = c.spec.look === 'panel';
+    const note = c.spec.look === 'note';
     const room = w - ml - mr;
     // It is a little narrower than the book where there is room, before its words are counted.
-    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : Math.min(600, room);
+    const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : note ? Math.min(460, room - 10) : Math.min(600, room);
     c.sheet.style.width = `${width}px`;
     // A loose note ends where its words do, and lies a little below the middle of the garden.
-    const height = panel ? this.wanted(c, most) : most;
-    const lift = panel && !compact ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : 0;
+    const height = panel || note ? this.wanted(c, most) : most;
+    const lift = compact ? 0 : panel ? Math.max(0, (ua - HUD_ROOM - height) * 0.46) : note ? Math.max(0, Math.max(26, inset.bottom + 8) - sb) : 0;
     c.sheet.style.height = `${Math.max(0, height)}px`;
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
     c.sheet.style.bottom = `${sb + hidden + lift}px`;

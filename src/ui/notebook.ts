@@ -1,3 +1,4 @@
+import { visitorsData } from '../content/artData';
 import type { MapScene } from '../render/scene';
 import { ZOOM_MAX, ZOOM_MIN } from '../render/mapCamera';
 import type { SettingsStore } from '../save/settings';
@@ -196,9 +197,15 @@ const garden = el('span', 'notebook-note');
       this.scene.findGarden();
       this.sheets.close();
     });
+    // Whoever waits at the flower arch can be found from here too (D-130).
+    const here = this.scene.visitorSpot() && this.scene.game.state.visitors.here;
+    const guest = here ? [button(`Find ${visitorsData?.visitors[here.who]?.name ?? 'the visitor'}`, () => {
+      this.scene.findVisitor();
+      this.sheets.close();
+    })] : [];
     const done = button('Done', () => this.sheets.close());
-    for (const b of [find, done]) b.classList.add('is-wide');
-    sheet.body.append(level, out, reset, zin, find, done, far, near);
+    for (const b of [find, ...guest, done]) b.classList.add('is-wide');
+    sheet.body.append(level, out, reset, zin, find, ...guest, done, far, near);
     sheet.scrollTo(scrollTop);
     let shown = '';
     const render = () => {
