@@ -137,3 +137,27 @@ test('what stands on the map is washed like the ground, and a kid keeps its own 
   expect(stars.roof[0]).toBeLessThan(clear.roof[0] / 2);
   for (const sky of [mist, stars]) for (const i of [0, 1, 2]) expect(Math.abs(sky.kid[i]! - clear.kid[i]!)).toBeLessThan(4);
 });
+
+test('splashes behind a Rare’s night are not kept for the morning (Codex review, #175)', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1&sky=rain');
+  await frames(page, 2);
+  const at = (await weather(page)).puddles[0]!;
+  await page.evaluate((p) => {
+    window.__PK__!.centerOn(p.x, p.y);
+    window.__PK__!.debugAdd!('plain', p.x + 8, p.y);
+  }, at);
+  await page.waitForFunction(() => window.__PK__!.weather()!.jumping > 10, null, { timeout: 10_000 });
+  /** The most marks there are on any frame of the next second. */
+  const most = () =>
+    page.evaluate(async () => {
+      let n = 0;
+      for (const end = performance.now() + 1000; performance.now() < end; await new Promise(requestAnimationFrame)) n = Math.max(n, Object.values(window.__PK__!.weather()!.marks).reduce((a, b) => a + b, 0));
+      return n;
+    });
+  const usual = await most();
+  await page.evaluate(() => window.__PK__!.debugMeet!('rainbow', { body: 'round', face: 'content' }));
+  await expect.poll(most, { timeout: 8000 }).toBe(0);
+  await page.waitForTimeout(4000);
+  await page.keyboard.press('Escape');
+  expect(await most()).toBeLessThan(usual * 1.5);
+});

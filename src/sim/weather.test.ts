@@ -114,6 +114,30 @@ describe('the garden under the weather', () => {
     expect(plain()).toBe(600);
   });
 
+  it('what is said about waits and rates is what happens, through whatever weather comes', () => {
+    const w = sky(11);
+    let t = at0;
+    while (w.at(t).sky !== 'rain') t = w.at(t).to;
+    // From the last minutes of a rain into what follows, and over days.
+    for (const [from, seconds] of [[t, 600], [w.at(t).to - 120_000, 3600], [t, 400_000]] as const) {
+      const wait = w.wait(from, seconds, 'plots');
+      expect(wait).toBeLessThan(seconds);
+      expect(wait + w.extra(from, from + wait * 1000, 'plots')).toBeCloseTo(seconds, 3);
+      expect(w.at(from + 1).sky).toBe('rain');
+    }
+    expect(w.wait(t, 0, 'plots')).toBe(0);
+    expect(w.wait(t, Infinity, 'fields')).toBe(Infinity);
+    const g = game(t, 0);
+    g.state.fields[0] = { food: 'apple', progress: 0.25, workers: [{ type: 'plain' }] } as unknown as (typeof g.state.fields)[number];
+    const said = g.nextBite(0);
+    expect(g.fieldRate(0)).toBeCloseTo((1 + content.balance.weather.rain.fields) / content.balance.farming.biteSeconds, 9);
+    const before = g.state.pantry.apple ?? 0;
+    g.reconcile(t + (said - 1) * 1000);
+    expect(g.state.pantry.apple ?? 0).toBe(before);
+    g.reconcile(t + (said + 1) * 1000);
+    expect(g.state.pantry.apple).toBe(before + 1);
+  });
+
   it('a save keeps its own sky, on another clock too, and one from before the weather begins its own', () => {
     const g = game(at0, 2 * HOUR);
     const saved = g.persisted();

@@ -161,6 +161,25 @@ export class Weather {
     return this.upTo(to, crop) - this.upTo(from, crop);
   }
 
+  /** How long from a moment `seconds` of ordinary growth takes in the weather to come: never longer. */
+  wait(from: number, seconds: number, crop: Crop): number {
+    if (!(seconds > 0) || !Number.isFinite(seconds)) return Math.max(0, seconds);
+    const { last } = this;
+    let [t, left, spell] = [from, seconds, this.at(from)];
+    for (;;) {
+      const speed = 1 + this.bonus(t, crop);
+      const here = (spell.to - t) / 1000;
+      if (left <= here * speed) break;
+      left -= here * speed;
+      t = spell.to;
+      spell = this.at(t);
+    }
+    const all = (t - from) / 1000 + left / (1 + this.bonus(t, crop));
+    // The present stretch is the one asked for all the time.
+    this.last = last;
+    return all;
+  }
+
   /** Growth the weather gave since the first fortnight, in seconds. */
   private upTo(ms: number, crop: Crop): number {
     const n = this.fortnight(ms);

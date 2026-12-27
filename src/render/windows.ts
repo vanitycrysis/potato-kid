@@ -1,5 +1,5 @@
 import { type Container, Sprite, type Texture } from 'pixi.js';
-import { type Lamp, paint, paneOver } from './night';
+import { glowOver, type Lamp, paint, paneOver } from './night';
 import type { Sheet } from './sheet';
 import { LIT } from './washed';
 
@@ -60,10 +60,12 @@ export class Windows {
     }
     if (lit <= 0) return this.clear();
     for (const { lamp, pane, box, glow } of this.lights) {
-      glow.alpha = lit;
+      const ease = 1 - Math.exp(-dt / 0.06);
+      // Its light is on the wall as the pane is, and goes out over a face behind it too.
+      glow.alpha += ((!lamp.pool && kids.some((k) => paneOver(lamp, k) || glowOver(lamp, k)) ? 0 : lit) - glow.alpha) * ease;
       if (!pane) continue;
       const want = kids.some((k) => paneOver(lamp, k)) ? 0 : lit;
-      pane.alpha += (want - pane.alpha) * (1 - Math.exp(-dt / 0.06));
+      pane.alpha += (want - pane.alpha) * ease;
       if (box) box.alpha = Math.min(1, 4 * pane.alpha);
     }
   }

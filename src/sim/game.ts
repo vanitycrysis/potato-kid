@@ -1252,14 +1252,24 @@ export class Game {
     return this.content.balance.farming.kidsPerField;
   }
 
-  /** How many bites a second one kid of `type` grows of `food`: faster on its favourite (D-069). */
+  /** How many bites a second one kid of `type` grows of `food` now: faster on its favourite (D-069) and in good weather (D-133). */
   farmRate(type: KidId, food: string): number {
-    return this.farming.rateOf(type, food);
+    return this.farming.rateOf(type, food) * (1 + this.weather.bonus(this.state.accountedUntil, 'fields'));
   }
 
-  /** How many bites a second a field grows: each kid's rate, faster on its favourite (D-069). */
+  /** How many bites a second a field grows now: each kid's rate, faster on its favourite (D-069) and in good weather (D-133). */
   fieldRate(i: number): number {
-    return this.farming.fieldRate(i);
+    return this.farming.fieldRate(i) * (1 + this.weather.bonus(this.state.accountedUntil, 'fields'));
+  }
+
+  /** Seconds to a field's next bite, through whatever weather comes. */
+  nextBite(i: number): number {
+    return this.weather.wait(this.state.accountedUntil, (1 - (this.state.fields[i]?.progress ?? 0)) / this.farming.fieldRate(i), 'fields');
+  }
+
+  /** Seconds until a plot has grown this many more, through whatever weather comes. */
+  growWait(seconds: number): number {
+    return this.weather.wait(this.state.accountedUntil, seconds, 'plots');
   }
 
   /** A type's favourite and hated foods (D-058). */
