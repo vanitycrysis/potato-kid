@@ -55,7 +55,7 @@ const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): 
 /** What schema 20 adds (D-130): the seven decorations Applebrook had, as the player's own. */
 const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })), recent: [] } };
 
-/** What schemas 17 and 19 to 22 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, the seven decorations, no sky yet, and no visitors (D-130). */
+/** What schemas 17 and 19 to 23 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, the seven decorations, no sky yet, no visitors, and nobody on the step (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
   wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
   wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
@@ -64,6 +64,7 @@ const unwished = (old: { cosmeticRngState: number }) => ({
   sky: null,
   visitorRngState: (old.cosmeticRngState ^ 0x27d4eb2f) >>> 0,
   visitors: { here: null, wait: content.balance.visitors.firstSeconds, round: [], last: null, read: 0 },
+  weatherKids: { waiting: [], tried: {}, day: null },
 });
 
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
@@ -819,10 +820,10 @@ describe('schema 15: Accordion Kid leaves the game (D-123)', () => {
     expect(new Game(content, options, 1, done).step([])).toContainEqual({ type: 'earned', potatokens: last.potatokens, reason: 'milestone' });
   });
 
-  it('is gone from the content: never sprouted, not in the Dex, 98 kids to find', () => {
+  it('is gone from the content: never sprouted, not in the Dex, 104 kids to find', () => {
     expect(content.kids.some((k) => k.id === 'accordion')).toBe(false);
-    expect(content.kids).toHaveLength(98);
-    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(98);
+    expect(content.kids).toHaveLength(104);
+    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(104);
   });
 });
 
@@ -902,12 +903,12 @@ describe('schema 17: wishes and clues (D-130)', () => {
 
 describe('schema 18: the lesson about wishes (D-130)', () => {
   it('a schema-17 save loads as it was, and the new lesson is saved like the others', async () => {
-    const { friendship: _, visitors, visitorRngState: __, ...old } = newGame().persisted();
+    const { friendship: _, visitors, visitorRngState: __, weatherKids, ...old } = newGame().persisted();
     void [_, __];
     const storage = new TestStorage();
     storage.data.set('slotA', encode(17, 4, 1, old as PersistedState));
     const state = (await new SaveManager(storage, content).load()).state!;
-    expect(state).toEqual({ ...old, friendship: {}, ...firstSeven, visitors, visitorRngState: (old.cosmeticRngState ^ 0x27d4eb2f) >>> 0 });
+    expect(state).toEqual({ ...old, friendship: {}, ...firstSeven, visitors, weatherKids, visitorRngState: (old.cosmeticRngState ^ 0x27d4eb2f) >>> 0 });
     state.lessons = { version: 2, intro: 'completed', introPage: 3, seen: ['garden'], pending: ['wishes'], firstFusion: true };
     expect(validateState(state, content)).toEqual([]);
   });
@@ -981,6 +982,22 @@ describe('schema 22: visitors (D-130)', () => {
     expect(validateState({ ...state, visitors: { ...state.visitors, here } }, content)).toEqual([]);
     for (const bad of [undefined, null, { ...state.visitors, wait: -1 }, { ...state.visitors, round: 'pip' }, { ...state.visitors, here: { ...here, left: 'soon' } }, { ...state.visitors, here: { ...here, price: -2 } }, { ...state.visitors, read: 0.5 }]) {
       expect(validateState({ ...state, visitors: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('visitors is invalid');
+    }
+  });
+});
+
+describe('schema 23: the kids of the weather (D-130)', () => {
+  it('an older save has nobody on the step yet, and a malformed one is refused', async () => {
+    const { weatherKids, ...old } = newGame().persisted();
+    expect(weatherKids).toEqual({ waiting: [], tried: {}, day: null });
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(22, 4, 1, old as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.weatherKids).toEqual(weatherKids);
+    const some = { waiting: ['quilt', 'raincoat'], tried: { dandelion: 2 }, day: 20_814 };
+    expect(validateState({ ...state, weatherKids: some }, content)).toEqual([]);
+    for (const bad of [undefined, null, { ...some, waiting: ['quilt', 'quilt'] }, { ...some, waiting: ['nobody'] }, { ...some, tried: { dandelion: -1 } }, { ...some, day: 0.5 }]) {
+      expect(validateState({ ...state, weatherKids: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('weatherKids is invalid');
     }
   });
 });

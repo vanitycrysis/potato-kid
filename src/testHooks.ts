@@ -64,9 +64,9 @@ declare global {
       worldToScreen: (x: number, y: number) => { x: number; y: number };
       /** Only with `?debug=1`: where each robin is with its visit, and whether it is drawn. */
       birds?: () => MapScene['birdsShown'];
-      /** Only with `?debug=1`. */
       /** Only with `?debug=1`: a kid of the weather waits on the step, as when it came to a full map (D-130). */
       debugOnStep?: (type: string) => void;
+      /** Only with `?debug=1`. */
       debugAdd?: (type: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => number;
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
       debugPose?: (kidId: number, clip: string | null, t?: number) => void;

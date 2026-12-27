@@ -771,7 +771,8 @@ export class MapScene {
     for (const type of posing) if (!this.posingBefore.has(type)) this.art.textures.wantPoses(type, posing);
     for (const f of this.game.state.fields) for (const w of f.workers) present.add(w.type);
     for (const g of this.ghosts) present.add(g.type);
-    for (const type of this.game.state.weatherKids.waiting) present.add(type);
+    const inDoor = this.game.state.weatherKids.waiting[0];
+    if (inDoor !== undefined) present.add(inDoor);
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);

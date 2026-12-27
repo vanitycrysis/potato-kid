@@ -55,6 +55,7 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | How each icon names itself (tap a stat for its name) | `nameBubble.ts` | §23.2 |
 | The modal sheet shell: one sheet at a time, focus, Back, scrim | `sheet.ts` | §2 |
 | A visitor: its name on the map, the note, its words (D-134) | `visitorNote.ts`, `visitorWords.ts` | `docs/GAME.md`, "Visitors" |
+| A kid of the weather: who waits on the step, when it comes out (D-135) | `stepWaiting.ts`, `weatherWords.ts` | `docs/GAME.md`, "The kids of the weather" |
 | Garden sheet: who is on the map, the next arrival, Spawn now, the plots | `arrivals.ts`, `gardenPlots.ts` | §4, §15, §19.2, §21 |
 | Planting: the popup while a kid is held over a plot or a field, and only then (D-129); one kid into a plot by tapping; success notes | `homeOverlay.ts`, `plotRoute.ts`, `plantingNotes.ts` | §15, §21 |
 | Notebook: Wishes and clues, Decorations, Capacity, Spawn bias, Compendium, Map view, Settings | `notebook.ts`, `buildings.ts` | §4 to §6, §23.3 |

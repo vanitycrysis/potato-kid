@@ -12,7 +12,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 
 ## Kids
 
-- **98 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 68 ordinary kids in tiers 1 to 5, 19 **Special** kids (the place of the twentieth, Accordion, is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
+- **104 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 74 ordinary kids in tiers 1 to 5, six of them kids of the weather (below), 19 **Special** kids (the place of the twentieth, Accordion, is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
 - **Six tier 1 kids** come from the Garden: Potato, Fire, Water, Snow, Wind, Stone, weighted 30/16/16/16/12/10.
 - **Recipes are hidden** until found. A recipe's result is always a higher tier than both parents. Nothing in the game hints at an unfound recipe (D-033).
 - **Specials and Rares** come only from planting. No recipe uses or makes them. They are "wild": the kid is the object (a music box, a blimp) with the face on it (D-072, D-073).
@@ -64,7 +64,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## Economy
 
 - **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, decorations, names and Compendium respawns.
-- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87 and all 98 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
+- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87, 98 and all 104 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
 - **Buildings** (Materials, no timers):
 
 | Building | Does | Levels | Price |
@@ -82,6 +82,13 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - It is seen on the ground, in the wind and in the windows, which light up when it is dark. Kids keep their own colours. In the rain and under the bow a kid finds a puddle now and then and jumps in it.
 - Every sky but the clear one helps what grows a little: 4 to 10 % faster in the plots, the fields or both. None ever slows anything, and every fortnight holds the same hours of each, so staying away costs nothing.
 - "Welcome back" says what the sky is doing, in one line. A Rare that is met brings its own night, whatever the weather. Under reduced motion the weather is there and stands still.
+
+## The kids of the weather
+
+- Six ordinary kids come out only in their own weather (D-135): **Watermelon Kid** when it is clear, **Dandelion** in a breeze, **Raincoat** in the rain, **Flashlight** in the mist, **Paintbox** under a rainbow, **Quilt** on a night of falling stars. No recipe makes them, and the Garden's timer, the plots and the Spawn bias never bring them.
+- They begin with the first recipe. Each spell of a kid's weather may bring it, and the third one does for certain; a rainbow and a night of stars bring theirs the first time. A kind the player knows comes again now and then, where there is room.
+- **None can be missed.** They come while the player is away, too. With the garden full, a kind that comes for the first time waits in the cottage's door for as long as it takes, and walks out when a place opens. A tap on it opens the Garden, where Arrivals says who waits; "Welcome back" says it too.
+- Once met, it stays whatever the weather, its page in the Dex says when it comes out, and the Compendium can call it back like any other.
 
 ## Visitors
 
