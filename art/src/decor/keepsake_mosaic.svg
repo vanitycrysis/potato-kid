@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61 -114 122 120" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-25 -4C-71 -27 -57 -106 -2 -107C56 -110 74 -31 27 -5Q6 -1 -25 -4Z" fill="#e7b570" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-44 -53C-45 -113 43 -111 44 -55C46 2 -42 7 -44 -53Z" fill="#fff1d5" stroke="#464638" stroke-width="3.4"/>
+  <path d="M-34 -48Q-13 -80 15 -57L33 -70Q29 -52 35 -35L15 -45Q-10 -21 -34 -48Z" fill="#6eb1d2" stroke="#464638" stroke-width="3.8"/>
+  <path d="M-12 -63L-3 -77L8 -62M-12 -62Q-20 -47 -11 -34Q1 -33 9 -40Q-2 -54 2 -63Q-6 -66 -12 -62Z" fill="#f9c559" stroke="#464638" stroke-width="3.3"/>
+  <path d="M15 -55L15 -46" fill="none" stroke="#537fa1" stroke-width="3.5"/>
+  <path d="M-14 -51L-2 -51M4 -55L15 -51M16 -49L31 -53" fill="none" stroke="#fff1d5" stroke-width="3.3"/>
+  <circle cx="-23" cy="-50" r="3.6" fill="#464638"/>
+  <circle cx="-30" cy="-71" r="6.4" fill="#6eb1d2" stroke="#464638" stroke-width="3.3"/>
+  <path d="M-10 -97L-11 -103M-5 -11L-5 -5M-44 -72L-49 -74M23 -94L26 -99M30 -21L34 -17M-34 -23L-39 -19" fill="none" stroke="#aa6949" stroke-width="3.3"/>
+</svg>

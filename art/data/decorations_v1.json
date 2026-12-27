@@ -465,6 +465,108 @@
       "shadow": [0, -15, 61, 21],
       "solid": [-52, -48, 52, 0],
       "seats": []
+    },
+    "keepsake_windmill": {
+      "name": "Grain trail",
+      "shadow": [0, -12, 63, 18],
+      "solid": [-51, -37, 51, 0],
+      "seats": []
+    },
+    "keepsake_mosaic": {
+      "name": "One bubble",
+      "shadow": [0, -5, 42, 10],
+      "solid": [-33, -19, 33, 0],
+      "seats": []
+    },
+    "keepsake_wizard": {
+      "name": "Practice cabbage",
+      "shadow": [0, -11, 62, 16],
+      "solid": [-53, -40, 53, 0],
+      "seats": []
+    },
+    "keepsake_rainbow": {
+      "name": "Borrowed sunset",
+      "shadow": [0, -9, 51, 15],
+      "solid": [-42, -30, 42, 0],
+      "seats": []
+    },
+    "keepsake_blimp": {
+      "name": "Decoy arrow",
+      "shadow": [0, -4, 23, 8],
+      "solid": [-10, -14, 10, 0],
+      "seats": []
+    },
+    "keepsake_spool": {
+      "name": "Royal curtain",
+      "shadow": [0, -7, 62, 12],
+      "solid": [-53, -23, 53, 0],
+      "seats": []
+    },
+    "keepsake_paper_fan": {
+      "name": "Short concert",
+      "shadow": [0, -6, 46, 11],
+      "solid": [-36, -17, 36, 0],
+      "seats": []
+    },
+    "keepsake_jelly": {
+      "name": "Curtain call",
+      "shadow": [0, -10, 61, 16],
+      "solid": [-50, -32, 50, 0],
+      "seats": []
+    },
+    "keepsake_cushion": {
+      "name": "Sofa treasure",
+      "shadow": [0, -24, 61, 28],
+      "solid": [-54, -62, 54, 0],
+      "seats": []
+    },
+    "keepsake_seashell": {
+      "name": "Whispering shore",
+      "shadow": [0, -14, 61, 19],
+      "solid": [-54, -44, 54, 0],
+      "seats": []
+    },
+    "keepsake_flying_saucer": {
+      "name": "Fetch beam",
+      "shadow": [0, -6, 48, 12],
+      "solid": [-38, -18, 38, 0],
+      "seats": []
+    },
+    "keepsake_ring_planet": {
+      "name": "Spare orbit",
+      "shadow": [0, -5, 23, 10],
+      "solid": [-11, -16, 11, 0],
+      "seats": []
+    },
+    "keepsake_wind_up_key": {
+      "name": "Marching drum",
+      "shadow": [0, -7, 49, 13],
+      "solid": [-39, -20, 39, 0],
+      "seats": []
+    },
+    "keepsake_star": {
+      "name": "Wishing step",
+      "shadow": [0, -20, 62, 26],
+      "solid": [-54, -62, 54, 0],
+      "seats": []
+    },
+    "keepsake_gift": {
+      "name": "Box bed",
+      "shadow": [0, -11, 56, 16],
+      "solid": [-45, -37, 45, 0],
+      "seats": []
+    },
+    "keepsake_origami": {
+      "name": "Shopping flock",
+      "shadow": [0, -6, 63, 13],
+      "solid": [-53, -14, 53, 0],
+      "seats": []
+    },
+    "keepsake_puzzle": {
+      "name": "Farm corner",
+      "shadow": [0, -7, 60, 13],
+      "solid": [-50, -23, 50, 0],
+      "seats": []
     }
   }
 }
