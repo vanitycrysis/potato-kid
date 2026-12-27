@@ -4,10 +4,12 @@ import { ColorMatrixFilter, Container, Graphics, Sprite, Texture } from 'pixi.js
 export interface Lamp {
   x: number;
   y: number;
-  pane: { across: number; up: number } | null;
+  pane: { across: number; up: number; /** Its drawing for the weather (windows.ts), and that one's radius. */ part: string; r: number } | null;
   glow: { across: number; up: number };
   /** A pane's wall stands here: a kid lower down is before it, one higher up behind it. */
   ground?: number;
+  /** Light on the grass, under everyone. */
+  pool?: boolean;
 }
 
 /** Half a kid's width, and its height, in world px: a large one's. */

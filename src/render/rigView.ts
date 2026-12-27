@@ -28,6 +28,9 @@ const BENT = new Matrix();
 /** What the clip picker is told a seated kid does: it draws the slot's clip itself. */
 const SEATED: Activity = { kind: 'pause', left: 1 };
 
+/** What of the map's sorted layer is a kid: no weather colours it. */
+export const KID = 'kid';
+
 /**
  * Draws one kid from ChatGPT/Codex's rig (kid_rig_v2.json), following the spec's
  * transform order exactly with nested containers:
@@ -49,9 +52,9 @@ const SEATED: Activity = { kind: 'pause', left: 1 };
  * greeting's glance toward the kid it greets.
  */
 export class KidRigView {
-  readonly root = new Container();
+  readonly root = new Container({ label: KID });
   /** The marks behind the kid, which rise past it onto whoever stands behind. */
-  readonly under = new Container();
+  readonly under = new Container({ label: KID });
   private readonly scaled = new Container();
   /** How its weight bends all of it (`bear`), about its ground. */
   private readonly bent = new Container();
@@ -362,14 +365,14 @@ export class KidRigView {
   /** `box` about its feet with room for how its weight bends it now: what is drawn of it is inside (Codex review, #168). */
   bentBox(box: Box): Box {
     this.bent.updateLocalTransform();
-    const { a, b, c, d } = this.bent.localTransform;
+    const { a, b, c, d, ty } = this.bent.localTransform;
     const out = { ...box };
     for (const x of [box.left, box.right]) {
       for (const y of [box.top, box.bottom]) {
         out.left = Math.min(out.left, a * x + c * y);
         out.right = Math.max(out.right, a * x + c * y);
-        out.top = Math.min(out.top, b * x + d * y);
-        out.bottom = Math.max(out.bottom, b * x + d * y);
+        out.top = Math.min(out.top, b * x + d * y + ty);
+        out.bottom = Math.max(out.bottom, b * x + d * y + ty);
       }
     }
     return out;
@@ -380,6 +383,12 @@ export class KidRigView {
     this.root.position.set(this.root.x + m.x, this.root.y + m.y);
     this.root.scale.set(m.k);
     this.bear(m);
+  }
+
+  /** In the weather (D-130): it leans with a gust, or leaves the ground for a jump, `lift` world units up. Its shadow stays. */
+  weather(lean: number, squash = 0, lift = 0): void {
+    this.bear({ lean, squash, shift: 0 });
+    this.bent.y -= lift / this.scaled.scale.y;
   }
 
   /** Shows redraw `n` of its outlines (line boil, D-108), each kid in its own turn; null: as drawn. */

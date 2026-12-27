@@ -25,6 +25,7 @@ import { findKid, type SimContext, takeGround, wearOffAway } from './context';
 import { Farming } from './farming';
 import { feed } from './feeding';
 import { Planting } from './planting';
+import { Puddles } from './puddles';
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
@@ -433,6 +434,8 @@ export interface GameOptions {
   decor?: DecorOptions;
   /** Ms from UTC to the player's own time of day: with it, the garden has weather (D-130). */
   skyOffset?: number;
+  /** Where water stands on the paths in the rain: kids jump in it. */
+  puddles?: readonly { x: number; y: number }[];
 }
 
 export { plantsHappy } from './planting';
@@ -473,6 +476,7 @@ export class Game {
   private readonly friendship: Friendship;
   /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
   readonly weather: Weather;
+  private readonly puddles: Puddles;
 
   constructor(
     private readonly content: Content,
@@ -553,6 +557,7 @@ export class Game {
     // The garden's own sky begins once and stays: also in a save from before there was any.
     if (options.skyOffset !== undefined) this.state.sky ??= { seed, offset: options.skyOffset };
     this.weather = new Weather(this.state.sky, content.balance.weather);
+    this.puddles = new Puddles(options.puddles ?? []);
     if (saved) return;
     for (let i = 0; i < content.balance.spawn.startingKids; i++) {
       // Starting kids appear around the spawn outlet, each on a free spot (D-039).
@@ -776,6 +781,8 @@ export class Game {
     this.farming.advance(grown('fields'), events);
     // Visits first (D-090): walking to, sitting at and leaving decorations.
     stepVisits(world, this.sites, this.content.balance.wander.speed, this.content.balance.decorations, dt, this.rng, (kid, x, y) => blockedByScenery(world, x, y), (kid) => this.cheer(kid));
+    const { sky } = this.weather.at(now);
+    this.puddles.step(world, sky === 'rain' || sky === 'rainbow', dt);
     stepWander(
       world,
       this.rng,

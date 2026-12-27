@@ -15,6 +15,8 @@ import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { Night } from './night';
 import type { Sky } from '../sim/weather';
+import { blow } from './breeze';
+import { type WeatherData, WeatherView } from './weatherView';
 import { kidUnder } from './dropTarget';
 import { birdPlaces, BirdsView } from './birdsView';
 import { Decorating } from './decorating';
@@ -26,7 +28,7 @@ import type { HomeState } from './homeTarget';
 import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
 import { marksDepth } from './marksDepth';
-import { KidRigView } from './rigView';
+import { KID, KidRigView } from './rigView';
 
 /** Everything the scene needs from ChatGPT/Codex's art (D-036: the engine draws none itself). */
 export interface SceneArt {
@@ -47,6 +49,8 @@ export interface SceneArt {
   boil: boolean;
   /** The garden's weather (D-130): the player's own time of day, in ms from UTC, or one sky for good. None: always clear. */
   sky?: number | Sky | undefined;
+  /** How the weather looks. */
+  weather?: WeatherData | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
@@ -171,6 +175,11 @@ export class MapScene {
   private readonly kidLayer = new Container({ sortableChildren: true });
   /** Night over the garden while a Rare is met (D-126): the popup says how dark. */
   readonly night: Night;
+  /** The weather on the map (D-130). */
+  private readonly weather: WeatherView | null;
+  /** When this sky began, and whether it follows rain. */
+  private skySince: number | null = null;
+  private afterRain = false;
   /** Reduced motion now: no wind, no water, no line boil. */
   private still: boolean;
   private readonly mapView: MapView;
@@ -286,6 +295,7 @@ export class MapScene {
         // A new game is accounted up to now (plan §3), never from the epoch.
         now: Date.now(),
         ...(typeof art.sky === 'number' ? { skyOffset: art.sky } : {}),
+        puddles: art.weather?.puddles.map(([x, y]) => ({ x, y })) ?? [],
       },
       seed,
       saved,
@@ -348,7 +358,14 @@ export class MapScene {
       this.still = e.matches;
       this.rareLayer.reducedMotion = e.matches;
     });
-    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer);
+    const { water, brookHalf, glints } = art.map;
+    this.weather = art.weather
+      ? new WeatherView(art.weather, sheet, {
+          sites: glints.map(([, m]) => ({ x: m[4], y: m[5] })),
+          has: (x, y) => water.some(([wx, wy]) => Math.abs(wy - y) < 40 && Math.hypot(wx - x, wy - y) < 0.7 * brookHalf),
+        })
+      : null;
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), ...(this.weather ? [this.weather.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer);
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -1616,6 +1633,10 @@ export class MapScene {
         view.play('spawn');
       }
       view.update(at.x, at.y, k.activity, false, dt);
+      // Leaning with the gusts, and jumping in a puddle it stands in (D-130).
+      const standing = k.activity.kind === 'pause' || k.activity.kind === 'look';
+      const m = wind !== null && (standing || k.activity.kind === 'walk') ? this.weather?.move(k.id, at.x, at.y, 0.36 * (k.box.right - k.box.left), standing, wind) : null;
+      if (m) view.weather(m.lean, m.squash, m.lift);
       // Sitting down, getting up, or just let go over a seat: on the decoration, not behind it.
       const seat = this.seatOf(k, at);
       if (seat !== null) view.root.zIndex = Math.max(view.root.zIndex, seat);
@@ -1693,12 +1714,33 @@ export class MapScene {
     // The robins keep clear of every kid, one in the hand too.
     this.birdsView.update(dt, view, z * this.app.renderer.resolution, this.around(behind), wind === null);
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
+    this.updateWeather(wind, dt, view);
     // The lit door goes out for a kid coming through it, too (D-045; Codex review, #166).
     for (const id of this.arriving.keys()) {
       const v = this.views.get(id);
       if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
     }
     this.night.update(width, height, dt, behind);
+  }
+
+  /** The sky over the garden as it is now: on the ground, on what stands there, in the wind and the windows. */
+  private updateWeather(wind: number | null, dt: number, view: { left: number; top: number; right: number; bottom: number }): void {
+    if (!this.weather) return;
+    const now = this.game.state.accountedUntil;
+    const { sky, from } = this.game.weather.at(now);
+    if (from !== this.skySince) {
+      this.skySince = from;
+      const before = Number.isFinite(from) ? this.game.weather.at(from - 1).sky : 'clear';
+      this.afterRain = before === 'rain' || before === 'rainbow';
+    }
+    const rained = this.afterRain ? (now - from) / 1000 : Infinity;
+    this.weather.update(sky, rained, wind, dt, view, this.night.level, this.behind);
+    blow(1 + 0.25 * this.weather.shown.breeze);
+    this.mapView.shine(this.weather.lit * (1 - this.night.level), dt, this.behind);
+    // A kid keeps its own colours, and so does a light.
+    const tint = this.weather.standing;
+    const lights = new Set<Container>(this.mapView.windows.nodes);
+    for (const c of this.kidLayer.children) if (c.label !== KID && c !== this.partnerMark && !lights.has(c) && c.tint !== tint) c.tint = tint;
   }
 
   /** Where a robin finds somebody: every kid as it is drawn, walking out of the cottage or in the hand too. */

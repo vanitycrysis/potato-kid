@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { paneOver } from './night';
 
 describe('a lit window at night (D-126)', () => {
-  const lamp = { x: 1000, y: 900, pane: { across: 14, up: 14 }, glow: { across: 90, up: 90 }, ground: 1000 };
+  const lamp = { x: 1000, y: 900, pane: { across: 14, up: 14, part: 'pane', r: 22 }, glow: { across: 90, up: 90 }, ground: 1000 };
   const kid = (x: number, y: number) => ({ x, y, faceX: x, faceY: y - 60 });
 
   it('goes out for a kid that walks before it, and stays lit beside one', () => {

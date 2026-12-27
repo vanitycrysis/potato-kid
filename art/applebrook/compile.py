@@ -519,6 +519,12 @@ for name, svg in drawn.items():
     # Only what can be sat on takes a kid that is dropped there: over its seats, and a little round it.
     SEATS[name] = dict(solid=[l, t, r, b], drop=[l - 17, min(s[1] for s in seats) - 150, r + 17, 70] if seats else [0, 0, 0, 0],
                        clip='decoration_splash' if wet else 'decoration_sitting', seats=seats, up=125 if len(seats) > 1 else 92, name=d['name'], **({'water': d['water']} if wet else {}))
+# The weather (D-130): one drawing of each thing that falls, drifts or shines, moved by the game.
+for f in sorted(glob.glob('../src/weather/*.svg')):
+    name = 'weather_' + os.path.basename(f)[:-4]
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', open(f, encoding='utf-8-sig').read(), re.S).group(1)
+    assert not re.search(r'<(?!/?(?:path|rect|ellipse|circle|line|g)\b)', inner), name
+    DEFS[name] = re.sub(r'\s*\n\s*', '', inner)
 swing = next(q for q in objects if q['kind'] == 'swing')
 swing['solid'] = []
 # Saves count decorations by place in this list: the six of the map before keep theirs.
