@@ -1,4 +1,4 @@
-import { type Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
+import { Container, Graphics, Mesh, MeshGeometry, type Sprite } from 'pixi.js';
 import type { Placed } from '../content/artData';
 import type { PlacedDecor } from '../sim/decor';
 import { ropeBow, SPLASH_DROPS, SPLASH_SECONDS, splashDrop, splashing, splashRing, swinging, waterRing, type Weight } from './breeze';
@@ -163,6 +163,10 @@ class Piece {
     }
   }
 
+  set visible(on: boolean) {
+    for (const node of this.nodes) node.visible = on;
+  }
+
   destroy(): void {
     for (const node of this.nodes) {
       // A mesh's geometry is its own; every texture is the map's sheet.
@@ -177,6 +181,9 @@ export class DecorationsView {
   private readonly pieces: (Piece | null)[] = [];
   /** Each slot's water, by site and slot, made when first needed. */
   private readonly baths = new Map<string, Bath>();
+  /** The one in the player's hand, in one piece about its ground, and its shadow on the lawn (D-130). */
+  private hand: { piece: Piece; at: Container; shadow: Container } | null = null;
+  private hidden: number | null = null;
 
   constructor(
     private readonly sheet: Sheet,
@@ -202,8 +209,64 @@ export class DecorationsView {
       const piece = is ? new Piece(is, this.sheet, this.kidLayer, site, this.ground) : null;
       for (const c of piece?.covers ?? []) this.covers.addCover(c);
       this.pieces[site] = piece;
+      if (piece && site === this.hidden) piece.visible = false;
     }
     return changed;
+  }
+
+  /** What stands at `site` isn't drawn while it is in the hand; null: everything is. */
+  hide(site: number | null): void {
+    if (site === this.hidden) return;
+    const was = this.hidden === null ? null : this.pieces[this.hidden];
+    if (was) was.visible = true;
+    this.hidden = site;
+    const is = site === null ? null : this.pieces[site];
+    if (is) is.visible = false;
+  }
+
+  /** Takes a decoration into the hand, or puts down what is there. */
+  carry(id: string | null): void {
+    if (this.hand?.piece.of.id === id) return;
+    if (this.hand) {
+      this.hand.piece.destroy();
+      this.hand.at.destroy();
+      this.hand.shadow.destroy();
+      this.hand = null;
+    }
+    if (id === null) return;
+    const [at, shadow] = [new Container({ eventMode: 'none', sortableChildren: true }), new Container({ eventMode: 'none' })];
+    this.kidLayer.addChild(at);
+    this.ground.addChild(shadow);
+    this.hand = { piece: new Piece({ id, x: 0, y: 0 }, this.sheet, at, -1, shadow), at, shadow };
+  }
+
+  /** A decoration as it stands, by itself, for a picture in the book. */
+  whole(id: string): Container {
+    const all = new Container();
+    const [shadow, at] = [new Container(), new Container({ sortableChildren: true })];
+    all.addChild(shadow, at);
+    new Piece({ id, x: 0, y: 0 }, this.sheet, at, -1, shadow);
+    return all;
+  }
+
+  get carrying(): boolean {
+    return this.hand !== null;
+  }
+
+  /** The one in the hand over (x, y), `lift` above it. */
+  placeCarried(x: number, y: number, lift: number, alpha: number, shade: number): void {
+    if (!this.hand) return;
+    const { at, shadow } = this.hand;
+    at.position.set(x, y - lift);
+    at.zIndex = y;
+    at.alpha = alpha;
+    shadow.position.set(x, y);
+    shadow.alpha = shade;
+  }
+
+  /** The sides of a decoration's drawing about its ground. */
+  boundsOf(id: string): { left: number; top: number; right: number; bottom: number } {
+    return this.sheet.bounds(id);
   }
 
   /** Where a kid in slot `order` (0, 1) of site `site` sorts among the kids. */

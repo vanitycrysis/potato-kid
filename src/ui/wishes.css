@@ -336,7 +336,7 @@
 }
 .notebook-row.is-wide[data-row='wishes'] {
   --tilt: 1.4deg;
-  background: var(--ui-tintYellow);
+  background: var(--ui-tintPink);
 }
 .notebook-row.is-wide[data-row='wishes'] .notebook-label {
   font-size: 27px;

@@ -32,6 +32,8 @@ import { Sheets, type SheetSnapshot } from './sheet';
 import { F, play, Q } from './motion';
 import { WishBubbles } from './wishBubbles';
 import { grantedParts } from './wishCards';
+import { DecoratingNote } from './decoratingNote';
+import { DecorationsPage } from './decorationsPage';
 import { beat, framedKid, giftIcon, giftName, GIFTS, heartsRow } from './friendship';
 import { StoryPage, type StorySnapshot } from './storyPage';
 import { WishesPage } from './wishesPage';
@@ -120,6 +122,8 @@ export class Hud {
   /** The bubbles over kids that wish for something (D-130). */
   private readonly bubbles = new WishBubbles();
   private readonly arrivals: Arrivals;
+  private readonly decorations: DecorationsPage;
+  private readonly decorating: DecoratingNote;
   /** The navigation row: Garden, Dex, Notebook (GUI_MVP §19.1). */
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
   /** The offline summary is up; and the sheet it interrupted, to bring back after (§8). */
@@ -164,7 +168,7 @@ export class Hud {
         left: this.top.getBoundingClientRect().left,
         right: this.top.getBoundingClientRect().right,
         below: this.hud.getBoundingClientRect().bottom,
-        bottom: (document.querySelector('.tray')?.getBoundingClientRect().top ?? window.innerHeight) - 8,
+        bottom: (document.querySelector(this.decorating.on ? '.decorating-note' : '.tray')?.getBoundingClientRect().top ?? window.innerHeight) - 8,
       }),
       (key, trigger, content) => this.statHelp(key, trigger, content),
       this.tip,
@@ -199,7 +203,7 @@ export class Hud {
       () => scene.game.state.presentation.arrivals,
       () => matchMedia('(prefers-reduced-motion: reduce)').matches,
       // Save banners stay usable above it (§27.3).
-      () => [this.top, tray, this.feedback, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, this.feedback, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
       (paused) => (scene.inputPaused = paused),
       () => this.trayCells.get('garden') ?? null,
       () => this.persist(),
@@ -208,7 +212,7 @@ export class Hud {
     this.tutorial = new Tutorial(
       scene,
       () => scene.game.state.lessons!,
-      () => [this.top, tray, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, document.getElementById('app')].filter((e): e is HTMLElement => !!e),
       () => this.trayCells.get('garden') ?? null,
       matchMedia('(prefers-reduced-motion: reduce)').matches,
       () => this.sheets.isOpen,
@@ -216,10 +220,22 @@ export class Hud {
     );
     const dex = this.trayCells.get('dex')!;
     document.body.append(this.shield, this.banners, this.top, tray, this.tip);
+    this.decorating = new DecoratingNote({
+      scene,
+      content,
+      picture: (id, size) => this.decorations.picture(id, size),
+      browse: () => {
+        this.decorating.end();
+        this.notebook.openRow('decorations', this.trayCells.get('notebook')!, 0);
+      },
+      changed: () => measure(),
+    });
+    document.body.insertBefore(this.decorating.over, this.shield);
+    document.body.append(this.decorating.undo, this.decorating.root);
     this.lessonNotes = new LessonNotes(() => scene.game.state.lessons, tray, () => this.top.getBoundingClientRect().bottom, () => this.trayCells.get('garden') ?? null, () => this.persist());
     this.sheets = new Sheets(
       scene,
-      () => [this.top, tray, document.getElementById('app')!].filter(Boolean),
+      () => [this.top, tray, this.decorating.root, this.decorating.undo, document.getElementById('app')!].filter(Boolean),
       () => (this.banners.childElementCount ? this.banners.getBoundingClientRect().height + 8 : 0),
       matchMedia('(prefers-reduced-motion: reduce)').matches,
       options.pageTurn ?? true,
@@ -239,8 +255,20 @@ export class Hud {
         },
       }),
       (launcher, scrollTop) => wishes.open(launcher, scrollTop),
+      (launcher, scrollTop) => this.decorations.open(launcher, scrollTop),
     );
     const wishes = new WishesPage(scene, content, this.sheets, (kidId, launcher, back) => this.kidCard.open(kidId, launcher, back), (launcher, scrollTop) => this.notebook.openRow('wishes', launcher, undefined, { scrollTop }));
+    // The page of decorations, and the note that takes the tray's place while they are arranged (D-130).
+    const toMap = (go: () => void) => {
+      this.sheets.close(false, true);
+      go();
+    };
+    this.decorations = new DecorationsPage(scene, content, this.sheets, {
+      place: (id, buy) => toMap(() => this.decorating.place(id, buy)),
+      find: (site) => toMap(() => this.decorating.find(site)),
+      arrange: () => toMap(() => this.decorating.begin()),
+      readOnly: () => this.save.readOnly,
+    });
     this.dex = new Dex(scene, content, this.sheets, this.buildings, (kidId, launcher, back, ordinal) => this.kidCard.open(kidId, launcher, back, undefined, ordinal), () => this.save.readOnly, (launcher, back) => this.kidsOnMap.open(launcher, { back }), (type, launcher, back) => this.storyPage.open(type, launcher, back));
     this.storyPage = new StoryPage(content, this.sheets);
     // A tap on a kid opens its card (GUI_MVP §18.1). Closed, focus goes to the Dex control
@@ -346,7 +374,8 @@ export class Hud {
       this.layout();
       // Page mode changes what scrolls an open sheet.
       this.sheets.place();
-      scene.setInsets(this.top.getBoundingClientRect().bottom, window.innerHeight - tray.getBoundingClientRect().top);
+      scene.setInsets(this.top.getBoundingClientRect().bottom, window.innerHeight - (this.decorating.on ? this.decorating.root : tray).getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--decorating', `${window.innerHeight - this.decorating.root.getBoundingClientRect().top}px`);
       // The tutorial's spotlight is measured on the new layout.
       this.tutorial.relayout();
       // And the new-kid popup, whose layout depends on the room a banner leaves (§27.4).
@@ -359,6 +388,7 @@ export class Hud {
     // The navigation is sized by its content: a font that loads, or text that wraps, can change
     // it with no other resize (Codex review round 4, PR #87).
     new ResizeObserver(measure).observe(tray);
+    new ResizeObserver(measure).observe(this.decorating.root);
     // A banner appearing or changing size moves the HUD down and re-places an open sheet.
     new ResizeObserver(() => {
       measure();
@@ -616,6 +646,7 @@ export class Hud {
       this.bubble.hide(true);
       return true;
     }
+    if (!this.sheets.isOpen && this.decorating.back()) return true;
     return this.sheets.back();
   }
 
@@ -812,8 +843,9 @@ export class Hud {
     // banner); a read-only save shows none.
     const quiet = !returning && !this.sheets.isOpen && !this.scene.busy && this.bubble.openKey === null && !this.tutorial.isOpen && !this.tutorial.waiting && !urgent && !this.save.readOnly && !this.showing && this.queue.length === 0;
     if (now - this.lessonsAt >= 250 && !this.save.readOnly) this.evaluateLessons([]);
-    this.lessonNotes.tick(now, this.options.lessons && this.tutorial.settled && quiet);
+    this.lessonNotes.tick(now, this.options.lessons && this.tutorial.settled && quiet && !this.decorating.on);
     this.sheets.tick();
+    this.decorating.tick(now);
     const sheet = this.sheets.openKey;
     const selected = sheet === null ? null : NOTEBOOK_KEYS.has(sheet) ? 'notebook' : sheet === 'dex' || sheet === 'kid' ? 'dex' : sheet === 'garden' ? 'garden' : null;
     for (const [key, cell] of this.trayCells) cell.classList.toggle('is-selected', selected === key);
@@ -831,7 +863,7 @@ export class Hud {
   private onStep(events: GameEvent[]): void {
     for (const e of events) if (e.type === 'wishGranted') this.bubbles.grant(e.wish.kidId);
     // A sheet shows its own command's refusal inline; the world never repeats it (GUI_MVP §9).
-    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events)]);
+    const inSheet = new Set([...this.buildings.onStep(events), ...this.kidCard.onStep(events), ...this.arrivals.onStep(events), ...this.fields.onStep(events), ...this.decorating.onStep(events)]);
     const outside = events.filter((e) => !inSheet.has(e));
     if (!this.sheets.isOpen) for (const e of outside) if (e.type === 'heart') this.bubbles.heart(e.kid.id);
     const items = feedbackFor(

@@ -494,7 +494,7 @@ DEFS['drop'] = o['p']('M0 10 Q-15 -7 0 -9 Q14 -6 0 10Z', 'b5eff1', '447875', 2.6
 SEATS = {  # the ground point of a sitting kid about the decoration's own, and where it walks up from
     'bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=125, name='Bench'),
     # A bush grows by its left end: its kids come up from a little further off.
-    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Bench'),
+    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Flower bench'),
     'bird_bath': dict(solid=[-88, -30, 88, 14], drop=[-150, -250, 150, 60], clip='decoration_splash', water=30, seats=[(0, -116)], up=92, name='Bird bath'),
     'picnic_blanket': dict(solid=[-172, -168, 172, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -40), (98, -40)], up=125, name='Picnic blanket'),
     'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', water=32, seats=[(-98, -63), (98, -63)], up=125, name='Little pond'),

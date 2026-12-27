@@ -611,7 +611,7 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await boot(page, '?seed=3&debug=1&calm=1');
     await page.locator('[data-nav=notebook]').click();
     const rows = await page.getByRole('dialog', { name: 'Notebook' }).locator('.notebook-row').allTextContents();
-    expect(rows).toEqual([expect.stringMatching(/^Pantry\d+ bites stored$/), 'Wishes and clues0 wishes · 0 clues', 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
+    expect(rows).toEqual([expect.stringMatching(/^Pantry\d+ bites stored$/), 'Wishes and clues0 wishes · 0 clues', 'Decorations7 in the garden', 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
     await page.getByRole('dialog', { name: 'Notebook' }).getByRole('button', { name: 'Icon guide', exact: true }).click();
     const guide = page.getByRole('dialog', { name: 'Icon guide' });
     await expect(guide.locator('.icon-guide-title')).toHaveText(['Materials', 'Potatokens', 'Kids on map', 'Garden', 'Potato-Dex', 'Notebook']);
@@ -637,10 +637,11 @@ test.describe('the HUD, navigation and Notebook (GUI_MVP §§19.1-19.2, 20.1)', 
     await page.locator('[data-nav=notebook]').click();
     const nb = page.getByRole('dialog', { name: 'Notebook' });
     await expect(nb).toContainText('Tools for your garden.');
-    await expect(nb.locator('.notebook-row')).toHaveText([/^Pantry/, /^Wishes and clues/, 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
+    await expect(nb.locator('.notebook-row')).toHaveText([/^Pantry/, /^Wishes and clues/, /^Decorations/, 'Capacity', 'Spawn bias', 'Compendium', 'Map view', 'Icon guide', 'Settings']);
     for (const [row, title] of [
       ['Pantry', 'Pantry'],
       ['Wishes and clues', 'Wishes and clues'],
+      ['Decorations', 'Decorations'],
       ['Capacity', 'Capacity'],
       ['Spawn bias', 'Spawn bias'],
       ['Compendium', 'Compendium'],

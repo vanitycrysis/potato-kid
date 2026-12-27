@@ -172,7 +172,7 @@ async function boot(): Promise<void> {
   // the HUD's, registered first, queue the popups those births bring, saved with them (§27.5).
   hud.persist = () => void save();
   const saveAfter = (e: GameEvent) =>
-    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'heart' || (e.type === 'spawned' && e.source !== 'garden') ||
+    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'heart' || e.type === 'decorationPlaced' || e.type === 'decorationMoved' || e.type === 'decorationStored' || e.type === 'decorationUndone' || (e.type === 'spawned' && e.source !== 'garden') ||
     // Fields (D-069): bought, a food chosen, kids sent or taken back (Codex review, #90).
     e.type === 'fieldUnlocked' || e.type === 'fieldFood' || e.type === 'farming' || e.type === 'unfarmed';
   scene.listenSteps((events) => {

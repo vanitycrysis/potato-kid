@@ -1,5 +1,5 @@
 import type { DecorCommand } from '../sim/decor';
-import { type Application, Container, type FederatedPointerEvent, Graphics } from 'pixi.js';
+import { type Application, Container, type FederatedPointerEvent, Graphics, Rectangle } from 'pixi.js';
 import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
 import type { MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
@@ -16,6 +16,7 @@ import { boilVariant } from './boil';
 import { Night } from './night';
 import { kidUnder } from './dropTarget';
 import { birdPlaces, BirdsView } from './birdsView';
+import { Decorating } from './decorating';
 import { plotAt, PlotsView, readySignRect } from './plotsView';
 import { fieldAt, FieldsView } from './fieldsView';
 import { RareLayer, type RareKid } from './rareView';
@@ -141,6 +142,7 @@ export class MapScene {
     this.paused = on;
     if (on) {
       this.cam.release();
+      this.decorating.cancel();
       // No recipe preview under a sheet, from this moment (§25.1).
       this.updateRecipe();
     }
@@ -181,6 +183,8 @@ export class MapScene {
   private readonly resident: Set<KidId>;
   private readonly plotsView: PlotsView;
   private readonly birdsView: BirdsView;
+  /** The player arranging the garden (D-130). */
+  readonly decorating: Decorating;
   private readonly fieldsView: FieldsView | null;
   private readonly decorationsView: DecorationsView;
   /** Test-only (`?debug=1`): no sim steps while set, so a frame shows what waits to be applied. */
@@ -297,6 +301,18 @@ export class MapScene {
         }, (look, type) => this.game.boxOf(look, type), art.wild, (c) => this.mapView.scenery.addCover(c))
       : null;
     this.decorationsView = new DecorationsView(sheet, this.kidLayer, this.mapView.ground.under, this.mapView.scenery);
+    this.decorating = new Decorating({
+      game: this.game,
+      shapes: art.map.play.seats,
+      camera: this.camera,
+      cam: this.cam,
+      screen: () => app.screen,
+      view: this.decorationsView,
+      ground: this.mapView.ground.under,
+      send: (c) => this.pending.push(c),
+      still: () => this.still,
+    });
+    this.stepListeners.add((events) => this.decorating.heard(events));
     this.birdsView = new BirdsView(
       birdPlaces(art.map),
       () => sheet.sprite('shade'),
@@ -338,6 +354,7 @@ export class MapScene {
     // stage, which would leave the kid held forever (Codex review, PR #5).
     app.canvas.addEventListener('pointercancel', (e) => {
       if (this.drag && e.pointerId === this.drag.pointerId) this.cancelActiveDrag();
+      if (this.decorating.holds(e.pointerId)) this.decorating.cancel();
       if (this.cam.isPanning(e.pointerId)) this.cam.dropPan();
       if (this.cam.isPinching(e.pointerId)) this.cam.dropPinch();
     });
@@ -350,7 +367,7 @@ export class MapScene {
       'wheel',
       (e) => {
         e.preventDefault();
-        if (this.inputPaused || this.drag || this.cam.isPinching()) return;
+        if (this.inputPaused || this.drag || this.decorating.dragging || this.cam.isPinching()) return;
         const r = app.canvas.getBoundingClientRect();
         // Lines and pages to CSS px, or a line-counting wheel (Firefox's) barely zooms (Codex review, PR #83).
         const dy = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_PX : e.deltaMode === WheelEvent.DOM_DELTA_PAGE ? r.height : 1);
@@ -439,7 +456,7 @@ export class MapScene {
 
   /** A gesture is under way on the map: a kid held, a pan or a pinch (§27.4: nothing interrupts it). */
   get busy(): boolean {
-    return !!this.drag || this.cam.gesture;
+    return !!this.drag || this.decorating.dragging || this.cam.gesture;
   }
 
   /** Calls `fn` after each drawn frame: screen overlays that follow kids (map nicknames, D-091). */
@@ -501,7 +518,7 @@ export class MapScene {
 
   /** A kid is being held: GUI feedback waits rather than covering the drag (GUI_MVP §2). */
   get dragging(): boolean {
-    return this.drag !== undefined;
+    return this.drag !== undefined || this.decorating.dragging;
   }
 
   /** Calls `fn` after every offline catch-up (cold load or resume), with its report. */
@@ -559,6 +576,7 @@ export class MapScene {
     while (this.acc >= STEP) this.stepOnce();
     this.acc = 0;
     if (this.drag) this.cancelActiveDrag();
+    this.decorating.cancel();
     // Apply the cancel now, with no time passing, so the save never holds a kid mid-air.
     if (this.pending.length) this.stepOnce(0);
     // Fingers on the map are dropped too: their pointerup may never arrive (Codex review, PRs #11, #83).
@@ -705,6 +723,30 @@ export class MapScene {
     this.cam.setInsets(top, bottom);
   }
 
+  /** A picture of a decoration that fits `width` by `height` CSS px (D-130). */
+  decorPicture(id: string, width: number, height: number): HTMLCanvasElement {
+    const all = this.decorationsView.whole(id);
+    const b = this.decorationsView.boundsOf(id);
+    const [w, h] = [b.right - b.left, b.bottom - b.top];
+    const k = Math.min(width / w, height / h);
+    const frame = new Rectangle(b.left - 2, b.top - 2, w + 4, h + 4);
+    const cut = this.app.renderer.extract.canvas({ target: all, frame, resolution: k * Math.min(3, window.devicePixelRatio || 1) }) as HTMLCanvasElement;
+    all.destroy({ children: true });
+    cut.style.width = `${w * k}px`;
+    cut.style.height = `${h * k}px`;
+    return cut;
+  }
+
+  /** The decorations of this map, by id: their names and seats. */
+  get decorShapes(): MapData['play']['seats'] {
+    return this.art.map.play.seats;
+  }
+
+  /** Brings what stands at (x, y) to the middle of what the player sees. */
+  showAt(x: number, y: number): void {
+    this.cam.zoomAround({ x, y }, this.cam.factor);
+  }
+
   /** Moves the camera so world (x, y) is at the centre of the screen (clamped to the world). */
   centerOn(x: number, y: number): void {
     this.cam.centerOn(x, y);
@@ -720,6 +762,10 @@ export class MapScene {
 
   private startPan(e: FederatedPointerEvent): void {
     if (this.startPinch(e)) return;
+    if (this.decorating.on) {
+      this.startArranging(e);
+      return;
+    }
     // A second pointer is never a tap.
     if (this.cam.panning) this.tap = null;
     if (this.drag) this.promoteToDrag();
@@ -893,6 +939,7 @@ export class MapScene {
     view.root.on('pointerdown', (e) => {
       e.stopPropagation(); // a kid press is a pickup, never a pan
       // A second finger, on a kid or not, pinches instead (D-071).
+      if (this.decorating.on) return this.startPan(e);
       if (this.startPinch(e)) return;
       // Nor part of a tap: a finger on a kid cancels a plot tap in progress (Codex review, PR #72),
       // and a second finger cancels a kid tap.
@@ -1079,6 +1126,19 @@ export class MapScene {
     return { x: p.x, y: p.y };
   }
 
+  /**
+   * Arranging the garden (D-130): a press takes hold of the decoration in the hand, or it pans, and
+   * a tap picks one out. Kids are left alone: the bench they sit on is what is meant.
+   */
+  private startArranging(e: FederatedPointerEvent): void {
+    // A second finger lets go of what the first one drags.
+    if (this.decorating.dragging) return this.decorating.cancel();
+    this.tap = null;
+    if (this.cam.panning || this.inputPaused || this.decorating.press(e.pointerId, e.global)) return;
+    if (!this.cam.coasting) this.tap = { pointerId: e.pointerId, x: e.global.x, y: e.global.y, t: performance.now(), view: this.cam.key(), wishing: null };
+    this.cam.startPan(e.pointerId, e.global, performance.now());
+  }
+
   private startDrag(kidId: number, e: FederatedPointerEvent, candidates?: number[]): void {
     if (this.drag || this.cam.panning || this.inputPaused) return; // one gesture at a time; none under a sheet
     this.cam.stopCoasting();
@@ -1111,6 +1171,7 @@ export class MapScene {
       this.movePan(e);
       return;
     }
+    if (this.decorating.holds(e.pointerId)) return this.decorating.move(e.global);
     if (!this.drag || e.pointerId !== this.drag.pointerId) return;
     if (this.kidTap && Math.hypot(e.global.x - this.kidTap.x, e.global.y - this.kidTap.y) > TAP_SLOP) this.promoteToDrag();
     this.dragScreen = { x: e.global.x, y: e.global.y };
@@ -1130,6 +1191,11 @@ export class MapScene {
       this.tap = null;
       if (kind === 'drop' && tap && !this.inputPaused && performance.now() - tap.t <= TAP_MS && Math.hypot(e.global.x - tap.x, e.global.y - tap.y) <= TAP_SLOP && this.cam.key() === tap.view) {
         this.cam.dropPan();
+        if (this.decorating.on) {
+          const site = this.decorating.at(e.global);
+          if (site !== null) this.decorating.select(site);
+          return;
+        }
         if (tap.wishing !== null) {
           for (const fn of this.kidTapListeners) fn(tap.wishing);
           return;
@@ -1167,6 +1233,7 @@ export class MapScene {
       this.cam.endPan(kind === 'drop', performance.now());
       return;
     }
+    if (this.decorating.holds(e.pointerId)) return this.decorating.release(kind === 'cancelDrag');
     this.endDrag(e, kind);
   }
 
@@ -1451,6 +1518,7 @@ export class MapScene {
     const kids = this.game.state.world.kids;
     // The game's scenery, bought fields' bays included.
     this.followGarden();
+    this.decorating.frame(dt);
     const drawn = this.positions.resolve(kids, this.prev, alpha, this.placing, this.game.state.world.obstacles);
     if (this.drag) {
       this.resolveHeld();
