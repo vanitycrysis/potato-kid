@@ -282,7 +282,7 @@ export class Decor {
         if (ground || standsInAny(others, p.x, p.y)) return { why: ground?.what ?? 'exit' };
       }
     }
-    for (const [i, s] of this.sites.entries()) if (i !== site && s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y)))) return { why: 'seat', of: s.id };
+    for (const [i, s] of this.sites.entries()) if (i !== site && blocks(mine, s)) return { why: 'seat', of: s.id };
     const before = this.walkable(shut, site);
     const after = this.flood([...shut, mine]);
     for (const c of before) if (!after.has(c) && !standsIn(mine, (c >> 12) * STRIDE, (c & 4095) * STRIDE)) return { why: 'way' };
@@ -303,6 +303,10 @@ export class Decor {
   private put(site: number, p: PlacedDecor | null): void {
     this.ctx.state.decor.placed[site] = p;
     this.sites[site] = p ? siteAt(p.id, this.options.shapes[p.id]!, p) : nowhere();
+    // A visitor who came meanwhile to where its seats are got to gives up its ground (Codex review).
+    const { world } = this.ctx.state;
+    const mine = this.sites[site]!;
+    for (let i = world.obstacles.length - 1; i >= 0; i--) if (world.obstacles[i]!.what === 'visitor' && blocks(world.obstacles[i]!, mine)) world.obstacles.splice(i, 1);
   }
 
   /** Whoever sat there or was on the way gets up, and stands on the nearest free spot. */
@@ -357,8 +361,11 @@ const corners = (p: Point): [number, number][] => {
 };
 const near = (cells: Set<number>, p: Point): boolean => corners(p).some(([i, j]) => cells.has((i << 12) | j));
 
+/** Whether this ground is in the way to one of its seats. */
+export const blocks = (ground: Obstacle, site: Site): boolean => site.slots.some((q) => way(q.path).some((p) => standsIn(ground, p.x, p.y)));
+
 /** Points along a seat's path, close enough together that nothing fits between. */
-export function way(path: readonly Point[]): Point[] {
+function way(path: readonly Point[]): Point[] {
   const out: Point[] = [path[0]!];
   for (let i = 1; i < path.length; i++) {
     const [a, b] = [path[i - 1]!, path[i]!];
