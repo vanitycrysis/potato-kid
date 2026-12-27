@@ -3115,6 +3115,17 @@
             ],
             "pointer": "Notebook tray",
             "route": "Notebook → Compendium"
+          },
+          {
+            "id": "wishes",
+            "title": "A little wish",
+            "trigger": "a first wish is open",
+            "body": "A kid with a bubble over its head wants something small. Tap the kid to see what. Grant the wish for a clue to a new kid.",
+            "icons": [
+              "icon_wish"
+            ],
+            "pointer": null,
+            "route": "Notebook → Wishes and clues"
           }
         ],
         "automaticGate": {
