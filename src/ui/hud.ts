@@ -134,7 +134,7 @@ export class Hud {
   private readonly trayCells = new Map<'garden' | 'dex' | 'notebook', HTMLButtonElement>();
   /** The offline summary is up; and the sheet it interrupted, to bring back after (§8). */
   private summaryOpen = false;
-  private interrupted: (SheetSnapshot & { search: string; plots: PlotsSnapshot | null; card: CardSnapshot | null; story: StorySnapshot | null; farm: ((scrollTop: number) => void) | null; gardenBack: { label: string; run: () => void } | null }) | null = null;
+  private interrupted: (SheetSnapshot & { search: string; plots: PlotsSnapshot | null; card: CardSnapshot | null; story: StorySnapshot | null; farm: ((scrollTop: number) => void) | null; visitor: ReturnType<VisitorNote['snapshot']>; gardenBack: { label: string; run: () => void } | null }) | null = null;
 
   /** The first-run introduction and its previews (D-086, GUI_MVP §27.1). */
   private readonly tutorial: Tutorial;
@@ -721,7 +721,7 @@ export class Hud {
     this.tutorial.stepAside();
     if (this.asideForReturn || this.summaryOpen) return;
     const open = this.sheets.snapshot();
-    this.interrupted = open && { ...open, search: this.buildings.searchText, plots: this.buildings.plotsSnapshot, card: this.kidCard.snapshot(), story: this.storyPage.snapshot(), farm: this.fields.snapshot(), gardenBack: this.buildings.fieldsBack };
+    this.interrupted = open && { ...open, search: this.buildings.searchText, plots: this.buildings.plotsSnapshot, card: this.kidCard.snapshot(), story: this.storyPage.snapshot(), farm: this.fields.snapshot(), visitor: this.visitor.snapshot(), gardenBack: this.buildings.fieldsBack };
     // Gone at once: it comes back after the return, and must not still be fading out then.
     if (this.sheets.isOpen) this.sheets.close(false, true);
     this.asideForReturn = true;
@@ -796,6 +796,7 @@ export class Hud {
       if (!back) return;
       // A farming page comes back as it was, with its way back (Codex review, #90).
       if (back.farm) back.farm(back.scrollTop);
+      else if (back.visitor) this.visitor.restore(back.visitor);
       else if (back.key === 'dex') this.dex.open(back.launcher);
       else if (back.key === 'kid' && back.card) this.kidCard.restore(back.card, back.launcher, back.scrollTop);
       else if (back.key === 'story' && back.story) this.storyPage.open(back.story.type, back.launcher, back.story.back, back.scrollTop);

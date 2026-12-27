@@ -94,6 +94,19 @@ export class VisitorNote {
     this.update();
   }
 
+  /** What the note was showing, for coming back after the return summary. */
+  snapshot(): { who: string; view: View } | null {
+    return this.sheet && this.guest ? { who: this.guest.who, view: this.view } : null;
+  }
+
+  /** The note again, on the page it was on, if its guest is still here (Codex review). */
+  restore({ who, view }: { who: string; view: View }): void {
+    if (this.here?.who !== who) return;
+    if (view === 'thanks') this.owesThanks = true;
+    this.open();
+    if (view === 'pass' && this.view === 'terms') this.show('pass');
+  }
+
   /** Android Back and Escape: from "Let Pip go on?" back to its terms. */
   stepBack(): boolean {
     if (!this.sheet || this.view !== 'pass') return false;

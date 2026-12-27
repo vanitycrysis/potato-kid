@@ -128,6 +128,33 @@ test('"Welcome back" says who waits, and finds them', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Find Dell' })).toBeVisible();
 });
 
+test('a trade is saved at once, and the note is back after the return summary, on its page (Codex review)', async ({ page }) => {
+  await visit(page, 'pip', { price: 2, asked: true });
+  await tapVisitor(page);
+  const n = note(page, 'Pip the hedgehog');
+  const summary = page.getByRole('dialog', { name: 'Welcome back' });
+  const away = async () => {
+    await page.evaluate(() => window.__PK__!.debugAway!(120_000));
+    await summary.getByRole('button', { name: 'Back to the garden' }).click();
+    await expect(summary).toBeHidden();
+  };
+  await n.getByRole('button', { name: 'Pass' }).click();
+  await expect(note(page, 'Let Pip go on?')).toBeVisible();
+  await away();
+  await expect(note(page, 'Let Pip go on?')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await n.getByRole('button', { name: 'Trade 2 bites of apple for Berry pincushion' }).click();
+  await expect(n).toContainText('Put away · From Pip');
+  // Well before the save that comes with time.
+  const left = () => page.evaluate(() => {
+    const all = ['slotA', 'slotB'].flatMap((s) => { const r = localStorage.getItem(`CapacitorStorage.potato-kid/${s}`); return r ? [JSON.parse(r)] : []; });
+    return all.sort((a, b) => b.revision - a.revision)[0]?.state.visitors.here?.left ?? null;
+  });
+  await expect.poll(left, { timeout: 2500 }).not.toBeNull();
+  await away();
+  await expect(n).toContainText('Put away · From Pip');
+});
+
 for (const [w, h, text] of [[320, 568, 1], [360, 640, 1.4], [568, 320, 1], [1200, 800, 1]] as const) {
   test(`every word and button of the note is reached at ${w}x${h}${text > 1 ? ', large text' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
