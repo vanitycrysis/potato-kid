@@ -30,6 +30,7 @@ import { noWeatherKids, STEP_LOOK, WeatherKids, type WeatherKidState } from './w
 import { Weather, type Crop, type SkyState } from './weather';
 import { Decor, type DecorOptions, type DecorState, type Misfit } from './decor';
 import { Friendship, type FriendshipState } from './friendship';
+import { type Bag, noTrail, type TrailEvent, Trails, type TrailState } from '../trail/trails';
 import { noVisitors, Visitors, type VisitorOptions, type VisitorState } from './visitors';
 import { noWishes, Wishes, type Clue, type Wish, type WishState } from './wishes';
 import { approachOf, docked, dropSlot, maybeVisit, seatAt, seatClear, slotOf, slotTaken, stepVisits, visiting, visitOf, type Visit } from './visits';
@@ -115,7 +116,12 @@ export type Command =
   /** Take the last of these back; what was bought is paid back. */
   | { type: 'undoDecoration' }
   /** To the visitor at the arch: see what it asks, make the trade or hand over the letter's wish, or send it on. */
-  | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' };
+  | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' }
+  /** The trail (D-131): who walks, from the back to the front, and what two of them make together. */
+  | { type: 'trail'; act: 'walk'; team: KidId[]; pair: KidId | null }
+  /** A friend's trick, now; a nap cut short; the bag home. */
+  | { type: 'trail'; act: 'trick'; friend: number }
+  | { type: 'trail'; act: 'again' | 'take' };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -247,6 +253,8 @@ export interface Seed {
   planted: PlantedKid[];
   /** Null while the plot is still filling; set when the player starts it growing. */
   sprout: Sprout | null;
+  /** A lucky seed went in as it started (D-131). */
+  lucky?: true;
   /** Seconds grown since it started, online and offline; ready at `balance.planting.growSeconds`. */
   grown: number;
 }
@@ -325,6 +333,10 @@ export type GameEvent =
   /** Potatokens earned (spends are implied by the command that caused them). */
   /** Somebody came to the flower arch (D-130); did what it came for, or was sent on; and went. */
   | { type: 'visitorCame' | 'visitorLeft'; who: string }
+  /** What happened on the trail in this step. */
+  | { type: 'trail'; events: TrailEvent[] }
+  /** The bag came home, with these clues. */
+  | { type: 'bagTaken'; bag: Bag; clues: Clue[] }
   | { type: 'visitorDone'; who: string; passed: boolean; gift: string | null; clue: Clue | null }
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -365,6 +377,8 @@ export interface GameState {
   decor: DecorState;
   /** Who is at the flower arch, and when somebody comes next (D-130). */
   visitors: VisitorState;
+  /** The friends out on the trail, and their bag (D-131). */
+  trail: TrailState;
   /** The kids of the weather (D-130): who waits on the step, and how long each has kept the player waiting. */
   weatherKids: WeatherKidState;
   /**
@@ -491,6 +505,8 @@ export class Game {
   private readonly wishes: Wishes;
   private readonly friendship: Friendship;
   private readonly visitors: Visitors | null;
+  /** Null for content without a trail. */
+  readonly trails: Trails | null;
   private readonly weatherKids: WeatherKids;
   /** The sky over the garden, by the clock it is credited to (`accountedUntil`). */
   readonly weather: Weather;
@@ -540,6 +556,7 @@ export class Game {
       friendship: {},
       decor: { owned: count(options.decor?.start ?? []), placed: (options.decor?.start ?? []).map((p) => ({ ...p })), recent: [] },
       visitors: noVisitors(content.balance.visitors.firstSeconds),
+      trail: noTrail(),
       weatherKids: noWeatherKids(),
       presentation: { arrivals: [], recaps: [] },
       lessons: { version: 2, intro: 'notStarted', introPage: 1, seen: [], pending: [], firstFusion: false },
@@ -578,6 +595,7 @@ export class Game {
           give: (id) => this.decor?.give(id),
         })
       : null;
+    this.trails = content.trail ? new Trails(this.ctx, content.trail, { giveClue: () => this.wishes.letter(), give: (id) => this.decor?.give(id) }) : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -621,6 +639,7 @@ export class Game {
     // The garden as the player left it, before its kids are placed.
     this.decor?.settle();
     this.visitors?.settle();
+    this.trails?.settle();
     for (const kid of this.state.world.kids) {
       // Nobody is mid-drag in a loaded game, and the box always follows the current art.
       kid.held = false;
@@ -852,6 +871,7 @@ export class Game {
     for (const e of [...events]) if (e.type === 'heart') this.decor?.keepsake(e.kid.type);
     // A visitor's favour may have been done in this step, too.
     this.visitors?.step(dt, events);
+    this.trails?.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -979,6 +999,7 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
+    this.trails?.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
@@ -1047,6 +1068,10 @@ export class Game {
       }
       if (c.type === 'visitor') {
         this.visitors?.apply(c, events);
+        continue;
+      }
+      if (c.type === 'trail') {
+        this.trails?.apply(c, events);
         continue;
       }
       const kid = world.kids.find((k) => k.id === c.kidId);
@@ -1287,8 +1312,8 @@ export class Game {
   }
 
   /** The chances a seed of these kids sprouts a special (D-063) and a rare (D-062). */
-  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[]): { special: number; rare: number } {
-    return this.planting.oddsFor(planted);
+  oddsFor(planted: readonly (KidId | Pick<PlantedKid, 'type' | 'happy'>)[], lucky?: boolean): { special: number; rare: number } {
+    return this.planting.oddsFor(planted, lucky);
   }
 
   /** The next field's price (D-069), or null at the most fields. */

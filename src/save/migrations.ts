@@ -1,5 +1,6 @@
 import type { Content } from '../content/types';
 import { createRng } from '../sim/rng';
+import { noTrail } from '../trail/trails';
 import type { Migration } from './manager';
 
 /** Mini's size when schema 4 shipped (D-062); the balance no longer has it (D-072). */
@@ -178,6 +179,8 @@ export function migrations(content: Content): Record<number, Migration> {
     },
     // Schema 23 (D-130): the kids of the weather, who begin to come now.
     22: (state) => ({ ...(state as object), weatherKids: { waiting: [], tried: {}, day: null } }),
+    // Schema 24 (D-131): the trail, which nobody walks yet.
+    23: (state) => ({ ...(state as object), trail: noTrail() }),
   };
 }
 

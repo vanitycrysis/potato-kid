@@ -1,4 +1,5 @@
 import type { Business } from '../sim/visitors';
+import type { TrailDef } from '../trail/types';
 import type { Sky } from '../sim/weather';
 export type KidId = string;
 
@@ -260,4 +261,6 @@ export interface Content {
   balance: Balance;
   /** Every type's personality and foods, by type. */
   personality: Record<KidId, Personality>;
+  /** The trail (D-131); a game without one has none. */
+  trail?: TrailDef;
 }
