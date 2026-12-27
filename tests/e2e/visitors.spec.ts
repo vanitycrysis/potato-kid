@@ -175,6 +175,39 @@ test('the phone turned while the guest walks off, its thanks still open (Codex r
   expect(errors).toEqual([]);
 });
 
+test('zoomed out, a tap on the guest is the guest’s, whoever stands near (Codex review)', async ({ page }) => {
+  await visit(page, 'pip', { price: 2 });
+  await page.mouse.move(206, 450);
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => window.__PK__!.zoom())).toBe(0.5);
+  await page.evaluate(() => window.__PK__!.debugAdd!('plain', 1360 - 160, 1690));
+  await page.waitForTimeout(400);
+  // On the guest's own side toward the kid.
+  const at = await page.evaluate(() => window.__PK__!.visitor().shown!);
+  await page.touchscreen.tap(at.left + 4, (at.top + at.bottom) / 2);
+  await expect(note(page, 'Pip the hedgehog')).toBeVisible();
+});
+
+test('a note read further down stays there as the balance changes (Codex review)', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 250 });
+  await visit(page, 'dell', { price: 5000 });
+  await page.addStyleTag({ content: '.sheet .sheet-title, .sheet p, .sheet strong, .sheet span, .sheet button { font-size: 28px !important; line-height: 1.25 !important; }' });
+  await page.locator('.visitor-plate').focus();
+  await page.keyboard.press('Enter');
+  await note(page, 'Dell the beaver').getByRole('button', { name: 'Have a look' }).click();
+  await page.waitForTimeout(450);
+  const top = () => page.evaluate(() => {
+    const s = document.querySelector<HTMLElement>('.sheet')!;
+    return { tight: s.dataset.tight, top: s.scrollTop };
+  });
+  await page.evaluate(() => (document.querySelector('.sheet')!.scrollTop = 60));
+  expect(await top()).toEqual({ tight: 'true', top: 60 });
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 700 }));
+  await expect(note(page, 'Dell the beaver')).toContainText('3,156');
+  await page.waitForTimeout(200);
+  expect(await top()).toEqual({ tight: 'true', top: 60 });
+});
+
 for (const [w, h, text] of [[320, 568, 1], [360, 640, 1.4], [568, 320, 1], [1200, 800, 1]] as const) {
   test(`every word and button of the note is reached at ${w}x${h}${text > 1 ? ', large text' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
