@@ -159,15 +159,20 @@ export class WeatherView {
   }
 
   /**
-   * One frame. `rained`: seconds since the last rain ended, for a garden opened just after it.
+   * One frame. `rained`: seconds since the last rain ended, or its bow went.
    * `t`: seconds, or null to hold everything still (reduced motion). `dark`: how far a Rare's own
    * night has fallen (D-126): two nights never lie on each other.
    */
+  /** The next frame shows the weather as it is, not coming: the garden was away for a while. */
+  reopen(): void {
+    this.sky = null;
+    this.falling = [];
+  }
+
   update(sky: Sky, rained: number, t: number | null, dt: number, view: View, dark: number, kids: readonly { x: number; y: number }[]): void {
     if (sky !== this.sky) {
       // Opening the game shows the weather there is; only a change while playing is seen to come.
       this.since = this.sky === null || t === null ? Infinity : 0;
-      if (this.sky === null) this.dryFor = rained;
       this.sky = sky;
       this.from = { ...this.amount };
     }
@@ -176,7 +181,7 @@ export class WeatherView {
     const u = change(this.since, seconds.in);
     for (const s of SKIES) this.amount[s] = this.from[s] + ((s === sky ? 1 : 0) - this.from[s]) * u;
 
-    this.dryFor = sky === 'rain' ? 0 : this.dryFor + dt;
+    this.dryFor = sky === 'rain' ? 0 : rained;
     // The paths hold their water as long as the bow stands.
     const full = sky === 'rain' || sky === 'rainbow' || this.dryFor < DAMP - DRY;
     if (this.since === Infinity || t === null) this.water = full || this.dryFor < DAMP ? 1 : 0;
@@ -254,7 +259,8 @@ export class WeatherView {
         break;
       }
     }
-    this.falling = this.falling.filter((s) => (s.age += dt) < STAR_SECONDS);
+    // One goes out if a kid gets in its way.
+    this.falling = this.falling.filter((s) => (s.age += dt) < STAR_SECONDS && !crosses(s.x, s.y, kids));
     for (const s of this.falling) star(s.age, s.x, s.y, s.size, out);
   }
 

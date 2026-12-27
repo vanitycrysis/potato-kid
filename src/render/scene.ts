@@ -180,6 +180,8 @@ export class MapScene {
   /** When this sky began, and whether it follows rain. */
   private skySince: number | null = null;
   private afterRain = false;
+  /** When the sky was last drawn, by the game's clock. */
+  private skySeen = 0;
   /** Reduced motion now: no wind, no water, no line boil. */
   private still: boolean;
   private readonly mapView: MapView;
@@ -1714,12 +1716,12 @@ export class MapScene {
     // The robins keep clear of every kid, one in the hand too.
     this.birdsView.update(dt, view, z * this.app.renderer.resolution, this.around(behind), wind === null);
     this.mapView.update(wind, dt, this.game.state.buildings.garden, view, behind);
-    this.updateWeather(wind, dt, view);
     // The lit door goes out for a kid coming through it, too (D-045; Codex review, #166).
     for (const id of this.arriving.keys()) {
       const v = this.views.get(id);
       if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
     }
+    this.updateWeather(wind, dt, view);
     this.night.update(width, height, dt, behind);
   }
 
@@ -1728,13 +1730,22 @@ export class MapScene {
     if (!this.weather) return;
     const now = this.game.state.accountedUntil;
     const { sky, from } = this.game.weather.at(now);
+    // Back after a while: no puddle is still drying from before.
+    if (now - this.skySeen > 5000) this.weather.reopen();
+    this.skySeen = now;
     if (from !== this.skySince) {
       this.skySince = from;
       const before = Number.isFinite(from) ? this.game.weather.at(from - 1).sky : 'clear';
       this.afterRain = before === 'rain' || before === 'rainbow';
     }
     const rained = this.afterRain ? (now - from) / 1000 : Infinity;
-    this.weather.update(sky, rained, wind, dt, view, this.night.level, this.behind);
+    // Everybody that is drawn, wherever: one in the hand or being put down too.
+    const all: { x: number; y: number }[] = this.around(this.behind);
+    for (const id of [this.drag?.kidId, ...this.placing.keys()]) {
+      const v = id === undefined ? undefined : this.views.get(id);
+      if (v) all.push(v.root);
+    }
+    this.weather.update(sky, rained, wind, dt, view, this.night.level, all);
     blow(1 + 0.25 * this.weather.shown.breeze);
     this.mapView.fair = this.weather.fair;
     this.mapView.shine(this.weather.lit * (1 - this.night.level), dt, this.behind);

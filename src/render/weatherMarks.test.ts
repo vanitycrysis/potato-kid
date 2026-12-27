@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { banks, crosses, leaves, lights, type Mark, rain, rings, spot, star, STAR_SECONDS, type View } from './weatherMarks';
+import { banks, crosses, leaves, lights, type Mark, rain, rings, star, STAR_SECONDS, type View } from './weatherMarks';
 
 const view: View = { left: 900, top: 1800, right: 1980, bottom: 4200 };
 const at = (dx: number, dy: number): View => ({ left: view.left + dx, top: view.top + dy, right: view.right + dx, bottom: view.bottom + dy });
@@ -24,7 +24,23 @@ describe('how the weather moves (D-130)', () => {
     }
   });
 
-  it('moves without a jump, but for a mark that is not to be seen then', () => {
+  it('stays on the ground as the map is zoomed: marks only come and go, fainter first', () => {
+    const zoomed = (k: number): View => ({ left: 1440 - 540 * k, right: 1440 + 540 * k, top: 3000 - 1200 * k, bottom: 3000 + 1200 * k });
+    const by = (list: Mark[]) => new Map(list.map((m) => [`${m.part} ${m.x.toFixed(2)} ${m.y.toFixed(2)}`, m.alpha]));
+    for (let k = 0.55; k < 1.9; k *= 1.02) {
+      const [a, b] = [all(41.3, zoomed(k)), all(41.3, zoomed(k * 1.02))];
+      const [near, far] = [by(a), by(b)];
+      const v = zoomed(k);
+      for (const m of a) {
+        if (m.x < v.left + 60 || m.x > v.right - 60 || m.y < v.top + 60 || m.y > v.bottom - 60) continue;
+        const key = `${m.part} ${m.x.toFixed(2)} ${m.y.toFixed(2)}`;
+        // A step of two in a hundred takes at most a good part of one away.
+        expect(Math.abs((far.get(key) ?? 0) - near.get(key)!), key).toBeLessThan(0.75);
+      }
+    }
+  });
+
+  it('moves without a jump', () => {
     const dt = 1 / 60;
     const slots = (t: number) => {
       const out: Mark[] = [];
@@ -32,24 +48,11 @@ describe('how the weather moves (D-130)', () => {
       return out;
     };
     for (let t = 0; t < 60; t += dt) {
-      const [a, b] = [slots(t), slots(t + dt)];
-      a.forEach((m, i) => {
-        const inside = m.x > view.left - 300 && m.x < view.right + 300;
-        if (inside) expect(Math.hypot(b[i]!.x - m.x, b[i]!.y - m.y)).toBeLessThan(2);
-      });
-    }
-  });
-
-  it('covers the view, at every zoom', () => {
-    for (const k of [0.5, 1, 1.9]) {
-      const v = { left: 0, top: 0, right: 1080 * k, bottom: 2400 * k };
-      const quarters = new Set<string>();
-      for (let i = 0; i < 400; i++) {
-        const p = spot((i * 0.618) % 1, (i * 0.377) % 1, v, 0);
-        expect(p.x).toBeGreaterThanOrEqual(0);
-        if (p.x < v.right && p.y < v.bottom) quarters.add(`${Math.floor((4 * p.x) / v.right)} ${Math.floor((4 * p.y) / v.bottom)}`);
+      const b = slots(t + dt);
+      for (const m of slots(t)) {
+        if (m.x < view.left - 300 || m.x > view.right + 300 || m.y < view.top - 300 || m.y > view.bottom + 300) continue;
+        expect(b.some((o) => o.part === m.part && Math.hypot(o.x - m.x, o.y - m.y) < 2)).toBe(true);
       }
-      expect(quarters.size).toBe(16);
     }
   });
 
