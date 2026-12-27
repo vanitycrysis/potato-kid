@@ -234,7 +234,7 @@ export function validateState(state: unknown, content: Content): string[] {
   };
   const clueOk = (raw: unknown) => {
     const o = raw as Record<string, unknown> | null;
-    return !!o && typeof o.recipe === 'string' && known(o.known) && (o.options === undefined || (Array.isArray(o.options) && o.options.length > 0 && o.options.every(known)));
+    return !!o && typeof o.recipe === 'string' && known(o.known) && (o.options === undefined || (Array.isArray(o.options) && o.options.length === 3 && o.options.every(known)));
   };
   if (
     typeof wi !== 'object' ||

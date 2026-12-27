@@ -216,35 +216,43 @@ export class Wishes {
   /**
    * A clue to a recipe not found, whose parents the player has both met. A new riddle while few
    * are open, else more help with one that is; about the wishing kid's own recipes first, then
-   * the lowest tier. Null when every such recipe has all its clues.
+   * the lowest tier. Null when there is no clue to give now.
    */
   private nextClue(type: KidId): Clue | null {
     const { discoveredKids, discoveredRecipes } = this.ctx.state;
     const { clues } = this.state;
     const met = new Set(discoveredKids);
     const found = new Set(discoveredRecipes);
-    const unfound = this.ctx.content.recipes.map((r) => ({ ...r, key: pairKey(r.a, r.b) })).filter((r) => !found.has(r.key) && met.has(r.a) && met.has(r.b));
-    const riddles = unfound.filter((r) => clues.some((c) => c.recipe === r.key && !c.options));
-    const fresh = unfound.filter((r) => !clues.some((c) => c.recipe === r.key));
-    const pool = fresh.length && riddles.length < this.ctx.content.balance.wishes.openRiddles ? fresh : riddles.length ? riddles : fresh;
+    const unfound = this.ctx.content.recipes
+      .map((r) => ({ a: r.a, b: r.b, tier: this.tiers.get(r.result) ?? 1, key: pairKey(r.a, r.b), clue: clues.find((c) => c.recipe === pairKey(r.a, r.b)) }))
+      .filter((r) => !found.has(r.key) && met.has(r.a) && met.has(r.b));
+    const fresh = unfound.filter((r) => !r.clue);
+    const riddles = unfound.filter((r) => r.clue && !r.clue.options);
+    // More help needs two wrong kids to show beside the right one, or it would give it away: a
+    // riddle waits until the player has met enough (Codex review, #171).
+    const helped = riddles.filter((r) => this.wrongFor(r.clue!, r).length >= 2);
+    const pool = fresh.length && riddles.length < this.ctx.content.balance.wishes.openRiddles ? fresh : helped.length ? helped : fresh;
     if (!pool.length) return null;
     const own = pool.filter((r) => r.a === type || r.b === type);
     const about = own.length ? own : pool;
-    const low = Math.min(...about.map((r) => this.tiers.get(r.result) ?? 1));
-    const r = this.pick(about.filter((x) => (this.tiers.get(x.result) ?? 1) === low));
-    const clue = clues.find((c) => c.recipe === r.key);
-    if (!clue) {
+    const low = Math.min(...about.map((r) => r.tier));
+    const r = this.pick(about.filter((x) => x.tier === low));
+    if (!r.clue) {
       const made: Clue = { recipe: r.key, known: r.a === type || r.b === type ? type : this.pick([r.a, r.b]) };
       clues.push(made);
       return made;
     }
-    const other = clue.known === r.a ? r.b : r.a;
-    // Two more it could be: kids the player has met that are in recipes, but in none with the known one.
+    const wrong = this.wrongFor(r.clue, r);
+    const options = [r.clue.known === r.a ? r.b : r.a];
+    while (options.length < 3) options.splice(this.rng.int(0, options.length), 0, wrong.splice(this.rng.int(0, wrong.length - 1), 1)[0]!);
+    r.clue.options = options;
+    return r.clue;
+  }
+
+  /** Kids the player has met that could pass for the other parent: used in recipes, but in none with the known one. */
+  private wrongFor(clue: Clue, { a, b }: { a: KidId; b: KidId }): KidId[] {
     const partners = new Set(this.ctx.content.recipes.flatMap((x) => (x.a === clue.known ? [x.b] : x.b === clue.known ? [x.a] : [])));
-    const wrong = discoveredKids.filter((k) => this.parents.has(k) && k !== clue.known && k !== other && !partners.has(k));
-    clue.options = [other];
-    while (clue.options.length < 3 && wrong.length) clue.options.splice(this.rng.int(0, clue.options.length), 0, wrong.splice(this.rng.int(0, wrong.length - 1), 1)[0]!);
-    return clue;
+    return this.ctx.state.discoveredKids.filter((k) => this.parents.has(k) && k !== a && k !== b && !partners.has(k));
   }
 
   private pick<T>(from: readonly T[]): T {

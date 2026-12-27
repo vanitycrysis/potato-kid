@@ -227,18 +227,33 @@ describe('clues (D-130)', () => {
   it('three riddles at most, then more help with one of them; at last a Potatoken', () => {
     const g = game();
     started(g);
-    g.state.discoveredKids = ['plain', 'fire', 'water', 'snow', 'wind', 'stone'];
+    g.state.discoveredKids = content.kids.filter((k) => k.tier <= 2).map((k) => k.id);
     // The Dex milestones these kids reach pay first.
     g.step([], 0);
     const before = g.state.potatokens;
     const open = content.recipes.filter((r) => [r.a, r.b].every((x) => g.state.discoveredKids.includes(x))).length;
     const clues = grants(g, 'fire', 2 * open + 1);
     expect(clues.slice(0, 4).map((c) => !!c!.options)).toEqual([false, false, false, true]);
-    // Each recipe gave its two clues, and only then nothing is left.
+    // Each recipe gave its two clues, and only then is nothing left.
     expect(clues.indexOf(null)).toBe(2 * open);
     expect(g.state.wishes.clues).toHaveLength(open);
     expect(g.state.wishes.clues.every((c) => c.options)).toBe(true);
     expect(g.state.potatokens).toBe(before + 1);
+  });
+
+  it('with too few kids met to hide the other parent among, the second clue waits (Codex review, #171)', () => {
+    const g = game();
+    started(g);
+    g.state.discoveredKids = ['plain', 'fire', 'water', 'chef'];
+    const clues = grants(g, 'fire', 12);
+    expect(clues.filter(Boolean).length).toBeGreaterThan(0);
+    expect(clues.at(-1)).toBeNull();
+    expect(g.state.wishes.clues.every((c) => !c.options)).toBe(true);
+    // It comes once there are two more it could be.
+    g.state.discoveredKids.push('kite', 'sail', 'blizzard', 'builder');
+    grants(g, 'fire', 12);
+    expect(g.state.wishes.clues.some((c) => c.options)).toBe(true);
+    expect(g.state.wishes.clues.every((c) => !c.options || c.options.length === 3)).toBe(true);
   });
 
   it('the second shows the other parent among kids the player knows, none of which makes anything else with the first', () => {
@@ -280,7 +295,7 @@ describe('wishes and the rest of the game (D-130)', () => {
     started(g);
     g.step([], 2.5 * EVERY);
     const [r, q] = content.recipes as [(typeof content.recipes)[0], (typeof content.recipes)[0]];
-    g.state.wishes.clues = [{ recipe: pairKey(r.a, r.b), known: r.a }, { recipe: pairKey(q.a, q.b), known: q.a, options: ['snow', q.b] }];
+    g.state.wishes.clues = [{ recipe: pairKey(r.a, r.b), known: r.a }, { recipe: pairKey(q.a, q.b), known: q.a, options: ['snow', q.b, 'wind'] }];
     const saved = g.persisted();
     expect(validateState(saved, content)).toEqual([]);
     const load = (s: typeof saved) => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 3000, maxY: 3000 }, spawnAt: { x: 1000, y: 300 }, sites: SITES }, 1, s);
@@ -304,7 +319,7 @@ describe('wishes and the rest of the game (D-130)', () => {
       { open: [{ ...wish, want: { kind: 'food', food: 'gravel' } }], progress: 0, granted: 0, clues: [] },
       { open: [{ ...wish, want: { kind: 'moon' } }], progress: 0, granted: 0, clues: [] },
       { open: [], progress: 0, granted: 0, clues: [{ recipe: 'a|b', known: 'nobody' }] },
-      { open: [], progress: 0, granted: 0, clues: [{ recipe: 'a|b', known: 'fire', options: [] }] },
+      { open: [], progress: 0, granted: 0, clues: [{ recipe: 'a|b', known: 'fire', options: ['water'] }] },
     ];
     const s = g.persisted();
     expect(validateState({ ...s, wishes: { open: [wish], progress: 0, granted: 0, clues: [] } }, content)).toEqual([]);
