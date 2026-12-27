@@ -101,7 +101,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 
 - **Bramble Lane** is a page of the Notebook once the player knows four kinds that can walk: Potato, Fire, Water, Snow, Wind, Stone, Chef, Firefighter, Snowman, Kite, Rubber Duck and Jelly. Friends are chosen by kind; every kid stays in the garden.
 - **Four friends** walk from stop to stop and take on whoever is there: Cobb jumps on everybody, Tuck hides in its shell, the three Pipkins bounce, Pollen pours for its friends, Pepper throws at one friend, Big Crumble jumps twice. They do it by themselves, also while the game is closed.
-- **Watching:** each friend's trick charges. A lit one works with a tap; left alone the friends use it themselves, a little later. A warning says what is coming and how long there is, and what helps if a friend has it.
+- **Watching:** each friend's trick charges. A lit one works as the finger comes down, and a press up to 0.7 s too early counts; left alone the friends use it themselves, 3 s later. A warning says what is coming and how long there is, and what helps if a friend has it.
 - **Team moves:** two friends whose recipe has been found move together once at each stop, after both have used a trick.
 - **Hearts** make a friend stronger. When all four nap they wake up and try again; after two tries they start over from the first stop.
 - **The bag** keeps what they find until it is taken home: food, a few Materials, a clue, lucky seeds, and the Beetle cart and the Blackberry table, which are found nowhere else. The page shows what waits at each stop and, from the second time round, how near the next bite, Material and lucky seed are.

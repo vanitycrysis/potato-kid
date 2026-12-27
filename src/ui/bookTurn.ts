@@ -70,7 +70,7 @@ export class BookTurn {
     // The page that leaves: as it stands under a turn still under way, or as it is now.
     const old = this.turning ? this.pageOf(this.turn!.to)! : this.add(from);
     if (!old.filled) this.fill(old);
-    const shelfAt = this.shelf.hidden ? null : { left: this.shelf.offsetLeft, top: this.shelf.offsetTop, width: this.shelf.offsetWidth };
+    const shelfAt = this.shelf.hidden ? null : this.shelfPlace();
     this.writing = true;
     change();
     this.writing = false;
@@ -82,6 +82,7 @@ export class BookTurn {
     if (way === 'back' && !next.filled) this.fill(next);
     this.turn = turnPage(old.node, next.node, way, TURN_MS, this.binding());
     if (old.short && !next.short && shelfAt) this.float(shelfAt);
+    this.turn.drawn = this.follow;
     this.paint();
   }
 
@@ -176,6 +177,9 @@ export class BookTurn {
       if (part === this.stack || part === this.look || part === this.shelf || !(part instanceof HTMLElement)) continue;
       const r = part.getBoundingClientRect();
       const copy = copyOf(part, r);
+      // A scroll line that takes no room of its own (a phone's) shows only while a finger scrolls: a
+      // print would have one all the time, and it came in as the page lifted (the owner, D-138).
+      if (part.offsetWidth === part.clientWidth + part.clientLeft * 2) copy.style.overflow = 'hidden';
       if (r.height) Object.assign(copy.style, { flex: 'none', boxSizing: 'border-box', height: `${r.height}px`, minHeight: '0' });
       inside.append(copy);
       if (part.scrollTop) copy.scrollTop = part.scrollTop;
@@ -188,7 +192,14 @@ export class BookTurn {
     return { cover: PAPER.left + BORDER, rings: Array.from({ length: count }, (_, i) => RAIL.top - PAPER.top + ((i + RAIL.middle / RAIL.ring) * rail) / count) };
   }
 
-  /** The ribbons over a page that has none, where they were, until the page they belong to has gone by. */
+  /** Where the shelf lies, to the fraction of a pixel, or its letters would shift as it is lifted out. */
+  private shelfPlace(): { left: number; top: number; width: number } {
+    const [r, sheet] = [this.shelf.getBoundingClientRect(), this.sheet.getBoundingClientRect()];
+    const scale = sheet.width / this.sheet.offsetWidth || 1;
+    return { left: (r.left - sheet.left) / scale - this.sheet.clientLeft, top: (r.top - sheet.top) / scale - this.sheet.clientTop, width: r.width / scale };
+  }
+
+  /** The shelf and its ribbons over a page that has none, where they were, until the page they belong to has gone by. */
   private float(at: { left: number; top: number; width: number }): void {
     this.shelf.hidden = false;
     this.shelf.classList.add('is-leaving');
@@ -196,8 +207,9 @@ export class BookTurn {
   }
 
   private settleShelf(): void {
-    this.shelf.classList.remove('is-leaving');
+    this.shelf.classList.remove('is-leaving', 'is-turning');
     this.shelf.style.left = this.shelf.style.top = this.shelf.style.width = this.shelf.style.visibility = '';
+    this.shelf.style.removeProperty('--gone');
     this.ribbons.style.zIndex = this.ribbons.style.clipPath = this.ribbons.style.maskImage = '';
     const page = this.pageless;
     if (page !== null) this.shelf.hidden = page;
@@ -229,16 +241,26 @@ export class BookTurn {
       this.clear();
       return;
     }
+    this.follow();
+    // Pages no turn needs any more.
+    this.pages = this.pages.filter((p) => p.node.isConnected);
+    this.painting = requestAnimationFrame(this.paint);
+  };
+
+  /** The shelf and the ribbons, as far as the paper has gone. */
+  private readonly follow = (): void => {
+    const { turn } = this;
+    if (!turn?.active) return;
     const strip = this.ribbons;
     const left = PAPER.left - this.shelf.offsetLeft - strip.offsetLeft;
     const foot = footerState(turn, this.pages.filter((p) => p.short).map((p) => p.node), { left, line: 1, width: this.stack.clientWidth });
     // Unseen, but with its room kept: the live page under the turn must not move (nor its list).
     this.shelf.style.visibility = foot.hidden ? 'hidden' : '';
+    // The shelf goes, or comes, on the paper it belongs to (the owner, D-138: it was gone at once).
+    this.shelf.classList.toggle('is-turning', foot.edge !== null);
+    if (foot.edge !== null) this.shelf.style.setProperty('--gone', `${Math.max(0, this.shelf.offsetWidth - strip.offsetLeft - foot.edge)}px`);
     if (foot.cssText) strip.style.cssText = foot.cssText.replace('100% 100%,0 100%', `100% calc(100% + ${TIPS}px),0 calc(100% + ${TIPS}px)`);
     else strip.style.zIndex = strip.style.clipPath = strip.style.maskImage = '';
-    // Pages no turn needs any more.
-    this.pages = this.pages.filter((p) => p.node.isConnected);
-    this.painting = requestAnimationFrame(this.paint);
   };
 
   private clear(): void {

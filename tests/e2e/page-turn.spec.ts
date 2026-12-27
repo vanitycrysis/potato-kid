@@ -48,6 +48,33 @@ test('a tap shows the new page under the turning one at once, with its focus, an
   await expect(page.locator(`${REAL} [data-kid=gift]`)).toBeVisible();
 });
 
+test("to a kid's page: the ribbons' shelf goes with the paper, not before it, and no scroll line comes in (the owner, D-138)", async ({ page }) => {
+  await openDex(page);
+  const seen = await page.evaluate(async (real) => {
+    const shelf = document.querySelector<HTMLElement>('.sheet > .sheet-shelf')!;
+    const place = () => (({ x, y, width }) => [x, y, width])(shelf.getBoundingClientRect());
+    const look = () => {
+      const s = getComputedStyle(shelf, '::before');
+      return { drawn: s.content !== 'none' && s.backgroundImage + s.backgroundColor !== 'nonergba(0, 0, 0, 0)', gone: parseFloat(shelf.style.getPropertyValue('--gone')) };
+    };
+    const still = place();
+    document.querySelector<HTMLElement>(`${real} [data-kid=water]`)!.click();
+    const first = { ...look(), moved: Math.max(...place().map((v, i) => Math.abs(v - still[i]!))), overflow: getComputedStyle(document.querySelector('.turn-page .sheet-body')!).overflowY };
+    const gone: number[] = [];
+    while (document.querySelector('.book-turn')) {
+      gone.push(look().gone);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    return { first, gone };
+  }, REAL);
+  expect(seen.first).toMatchObject({ drawn: true, gone: 0, overflow: 'hidden' });
+  expect(seen.first.moved).toBeLessThan(0.1);
+  // From whole to gone, never back.
+  const going = seen.gone.filter((g) => !Number.isNaN(g));
+  expect(going).toEqual([...going].sort((a, b) => a - b));
+  expect(going.at(-1)).toBeGreaterThan(100);
+});
+
 test('quick taps, there and back, end on the right page and leave nothing behind', async ({ page }) => {
   await openDex(page);
   const tap = (sel: string) => page.evaluate((s) => document.querySelector<HTMLElement>(s)!.click(), sel);

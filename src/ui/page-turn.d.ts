@@ -3,6 +3,8 @@ export interface Turn {
   readonly from?: HTMLElement;
   readonly to: HTMLElement;
   finish(): void;
+  /** Called after each frame of the turn. */
+  drawn?: () => void;
 }
 /** Prints a page ahead of its turn. */
 export function preparePage(page: HTMLElement, css?: string): Promise<unknown> | undefined;
@@ -13,4 +15,4 @@ export function sameAs(copy: HTMLImageElement, live: HTMLImageElement): void;
 /** Embeds the pictures under `root` ahead of the turn that prints them. */
 export function keepPictures(root: HTMLElement): void;
 /** How the ribbons at the book's foot come and go with a page that has none. */
-export function footerState(turn: Turn, grids: HTMLElement[], at?: { left?: number; line?: number; width?: number }): { hidden: boolean; cssText: string };
+export function footerState(turn: Turn, grids: HTMLElement[], at?: { left?: number; line?: number; width?: number }): { hidden: boolean; cssText: string; edge: number | null };
