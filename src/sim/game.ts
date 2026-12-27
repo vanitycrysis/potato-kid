@@ -839,11 +839,12 @@ export class Game {
     separate(world);
     // Started seeds grow; a ready one waits for the player's tap (D-088).
     this.planting.advance(grown('plots'));
-    // Whoever waits on the step first, then the Garden's own, then the weather's.
+    // Whoever waits on the step first, then the weather's, then the Garden's own: in the order they
+    // come in while away, so the last free spot goes to the same kid either way.
     this.weatherKids.letIn('weather', events);
-    this.advanceSpawn(dt, events);
     const moment = this.weatherKids.next(now, now + dt * 1000);
     if (moment) this.weatherKids.call(moment, 'weather', events);
+    this.advanceSpawn(dt, events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
     // After the wishes: one granted counts toward its kind's hearts.
