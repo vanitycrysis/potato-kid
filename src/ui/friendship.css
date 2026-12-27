@@ -233,14 +233,15 @@
   margin: 1px 0 -2px;
 }
 .dex-tile.is-framed .dex-tile-picture > * {
-  transform: scale(0.875);
+  /* 80% of the frame: at 84% the widest kids touch the gold. */
+  transform: scale(0.83);
 }
 .kid-top.is-framed .kid-top-picture {
   --frame: 140px;
   position: relative;
 }
 .kid-top.is-framed .kid-top-picture .portrait {
-  transform: scale(0.88);
+  transform: scale(0.835);
 }
 /* The gold takes the place of a Rare's sleeve: its stars would show from under the frame. */
 .is-framed .portrait-sleeve {
