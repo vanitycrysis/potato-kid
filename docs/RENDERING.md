@@ -50,8 +50,8 @@ With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms long
 
 A sky is a wash over the ground (`WeatherView`), a tint on whatever stands on the map, and small marks from one pool of sprites. Things to keep:
 
-- **Kids are never tinted** and nothing of the weather is drawn over a face. The tint goes to everything in the kids' layer but the kids and the lights, so a new thing in that layer gets it by itself. Falling stars lie over everything, and choose a way that passes no kid.
-- **Marks are formulas of time on a tile of the world**, not particles: only those in view are drawn, and panning or zooming never makes them jump.
+- **Kids are never tinted** and nothing of the weather is drawn over a face. The tint goes to everything in the kids' layer but the kids and the lights, so a new thing in that layer gets it by itself. Falling stars lie over everything, choose a way that passes no kid, and go out if one gets in it.
+- **Marks are formulas of time in cells of the world** (`scatter`), not particles: only those in view are drawn. Zooming out fades some of each cell away, so that a view holds about as many at every zoom; none ever moves for it.
 - A Rare's night (`night.ts`) takes the weather's place while it is down.
 
-With 46 kids on a computer slowed six times a frame's script takes 8.2 ms in clear weather and 8.9 in the rain, the dearest sky; the frame rate stays at 60.
+With 46 kids on a computer slowed six times, rain, the dearest sky, adds about 1.7 ms of script to a frame of 9.6; the others next to nothing. The frame rate stays at 60.

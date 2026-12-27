@@ -72,3 +72,32 @@ test('a Rare\'s night takes the weather\'s place while it is met, and gives it b
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect.poll(drops, { timeout: 10_000 }).toBeGreaterThanOrEqual(12);
 });
+
+test('back hours after the rain, the paths are dry at once', async ({ page }) => {
+  await boot(page, '?seed=3&debug=1&calm=1&sky=own');
+  const sky = () => page.evaluate(() => window.__PK__!.sky());
+  const later = async (ms: number) => {
+    await page.evaluate((n) => window.__PK__!.debugAway!(n), ms);
+    await frames(page, 3);
+  };
+  // To a rain, and then to the first dry sky two hours after it.
+  let clock = Date.now();
+  for (let i = 0; i < 80 && (await sky()).sky !== 'rain'; i++) {
+    const step = (await sky()).to - clock + 60_000;
+    await later(step);
+    clock += step;
+  }
+  expect((await sky()).sky).toBe('rain');
+  expect((await weather(page)).wetness).toBe(1);
+  let step = (await sky()).to - clock + 2 * 3600_000;
+  await later(step);
+  clock += step;
+  while (['rain', 'rainbow'].includes((await sky()).sky)) {
+    step = (await sky()).to - clock + 2 * 3600_000;
+    await later(step);
+    clock += step;
+  }
+  const w = await weather(page);
+  expect(w.wetness).toBe(0);
+  expect(w.amount[(await sky()).sky]).toBe(1);
+});
