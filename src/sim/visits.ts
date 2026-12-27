@@ -48,7 +48,7 @@ export function dropSlot(world: World, sites: readonly Site[], p: Point, except?
   for (let i = 0; i < sites.length; i++) {
     const s = sites[i]!;
     const d = s.drop;
-    if (p.x < d.minX || p.x > d.maxX || p.y < d.minY || p.y > d.maxY) continue;
+    if (s.closed || p.x < d.minX || p.x > d.maxX || p.y < d.minY || p.y > d.maxY) continue;
     let best: SiteSlot | null = null;
     let bestD = Infinity;
     for (const slot of s.slots) {
@@ -56,7 +56,8 @@ export function dropSlot(world: World, sites: readonly Site[], p: Point, except?
       const dist = Math.hypot(slot.x - p.x, slot.y - p.y);
       if (dist < bestD - EPS) [best, bestD] = [slot, dist];
     }
-    return best ? { site: i, slot: best } : null;
+    // Decorations stand close together (D-130): where this one is full, the next may reach here too.
+    if (best) return { site: i, slot: best };
   }
   return null;
 }
@@ -70,6 +71,7 @@ export function maybeVisit(world: World, sites: readonly Site[], kid: Kid, d: De
   if (rng.next() >= d.visitChance) return null;
   let best: { site: number; slot: SiteSlot; dist: number } | null = null;
   sites.forEach((s, i) => {
+    if (s.closed) return;
     for (const slot of s.slots) {
       const dist = Math.hypot(slot.approach.x - kid.x, slot.approach.y - kid.y);
       if (dist > d.visitRadius || slotTaken(world, i, slot.id)) continue;

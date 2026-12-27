@@ -108,7 +108,8 @@ test('a heart that fills in the garden brings a note, which opens the kind in th
   await page.waitForTimeout(250);
   await shot(page, 'friend-rise');
   const note = page.locator('.heart-note');
-  await expect(note).toBeVisible();
+  // The card about what it ate has its few seconds first.
+  await expect(note).toBeVisible({ timeout: 15_000 });
   await expect(note).toContainText('Flower Kid');
   await expect(note).toContainText('New story');
   await page.waitForTimeout(600);
@@ -209,7 +210,7 @@ test.describe('on the smallest phone', () => {
       pk.debugCommand!({ type: 'name', kidId: k, name: 'Beam' });
     }, id);
     const note = page.locator('.heart-note');
-    await expect(note.locator('.friendship-framed .portrait')).toBeVisible();
+    await expect(note.locator('.friendship-framed .portrait')).toBeVisible({ timeout: 15_000 });
     await page.waitForTimeout(600);
     await shot(page, 'small-note');
     await note.click();

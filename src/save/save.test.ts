@@ -52,11 +52,15 @@ function shifted<T extends { world: { kids: { x: number; y: number }[] } }>(old:
 /** Schema 10's move (D-076): the Garden from (2160, 3500) on map v3 to (1536, 2348) on v4. */
 const v4 = <T extends { world: { kids: { x: number; y: number }[] } }>(old: T): T => shifted(old, -624, -1152);
 
-/** What schemas 17 and 19 add to an older state: no wishes yet, a stream of their own from its cosmetic one, and no friendship (D-130). */
+/** What schema 20 adds (D-130): the seven decorations Applebrook had, as the player's own. */
+const firstSeven = { decor: { owned: Object.fromEntries(mapData!.decorations.map((d) => [d.definition, 1])), placed: mapData!.decorations.map((d) => ({ id: d.definition, x: d.x, y: d.y })), recent: [] } };
+
+/** What schemas 17, 19 and 20 add to an older state: no wishes yet, a stream of their own from its cosmetic one, no friendship, and the seven decorations (D-130). */
 const unwished = (old: { cosmeticRngState: number }) => ({
   wishRngState: (old.cosmeticRngState ^ 0xc2b2ae35) >>> 0,
   wishes: { open: [], progress: content.balance.wishes.everySeconds, granted: 0, clues: [] },
   friendship: {},
+  ...firstSeven,
 });
 
 /** A pre-schema-8 state's kids where schemas 8 and 10 put them: beside the twice-moved Garden (D-071, D-076). */
@@ -900,7 +904,7 @@ describe('schema 18: the lesson about wishes (D-130)', () => {
     const storage = new TestStorage();
     storage.data.set('slotA', encode(17, 4, 1, old as PersistedState));
     const state = (await new SaveManager(storage, content).load()).state!;
-    expect(state).toEqual({ ...old, friendship: {} });
+    expect(state).toEqual({ ...old, friendship: {}, ...firstSeven });
     state.lessons = { version: 2, intro: 'completed', introPage: 3, seen: ['garden'], pending: ['wishes'], firstFusion: true };
     expect(validateState(state, content)).toEqual([]);
   });
@@ -913,6 +917,35 @@ describe('schema 19: friendship (D-130)', () => {
     expect(validateState(state, content)).toEqual([]);
     for (const bad of [undefined, [], { nobody: { points: 1, rest: {} } }, { plain: { points: 1.5, rest: {} } }, { plain: { points: 1 } }, { plain: { points: 1, rest: { food: -1 } } }, { plain: { points: 1, rest: { hug: 1 } } }]) {
       expect(validateState({ ...state, friendship: bad } as unknown as PersistedState, content)).toContain('friendship is invalid');
+    }
+  });
+});
+
+describe('schema 20: decorations (D-130)', () => {
+  it('an older save has the seven it had, where they stood, and its kids keep their seats', async () => {
+    const g = new Game(structuredClone(content), { ...options, ...mapOptions(mapData!) }, 5);
+    const { decor, ...old } = g.persisted();
+    expect(decor).toEqual(firstSeven.decor);
+    const seats = mapSites(mapData!).flatMap((s, site) => s.slots.map((q) => ({ site, q })));
+    const base = old.world.kids[0]!;
+    old.world.kids = seats.map(({ site, q }, i) => ({ ...structuredClone(base), id: i + 1, x: q.x, y: q.y, activity: { kind: 'visit', site, slot: q.id, phase: 'stay', left: 9, leg: 1 } }));
+    old.world.nextKidId = 20;
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(19, 4, 1, old as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.decor).toEqual(firstSeven.decor);
+    const now = new Game(structuredClone(content), { ...options, ...mapOptions(mapData!) }, 5, state);
+    expect(now.sites).toEqual(mapSites(mapData!));
+    expect(now.state.world.kids.map((k) => [k.x, k.y])).toEqual(seats.map(({ q }) => [q.x, q.y]));
+  });
+
+  it('refuses a malformed garden', () => {
+    const state = newGame().persisted();
+    const at = { id: 'bench', x: 1, y: 2 };
+    expect(validateState({ ...state, decor: { owned: { bench: 1 }, placed: [null, at], recent: ['bench'] } }, content)).toEqual([]);
+    const recent: string[] = [];
+    for (const bad of [undefined, null, [], { owned: {}, placed: [at], recent }, { owned: { bench: 1 }, placed: [at, at], recent }, { owned: { bench: 1.5 }, placed: [], recent }, { owned: { bench: 1 }, placed: [{ id: 'bench', x: 1 }], recent }, { owned: [], placed: [], recent }, { owned: { bench: 1 }, recent }, { owned: {}, placed: [] }, { owned: {}, placed: [], recent: [3] }]) {
+      expect(validateState({ ...state, decor: bad } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('decor is invalid');
     }
   });
 });

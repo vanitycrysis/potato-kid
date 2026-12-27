@@ -131,7 +131,7 @@ const shade = ([, m, , a]) => [m, a];
 layout.shadows = layout.shadows.map(shade);
 for (const k of Object.keys(layout.under)) layout.under[k] = layout.under[k].map(shade);
 // The silhouettes of what can stand before a kid.
-const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)), ...names.filter((n) => /^(cottage_\d|sprout|growing$|ripe|swing|crop_|lantern|pond_|bench|flower_bench|bird_bath|picnic|shallow|sitting)/.test(n) && n !== 'ripe_glow')]);
+const stands = new Set([...layout.objects.flatMap((o) => o.parts.map(([n]) => n)), ...Object.keys(layout.play.seats), ...names.filter((n) => /^(cottage_\d|sprout|growing$|ripe|swing|crop_|lantern|pond_)/.test(n) && n !== 'ripe_glow')]);
 layout.shapes = { cell: CELL, of: Object.fromEntries([...stands].sort().map((n) => [n, [sizes[n].cols, sizes[n].bits]])) };
 for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...r]);
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');

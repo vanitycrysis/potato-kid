@@ -30,6 +30,10 @@ export interface DecorationBalance {
   approachSeconds: number;
   /** Seconds it stays, uniformly in this range. */
   dwellSeconds: [number, number];
+  /** The most that stand in the garden at once, for the phone's sake (D-130). */
+  mostPlaced: number;
+  /** What the shop sells, by decoration: its price in Materials. */
+  shop: Record<string, number>;
   /** Seconds after a visit before it sets off for another on its own. */
   cooldownSeconds: number;
   happySeconds: number;

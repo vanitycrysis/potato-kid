@@ -71,7 +71,8 @@ function listSvgs(dir) {
   );
 }
 
-const svgs = listSvgs(SRC);
+/** The garden's decorations are cut into the map's sheet (`art/applebrook/compile.py`), not exported here. */
+const svgs = listSvgs(SRC).filter((f) => dirname(f) !== join(SRC, 'decor'));
 
 // Outputs are named by basename only, so the same ID in two folders would silently
 // overwrite one export with the other (Codex review, PR #6). Refuse before writing.

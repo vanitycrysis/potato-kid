@@ -319,15 +319,28 @@
 }
 
 /* --- Its card on the Notebook's cover page ---------------------------------------------------- */
-/* Two wide cards and all the rest on one page of a 412 × 891 phone. */
+/* Three wide cards and all the rest on one page of a 412 × 891 phone, in Astra's sizes. */
+.sheet[data-key='notebook'] .sheet-body {
+  padding-top: 18px;
+}
 .sheet[data-key='notebook'] .notebook-rows {
-  row-gap: 20px;
+  row-gap: 15px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-line {
+  min-height: 54px;
 }
 .sheet[data-key='notebook'] .notebook-row.is-line + .notebook-row.is-line {
-  margin-top: -20px;
+  margin-top: -15px;
 }
 .sheet[data-key='notebook'] .notebook-row.is-wide {
-  height: 88px;
+  height: 84px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-card {
+  height: 96px;
+}
+.sheet[data-key='notebook'] .notebook-row.is-card .notebook-icon {
+  width: 54px;
+  height: 54px;
 }
 .sheet[data-key='notebook'] .notebook-row.is-wide .notebook-icon {
   width: 72px;
@@ -336,7 +349,7 @@
 }
 .notebook-row.is-wide[data-row='wishes'] {
   --tilt: 1.4deg;
-  background: var(--ui-tintYellow);
+  background: var(--ui-tintPink);
 }
 .notebook-row.is-wide[data-row='wishes'] .notebook-label {
   font-size: 27px;

@@ -24,6 +24,17 @@ const APPLEBROOK_SEATS: readonly Record<string, [number, number]>[] = [
 /** The special taken out of the game in schema 15 (D-123). */
 const RETIRED = 'accordion';
 
+/** Where Applebrook had its decorations before they were the player's (schema 20): a save counted its kids' seats in this order. */
+const FIRST_SEVEN = [
+  { id: 'bench', x: 781, y: 2433 },
+  { id: 'shallow_pond', x: 1104, y: 4042 },
+  { id: 'sitting_log', x: 2292, y: 4984 },
+  { id: 'bird_bath', x: 2380, y: 3391 },
+  { id: 'flower_bench', x: 499, y: 3712 },
+  { id: 'picnic_blanket', x: 1018, y: 4668 },
+  { id: 'swing', x: 492, y: 4988 },
+];
+
 /**
  * `migrations(content)[n]` upgrades a schema-n state to n+1 (plan §4). A shipped step is
  * never edited: a new format adds the next one and bumps SAVE_SCHEMA.
@@ -156,6 +167,8 @@ export function migrations(content: Content): Record<number, Migration> {
     17: (state) => state,
     // Schema 19 (D-130): friendship with each kind of kid, which starts now.
     18: (state) => ({ ...(state as object), friendship: {} }),
+    // Schema 20 (D-130): the seven decorations every garden had become the player's own, where they stood.
+    19: (state) => ({ ...(state as object), decor: { owned: Object.fromEntries(FIRST_SEVEN.map((d) => [d.id, 1])), placed: FIRST_SEVEN.map((d) => ({ ...d })), recent: [] } }),
   };
 }
 

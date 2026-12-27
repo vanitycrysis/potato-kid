@@ -23,7 +23,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## The map
 
 - One scrolling garden, 3072 × 5376 world units, about 2.8 phone screens each way (D-076). Drag to pan, pinch to zoom from 0.5× to 2× of the fitted view (D-071).
-- It is **Applebrook** (D-125): apple trees, flower beds, paths and a brook with a bridge. On it: the cottage (the Garden, where kids are born: they come out of its door, and it grows with its level), up to four planting tubs, up to four food fields, seven decorations kids can use (two benches, a bird bath, a picnic blanket, a pond, a log and a swing; D-090), and scenery kids walk around. A tree, or whatever else stands in front of a kid, fades while the kid is behind it.
+- It is **Applebrook** (D-125): apple trees, flower beds, paths and a brook with a bridge. On it: the cottage (the Garden, where kids are born: they come out of its door, and it grows with its level), up to four planting tubs, up to four food fields, the player's decorations (a new garden has seven kids can use: two benches, a bird bath, a picnic blanket, a pond, a log and a swing; D-090), and scenery kids walk around. A tree, or whatever else stands in front of a kid, fades while the kid is behind it.
 - The world carries on while the app is closed: on return kids are somewhere else (D-053).
 
 ## What the player does
@@ -35,7 +35,8 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 | Farm | Drag a kid onto a field, or tap the field and pick | A field grows one chosen food. Each kid on it makes a bite an hour, two of its favourite. Up to four kids a field. Food goes to the pantry (D-069) |
 | Feed | Tap a kid, feed it from the pantry | Happy for 20 minutes at ×1.5 income, or 60 minutes at ×2 on its favourite. A hated food is refused (D-056, D-079) |
 | Name | Tap a kid | 50 Materials; the name shows under the kid (a setting hides names, D-091) and ends when the kid fuses or is planted (D-057) |
-| Sit a kid down | Drop a kid on a decoration | It sits or splashes for a while and is a little happy (×1.25 for 10 minutes). Wandering kids use them on their own too (D-090) |
+| Decorate | Notebook, Decorations: buy, place, move, put away | See "A garden of the player's own" |
+| Sit a kid down | Drop a kid on a decoration with a seat | It sits or splashes for a while and is a little happy (×1.25 for 10 minutes). Wandering kids use them on their own too (D-090) |
 
 ## Wishes and clues
 
@@ -49,12 +50,20 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - Each **kind** of kid has five hearts (D-130). They belong to the kind, not to one kid, so fusing, planting or farming never costs any, and a heart is never lost.
 - Points come from its favourite food (3), another food (1), a seat on a decoration (1), a name (2) and a granted wish (5). Food, seats and names each count again for a kind after an hour, here or away; a wish always counts.
 - The hearts take 5, 15, 35, 70 and 120 points in all: about a week of care for one kind. The numbers are in `balance.friendship`, the rules in `src/sim/friendship.ts`.
-- Each heart gives something: a line only a friend is told, a doodle the kid drew, a short story, a keepsake for the garden, and a golden frame round its picture in the Dex. The next gift is named, never shown. The keepsake can be put in the garden once OWN-GARDEN (`ROADMAP.md` step 3) is built; until then its page names it.
+- Each heart gives something: a line only a friend is told, a doodle the kid drew, a short story, a keepsake for the garden, and a golden frame round its picture in the Dex. The next gift is named, never shown. A keepsake is a decoration of the player's (below); until Codex has drawn it, the page only names it.
 - They show on a kid's page and on its kind's page in the Dex, and small on the Dex's tiles. The words are in `art/data/friendship_v1.json`; none of them may hint at a recipe.
+
+## A garden of the player's own
+
+- **Decorations** are the player's to buy, place, move and put away (D-130), the seven a new garden starts with too. Twelve are for sale, from a daisy pot for 6 Materials to a rose pavilion for 2592; the same one can be bought again. A kind's **keepsake** comes with its fourth heart and is never sold.
+- Up to 40 stand in the garden at once. What is put away is kept, and costs nothing to place again. Nothing is ever sold back or lost.
+- **By hand:** a piece picked in the book, or tapped on the map while decorating, is dragged by the finger. Its outline on the ground is whole where it may stand and dashed where it may not, and the note at the bottom says why not. A purchase is paid when it is let go on free ground, not before. The last change can be taken back.
+- **Where it may stand:** clear of the plots and fields (bought or not), the brook, the cottage's way out, the scenery and the other pieces, with room for a kid to walk round and up to every seat. Kids on the new ground step aside; one that sat on the piece hops off.
+- Kids use what has a seat, wish for it, and earn hearts by it, wherever it stands. The numbers are in `balance.decorations`, the rules in `src/sim/decor.ts`.
 
 ## Economy
 
-- **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, names and Compendium respawns.
+- **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, decorations, names and Compendium respawns.
 - **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87 and all 98 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
 - **Buildings** (Materials, no timers):
 

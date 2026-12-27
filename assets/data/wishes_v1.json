@@ -39,6 +39,30 @@
       "swing": [
         "I’d like a turn on the swing. Up where the bees go!",
         "I want to sit on the swing and wave at the clouds."
+      ],
+      "toadstool": [
+        "I’d like to sit on the biggest spot on the toadstool.",
+        "I wonder if the toadstool is soft to sit on."
+      ],
+      "shell_pool": [
+        "I’d like a dip in the shell pool. Just up to here!",
+        "I want to sit in the shell pool and be a pearl."
+      ],
+      "rose_pavilion": [
+        "I’d love a seat in the rose pavilion. It smells lovely!",
+        "Can I sit in the rose pavilion? I’ll save you a spot."
+      ],
+      "deck_chair": [
+        "I’d like to sit in the deck chair and warm my toes.",
+        "I’d love to put my feet up in the stripy deck chair."
+      ],
+      "hay_wagon": [
+        "I want to sit on the hay wagon. I hope it tickles.",
+        "I’d like a whole bale to sit on in the hay wagon."
+      ],
+      "moon_cradle": [
+        "Can I sit in the moon cradle? I know a lullaby.",
+        "I’d like to try the blue cushion in the moon cradle."
       ]
     },
     "friend": [

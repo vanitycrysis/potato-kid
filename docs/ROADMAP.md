@@ -38,7 +38,8 @@ Beside these, whenever Claude has room: smoothness on the S26 Ultra (the hitch a
 
 ### 3. A garden of your own
 
-- The player buys decorations with Materials, places them where there is room, and moves them. The seven there now can be moved too.
+- The player buys decorations with Materials, places them where there is room, and moves them. The seven there now can be moved too. **Built** (OWN-GARDEN), with twelve in the shop; how it works is in `GAME.md`.
+- Each kind's keepsake, from its fourth heart, follows in batches (KEEPSAKES).
 - Some are only found: from friendship, visitors and trails.
 - The trophy map (D-064) belongs here, later.
 

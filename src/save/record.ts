@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 19;
+export const SAVE_SCHEMA = 20;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -258,6 +258,16 @@ export function validateState(state: unknown, content: Content): string[] {
     return kidIds.has(type) && !!o && whole(o.points) && typeof rest === 'object' && rest !== null && Object.entries(rest).every(([k, v]) => ['food', 'seat', 'name'].includes(k) && finite(v) && (v as number) > 0);
   };
   if (typeof fr !== 'object' || fr === null || Array.isArray(fr) || !Object.entries(fr).every(bondOk)) p.push('friendship is invalid');
+  // Decorations (D-130), only that they can be read: the game empties the place of one it no longer has.
+  const de = s.decor as Record<string, unknown> | undefined;
+  const placedOk = (raw: unknown) => {
+    const o = raw as Record<string, unknown> | null;
+    return o === null || (typeof o === 'object' && typeof o.id === 'string' && finite(o.x) && finite(o.y));
+  };
+  const placed = Array.isArray(de?.placed) ? (de.placed as unknown[]) : null;
+  const ownedOk = (o: unknown) => typeof o === 'object' && o !== null && !Array.isArray(o) && Object.values(o).every(whole);
+  if (!de || !placed?.every(placedOk) || !ownedOk(de.owned) || !Array.isArray(de.recent) || !de.recent.every((id) => typeof id === 'string') || (placed as ({ id: string } | null)[]).some((q) => q && placed.filter((r) => (r as { id: string } | null)?.id === q.id).length > ((de.owned as Record<string, number>)[q.id] ?? 0)))
+    p.push('decor is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');
 

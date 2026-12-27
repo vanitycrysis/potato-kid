@@ -233,6 +233,8 @@ def alias(name):
 
 
 shadows = []
+# The swing's are its own: it is the player's to move, as the other decorations are (D-130).
+under_swing = []
 # Moved a step aside: the bush left of the flower bench stood on the way to its left seat.
 ASIDE = {(322, 3804): (-17, 0)}
 for p in ns['PLACED']:
@@ -255,7 +257,9 @@ for p in ns['PLACED']:
     placed = mul((p['k'] * math.cos(math.radians(p['t'])), 0, 0, p['k'], 0, 0), ID)
     own = [(n, m, c, a) for n, m, c, a in parts if n != 'shade']
     for n, m, c, a in parts:
-        if n == 'shade':
+        if n == 'shade' and lib.get(at) == 'swing':
+            under_swing.append(['shade', r3(mul((p['k'], 0, 0, p['k'], 0, 0), m)), None, round(a, 3)])
+        elif n == 'shade':
             shadows.append(['shade', r3(mul((p['k'], 0, 0, p['k'], p['x'], p['y']), m)), None, round(a, 3)])
     kind = 'plant'
     if left:
@@ -419,8 +423,8 @@ for food in ('apple', 'berry_jam', 'cheese', 'cocoa', 'cracker', 'pickle', 'soup
 DEFS['crop_foot'] = o['e'](0, 5, 38, 8, '915133')
 for name, fn in (('bench', lambda: o['bench']()), ('flower_bench', lambda: o['bench'](True)), ('bird_bath', o['bath']), ('picnic_blanket', o['rug']), ('shallow_pond', lambda: o['pond'](1)), ('sitting_log', o['log'])):
     DEFS[name] = bare(fn())
-    for d in (d for d in decorations if d['definition'] == name):
-        shadows += shades(fn(), d['x'], d['y'], d['scale'])
+    under[name] = shades(fn())
+under['swing'] = under_swing
 # What swings, apart from what holds it.
 whole = bare(o['swing'](0))
 DEFS['swing'] = o['line']('M-193 0 l36 -264 35 260', o['D'], 21) + o['line']('M-193 0 l36 -264 35 260', o['H'], 11) + o['line']('M121 0 l36 -264 35 260', o['D'], 21) + o['line']('M121 0 l36 -264 35 260', o['H'], 11) + o['r'](-184, -278, 368, 27, 9, o['P']) + ''.join(o['dot'](q, -248, 7, o['H'], o['D']) for q in (-69, 69)) + expand(g(o['bed'](7), -206, -2, .39))
@@ -490,13 +494,31 @@ DEFS['drop'] = o['p']('M0 10 Q-15 -7 0 -9 Q14 -6 0 10Z', 'b5eff1', '447875', 2.6
 SEATS = {  # the ground point of a sitting kid about the decoration's own, and where it walks up from
     'bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=125, name='Bench'),
     # A bush grows by its left end: its kids come up from a little further off.
-    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Bench'),
+    'flower_bench': dict(solid=[-168, -92, 168, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -44), (98, -44)], up=146, name='Flower bench'),
     'bird_bath': dict(solid=[-88, -30, 88, 14], drop=[-150, -250, 150, 60], clip='decoration_splash', water=30, seats=[(0, -116)], up=92, name='Bird bath'),
     'picnic_blanket': dict(solid=[-172, -168, 172, 6], drop=[-185, -200, 185, 80], clip='decoration_sitting', seats=[(-98, -40), (98, -40)], up=125, name='Picnic blanket'),
     'shallow_pond': dict(solid=[-198, -196, 194, 2], drop=[-215, -240, 215, 70], clip='decoration_splash', water=32, seats=[(-98, -63), (98, -63)], up=125, name='Little pond'),
     'sitting_log': dict(solid=[-160, -70, 160, 8], drop=[-175, -200, 175, 80], clip='decoration_sitting', seats=[(-98, -62), (98, -62)], up=125, name='Fallen log'),
     'swing': dict(solid=[-196, -20, 196, 12], drop=[-190, -290, 190, 60], clip='decoration_sitting', seats=[(0, -40)], up=125, name='Swing'),
 }
+# The shop's and the friends' pieces (D-130): a drawing each about its own ground, and how it stands.
+import glob
+decor_data = json.load(open('../data/decorations_v1.json', encoding='utf-8-sig'))['pieces']
+drawn = {os.path.basename(f)[:-4]: open(f, encoding='utf-8-sig').read() for f in sorted(glob.glob('../src/decor/*.svg'))}
+assert set(drawn) == set(decor_data), set(drawn) ^ set(decor_data)
+for name, svg in drawn.items():
+    d = decor_data[name]
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', svg, re.S).group(1)
+    assert not re.search(r'<(?!/?(?:path|rect|ellipse|circle|line|g)\b)', inner), name
+    DEFS[name] = re.sub(r'\s*\n\s*', '', inner)
+    x, y, w, h = d['shadow']
+    under[name] = [['shade', r3((w / 32, 0, 0, h / 32, x, y)), None, 1.0]]
+    l, t, r, b = d['solid']
+    seats = [tuple(s) for s in d['seats']]
+    wet = 'water' in d
+    # Only what can be sat on takes a kid that is dropped there: over its seats, and a little round it.
+    SEATS[name] = dict(solid=[l, t, r, b], drop=[l - 17, min(s[1] for s in seats) - 150, r + 17, 70] if seats else [0, 0, 0, 0],
+                       clip='decoration_splash' if wet else 'decoration_sitting', seats=seats, up=125 if len(seats) > 1 else 92, name=d['name'], **({'water': d['water']} if wet else {}))
 swing = next(q for q in objects if q['kind'] == 'swing')
 swing['solid'] = []
 # Saves count decorations by place in this list: the six of the map before keep theirs.
@@ -587,7 +609,7 @@ play = dict(outlet=outlet, cottage=[-228, -118, 228, 8], camera=[1536, 2688], se
             bay=[-262, -262, 262, 7], farm=FARM, tub=[-164, -142, 164, 13])
 
 used = {q[0] for ob in objects for q in ob['parts']} | {f[0] for f in flat + glints + lilies} | {'shade'}
-keep = used | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}
+keep = used | set(drawn) | {n for n in DEFS if re.fullmatch(r'flower_\w{6}', n) is None and not n.startswith(('stem_', 'tuft_', 'bush_', 'tree_', 'fir', 'line_', 'fence_', 'rush', 'lily', 'rock', 'part'))}
 # Drawn at the zoom the map opens at, a world unit is under one pixel of the screen; the things
 # looked at up close keep every pixel, the woods and hedges a little less.
 SCALE = [(('tree', 'fir', 'bush'), .8), (('shade',), 1), (('disc',), 1), (('ripe_glow',), .5),

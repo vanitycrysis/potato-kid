@@ -48,10 +48,10 @@ export class Sheet {
     return s;
   }
 
-  /** The soft shadow of a plot, a field or the cottage, for the ground under every kid. */
-  shadow(of: keyof MapData['under']): Container {
+  /** The soft shadow of a plot, a field, the cottage or a decoration, for the ground under every kid. */
+  shadow(of: string): Container {
     const all = new Container({ eventMode: 'none' });
-    for (const [[a, , , d, x, y], alpha] of this.map.under[of]) {
+    for (const [[a, , , d, x, y], alpha] of this.map.under[of] ?? []) {
       const s = this.sprite('shade');
       s.position.set(x, y);
       s.scale.set(a, d);

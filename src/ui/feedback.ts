@@ -168,6 +168,7 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
     case 'full':
       return 'Garden is full. Make room for a kid.';
     case 'noRoom':
+      if (command === 'placeDecoration' || command === 'moveDecoration') return 'It doesn\'t fit there. Try more open ground.';
       // A ready plot's tap (D-088, §27.6).
       return command === 'harvest' ? 'No clear spot near the Garden. Try again after kids move.' : 'No clear spot by the Garden. Move a kid aside.';
     case 'locked':
@@ -206,6 +207,8 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
       return 'There are no bites of that food left. Grow more in a field.';
     case 'noCrop':
       return 'Choose a food for this field before assigning kids.';
+    case 'gardenFull':
+      return 'Your garden is full of decorations. Put one away first.';
     case 'fieldFull':
       return 'This field is full. Take a farming kid back, then try again.';
   }

@@ -1,3 +1,4 @@
+import type { DecorCommand } from './sim/decor';
 import type { WishState } from './sim/wishes';
 import type { Application } from 'pixi.js';
 import type { AudioPlayer } from './audio/player';
@@ -29,6 +30,10 @@ declare global {
       }[];
       discoveredRecipes: () => string[];
       wallet: () => { materials: number; potatokens: number };
+      /** The decorations by place (D-130); null: an empty one. */
+      garden: () => ({ id: string; x: number; y: number } | null)[];
+      /** What the player holds while decorating, and where. */
+      hand: () => { id: string; x: number; y: number } | null;
       /** Bites stored, by food (D-069). */
       pantry: () => Record<string, number>;
       /** What each bought field shows on the map: its food, crop stamps and kids on pads (D-069). */
@@ -60,7 +65,7 @@ declare global {
       /** Only with `?debug=1`: suspend, then resume as if `awayMs` passed; resolves after the save. */
       debugAway?: (awayMs: number) => Promise<void>;
       /** Only with `?debug=1`: sends a UI command straight to the sim (refusal tests). */
-      debugCommand?: (cmd: { type: 'upgrade'; building: 'garden' | 'capacity' | 'bias' | 'compendium' } | { type: 'plant'; kidIds: number[]; plot?: number } | { type: 'startGrowing'; plot: number } | { type: 'harvest'; plot: number } | { type: 'unplant'; plot: number; kidId: number } | { type: 'emptyPlot'; plot: number } | { type: 'unlockPlot' } | { type: 'feed'; kidId: number; food: string } | { type: 'name'; kidId: number; name: string | null } | { type: 'unlockField' } | { type: 'setFieldFood'; field: number; food: string } | { type: 'farm'; field: number; kidIds: number[] } | { type: 'unfarm'; field: number; kidId: number } | { type: 'emptyField'; field: number }) => void;
+      debugCommand?: (cmd: { type: 'upgrade'; building: 'garden' | 'capacity' | 'bias' | 'compendium' } | { type: 'plant'; kidIds: number[]; plot?: number } | { type: 'startGrowing'; plot: number } | { type: 'harvest'; plot: number } | { type: 'unplant'; plot: number; kidId: number } | { type: 'emptyPlot'; plot: number } | { type: 'unlockPlot' } | { type: 'feed'; kidId: number; food: string } | { type: 'name'; kidId: number; name: string | null } | { type: 'unlockField' } | { type: 'setFieldFood'; field: number; food: string } | { type: 'farm'; field: number; kidIds: number[] } | { type: 'unfarm'; field: number; kidId: number } | { type: 'emptyField'; field: number } | DecorCommand) => void;
       /**
        * Only with `?debug=1`: readies a plot to sprout this kid (rare tests) and, unless `wait`,
        * taps it (D-088), so the kid comes up at the next step.
@@ -183,6 +188,8 @@ export function installTestHooks(deps: TestHookDeps): void {
         held: k.held,
       })),
     discoveredRecipes: () => [...scene.game.state.discoveredRecipes],
+    garden: () => scene.game.state.decor.placed.map((d) => d && { ...d }),
+    hand: () => { const h = scene.decorating.hand; return h && { id: h.id, x: h.x, y: h.y }; },
     wallet: () => ({ materials: scene.game.state.materials, potatokens: scene.game.state.potatokens }),
     pantry: () => ({ ...scene.game.state.pantry }),
     fields: () => scene.fieldsShown,
@@ -262,7 +269,7 @@ export function installTestHooks(deps: TestHookDeps): void {
             scene.game.state.potatokens += amounts.potatokens ?? 0;
             for (const [food, n] of Object.entries(amounts.pantry ?? {})) scene.game.state.pantry[food] = (scene.game.state.pantry[food] ?? 0) + n;
           },
-          debugCommand: (cmd: { type: 'upgrade'; building: 'garden' | 'capacity' | 'bias' | 'compendium' } | { type: 'plant'; kidIds: number[]; plot?: number } | { type: 'startGrowing'; plot: number } | { type: 'harvest'; plot: number } | { type: 'unplant'; plot: number; kidId: number } | { type: 'emptyPlot'; plot: number } | { type: 'unlockPlot' } | { type: 'feed'; kidId: number; food: string } | { type: 'name'; kidId: number; name: string | null } | { type: 'unlockField' } | { type: 'setFieldFood'; field: number; food: string } | { type: 'farm'; field: number; kidIds: number[] } | { type: 'unfarm'; field: number; kidId: number } | { type: 'emptyField'; field: number }) => scene.command(cmd),
+          debugCommand: (cmd: { type: 'upgrade'; building: 'garden' | 'capacity' | 'bias' | 'compendium' } | { type: 'plant'; kidIds: number[]; plot?: number } | { type: 'startGrowing'; plot: number } | { type: 'harvest'; plot: number } | { type: 'unplant'; plot: number; kidId: number } | { type: 'emptyPlot'; plot: number } | { type: 'unlockPlot' } | { type: 'feed'; kidId: number; food: string } | { type: 'name'; kidId: number; name: string | null } | { type: 'unlockField' } | { type: 'setFieldFood'; field: number; food: string } | { type: 'farm'; field: number; kidIds: number[] } | { type: 'unfarm'; field: number; kidId: number } | { type: 'emptyField'; field: number } | DecorCommand) => scene.command(cmd),
         }
       : {}),
   };

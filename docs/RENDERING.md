@@ -10,7 +10,7 @@ The owner's direction: change nothing until the animation work has been seen on 
 
 - A kid's drawing is 256 px wide and is shown 180 world units wide. The map fits 1080 world units to the screen's width, so on a 412 CSS px phone a kid's canvas is about 69 CSS px at the zoom the map opens at, and about 34 at the furthest zoom (`ZOOM_MIN` 0.5).
 - The renderer draws at `min(devicePixelRatio, 2)` (`src/main.ts`), so those are 137 and 69 device px. At the furthest zoom the 7.5 px outline is sampled at about a quarter of its drawn size.
-- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 48 MiB now, D-127). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
+- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 56 MiB now, D-132). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
 - Antialiasing is off (`antialias: false`). That only affects geometry edges, not textures, so it is not part of this.
 
 This is an inference from the settings. Nobody has seen it on the device yet.
@@ -44,4 +44,4 @@ Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each on
 - **Faces:** what of a robin hides a kid's face is read from its drawn pixels, wings and all. A robin that is away has a cover without width, so no kid is checked against it (that alone was half of what the robins cost).
 - A robin comes from past the edge of the screen and leaves over it. Where nobody looks, it is simply there or gone.
 
-With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). Seen in the same test, before and after: one frame of about 55 ms some 13 seconds after the start (about 13 ms at full speed), not yet looked into.
+With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). The frame of about 55 ms seen some 13 seconds after the start was Pixi making its shader for larger graphics when the first kid got into the water; `warmGraphics` in `scene.ts` makes it while the game loads.

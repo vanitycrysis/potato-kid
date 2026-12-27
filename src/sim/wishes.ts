@@ -193,10 +193,10 @@ export class Wishes {
     const wants: Want[] = [];
     const food = this.ctx.content.personality[kid.type]?.favouriteFood;
     if (food) wants.push({ kind: 'food', food });
-    const seats = this.sites.filter((_, i) => here?.site !== i);
+    const seats = this.sites.filter((s, i) => s.slots.length > 0 && here?.site !== i);
     if (seats.length) wants.push({ kind: 'seat', site: this.pick(seats).id });
     const friends = [...new Set(this.ctx.state.world.kids.map((k) => k.type))].filter((t) => t !== kid.type);
-    if (friends.length) wants.push({ kind: 'friend', type: this.pick(friends) });
+    if (friends.length && this.sites.some((s) => s.slots.length > 1)) wants.push({ kind: 'friend', type: this.pick(friends) });
     if (!kid.name && this.ctx.state.materials >= this.ctx.content.balance.naming.price) wants.push({ kind: 'name' });
     const can = wants.filter((w) => this.possible(w, kids));
     const fresh = can.filter((w) => !open.some((o) => o.want.kind === w.kind));
