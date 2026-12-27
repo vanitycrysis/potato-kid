@@ -1,6 +1,5 @@
 import { takeGround, type SimContext } from './context';
-import { way } from './decor';
-import { standsIn } from './space';
+import { blocks } from './decor';
 import type { Clue } from './wishes';
 import type { Command, GameEvent, RejectReason } from './game';
 import type { Rng } from './rng';
@@ -206,7 +205,7 @@ export class Visitors {
 
   private inWay(spot: number): boolean {
     const mine = this.ground(spot);
-    return this.sites.some((s) => s.slots.some((q) => way(q.path).some((p) => standsIn(mine, p.x, p.y))));
+    return this.sites.some((s) => blocks(mine, s));
   }
 
   private ground(spot: number): Obstacle {

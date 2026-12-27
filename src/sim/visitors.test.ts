@@ -274,6 +274,25 @@ describe('where they stand', () => {
     expect(solids(game(undefined, one.persisted(), 3, [VISITOR_PLACE.spots[0]!]))).toEqual([]);
   });
 
+  it('gives up its ground for a seat that Undo puts back beside it (Codex review)', () => {
+    const g = only('dell');
+    g.state.materials = 1e6;
+    run(g, { type: 'placeDecoration', id: 'deck_chair', x: 1360, y: 1580, buy: true });
+    const site = g.state.decor.placed.findIndex((p) => p?.id === 'deck_chair');
+    run(g, { type: 'storeDecoration', site });
+    g.state.visitors.wait = 0.05;
+    g.step([], 0.1);
+    expect(g.state.visitors.here).toMatchObject({ spot: 0 });
+    expect(solids(g)).toHaveLength(1);
+    expect(run(g, { type: 'undoDecoration' }).map((e) => e.type)).toContain('decorationUndone');
+    expect(solids(g)).toEqual([]);
+    expect(solids(only('dell', 3)).length + solids(game(undefined, g.persisted())).length).toBe(0);
+    // It is still there, and goes as any other does.
+    run(g, to('dell', 'pass'));
+    g.step([], staySeconds);
+    expect(g.state.visitors.here).toBeNull();
+  });
+
   it('a save keeps the guest, its terms and its ground; a guest the game no longer has is gone', () => {
     const g = only('dell');
     wait(g, firstSeconds);
