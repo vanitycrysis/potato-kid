@@ -1,367 +1,425 @@
 import type { KidId } from '../content/types';
-import type { Rng } from '../sim/rng';
-import type { Aim, EnemyDef, FriendDef, Part, TrailDef } from './types';
+import type { Act, Aim, FoeDef, Part, TrailDef } from './types';
 
-// One stop of a trail: four friends against whoever waits there (D-131). It runs by itself, in
-// steps; the player's part is when an ability goes off. Pure: the same start, seed and taps give the
-// same fight, which is what the simulator and the time away rely on.
+// One stop of a trail: four friends against whoever waits there (D-131, D-137). It runs by itself in
+// ticks; the player's part is when a trick goes off. There is no chance in it: the same friends, the
+// same taps, the same fight, which is what time away, a saved fight and the simulator rely on.
 
-export interface Body {
-  id: number;
-  /** A kind of kid, or an enemy's. */
-  kind: string;
-  side: 'friend' | 'enemy';
-  energy: number;
-  most: number;
-  hit: number;
-  every: number;
-  /** Seconds until it hits. */
-  next: number;
-  stun: number;
-  slow: { by: number; left: number } | null;
-  burn: { rate: number; left: number } | null;
-  shield: { amount: number; left: number } | null;
-  boost: { by: number; left: number } | null;
-  bounce: { share: number; left: number } | null;
-  guard: number;
-  muddled: boolean;
-  /** Friends: how full the ability is, 0 to 1, and since when it has been full. */
-  charge: number;
-  full: number;
-  /** Enemies: seconds left of gathering for a big hit; whether it is in its shell; the clock of each trick. */
-  gather: number | null;
-  shut: boolean;
-  clocks: number[];
-  called: number;
-}
-
-export type BattleEvent =
-  | { type: 'hit'; from: number; to: number; amount: number; big: boolean; blocked: boolean }
-  | { type: 'heal'; from: number; to: number; amount: number }
-  | { type: 'ability'; who: number }
-  | { type: 'pair'; who: [number, number]; result: KidId }
-  | { type: 'part'; from: number; to: number; part: Part['do'] }
-  | { type: 'gather'; who: number; seconds: number }
-  | { type: 'foiled'; who: number }
-  | { type: 'shell'; who: number; shut: boolean }
-  | { type: 'came'; who: number }
-  | { type: 'down'; who: number }
-  | { type: 'over'; won: boolean };
-
-/** What the player tapped: a friend's ability, or the move of the pair. */
-export type Tap = number | 'pair';
-
-export interface BattleState {
-  bodies: Body[];
-  time: number;
-  /** The pair who have a move at this stop, and what they make. */
-  pair: { who: [number, number]; result: KidId } | null;
-  paired: boolean;
-  tapped: number;
-  over: 'won' | 'lost' | null;
-}
+export const TICK = 0.1;
+const EPS = 1e-6;
 
 export interface Member {
   kind: KidId;
   tier: number;
   hearts: number;
-  /** Its energy as it arrives, as a share. */
-  energy: number;
 }
 
-const body = (id: number, kind: string, side: Body['side'], d: { energy: number; hit: number; every: number }, k: { energy: number; hit: number }): Body => ({
-  id, kind, side,
-  energy: d.energy * k.energy, most: d.energy * k.energy, hit: d.hit * k.hit, every: d.every, next: d.every,
-  stun: 0, slow: null, burn: null, shield: null, boost: null, bounce: null, guard: 0, muddled: false,
-  charge: 0, full: 0, gather: null, shut: false, clocks: [], called: 0,
-});
+export interface Body {
+  id: number;
+  kind: string;
+  friend: boolean;
+  energy: number;
+  most: number;
+  /** How much its hits are worth, and a friend's trick: 1 for a stranger's, and for a foe at the first stop. */
+  power: number;
+  /** Seconds until its next ordinary hit. */
+  tap: number;
+  stun: number;
+  slow: { by: number; left: number } | null;
+  shield: { amount: number; left: number } | null;
+  haste: { by: number; left: number } | null;
+  /** Friends: seconds of charge gathered, for how long it has been ready, and whether it was used here. */
+  charge: number;
+  ready: number;
+  used: boolean;
+  /** Foes: their own clock, when each act and the shell is due on it, and whether they gather now or hide. */
+  clock: number;
+  due: number[];
+  telling: boolean;
+  shut: number;
+  shellDue: number;
+}
+
+export type Cause = 'tap' | 'trick' | 'pair' | 'back' | Act['do'];
+
+export type BattleEvent =
+  | { type: 'hit'; from: number; to: number; amount: number; kept: number; cause: Cause }
+  | { type: 'heal'; from: number; to: number; amount: number }
+  /** `echo`: whose trick it was. */
+  | { type: 'trick'; who: number; echo?: KidId }
+  | { type: 'pair'; who: [number, number]; result: KidId }
+  /** A foe, or foes together, gather themselves. `at`: the friend it is aimed at, if one alone. */
+  | { type: 'warning'; foes: number[]; act: Act['do']; seconds: number; at: number | null }
+  | { type: 'stopped'; who: number }
+  | { type: 'shell'; who: number; shut: boolean }
+  | { type: 'part'; to: number; part: 'stun' | 'slow' | 'shield' | 'haste' | 'reflect' }
+  /** The foes stand in another order. */
+  | { type: 'moved'; who: number }
+  | { type: 'down'; who: number }
+  | { type: 'over'; won: boolean };
+
+export interface Warning {
+  act: Act;
+  left: number;
+  at: number | null;
+}
+
+/** The two who move together, and what they would make. */
+export interface Pair {
+  who: [KidId, KidId];
+  result: KidId;
+}
+
+const RANK: Record<Act['do'], number> = { jump: 2, pour: 1, throw: 0, bounce: 0 };
 
 export class Battle {
-  readonly state: BattleState;
+  /** Friends first, from the back of their file to the front; then the foes as they came. */
+  readonly bodies: Body[];
+  /** The foes from the nearest to the furthest, by id. */
+  line: number[];
+  ticks = 0;
+  warning: Warning | null = null;
+  over: 'won' | 'lost' | null = null;
+  paired = false;
+  private readonly pair: { ids: [number, number]; result: KidId } | null;
+  private tapped = -Infinity;
+  private later: { at: number; from: number; amount: number }[] = [];
+  private reflect: { left: number; amount: number; heal: number; from: number } | null = null;
+  private last: { kind: KidId; parts: Part[] } | null = null;
 
   constructor(
     private readonly def: TrailDef,
     team: readonly Member[],
-    private readonly stop: number,
-    private readonly rng: Rng,
-    /** What two kinds make, if the player has found it. */
-    makes: (a: KidId, b: KidId) => KidId | null,
+    stop: number,
+    pair: Pair | null,
   ) {
     const { rules } = def;
-    const bodies = team.map((m, i) => {
-      const k = 1 + rules.heart * m.hearts + rules.tier * (m.tier - 1);
-      const b = body(i, m.kind, 'friend', def.friends[m.kind]!, { energy: k, hit: k });
-      b.energy *= m.energy;
-      // They don't all hit at once.
-      b.next = b.every * (0.4 + 0.2 * i);
-      return b;
+    const fresh = { stun: 0, slow: null, shield: null, haste: null, charge: 0, ready: 0, used: false, clock: 0, telling: false, shut: 0 };
+    const friends = team.map((m, i): Body => {
+      const tier = Math.min(rules.tier.most, rules.tier.each * (m.tier - 1));
+      const energy = rules.energy * (1 + rules.heart.energy * m.hearts + tier);
+      return { ...fresh, id: i, kind: m.kind, friend: true, energy, most: energy, power: 1 + rules.heart.power * m.hearts + tier, tap: rules.tap.first * (i + 1), due: [], shellDue: Infinity };
     });
-    this.state = { bodies, time: 0, pair: null, paired: false, tapped: -Infinity, over: null };
-    for (const kind of def.stops[stop]!) this.come(kind);
-    const pairs: NonNullable<BattleState['pair']>[] = [];
-    for (let a = 0; a < team.length; a++)
-      for (let b = a + 1; b < team.length; b++) {
-        const result = makes(team[a]!.kind, team[b]!.kind);
-        if (result) pairs.push({ who: [a, b], result });
-      }
-    // Another pair at each stop, in turn.
-    this.state.pair = pairs[stop % pairs.length] ?? null;
+    const foes = def.stops[stop]!.foes.map(([kind, energy], i): Body => {
+      const f = def.foes[kind]!;
+      return { ...fresh, id: team.length + i, kind, friend: false, energy, most: energy, power: 1 + rules.grow * stop, tap: f.tap?.every ?? Infinity, due: f.acts.map((a) => a.first), shellDue: f.shell?.first ?? Infinity };
+    });
+    this.bodies = [...friends, ...foes];
+    this.line = foes.map((f) => f.id);
+    const ids = pair?.who.map((k) => team.findIndex((m) => m.kind === k));
+    this.pair = pair && ids!.every((i) => i >= 0) ? { ids: ids as [number, number], result: pair.result } : null;
   }
 
+  get time(): number {
+    return this.ticks * TICK;
+  }
+
+  /** The friends who are awake, from the back to the front. */
   get friends(): Body[] {
-    return this.state.bodies.filter((b) => b.side === 'friend');
+    return this.bodies.filter((b) => b.friend && b.energy > 0);
   }
 
-  /** Those still up, from the front to the back. */
-  up(side: Body['side']): Body[] {
-    const list = this.state.bodies.filter((b) => b.side === side && b.energy > 0);
-    return side === 'friend' ? list : [...list.filter((b) => !this.enemy(b).back), ...list.filter((b) => this.enemy(b).back)];
+  /** The foes still up, from the nearest to the furthest. */
+  get foes(): Body[] {
+    return this.line.map((i) => this.bodies[i]!).filter((b) => b.energy > 0);
   }
 
-  enemy(b: Body): EnemyDef {
-    return this.def.enemies[b.kind]!;
+  foe(b: Body): FoeDef {
+    return this.def.foes[b.kind]!;
   }
 
-  friend(b: Body): FriendDef {
-    return this.def.friends[b.kind]!;
-  }
-
-  /** Whether the pair's move can be tapped now. */
-  get pairReady(): boolean {
-    const { pair, paired, time, over, bodies } = this.state;
-    return !over && !!pair && !paired && time >= this.def.rules.pair.after && pair.who.every((i) => bodies[i]!.energy > 0 && bodies[i]!.stun <= 0);
+  /** How full a friend's trick is, 0 to 1. */
+  charged(i: number): number {
+    const b = this.bodies[i]!;
+    return Math.min(1, b.charge / this.def.friends[b.kind]!.charge);
   }
 
   ready(i: number): boolean {
-    const b = this.state.bodies[i];
-    return !this.state.over && !!b && b.side === 'friend' && b.energy > 0 && b.stun <= 0 && b.charge >= 1;
+    const b = this.bodies[i];
+    return !this.over && !!b?.friend && b.energy > 0 && this.charged(i) >= 1 - EPS;
   }
 
-  step(dt: number, taps: readonly Tap[] = []): BattleEvent[] {
-    const s = this.state;
+  /** One tick; `taps`: the friends whose tricks the player used. */
+  step(taps: readonly number[] = []): BattleEvent[] {
     const events: BattleEvent[] = [];
-    if (s.over) return events;
+    if (this.over) return events;
     const { rules } = this.def;
-    s.time += dt;
-    for (const t of taps) {
-      if (t === 'pair' ? !this.pairReady : !this.ready(t)) continue;
-      s.tapped = s.time;
-      if (t === 'pair') this.pairMove(events);
-      else this.use(s.bodies[t]!, events);
+    this.ticks++;
+    for (const b of this.bodies) this.wear(b);
+    for (const i of taps)
+      if (this.ready(i)) {
+        this.tapped = this.time;
+        this.use(this.bodies[i]!, events);
+      }
+    const patience = this.time - this.tapped < rules.tapLasts ? rules.patienceTapped : rules.patience;
+    for (const b of this.friends) {
+      if (this.over) break;
+      b.charge += TICK;
+      if (!this.ready(b.id)) continue;
+      b.ready += TICK;
+      if (b.ready > patience + EPS) this.use(b, events);
     }
-    const patience = s.time - s.tapped < rules.tapLasts ? rules.patienceTapped : rules.patience;
-    if (this.pairReady && s.time >= rules.pair.after + patience) this.pairMove(events);
-    // A copy: help that is called has its first turn in the next step.
-    for (const b of [...s.bodies]) if (b.energy > 0 && !s.over) this.turn(b, dt, patience, events);
-    if (!s.over && s.time >= rules.longest) this.end(false, events);
+    for (const l of this.later.filter((x) => this.time >= x.at - EPS)) this.healWeakest(l.from, l.amount, events);
+    this.later = this.later.filter((x) => this.time < x.at - EPS);
+    if (this.reflect && (this.reflect.left -= TICK) <= EPS) {
+      const { from, heal } = this.reflect;
+      this.reflect = null;
+      this.healWeakest(from, heal, events);
+    }
+    if (!this.over) this.foesTurn(events);
+    const harder = Math.max(0, Math.floor((this.time - rules.long.after) / rules.long.every + EPS));
+    for (const b of [...this.friends, ...this.foes]) this.ordinary(b, harder, events);
     return events;
   }
 
-  private turn(b: Body, dt: number, patience: number, events: BattleEvent[]): void {
-    for (const k of ['slow', 'burn', 'shield', 'boost', 'bounce'] as const) {
+  /** What was put on somebody wears off. */
+  private wear(b: Body): void {
+    for (const k of ['slow', 'shield', 'haste'] as const) {
       const e = b[k];
-      if (!e) continue;
-      if (k === 'burn') this.lose(b, (e as { rate: number }).rate * Math.min(dt, e.left), events);
-      e.left -= dt;
-      if (e.left <= 1e-9) b[k] = null;
+      if (e && (e.left -= TICK) <= EPS) b[k] = null;
     }
-    if (b.energy <= 0) return;
-    b.guard = Math.max(0, b.guard - dt);
-    if (b.stun > 0) {
-      b.stun = Math.max(0, b.stun - dt);
+  }
+
+  private speed(b: Body): number {
+    return b.friend ? 1 + (b.haste?.by ?? 0) : 1 - (b.slow?.by ?? 0);
+  }
+
+  private ordinary(b: Body, harder: number, events: BattleEvent[]): void {
+    if (this.over || b.energy <= 0 || b.stun > EPS || b.telling || b.shut > EPS) return;
+    const tap = b.friend ? this.def.rules.tap : this.foe(b).tap;
+    if (!tap || ('alone' in tap && tap.alone && this.foes.length > 1)) return;
+    b.tap -= TICK * this.speed(b);
+    if (b.tap > EPS) return;
+    b.tap += tap.every;
+    const to = b.friend ? this.foes[0] : this.friends.at(-1);
+    if (to) this.hit(b, to, tap.amount * b.power + harder, 'tap', events);
+  }
+
+  private foesTurn(events: BattleEvent[]): void {
+    for (const b of this.foes) {
+      if (b.stun > EPS) {
+        b.stun -= TICK;
+        continue;
+      }
+      const by = TICK * this.speed(b);
+      b.clock += by;
+      const { shell } = this.foe(b);
+      if (!shell) continue;
+      if (b.shut > EPS) {
+        b.shut -= by;
+        if (b.shut <= EPS) events.push({ type: 'shell', who: b.id, shut: false });
+      } else if (b.clock >= b.shellDue - EPS) {
+        b.shut = shell.seconds;
+        b.shellDue += shell.every;
+        events.push({ type: 'shell', who: b.id, shut: true });
+      }
+    }
+    const w = this.warning;
+    if (w) {
+      const tellers = this.foes.filter((b) => b.telling);
+      w.left -= TICK * Math.max(0, ...tellers.map((b) => this.speed(b)));
+      if (!tellers.length) this.warning = null;
+      else if (w.left <= EPS) {
+        this.warning = null;
+        for (const b of tellers) {
+          b.telling = false;
+          this.act(b, w, events);
+        }
+      }
+    }
+    if (!this.warning && !this.over) this.gather(events);
+  }
+
+  /** The next to gather itself, one kind at a time: the biggest first, and nothing that would run into it. */
+  private gather(events: BattleEvent[]): void {
+    const foes = this.foes.filter((b) => b.stun <= EPS && b.shut <= EPS);
+    let best: { b: Body; i: number; act: Act } | null = null;
+    for (const b of foes)
+      this.foe(b).acts.forEach((act, i) => {
+        if (b.clock < b.due[i]! - EPS || (act.do === 'pour' && this.foes.length < 2)) return;
+        const bigger = this.foes.some((o) => this.foe(o).acts.some((a, k) => RANK[a.do] > RANK[act.do] && o.due[k]! < o.clock + act.tell - EPS));
+        if (!bigger && (!best || RANK[act.do] > RANK[best.act.do])) best = { b, i, act };
+      });
+    if (!best) return;
+    const { b, i, act } = best as { b: Body; i: number; act: Act };
+    // The peas bounce together.
+    const together = foes.filter((o) => o.kind === b.kind && o.clock >= o.due[i]! - EPS);
+    for (const o of together) {
+      o.telling = true;
+      o.due[i] = Math.max(o.due[i]! + act.every, o.clock);
+    }
+    const at = act.do === 'throw' ? (this.friends[0]?.id ?? null) : act.do === 'bounce' ? (this.friends.at(-1)?.id ?? null) : null;
+    this.warning = { act, left: act.tell, at };
+    events.push({ type: 'warning', foes: together.map((o) => o.id), act: act.do, seconds: act.tell, at });
+  }
+
+  private act(b: Body, w: Warning, events: BattleEvent[]): void {
+    if (this.over || b.energy <= 0) return;
+    const { act } = w;
+    if (act.do === 'pour') {
+      const other = this.weakest(this.foes.filter((o) => o !== b));
+      if (other) this.heal(b.id, other, act.amount, events);
       return;
     }
-    const time = dt * (1 - (b.slow?.by ?? 0));
-    if (b.side === 'friend') {
-      b.charge = Math.min(1, b.charge + time / this.friend(b).ability.seconds);
-      if (b.charge >= 1) {
-        b.full += dt;
-        if (b.full >= patience) this.use(b, events);
-      }
-    } else if (this.trick(b, time, events)) return;
-    b.next -= time;
-    if (b.next > 0) return;
-    b.next += b.every;
-    this.strike(b, 1, false, events);
-  }
-
-  /** An enemy's tricks; true: it has no ordinary hit now. */
-  private trick(b: Body, time: number, events: BattleEvent[]): boolean {
-    let busy = false;
-    this.enemy(b).tricks.forEach((t, i) => {
-      if (t.do === 'call') {
-        while (b.called < t.at.length && b.energy <= b.most * t.at[b.called]!) {
-          b.called++;
-          for (let n = 0; n < t.count; n++) events.push({ type: 'came', who: this.come(t.who).id });
-        }
-        return;
-      }
-      if (t.do === 'gather' && b.gather !== null) {
-        busy = true;
-        b.gather -= time;
-        if (b.gather > 0) return;
-        b.gather = null;
-        this.strike(b, t.power, t.all ?? false, events);
-        return;
-      }
-      b.clocks[i] = (b.clocks[i] ?? 0) + time;
-      if (t.do === 'shell') {
-        if (b.clocks[i]! >= (b.shut ? t.shut : t.out)) {
-          b.clocks[i] = 0;
-          b.shut = !b.shut;
-          events.push({ type: 'shell', who: b.id, shut: b.shut });
-        }
-        busy ||= b.shut;
-      } else if (b.clocks[i]! >= t.every) {
-        b.clocks[i] = 0;
-        if (t.do === 'gather') {
-          b.gather = t.seconds;
-          busy = true;
-          events.push({ type: 'gather', who: b.id, seconds: t.seconds });
-        } else {
-          const to = this.weakest('enemy');
-          if (to) this.heal(b, to, t.share, events);
-        }
-      }
-    });
-    return busy;
-  }
-
-  private strike(b: Body, power: number, all: boolean, events: BattleEvent[]): void {
-    const other = b.side === 'friend' ? 'enemy' : 'friend';
-    const own = b.muddled;
-    b.muddled = false;
-    let to = this.up(other);
-    if (own) {
-      const beside = this.up(b.side).filter((o) => o !== b);
-      to = [beside[0] ?? b];
-    } else if (!all) {
-      const aim = b.side === 'friend' ? 'front' : this.enemy(b).aim;
-      const guard = to.find((o) => o.guard > 0);
-      to = guard ? [guard] : aim === 'front' ? to.slice(0, 1) : aim === 'back' ? to.slice(-1) : to.length ? [to[this.rng.int(0, to.length - 1)]!] : [];
+    if (act.do === 'jump') {
+      for (const f of this.friends) this.hit(b, f, act.amount * b.power, 'jump', events);
+      return;
     }
-    for (const o of to) this.hit(b, o, b.hit * power, power > 1, events);
+    const aimed = w.at === null ? undefined : this.bodies[w.at];
+    const to = aimed && aimed.energy > 0 ? aimed : act.do === 'throw' ? this.friends[0] : this.friends.at(-1);
+    if (!to) return;
+    if (act.do === 'throw' && this.reflect) {
+      const { from, amount } = this.reflect;
+      this.reflect = null;
+      this.hit(this.bodies[from]!, b, amount, 'back', events);
+    } else this.hit(b, to, act.amount * b.power, act.do, events);
   }
 
-  private hit(from: Body, to: Body, amount: number, big: boolean, events: BattleEvent[]): void {
-    if (to.energy <= 0 || this.state.over) return;
-    let n = amount * (1 + (from.boost?.by ?? 0));
-    if (to.shut) n *= this.shellOf(to);
-    if (to.bounce && from !== to) {
-      const back = n * to.bounce.share;
-      n -= back;
-      events.push({ type: 'hit', from: to.id, to: from.id, amount: back, big: false, blocked: false });
-      this.lose(from, back, events);
-    }
+  private hit(from: Body, to: Body, amount: number, cause: Cause, events: BattleEvent[]): void {
+    if (this.over || to.energy <= 0) return;
+    const n = amount * (to.shut > EPS ? this.foe(to).shell!.takes : 1);
     const kept = Math.min(to.shield?.amount ?? 0, n);
-    if (to.shield && kept > 0) {
-      to.shield.amount -= kept;
-      if (to.shield.amount <= 1e-9) to.shield = null;
+    if (to.shield && (to.shield.amount -= kept) <= EPS) to.shield = null;
+    events.push({ type: 'hit', from: from.id, to: to.id, amount: n - kept, kept, cause });
+    to.energy = Math.max(0, to.energy - (n - kept));
+    if (to.energy > EPS) return;
+    Object.assign(to, { energy: 0, charge: 0, ready: 0, telling: false, shut: 0, shield: null, slow: null, haste: null, stun: 0 });
+    events.push({ type: 'down', who: to.id });
+    if (!this.foes.length || !this.friends.length) {
+      this.over = this.foes.length ? 'lost' : 'won';
+      events.push({ type: 'over', won: this.over === 'won' });
     }
-    events.push({ type: 'hit', from: from.id, to: to.id, amount: n - kept, big, blocked: kept >= n || to.shut });
-    this.lose(to, n - kept, events);
   }
 
-  private shellOf(b: Body): number {
-    for (const t of this.enemy(b).tricks) if (t.do === 'shell') return t.takes;
-    return 1;
+  private heal(from: number, to: Body, amount: number, events: BattleEvent[]): void {
+    const n = Math.min(amount, to.most - to.energy);
+    to.energy += n;
+    events.push({ type: 'heal', from, to: to.id, amount: n });
   }
 
-  private lose(b: Body, amount: number, events: BattleEvent[]): void {
-    if (b.energy <= 0) return;
-    b.energy = Math.max(0, b.energy - amount);
-    if (b.energy > 1e-9) return;
-    b.energy = 0;
-    b.gather = null;
-    b.charge = 0;
-    b.full = 0;
-    events.push({ type: 'down', who: b.id });
-    if (!this.up('enemy').length) this.end(true, events);
-    else if (!this.up('friend').length) this.end(false, events);
+  private healWeakest(from: number, amount: number, events: BattleEvent[]): void {
+    const to = this.weakest([...this.friends].reverse());
+    if (to && !this.over) this.heal(from, to, amount, events);
   }
 
-  private heal(from: Body, to: Body, share: number, events: BattleEvent[]): void {
-    const amount = Math.min(to.most * share, to.most - to.energy);
-    to.energy += amount;
-    events.push({ type: 'heal', from: from.id, to: to.id, amount });
+  private weakest(of: Body[]): Body | undefined {
+    return of.reduce<Body | undefined>((a, b) => (!a || b.energy / b.most < a.energy / a.most - EPS ? b : a), undefined);
   }
 
-  private end(won: boolean, events: BattleEvent[]): void {
-    if (this.state.over) return;
-    this.state.over = won ? 'won' : 'lost';
-    events.push({ type: 'over', won });
-  }
-
-  private come(kind: string): Body {
-    const { grow } = this.def.rules;
-    const b = body(this.state.bodies.length, kind, 'enemy', this.def.enemies[kind]!, { energy: 1 + grow.energy * this.stop, hit: 1 + grow.hit * this.stop });
-    b.next = b.every * (0.5 + 0.5 * this.rng.next());
-    this.state.bodies.push(b);
-    return b;
-  }
-
-  private weakest(side: Body['side']): Body | undefined {
-    return this.up(side).reduce<Body | undefined>((a, b) => (!a || b.energy / b.most < a.energy / a.most ? b : a), undefined);
-  }
-
-  private aimed(b: Body, aim: Aim): Body[] {
-    const enemies = this.up('enemy');
-    if (aim === 'self') return [b];
-    if (aim === 'friends') return this.up('friend');
-    if (aim === 'first') return this.up('friend').slice(0, 1);
-    if (aim === 'weakest') return [this.weakest('friend') ?? b];
-    if (aim === 'all') return enemies;
-    if (aim === 'back') return enemies.slice(-1);
-    if (aim === 'backTwo') return enemies.slice(-2);
-    const threat = aim === 'threat' ? enemies.filter((e) => e.gather !== null).sort((p, q) => p.gather! - q.gather!)[0] : undefined;
-    return threat ? [threat] : enemies.slice(0, 1);
+  private aimed(aim: Aim): Body[] {
+    const { foes } = this;
+    if (aim === 'all') return foes;
+    if (aim === 'others') return foes.slice(1);
+    if (aim === 'back') return foes.slice(-1);
+    return aim === 'warning' && foes.some((b) => b.telling) ? foes.filter((b) => b.telling).slice(0, 1) : foes.slice(0, 1);
   }
 
   private use(b: Body, events: BattleEvent[]): void {
-    b.charge = 0;
-    b.full = 0;
-    events.push({ type: 'ability', who: b.id });
-    // Aimed before anything falls: a hit that fells the first doesn't send the rest elsewhere.
-    const aimed = new Map<Aim, Body[]>();
-    for (const p of this.friend(b).ability.parts) {
-      const aim: Aim = 'to' in p ? p.to : 'self';
-      if (!aimed.has(aim)) aimed.set(aim, this.aimed(b, aim));
-      for (const o of aimed.get(aim)!) if (o.energy > 0 && !this.state.over) this.part(b, o, p, events);
+    let { parts } = this.def.friends[b.kind]!;
+    const echo = parts.find((p) => p.do === 'echo');
+    if (echo) {
+      const { last } = this;
+      parts = last ? last.parts.map((p) => scaled(p, echo.share)) : [{ do: 'heal', to: 'friends', amount: echo.heal }];
+      events.push(last ? { type: 'trick', who: b.id, echo: last.kind } : { type: 'trick', who: b.id });
+    } else {
+      this.last = { kind: b.kind, parts };
+      events.push({ type: 'trick', who: b.id });
     }
+    Object.assign(b, { charge: 0, ready: 0, used: true });
+    this.parts(b, parts.map((p) => scaled(p, b.power, false)), events);
+    const { pair } = this;
+    if (pair && !this.paired && !this.over && pair.ids.every((i) => this.bodies[i]!.used && this.bodies[i]!.energy > 0)) this.together(pair, events);
   }
 
-  private part(b: Body, o: Body, p: Part, events: BattleEvent[]): void {
-    if (p.do !== 'hit' && p.do !== 'heal') events.push({ type: 'part', from: b.id, to: o.id, part: p.do });
-    if (p.do === 'hit') this.hit(b, o, b.hit * p.power, true, events);
-    else if (p.do === 'heal') this.heal(b, o, p.share, events);
-    else if (p.do === 'burn') o.burn = { rate: (b.hit * p.power * (1 + (b.boost?.by ?? 0))) / p.seconds, left: p.seconds };
-    else if (p.do === 'shield') o.shield = { amount: Math.max(o.shield?.amount ?? 0, o.most * p.share), left: p.seconds };
-    else if (p.do === 'boost') o.boost = { by: p.by, left: p.seconds };
-    else if (p.do === 'bounce') o.bounce = { share: p.share, left: p.seconds };
-    else if (p.do === 'slow') o.slow = { by: p.by, left: p.seconds };
-    else if (p.do === 'guard') o.guard = p.seconds;
-    else if (p.do === 'muddle') o.muddled = true;
-    else {
-      if (p.do === 'stun') o.stun = Math.max(o.stun, p.seconds);
-      else o.next += p.seconds;
-      if (o.gather !== null) {
-        o.gather = null;
-        events.push({ type: 'foiled', who: o.id });
+  private parts(b: Body, parts: Part[], events: BattleEvent[]): void {
+    // Aimed before anything falls: a first one that goes down doesn't send the rest elsewhere.
+    const aims = new Map<Aim, Body[]>((['front', 'back', 'warning', 'others', 'all'] as const).map((a) => [a, this.aimed(a)]));
+    const alone = this.foes.length < 2;
+    for (const p of parts) {
+      if (this.over) return;
+      const at = 'to' in p && p.do !== 'heal' ? aims.get(p.to)!.filter((o) => o.energy > 0) : [];
+      if (p.do === 'hit') for (const o of at) this.hit(b, o, p.amount, 'trick', events);
+      else if (p.do === 'roll') aims.get('all')!.forEach((o, i) => this.hit(b, o, p.amounts[Math.min(i, p.amounts.length - 1)]!, 'trick', events));
+      else if (p.do === 'stun') for (const o of at) this.stun(o, p.seconds, events);
+      else if (p.do === 'slow') {
+        if (p.alone && !alone) continue;
+        for (const o of at) {
+          o.slow = { by: p.by, left: p.seconds };
+          events.push({ type: 'part', to: o.id, part: 'slow' });
+        }
+      } else if (p.do === 'shoo' || p.do === 'fetch') {
+        const o = aims.get(p.do === 'shoo' ? 'front' : 'back')![0];
+        if (!o || o.energy <= 0) continue;
+        if (!alone) {
+          const rest = this.line.filter((i) => i !== o.id);
+          this.line = p.do === 'shoo' ? [...rest, o.id] : [o.id, ...rest];
+          this.stop(o, events);
+          events.push({ type: 'moved', who: o.id });
+        }
+        if (p.do === 'fetch' && this.foe(o).acts.some((a) => a.do === 'throw')) this.stun(o, p.stun, events);
+      } else if (p.do === 'heal') {
+        if (p.after) this.later.push({ at: this.time + p.after, from: b.id, amount: p.amount });
+        else if (p.to === 'weakest') this.healWeakest(b.id, p.amount, events);
+        else for (const f of this.friends) this.heal(b.id, f, p.amount, events);
+      } else if (p.do === 'shield') this.shield(p.amount, p.seconds, events);
+      else if (p.do === 'haste')
+        for (const f of this.friends) {
+          f.haste = { by: p.by, left: p.seconds };
+          if (f !== b) f.charge += p.charge;
+          events.push({ type: 'part', to: f.id, part: 'haste' });
+        }
+      else if (p.do === 'reflect') {
+        this.reflect = { left: p.seconds, amount: p.amount, heal: p.heal, from: b.id };
+        events.push({ type: 'part', to: b.id, part: 'reflect' });
       }
     }
   }
 
-  private pairMove(events: BattleEvent[]): void {
-    const s = this.state;
-    const { who, result } = s.pair!;
-    const { power, stun } = this.def.rules.pair;
-    s.paired = true;
-    events.push({ type: 'pair', who, result });
-    const [a, b] = [s.bodies[who[0]]!, s.bodies[who[1]]!];
-    for (const o of this.up('enemy')) {
-      this.hit(a, o, a.hit * power, true, events);
-      this.hit(b, o, b.hit * power, true, events);
-      if (o.energy > 0) this.part(a, o, { do: 'stun', to: 'all', seconds: stun }, events);
+  private shield(amount: number, seconds: number, events: BattleEvent[]): void {
+    for (const f of this.friends) {
+      f.shield = { amount: Math.max(amount, f.shield?.amount ?? 0), left: Math.max(seconds, f.shield?.left ?? 0) };
+      events.push({ type: 'part', to: f.id, part: 'shield' });
     }
   }
+
+  private stun(o: Body, seconds: number, events: BattleEvent[]): void {
+    o.stun = Math.max(o.stun, seconds);
+    events.push({ type: 'part', to: o.id, part: 'stun' });
+    this.stop(o, events);
+  }
+
+  /** What it was gathering for is off. */
+  private stop(o: Body, events: BattleEvent[]): void {
+    if (!o.telling) return;
+    o.telling = false;
+    if (!this.foes.some((f) => f.telling)) this.warning = null;
+    events.push({ type: 'stopped', who: o.id });
+  }
+
+  private together(pair: { ids: [number, number]; result: KidId }, events: BattleEvent[]): void {
+    this.paired = true;
+    events.push({ type: 'pair', who: pair.ids, result: pair.result });
+    const by = this.bodies[pair.ids[0]]!;
+    const { pairs, moves } = this.def;
+    const move = moves[pair.result]!;
+    for (const o of move === 'all' ? this.foes : this.foes.slice(0, 1)) this.hit(by, o, pairs[move].hit, 'pair', events);
+    if (this.over) return;
+    if (move === 'shield') this.shield(pairs.shield.shield, pairs.shield.seconds, events);
+    else if (move === 'heal') for (const f of this.friends) this.heal(by.id, f, pairs.heal.heal, events);
+  }
+}
+
+/** A part so many times as strong; `times`: what it does for a time too. */
+function scaled(p: Part, by: number, times = true): Part {
+  const t = times ? by : 1;
+  if (p.do === 'hit') return { ...p, amount: p.amount * by };
+  if (p.do === 'roll') return { ...p, amounts: p.amounts.map((a) => a * by) };
+  if (p.do === 'heal') return { ...p, amount: p.amount * by };
+  if (p.do === 'shield') return { ...p, amount: p.amount * by, seconds: p.seconds * t };
+  if (p.do === 'stun') return { ...p, seconds: p.seconds * t };
+  if (p.do === 'slow') return { ...p, seconds: p.seconds * t };
+  if (p.do === 'fetch') return { ...p, stun: p.stun * t };
+  if (p.do === 'haste') return { ...p, seconds: p.seconds * t, charge: p.charge * t };
+  if (p.do === 'reflect') return { ...p, amount: p.amount * by, heal: p.heal * by, seconds: p.seconds * t };
+  return p;
 }
