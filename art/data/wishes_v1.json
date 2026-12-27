@@ -39,6 +39,18 @@
       "swing": [
         "I’d like a turn on the swing. Up where the bees go!",
         "I want to sit on the swing and wave at the clouds."
+      ],
+      "toadstool": [
+        "I’d like to sit on the biggest spot on the toadstool.",
+        "Can I try the toadstool? It looks so soft."
+      ],
+      "shell_pool": [
+        "I’d like a dip in the shell pool. Just up to here!",
+        "I want to sit in the shell pool and be a pearl."
+      ],
+      "rose_pavilion": [
+        "I’d love a seat in the rose pavilion. Smells lovely!",
+        "Can I sit in the rose pavilion? I’ll save you a spot."
       ]
     },
     "friend": [
