@@ -739,12 +739,21 @@ export class MapScene {
     this.stepOnce(0);
   }
 
+  /** The garden goes on unseen: births, fusions and arrivals there are not acted out later (Codex review, #179). */
+  private get away(): boolean {
+    return this.trail?.on ?? false;
+  }
+
   /** Shows the trail in the garden's place, or the garden again. */
   watchTrail(on: boolean): void {
     if (!this.trail || on === this.trail.on) return;
     this.cancelDrag();
-    if (on) this.trail.open();
-    else this.trail.close();
+    if (on) {
+      this.trail.open();
+      // What was still coming to an end in the garden has ended when the player is back.
+      for (const id of [...this.arriving.keys()]) this.arrived(id);
+      for (const g of this.ghosts.splice(0)) g.view.destroy();
+    } else this.trail.close();
     for (const c of this.app.stage.children) if (c !== this.trail.root) c.renderable = !on;
   }
 
@@ -2065,9 +2074,9 @@ export class MapScene {
   private handle(e: GameEvent): void {
     switch (e.type) {
       case 'spawned':
-        this.addView(e.kid, (v) => (e.source === 'sprout' ? v.play('spawn') : this.arrive(v, e.kid)));
+        this.addView(e.kid, (v) => void (this.away || (e.source === 'sprout' ? v.play('spawn') : this.arrive(v, e.kid))));
         // A rare or special newborn's burst, once it is on the map (GUI_MVP §15.5).
-        if (e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
+        if (!this.away && e.source === 'sprout' && (this.game.isRare(e.kid.type) || this.game.isSpecial(e.kid.type))) this.rareLayer.born(e.kid.id);
         break;
       case 'planted': {
         // Gone from the sim and the map at once (GUI_MVP §15.5: no ghost or wave); its plot
@@ -2078,7 +2087,7 @@ export class MapScene {
       }
       case 'unplanted':
         // Back from a plot by the Garden (D-074), as a sprout comes up; no burst.
-        this.addView(e.kid, (v) => v.play('spawn'));
+        this.addView(e.kid, (v) => void (this.away || v.play('spawn')));
         break;
       case 'farming':
         // Off the map, into its field, at once (GUI_MVP §22.1): the field draws it from now.
@@ -2101,10 +2110,11 @@ export class MapScene {
         const cue = { childDrawn: false };
         for (const p of e.parents) {
           if (this.drag?.kidId === p.id) this.endHeld();
-          this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
+          if (!this.away) this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
         }
         this.addView(e.child, (child) => {
           cue.childDrawn = true;
+          if (this.away) return;
           child.play(meet > 0 && this.art.rig.clips.fusion_child ? 'fusion_child' : 'spawn');
           child.startEffect('fusion');
           if (e.firstDiscovery) child.startEffect('discovery', meet);

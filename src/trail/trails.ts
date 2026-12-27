@@ -59,6 +59,8 @@ export const noTrail = (): TrailState => ({ team: [], pair: null, done: 0, stop:
 export const bagEmpty = (b: Bag): boolean => !b.materials && !b.clues && !b.seeds && !b.pieces.length && !Object.values(b.food).some((n) => n > 0);
 
 const TEAM = 4;
+/** How long they take to get up from a nap, in seconds. */
+export const WAKE = 0.5;
 
 export class Trails {
   /** The fight that is on. */
@@ -143,7 +145,8 @@ export class Trails {
       return;
     }
     if (c.act === 'again') {
-      if (s.leg === 'nap') this.leg('walk');
+      // They get up at once, and no later than they would have by themselves (Codex review, #179).
+      if (s.leg === 'nap') s.ticks = Math.max(s.ticks, Math.round((this.def.rules.nap - WAKE) / TICK));
       return;
     }
     if (c.act === 'take') {

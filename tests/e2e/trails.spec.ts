@@ -125,6 +125,34 @@ test('time away counts, the garden’s summary comes after the trail, and the sa
   expect((await trail(page)).state).toMatchObject({ team: before.team, done: before.done });
 });
 
+test('a warning that the game could not save leaves the way back and the bag free (Codex review, #179)', async ({ page }) => {
+  await start(page);
+  await walking(page);
+  await watch(page);
+  await page.evaluate(() => window.__PK__!.debugSaveStatus!({ unsaved: true, recovery: false, readOnly: false }));
+  const under = () => page.evaluate(() => document.querySelector('.trail-bar')!.getBoundingClientRect().top - document.querySelector('.banner')!.getBoundingClientRect().bottom);
+  await expect.poll(under).toBeGreaterThanOrEqual(0);
+  await page.locator('.trail-bar').getByRole('button', { name: 'Trail' }).tap();
+  await expect(page_(page, 'Bramble Lane')).toBeVisible();
+});
+
+test('what the garden did meanwhile is not acted out later (Codex review, #179)', async ({ page }) => {
+  await start(page);
+  await walking(page);
+  await watch(page);
+  const ghosts = await page.evaluate(async () => {
+    const pk = window.__PK__!;
+    const before = pk.kids().length;
+    // Side by side and touching: they fuse on the next step.
+    const one = pk.debugAdd!('plain', 1300, 3300, { body: 'round', scale: 1 });
+    const box = pk.kids().find((k) => k.id === one)!.box;
+    pk.debugAdd!('water', 1300 + (box.right - box.left) + 2, 3300, { body: 'round', scale: 1 });
+    for (let i = 0; i < 200 && pk.kids().length !== before + 1; i++) await new Promise((r) => setTimeout(r, 20));
+    return { fused: pk.kids().length === before + 1, ghosts: pk.ghosts!() };
+  });
+  expect(ghosts).toEqual({ fused: true, ghosts: 0 });
+});
+
 for (const [name, width, height] of [['a wide low screen', 844, 390], ['a small phone', 320, 568]] as const)
   test(`${name} shows all four tricks and the whole lane`, async ({ page }) => {
     await page.setViewportSize({ width, height });

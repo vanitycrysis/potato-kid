@@ -253,6 +253,21 @@ describe('the friends out on the trail', () => {
     }
   });
 
+  it('"Try again now" is never later than waiting, however long they have napped (Codex review, #179)', () => {
+    const wait = (napped: number, press: boolean) => {
+      const g = game();
+      g.step([walk()]);
+      const leg = (): string => g.state.trail.leg;
+      while (leg() !== 'nap') g.step([]);
+      steps(g, napped);
+      g.step(press ? [{ type: 'trail', act: 'again' }] : []);
+      let n = 0;
+      for (; leg() !== 'fight'; n++) g.step([]);
+      return n;
+    };
+    for (const napped of [0, 1, 2, 2.7]) expect(wait(napped, true), String(napped)).toBeLessThanOrEqual(Math.min(6, wait(napped, false)));
+  });
+
   it('after two tries without luck they begin anew, and a year away is quickly told', () => {
     const g = game();
     g.step([walk()]);

@@ -4,7 +4,7 @@ import type { KidId } from '../content/types';
 import type { Kid } from '../sim/world';
 import { defaultBox } from '../sim/world';
 import type { Battle, BattleEvent } from '../trail/battle';
-import type { TrailEvent, Trails } from '../trail/trails';
+import { WAKE, type TrailEvent, type Trails } from '../trail/trails';
 import { TICK } from '../trail/battle';
 import { Lane } from './lane';
 import { KidRigView } from './rigView';
@@ -441,7 +441,7 @@ export class TrailView {
     const line = battle?.line ?? this.foes.map((_, i) => i + 4);
     for (const [i, f] of this.friends.entries()) {
       const b = battle?.bodies[i];
-      const down = b ? b.energy <= 0 : now.leg === 'nap' ? now.ticks * TICK < this.trails.def.rules.nap - 0.5 : f.down && !walking;
+      const down = b ? b.energy <= 0 : now.leg === 'nap' ? now.ticks * TICK < this.trails.def.rules.nap - WAKE : f.down && !walking;
       if (f.down && !down) f.move('wake');
       f.down = down;
       f.energy = b ? b.energy / b.most : 1;
