@@ -10,7 +10,7 @@ The owner's direction: change nothing until the animation work has been seen on 
 
 - A kid's drawing is 256 px wide and is shown 180 world units wide. The map fits 1080 world units to the screen's width, so on a 412 CSS px phone a kid's canvas is about 69 CSS px at the zoom the map opens at, and about 34 at the furthest zoom (`ZOOM_MIN` 0.5).
 - The renderer draws at `min(devicePixelRatio, 2)` (`src/main.ts`), so those are 137 and 69 device px. At the furthest zoom the 7.5 px outline is sampled at about a quarter of its drawn size.
-- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 60 MiB now, D-135). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
+- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 64 MiB now, D-136). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
 - Antialiasing is off (`antialias: false`). That only affects geometry edges, not textures, so it is not part of this.
 
 This is an inference from the settings. Nobody has seen it on the device yet.
