@@ -71,7 +71,7 @@ describe('the trail’s words (D-137)', () => {
   });
 
   it('names each find', () => {
-    const line = (f: Parameters<typeof findLine>[0]) => findLine(f, words, () => 'Apple', () => 'Beetle cart');
-    expect([line({ food: 'apple' }), line({ materials: 1 }), line({ materials: 3 }), line({ piece: 'beetle_cart' })]).toEqual(['1 bite of apple', '1 Material', '3 Materials', 'Beetle cart']);
+    const line = (f: Parameters<typeof findLine>[0]) => findLine(f, words, () => 'Apple', () => 'Beetle cart', () => 'Fire Kid');
+    expect([line({ food: 'apple' }), line({ materials: 1 }), line({ materials: 3 }), line({ piece: 'beetle_cart' }), line({ kid: 'fire' })]).toEqual(['1 bite of apple', '1 Material', '3 Materials', 'Beetle cart', 'Fire Kid']);
   });
 });

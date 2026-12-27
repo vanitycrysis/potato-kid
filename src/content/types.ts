@@ -184,7 +184,7 @@ export interface WishBalance {
 /** Friendship with a kind of kid (D-130). */
 export interface FriendshipBalance {
   /** Points for its favourite food, another food, a seat on a decoration, a name, and a granted wish. */
-  points: { favourite: number; food: number; seat: number; name: number; wish: number };
+  points: { favourite: number; food: number; seat: number; name: number; wish: number; trail: number };
   /** Seconds before food, a seat or a name counts again for the same kind. */
   restSeconds: number;
   /** Points each heart takes, in all, rising. */

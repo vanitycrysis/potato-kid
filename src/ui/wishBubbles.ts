@@ -18,6 +18,7 @@ const REVEAL_MS = 200;
 export function wishIcon(want: Want): string {
   if (want.kind === 'food') return `icon_food_${want.food}`;
   if (want.kind === 'seat') return `icon_${want.site}`;
+  if (want.kind === 'trail') return 'icon_trail_wish';
   return want.kind === 'friend' ? 'icon_friend' : 'icon_name';
 }
 

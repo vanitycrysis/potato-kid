@@ -31,11 +31,11 @@ export function wishLine(content: Content, { kidId, want }: Pick<Wish, 'kidId' |
   if (want.kind === 'food') return choose(lines.food, by).replace('{food}', content.balance.feeding.foods.find((f) => f.id === want.food)?.name ?? want.food);
   if (want.kind === 'seat') return choose(lines.seat[want.site] ?? [], by);
   if (want.kind === 'friend') return choose(lines.friend, by).replace('{friend}', nameOf(content, want.type));
-  return choose(lines.name, by);
+  return choose(want.kind === 'trail' ? lines.trail : lines.name, by);
 }
 
 function wantKey(want: Want): string {
-  return want.kind === 'food' ? want.food : want.kind === 'seat' ? want.site : want.kind === 'friend' ? want.type : 'name';
+  return want.kind === 'food' ? want.food : want.kind === 'seat' ? want.site : want.kind === 'friend' ? want.type : want.kind;
 }
 
 /** The recipe a clue is about. */

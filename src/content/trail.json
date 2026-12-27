@@ -50,7 +50,8 @@
     "walk": 3.1,
     "nap": 2.9,
     "tries": 2,
-    "again": {"bite": 144, "material": 288, "seed": 48, "foods": ["apple", "berries"]},
+    "again": { "bite": 12, "materials": 1, "kid": 144, "waiting": 3, "tier": 2, "seed": 48, "foods": ["toast", "berry_jam", "berries", "apple", "carrot", "corn", "mushroom", "pickle", "cheese", "soup", "cocoa", "cracker"] },
+    "closer": 144,
     "seed": {"special": 0.03, "rare": 0.01}
   }
 }

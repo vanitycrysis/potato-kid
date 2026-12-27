@@ -155,6 +155,26 @@ describe('wishes come true (D-130)', () => {
     }
   });
 
+  it('the trail: its kind among the four as a stop is done, and only while it can walk (D-138)', () => {
+    const { g } = one({ kind: 'trail' });
+    g.state.discoveredKids = ['fire', 'water', 'plain', 'stone', 'snow'];
+    const walk = (team: string[]): Command => ({ type: 'trail', act: 'walk', team, pair: null });
+    const until = (n: number) => {
+      const events: GameEvent[] = [];
+      for (let i = 0; i < 6000 && events.filter((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone')).length < n; i++) events.push(...g.step([]));
+      return of(events, 'wishGranted').length;
+    };
+    g.step([walk(['water', 'plain', 'stone', 'snow'])]);
+    expect(until(1)).toBe(0);
+    g.step([walk(['water', 'plain', 'stone', 'fire'])]);
+    expect(until(1)).toBe(1);
+    // A kid whose kind can't walk there never wishes it.
+    const other = one({ kind: 'trail' }, 'baker');
+    other.g.state.discoveredKids = ['fire', 'water', 'plain', 'stone', 'baker'];
+    other.g.step([], 0.1);
+    expect(other.g.state.wishes.open.some((w) => w.want.kind === 'trail')).toBe(false);
+  });
+
   it('a name: any allowed one; clearing it is none', () => {
     const { kid, granted } = one({ kind: 'name' });
     expect(granted({ type: 'name', kidId: kid.id, name: null })).toBe(0);

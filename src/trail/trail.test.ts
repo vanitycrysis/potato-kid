@@ -4,8 +4,8 @@ import { pairKey } from '../content/validate';
 import { Game, type Command, type GameEvent } from '../sim/game';
 import { Battle, type BattleEvent, type Body, type Pair } from './battle';
 import { fight, member, pairsOf, timed, trail, watcher } from './play';
-import { bagEmpty, noTrail, type TrailEvent } from './trails';
-import type { Part, TrailDef } from './types';
+import { bagEmpty, emptyBag, noTrail, type TrailEvent } from './trails';
+import type { Find, Part, TrailDef } from './types';
 
 const T = trail;
 const FOUR = ['water', 'fire', 'plain', 'stone'];
@@ -281,6 +281,111 @@ describe('the friends out on the trail', () => {
     expect(performance.now() - from).toBeLessThan(4000);
     expect(g.state.trail.again).toBeGreaterThan(100_000);
     expect(g.state.trail.bag.food.apple).toBeGreaterThan(100);
+  });
+
+  /** Again and again at stops they win: nothing but what a stop done again gives. */
+  const around = (again: number, more: object = {}) => {
+    const g = game(undefined, 5);
+    g.step([walk()]);
+    Object.assign(g.state.trail, { done: T.stops.length, stop: 0, again, ...more });
+    const finds: Find[][] = [];
+    for (let i = 0; finds.length < 3 && i < 30_000; i++) for (const e of g.step([])) if (e.type === 'trail') for (const x of e.events) if (x.type === 'stopDone') finds.push(x.finds);
+    return { g, finds };
+  };
+
+  it('each stop done again gives one small thing: a Material, or once a round a bite, each time another (D-138)', () => {
+    const { g, finds } = around(10);
+    expect(finds).toEqual([[{ materials: 1 }], [{ food: T.rules.again.foods[0] }], [{ materials: 1 }]]);
+    expect(g.state.trail.bag).toMatchObject({ materials: 2, food: { [T.rules.again.foods[0]!]: 1 } });
+    expect(around(23).finds[0]).toEqual([{ food: T.rules.again.foods[1] }]);
+  });
+
+  it('now and then a low kid the player knows follows them home, while fewer than three wait (D-138)', () => {
+    const { kid, waiting } = T.rules.again;
+    const { g, finds } = around(kid - 1);
+    const who = (finds[0]![0] as { kid: string }).kid;
+    expect(g.state.discoveredKids).toContain(who);
+    expect(content.kids.find((k) => k.id === who)!.tier).toBe(1);
+    expect(g.state.trail.bag.kids).toEqual([who]);
+    // With three waiting, it is a bite.
+    expect(around(kid - 1, { bag: { ...emptyBag(), kids: Array(waiting).fill('fire') } }).finds[0]).toEqual([{ food: expect.any(String) }]);
+    // Each fourth is of the second tier, if the player knows one; never higher, nor a guest of the weather.
+    const tiers = new Set<number>();
+    for (let n = 1; n <= 24; n++) {
+      const all = game(undefined, 5);
+      all.state.discoveredKids = content.kids.map((k) => k.id);
+      all.step([walk()]);
+      Object.assign(all.state.trail, { done: T.stops.length, again: kid * n - 1 });
+      while (!all.state.trail.bag.kids.length) all.step([]);
+      const found = content.kids.find((k) => k.id === all.state.trail.bag.kids[0])!;
+      expect(found.special || found.rare || content.balance.weatherKids.kinds[found.id]).toBeFalsy();
+      tiers.add(found.tier);
+    }
+    expect([...tiers].sort()).toEqual([1, 2]);
+  });
+
+  it('they come home with the bag while there is room; the others wait in it, and nothing is lost (D-138)', () => {
+    const g = game(undefined, 1);
+    g.step([walk()]);
+    const full = g.capacity;
+    g.state.trail.bag = { ...emptyBag(), materials: 4, kids: ['fire', 'water', 'plain'] };
+    // Room for one only.
+    const some = new Game(content, options, 3).state.world.kids[0]!;
+    for (let i = 0; i < full - 1; i++) g.state.world.kids.push({ ...structuredClone(some), id: 10_000 + i, type: 'plain', x: 200 + 260 * (i % 7), y: 1800 + 260 * Math.floor(i / 7) });
+    const materials = g.state.materials;
+    const events = g.step([{ type: 'trail', act: 'take' }]);
+    expect(events.find((e) => e.type === 'bagTaken')).toMatchObject({ bag: { kids: ['fire'], materials: 4 } });
+    expect(events.filter((e) => e.type === 'spawned')).toMatchObject([{ source: 'trail', kid: { type: 'fire' } }]);
+    expect(g.state.world.kids).toHaveLength(full);
+    expect(g.state.materials).toBeGreaterThanOrEqual(materials + 4);
+    expect(g.state.trail.bag).toEqual({ ...emptyBag(), kids: ['water', 'plain'] });
+    // Now only kids wait, and there is no room: said, and nothing changes.
+    expect(g.step([{ type: 'trail', act: 'take' }])).toContainEqual({ type: 'rejected', command: 'trail', reason: 'full' });
+    expect(g.state.trail.bag.kids).toEqual(['water', 'plain']);
+  });
+
+  it('a stop whose decoration the player has not got gives it, however often it was done (D-138)', () => {
+    const at = T.stops.findIndex((s) => 'piece' in s.find);
+    const { piece } = T.stops[at]!.find as { piece: string };
+    const stand = { stop: at, team: FOUR, done: T.stops.length };
+    const g = game(undefined, 5);
+    g.step([walk()]);
+    Object.assign(g.state.trail, stand);
+    expect(g.trails!.found(at)).toBe(false);
+    const next = () => {
+      for (;;) for (const e of heard(g.step([]))) if (e.type === 'stopDone') return e;
+    };
+    expect(next()).toEqual({ type: 'stopDone', stop: at, first: true, finds: [{ piece }] });
+    // It lies in the bag, then in the store: never a second one.
+    expect(g.trails!.found(at)).toBe(true);
+    Object.assign(g.state.trail, { stop: at, leg: 'walk', ticks: 0 });
+    expect(next().first).toBe(false);
+    g.state.trail.bag = emptyBag();
+    g.state.decor.owned[piece] = 1;
+    Object.assign(g.state.trail, { stop: at, leg: 'walk', ticks: 0 });
+    expect(next().first).toBe(false);
+    expect(g.state.trail.bag.pieces).toEqual([]);
+    expect(g.state.trail.done).toBe(T.stops.length);
+  });
+
+  it('walking brings the four closer, and a heart gained away makes them stronger away (D-138)', () => {
+    const { closer } = T.rules;
+    const g = game();
+    g.step([walk()]);
+    g.state.trail.walked = closer - 1;
+    for (const k of FOUR) g.state.friendship[k] = { points: content.balance.friendship.hearts[0]! - 1, rest: {} };
+    const events: GameEvent[] = [];
+    while (g.state.trail.walked < closer) events.push(...g.step([]));
+    expect(events.filter((e) => e.type === 'heart').map((e) => (e as { kid: { type: string } }).kid.type)).toEqual(FOUR);
+    const away = game();
+    away.step([walk()]);
+    away.state.trail.walked = closer - 1;
+    for (const k of FOUR) away.state.friendship[k] = { points: content.balance.friendship.hearts[0]! - 1, rest: {} };
+    const here = game(JSON.parse(JSON.stringify(away.persisted())));
+    away.reconcile(away.state.accountedUntil + 1500 * 1000);
+    steps(here, 1500);
+    expect(away.state.trail).toMatchObject({ ...here.state.trail, spare: expect.any(Number) });
+    expect(away.trails!.hearts(FOUR[0]!)).toBe(1);
   });
 
   it('a save in the middle of a fight goes on with it, taps and all', () => {

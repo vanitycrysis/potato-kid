@@ -181,6 +181,11 @@ export function migrations(content: Content): Record<number, Migration> {
     22: (state) => ({ ...(state as object), weatherKids: { waiting: [], tried: {}, day: null } }),
     // Schema 24 (D-131): the trail, which nobody walks yet.
     23: (state) => ({ ...(state as object), trail: noTrail() }),
+    // Schema 25 (D-138): kids may follow the friends home, and stops done together count.
+    24: (state) => {
+      const s = state as { trail: { bag: object } };
+      return { ...s, trail: { ...s.trail, walked: 0, bag: { ...s.trail.bag, kids: [] } } };
+    },
   };
 }
 

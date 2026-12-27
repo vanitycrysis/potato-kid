@@ -41,6 +41,11 @@ export class Friendship {
     }
   }
 
+  /** A kind has walked the trail for a while (D-138): counted in stops, so it needs no rest. */
+  walked(kid: KidRef, events: GameEvent[]): void {
+    this.earn(kid, this.ctx.content.balance.friendship.points.trail, null, events);
+  }
+
   /** Time passes, here or away: what rests comes nearer to counting again. */
   advance(dt: number): void {
     for (const bond of Object.values(this.ctx.state.friendship)) {

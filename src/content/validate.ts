@@ -206,7 +206,7 @@ function validateFriendship(f: unknown): string[] {
   const { points, restSeconds, hearts } = f as Record<string, unknown>;
   const errors: string[] = [];
   const count = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v > 0;
-  for (const key of ['favourite', 'food', 'seat', 'name', 'wish']) if (!count((points as Record<string, unknown> | undefined)?.[key])) errors.push(`balance.friendship.points.${key} must be a whole number > 0`);
+  for (const key of ['favourite', 'food', 'seat', 'name', 'wish', 'trail']) if (!count((points as Record<string, unknown> | undefined)?.[key])) errors.push(`balance.friendship.points.${key} must be a whole number > 0`);
   if (typeof restSeconds !== 'number' || !Number.isFinite(restSeconds) || restSeconds <= 0) errors.push('balance.friendship.restSeconds must be > 0');
   if (!Array.isArray(hearts) || !hearts.length || !hearts.every((h, i) => count(h) && (i === 0 || h > hearts[i - 1]))) errors.push('balance.friendship.hearts must be rising whole numbers > 0');
   return errors;
