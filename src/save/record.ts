@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 25;
+export const SAVE_SCHEMA = 26;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -281,15 +281,23 @@ export function validateState(state: unknown, content: Content): string[] {
   if (!wk || !Array.isArray(wk.waiting) || !wk.waiting.every((t) => typeof t === 'string' && kidIds.has(t)) || new Set(wk.waiting).size !== wk.waiting.length || !ownedOk(wk.tried) || (wk.day !== null && !Number.isInteger(wk.day))) p.push('weatherKids is invalid');
   // The trail (D-131), only that it can be read: the game sends a team it no longer knows home.
   const tr = s.trail as Record<string, unknown> | undefined;
-  const bag = tr?.bag as Record<string, unknown> | undefined;
   const taps = tr?.taps;
+  const areKinds = (v: unknown) => Array.isArray(v) && v.every((k) => typeof k === 'string' && kidIds.has(k));
+  /** What each trail keeps, the one they are on and the others alike. */
+  const kept = (v: unknown) => {
+    const r = v as Record<string, unknown> | null | undefined;
+    const bag = r?.bag as Record<string, unknown> | undefined;
+    return !!r && ['done', 'stop', 'tries', 'again', 'lucky'].every((k) => whole(r[k])) && !!bag && ownedOk(bag.food) && ['materials', 'clues', 'seeds'].every((k) => whole(bag[k])) &&
+      Array.isArray(bag.pieces) && bag.pieces.every((k) => typeof k === 'string') && areKinds(bag.kids) && areKinds(bag.specials);
+  };
+  const nx = tr?.next as Record<string, unknown> | null | undefined;
   if (
     !tr || !Array.isArray(tr.team) || ![0, 4].includes(tr.team.length) || !tr.team.every((k) => typeof k === 'string' && kidIds.has(k)) || new Set(tr.team).size !== tr.team.length ||
     (tr.pair !== null && typeof tr.pair !== 'string') || !['walk', 'fight', 'nap'].includes(tr.leg as string) ||
-    !['done', 'stop', 'ticks', 'tries', 'again', 'lucky', 'walked', 'seeds'].every((k) => whole(tr[k])) || !atLeast0(tr.spare) ||
+    !kept(tr) || !['ticks', 'walked', 'seeds'].every((k) => whole(tr[k])) || !atLeast0(tr.spare) ||
     !Array.isArray(tr.hearts) || !tr.hearts.every(whole) || !Array.isArray(taps) || !taps.every((t) => Array.isArray(t) && t.length === 2 && t.every(whole)) ||
-    !bag || !ownedOk(bag.food) || !['materials', 'clues', 'seeds'].every((k) => whole(bag[k])) || !Array.isArray(bag.pieces) || !bag.pieces.every((k) => typeof k === 'string') ||
-    !Array.isArray(bag.kids) || !bag.kids.every((k) => typeof k === 'string' && kidIds.has(k))
+    typeof tr.where !== 'string' || typeof tr.rest !== 'object' || tr.rest === null || Array.isArray(tr.rest) || !Object.values(tr.rest).every(kept) || tr.where in tr.rest ||
+    (nx !== null && (typeof nx !== 'object' || typeof nx.where !== 'string' || !areKinds(nx.team) || (nx.team as string[]).length !== 4 || new Set(nx.team as string[]).size !== 4 || (nx.pair !== null && typeof nx.pair !== 'string')))
   ) p.push('trail is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');

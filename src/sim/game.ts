@@ -118,10 +118,13 @@ export type Command =
   /** To the visitor at the arch: see what it asks, make the trade or hand over the letter's wish, or send it on. */
   | { type: 'visitor'; who: string; act: 'ask' | 'deal' | 'pass' }
   /** The trail (D-131): who walks, from the back to the front, and what two of them make together. */
-  | { type: 'trail'; act: 'walk'; team: KidId[]; pair: KidId | null }
+  /** `where`: another trail, once the stop they are at is done with (D-139). */
+  | { type: 'trail'; act: 'walk'; team: KidId[]; pair: KidId | null; where?: string }
   /** A friend's trick, now; a nap cut short; the bag home. */
   | { type: 'trail'; act: 'trick'; friend: number }
-  | { type: 'trail'; act: 'again' | 'take' };
+  | { type: 'trail'; act: 'take'; where?: string }
+  /** `stay`: they don't go over to another trail after all. */
+  | { type: 'trail'; act: 'again' | 'stay' };
 
 /** Why a purchase or setting was refused; the UI explains it, and nothing changes. */
 export type RejectReason =
@@ -336,7 +339,7 @@ export type GameEvent =
   /** What happened on the trail in this step. */
   | { type: 'trail'; events: TrailEvent[] }
   /** The bag came home, with these clues. */
-  | { type: 'bagTaken'; bag: Bag; clues: Clue[] }
+  | { type: 'bagTaken'; where: string; bag: Bag; clues: Clue[] }
   | { type: 'visitorDone'; who: string; passed: boolean; gift: string | null; clue: Clue | null }
   | { type: 'earned'; potatokens: number; reason: 'discovery' | 'milestone' | 'wish' };
 
@@ -604,8 +607,8 @@ export class Game {
             this.friendship.walked({ id: this.state.world.kids.find((k) => k.type === type)?.id ?? -1, type }, events);
             this.decor?.keepsake(type);
           },
-          walkedAway: () => {
-            for (const kid of this.wishes.walkedAway()) {
+          walkedAway: (team) => {
+            for (const kid of this.wishes.walkedAway(team)) {
               this.friendship.wished(kid, []);
               this.decor?.keepsake(kid.type);
             }

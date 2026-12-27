@@ -38,8 +38,10 @@ export function warningLine(n: Names, battle: Battle): string {
   if (!warning || !foe) return '';
   const w = n.words.foes[foe.kind]!;
   // The second of a pair of landings, close behind the first.
-  const acts = n.def.foes[foe.kind]!.acts;
-  if (acts.length > 1 && warning.act.tell < acts[0]!.tell) return n.words.captions.second!;
+  const twice = n.def.foes[foe.kind]!.acts.filter((a) => a.do === warning.act.do);
+  if (twice.length > 1 && warning.act.tell < twice[0]!.tell) return n.words.captions.second!;
+  const own = w.tells?.[warning.act.do];
+  if (own) return own;
   const who = warning.act.do === 'throw' && warning.at !== null ? n.kid(battle.bodies[warning.at]!.kind) : '';
   const line = fill(w.tell, { who });
   return line.length <= LONGEST || !w.tellBack ? line : w.tellBack;
@@ -49,14 +51,15 @@ export function warningLine(n: Names, battle: Battle): string {
 export function adviceLine(n: Names, battle: Battle): string {
   const { warning } = battle;
   if (!warning) return '';
-  const advice = n.words.advice[warning.act.do] ?? {};
   const foes = battle.foes;
   const teller = foes.findIndex((f) => f.telling);
+  const own = n.words.foes[foes[teller]?.kind ?? '']?.advice?.[warning.act.do];
+  const advice = own ?? n.words.advice[warning.act.do] ?? {};
   const able = battle.friends.filter((b) => {
     if (!advice[b.kind]) return false;
-    // Shoo moves the first of them, Hose down the last: no help against another.
-    if (b.kind === 'wind' && (teller !== 0 || foes.length < 2)) return false;
-    if (b.kind === 'firefighter' && (teller !== foes.length - 1 || foes.length < 2)) return false;
+    // Some move the first of them (Shoo), some the last (Hose down): no help against another.
+    const moves = n.def.friends[b.kind]!.parts.flatMap((p) => (p.do === 'shoo' ? [0] : p.do === 'fetch' ? [foes.length - 1] : []));
+    if (moves.length && (!moves.includes(teller) || foes.length < 2)) return false;
     return n.def.friends[b.kind]!.charge - b.charge <= warning.left;
   });
   const best = able.sort((a, b) => b.charge / n.def.friends[b.kind]!.charge - a.charge / n.def.friends[a.kind]!.charge)[0];
@@ -114,5 +117,6 @@ export function findLine(f: Find, words: TrailWords, food: (id: string) => strin
   if ('clue' in f) return c.clue!;
   if ('seed' in f) return c.seed!;
   if ('kid' in f) return kid(f.kid);
+  if ('special' in f) return kid(f.special);
   return piece(f.piece);
 }

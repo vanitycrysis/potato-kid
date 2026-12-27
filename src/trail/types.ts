@@ -54,14 +54,34 @@ export interface FoeDef {
 
 export type PairMove = 'all' | 'big' | 'shield' | 'heal';
 
-/** What a stop gives. `kid`: one the player knows already, who comes home with the bag. */
-export type Find = { food: string } | { materials: number } | { clue: true } | { seed: true } | { piece: string } | { kid: KidId };
+/** What a stop gives. `kid`: one the player knows already, who comes home with the bag; `special`: one found nowhere else. */
+export type Find = { food: string } | { materials: number } | { clue: true } | { seed: true } | { piece: string } | { kid: KidId } | { special: KidId };
 
-export interface TrailDef {
-  friends: Record<KidId, FriendDef>;
+/** What the place itself does (D-139), by the fight's own clock: nothing slows it, stops it or sends it back. */
+export type Place =
+  /** A bubble closes round the nearest foe for a while: so much is spent on it first. */
+  | { do: 'bubble'; first: number; every: number; seconds: number; amount: number }
+  /** Two squares of the cloth grow hot, seen `tell` seconds before; then who stands on them (0: the back) loses energy. The pairs take turns. */
+  | { do: 'squares'; first: number; every: number; tell: number; amount: number; slots: number[][] };
+
+/** One trail: its place, who waits there and what is found. */
+export interface TrailPart {
+  id: string;
+  /** It opens when this one has been walked to its end; the first is there from the start. */
+  after?: string;
+  place?: Place;
   foes: Record<string, FoeDef>;
-  /** Who waits at each stop with how much energy, the nearest first, and what is found there. */
+  /** Who waits at each stop with how much energy, the nearest first, and what is found there. `special`: a kid found nowhere else, once. */
   stops: { foes: [string, number][]; find: Find }[];
+}
+
+/** One trail with the rules they all share: what a fight there needs. */
+export type TrailDef = TrailRules & TrailPart;
+/** All of them, in the order they open. */
+export type TrailSet = TrailRules & { trails: TrailPart[] };
+
+export interface TrailRules {
+  friends: Record<KidId, FriendDef>;
   /** By what two friends would make: what they do together. */
   moves: Record<KidId, PairMove>;
   pairs: { all: { hit: number }; big: { hit: number }; shield: { hit: number; shield: number; seconds: number }; heal: { hit: number; heal: number } };

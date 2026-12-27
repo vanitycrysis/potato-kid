@@ -91,7 +91,7 @@ export class TrailPages {
   /** A find's picture, about `size` px high. */
   prize(f: Find, size: number): HTMLElement {
     if ('piece' in f) return this.deps.picture(f.piece, [size * 1.5, size]);
-    if ('kid' in f) return portrait(kidRig!, f.kid, size, undefined, undefined, { sleeve: false });
+    if ('kid' in f || 'special' in f) return portrait(kidRig!, 'kid' in f ? f.kid : f.special, size, undefined, undefined, { sleeve: false });
     const name = 'food' in f ? `icon_food_${f.food}` : 'materials' in f ? 'icon_materials' : 'clue' in f ? 'icon_clue' : 'icon_lucky_seed';
     const pic = icon(name, '', 'trail-prize');
     pic.style.width = pic.style.height = `${size}px`;
@@ -100,7 +100,7 @@ export class TrailPages {
 
   /** A friend as it walks, `size` px across; a Rare without its sparkles, which would cover its hearts. */
   face(kind: KidId, size: number): HTMLElement {
-    const pic = portrait(kidRig!, kind, size, trailLook(kind, Object.keys(this.trails.def.friends)), undefined, { sleeve: false });
+    const pic = portrait(kidRig!, kind, size, trailLook(kind, Object.keys(this.trails.set.friends)), undefined, { sleeve: false });
     pic.classList.add('trail-face');
     return pic;
   }

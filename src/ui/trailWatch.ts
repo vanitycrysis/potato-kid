@@ -135,7 +135,7 @@ export class TrailWatch {
     for (const e of events) {
       if (e.type !== 'trail') continue;
       const { battle } = this.trails;
-      const fight = e.events.filter((x): x is Exclude<TrailEvent, { type: 'arrived' | 'stopDone' | 'napping' }> => x.type !== 'arrived' && x.type !== 'stopDone' && x.type !== 'napping');
+      const fight = e.events.filter((x): x is Exclude<TrailEvent, { type: 'arrived' | 'stopDone' | 'napping' | 'moved on' }> => x.type !== 'arrived' && x.type !== 'stopDone' && x.type !== 'napping' && x.type !== 'moved on');
       if (battle && fight.length) {
         const { cue, line } = saidOf(this.names, battle, this.trails.now.team, fight);
         this.say(now, cue, line);
