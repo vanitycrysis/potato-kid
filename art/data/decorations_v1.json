@@ -78,7 +78,7 @@
     },
     "keepsake_plain": {
       "name": "Beetle crossing",
-      "shadow": [0, -17, 62, 21],
+      "shadow": [-4, -22, 55, 19],
       "solid": [-52, -49, 52, 0],
       "seats": []
     },
@@ -90,7 +90,7 @@
     },
     "keepsake_water": {
       "name": "Duck prints",
-      "shadow": [0, -43, 61, 31],
+      "shadow": [-10, -40, 4, 2],
       "solid": [-56, -90, 56, 0],
       "seats": []
     },
@@ -186,14 +186,14 @@
     },
     "keepsake_kite": {
       "name": "Borrowed string",
-      "shadow": [0, -8, 52, 13],
+      "shadow": [0, -10, 46, 13],
       "solid": [-43, -36, 43, 0],
       "seats": []
     },
     "keepsake_hero": {
       "name": "Pantry medal",
-      "shadow": [0, -5, 34, 10],
-      "solid": [-20, -22, 20, 0],
+      "shadow": [24, -4, 24, 8],
+      "solid": [-24, -22, 41, 0],
       "seats": []
     },
     "keepsake_sundae": {
