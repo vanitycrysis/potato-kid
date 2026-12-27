@@ -74,6 +74,8 @@ export class WeatherView {
   private dryFor = Infinity;
   /** What jumping kids sent up this frame. */
   private readonly splashes: Mark[] = [];
+  /** How high the last kid in a puddle was, in world units. */
+  jumping = 0;
   private falling: { x: number; y: number; age: number; size: number }[] = [];
   private nextStar = 5;
   private stars = 0;
@@ -120,6 +122,7 @@ export class WeatherView {
     if (stands && this.water > 0.6 && this.amount.stars < 0.5 && this.puddles.some((p) => Math.hypot(p.x - x, 3 * (p.y - y)) < 95 * p.scale + 15)) {
       const j = jump(t, id);
       splash(x, y, half, j, this.splashes);
+      this.jumping = j.lift;
       return { lean: 0, squash: j.squash, lift: j.lift };
     }
     const gust = this.amount.breeze;
@@ -144,6 +147,11 @@ export class WeatherView {
   /** How full the puddles are, 0 to 1. */
   get wetness(): number {
     return this.water;
+  }
+
+  /** How many of each drawing are out. */
+  get inUse(): Record<string, number> {
+    return Object.fromEntries([...this.pool].map(([part, all]) => [part, all.filter((s) => s.visible).length]));
   }
 
   get puddleSpots(): readonly { x: number; y: number }[] {

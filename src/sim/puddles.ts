@@ -5,23 +5,26 @@ import type { World } from './world';
 // saved: a game opened again has kids that have yet to find their puddle.
 
 /** How near a kid notices one, how near its middle it stops, in world units. */
-const NOTICE = 420;
-const IN = 12;
-/** It gives up on one it can't reach after this long, plays for so long, and then leaves them be, in seconds. */
-const TRY = 9;
+const NOTICE = 600;
+const IN = 20;
+/** It gives up on one it can't reach after walking this long, plays for so long, and then leaves them be, in seconds. */
+const TRY = 14;
 const PLAY = 7.5;
 const ENOUGH = 75;
 
 export class Puddles {
   /** What each kid is at: on its way to a puddle, or past it for a while. */
-  private readonly at = new Map<number, { spot: number | null; left: number }>();
+  private readonly at = new Map<number, { spot: number | null; left: number; playing?: boolean }>();
 
   constructor(private readonly spots: readonly { x: number; y: number }[]) {}
 
   /** One step, before the kids walk. `wet`: whether there are puddles now. */
   step(world: World, wet: boolean, dt: number): void {
     if (!wet) return this.at.clear();
+    const resting = new Set(world.kids.filter((k) => k.activity.kind !== 'walk').map((k) => k.id));
     for (const [id, a] of this.at) {
+      // A rest on the way there doesn't count.
+      if (a.spot !== null && !a.playing && resting.has(id)) continue;
       a.left -= dt;
       if (a.left > 0) continue;
       if (a.spot === null) this.at.delete(id);
@@ -47,6 +50,7 @@ export class Puddles {
         kid.activity = { kind: 'pause', left: PLAY };
         // The puddle is its own until it walks on.
         a.left = PLAY;
+        a.playing = true;
       } else kid.heading = Math.atan2(s.y - kid.y, s.x - kid.x);
     }
   }

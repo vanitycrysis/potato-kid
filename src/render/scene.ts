@@ -1744,6 +1744,12 @@ export class MapScene {
     for (const c of this.kidLayer.children) if (c.label !== KID && c !== this.partnerMark && !lights.has(c) && c.tint !== tint) c.tint = tint;
   }
 
+  /** Test hook: the weather as it is drawn. */
+  get weatherShown(): { amount: Record<string, number>; wetness: number; lit: number; marks: Record<string, number>; puddles: { x: number; y: number }[]; jumping: number } | null {
+    const w = this.weather;
+    return w && { amount: { ...w.shown }, wetness: w.wetness, lit: w.lit, marks: w.inUse, puddles: w.puddleSpots.map(({ x, y }) => ({ x, y })), jumping: w.jumping };
+  }
+
   /** Where a robin finds somebody: every kid as it is drawn, walking out of the cottage or in the hand too. */
   private around(kids: readonly Hidden[]): { x: number; y: number }[] {
     const all: { x: number; y: number }[] = [...kids];
