@@ -239,8 +239,19 @@
   --frame: 140px;
   position: relative;
 }
-.kid-top.is-framed .kid-top-picture > .portrait {
+.kid-top.is-framed .kid-top-picture .portrait {
   transform: scale(0.88);
+}
+/* The gold takes the place of a Rare's sleeve: its stars would show from under the frame. */
+.is-framed .portrait-sleeve {
+  display: none;
+}
+.kid-top.is-framed:has(.portrait-wrap) {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+.kid-top.is-framed .portrait-wrap {
+  margin: 0 !important;
+  zoom: 1;
 }
 
 /* --- Over the garden -------------------------------------------------------------------------- */
