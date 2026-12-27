@@ -359,6 +359,9 @@ export class Sheets {
     const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : note ? NOTE_ROOM : HUD_ROOM));
     const room = w - ml - mr;
     // It is a little narrower than the book where there is room, before its words are counted.
+    // What the reader has scrolled, before anything is measured.
+    const tight = c.sheet.dataset.tight === 'true';
+    const before = { tight, scroll: tight ? c.sheet.scrollTop : c.body.scrollTop };
     const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : note ? Math.min(460, room - 10) : Math.min(600, room);
     c.sheet.style.width = `${width}px`;
     // A loose note ends where its words do, and lies a little below the middle of the garden.
@@ -368,7 +371,7 @@ export class Sheets {
     c.sheet.style.left = `${ml + (w - ml - mr - width) / 2}px`;
     c.sheet.style.bottom = `${sb + hidden + lift}px`;
     c.sheet.dataset.compact = String(compact);
-    this.fitBar(c);
+    this.fitBar(c, before);
     // Lists watching for visibility must re-target before the next intersection check, or
     // it measures against an element that no longer clips and loads everything.
     const root = this.scrollRoot;
@@ -399,11 +402,10 @@ export class Sheets {
    * search and every card. Then the bar scrolls with the body under a sticky header and
    * footer, so every control stays reachable (GUI_MVP §2 required-action visibility; Codex
    * review, PR #41). If even that leaves no room, the footer scrolls in the flow too, below
-   * the content (§15.3: "all in flow"; Codex review, PR #72).
+   * the content (§15.3: "all in flow"; Codex review, PR #72). `before`: how it was laid out and
+   * where the reader was in it, which stays (Codex review, #176).
    */
-  private fitBar(c: { sheet: HTMLElement; bar: HTMLElement; body: HTMLElement }): void {
-    const was = c.sheet.dataset.tight === 'true';
-    const scroll = was ? c.sheet.scrollTop : c.body.scrollTop;
+  private fitBar(c: { sheet: HTMLElement; bar: HTMLElement; body: HTMLElement }, before: { tight: boolean; scroll: number }): void {
     const header = c.sheet.querySelector<HTMLElement>(':scope > .sheet-header');
     const footer = c.sheet.querySelector<HTMLElement>(':scope > .sheet-footer');
     c.sheet.dataset.tight = 'false';
@@ -424,7 +426,8 @@ export class Sheets {
     // sticky header and footer, never under them (Codex review, PR #54).
     c.sheet.style.scrollPaddingTop = tight && !flow && header ? `${header.offsetHeight}px` : '';
     c.sheet.style.scrollPaddingBottom = tight && !flow && footer ? `${footer.offsetHeight}px` : '';
-    if (tight !== was) (tight ? c.sheet : c.body).scrollTop = scroll;
+    const scroller = tight ? c.sheet : c.body;
+    if (tight !== before.tight || scroller.scrollTop !== before.scroll) scroller.scrollTop = before.scroll;
   }
 
   /** The book comes up over the garden and settles. */
