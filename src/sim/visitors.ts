@@ -96,6 +96,7 @@ export class Visitors {
   /** One step, after everything else in it: a favour done in `events` counts, then time passes. */
   step(dt: number, events: GameEvent[]): void {
     const { here } = this.state;
+    if (here) this.keepGround(here.spot);
     if (here?.asked && here.left === null) {
       const { business } = this.guests[here.who]!;
       const did = events.some(
@@ -201,6 +202,18 @@ export class Visitors {
   /** On this spot whatever is there; in a seat's way it takes no ground, so kids still get to it (Codex review). */
   private settleOn(spot: number): void {
     if (!this.inWay(spot)) this.ctx.state.world.obstacles.push(this.ground(spot));
+  }
+
+  /**
+   * Whatever is placed, moved or put away meanwhile: it gives up its ground for a seat's way, and has
+   * it again, kids stepping aside, once that is clear (Codex review).
+   */
+  private keepGround(spot: number): void {
+    const { obstacles } = this.ctx.state.world;
+    const i = obstacles.findIndex((o) => o.what === 'visitor');
+    if (this.inWay(spot)) {
+      if (i >= 0) obstacles.splice(i, 1);
+    } else if (i < 0) takeGround(this.ctx, this.ground(spot));
   }
 
   private inWay(spot: number): boolean {
