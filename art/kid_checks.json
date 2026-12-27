@@ -47,6 +47,7 @@
   },
   "released": {},
   "joined": {
+    "flashlight": [["kid_flashlight_back_beam", "kid_flashlight_front_torch"]],
     "dandelion": [["kid_dandelion_front_clock", "kid_dandelion_front_fluff"]],
     "mushroom": [["kid_mushroom_front_stem", "kid_mushroom_front_cap"]],
     "wind": [["kid_wind_front_pole", "kid_wind_front_windsock"]],
@@ -92,5 +93,7 @@
   "under": {
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
   },
-  "mounted": {}
+  "mounted": {
+    "flashlight": ["kid_flashlight_back_beam"]
+  }
 }

@@ -4275,15 +4275,15 @@
               0.94
             ],
             "tall": [
-              0.87,
+              0.81,
               0.8
             ],
             "squat": [
-              1.06,
-              1
+              1.13,
+              0.75
             ],
             "bean": [
-              0.91,
+              1.16,
               1
             ]
           }
@@ -4293,6 +4293,34 @@
     "flashlight": {
       "status": "final",
       "components": [
+        {
+          "asset": "kid_flashlight_back_beam",
+          "status": "final",
+          "layer": "back",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            199,
+            172
+          ],
+          "fitByBody": {
+            "round": [
+              1,
+              1
+            ],
+            "tall": [
+              0.95,
+              0.94
+            ],
+            "squat": [
+              0.91,
+              0.93
+            ],
+            "bean": [
+              1,
+              1
+            ]
+          }
+        },
         {
           "asset": "kid_flashlight_front_torch",
           "status": "final",
