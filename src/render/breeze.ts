@@ -6,6 +6,10 @@
 const PERIOD = 4;
 const TRAVEL = 440;
 
+/** How much harder than on a clear day it blows (D-130): 1 is a clear day's. */
+let force = 1;
+export const blow = (k: number): void => void (force = k);
+
 /** One round of the wind, looked up instead of worked out for every corner of every leaf. */
 const STEPS = 1024;
 const table = Float32Array.from({ length: STEPS + 1 }, (_, i) => {
@@ -39,7 +43,7 @@ export function bend(kind: Plant, t: number, u: number, x = 0): number {
   const [lag, size, mass] = PLANTS[kind];
   const d = t - mass - lag * u;
   const load = breeze(d, x);
-  return size * u * (0.22 + 0.78 * u) * (load + 0.28 * u * (load - breeze(d - 0.22, x)));
+  return force * size * u * (0.22 + 0.78 * u) * (load + 0.28 * u * (load - breeze(d - 0.22, x)));
 }
 
 /** The lantern on its hook: radians. */

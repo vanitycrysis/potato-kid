@@ -108,10 +108,11 @@ describe('Applebrook as kids walk it (D-125)', () => {
     for (const id of Object.keys(content.balance.decorations.shop)) expect(Object.keys(seats), id).toContain(id);
   });
 
-  it('sells what is drawn at a price, and nothing the garden starts with', () => {
+  it('sells what is drawn at a price, but for gifts and what the garden starts with', () => {
     const { shop } = content.balance.decorations;
+    const gifts = new Set(Object.values(content.balance.visitors.guests).map((g) => g.gift));
     for (const d of map.decorations) expect(shop[d.definition], d.definition).toBeUndefined();
-    for (const id of Object.keys(map.play.seats)) if (!map.decorations.some((d) => d.definition === id) && !id.startsWith('keepsake_')) expect(shop[id], id).toBeGreaterThan(0);
+    for (const id of Object.keys(map.play.seats)) if (!map.decorations.some((d) => d.definition === id) && !id.startsWith('keepsake_') && !gifts.has(id)) expect(shop[id], id).toBeGreaterThan(0);
   });
 
   it('is one place: a kid can walk from the Garden to every seat', () => {

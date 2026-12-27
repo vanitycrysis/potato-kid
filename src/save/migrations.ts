@@ -169,6 +169,15 @@ export function migrations(content: Content): Record<number, Migration> {
     18: (state) => ({ ...(state as object), friendship: {} }),
     // Schema 20 (D-130): the seven decorations every garden had become the player's own, where they stood.
     19: (state) => ({ ...(state as object), decor: { owned: Object.fromEntries(FIRST_SEVEN.map((d) => [d.id, 1])), placed: FIRST_SEVEN.map((d) => ({ ...d })), recent: [] } }),
+    // Schema 21 (D-130): the garden's weather, which begins when the game next opens.
+    20: (state) => ({ ...(state as object), sky: null }),
+    // Schema 22 (D-130): visitors at the flower arch, on a random stream of their own.
+    21: (state) => {
+      const from = (state as { cosmeticRngState?: number }).cosmeticRngState ?? 0;
+      return { ...(state as object), visitorRngState: (from ^ 0x27d4eb2f) >>> 0, visitors: { here: null, wait: content.balance.visitors.firstSeconds, round: [], last: null, read: 0 } };
+    },
+    // Schema 23 (D-130): the kids of the weather, who begin to come now.
+    22: (state) => ({ ...(state as object), weatherKids: { waiting: [], tried: {}, day: null } }),
   };
 }
 

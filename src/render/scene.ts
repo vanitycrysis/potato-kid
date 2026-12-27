@@ -1,7 +1,7 @@
 import type { DecorCommand } from '../sim/decor';
 import { type Application, Container, type FederatedPointerEvent, Graphics, Rectangle, RenderTexture } from 'pixi.js';
-import type { FarmData, KidRig, MapData, WildData } from '../content/artData';
-import type { MapOptions } from '../content/artRules';
+import type { FarmData, KidRig, MapData, VisitorArt, WildData } from '../content/artData';
+import { VISITOR_PLACE, type MapOptions } from '../content/artRules';
 import type { Content, KidId } from '../content/types';
 import { Game, type Ambient, type Command, type GameEvent, type LookTable, type OfflineReport, type PersistedState } from '../sim/game';
 import { STEP, type Box, type Kid } from '../sim/world';
@@ -14,6 +14,10 @@ import { COTTAGE_FRONT, MapView } from './mapView';
 import type { Hidden } from './scenery';
 import { boilVariant } from './boil';
 import { Night } from './night';
+import type { Sky } from '../sim/weather';
+import { blow } from './breeze';
+import { roomAbove } from './weatherMarks';
+import { type WeatherData, WeatherView } from './weatherView';
 import { kidUnder } from './dropTarget';
 import { birdPlaces, BirdsView } from './birdsView';
 import { Decorating } from './decorating';
@@ -25,7 +29,11 @@ import type { HomeState } from './homeTarget';
 import { MapCamera } from './mapCamera';
 import { clipLength } from './presentation';
 import { marksDepth } from './marksDepth';
-import { KidRigView } from './rigView';
+import { KID, KidRigView } from './rigView';
+import { STEP_LOOK } from '../sim/weatherKids';
+import { StepView } from './stepView';
+import { VISITOR, VisitorView } from './visitorView';
+import { setWash, washAll } from './washed';
 
 /** Everything the scene needs from ChatGPT/Codex's art (D-036: the engine draws none itself). */
 export interface SceneArt {
@@ -44,6 +52,12 @@ export interface SceneArt {
   reducedMotion: boolean;
   /** Whether the kids' outlines boil (D-108); reduced motion always stills them. */
   boil: boolean;
+  /** The garden's weather (D-130): the player's own time of day, in ms from UTC, or one sky for good. None: always clear. */
+  sky?: number | Sky | undefined;
+  /** How the weather looks. */
+  weather?: WeatherData | undefined;
+  /** Who calls at the flower arch (D-130): with them, somebody does. */
+  visitors?: Record<string, VisitorArt> | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
@@ -168,6 +182,18 @@ export class MapScene {
   private readonly kidLayer = new Container({ sortableChildren: true });
   /** Night over the garden while a Rare is met (D-126): the popup says how dark. */
   readonly night: Night;
+  /** The weather on the map (D-130). */
+  private readonly weather: WeatherView | null;
+  /** When this sky began, and whether it follows rain. */
+  private readonly visitor: VisitorView | null;
+  /** The kid of the weather waiting in the cottage's door while the map is full (D-130). */
+  private readonly step: StepView;
+  /** Somebody came or went while the player was here. */
+  private visitorSeen = false;
+  private skySince: number | null = null;
+  private afterRain = false;
+  /** When the sky was last drawn, by the game's clock. */
+  private skySeen = 0;
   /** Reduced motion now: no wind, no water, no line boil. */
   private still: boolean;
   private readonly mapView: MapView;
@@ -216,6 +242,8 @@ export class MapScene {
    */
   private tap: { pointerId: number; x: number; y: number; t: number; view: string; wishing: number | null } | null = null;
   private readonly plotTapListeners = new Set<(plot: number) => void>();
+  private readonly visitorTapListeners = new Set<() => void>();
+  private readonly stepTapListeners = new Set<() => void>();
   private readonly fieldTapListeners = new Set<(field: number) => void>();
   private readonly workerTapListeners = new Set<(kidId: number) => void>();
   /**
@@ -282,10 +310,14 @@ export class MapScene {
         ambient: art.ambient,
         // A new game is accounted up to now (plan §3), never from the epoch.
         now: Date.now(),
+        ...(typeof art.sky === 'number' ? { skyOffset: art.sky } : {}),
+        puddles: art.weather?.puddles.map(([x, y]) => ({ x, y })) ?? [],
+        ...(art.visitors ? { visitors: VISITOR_PLACE } : {}),
       },
       seed,
       saved,
     );
+    if (typeof art.sky === 'string') this.game.weather.pin(art.sky);
     this.resident = new Set(Object.keys(content.balance.spawnWeights));
     this.targets = new DropTargets({
       game: this.game,
@@ -343,7 +375,30 @@ export class MapScene {
       this.still = e.matches;
       this.rareLayer.reducedMotion = e.matches;
     });
-    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer);
+    this.step = new StepView(
+      this.kidLayer,
+      this.mapView.cottage,
+      art.map.garden,
+      (kid) => {
+        if (art.textures.ready(kid.type)) return new KidRigView(kid, art.rig, art.textures.map, art.reducedMotion, art.wild);
+        // Asked again each frame until it is there: the loader keeps one load for each.
+        art.textures.ensure(kid.type).catch(() => {});
+        return null;
+      },
+      (type) => this.game.boxOf(STEP_LOOK, type),
+    );
+    this.visitor = art.visitors ? new VisitorView(sheet, art.visitors, this.kidLayer, this.mapView.ground.under, this.mapView.scenery) : null;
+    this.stepListeners.add((events) => {
+      if (events.some((e) => e.type === 'visitorCame' || e.type === 'visitorLeft')) this.visitorSeen = true;
+    });
+    const { water, brookHalf, glints } = art.map;
+    this.weather = art.weather
+      ? new WeatherView(art.weather, sheet, {
+          sites: glints.map(([, m]) => ({ x: m[4], y: m[5] })),
+          has: (x, y) => water.some(([wx, wy]) => Math.abs(wy - y) < 40 && Math.hypot(wx - x, wy - y) < 0.7 * brookHalf),
+        })
+      : null;
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), ...(this.weather ? [this.weather.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer, ...(this.weather ? [this.weather.above] : []));
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -432,6 +487,85 @@ export class MapScene {
 
   listenKidTap(fn: (kidId: number) => void): void {
     this.kidTapListeners.add(fn);
+  }
+
+  /** Calls `fn` when the visitor on the map is tapped (D-130). */
+  listenVisitorTap(fn: () => void): void {
+    this.visitorTapListeners.add(fn);
+  }
+
+  /** Calls `fn` when the kid waiting in the cottage's door is tapped (D-130). */
+  listenStepTap(fn: () => void): void {
+    this.stepTapListeners.add(fn);
+  }
+
+  /** Whether a press at (sx, sy) is on the kid in the door: at least 44 px each way. */
+  private onStep(sx: number, sy: number): boolean {
+    const s = this.step.shown;
+    if (!s) return false;
+    const z = this.cam.zoom;
+    const reach = Math.max(TAP_TARGET / 2, s.half * z);
+    return Math.hypot(sx - (s.x - this.cam.x) * z, sy - (s.y - this.cam.y) * z) <= reach;
+  }
+
+  /** Brings the cottage's door into the middle of the play band. */
+  findStep(): void {
+    const { x, y } = this.art.map.garden;
+    this.showAt(x, y - 60);
+  }
+
+  /** The visitor as it is drawn now, in screen px, or null: its feet, its sides, and whether it stands and waits. */
+  visitorOnScreen(): { who: string; x: number; y: number; left: number; top: number; right: number; bottom: number; ready: boolean } | null {
+    const v = this.visitor?.shown;
+    if (!v) return null;
+    const z = this.cam.zoom;
+    const [x, y] = [(v.x - this.cam.x) * z, (v.y - this.cam.y) * z];
+    const [l, t, r, b] = v.box;
+    return { who: v.who, x, y, left: x + l * z, top: y + t * z, right: x + r * z, bottom: y + b * z, ready: v.ready };
+  }
+
+  /** What to look at to see the visitor, world units; null: nobody is here. */
+  visitorSpot(): { x: number; y: number } | null {
+    const { here } = this.game.state.visitors;
+    const at = here && VISITOR_PLACE.spots[here.spot];
+    return at ? { x: at.x, y: at.y - 60 } : null;
+  }
+
+  /** Brings the visitor into the middle of the play band, or as near as the map goes. */
+  findVisitor(): void {
+    const at = this.visitorSpot();
+    if (at) this.showAt(at.x, at.y);
+  }
+
+  /** The screen between what covers its top and its bottom, CSS px. */
+  get playBand(): { top: number; bottom: number } {
+    return { top: this.cam.insets.top, bottom: this.app.screen.height - this.cam.insets.bottom };
+  }
+
+  /** A picture of a visitor that fits `width` by `height` CSS px (D-130). */
+  visitorPicture(who: string, width: number, height: number): HTMLCanvasElement {
+    const name = `visitor_${who}_rest`;
+    if (!this.mapView.sheet.has(name)) return document.createElement('canvas');
+    const s = this.mapView.sheet.sprite(name);
+    const b = s.getLocalBounds();
+    const k = Math.min(width / b.width, height / b.height);
+    const cut = this.app.renderer.extract.canvas({ target: s, frame: new Rectangle(b.x, b.y, b.width, b.height), resolution: k * Math.min(3, window.devicePixelRatio || 1) }) as HTMLCanvasElement;
+    s.destroy();
+    cut.style.width = `${b.width * k}px`;
+    cut.style.height = `${b.height * k}px`;
+    return cut;
+  }
+
+  /** Whether a point on the screen is on the visitor's name, by whoever draws it (the HUD). */
+  visitorNameAt: (x: number, y: number) => boolean = () => false;
+
+  /** Whether a press at (sx, sy) is on the visitor: at least 44 px each way. */
+  private onVisitor(sx: number, sy: number): boolean {
+    const v = this.visitorOnScreen();
+    if (!v?.ready) return false;
+    if (this.visitorNameAt(sx, sy)) return true;
+    const [cx, cy] = [(v.left + v.right) / 2, (v.top + v.bottom) / 2];
+    return Math.abs(sx - cx) <= Math.max(TAP_TARGET, v.right - v.left) / 2 && Math.abs(sy - cy) <= Math.max(TAP_TARGET, v.bottom - v.top) / 2;
   }
 
   /** Calls `fn` when a plot on the map is tapped (GUI_MVP §15.2): its 0-based index. */
@@ -576,7 +710,7 @@ export class MapScene {
   command(
     cmd: Extract<
       Command,
-      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | DecorCommand['type'] }
+      { type: 'upgrade' | 'setBias' | 'instantSpawn' | 'respawn' | 'plant' | 'startGrowing' | 'harvest' | 'unplant' | 'emptyPlot' | 'unlockPlot' | 'feed' | 'name' | 'unlockField' | 'setFieldFood' | 'farm' | 'unfarm' | 'emptyField' | 'visitor' | DecorCommand['type'] }
     >,
   ): void {
     this.pending.push(cmd);
@@ -638,6 +772,8 @@ export class MapScene {
     for (const type of posing) if (!this.posingBefore.has(type)) this.art.textures.wantPoses(type, posing);
     for (const f of this.game.state.fields) for (const w of f.workers) present.add(w.type);
     for (const g of this.ghosts) present.add(g.type);
+    const inDoor = this.game.state.weatherKids.waiting[0];
+    if (inDoor !== undefined) present.add(inDoor);
     for (const type of this.art.textures.loadedTypes) {
       if (present.has(type) || this.resident.has(type)) {
         this.absentSince.delete(type);
@@ -1063,6 +1199,12 @@ export class MapScene {
     });
   }
 
+  /** How far up kid `k`, drawn at `at`, may jump: no kid's drawing ever comes into another's (D-039; Codex review, #175). */
+  private roomAbove(k: Kid, at: { x: number; y: number }, drawn: ReadonlyMap<number, { x: number; y: number }>): number {
+    const others = this.game.state.world.kids.filter((o) => o.id !== k.id && o.id !== this.drag?.kidId);
+    return roomAbove(rectAt(k.box, at.x, at.y), others.map((o) => { const p = drawn.get(o.id) ?? o; return rectAt(o.box, p.x, p.y); }));
+  }
+
   /** The kid is out, or was picked up on its way. */
   private arrived(kidId: number): void {
     const a = this.arriving.get(kidId);
@@ -1217,6 +1359,14 @@ export class MapScene {
         }
         if (tap.wishing !== null) {
           for (const fn of this.kidTapListeners) fn(tap.wishing);
+          return;
+        }
+        if (this.onVisitor(e.global.x, e.global.y)) {
+          for (const fn of this.visitorTapListeners) fn();
+          return;
+        }
+        if (this.onStep(e.global.x, e.global.y)) {
+          for (const fn of this.stepTapListeners) fn();
           return;
         }
         // A farming kid first: an actual kid's hit comes before its field's (§20.1, §22.2).
@@ -1611,6 +1761,10 @@ export class MapScene {
         view.play('spawn');
       }
       view.update(at.x, at.y, k.activity, false, dt);
+      // Leaning with the gusts, and jumping in a puddle it stands in (D-130).
+      const standing = k.activity.kind === 'pause' || k.activity.kind === 'look';
+      const m = wind !== null && (standing || k.activity.kind === 'walk') ? this.weather?.move(k.id, at.x, at.y, 0.36 * (k.box.right - k.box.left), standing, () => this.roomAbove(k, at, drawn), wind) : null;
+      if (m) view.weather(m.lean, m.squash, m.lift);
       // Sitting down, getting up, or just let go over a seat: on the decoration, not behind it.
       const seat = this.seatOf(k, at);
       if (seat !== null) view.root.zIndex = Math.max(view.root.zIndex, seat);
@@ -1693,7 +1847,53 @@ export class MapScene {
       const v = this.views.get(id);
       if (v) add(v.root.x, Math.max(v.root.y, this.mapView.cottage.cover.y), v.faceAt, null);
     }
+    this.step.update(this.game.state.weatherKids.waiting[0] ?? null, this.arriving.size === 0, dt);
+    const inDoor = this.step.shown;
+    // It is drawn before the wall and its lights, so they stay lit behind it.
+    if (inDoor) add(inDoor.x, this.mapView.cottage.cover.y + COTTAGE_FRONT + 1, inDoor.face, null);
+    const { here } = this.game.state.visitors;
+    this.visitor?.update(here && { who: here.who, ...VISITOR_PLACE.spots[here.spot]! }, wind, dt, this.visitorSeen);
+    this.visitorSeen = false;
+    this.updateWeather(wind, dt, view);
     this.night.update(width, height, dt, behind);
+  }
+
+  /** The sky over the garden as it is now: on the ground, on what stands there, in the wind and the windows. */
+  private updateWeather(wind: number | null, dt: number, view: { left: number; top: number; right: number; bottom: number }): void {
+    if (!this.weather) return;
+    const now = this.game.state.accountedUntil;
+    const { sky, from } = this.game.weather.at(now);
+    // Back after a while: no puddle is still drying from before.
+    if (now - this.skySeen > 5000) this.weather.reopen();
+    this.skySeen = now;
+    if (from !== this.skySince) {
+      this.skySince = from;
+      const before = Number.isFinite(from) ? this.game.weather.at(from - 1).sky : 'clear';
+      this.afterRain = before === 'rain' || before === 'rainbow';
+    }
+    const rained = this.afterRain ? (now - from) / 1000 : Infinity;
+    // Everybody that is drawn, wherever: one in the hand or being put down too, and a visitor.
+    const all: { x: number; y: number }[] = this.around(this.behind);
+    for (const id of [this.drag?.kidId, ...this.placing.keys()]) {
+      const v = id === undefined ? undefined : this.views.get(id);
+      if (v) all.push(v.root);
+    }
+    const guest = this.visitor?.shown;
+    if (guest) all.push(guest);
+    this.weather.update(sky, rained, wind, dt, view, this.night.level, all);
+    blow(1 + 0.25 * this.weather.shown.breeze);
+    this.mapView.fair = this.weather.fair;
+    this.mapView.shine(this.weather.lit * (1 - this.night.level), dt, this.behind);
+    // A kid and a visitor keep their own colours, and so does a light; the rest is washed like the ground.
+    const { colour, alpha } = this.weather.washing;
+    setWash(this.app.renderer, colour, alpha);
+    for (const c of this.kidLayer.children) if (c.label !== KID && c.label !== VISITOR && c !== this.partnerMark) washAll(c);
+  }
+
+  /** Test hook: the weather as it is drawn. */
+  get weatherShown(): { amount: Record<string, number>; wetness: number; lit: number; marks: Record<string, number>; puddles: { x: number; y: number }[]; jumping: number } | null {
+    const w = this.weather;
+    return w && { amount: { ...w.shown }, wetness: w.wetness, lit: w.lit, marks: w.inUse, puddles: w.puddleSpots.map(({ x, y }) => ({ x, y })), jumping: w.jumping };
   }
 
   /** Where a robin finds somebody: every kid as it is drawn, walking out of the cottage or in the hand too. */
@@ -1744,8 +1944,8 @@ export class MapScene {
   }
 
   /** Test hook: how many things are faded over a kid now, how open the cottage's door is, and how large a kid in it is drawn. */
-  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null } {
-    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null };
+  get mapShown(): { faded: number; door: number; arriving: number; inDoor: number | null; onStep: { type: KidId; k: number } | null } {
+    return { faded: this.mapView.scenery.faded, door: this.mapView.cottage.doorOpen, arriving: this.arriving.size, inDoor: this.arriving.values().next().value?.k ?? null, onStep: this.step.shown && { type: this.step.shown.type, k: this.step.shown.k } };
   }
 
   /** Test hook: the rares drawn now. */

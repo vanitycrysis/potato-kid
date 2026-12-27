@@ -284,7 +284,7 @@ export class FieldSheets {
           if (status.textContent !== s) status.textContent = s;
           const c = `${f.workers.length} / ${this.fm.kidsPerField} kids farming`;
           if (count.textContent !== c) count.textContent = c;
-          if (!bite.hidden) biteTime.textContent = formatDuration(Math.ceil((1 - f.progress) / this.game.fieldRate(i)));
+          if (!bite.hidden) biteTime.textContent = formatDuration(Math.ceil(this.game.nextBite(i)));
           title.textContent = `Field ${i + 1}`;
           return;
         }
@@ -450,8 +450,8 @@ export class FieldSheets {
       // Live: the count, the rate, the next bite, the room, and what can be pressed now.
       const c = `${f.workers.length} / ${this.fm.kidsPerField}`;
       if (count.textContent !== c) count.textContent = c;
-      const perHour = this.game.fieldRate(i) * 3600;
-      const r = !f.food ? 'Choose a food to start.' : f.workers.length === 0 ? 'Paused · Assign a kid to keep farming.' : `${perHour % 1 === 0 ? perHour : perHour.toFixed(1)} ${perHour === 1 ? 'bite' : 'bites'} per hour · Next bite in ${formatDuration(Math.ceil((1 - f.progress) / this.game.fieldRate(i)))}`;
+      const perHour = Math.round(this.game.fieldRate(i) * 36_000) / 10;
+      const r = !f.food ? 'Choose a food to start.' : f.workers.length === 0 ? 'Paused · Assign a kid to keep farming.' : `${perHour % 1 === 0 ? perHour : perHour.toFixed(1)} ${perHour === 1 ? 'bite' : 'bites'} per hour · Next bite in ${formatDuration(Math.ceil(this.game.nextBite(i)))}`;
       if (rate.textContent !== r) rate.textContent = r;
       fill.style.width = `${100 * f.progress}%`;
       rail.setAttribute('aria-valuenow', String(Math.floor(100 * f.progress)));

@@ -5,7 +5,9 @@ import type { AudioPlayer } from './audio/player';
 import type { MapScene } from './render/scene';
 import type { SaveManager, SaveMode } from './save/manager';
 import type { Settings, SettingsStore } from './save/settings';
-import type { OfflineReport } from './sim/game';
+import type { GameState, OfflineReport } from './sim/game';
+import type { Guest } from './sim/visitors';
+import { VISITOR_PLACE } from './content/artRules';
 import type { Hud, SaveStatus } from './ui/hud';
 import { watchedSleeves } from './ui/portrait';
 
@@ -33,7 +35,15 @@ declare global {
       /** The decorations by place (D-130); null: an empty one. */
       garden: () => ({ id: string; x: number; y: number } | null)[];
       /** What the player holds while decorating, and where. */
+      /** The sky over the garden now, and until when (wall-clock ms). */
+      sky: () => { sky: string; to: number };
+      /** The weather as it is drawn: how much of each sky, how full the puddles are, how lit the windows, the sprites in use, and how high a kid in a puddle is now. */
+      weather: () => { amount: Record<string, number>; wetness: number; lit: number; marks: Record<string, number>; puddles: { x: number; y: number }[]; jumping: number } | null;
       hand: () => { id: string; x: number; y: number } | null;
+      /** The visitor (D-130): the state, a copy, and where it is drawn. */
+      visitor: () => { state: GameState['visitors']; shown: ReturnType<MapScene['visitorOnScreen']> };
+      /** Only with `?debug=1`: this guest comes now, in place of any other; null: the arch is empty. */
+      debugVisitor?: (who: string | null, patch?: Partial<Guest>) => void;
       /** Bites stored, by food (D-069). */
       pantry: () => Record<string, number>;
       /** What each bought field shows on the map: its food, crop stamps and kids on pads (D-069). */
@@ -54,6 +64,8 @@ declare global {
       worldToScreen: (x: number, y: number) => { x: number; y: number };
       /** Only with `?debug=1`: where each robin is with its visit, and whether it is drawn. */
       birds?: () => MapScene['birdsShown'];
+      /** Only with `?debug=1`: a kid of the weather waits on the step, as when it came to a full map (D-130). */
+      debugOnStep?: (type: string) => void;
       /** Only with `?debug=1`. */
       debugAdd?: (type: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => number;
       /** Holds a kid on `clip` at `t` seconds (review captures); `clip` null lets it go. */
@@ -121,7 +133,7 @@ declare global {
       arrival: () => { source: string; type: string; isNew: boolean; sentence: string; body: string; layout: string; sprite: number; scale: number; savedScale: number; clipTime: number | null; waiting: number } | null;
       layers: () => string[];
       /** The map (D-125): things faded over a kid behind them, how open the cottage's door is, kids coming out, and the size the first of them has in the door. */
-      map: () => { faded: number; door: number; arriving: number; inDoor: number | null };
+      map: () => { faded: number; door: number; arriving: number; inDoor: number | null; onStep: { type: string; k: number } | null };
       /** Which drawing of the boiling outlines shows (D-108), or null while they are still. */
       boil: () => number | null;
       /** The stored player settings (GUI_MVP §11). */
@@ -189,7 +201,10 @@ export function installTestHooks(deps: TestHookDeps): void {
       })),
     discoveredRecipes: () => [...scene.game.state.discoveredRecipes],
     garden: () => scene.game.state.decor.placed.map((d) => d && { ...d }),
+    weather: () => scene.weatherShown,
+    sky: () => { const { sky, to } = scene.game.weather.at(scene.game.state.accountedUntil); return { sky, to }; },
     hand: () => { const h = scene.decorating.hand; return h && { id: h.id, x: h.x, y: h.y }; },
+    visitor: () => ({ state: structuredClone(scene.game.state.visitors), shown: scene.visitorOnScreen() }),
     wallet: () => ({ materials: scene.game.state.materials, potatokens: scene.game.state.potatokens }),
     pantry: () => ({ ...scene.game.state.pantry }),
     fields: () => scene.fieldsShown,
@@ -227,6 +242,7 @@ export function installTestHooks(deps: TestHookDeps): void {
     gardenFrame: () => scene.gardenFrame,
     ...(deps.debug
       ? {
+          debugOnStep: (t: string) => void scene.game.state.weatherKids.waiting.push(t),
           debugAdd: (t: string, x: number, y: number, look?: { body?: string; face?: string; scale?: number }) => scene.debugAdd(t, x, y, look),
           debugPose: (kidId: number, clip: string | null, t?: number) => scene.debugPose(kidId, clip, t),
           birds: () => scene.birdsShown,
@@ -242,6 +258,14 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugWishes: (patch: Partial<WishState>) => void Object.assign(scene.game.state.wishes, patch),
           debugFriends: (points: Record<string, number>) => {
             for (const [type, n] of Object.entries(points)) scene.game.state.friendship[type] = { points: n, rest: {} };
+          },
+          debugVisitor: (who: string | null, patch: Partial<Guest> = {}) => {
+            const { visitors, world } = scene.game.state;
+            const [l, t, r, b] = VISITOR_PLACE.solid;
+            const at = VISITOR_PLACE.spots[patch.spot ?? 0]!;
+            world.obstacles.splice(0, world.obstacles.length, ...world.obstacles.filter((o) => o.what !== 'visitor'));
+            visitors.here = who ? { who, asked: false, price: 0, spot: 0, lines: 0, left: null, ...patch } : null;
+            if (who) world.obstacles.push({ box: { minX: at.x + l, minY: at.y + t, maxX: at.x + r, maxY: at.y + b }, what: 'visitor' });
           },
           debugBack: () => hud.back(),
           debugArrivalLayout: (mode: 'portrait' | 'compact' | 'fallback', sprite: number) => hud.debugArrivalLayout(mode, sprite),

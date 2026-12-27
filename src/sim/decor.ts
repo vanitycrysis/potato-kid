@@ -125,6 +125,14 @@ export class Decor {
     return id;
   }
 
+  /** One more of a decoration, put away: a visitor's gift. */
+  give(id: string): void {
+    if (!this.options.shapes[id]) return;
+    const { owned } = this.ctx.state.decor;
+    owned[id] = (owned[id] ?? 0) + 1;
+    this.touched(id);
+  }
+
   /** Whether the last change can still be taken back. */
   get undoable(): boolean {
     return this.last !== null;
@@ -194,6 +202,8 @@ export class Decor {
     if (!last) return reject('gone');
     const { site, id, from, paid } = last;
     const stands = decor.placed[site];
+    // Somebody may have come to stand there since (D-130).
+    if (from && this.taken(id, from)) return reject('noRoom');
     if (from && stands) {
       if (!this.move(site, from)) return reject('noRoom');
     } else if (from) {
@@ -210,6 +220,12 @@ export class Decor {
     if (!decor.owned[id]) decor.recent = decor.recent.filter((r) => r !== id);
     events.push({ type: 'decorationUndone', id, site });
     return site;
+  }
+
+  /** Whether a visitor stands where this would go back to. */
+  private taken(id: string, at: Point): boolean {
+    const b = about(this.options.shapes[id]!.solid, at);
+    return this.ctx.state.world.obstacles.some((o) => o.what === 'visitor' && b.minX < o.box.maxX && b.maxX > o.box.minX && b.minY < o.box.maxY && b.maxY > o.box.minY);
   }
 
   private store(site: number): void {

@@ -10,7 +10,7 @@ The owner's direction: change nothing until the animation work has been seen on 
 
 - A kid's drawing is 256 px wide and is shown 180 world units wide. The map fits 1080 world units to the screen's width, so on a 412 CSS px phone a kid's canvas is about 69 CSS px at the zoom the map opens at, and about 34 at the furthest zoom (`ZOOM_MIN` 0.5).
 - The renderer draws at `min(devicePixelRatio, 2)` (`src/main.ts`), so those are 137 and 69 device px. At the furthest zoom the 7.5 px outline is sampled at about a quarter of its drawn size.
-- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 56 MiB now, D-132). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
+- Kid textures have no mipmaps (Codex's ROSTER-SCALE choice, to save texture memory; the budget is 60 MiB now, D-135). The map's sheet has them. Shrinking a texture below half size without mipmaps skips texels, and a thin dark line on a pale fill is where that shows: the line flickers as the kid moves by fractions of a pixel.
 - Antialiasing is off (`antialias: false`). That only affects geometry edges, not textures, so it is not part of this.
 
 This is an inference from the settings. Nobody has seen it on the device yet.
@@ -45,3 +45,16 @@ Astra's robins are drawn by code, pose by pose (`src/render/robin/`), so each on
 - A robin comes from past the edge of the screen and leaves over it. Where nobody looks, it is simply there or gone.
 
 With 48 kids on a computer slowed four times, MAP-LIFE makes a frame 0.2 ms longer in the opening view (7.5 ms) and 0.9 ms zoomed out (9.8 ms). The frame of about 55 ms seen some 13 seconds after the start was Pixi making its shader for larger graphics when the first kid got into the water; `warmGraphics` in `scene.ts` makes it while the game loads.
+
+## The weather (D-133)
+
+A sky is a wash over the ground (`WeatherView`), the same wash on whatever stands on the map (`washed.ts`), and small marks from one pool of sprites. Things to keep:
+
+- **Kids are never washed** and nothing of the weather is drawn over a face. What stands in the kids' layer is mixed with the wash in the shader that draws it, exactly as the ground is: a tint can only darken, so trees kept their full colours in the mist and pale things turned bright blue at night. `washAll` marks everything in that layer but the kids and what is labelled `LIT`, so a new thing in it takes the wash by itself. It must be marked before it is first drawn.
+- **A clear day has no wash, and must have none.** It is the garden as the owner approved it, and then neither the wash over the screen nor its shader runs. At 5% it cost a third more per frame in software rendering, as CI has it.
+- **`roundPixels` means "washed" in this game.** It is the one flag Pixi hands its batch shader for each sprite. Never set it to round. `installWash` also takes hold of how Pixi makes its batchers, which an upgrade of Pixi may change: `weather.spec.ts` measures the colours and says so.
+- **Banks, half the rain and falling stars pass over the map** (`above`). A bank slips under it wherever a kid is, a streak keeps off kids, and a star chooses a way that passes none.
+- **Marks are formulas of time in cells of the world** (`scatter`), not particles: only those in view are drawn. Zooming out fades some of each cell away, so that a view holds about as many at every zoom; none ever moves for it.
+- A Rare's night (`night.ts`) takes the weather's place while it is down.
+
+With 46 kids on a computer slowed six times, rain, the dearest sky, adds about 1.7 ms of script to a frame of 9.6; the others next to nothing. The frame rate stays at 60.

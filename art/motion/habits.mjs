@@ -10,6 +10,7 @@
 import { cast, onPart } from './placement.mjs';
 import { fly, hop, mark, MID, part, shake, span, stretch, HAND, HEAD, TORSO } from './habit-kit.mjs';
 import { tier3 } from './habits-tier3.mjs';
+import { weatherHabits } from './habits-weather.mjs';
 import { tier4 } from './habits-tier4.mjs';
 import { tier5 } from './habits-tier5.mjs';
 import { wildHabits } from './habits-wild.mjs';
@@ -18,6 +19,7 @@ import { bake, clamp01, ease, keys, sin, steps } from './lib.mjs';
 
 export const habits = {
   // === Tier 1 ===================================================================================
+  ...weatherHabits,
 
   /** Potato Kid: rocks from heel to heel, twice, then a pleased little hop. */
   plain: bake(2.2, (t) => ({

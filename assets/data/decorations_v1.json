@@ -234,498 +234,162 @@
         ]
       ]
     },
-    "keepsake_plain": {
-      "name": "Beetle crossing",
-      "shadow": [
-        -4,
-        -22,
-        55,
-        19
-      ],
-      "solid": [
-        -52,
-        -49,
-        52,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_fire": {
-      "name": "Story stump",
+    "berry_pincushion": {
+      "name": "Berry pincushion",
       "shadow": [
         0,
-        -9,
-        58,
-        14
-      ],
-      "solid": [
-        -48,
-        -40,
-        48,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_water": {
-      "name": "Duck prints",
-      "shadow": [
-        -10,
-        -40,
-        4,
-        2
-      ],
-      "solid": [
-        -56,
-        -90,
-        56,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_snow": {
-      "name": "Nodding bobble",
-      "shadow": [
-        0,
-        -8,
-        48,
+        -6,
+        53,
         13
       ],
       "solid": [
-        -39,
-        -33,
-        39,
+        -45,
+        -37,
+        45,
         0
       ],
       "seats": []
     },
-    "keepsake_wind": {
-      "name": "Sunday washing",
+    "log_engine": {
+      "name": "Log engine",
       "shadow": [
         0,
-        -4,
-        64,
-        9
-      ],
-      "solid": [
-        -56,
-        -24,
-        56,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_stone": {
-      "name": "Ivy stool",
-      "shadow": [
-        0,
-        -8,
-        51,
+        -6,
+        78,
         14
       ],
       "solid": [
+        -67,
         -42,
-        -36,
-        42,
+        67,
         0
       ],
       "seats": []
     },
-    "keepsake_chef": {
-      "name": "Pea race plate",
+    "pond_chime": {
+      "name": "Pond chime",
       "shadow": [
-        0,
-        -6,
-        42,
-        11
-      ],
-      "solid": [
-        -33,
-        -23,
-        33,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_firefighter": {
-      "name": "Shed kettle",
-      "shadow": [
-        0,
-        -8,
-        47,
-        14
-      ],
-      "solid": [
-        -37,
-        -36,
-        37,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_snowman": {
-      "name": "Guest setting",
-      "shadow": [
-        0,
-        -22,
-        62,
-        26
-      ],
-      "solid": [
-        -53,
-        -51,
-        53,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_steam": {
-      "name": "Mouse pane",
-      "shadow": [
-        0,
-        -6,
-        59,
-        12
-      ],
-      "solid": [
-        -51,
-        -21,
-        51,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_sprout": {
-      "name": "Caterpillar arch",
-      "shadow": [
-        0,
-        -15,
-        59,
-        19
-      ],
-      "solid": [
-        -52,
-        -37,
-        52,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_sail": {
-      "name": "Corked greeting",
-      "shadow": [
-        9,
-        -10,
-        53,
-        16
-      ],
-      "solid": [
-        -47,
-        -34,
-        47,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_flower": {
-      "name": "Petal post",
-      "shadow": [
-        0,
-        -5,
+        -1,
+        -4,
         32,
         10
       ],
       "solid": [
-        -20,
-        -24,
-        20,
+        -18,
+        -29,
+        18,
         0
       ],
       "seats": []
     },
-    "keepsake_baker": {
-      "name": "Cat loaf",
+    "jam_lantern": {
+      "name": "Jam lantern",
       "shadow": [
         0,
-        -8,
-        62,
-        13
+        -5,
+        48,
+        12
       ],
       "solid": [
-        -55,
-        -30,
-        55,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_gardener": {
-      "name": "Old boot planter",
-      "shadow": [
-        0,
-        -9,
-        58,
-        15
-      ],
-      "solid": [
-        -51,
-        -33,
-        51,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_blizzard": {
-      "name": "Map sledge",
-      "shadow": [
-        0,
-        -13,
-        56,
-        15
-      ],
-      "solid": [
-        -46,
-        -39,
-        46,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_builder": {
-      "name": "Practice bridge",
-      "shadow": [
-        0,
-        -8,
-        63,
-        14
-      ],
-      "solid": [
-        -55,
-        -34,
-        55,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_forge": {
-      "name": "Frog latch",
-      "shadow": [
-        0,
-        -6,
-        37,
-        11
-      ],
-      "solid": [
-        -27,
-        -26,
-        27,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_kite": {
-      "name": "Borrowed string",
-      "shadow": [
-        0,
-        -10,
-        46,
-        13
-      ],
-      "solid": [
-        -43,
-        -36,
-        43,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_hero": {
-      "name": "Pantry medal",
-      "shadow": [
-        24,
-        -4,
-        24,
-        8
-      ],
-      "solid": [
-        -24,
-        -22,
+        -41,
+        -37,
         41,
         0
       ],
       "seats": []
     },
-    "keepsake_sundae": {
-      "name": "Half-price chair",
+    "keepsake_watermelon": {
+      "name": "Melon ferry",
       "shadow": [
         0,
-        -8,
-        57,
-        14
-      ],
-      "solid": [
-        -47,
-        -33,
-        47,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_raincloud": {
-      "name": "Breakfast jug",
-      "shadow": [
-        0,
-        -7,
+        -6,
         44,
-        13
+        11
       ],
       "solid": [
         -36,
-        -31,
+        -23,
         36,
         0
       ],
       "seats": []
     },
-    "keepsake_glassblower": {
-      "name": "Leaning vase",
+    "keepsake_dandelion": {
+      "name": "Air mail",
+      "shadow": [
+        0,
+        -5,
+        41,
+        10
+      ],
+      "solid": [
+        -32,
+        -21,
+        32,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_raincoat": {
+      "name": "Quacking boot",
       "shadow": [
         0,
         -6,
-        49,
+        46,
         12
       ],
       "solid": [
-        -44,
-        -24,
-        44,
+        -37,
+        -26,
+        37,
         0
       ],
       "seats": []
     },
-    "keepsake_tea": {
-      "name": "Crumb procession",
-      "shadow": [
-        0,
-        -10,
-        62,
-        15
-      ],
-      "solid": [
-        -56,
-        -32,
-        56,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_cocoa": {
-      "name": "Aunt May’s portrait",
+    "keepsake_flashlight": {
+      "name": "Moth light",
       "shadow": [
         0,
         -6,
-        43,
-        11
+        35,
+        10
       ],
       "solid": [
+        -27,
+        -21,
+        27,
+        0
+      ],
+      "seats": []
+    },
+    "keepsake_paintbox": {
+      "name": "Runaway paint",
+      "shadow": [
+        0,
+        -9,
+        52,
+        15
+      ],
+      "solid": [
+        -39,
         -34,
-        -22,
-        34,
+        46,
         0
       ],
       "seats": []
     },
-    "keepsake_cactus": {
-      "name": "Porch divider",
+    "keepsake_quilt": {
+      "name": "Moon pillow",
       "shadow": [
         0,
-        -10,
-        62,
-        15
-      ],
-      "solid": [
-        -56,
-        -30,
-        56,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_mushroom": {
-      "name": "Mossback",
-      "shadow": [
-        0,
-        -6,
-        54,
-        12
-      ],
-      "solid": [
-        -44,
-        -32,
-        44,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_potter": {
-      "name": "Thumb nest",
-      "shadow": [
-        0,
-        -8,
+        -9,
         52,
         14
       ],
       "solid": [
-        -44,
-        -38,
-        44,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_crystal": {
-      "name": "Paw prism",
-      "shadow": [
-        0,
-        -12,
-        62,
-        17
-      ],
-      "solid": [
-        -55,
-        -36,
-        55,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_blacksmith": {
-      "name": "Shod rocking horse",
-      "shadow": [
-        0,
-        -8,
-        57,
-        14
-      ],
-      "solid": [
-        -48,
+        -43,
         -33,
-        48,
-        0
-      ],
-      "seats": []
-    },
-    "keepsake_lighthouse": {
-      "name": "Fog sign",
-      "shadow": [
-        0,
-        -6,
-        32,
-        11
-      ],
-      "solid": [
-        -19,
-        -25,
-        19,
+        43,
         0
       ],
       "seats": []

@@ -34,7 +34,8 @@
 .recipe-rail,
 .name-tip,
 .banner,
-.sheet[data-look='panel'] {
+.sheet[data-look='panel'],
+.sheet[data-look='note'] {
   border: 2px solid var(--ui-ink);
   border-radius: 13px;
   background: var(--page);
@@ -135,8 +136,8 @@
   background: var(--page);
 }
 /* A loose note as a sheet (Welcome back), and layouts that scroll as one: no binding. */
-.sheet[data-look='panel']::before,
-.sheet[data-look='panel']::after,
+.sheet[data-look]::before,
+.sheet[data-look]::after,
 .sheet[data-tight='true']::before,
 .sheet[data-tight='true']::after,
 :root[data-hud-fit='page'] .sheet::before,
@@ -3006,6 +3007,10 @@ button.dex-tile:active {
 }
 .offline-food-lines .stat-value {
   font-size: 22px;
+}
+.offline-sky {
+  color: var(--ui-green);
+  font-size: 20px;
 }
 .sheet[data-key='offline'] .sheet-body-text:last-child {
   color: var(--ui-muted);

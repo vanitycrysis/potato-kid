@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "faces": "right",
+  "visitors": {
+    "pip": {
+      "name": "Pip",
+      "kind": "the hedgehog",
+      "about": "Mends picnic blankets and leaves a pocket in each.",
+      "shadow": [0, -6, 69, 14],
+      "head": [19, -120],
+      "box": [-76, -149, 74, 0],
+      "business": "trade",
+      "gift": "berry_pincushion",
+      "lines": {
+        "arrival": [
+          "I followed a loose thread all the way here.",
+          "Oh, good. A garden with somewhere to sit."
+        ],
+        "asking": [
+          "{n} bites of apple for my berry pincushion?",
+          "I’ve made a spare berry. Could I swap it for {n} bites of apple?"
+        ],
+        "thanks": [
+          "That’s lunch sewn up. Thank you!",
+          "One for me and some for the walk. Lovely."
+        ],
+        "leaving": [
+          "I can see a hem coming down on that hill.",
+          "I’ll take the long way. Fewer brambles."
+        ]
+      }
+    },
+    "dell": {
+      "name": "Dell",
+      "kind": "the beaver",
+      "about": "Carves toys and tests every one on the downhill path.",
+      "shadow": [-9, -6, 71, 15],
+      "head": [5, -138],
+      "box": [-87, -140, 56, 0],
+      "business": "trade",
+      "gift": "log_engine",
+      "lines": {
+        "arrival": [
+          "I’ve brought a little engine. The wheels go clack.",
+          "I carved a whole engine from one log. Even the whistle."
+        ],
+        "asking": [
+          "Would you trade {n} Materials for my log engine?",
+          "I need {n} Materials for the next one. Fancy a little train?"
+        ],
+        "thanks": [
+          "That’ll do for the carriages too. Thanks!",
+          "Much obliged. I’d better find a longer log."
+        ],
+        "leaving": [
+          "All aboard for the big bend!",
+          "I’m off to measure a tunnel."
+        ]
+      }
+    },
+    "moss": {
+      "name": "Moss",
+      "kind": "the frog",
+      "about": "Conducts the pond choir from a very small rock.",
+      "shadow": [0, -5, 69, 14],
+      "head": [4, -108],
+      "box": [-79, -134, 79, 0],
+      "business": "favour",
+      "gift": "pond_chime",
+      "lines": {
+        "arrival": [
+          "I’m trying out a very quiet song.",
+          "Is this a good place for a concert?"
+        ],
+        "asking": [
+          "Could you sit a kid on the bench to listen?",
+          "I need an audience of one. Can you help a kid onto the bench?"
+        ],
+        "thanks": [
+          "They stayed for the whole thing! Here’s a chime.",
+          "Thank you. The chime knows the tune too."
+        ],
+        "leaving": [
+          "The basses need me back at the pond.",
+          "One last bow and I’m off."
+        ]
+      }
+    },
+    "dot": {
+      "name": "Dot",
+      "kind": "the rabbit",
+      "about": "Writes down exactly how loud each apple crunches.",
+      "shadow": [-5, -6, 58, 14],
+      "head": [3, -106],
+      "box": [-74, -153, 58, 0],
+      "business": "favour",
+      "gift": "jam_lantern",
+      "lines": {
+        "arrival": [
+          "I heard a crunch from three fields away.",
+          "I’ve filled a whole book with apple noises."
+        ],
+        "asking": [
+          "Could you feed a kid some apple? I’ll listen.",
+          "One more crunch for my book. Would you give a kid some apple?"
+        ],
+        "thanks": [
+          "A splendid crackle. This little light’s for you.",
+          "Thank you! I wrote it down in capital letters."
+        ],
+        "leaving": [
+          "I’m going to try a pear next.",
+          "I’ll keep my ears up on the way home."
+        ]
+      }
+    },
+    "folio": {
+      "name": "Folio",
+      "kind": "the snail",
+      "about": "Carries the village post and reads the addresses twice.",
+      "shadow": [0, -5, 71, 13],
+      "head": [42, -100],
+      "box": [-79, -133, 76, 0],
+      "business": "news",
+      "gift": null,
+      "lines": {
+        "arrival": [
+          "Post for the kind soul at the flower arch.",
+          "I’ve brought a letter. Kept it dry, too."
+        ],
+        "asking": [
+          "May I see the wish you helped with?",
+          "A wish granted here, was it? Let me check my list."
+        ],
+        "thanks": [
+          "That’s the one. I’ve marked your page.",
+          "Thank you. I’ll tuck this by your other notes."
+        ],
+        "leaving": [
+          "The next house is just over that pebble.",
+          "I’ll leave a little silver line to follow."
+        ]
+      }
+    }
+  }
+}

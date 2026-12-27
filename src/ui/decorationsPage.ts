@@ -1,6 +1,7 @@
 import type { Content } from '../content/types';
 import type { MapScene } from '../render/scene';
-import { countLine, listed, matches, pieces, seatsLine, TABS, type Piece, type Tab } from './catalogue';
+import { visitorsData } from '../content/artData';
+import { countLine, giverOf, listed, matches, pieces, seatsLine, TABS, type Piece, type Tab } from './catalogue';
 import { el, icon } from './dom';
 import { formatExact } from './format';
 import type { Sheets } from './sheet';
@@ -43,9 +44,9 @@ export class DecorationsPage {
     private readonly actions: PageActions,
   ) {}
 
-  /** Opens it where it was left; `keepsake`: at that piece, among the keepsakes. */
-  open(launcher: HTMLElement | null, scrollTop?: number, keepsake?: string): void {
-    if (keepsake) [this.tab, this.query, this.unfolded] = ['keepsakes', '', null];
+  /** Opens it where it was left; `gift`: at that piece, among the keepsakes or, a visitor's, what is put away. */
+  open(launcher: HTMLElement | null, scrollTop?: number, gift?: string): void {
+    if (gift) [this.tab, this.query, this.unfolded] = [gift.startsWith('keepsake_') ? 'keepsakes' : 'away', '', null];
     const { shop, mostPlaced } = this.content.balance.decorations;
     const rows = new Map<string, Row>();
     let order = '';
@@ -140,10 +141,10 @@ export class DecorationsPage {
     move.disabled = this.actions.readOnly();
     move.addEventListener('click', () => this.actions.arrange());
     sheet.footer.append(...(this.actions.readOnly() ? [el('p', 'decor-locked', 'Update the game to decorate.')] : []), move);
-    const top = scrollTop ?? (keepsake ? 0 : this.scrollTop);
+    const top = scrollTop ?? (gift ? 0 : this.scrollTop);
     list();
     sheet.scrollTo(top);
-    if (keepsake) rows.get(keepsake)?.node.scrollIntoView({ block: 'nearest' });
+    if (gift) rows.get(gift)?.node.scrollIntoView({ block: 'nearest' });
   }
 
   /** What decides which rows there are. */
@@ -152,7 +153,7 @@ export class DecorationsPage {
   }
 
   private giver(p: Piece): string {
-    return p.giver ? (this.content.kids.find((k) => k.id === p.giver)?.name ?? '') : '';
+    return giverOf(p.id, (type) => this.content.kids.find((k) => k.id === type)?.name ?? '', this.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '');
   }
 
   private row(first: Piece, again: () => void): Row {

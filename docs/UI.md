@@ -15,7 +15,7 @@ Every menu is a bound field book, or a loose note on the garden. The owner appro
 | Motion | `motion.ts`: Astra's curves, played by the browser itself, so at 120 Hz too. The fence (`fence.ts`), a new kid (`newKidShow.ts`), night over the garden for a Rare (`src/render/night.ts`) |
 | The Dex's pages | `page-turn.js` is Astra's: it prints a page and curls it round the rings in WebGL. `bookTurn.ts` joins it to the game: the real page changes at once and has the tap and the focus; a copy of the old one, or of the one that comes back, turns over it for 350 ms and is gone. Pictures are embedded ahead (`keepPictures`), so a tap costs about 15 ms on a computer. No turn under reduced motion, in a tight or page layout, or without WebGL 2: the page changes at once |
 
-A book page is the ordinary sheet; `look: 'panel'` makes it a loose note as tall as its words (Welcome back, Dex milestone).
+A book page is the ordinary sheet; `look: 'panel'` makes it a loose note as tall as its words (Welcome back, Dex milestone). `look: 'note'` is a visitor's: at the foot of the screen, with the garden undimmed and the guest in full view over it.
 
 Astra drew for a phone 412 px wide. `book.css` has narrower layouts at 400 px (360 and 390 px phones) and at 350 px (320 px); the new-kid notes shrink as a whole, with buttons that stay 44 px. `tests/e2e/narrow-phones.spec.ts` opens the main pages at 320, 360 and 390 px and fails on a word split over two lines or hanging over the edge: add a new page to its list.
 
@@ -54,6 +54,8 @@ The detailed specification is `docs/archive/GUI_MVP.md` (259 KB). It was written
 | The frame, the HUD (Materials, Potatokens, kids and capacity), the tray, wiring of everything below | `hud.ts`, `hud.css` | §19, §23 |
 | How each icon names itself (tap a stat for its name) | `nameBubble.ts` | §23.2 |
 | The modal sheet shell: one sheet at a time, focus, Back, scrim | `sheet.ts` | §2 |
+| A visitor: its name on the map, the note, its words (D-134) | `visitorNote.ts`, `visitorWords.ts` | `docs/GAME.md`, "Visitors" |
+| A kid of the weather: who waits on the step, when it comes out (D-135) | `stepWaiting.ts`, `weatherWords.ts` | `docs/GAME.md`, "The kids of the weather" |
 | Garden sheet: who is on the map, the next arrival, Spawn now, the plots | `arrivals.ts`, `gardenPlots.ts` | §4, §15, §19.2, §21 |
 | Planting: the popup while a kid is held over a plot or a field, and only then (D-129); one kid into a plot by tapping; success notes | `homeOverlay.ts`, `plotRoute.ts`, `plantingNotes.ts` | §15, §21 |
 | Notebook: Wishes and clues, Decorations, Capacity, Spawn bias, Compendium, Map view, Settings | `notebook.ts`, `buildings.ts` | §4 to §6, §23.3 |

@@ -1,3 +1,4 @@
+import { SKIES } from '../sim/weather';
 import { BUILDING_IDS, type Content, type KidDef } from './types';
 
 /** Unordered pair key, so `a+b` and `b+a` are the same recipe. */
@@ -54,6 +55,8 @@ export function validateContent(content: Content): string[] {
   errors.push(...validatePlanting(content.balance));
   errors.push(...validateFeeding(content));
   errors.push(...validateWishes(content.balance.wishes));
+  errors.push(...validateWeather(content.balance.weather));
+  errors.push(...validateVisitors(content.balance.visitors, new Set(content.balance.feeding.foods.map((f) => f.id))));
   errors.push(...validateFriendship(content.balance.friendship));
 
   // Special kids (D-063) and rare kids (D-072): apex, tier 5 or above, in no recipe, never
@@ -74,8 +77,10 @@ export function validateContent(content: Content): string[] {
   if (rareTiers.length > 1) errors.push(`rare kids must share one tier (the Rare tier), found ${rareTiers.join(', ')}`);
   if (specialTiers.length && rareTiers.length && Math.min(...rareTiers) <= Math.max(...specialTiers)) errors.push('the Rare tier must be above the Special tier');
 
-  // Reachability: walk from the spawn pool, adding results whose parents are both reachable.
-  const reachable = new Set(weights.map(([id]) => id));
+  // The kids of the weather (D-130): ordinary kinds, each with a sky of its own, never from the Garden.
+  errors.push(...validateWeatherKids(content));
+  // Reachability: walk from the spawn pool and the weather, adding results whose parents are both reachable.
+  const reachable = new Set([...weights.map(([id]) => id), ...Object.keys(content.balance.weatherKids?.kinds ?? {})]);
   let changed = true;
   while (changed) {
     changed = false;
@@ -138,6 +143,61 @@ function validateWishes(w: unknown): string[] {
     if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) errors.push(`balance.wishes.${key} must be a whole number >= 0`);
   }
   if (typeof o.everySeconds !== 'number' || !Number.isFinite(o.everySeconds) || o.everySeconds <= 0) errors.push('balance.wishes.everySeconds must be > 0');
+  return errors;
+}
+
+/** Weather (D-130) only ever helps: a share of 0 or more. */
+function validateWeather(w: unknown): string[] {
+  if (typeof w !== 'object' || w === null) return ['balance.weather is missing'];
+  return ['breeze', 'rain', 'mist', 'rainbow', 'stars'].flatMap((sky) =>
+    ['plots', 'fields'].flatMap((crop) => {
+      const v = ((w as Record<string, unknown>)[sky] as Record<string, unknown> | undefined)?.[crop];
+      return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? [] : [`balance.weather.${sky}.${crop} must be a finite number >= 0`];
+    }),
+  );
+}
+
+function validateWeatherKids(content: Content): string[] {
+  const w = content.balance.weatherKids as Partial<Content['balance']['weatherKids']> | undefined;
+  if (!w?.kinds) return ['balance.weatherKids is missing'];
+  const errors: string[] = [];
+  const chance = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
+  if (!chance(w.firstChance) || !chance(w.againChance)) errors.push('balance.weatherKids chances must be 0 to 1');
+  const whole = (v: unknown) => Number.isInteger(v) && (v as number) >= 1;
+  if (!whole(w.sureBy) || !Object.values(w.sure ?? { none: 0 }).every(whole)) errors.push('balance.weatherKids.sureBy and sure must be whole numbers >= 1');
+  const skies = Object.values(w.kinds);
+  if (new Set(skies).size !== skies.length || !skies.every((s) => SKIES.includes(s))) errors.push('balance.weatherKids.kinds: each needs a sky of its own');
+  for (const id of Object.keys(w.kinds)) {
+    const kid = content.kids.find((k) => k.id === id);
+    if (!kid || kid.special || kid.rare) errors.push(`weather kid "${id}" must be an ordinary kid`);
+    if (id in content.balance.spawnWeights) errors.push(`weather kid "${id}" must not be in the spawn pool`);
+    if (content.recipes.some((r) => r.result === id)) errors.push(`weather kid "${id}" must not be a recipe's result`);
+  }
+  return errors;
+}
+
+/** Visitors (D-130): each is here for something the game knows. */
+function validateVisitors(v: unknown, foods: ReadonlySet<string>): string[] {
+  if (typeof v !== 'object' || v === null) return ['balance.visitors is missing'];
+  const { firstSeconds, gapSeconds, staySeconds, guests } = v as Record<string, unknown>;
+  const errors: string[] = [];
+  const more = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n > 0;
+  if (!more(firstSeconds)) errors.push('balance.visitors.firstSeconds must be > 0');
+  if (!more(staySeconds)) errors.push('balance.visitors.staySeconds must be > 0');
+  if (!Array.isArray(gapSeconds) || gapSeconds.length === 0 || !gapSeconds.every(more)) errors.push('balance.visitors.gapSeconds must be a list of numbers > 0');
+  if (typeof guests !== 'object' || guests === null) return [...errors, 'balance.visitors.guests is missing'];
+  for (const [who, raw] of Object.entries(guests)) {
+    const { business: b, gift } = (raw ?? {}) as { business?: Record<string, unknown>; gift?: unknown };
+    const whole = (n: unknown) => more(n) && Number.isInteger(n);
+    const ok =
+      (b?.kind === 'bites' && foods.has(b.food as string) && whole(b.count)) ||
+      (b?.kind === 'feed' && foods.has(b.food as string)) ||
+      (b?.kind === 'materials' && whole(b.least) && more(b.seconds)) ||
+      (b?.kind === 'seat' && Array.isArray(b.decorations) && b.decorations.length > 0 && b.decorations.every((d) => typeof d === 'string')) ||
+      b?.kind === 'letter';
+    if (!ok) errors.push(`balance.visitors.guests.${who} has no business the game knows`);
+    if (gift !== null && typeof gift !== 'string') errors.push(`balance.visitors.guests.${who}.gift must be a decoration or null`);
+  }
   return errors;
 }
 

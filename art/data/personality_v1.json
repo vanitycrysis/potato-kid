@@ -51,6 +51,54 @@
       "hates": "wobbly seats and unnecessary rearranging.",
       "hobbies": "Sorting pebbles by how comfortably they sit on the ground."
     },
+    "watermelon": {
+      "description": "Cuts a slice for everyone on the step. If the last two are uneven, takes a little bite to even them up. Sometimes this takes ages.",
+      "favouriteFood": "corn",
+      "likes": "a good crunch and a shady place to sit.",
+      "hatedFood": "cocoa",
+      "hates": "hot drinks on an already hot step.",
+      "hobbies": "Holding melon seeds up to the light to see who’s in there."
+    },
+    "dandelion": {
+      "description": "Whispers an address to each seed before letting go. The bit about the blue gate is important. There are two houses called Thistle.",
+      "favouriteFood": "toast",
+      "likes": "buttery fingers that catch the fluff.",
+      "hatedFood": "soup",
+      "hates": "having to fish the fluff back out.",
+      "hobbies": "Following one seed all the way to wherever it settles."
+    },
+    "raincoat": {
+      "description": "Goes out to count the drops on the fence. Gets as far as seven before two run together and the whole count has to start again.",
+      "favouriteFood": "soup",
+      "likes": "warm pockets and the sound of rain on a roof.",
+      "hatedFood": "cracker",
+      "hates": "crumbs in the cuffs.",
+      "hobbies": "Testing the long way round a puddle, then the short way through."
+    },
+    "flashlight": {
+      "description": "Goes out in the mist to walk the snails home. Holds the light very still at each fork in the path while they have a good think.",
+      "favouriteFood": "carrot",
+      "likes": "seeing the path a little further ahead.",
+      "hatedFood": "corn",
+      "hates": "losing a kernel in the dark.",
+      "hobbies": "Making a circle of light just big enough for two snails."
+    },
+    "paintbox": {
+      "description": "Has six colours and a very clean brush. Likes the first dip best, when a whole blue sky can fit on the end of a single hair.",
+      "favouriteFood": "berries",
+      "likes": "purple fingerprints on the page.",
+      "hatedFood": "cheese",
+      "hates": "mistaking it for the yellow paint.",
+      "hobbies": "Painting the same gate every day to see what the light does."
+    },
+    "quilt": {
+      "description": "Knows which square of the quilt is warmest. Keeps a toe on it till a friend comes along, then quietly slides it over to them.",
+      "favouriteFood": "cocoa",
+      "likes": "the warm ring a cup leaves on a knee.",
+      "hatedFood": "toast",
+      "hates": "finding crumbs with bare toes.",
+      "hobbies": "Sewing a patch for each shape spotted in the stars."
+    },
     "chef": {
       "description": "The tall hat means snack time is being taken seriously. This kid sets out a tiny tasting spoon, then takes notes on the napkin.",
       "favouriteFood": "berry_jam",

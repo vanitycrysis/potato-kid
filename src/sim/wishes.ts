@@ -204,6 +204,15 @@ export class Wishes {
     return choice.length ? { kidId: kid.id, type: kid.type, want: this.pick(choice) } : null;
   }
 
+  /** Whether there is a clue left to give now, and one more, from a visitor's letter. */
+  get hasClue(): boolean {
+    return this.nextClues(null).length > 0;
+  }
+
+  letter(): Clue | null {
+    return this.nextClue(null);
+  }
+
   /** The thanks: a clue, or Potatokens when there is none to give. */
   private grant(wish: Wish, kid: KidRef, events: GameEvent[]): void {
     this.state.granted++;
@@ -218,7 +227,25 @@ export class Wishes {
    * are open, else more help with one that is; about the wishing kid's own recipes first, then
    * the lowest tier. Null when there is no clue to give now.
    */
-  private nextClue(type: KidId): Clue | null {
+  private nextClue(type: KidId | null): Clue | null {
+    const { clues } = this.state;
+    const about = this.nextClues(type);
+    if (!about.length) return null;
+    const r = this.pick(about);
+    if (!r.clue) {
+      const made: Clue = { recipe: r.key, known: r.a === type || r.b === type ? type : this.pick([r.a, r.b]) };
+      clues.push(made);
+      return made;
+    }
+    const wrong = this.wrongFor(r.clue, r);
+    const options = [r.clue.known === r.a ? r.b : r.a];
+    while (options.length < 3) options.splice(this.rng.int(0, options.length), 0, wrong.splice(this.rng.int(0, wrong.length - 1), 1)[0]!);
+    r.clue.options = options;
+    return r.clue;
+  }
+
+  /** The recipes it could be about, one of which it will be. */
+  private nextClues(type: KidId | null): { a: KidId; b: KidId; tier: number; key: string; clue: Clue | undefined }[] {
     const { discoveredKids, discoveredRecipes } = this.ctx.state;
     const { clues } = this.state;
     const met = new Set(discoveredKids);
@@ -232,21 +259,11 @@ export class Wishes {
     // riddle waits until the player has met enough (Codex review, #171).
     const helped = riddles.filter((r) => this.wrongFor(r.clue!, r).length >= 2);
     const pool = fresh.length && riddles.length < this.ctx.content.balance.wishes.openRiddles ? fresh : helped.length ? helped : fresh;
-    if (!pool.length) return null;
+    if (!pool.length) return [];
     const own = pool.filter((r) => r.a === type || r.b === type);
     const about = own.length ? own : pool;
     const low = Math.min(...about.map((r) => r.tier));
-    const r = this.pick(about.filter((x) => x.tier === low));
-    if (!r.clue) {
-      const made: Clue = { recipe: r.key, known: r.a === type || r.b === type ? type : this.pick([r.a, r.b]) };
-      clues.push(made);
-      return made;
-    }
-    const wrong = this.wrongFor(r.clue, r);
-    const options = [r.clue.known === r.a ? r.b : r.a];
-    while (options.length < 3) options.splice(this.rng.int(0, options.length), 0, wrong.splice(this.rng.int(0, wrong.length - 1), 1)[0]!);
-    r.clue.options = options;
-    return r.clue;
+    return about.filter((x) => x.tier === low);
   }
 
   /** Kids the player has met that could pass for the other parent: used in recipes, but in none with the known one. */

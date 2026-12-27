@@ -84,6 +84,10 @@
       {
         "kids": 98,
         "potatokens": 20
+      },
+      {
+        "kids": 104,
+        "potatokens": 20
       }
     ],
     "offlineSummaryMinSeconds": 60
@@ -182,5 +186,41 @@
     "points": { "favourite": 3, "food": 1, "seat": 1, "name": 2, "wish": 5 },
     "restSeconds": 3600,
     "hearts": [5, 15, 35, 70, 120]
+  },
+  "weather": {
+    "breeze": { "plots": 0, "fields": 0.04 },
+    "rain": { "plots": 0.08, "fields": 0.08 },
+    "mist": { "plots": 0.06, "fields": 0 },
+    "rainbow": { "plots": 0.1, "fields": 0.1 },
+    "stars": { "plots": 0.1, "fields": 0.1 }
+  },
+  "weatherKids": {
+    "kinds": {
+      "watermelon": "clear",
+      "dandelion": "breeze",
+      "raincoat": "rain",
+      "flashlight": "mist",
+      "paintbox": "rainbow",
+      "quilt": "stars"
+    },
+    "firstChance": 0.3334,
+    "sureBy": 3,
+    "sure": {
+      "rainbow": 1,
+      "stars": 1
+    },
+    "againChance": 0.1
+  },
+  "visitors": {
+    "firstSeconds": 21600,
+    "gapSeconds": [129600, 172800, 259200],
+    "staySeconds": 600,
+    "guests": {
+      "pip": { "business": { "kind": "bites", "food": "apple", "count": 2 }, "gift": "berry_pincushion" },
+      "dell": { "business": { "kind": "materials", "least": 90, "seconds": 1800 }, "gift": "log_engine" },
+      "moss": { "business": { "kind": "seat", "decorations": ["bench", "flower_bench"] }, "gift": "pond_chime" },
+      "dot": { "business": { "kind": "feed", "food": "apple" }, "gift": "jam_lantern" },
+      "folio": { "business": { "kind": "letter" }, "gift": null }
+    }
   }
 }

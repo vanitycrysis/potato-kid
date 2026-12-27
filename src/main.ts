@@ -1,16 +1,18 @@
 import { Application } from 'pixi.js';
 import { content } from './content';
-import { farmData, mapData, mapRig, mapWild, uiData } from './content/artData';
+import { farmData, mapData, mapRig, mapWild, uiData, visitorsData, weatherData } from './content/artData';
 import { ambientFrom, lookTable, mapOptions, rigCoverage, uiPaletteCoverage } from './content/artRules';
 import type { Content } from './content/types';
 import { handleBack } from './platform/back';
 import { Lifecycle } from './platform/lifecycle';
 import { exportedNames, TextureStore } from './render/art';
+import { installWash } from './render/washed';
 import { MapScene } from './render/scene';
 import { SaveManager } from './save/manager';
 import { SettingsStore, type Settings } from './save/settings';
 import { PreferencesStorage } from './save/storage';
 import type { GameEvent, OfflineReport } from './sim/game';
+import { SKIES } from './sim/weather';
 import { AudioPlayer } from './audio/player';
 import { Hud, type SaveStatus } from './ui/hud';
 import { installTestHooks } from './testHooks';
@@ -32,7 +34,10 @@ async function boot(): Promise<void> {
   if (coverage.length) throw new Error(`Art coverage incomplete:\n${coverage.join('\n')}`);
 
   const app = new Application();
+  // Everything on the map takes the sky's wash as it is drawn (D-133).
+  installWash();
   await app.init({
+    preference: 'webgl',
     resizeTo: window,
     background: uiData!.palette!.world!,
     antialias: false,
@@ -56,6 +61,11 @@ async function boot(): Promise<void> {
   // The line boil (D-108) is off in tests and captures unless asked for (`boil=1`): it would make
   // every picture different, and it costs CI's software renderer a screen-sized pass a frame.
   const boil = params.has('boil') ? params.get('boil') === '1' : params.get('debug') !== '1' && params.get('calm') !== '1';
+
+  // The weather (D-130) as well: a test asks for one sky (`sky=rain`), or for the garden's own (`sky=own`).
+  const asked = params.get('sky');
+  const plain = params.get('debug') === '1' || params.get('calm') === '1';
+  const sky = SKIES.find((s) => s === asked) ?? (plain && asked !== 'own' ? undefined : -new Date().getTimezoneOffset() * 60_000);
 
   // Load before building the world (plan §4): nothing is written until this resolves.
   const storage = new PreferencesStorage();
@@ -88,6 +98,10 @@ async function boot(): Promise<void> {
       farm: farmData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       boil,
+      sky,
+      weather: weatherData ?? undefined,
+      // Nobody calls in a test that doesn't ask (`visitors=1`).
+      visitors: !plain || params.get('visitors') === '1' ? visitorsData?.visitors : undefined,
       holdMs: (uiData?.mvp as { sendHome?: { target: { dwellMs: number } } } | undefined)?.sendHome?.target.dwellMs,
     },
     loaded.state ?? undefined,
@@ -172,7 +186,7 @@ async function boot(): Promise<void> {
   // the HUD's, registered first, queue the popups those births bring, saved with them (§27.5).
   hud.persist = () => void save();
   const saveAfter = (e: GameEvent) =>
-    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'heart' || e.type === 'decorationPlaced' || e.type === 'decorationMoved' || e.type === 'decorationStored' || e.type === 'decorationUndone' || (e.type === 'spawned' && e.source !== 'garden') ||
+    e.type === 'fused' || e.type === 'planted' || e.type === 'growing' || e.type === 'unplanted' || e.type === 'plotUnlocked' || e.type === 'upgraded' || e.type === 'biasSet' || e.type === 'fed' || e.type === 'named' || e.type === 'wishGranted' || e.type === 'visitorDone' || e.type === 'heart' || e.type === 'decorationPlaced' || e.type === 'decorationMoved' || e.type === 'decorationStored' || e.type === 'decorationUndone' || (e.type === 'spawned' && e.source !== 'garden') ||
     // Fields (D-069): bought, a food chosen, kids sent or taken back (Codex review, #90).
     e.type === 'fieldUnlocked' || e.type === 'fieldFood' || e.type === 'farming' || e.type === 'unfarmed';
   scene.listenSteps((events) => {
