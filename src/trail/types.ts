@@ -54,8 +54,8 @@ export interface FoeDef {
 
 export type PairMove = 'all' | 'big' | 'shield' | 'heal';
 
-/** What a stop gives the first time. */
-export type Find = { food: string } | { materials: number } | { clue: true } | { seed: true } | { piece: string };
+/** What a stop gives. `kid`: one the player knows already, who comes home with the bag. */
+export type Find = { food: string } | { materials: number } | { clue: true } | { seed: true } | { piece: string } | { kid: KidId };
 
 export interface TrailDef {
   friends: Record<KidId, FriendDef>;
@@ -84,8 +84,14 @@ export interface TrailDef {
     nap: number;
     /** After so many tries in a row without luck they begin the trail anew. */
     tries: number;
-    /** Walked again: every so many stops a bite, a Material; every so many times past its stop, a lucky seed. */
-    again: { bite: number; material: number; seed: number; foods: string[] };
+    /**
+     * Walked again, each stop gives one thing (D-138): every so many stops a kid of a tier up to
+     * `tier` (one of the second tier each fourth time) while fewer than `waiting` wait in the bag,
+     * else every so many a bite, else Materials; and every so many times past its stop, a lucky seed.
+     */
+    again: { bite: number; materials: number; kid: number; waiting: number; tier: number; seed: number; foods: string[] };
+    /** Every so many stops done together, each walker's kind is a little closer to the player. */
+    closer: number;
     /** What a lucky seed adds to a plot's chances. */
     seed: { special: number; rare: number };
   };

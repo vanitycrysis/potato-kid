@@ -112,12 +112,34 @@ test('a stop done says what was found; the bag goes home once', async ({ page })
   await expect(paper).toContainText('Stop 1 done!', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Open bag' }).click();
   const bag = page_(page, 'Trail bag');
-  await expect(bag).toContainText('1 bite of apple');
+  await expect(bag).toContainText('Corn plane');
   await bag.getByRole('button', { name: 'Take everything home' }).dblclick();
   await expect(bag).toContainText('Home in Applebrook.');
-  expect(await page.evaluate(() => window.__PK__!.pantry().apple)).toBe(1);
+  expect((await trail(page)).state).toMatchObject({ done: 1, bag: { pieces: [], materials: 0 } });
   await bag.getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('.trail-watch')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('a kid who followed them comes home with the bag; with a full garden it waits in it (D-138)', async ({ page }) => {
+  const errors = await start(page);
+  const kids = () => page.evaluate(() => window.__PK__!.trail().state.bag.kids);
+  await page.evaluate(() => {
+    const pk = window.__PK__!;
+    for (let i = 0; i < 11; i++) pk.debugAdd!('plain', 300 + 230 * (i % 6), 1500 + 320 * Math.floor(i / 6));
+  });
+  await walking(page, { done: 12, again: 60, walked: 72, ticks: 0, bag: { food: {}, materials: 4, clues: 0, seeds: 0, pieces: [], kids: ['fire', 'snow'] } });
+  await openLane(page);
+  await expect(page_(page, 'Bramble Lane').locator('.trail-share')).toHaveCount(4);
+  await page_(page, 'Bramble Lane').getByRole('button', { name: 'Open bag' }).click();
+  const bag = page_(page, 'Trail bag');
+  await expect(bag.locator('.trail-row').first()).toContainText('Fire Kid');
+  await bag.getByRole('button', { name: 'Take everything home' }).click();
+  // Room for one: it is home, and the other is still in the bag.
+  await expect(bag).toContainText('Home in Applebrook.');
+  await expect(bag).toContainText('The garden’s full.');
+  await expect(page.locator('.hud')).toContainText('12/12');
+  expect(await kids()).toEqual(['snow']);
   expect(errors).toEqual([]);
 });
 
@@ -136,7 +158,7 @@ test('all four napping: they try again by themselves, or at once', async ({ page
 
 test('the pieces found are the player’s, from Bramble Lane, and a plot tells of its lucky seed', async ({ page }) => {
   const errors = await start(page);
-  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'] } });
+  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'], kids: [] } });
   await openLane(page);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Open bag' }).click();
   await page_(page, 'Trail bag').getByRole('button', { name: 'Take everything home' }).click();

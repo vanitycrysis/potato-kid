@@ -1002,6 +1002,22 @@ describe('schema 23: the kids of the weather (D-130)', () => {
   });
 });
 
+describe('schema 25: kids who follow the friends home (D-138)', () => {
+  it('a bag from before has none in it and keeps the rest; a malformed one is refused', async () => {
+    const now = newGame().persisted();
+    const { walked, bag, ...trail } = now.trail;
+    const { kids, ...older } = bag;
+    expect([walked, kids]).toEqual([0, []]);
+    const old = { ...now, trail: { ...trail, done: 7, again: 300, bag: { ...older, materials: 5, food: { apple: 2 } } } };
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(24, 4, 1, old as unknown as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.trail).toEqual({ ...old.trail, walked: 0, bag: { ...old.trail.bag, kids: [] } });
+    for (const bad of [{ walked: -1 }, { walked: undefined }, { bag: older }, { bag: { ...bag, kids: ['nobody'] } }])
+      expect(validateState({ ...state, trail: { ...state.trail, ...bad } } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('trail is invalid');
+  });
+});
+
 describe('the introduction and lessons (schema 12, D-086, GUI_MVP §27.3)', () => {
   const fresh = () => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 2000, maxY: 2000 }, spawnAt: { x: 1000, y: 300 } }, 1).persisted();
 

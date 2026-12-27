@@ -114,7 +114,7 @@
   background: #fff6df;
   font-size: 21px;
 }
-.trail-stop.is-done .trail-gift {
+.trail-stop.is-found .trail-gift {
   opacity: 0.45;
 }
 .trail-stop.is-done .trail-number {
@@ -147,6 +147,10 @@
   align-items: center;
   gap: 10px;
   min-height: 36px;
+}
+.trail-every {
+  margin: 0 0 4px;
+  color: var(--ui-muted);
 }
 .trail-rail {
   height: 9px;

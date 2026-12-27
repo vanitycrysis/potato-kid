@@ -64,11 +64,23 @@
         "Can I sit in the moon cradle? I know a lullaby.",
         "I’d like to try the blue cushion in the moon cradle."
       ],
+      "popcorn_seat": [
+        "Can I sit on the popcorn seat? I’ll listen for a pop.",
+        "I’d like to sit on that big tub of popcorn."
+      ],
       "blackberry_table": [
         "Can I sit at the blackberry table? I’ll save you the end bit.",
         "I’d like a seat at the blackberry table. I can smell the pie!"
       ]
     },
+    "trail": [
+      "Pick me for the Bramble Lane trail! I know a song.",
+      "Can I be one of the four on the Bramble Lane trail?",
+      "I’d love a turn on the trail. Will you pick me?",
+      "Take me on the Bramble Lane trail. I’ll carry the bag!",
+      "Can you take me on the trail? I like the bendy bits.",
+      "Pick me for the trail! Both my feet said yes."
+    ],
     "friend": [
       "I’d like to sit by {friend} and swap stories.",
       "I’d share a seat with {friend}. I can scoot!",

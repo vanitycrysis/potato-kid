@@ -8,7 +8,7 @@ import type { PersistedState } from '../sim/game';
 // anything that parses but can't be played.
 
 /** The save schema this build writes. Bump it with a migration for every format change. */
-export const SAVE_SCHEMA = 24;
+export const SAVE_SCHEMA = 25;
 
 /** The lesson ids a save may hold (GUI_MVP §27.2). */
 const LESSONS = new Set(['planting', 'potatokens', 'garden', 'capacity', 'naming', 'bias', 'fields', 'feeding', 'plot-space', 'field-space', 'compendium', 'returns', 'wishes']);
@@ -230,7 +230,7 @@ export function validateState(state: unknown, content: Content): string[] {
     if (want.kind === 'food') return typeof want.food === 'string' && foodIds.has(want.food);
     if (want.kind === 'seat') return typeof want.site === 'string';
     if (want.kind === 'friend') return known(want.type);
-    return want.kind === 'name';
+    return want.kind === 'name' || want.kind === 'trail';
   };
   const clueOk = (raw: unknown) => {
     const o = raw as Record<string, unknown> | null;
@@ -286,9 +286,10 @@ export function validateState(state: unknown, content: Content): string[] {
   if (
     !tr || !Array.isArray(tr.team) || ![0, 4].includes(tr.team.length) || !tr.team.every((k) => typeof k === 'string' && kidIds.has(k)) || new Set(tr.team).size !== tr.team.length ||
     (tr.pair !== null && typeof tr.pair !== 'string') || !['walk', 'fight', 'nap'].includes(tr.leg as string) ||
-    !['done', 'stop', 'ticks', 'tries', 'again', 'lucky', 'seeds'].every((k) => whole(tr[k])) || !atLeast0(tr.spare) ||
+    !['done', 'stop', 'ticks', 'tries', 'again', 'lucky', 'walked', 'seeds'].every((k) => whole(tr[k])) || !atLeast0(tr.spare) ||
     !Array.isArray(tr.hearts) || !tr.hearts.every(whole) || !Array.isArray(taps) || !taps.every((t) => Array.isArray(t) && t.length === 2 && t.every(whole)) ||
-    !bag || !ownedOk(bag.food) || !['materials', 'clues', 'seeds'].every((k) => whole(bag[k])) || !Array.isArray(bag.pieces) || !bag.pieces.every((k) => typeof k === 'string')
+    !bag || !ownedOk(bag.food) || !['materials', 'clues', 'seeds'].every((k) => whole(bag[k])) || !Array.isArray(bag.pieces) || !bag.pieces.every((k) => typeof k === 'string') ||
+    !Array.isArray(bag.kids) || !bag.kids.every((k) => typeof k === 'string' && kidIds.has(k))
   ) p.push('trail is invalid');
   // Rare variants are retired (D-072): a state still recording them wasn't migrated.
   if ('discoveredVariants' in s) p.push('discoveredVariants is retired');

@@ -22,17 +22,17 @@
     "crumble": {"tap": {"amount": 14, "every": 2.4}, "acts": [{"do": "jump", "first": 8.4, "every": 12, "tell": 2.4, "amount": 32}, {"do": "jump", "first": 10.8, "every": 12, "tell": 1.6, "amount": 44}]}
   },
   "stops": [
-    { "foes": [["cobb", 350]], "find": {"food": "apple"} },
-    { "foes": [["tuck", 260]], "find": {"materials": 1} },
-    { "foes": [["pipkin", 145], ["pipkin", 145], ["pipkin", 145]], "find": {"food": "berries"} },
+    { "foes": [["cobb", 350]], "find": {"piece": "corn_plane"} },
+    { "foes": [["tuck", 260]], "find": {"piece": "shell_roll"} },
+    { "foes": [["pipkin", 145], ["pipkin", 145], ["pipkin", 145]], "find": {"piece": "pea_counter"} },
     { "foes": [["cobb", 195], ["pollen", 115]], "find": {"clue": true} },
-    { "foes": [["tuck", 160], ["pollen", 110]], "find": {"food": "apple"} },
+    { "foes": [["tuck", 160], ["pollen", 110]], "find": {"piece": "buttercup_player"} },
     { "foes": [["cobb", 210], ["pepper", 150]], "find": {"piece": "beetle_cart"} },
-    { "foes": [["tuck", 160], ["pepper", 155]], "find": {"food": "berries"} },
+    { "foes": [["tuck", 160], ["pepper", 155]], "find": {"piece": "pepper_camp"} },
     { "foes": [["pipkin", 158], ["pipkin", 158], ["pipkin", 158]], "find": {"seed": true} },
-    { "foes": [["pepper", 155], ["pollen", 145]], "find": {"food": "apple"} },
-    { "foes": [["tuck", 120], ["cobb", 150]], "find": {"materials": 1} },
-    { "foes": [["cobb", 140], ["pepper", 110], ["pollen", 100]], "find": {"food": "berries"} },
+    { "foes": [["pepper", 155], ["pollen", 145]], "find": {"piece": "hot_honey"} },
+    { "foes": [["tuck", 120], ["cobb", 150]], "find": {"piece": "popcorn_seat"} },
+    { "foes": [["cobb", 140], ["pepper", 110], ["pollen", 100]], "find": {"piece": "harvest_horn"} },
     { "foes": [["crumble", 385]], "find": {"piece": "blackberry_table"} }
   ],
   "moves": {"steam": "all", "blizzard": "all", "sail": "all", "pinwheel": "all", "forge": "big", "hero": "big", "kite": "big", "firefighter": "shield", "builder": "shield", "snowman": "shield", "chef": "heal", "sundae": "heal", "baker": "heal", "cocoa": "heal", "sprout": "heal"},
@@ -50,7 +50,8 @@
     "walk": 3.1,
     "nap": 2.9,
     "tries": 2,
-    "again": {"bite": 144, "material": 288, "seed": 48, "foods": ["apple", "berries"]},
+    "again": { "bite": 12, "materials": 1, "kid": 144, "waiting": 3, "tier": 2, "seed": 48, "foods": ["toast", "berry_jam", "berries", "apple", "carrot", "corn", "mushroom", "pickle", "cheese", "soup", "cocoa", "cracker"] },
+    "closer": 144,
     "seed": {"special": 0.03, "rare": 0.01}
   }
 }

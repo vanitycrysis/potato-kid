@@ -155,6 +155,46 @@ describe('wishes come true (D-130)', () => {
     }
   });
 
+  it('the trail: its kind among the four as a stop is done, and only while it can walk (D-138)', () => {
+    const { g } = one({ kind: 'trail' });
+    g.state.discoveredKids = ['fire', 'water', 'plain', 'stone', 'snow'];
+    const walk = (team: string[]): Command => ({ type: 'trail', act: 'walk', team, pair: null });
+    const until = (n: number) => {
+      const events: GameEvent[] = [];
+      for (let i = 0; i < 6000 && events.filter((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone')).length < n; i++) events.push(...g.step([]));
+      return of(events, 'wishGranted').length;
+    };
+    g.step([walk(['water', 'plain', 'stone', 'snow'])]);
+    expect(until(1)).toBe(0);
+    g.step([walk(['water', 'plain', 'stone', 'fire'])]);
+    expect(until(1)).toBe(1);
+    // Walked while the player was away, it comes true as they are back to see it (Codex review, #182).
+    const { g: away } = one({ kind: 'trail' });
+    away.state.discoveredKids = ['fire', 'water', 'plain', 'stone'];
+    away.step([walk(['water', 'plain', 'stone', 'fire'])]);
+    away.reconcile(away.state.accountedUntil + 600_000);
+    expect(away.state.wishes.open.filter((w) => w.want.kind === 'trail')).toHaveLength(1);
+    // Its kind is closer from the stop on, so the next fights go as they would have (and once only).
+    const { wish } = content.balance.friendship.points;
+    expect(away.state.friendship.fire!.points).toBe(wish);
+    const back = new Game(content, { bounds: { minX: 0, minY: 0, maxX: 3000, maxY: 3000 }, spawnAt: { x: 1000, y: 300 }, now: T0, sites: SITES }, 3, JSON.parse(JSON.stringify(away.persisted())));
+    for (const h of [away, back]) {
+      expect(of(h.step([]), 'wishGranted')).toHaveLength(1);
+      expect(h.state.friendship.fire!.points).toBe(wish);
+    }
+    expect(of(away.step([]), 'wishGranted')).toHaveLength(0);
+    // A kid who leaves as the stop is done has no wish granted.
+    const left = one({ kind: 'trail' });
+    left.g.state.wishes.open[0]!.walked = true;
+    left.g.state.world.kids = [];
+    expect(of(left.g.step([]), 'wishGranted')).toHaveLength(0);
+    // A kid whose kind can't walk there never wishes it.
+    const other = one({ kind: 'trail' }, 'baker');
+    other.g.state.discoveredKids = ['fire', 'water', 'plain', 'stone', 'baker'];
+    other.g.step([], 0.1);
+    expect(other.g.state.wishes.open.some((w) => w.want.kind === 'trail')).toBe(false);
+  });
+
   it('a name: any allowed one; clearing it is none', () => {
     const { kid, granted } = one({ kind: 'name' });
     expect(granted({ type: 'name', kidId: kid.id, name: null })).toBe(0);

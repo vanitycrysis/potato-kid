@@ -104,7 +104,9 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - **Watching:** each friend's trick charges. A lit one works as the finger comes down, and a press up to 0.7 s too early counts; left alone the friends use it themselves, 3 s later. A warning says what is coming and how long there is, and what helps if a friend has it.
 - **Team moves:** two friends whose recipe has been found move together once at each stop, after both have used a trick.
 - **Hearts** make a friend stronger. When all four nap they wake up and try again; after two tries they start over from the first stop.
-- **The bag** keeps what they find until it is taken home: food, a few Materials, a clue, lucky seeds, and the Beetle cart and the Blackberry table, which are found nowhere else. The page shows what waits at each stop and, from the second time round, how near the next bite, Material and lucky seed are.
+- **The bag** keeps what they find until it is taken home: food, Materials, a clue, lucky seeds, and decorations that are found nowhere else: ten of the twelve stops have one of their own, the others a clue and a lucky seed. One the player has not got lies at its stop until they come by, also for a save that passed there before it did.
+- **A stop done again always gives one small thing** (D-138): a Material; every twelfth stop a bite instead, each food in turn; every 144th (about an hour) a kid of tier 1 the player knows, each fourth time of tier 2. The kid waits in the bag, three at most, and comes out of the cottage when the bag is taken home. With a full garden it stays in the bag. The page shows how near the next bite, kid and lucky seed are.
+- **Walking makes friends:** every 144 stops each of the four kinds gets a friendship point. A kid whose kind can walk may wish to; the wish comes true when its kind is among the four as a stop is done. If that was while the player was away, the friendship counts from that stop on, and the thanks and the clue come as they are back.
 - The numbers are in `src/content/trail.json`. `node scripts/trail.mjs` plays every team through every stop.
 
 ## Away from the game

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 -184 290 190" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="scale(0.99)">
+    <path d="M-25 -19C77 7 140 -53 132 -143C108 -96 82 -107 29 -134Q-8 -153 -40 -146Z" fill="#dc965c" stroke="#464638" stroke-width="4.8"/>
+    <path d="M55 -117Q76 -82 65 -35M78 -107Q94 -88 94 -52M108 -108L119 -84" fill="none" stroke="#965733" stroke-width="4.2"/>
+    <path d="M50 -98Q70 -91 90 -93M67 -68Q87 -72 105 -83" fill="none" stroke="#ffc870" stroke-width="4"/>
+    <path d="M-75 -32C-106 -76 -81 -148 -23 -148C15 -148 43 -116 43 -76L38 -39L-16 -15Z" fill="#f2bb68" stroke="#464638" stroke-width="4.8"/>
+    <path d="M-70 -37C-86 -78 -71 -135 -24 -135C7 -135 28 -110 28 -76Q27 -13 -31 -22Z" fill="#80563d" stroke="#464638" stroke-width="4.4"/>
+    <path d="M-53 -117Q-35 -158 4 -165Q9 -132 -53 -117ZM-62 -117Q-109 -117 -118 -151Q-73 -156 -62 -117Z" fill="#85af63" stroke="#464638" stroke-width="4.3"/>
+    <path d="M-95 -167Q-77 -164 -68 -152Q-63 -170 -48 -175.75Q-41 -165 -44 -149Q-35 -159 -20 -158C-20 -113 -48 -95 -76 -106Q-102 -116 -95 -167Z" fill="#bd97d5" stroke="#464638" stroke-width="4.6"/>
+    <path d="M-68 -152Q-56 -136 -57 -118M-44 -149Q-53 -138 -57 -118" fill="none" stroke="#81578e" stroke-width="4.4"/>
+    <path d="M-59 -91Q-42 -103 -36 -118C-25 -142 21 -123 10 -94Q-4 -56 -59 -91Z" fill="#f28d43" stroke="#464638" stroke-width="4.6"/>
+    <path d="M-29 -127L-13 -128Q-9 -139 4 -140L3 -123Q16 -115 10 -104L-1 -112L-16 -106L-13 -117Z" fill="#98c963" stroke="#464638" stroke-width="4.2"/>
+    <path d="M0 -99Q-2 -90 -11 -88" fill="none" stroke="#fff3d2" stroke-width="4.4"/>
+    <path d="M-128 -45Q-107 -131 -35 -99Q-54 -29 -128 -45Z" fill="#85af63" stroke="#464638" stroke-width="4.5"/>
+    <path d="M-126 -19C-158.5 -34 -70 -118 -33 -88C-6 -66 -48 -36 -91 -32Z" fill="#ffca59" stroke="#464638" stroke-width="4.6"/>
+    <path d="M-109 -56Q-100 -53 -93 -29M-90 -71Q-70 -57 -69 -32M-68 -83Q-51 -72 -49 -54M-118 -33Q-81 -62 -41 -74" fill="none" stroke="#ad6638" stroke-width="3.7"/>
+    <path d="M-62 -32Q-8 -6 -7 -45C-7 -83 43 -86 54 -50C68 -1 -21 18 -62 -32Z" fill="#e87060" stroke="#464638" stroke-width="4.8"/>
+    <path d="M-13 -62L8 -73Q13 -91 25 -91L26 -75Q42 -73 50 -60L33 -64L22 -52L14 -65Z" fill="#85af63" stroke="#464638" stroke-width="4.3"/>
+    <path d="M42 -50Q47 -37 33 -30" fill="none" stroke="#fff3d2" stroke-width="5"/>
+    <path d="M-126 -19Q-83 -54 -22 -49Q-53 -11 -126 -19Z" fill="#98c963" stroke="#464638" stroke-width="4.5"/>
+  </g>
+</svg>

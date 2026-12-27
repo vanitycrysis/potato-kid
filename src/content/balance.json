@@ -183,7 +183,7 @@
   },
   "wishes": { "maxOpen": 3, "everySeconds": 3600, "openRiddles": 3, "potatokens": 1 },
   "friendship": {
-    "points": { "favourite": 3, "food": 1, "seat": 1, "name": 2, "wish": 5 },
+    "points": { "favourite": 3, "food": 1, "seat": 1, "name": 2, "wish": 5, "trail": 1 },
     "restSeconds": 3600,
     "hearts": [5, 15, 35, 70, 120]
   },

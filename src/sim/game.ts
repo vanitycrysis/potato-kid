@@ -157,7 +157,7 @@ export type RejectReason =
   /** As many decorations as the garden holds stand in it (D-130). */
   | 'gardenFull';
 
-export type SpawnSource = 'garden' | 'weather' | 'instant' | 'compendium' | 'offline' | 'sprout';
+export type SpawnSource = 'garden' | 'weather' | 'instant' | 'compendium' | 'offline' | 'sprout' | 'trail';
 
 /** Who a card's action was for: a kid on the map, or one farming (D-069). */
 export type KidRef = Pick<Kid, 'id' | 'type'> & { name?: string };
@@ -595,7 +595,23 @@ export class Game {
           give: (id) => this.decor?.give(id),
         })
       : null;
-    this.trails = content.trail ? new Trails(this.ctx, content.trail, { giveClue: () => this.wishes.letter(), give: (id) => this.decor?.give(id) }) : null;
+    this.trails = content.trail
+      ? new Trails(this.ctx, content.trail, {
+          giveClue: () => this.wishes.letter(),
+          give: (id) => this.decor?.give(id),
+          bring: (type, events) => this.state.world.kids.length < this.capacity && this.spawnAtOutlet(() => type, 'trail', events, type) !== null,
+          closer: (type, events) => {
+            this.friendship.walked({ id: this.state.world.kids.find((k) => k.type === type)?.id ?? -1, type }, events);
+            this.decor?.keepsake(type);
+          },
+          walkedAway: () => {
+            for (const kid of this.wishes.walkedAway()) {
+              this.friendship.wished(kid, []);
+              this.decor?.keepsake(kid.type);
+            }
+          },
+        })
+      : null;
     this.state.world.obstacles.push(...this.plotGrounds.slice(0, saved ? saved.plots.length : this.state.plots.length));
     if (saved) {
       // Bought fields are scenery before kids are placed: one standing in a bay moves (§22.1).
@@ -864,6 +880,7 @@ export class Game {
     const moment = this.weatherKids.next(now, now + dt * 1000);
     if (moment) this.weatherKids.call(moment, 'weather', events);
     this.advanceSpawn(dt, events);
+    this.trails?.step(dt, events);
     // Last: what this step did may have granted a wish (D-130).
     this.wishes.step(dt, events);
     // After the wishes: one granted counts toward its kind's hearts.
@@ -871,7 +888,6 @@ export class Game {
     for (const e of [...events]) if (e.type === 'heart') this.decor?.keepsake(e.kid.type);
     // A visitor's favour may have been done in this step, too.
     this.visitors?.step(dt, events);
-    this.trails?.step(dt, events);
     // This step's time is now credited (plan §3): online time is never credited again offline.
     this.state.accountedUntil += dt * 1000;
     this.syncRngState();
@@ -944,6 +960,8 @@ export class Game {
       const from = seen;
       if (at <= from) return;
       seen = at;
+      // The friends' trail in step with them: who may follow it home is who was known by then (Codex review, #182).
+      this.trails?.advance(at - from);
       this.visitors?.advance(at - from, [], (x) => earned(from + x));
     };
     // The weather's kids came in between, each in its own spell (D-130).
@@ -999,7 +1017,6 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
-    this.trails?.advance(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

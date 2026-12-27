@@ -107,11 +107,12 @@ export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events:
 }
 
 /** A find in a few words: "Beetle cart", "1 bite of apple". */
-export function findLine(f: Find, words: TrailWords, food: (id: string) => string, piece: (id: string) => string): string {
+export function findLine(f: Find, words: TrailWords, food: (id: string) => string, piece: (id: string) => string, kid: (id: string) => string): string {
   const c = words.captions;
   if ('food' in f) return fill(c.bite!, { food: food(f.food).toLowerCase() });
   if ('materials' in f) return f.materials === 1 ? c.material! : fill(c.materials!, { count: f.materials });
   if ('clue' in f) return c.clue!;
   if ('seed' in f) return c.seed!;
+  if ('kid' in f) return kid(f.kid);
   return piece(f.piece);
 }

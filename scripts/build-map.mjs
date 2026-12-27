@@ -6,6 +6,8 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const SRC = 'art/applebrook';
 const OUT = 'assets/maps/applebrook';
 /** Clear pixels round each part, so neighbours never bleed in, even drawn at half size. */
+/** Orders tried for each sheet. */
+const TRIES = 6000;
 const GAP = 4;
 /** The soft ground is kept at a quarter of its size: it holds no line. */
 const GROUND_SCALE = 0.25;
@@ -50,14 +52,13 @@ await page.addScriptTag({
 `,
 });
 
-/** Draws the parts, each `{ svg, scale }` with its own origin at (0,0), and packs them on a skyline, the tallest first: the lowest place it fits, then the leftmost. */
-async function sheet(all, WIDTH) {
-  const sizes = {};
-  for (const [name, p] of Object.entries(all)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale, CELL])), k: p.scale };
-  const sky = [{ x: 0, y: 0, w: WIDTH }];
+/** Packs parts in this order on a skyline: each at the lowest place it fits, then the leftmost. */
+function pack(sizes, order, WIDTH) {
+  let sky = [{ x: 0, y: 0, w: WIDTH }];
   const frames = {};
   let height = 0;
-  for (const [name, s] of Object.entries(sizes).sort((a, b) => b[1].h - a[1].h || a[0].localeCompare(b[0]))) {
+  for (const name of order) {
+    const s = sizes[name];
     const w = s.w + GAP;
     const h = s.h + GAP;
     let best = null;
@@ -80,8 +81,28 @@ async function sheet(all, WIDTH) {
       }
     }
     next.push({ x, y: y + h, w });
-    sky.splice(0, sky.length, ...next.sort((a, b) => a.x - b.x));
+    sky = next.sort((a, b) => a.x - b.x);
   }
+  // The height, and among equals the one with the least filled up to its skyline.
+  return { frames, height, cost: height + sky.reduce((n, q) => n + q.w * q.y, 0) / WIDTH };
+}
+
+/** Draws the parts, each `{ svg, scale }` with its own origin at (0,0), and packs them: the tallest first, then that order bettered by moving one part at a time. The dice are always the same, so the same drawings give the same sheet. */
+async function sheet(all, WIDTH) {
+  const sizes = {};
+  for (const [name, p] of Object.entries(all)) sizes[name] = { ...(await page.evaluate((a) => window.part(...a), [name, defs, p.svg, p.scale, CELL])), k: p.scale };
+  let order = Object.keys(sizes).sort((a, b) => sizes[b].h - sizes[a].h || a.localeCompare(b));
+  let best = pack(sizes, order, WIDTH);
+  let seed = 1;
+  const dice = (n) => (seed = (seed * 48271) % 2147483647) % n;
+  for (let i = 0; i < TRIES; i++) {
+    const next = [...order];
+    next.splice(dice(next.length), 0, ...next.splice(dice(next.length), 1));
+    const one = pack(sizes, next, WIDTH);
+    if (one.cost <= best.cost) [best, order] = [one, next];
+  }
+  const { frames } = best;
+  let { height } = best;
   height = Math.ceil(height / 4) * 4;
   return { sizes, frames, height, png: await page.evaluate((a) => window.sheet(...a), [WIDTH, height, Object.entries(frames).map(([n, f]) => [n, f[0], f[1]])]) };
 }

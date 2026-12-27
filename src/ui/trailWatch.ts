@@ -151,7 +151,11 @@ export class TrailWatch {
         } else if (x.type === 'stopDone') {
           this.spoken.until = this.spoken.lineUntil = 0;
           if (x.first && x.finds[0]) this.done(x.stop, x.finds[0]);
-          else this.say(now, fill(c.done!, { stop: x.stop + 1 }), x.finds[0] ? fill(c.found!, { find: this.deps.pages.find(x.finds[0]) }) : undefined);
+          else {
+            // The best of it is said: a seed, or a kid, before the bite or Material.
+            const find = x.finds.at(-1);
+            this.say(now, fill(c.done!, { stop: x.stop + 1 }), !find ? undefined : 'kid' in find ? fill(c.foundKid!, { kid: this.deps.pages.kidName(find.kid) }) : fill(c.found!, { find: this.deps.pages.find(find) }));
+          }
         } else if (x.type === 'napping') this.asleep(x.stop, x.next);
       }
     }

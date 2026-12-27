@@ -428,7 +428,7 @@ export const uiData = pick<UiData>('ui_v2.json');
 
 /** What wishing kids say, and a riddle for each recipe by its result (D-130). */
 export interface WishWords {
-  lines: { food: string[]; seat: Record<string, string[]>; friend: string[]; name: string[] };
+  lines: { food: string[]; seat: Record<string, string[]>; friend: string[]; name: string[]; trail: string[] };
   granted: string[];
   clues: Record<string, string>;
 }

@@ -71,6 +71,11 @@ export class TrailPages {
     return (this.deps.content.kids.find((k) => k.id === kind)?.name ?? kind).replace(/ Kid$/, '');
   }
 
+  /** "Fire Kid". */
+  kidName(kind: KidId): string {
+    return this.deps.content.kids.find((k) => k.id === kind)?.name ?? kind;
+  }
+
   private food(id: string): string {
     return this.deps.content.balance.feeding.foods.find((f) => f.id === id)?.name ?? id;
   }
@@ -80,12 +85,13 @@ export class TrailPages {
   }
 
   find(f: Find): string {
-    return findLine(f, this.deps.words, (id) => this.food(id), (id) => this.piece(id));
+    return findLine(f, this.deps.words, (id) => this.food(id), (id) => this.piece(id), (id) => this.kidName(id));
   }
 
   /** A find's picture, about `size` px high. */
   prize(f: Find, size: number): HTMLElement {
     if ('piece' in f) return this.deps.picture(f.piece, [size * 1.5, size]);
+    if ('kid' in f) return portrait(kidRig!, f.kid, size, undefined, undefined, { sleeve: false });
     const name = 'food' in f ? `icon_food_${f.food}` : 'materials' in f ? 'icon_materials' : 'clue' in f ? 'icon_clue' : 'icon_lucky_seed';
     const pic = icon(name, '', 'trail-prize');
     pic.style.width = pic.style.height = `${size}px`;
@@ -114,7 +120,7 @@ export class TrailPages {
     let shown = '';
     const update = () => {
       const { now } = this.trails;
-      const key = JSON.stringify([now.team, now.stop, now.done, now.again, now.lucky, now.bag, now.seeds]);
+      const key = JSON.stringify([now.team, now.stop, now.done, now.again, now.lucky, now.walked, now.bag, now.seeds]);
       if (key === shown) return;
       const lost = shown !== '' && sheet.body.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.part : undefined;
       const first = shown === '';
@@ -145,9 +151,9 @@ export class TrailPages {
     bag.dataset.part = 'bag';
     bag.addEventListener('click', () => this.bag(launcher, 'page'));
     const stops = def.stops.map((s, i) => {
-      const done = i < now.done;
-      const li = el('li', `trail-stop${done ? ' is-done' : ''}${out && i === now.stop ? ' is-here' : ''}`, el('span', 'trail-gift', this.prize(s.find, 'piece' in s.find ? 37 : 32)), el('span', 'trail-number', String(i + 1)));
-      li.setAttribute('aria-label', `Stop ${i + 1}: ${this.find(s.find)}${done ? ', found' : ''}${out && i === now.stop ? ', your friends are on the way there' : ''}`);
+      const found = this.trails.found(i);
+      const li = el('li', `trail-stop${i < now.done ? ' is-done' : ''}${found ? ' is-found' : ''}${out && i === now.stop ? ' is-here' : ''}`, el('span', 'trail-gift', this.prize(s.find, 'piece' in s.find ? 37 : 32)), el('span', 'trail-number', String(i + 1)));
+      li.setAttribute('aria-label', `Stop ${i + 1}: ${this.find(s.find)}${found ? ', found' : ''}${out && i === now.stop ? ', your friends are on the way there' : ''}`);
       return li;
     });
     const route = el('ol', 'trail-route', ...stops);
@@ -156,30 +162,34 @@ export class TrailPages {
     line.setAttribute('preserveAspectRatio', 'none');
     line.setAttribute('aria-hidden', 'true');
     line.innerHTML = '<path d="M41 62H291C345 62 345 152 291 152H41C-12 152 -12 242 41 242H291" fill="none" stroke="#bc925e" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    // The next three worth walking for.
     const pieces = def.stops.flatMap((s, i) => {
       const f = s.find;
-      if (i < now.done || !('piece' in f || 'seed' in f)) return [];
+      if (this.trails.found(i) || !('piece' in f || 'seed' in f)) return [];
       return [el('div', 'trail-ahead', el('span', 'trail-ahead-picture', this.prize(f, 'piece' in f ? 42 : 34)), el('span', '', 'piece' in f ? `${i + 1} · ${this.piece(f.piece)}` : `${i + 1} · ${this.c.seedNote}`))];
-    });
-    const { bite, material, seed } = def.rules.again;
-    const share = (label: string, n: number, of: number, f: Find) => {
+    }).slice(0, 3);
+    const { bite, kid, seed, foods } = def.rules.again;
+    const share = (label: string, n: number, of: number, picture: HTMLElement) => {
       const rail = el('span', 'trail-rail', el('i', ''));
       (rail.firstElementChild as HTMLElement).style.width = `${(100 * (n % of)) / of}%`;
-      const row = el('div', 'trail-share', this.prize(f, 26), el('span', '', label), rail);
+      const row = el('div', 'trail-share', picture, el('span', '', label), rail);
       row.setAttribute('role', 'img');
       row.setAttribute('aria-label', `${label}: ${n % of} of ${of}`);
       return row;
     };
     const seedStop = def.stops.findIndex((s) => 'seed' in s.find);
+    // What the next stops bring (D-138): shown from the first stop that is done again.
     const again =
       now.again > 0
         ? [
             el('h3', 'trail-heading', this.c.repeat!),
-            share(this.c.nextBite!, now.again, bite, { food: def.rules.again.foods[Math.floor(now.again / bite) % def.rules.again.foods.length]! }),
-            share(this.c.nextMaterial!, now.again, material, { materials: 1 }),
-            ...(now.done > seedStop ? [share(this.c.nextSeed!, now.lucky, seed, { seed: true })] : []),
+            el('p', 'trail-every', this.c.everyStop!),
+            share(this.c.nextBite!, now.again, bite, this.prize({ food: foods[Math.floor(now.again / bite) % foods.length]! }, 26)),
+            share(this.c.nextKid!, now.again, kid, icon('icon_kids', '', 'ui-icon-28')),
+            ...(now.done > seedStop ? [share(this.c.nextSeed!, now.lucky, seed, this.prize({ seed: true }, 26))] : []),
           ]
         : [];
+    if (now.walked > 0) again.push(share(this.c.closer!, now.walked, def.rules.closer, icon('icon_heart_full', '', 'ui-icon-28')));
     return [
       el('div', 'trail-top', el('p', '', out ? fill(this.c.walking!, { stop: now.stop + 1 }) : this.c.route!), bag),
       el('div', 'trail-map', route),
@@ -304,14 +314,19 @@ export class TrailPages {
     const { deps } = this;
     if (from === 'page') deps.sheets.asPage(this.toLane(launcher));
     let shown = '';
-    let home: { bag: Bag; clues: number } | null = null;
+    /** `stay`: a kid had to stay in the bag, as the garden is full now. */
+    let home: { bag: Bag; clues: number; stay: boolean } | null = null;
+    /** Nothing could be taken: only kids wait, and there is no room for one. */
+    let full = false;
     const update = () => {
       const bag = home?.bag ?? this.trails.now.bag;
-      const key = JSON.stringify([bag, !!home]);
+      const { game } = deps.scene;
+      const room = Math.max(0, game.capacity - game.state.world.kids.length);
+      const key = JSON.stringify([bag, !!home, Math.min(room, bag.kids.length), full]);
       if (key === shown) return;
       const focused = sheet.footer.contains(document.activeElement);
       shown = key;
-      const rows = this.haul(bag, home?.clues ?? bag.clues);
+      const rows = this.haul(bag, home?.clues ?? bag.clues, (i) => (home ? this.c.garden! : i < room ? this.c.kidNote! : this.c.kidFull!));
       sheet.body.replaceChildren(
         el('div', 'trail-origin', icon('icon_trails', '', 'trail-pack'), el('h3', 'trail-heading', home ? this.c.home! : rows.length ? this.c.from! : this.c.emptyBag!)),
         ...(rows.length ? [el('div', 'trail-haul', ...rows)] : [el('p', '', this.trails.now.team.length ? this.c.stillWalking! : this.c.chooseNote!)]),
@@ -319,9 +334,9 @@ export class TrailPages {
       const clue = home && home.clues > 0;
       sheet.footer.replaceChildren(
         ...(home
-          ? [el('p', 'trail-done', icon('icon_check', '', ''), this.c.bagHome!), ...(clue ? [this.button(this.c.clueNote!.replace(/\.$/, ''), 'sheet-action ui-primary', () => deps.openClues(launcher))] : [])]
+          ? [el('p', 'trail-done', ...(home.stay ? [this.c.fullGarden!] : [icon('icon_check', '', ''), this.c.bagHome!])), ...(clue ? [this.button(this.c.clueNote!.replace(/\.$/, ''), 'sheet-action ui-primary', () => deps.openClues(launcher))] : [])]
           : rows.length
-            ? [take]
+            ? [...(full && !room ? [el('p', 'trail-done', this.c.fullGarden!)] : []), take]
             : []),
       );
       if (focused) sheet.footer.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
@@ -333,7 +348,10 @@ export class TrailPages {
       if (deps.sheets.openKey !== 'trailbag') return void (this.onSteps = null);
       for (const e of events)
         if (e.type === 'bagTaken') {
-          home = { bag: structuredClone(e.bag), clues: e.clues.length };
+          home = { bag: structuredClone(e.bag), clues: e.clues.length, stay: this.trails.now.bag.kids.length > 0 };
+          update();
+        } else if (e.type === 'rejected' && e.command === 'trail' && e.reason === 'full') {
+          full = true;
           update();
         }
     };
@@ -341,10 +359,11 @@ export class TrailPages {
     sheet.scrollTo(0);
   }
 
-  private haul(bag: Bag, clues: number): HTMLElement[] {
+  private haul(bag: Bag, clues: number, kidNote: (nth: number) => string): HTMLElement[] {
     const row = (f: Find, title: string, note: string) => el('div', 'trail-row', el('span', 'trail-row-picture', this.prize(f, 46)), el('p', '', el('strong', '', title), note));
     const c = this.c;
     return [
+      ...bag.kids.map((k, i) => row({ kid: k }, fill(c.kid!, { kid: this.kidName(k) }), kidNote(i))),
       ...bag.pieces.map((p) => row({ piece: p }, this.piece(p), c.stored!)),
       ...(bag.seeds ? [row({ seed: true }, bag.seeds > 1 ? `${formatExact(bag.seeds)} lucky seeds` : c.seed!, c.seedChance!)] : []),
       ...(clues ? [row({ clue: true }, clues > 1 ? `${clues} clues` : c.clue!, c.clueNote!)] : []),
