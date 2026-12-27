@@ -188,6 +188,22 @@ test('zoomed out, a tap on the guest is the guest’s, whoever stands near (Code
   await expect(note(page, 'Pip the hedgehog')).toBeVisible();
 });
 
+test('a kid that peeks out from behind the guest leaves it its taps, and keeps its own (Codex review)', async ({ page }) => {
+  const errors = await visit(page, 'pip', { price: 2 });
+  const spot = await page.evaluate(() => {
+    const { left, right, top, bottom } = window.__PK__!.visitor().shown!;
+    const [a, b] = [window.__PK__!.worldToScreen(0, 0), window.__PK__!.worldToScreen(100, 100)];
+    const [k, x, y] = [(b.x - a.x) / 100, (left + right) / 2, bottom];
+    // Just behind it, a little to its left: the drawings overlap, the feet don't.
+    window.__PK__!.debugAdd!('plain', (x - a.x) / k - 30, (y - a.y) / k - 50, { scale: 1.3 });
+    return { x, y: (top + bottom) / 2 };
+  });
+  await page.waitForTimeout(300);
+  await page.touchscreen.tap(spot.x - 6, spot.y);
+  await expect(note(page, 'Pip the hedgehog')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('a note read further down stays there as the balance changes (Codex review)', async ({ page }) => {
   await page.setViewportSize({ width: 568, height: 250 });
   await visit(page, 'dell', { price: 5000 });
