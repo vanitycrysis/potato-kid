@@ -109,11 +109,13 @@ export class WeatherView {
 
   /**
    * What a kid with its feet at (x, y) does in this weather, `half` as wide as it is: it leans with
-   * the gusts, and one that `stands` in a puddle while it rains, or soon after, jumps in it. Null: nothing.
+   * the gusts, and one that `stands` in a puddle while it rains, or soon after, jumps in it, as high as
+   * there is `room` above it. Null: nothing.
    */
-  move(id: number, x: number, y: number, half: number, stands: boolean, t: number): { lean: number; squash: number; lift: number } | null {
+  move(id: number, x: number, y: number, half: number, stands: boolean, room: () => number, t: number): { lean: number; squash: number; lift: number } | null {
     if (stands && this.water > 0.6 && this.amount.stars < 0.5 && this.puddles.some((p) => Math.hypot(p.x - x, 3 * (p.y - y)) < 95 * p.scale + 15)) {
       const j = jump(t, id);
+      j.lift = Math.min(j.lift, room());
       splash(x, y, half, j, this.splashes);
       this.jumping = j.lift;
       return { lean: 0, squash: j.squash, lift: j.lift };
