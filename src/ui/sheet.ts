@@ -60,6 +60,8 @@ export const SCROLLER_CHANGE = 'scrollerchange';
 
 /** The HUD's row and the gap under it, which a sheet leaves in view. */
 const HUD_ROOM = 60;
+/** Above a loose note: the counters, and whoever it is about in full view. */
+const NOTE_ROOM = 146;
 
 /** Least body height beside a fixed bar: one 44 px control and its label (GUI_MVP §§2, 6). */
 const BODY_MIN = 22 + 4 + 44 + 16;
@@ -352,9 +354,9 @@ export class Sheets {
     const ml = Math.max(8, inset.left);
     const mr = Math.max(8, inset.right);
     const ua = h - st - sb - this.bannerSpace();
-    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : HUD_ROOM));
     const panel = c.spec.look === 'panel';
     const note = c.spec.look === 'note';
+    const most = Math.min(c.spec.requestedHeight, ua - (compact ? 16 : note ? NOTE_ROOM : HUD_ROOM));
     const room = w - ml - mr;
     // It is a little narrower than the book where there is room, before its words are counted.
     const width = panel ? Math.min(420, room > 360 ? room - 30 : room) : note ? Math.min(460, room - 10) : Math.min(600, room);
@@ -379,6 +381,9 @@ export class Sheets {
   /** How tall a panel is with all of its body in view, at most `most`. */
   private wanted(c: { sheet: HTMLElement; body: HTMLElement }, most: number): number {
     c.sheet.style.height = `${Math.max(0, most)}px`;
+    // As a sheet with room is laid out; `fitBar` looks again.
+    c.sheet.dataset.tight = 'false';
+    c.sheet.dataset.flow = 'false';
     // Its words' own height: the body's box is stretched to fill the sheet.
     const last = c.body.lastElementChild as HTMLElement | null;
     if (!last) return most;
@@ -409,7 +414,9 @@ export class Sheets {
     // A header that leaves the body too little room crowds it as well: a stat help sheet's
     // wrapped title and value on a tiny screen (Codex review, #105).
     const crowded = pageNav || c.bar.childElementCount > 0 || (footer?.childElementCount ?? 0) > 0 || (header?.offsetHeight ?? 0) + BODY_MIN > c.sheet.clientHeight;
-    const tight = crowded && c.body.clientHeight < BODY_MIN;
+    // A loose note is as low as its few words: it is tight only when they don't fit.
+    const fits = c.sheet.dataset.look === 'note' && c.body.scrollHeight <= c.body.clientHeight + 1;
+    const tight = crowded && !fits && c.body.clientHeight < BODY_MIN;
     c.sheet.dataset.tight = String(tight);
     const flow = tight && c.sheet.clientHeight - (header?.offsetHeight ?? 0) - (footer?.offsetHeight ?? 0) < BODY_MIN;
     c.sheet.dataset.flow = String(flow);

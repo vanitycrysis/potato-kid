@@ -475,26 +475,33 @@
 }
 .sheet[data-look='note'] .sheet-actions {
   position: absolute;
-  top: 4px;
-  left: -8px;
+  top: 19px;
+  left: 14px;
 }
 .sheet[data-look='note'] .sheet-body {
   padding: 0;
 }
 .sheet[data-look='note'] .sheet-footer {
-  display: flex;
+  flex-flow: row wrap;
   gap: 10px;
   padding: 14px 0 0;
   border: 0;
   background: none;
 }
 .sheet[data-look='note'] .sheet-footer > .ui-button {
-  flex: 1;
+  flex: 1 1 0;
+  width: auto;
+  min-width: max-content;
+  max-width: 100%;
   min-height: 51px;
   font-size: 20px;
 }
 .sheet[data-look='note'] .sheet-footer > .ui-primary {
-  flex: 1.37;
+  flex-grow: 1.37;
+}
+.sheet[data-look='note'] .sheet-footer > .ui-second {
+  --face: var(--ui-paper);
+  color: var(--ui-green);
 }
 .visitor-pass {
   min-width: 44px;

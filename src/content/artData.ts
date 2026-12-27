@@ -442,6 +442,8 @@ export interface VisitorArt {
   shadow: [number, number, number, number];
   /** The drawing's sides about its feet: left, top, right, bottom. */
   box: [number, number, number, number];
+  /** What sort of business it has. */
+  business: 'trade' | 'favour' | 'news';
   gift: string | null;
   lines: Record<'arrival' | 'asking' | 'thanks' | 'leaving', [string, string]>;
 }
