@@ -180,8 +180,8 @@
     },
     "keepsake_forge": {
       "name": "Frog latch",
-      "shadow": [0, -6, 37, 11],
-      "solid": [-27, -26, 27, 0],
+      "shadow": [0, -6, 49, 11],
+      "solid": [-40, -26, 40, 0],
       "seats": []
     },
     "keepsake_kite": {
@@ -228,8 +228,8 @@
     },
     "keepsake_cactus": {
       "name": "Porch divider",
-      "shadow": [0, -10, 62, 15],
-      "solid": [-56, -30, 56, 0],
+      "shadow": [0, -7, 86, 12],
+      "solid": [-78, -22, 78, 0],
       "seats": []
     },
     "keepsake_mushroom": {
