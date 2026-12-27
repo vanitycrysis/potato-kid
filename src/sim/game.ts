@@ -1009,7 +1009,7 @@ export class Game {
     this.wishes.advance(away, []);
     this.friendship.advance(away);
     visitorsUntil(away);
-    this.trails?.advance(away);
+    if (this.trails?.advance(away)) this.wishes.walkedAway = true;
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;

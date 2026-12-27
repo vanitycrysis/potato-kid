@@ -168,6 +168,14 @@ describe('wishes come true (D-130)', () => {
     expect(until(1)).toBe(0);
     g.step([walk(['water', 'plain', 'stone', 'fire'])]);
     expect(until(1)).toBe(1);
+    // Walked while the player was away, it comes true as they are back to see it (Codex review, #182).
+    const { g: away } = one({ kind: 'trail' });
+    away.state.discoveredKids = ['fire', 'water', 'plain', 'stone'];
+    away.step([walk(['water', 'plain', 'stone', 'fire'])]);
+    away.reconcile(away.state.accountedUntil + 600_000);
+    expect(away.state.wishes.open.filter((w) => w.want.kind === 'trail')).toHaveLength(1);
+    expect(of(away.step([]), 'wishGranted')).toHaveLength(1);
+    expect(of(away.step([]), 'wishGranted')).toHaveLength(0);
     // A kid whose kind can't walk there never wishes it.
     const other = one({ kind: 'trail' }, 'baker');
     other.g.state.discoveredKids = ['fire', 'water', 'plain', 'stone', 'baker'];

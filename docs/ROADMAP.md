@@ -60,7 +60,16 @@ The trial, Bramble Lane, is built (D-137; `GAME.md`, "The trail"). The owner pla
 - **Recipes are team moves:** two kids whose recipe the player has found can attack together.
 - **Friendship is the level.** Abilities and team moves count for more than tier, so a Fire Kid stays useful. A simulator plays thousands of battles to check it: no team of four may win everywhere.
 - **No kid is lost or hurt.** A beaten one flops over, naps and comes home.
-- **Worth it:** trails give what the garden can't. Decorations and keepsakes from each place, seeds that better a plot's chance of a Special or Rare, clues, friends who come to visit, and later kids found only there. Each trail shows what waits at its end. Materials are few, so that trails never become the way to earn.
+- **Worth it:** trails give what the garden can't. Decorations and keepsakes from each place, seeds that better a plot's chance of a Special or Rare, clues, friends who come to visit, and later kids found only there. Each trail shows what waits at its end. Materials are few, so that trails never become the way to earn: a stop done again gives one, some 130 an hour, where twelve plain kids earn 216.
+
+**Step 6, in this order.** Each is a pull request of its own, and the game can be played after each.
+
+1. **Room for the art.** The map's sheet is full (71.4 of 72 MiB with the trail open). Decorations and keepsakes the player hasn't got are not loaded with the garden any more: they move to sheets of their own.
+2. **Two more trails on paper.** Astra designs the second and third place: the look, who waits there, one twist of its own for each (so that another team is wanted there), the finds, and the pages of the Notebook when there are several trails. The owner sees the pictures before anything is built.
+3. **The engine for several trails.** One team walks at a time. A trail opens when the one before it is walked to its end; each keeps its own place, finds and rewards.
+4. **Tricks for more kids**, in waves of about twelve, with the trail each wave is good at. The simulator checks every wave: no team wins everywhere, and no kid is of no use anywhere.
+5. **The second trail, then the third.**
+6. **Kids found only on a trail**, one or two for each, as the last find of its end.
 
 ## After that
 

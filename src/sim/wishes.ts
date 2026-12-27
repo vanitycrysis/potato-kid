@@ -63,6 +63,9 @@ export class Wishes {
   /** Types a recipe uses: only these can be offered as a parent. */
   private readonly parents: ReadonlySet<KidId>;
 
+  /** The friends did a stop while the player was away: a wish to walk comes true once they are back to see it. Never saved. */
+  walkedAway = false;
+
   constructor(
     private readonly ctx: SimContext,
     private readonly sites: readonly Site[],
@@ -88,8 +91,10 @@ export class Wishes {
   /** One step, after everything else in it: grants what `events` fulfilled, then goes on. */
   step(dt: number, events: GameEvent[]): void {
     const { open } = this.state;
+    const walked = this.walkedAway || events.some((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone'));
+    this.walkedAway = false;
     for (const wish of [...open]) {
-      const kid = this.fulfilled(wish, events);
+      const kid = this.fulfilled(wish, events, walked);
       if (!kid) continue;
       open.splice(open.indexOf(wish), 1);
       this.grant(wish, kid, events);
@@ -136,20 +141,21 @@ export class Wishes {
   }
 
   /** The kid whose wish came true in this step, or null. */
-  private fulfilled({ kidId, type, want }: Wish, events: readonly GameEvent[]): KidRef | null {
+  private fulfilled({ kidId, type, want }: Wish, events: readonly GameEvent[], walked: boolean): KidRef | null {
     // Friends side by side, whoever sat down last, and whether or not the player put them there.
     if (want.kind === 'friend') {
       const seated = this.ctx.state.world.kids.filter((k) => !k.held && visitOf(k)?.phase === 'stay');
       const kid = seated.find((k) => k.id === kidId);
       return kid && seated.some((k) => k !== kid && k.type === want.type && visitOf(k)!.site === visitOf(kid)!.site) ? { id: kidId, type, ...(kid.name ? { name: kid.name } : {}) } : null;
     }
+    if (want.kind === 'trail') {
+      if (!walked || !this.ctx.state.trail.team.includes(type)) return null;
+      const kid = this.askers().find((k) => k.id === kidId);
+      return { id: kidId, type, ...(kid?.name ? { name: kid.name } : {}) };
+    }
     for (const e of events) {
       if (e.type === 'fed' && want.kind === 'food' && e.kid.id === kidId && e.food === want.food) return e.kid;
       if (e.type === 'named' && want.kind === 'name' && e.kid.id === kidId && e.name !== null) return e.kid;
-      if (e.type === 'trail' && want.kind === 'trail' && this.ctx.state.trail.team.includes(type) && e.events.some((x) => x.type === 'stopDone')) {
-        const kid = this.askers().find((k) => k.id === kidId);
-        return { id: kidId, type, ...(kid?.name ? { name: kid.name } : {}) };
-      }
       if (e.type === 'visited' && want.kind === 'seat' && e.kid.id === kidId && this.sites[e.site]?.id === want.site) return e.kid;
     }
     return null;

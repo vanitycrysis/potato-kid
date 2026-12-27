@@ -313,9 +313,10 @@ export class Trails {
    * Time away, exactly as it would have gone: the fight that is on to its end, then each stop as it
    * goes without the player, played once and remembered.
    */
-  advance(seconds: number): void {
+  advance(seconds: number): boolean {
     const s = this.state;
-    if (!s.team.length) return;
+    if (!s.team.length) return false;
+    const { walked } = s;
     let left = Math.round((s.spare + seconds) / TICK - 0.5 + 1e-6);
     s.spare = Math.max(0, s.spare + seconds - left * TICK);
     const { rules } = this.def;
@@ -330,7 +331,7 @@ export class Trails {
         const need = Math.round((s.leg === 'walk' ? rules.walk : rules.nap) / TICK) - s.ticks;
         if (left < need) {
           s.ticks += left;
-          return;
+          break;
         }
         left -= need;
         this.leg('fight');
@@ -346,7 +347,7 @@ export class Trails {
       }
       if (left < outcome.ticks) {
         for (; left > 0; left--) this.tick([], []);
-        return;
+        break;
       }
       left -= outcome.ticks;
       const strong = (s.walked + 1) % rules.closer === 0 ? this.strength() : null;
@@ -354,5 +355,6 @@ export class Trails {
       // A new heart makes a friend stronger: what was played before holds no longer.
       if (strong !== null && this.strength() !== strong) known.clear();
     }
+    return s.walked !== walked;
   }
 }
