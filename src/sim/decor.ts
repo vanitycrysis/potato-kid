@@ -303,10 +303,6 @@ export class Decor {
   private put(site: number, p: PlacedDecor | null): void {
     this.ctx.state.decor.placed[site] = p;
     this.sites[site] = p ? siteAt(p.id, this.options.shapes[p.id]!, p) : nowhere();
-    // A visitor who came meanwhile to where its seats are got to gives up its ground (Codex review).
-    const { world } = this.ctx.state;
-    const mine = this.sites[site]!;
-    for (let i = world.obstacles.length - 1; i >= 0; i--) if (world.obstacles[i]!.what === 'visitor' && blocks(world.obstacles[i]!, mine)) world.obstacles.splice(i, 1);
   }
 
   /** Whoever sat there or was on the way gets up, and stands on the nearest free spot. */
