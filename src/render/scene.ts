@@ -365,7 +365,7 @@ export class MapScene {
           has: (x, y) => water.some(([wx, wy]) => Math.abs(wy - y) < 40 && Math.hypot(wx - x, wy - y) < 0.7 * brookHalf),
         })
       : null;
-    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), ...(this.weather ? [this.weather.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer);
+    this.camera.addChild(this.mapView.ground.root, this.mapView.low, ...(this.fieldsView ? [this.fieldsView.root] : []), ...(this.weather ? [this.weather.root] : []), this.plotsView.glow, this.rareLayer.root, this.kidLayer, ...(this.weather ? [this.weather.above] : []));
     this.rareLayer.root.label = 'rareMarks';
     this.kidLayer.label = 'kids';
     // Above every kid but the held one (zIndex 1e6, rigView), and takes no input (§25.1).
@@ -1736,6 +1736,7 @@ export class MapScene {
     const rained = this.afterRain ? (now - from) / 1000 : Infinity;
     this.weather.update(sky, rained, wind, dt, view, this.night.level, this.behind);
     blow(1 + 0.25 * this.weather.shown.breeze);
+    this.mapView.fair = this.weather.fair;
     this.mapView.shine(this.weather.lit * (1 - this.night.level), dt, this.behind);
     // A kid keeps its own colours, and so does a light.
     const tint = this.weather.standing;

@@ -2,7 +2,7 @@ import { Container, Sprite, Texture } from 'pixi.js';
 import { type Sky, SKIES } from '../sim/weather';
 import { breeze } from './breeze';
 import type { Sheet } from './sheet';
-import { banks, chance, change, jump, leaves, lights, type Mark, rain, rings, sparkle, splash, star, STAR_SECONDS, type View } from './weatherMarks';
+import { banks, chance, change, crosses, jump, leaves, lights, type Mark, rain, rings, sparkle, splash, star, STAR_SECONDS, type View } from './weatherMarks';
 
 /** Astra's numbers for the weather (art/data/weather_v1.json). */
 export interface WeatherData {
@@ -54,10 +54,14 @@ export function blend(data: WeatherData['sky'], amount: Record<Sky, number>): { 
 /** The weather on the map (D-130): a wash and what falls, drifts and shines, all on the ground under whatever stands there. */
 export class WeatherView {
   readonly root = new Container({ label: 'weather', eventMode: 'none' });
+  /** Falling stars, over everything on the map: they keep off the kids themselves. */
+  readonly above = new Container({ label: 'fallingStars', eventMode: 'none' });
   private readonly wash = new Sprite({ texture: Texture.WHITE });
   private readonly wet = new Container();
   private readonly marksLayer = new Container();
   private readonly bow = new Container();
+  /** Where the bow glints. */
+  private readonly glints: { x: number; y: number }[];
   private readonly puddles: { node: Sprite; x: number; y: number; scale: number }[];
   /** Sprites by drawing, taken again each frame. */
   private readonly pool = new Map<string, Sprite[]>();
@@ -93,9 +97,13 @@ export class WeatherView {
     for (const side of [1, -1]) {
       const half = sheet.sprite('weather_bow');
       half.scale.set(side * k, k);
+      // Each reaches a hair over the middle: no seam at any zoom.
+      half.x = -0.15 * side;
       this.bow.addChild(half);
     }
     this.bow.position.set(data.bow.x, data.bow.y);
+    const r = 142 * k;
+    this.glints = [0.62, 1.4, 2.3].map((a) => ({ x: data.bow.x + r * Math.cos(a), y: data.bow.y - r * Math.sin(a) }));
     this.root.addChild(this.wash, this.wet, this.bow, this.marksLayer);
   }
 
@@ -120,7 +128,12 @@ export class WeatherView {
 
   /** How dark or misty it is, for the lit windows, 0 to 1. */
   get lit(): number {
-    return Math.min(1, this.amount.stars + 0.5 * this.amount.mist + 0.4 * this.amount.rain);
+    return Math.min(1, this.amount.stars + 0.58 * this.amount.mist + 0.55 * this.amount.rain);
+  }
+
+  /** How much it is weather for butterflies, 0 to 1. */
+  get fair(): number {
+    return 1 - Math.min(1, this.amount.rain + this.amount.stars);
   }
 
   /** The colour of what stands on the map. */
@@ -196,13 +209,16 @@ export class WeatherView {
     const inView = (p: { x: number; y: number }) => p.x > view.left && p.x < view.right && p.y > view.top && p.y < view.bottom;
     add('breeze', (o) => leaves(now, t === null ? 3 : count('breeze', 'leaf'), t === null ? 0 : count('breeze', 'curl'), view, o));
     add('rain', (o) => {
-      rain(now, t === null ? 12 : count('rain', 'drop'), view, this.brook.has, o);
-      const sites = [...this.brook.sites.filter(inView).map((s) => ({ ...s, across: 60, up: 40 })), ...this.puddles.filter(inView).map((p) => ({ x: p.x, y: p.y, across: 45 * p.scale, up: 10 * p.scale }))];
+      // Half of them fall behind trees and beds.
+      rain(now, t === null ? 12 : 1.5 * count('rain', 'drop'), view, this.brook.has, o);
+      // A kid in a puddle makes its own.
+      const free = (p: { x: number; y: number }) => !kids.some((q) => Math.hypot(q.x - p.x, 3 * (q.y - p.y)) < 110);
+      const sites = [...this.brook.sites.filter(inView).map((s) => ({ ...s, across: 60, up: 40 })), ...this.puddles.filter((p) => inView(p) && free(p)).map((p) => ({ x: p.x, y: p.y, across: 45 * p.scale, up: 10 * p.scale }))];
       rings(now, t === null ? 3 : count('rain', 'ring'), sites, o);
     });
     add('mist', (o) => banks(now, count('mist', 'bank'), view, o));
     add('rainbow', (o) => {
-      if (t !== null) sparkle(now, this.puddles.filter(inView), o);
+      if (t !== null) sparkle(now, [...this.glints, ...this.puddles].filter(inView), o);
     });
     add('stars', (o) => {
       lights(now, count('stars', 'light'), count('stars', 'glint'), view, o);
@@ -219,10 +235,14 @@ export class WeatherView {
       this.stars++;
       this.nextStar = 9 + 7 * chance(this.stars, 71);
       const [w, h] = [view.right - view.left, view.bottom - view.top];
-      const at = { x: view.left + w * (0.02 + 0.4 * chance(this.stars, 72)), y: view.top + h * (0.13 + 0.2 * chance(this.stars, 73)), age: 0, size: 1 };
-      if (!kids.some((k) => Math.hypot(k.x - at.x, k.y - 70 - at.y) < 220)) {
-        this.falling.push(at);
-        if (this.stars % 4 === 0) this.falling.push({ x: at.x - 150, y: at.y + 130, age: -0.38, size: 0.58 });
+      // The first way of eight that passes over nobody; with kids everywhere, this one doesn't fall.
+      for (let i = 0; i < 8; i++) {
+        const at = { x: view.left + w * (0.02 + 0.4 * chance(this.stars, 72, i)), y: view.top + h * (0.1 + 0.45 * chance(this.stars, 73, i)), age: 0, size: 1 };
+        const companion = { x: at.x - 150, y: at.y + 130, age: -0.38, size: 0.58 };
+        const two = this.stars % 4 === 0;
+        if (crosses(at.x, at.y, kids) || (two && crosses(companion.x, companion.y, kids))) continue;
+        this.falling.push(at, ...(two ? [companion] : []));
+        break;
       }
     }
     this.falling = this.falling.filter((s) => (s.age += dt) < STAR_SECONDS);
@@ -239,7 +259,7 @@ export class WeatherView {
       let s = sprites[i];
       if (!s) {
         sprites.push((s = this.sheet.sprite(m.part)));
-        this.marksLayer.addChild(s);
+        (m.part === 'weather_star' ? this.above : this.marksLayer).addChild(s);
       }
       const k = this.data.scale[m.part.slice(8)] ?? 1;
       s.visible = true;

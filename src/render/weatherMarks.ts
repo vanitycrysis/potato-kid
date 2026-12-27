@@ -77,6 +77,8 @@ function turn(t: number, i: number, round: number): { k: number; age: number } {
 /** Rain: streaks that end on the ground, each with a tick where it lands, unless that is water. */
 export function rain(t: number, n: number, view: View, wet: (x: number, y: number) => boolean, out: Mark[]): void {
   const all = fill(n / 0.62, view, FALL);
+  // From far off a streak is wider, or it would be too fine to see.
+  const wide = Math.min(1.55, Math.max(1, (view.right - view.left) / 1080));
   for (let i = 0; i < all; i++) {
     const round = 0.95 + 0.35 * chance(i, 2);
     const { k, age } = turn(t, i, round);
@@ -87,7 +89,7 @@ export function rain(t: number, n: number, view: View, wet: (x: number, y: numbe
       const left = (life - age) * speed;
       const size = 0.55 + 0.45 * chance(i, k, 5);
       const [x, y] = [at.x - SLANT * left, at.y - left];
-      if (near({ x, y }, view)) out.push({ part: 'weather_drop', x, y, across: 1, up: size, turn: Math.atan(-SLANT), alpha: ramp(age, life, 0.06) });
+      if (near({ x, y }, view)) out.push({ part: 'weather_drop', x, y, across: wide, up: size, turn: Math.atan(-SLANT), alpha: ramp(age, life, 0.06) });
     } else if (i % 3 === 0 && near(at, view) && !wet(at.x, at.y)) {
       const after = (age - life) / 0.2;
       if (after < 1) out.push({ part: 'weather_tick', x: at.x, y: at.y, across: 0.6 + 0.4 * after, up: 0.6 + 0.4 * after, turn: 0, alpha: 0.8 * (1 - after) });
@@ -190,10 +192,19 @@ export function splash(x: number, y: number, half: number, { pushed, landed }: {
 
 /** A falling star `age` seconds after it was seen at (x, y): gone after `STAR_SECONDS`. */
 export const STAR_SECONDS = 1.32;
+const PATH = [206 * PX, 61 * PX, 24 * PX] as const;
+/** Whether a star from (x, y), tail and all, would pass over any of these kids. */
+export function crosses(x: number, y: number, kids: readonly { x: number; y: number }[]): boolean {
+  for (let u = -0.5; u <= 1; u += 0.05) {
+    const at = { x: x + PATH[0] * u, y: y + PATH[1] * u + (u > 0 ? PATH[2] * u * u : 0) };
+    if (kids.some((k) => Math.abs(k.x - at.x) < 110 && at.y < k.y + 30 && at.y > k.y - 200)) return true;
+  }
+  return false;
+}
 export function star(age: number, x: number, y: number, size: number, out: Mark[]): void {
   if (age < 0 || age >= STAR_SECONDS) return;
   const u = age / STAR_SECONDS;
-  const [ax, ay, by] = [206 * PX, 61 * PX, 24 * PX];
+  const [ax, ay, by] = PATH;
   out.push({ part: 'weather_star', x: x + ax * u, y: y + ay * u + by * u * u, across: size * Math.min(1, (STAR_SECONDS - age) / 0.36), up: size, turn: Math.atan2(ay + 2 * by * u, ax), alpha: ramp(age, STAR_SECONDS, 0.16, 0.3) });
 }
 

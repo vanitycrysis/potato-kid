@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { banks, leaves, lights, type Mark, rain, rings, spot, star, STAR_SECONDS, type View } from './weatherMarks';
+import { banks, crosses, leaves, lights, type Mark, rain, rings, spot, star, STAR_SECONDS, type View } from './weatherMarks';
 
 const view: View = { left: 900, top: 1800, right: 1980, bottom: 4200 };
 const at = (dx: number, dy: number): View => ({ left: view.left + dx, top: view.top + dy, right: view.right + dx, bottom: view.bottom + dy });
@@ -104,5 +104,10 @@ describe('how the weather moves (D-130)', () => {
     expect(b![0]!.x).toBeGreaterThan(a![0]!.x);
     expect(b![0]!.y).toBeGreaterThan(a![0]!.y);
     expect(c).toEqual([]);
+  });
+
+  it('a star keeps off every kid on its way', () => {
+    expect(crosses(0, 0, [{ x: 270, y: 180 }])).toBe(true);
+    expect(crosses(0, 0, [{ x: 270, y: 500 }, { x: 270, y: -60 }, { x: 900, y: 300 }])).toBe(false);
   });
 });

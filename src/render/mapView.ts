@@ -183,6 +183,8 @@ export class MapView {
   readonly scenery: Scenery;
   readonly cottage: Cottage;
   readonly windows: Windows;
+  /** How much it is weather for butterflies, 0 to 1 (D-130). */
+  fair = 1;
   /** What grows behind the fields' beds: over the ground, under the beds and every kid. */
   readonly low = new Container({ label: 'behindBeds', eventMode: 'none' });
   /** Every kid's face this frame. */
@@ -212,7 +214,7 @@ export class MapView {
       lamp.position.set(50, -223);
       // Its flame hangs in it, and swings with it (D-130).
       const flame = this.sheet.sprite('weather_glass');
-      flame.position.set(0, 65);
+      flame.position.set(1, 73);
       flame.alpha = 0;
       lamp.addChild(flame);
       node.addChild(this.sheet.sprite('lantern'), lamp);
@@ -261,7 +263,7 @@ export class MapView {
       // Over a face it is as faint as anything else there (D-045).
       const [x, y] = [f.x + p.x, f.y + p.y];
       const over = this.faces.some((k) => Math.abs(k.faceX - x) < FLIER.x && Math.abs(k.faceY - y) < FLIER.y);
-      f.node.alpha += ((over ? FADED : 1) - f.node.alpha) * (1 - Math.exp(-dt / 0.06));
+      f.node.alpha += ((over ? FADED : 1) * this.fair - f.node.alpha) * (1 - Math.exp(-dt / 0.06));
       // In front of whatever stands where it hovers.
       f.node.zIndex = f.y + 40;
       f.wings.forEach((w, i) => {

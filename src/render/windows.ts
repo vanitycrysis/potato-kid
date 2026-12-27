@@ -3,7 +3,7 @@ import { type Lamp, paneOver } from './night';
 import type { Sheet } from './sheet';
 
 /** The radius of Astra's pool of light, on its drawing. */
-const BEAM = 30;
+const BEAM = 15;
 
 /**
  * The cottage's windows and the lantern, lit in rain, mist and a night of stars (D-130). Unlike a
