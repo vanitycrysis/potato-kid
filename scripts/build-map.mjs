@@ -155,16 +155,31 @@ const small = (out, uses) => page.evaluate((a) => window.picture(...a), [`<svg x
 await small('fx_plant_plot', [['plot', 0, 0]]);
 await small('fx_plant_ready', [['plot', 0, 0], ['plot_foot', 0, 0], ['ripe', 0, -75], ['ripe_sign', 98, -141]]);
 
-// The trail's own sheet (D-137): the bunch and the marks, in the same units, and the twelve tricks' pictures,
-// which are icons (48 across) about their middle. The game loads it only while the trail is watched.
+// The trails' own sheets (D-137, D-139): one for all of them, the marks in the bunch's units and the tricks'
+// pictures, which are icons (48 across) about their middle; and one for each trail, who waits there and its
+// scenery. The game loads the first and the one it needs, only while the trail is watched.
 const inside = (file) => readFileSync(file, 'utf8').replace(/^[^]*?<svg([^>]*)>/, (_, a) => `<g${(a.match(/ (fill|stroke[\w-]*)="[^"]*"/g) ?? []).join('')}>`).replace(/<\/svg>\s*$/, '</g>');
-const trail = Object.fromEntries(readdirSync('art/src/trail').sort().map((f) => [f.slice(0, -4), { svg: inside(`art/src/trail/${f}`), scale: f.startsWith('mark_') ? 1.4 : 1.1 }]));
-for (const f of readdirSync('art/src/ui').sort()) if (f.startsWith('icon_trick_')) trail[f.slice(5, -4)] = { svg: `<g transform="translate(-24 -24)">${inside(`art/src/ui/${f}`)}</g>`, scale: 2.4 };
-const bunch = await sheet(trail, TRAIL_WIDTH);
+const { trails } = JSON.parse(readFileSync('src/content/trail.json', 'utf8'));
+const places = Object.fromEntries([['all', {}], ...trails.map((t) => [t.id, {}])]);
+for (const f of readdirSync('art/src/trail').sort()) {
+  const [what, who] = f.slice(0, -4).split('_');
+  const of = what === 'mark' ? 'all' : trails.find((t) => (what === 'foe' ? who in t.foes : t.id.startsWith(`${who}_`)))?.id;
+  // Drawn, but not in the game yet.
+  if (of) places[of][f.slice(0, -4)] = { svg: inside(`art/src/trail/${f}`), scale: { mark: 1.4, foe: 1.1, scene: 2.4 }[what] };
+}
+const walkers = Object.keys(JSON.parse(readFileSync('src/content/trail.json', 'utf8')).friends);
+for (const f of readdirSync('art/src/ui').sort()) if (f.startsWith('icon_trick_') && walkers.includes(f.slice(11, -4))) places.all[f.slice(5, -4)] = { svg: `<g transform="translate(-24 -24)">${inside(`art/src/ui/${f}`)}</g>`, scale: 2.4 };
+rmSync('assets/trail', { recursive: true, force: true });
 mkdirSync('assets/trail', { recursive: true });
 mkdirSync('assets/data', { recursive: true });
-writeFileSync('assets/trail/trail_parts.png', Buffer.from(bunch.png, 'base64'));
-const about = JSON.stringify({ size: [TRAIL_WIDTH, bunch.height], frames: bunch.frames }) + '\n';
+const sheets = {};
+for (const [id, all] of Object.entries(places)) {
+  if (!Object.keys(all).length) continue;
+  const one = await sheet(all, TRAIL_WIDTH);
+  writeFileSync(`assets/trail/trail_${id}.png`, Buffer.from(one.png, 'base64'));
+  sheets[id] = { size: [TRAIL_WIDTH, one.height], frames: one.frames };
+}
+const about = JSON.stringify(sheets) + '\n';
 for (const d of ['art/data', 'assets/data']) writeFileSync(`${d}/trail_parts_v1.json`, about);
 await browser.close();
 
@@ -186,5 +201,5 @@ layout.shapes = { cell: CELL, of: Object.fromEntries([...stands].sort().map((n) 
 for (const o of layout.objects) o.parts = o.parts.map(([n, ...r]) => [id[n], ...r]);
 writeFileSync('art/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
 writeFileSync('assets/data/applebrook_v1.json', JSON.stringify(layout) + '\n');
-console.log(`The trail's: ${Object.keys(trail).length} parts in ${TRAIL_WIDTH} x ${bunch.height} (${((TRAIL_WIDTH * bunch.height * 4) / 2 ** 20).toFixed(1)} MiB)`);
+for (const [id, s] of Object.entries(sheets)) console.log(`The trail's, ${id}: ${Object.keys(s.frames).length} parts in ${TRAIL_WIDTH} x ${s.size[1]} (${((TRAIL_WIDTH * s.size[1] * 4) / 2 ** 20).toFixed(1)} MiB)`);
 console.log(`${own.length} decorations on their own; ${Object.keys(frames).length} parts in ${WIDTH} x ${height} (${((WIDTH * height * 4) / 2 ** 20).toFixed(1)} MiB, ${((WIDTH * height * 4 * 4) / 3 / 2 ** 20).toFixed(1)} with its smaller copies), ground ${gw} x ${gh} (${((gw * gh * 4) / 2 ** 20).toFixed(1)} MiB)`);

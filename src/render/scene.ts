@@ -60,7 +60,7 @@ export interface SceneArt {
   /** Who calls at the flower arch (D-130): with them, somebody does. */
   visitors?: Record<string, VisitorArt> | undefined;
   /** The trail's own drawings and words (D-137). */
-  trail?: Pick<TrailArt, 'parts' | 'words'> | undefined;
+  trail?: Pick<TrailArt, 'parts' | 'places' | 'words'> | undefined;
   /** How long a kid is held over a plot or a field before a release counts, ms (GUI_MVP §15.1). */
   holdMs?: number | undefined;
 }
