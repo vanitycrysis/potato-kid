@@ -12,7 +12,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 
 ## Kids
 
-- **104 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 74 ordinary kids in tiers 1 to 5, six of them kids of the weather (below), 19 **Special** kids (the place of the twentieth, Accordion, is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
+- **105 kids, 62 recipes** (`src/content/kids.json`, `recipes.json`): 74 ordinary kids in tiers 1 to 5, six of them kids of the weather (below), 20 **Special** kids, one of them found only on a trail (the place of Accordion is open: D-123) and 11 **Rare** kids (D-066, D-072, D-082, D-104). The long-term target is about 500 (D-046).
 - **Six tier 1 kids** come from the Garden: Potato, Fire, Water, Snow, Wind, Stone, weighted 30/16/16/16/12/10.
 - **Recipes are hidden** until found. A recipe's result is always a higher tier than both parents. Nothing in the game hints at an unfound recipe (D-033).
 - **Specials and Rares** come only from planting. No recipe uses or makes them. They are "wild": the kid is the object (a music box, a blimp) with the face on it (D-072, D-073).
@@ -64,7 +64,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 ## Economy
 
 - **Materials** come from kids standing on the map: `0.005 × 2^(tier − 1)` a second each, more when happy (D-020). They pay for buildings, plots, fields, decorations, names and Compendium respawns.
-- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87, 98 and all 104 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
+- **Potatokens** start at 3. One for each new recipe, and 2 to 20 at Dex milestones (5, 10, 16, 25, 36, 44, 52, 64, 75, 87, 98 and all 105 kids; a save already past a new one is paid it on loading). They buy an instant Garden spawn (1) or a Compendium respawn. There is no repeatable source yet: the owner plans a rewarded ad for 10 (D-102, not built).
 - **Buildings** (Materials, no timers):
 
 | Building | Does | Levels | Price |
