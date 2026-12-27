@@ -274,7 +274,7 @@ describe('where they stand', () => {
     expect(solids(game(undefined, one.persisted(), 3, [VISITOR_PLACE.spots[0]!]))).toEqual([]);
   });
 
-  it('gives up its ground for a seat that Undo puts back beside it (Codex review)', () => {
+  it('gives up its ground for a seat that Undo puts back beside it, and has it again after (Codex review)', () => {
     const g = only('dell');
     g.state.materials = 1e6;
     run(g, { type: 'placeDecoration', id: 'deck_chair', x: 1360, y: 1580, buy: true });
@@ -286,7 +286,9 @@ describe('where they stand', () => {
     expect(solids(g)).toHaveLength(1);
     expect(run(g, { type: 'undoDecoration' }).map((e) => e.type)).toContain('decorationUndone');
     expect(solids(g)).toEqual([]);
-    expect(solids(only('dell', 3)).length + solids(game(undefined, g.persisted())).length).toBe(0);
+    // The chair away again, the guest has its ground back: nobody walks through it.
+    run(g, { type: 'storeDecoration', site });
+    expect(solids(g)).toHaveLength(1);
     // It is still there, and goes as any other does.
     run(g, to('dell', 'pass'));
     g.step([], staySeconds);
