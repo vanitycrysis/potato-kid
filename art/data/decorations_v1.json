@@ -372,8 +372,8 @@
     },
     "keepsake_lifeguard": {
       "name": "Towel tent",
-      "shadow": [0, -10, 64, 17],
-      "solid": [-56, -37, 56, 0],
+      "shadow": [0, -12, 74, 19],
+      "solid": [-65, -37, 65, 0],
       "seats": []
     },
     "keepsake_kiln": {
@@ -444,8 +444,8 @@
     },
     "keepsake_harbor": {
       "name": "Walking dinghy",
-      "shadow": [0, -24, 72, 31],
-      "solid": [-56, -62, 63, 0],
+      "shadow": [2, -18, 94, 24],
+      "solid": [-70, -43, 82, 0],
       "seats": []
     },
     "keepsake_sky_fair": {
@@ -546,7 +546,7 @@
     },
     "keepsake_star": {
       "name": "Wishing step",
-      "shadow": [0, -20, 62, 26],
+      "shadow": [0, -43, 65, 13],
       "solid": [-54, -62, 54, 0],
       "seats": []
     },
@@ -564,14 +564,14 @@
     },
     "keepsake_puzzle": {
       "name": "Farm corner",
-      "shadow": [0, -7, 60, 13],
-      "solid": [-50, -23, 50, 0],
+      "shadow": [0, -7, 67, 13],
+      "solid": [-59, -23, 59, 0],
       "seats": []
     },
     "keepsake_rubber_duck": {
       "name": "Duck queue",
-      "shadow": [0, -32, 59, 35],
-      "solid": [-54, -71, 54, 0],
+      "shadow": [0, -9, 82, 15],
+      "solid": [-76, -30, 76, 0],
       "seats": []
     },
     "keepsake_handbell": {

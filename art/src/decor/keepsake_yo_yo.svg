@@ -12,7 +12,7 @@
   <path d="M-22 -60Q-7 -53 17 -60Q26 -67 22 -79C15 -101 -32 -94 -25 -65Z" fill="#ec5d46"/>
   <path d="M-15 -81Q-12 -85 -7 -85" fill="none" stroke="#fff8e2" stroke-width="4"/>
   <path d="M-24 -69Q-2 -59 21 -74" fill="none" stroke="#597d50" stroke-width="6"/>
-  <path d="M-3 -66C-22 -90 -34 -63 -5 -65C13 -91 29 -64 -3 -66Z" fill="#bfdb75" stroke="#464638" stroke-width="3.5"/>
-  <path d="M-2 -65L-11 -54M-2 -65L5 -56" fill="none" stroke="#597d50" stroke-width="4.4"/>
-  <circle cx="-3" cy="-66" r="4.7" fill="#bfdb75" stroke="#464638" stroke-width="3.3"/>
+  <path d="M17 -71L10 -55M17 -71L30 -60" fill="none" stroke="#597d50" stroke-width="4.4"/>
+  <path d="M17 -71C-3 -77 7 -100 17 -83Q20 -78 17 -71C29 -94 45 -73 27 -71Q22 -70 17 -71Z" fill="#bfdb75" stroke="#464638" stroke-width="3.5"/>
+  <circle cx="17" cy="-71" r="4.7" fill="#bfdb75" stroke="#464638" stroke-width="3.3"/>
 </svg>
