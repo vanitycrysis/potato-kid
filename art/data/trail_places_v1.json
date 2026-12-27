@@ -495,6 +495,280 @@
           ]
         }
       ]
+    },
+    "toast_hill": {
+      "round": 1680,
+      "sky": [
+        [
+          "0",
+          "#ffc48d"
+        ],
+        [
+          "1",
+          "#fff1c4"
+        ]
+      ],
+      "ground": "#c4d47e",
+      "layers": [
+        {
+          "speed": 0.05,
+          "bands": [],
+          "things": [
+            {"part": "sun", "x": 67, "y": 162, "scale": 1, "turn": 0},
+            {"part": "cloud", "x": 30, "y": 190, "scale": 0.86, "turn": 0},
+            {"part": "cloud", "x": 374, "y": 118, "scale": 1.1, "turn": 0},
+            {"part": "cloud", "x": 186, "y": 194, "scale": 0.7, "turn": 0},
+            {"part": "cloud", "x": 617, "y": 149, "scale": 0.75, "turn": 0},
+            {"part": "cloud", "x": 922, "y": 122, "scale": 1.2, "turn": 0},
+            {"part": "cloud", "x": 1103, "y": 182, "scale": 0.77, "turn": 0},
+            {"part": "cloud", "x": 1345, "y": 126, "scale": 0.8, "turn": 0},
+            {"part": "cloud", "x": 1550, "y": 172, "scale": 0.61, "turn": 0}
+          ]
+        },
+        {
+          "speed": 0.12,
+          "bands": [],
+          "things": [
+            {"part": "ridge", "x": 96, "y": 238, "scale": 0.88, "turn": 0},
+            {"part": "ridge", "x": 264, "y": 238, "scale": 1.16, "turn": 0},
+            {"part": "ridge", "x": 432, "y": 238, "scale": 0.87, "turn": 0},
+            {"part": "ridge", "x": 600, "y": 238, "scale": 1.1, "turn": 0},
+            {"part": "ridge", "x": 768, "y": 238, "scale": 1.03, "turn": 0},
+            {"part": "ridge", "x": 936, "y": 238, "scale": 0.91, "turn": 0},
+            {"part": "ridge", "x": 1104, "y": 238, "scale": 1.15, "turn": 0},
+            {"part": "ridge", "x": 1272, "y": 238, "scale": 0.89, "turn": 0},
+            {"part": "ridge", "x": 1440, "y": 238, "scale": 1.12, "turn": 0},
+            {"part": "ridge", "x": 1608, "y": 238, "scale": 1, "turn": 0},
+            {"part": "field", "x": 66, "y": 244, "scale": 0.98, "turn": 0},
+            {"part": "field", "x": 234, "y": 244, "scale": 0.84, "turn": 0},
+            {"part": "field", "x": 402, "y": 244, "scale": 1.15, "turn": 0},
+            {"part": "field", "x": 570, "y": 244, "scale": 1.02, "turn": 0},
+            {"part": "field", "x": 738, "y": 244, "scale": 0.89, "turn": 0},
+            {"part": "field", "x": 906, "y": 244, "scale": 1.1, "turn": 0},
+            {"part": "field", "x": 1074, "y": 244, "scale": 0.92, "turn": 0},
+            {"part": "field", "x": 1242, "y": 244, "scale": 1.07, "turn": 0},
+            {"part": "field", "x": 1410, "y": 244, "scale": 0.98, "turn": 0},
+            {"part": "field", "x": 1578, "y": 244, "scale": 1.2, "turn": 0},
+            {"part": "hill", "x": 120, "y": 249, "scale": 1, "turn": 0},
+            {"part": "hill", "x": 288, "y": 249, "scale": 0.92, "turn": 0},
+            {"part": "hill", "x": 456, "y": 249, "scale": 0.99, "turn": 0},
+            {"part": "hill", "x": 624, "y": 249, "scale": 1.05, "turn": 0},
+            {"part": "hill", "x": 792, "y": 249, "scale": 0.89, "turn": 0},
+            {"part": "hill", "x": 960, "y": 249, "scale": 1.07, "turn": 0},
+            {"part": "hill", "x": 1128, "y": 249, "scale": 0.95, "turn": 0},
+            {"part": "hill", "x": 1296, "y": 249, "scale": 1.09, "turn": 0},
+            {"part": "hill", "x": 1464, "y": 249, "scale": 0.93, "turn": 0},
+            {"part": "hill", "x": 1632, "y": 249, "scale": 1, "turn": 0}
+          ]
+        },
+        {
+          "speed": 0.23,
+          "bands": [
+            {"y": 246, "colour": "#d8d56f", "uneven": 0}
+          ],
+          "things": [
+            {"part": "tree", "x": 1674, "y": 278, "scale": 0.36, "turn": 0},
+            {"part": "tree", "x": 504, "y": 270, "scale": 0.26, "turn": 0},
+            {"part": "tree", "x": 741, "y": 262, "scale": 0.33, "turn": 0},
+            {"part": "tree", "x": 1090, "y": 266, "scale": 0.28, "turn": 0},
+            {"part": "tree", "x": 1174, "y": 264, "scale": 0.37, "turn": 0},
+            {"part": "tree", "x": 1423, "y": 265, "scale": 0.22, "turn": 0},
+            {"part": "fir", "x": 218, "y": 255, "scale": 0.35, "turn": 0},
+            {"part": "fir", "x": 447, "y": 258, "scale": 0.29, "turn": 0},
+            {"part": "fir", "x": 691, "y": 257, "scale": 0.23, "turn": 0},
+            {"part": "fir", "x": 912, "y": 256, "scale": 0.36, "turn": 0},
+            {"part": "fir", "x": 976, "y": 251, "scale": 0.22, "turn": 0},
+            {"part": "fir", "x": 1320, "y": 263, "scale": 0.31, "turn": 0},
+            {"part": "fir", "x": 1510, "y": 266, "scale": 0.28, "turn": 0},
+            {"part": "fir", "x": 1554, "y": 269, "scale": 0.22, "turn": 0},
+            {"part": "lime", "x": 56, "y": 255, "scale": 0.35, "turn": 0},
+            {"part": "lime", "x": 403, "y": 271, "scale": 0.52, "turn": 0},
+            {"part": "lime", "x": 578, "y": 272, "scale": 0.31, "turn": 0},
+            {"part": "lime", "x": 737, "y": 269, "scale": 0.38, "turn": 0},
+            {"part": "lime", "x": 932, "y": 257, "scale": 0.26, "turn": 0},
+            {"part": "lime", "x": 1140, "y": 264, "scale": 0.29, "turn": 0},
+            {"part": "lime", "x": 1466, "y": 278, "scale": 0.48, "turn": 0},
+            {"part": "bush", "x": 234, "y": 278, "scale": 0.39, "turn": 0},
+            {"part": "bush", "x": 631, "y": 257, "scale": 0.24, "turn": 0},
+            {"part": "bush", "x": 1023, "y": 266, "scale": 0.36, "turn": 0},
+            {"part": "bush", "x": 1228, "y": 272, "scale": 0.38, "turn": 0},
+            {"part": "bush", "x": 1598, "y": 264, "scale": 0.24, "turn": 0},
+            {"part": "bakery", "x": 176, "y": 266, "scale": 0.215, "turn": 0},
+            {"part": "bakery", "x": 98, "y": 286, "scale": 0.38, "turn": 0},
+            {"part": "bakery", "x": 588, "y": 273, "scale": 0.31, "turn": 0},
+            {"part": "bakery", "x": 839, "y": 281, "scale": 0.37, "turn": 0},
+            {"part": "bakery", "x": 1042, "y": 259, "scale": 0.21, "turn": 0},
+            {"part": "bakery", "x": 1267, "y": 278, "scale": 0.3, "turn": 0},
+            {"part": "bakery", "x": 1380, "y": 271, "scale": 0.26, "turn": 0},
+            {"part": "bakery", "x": 1580, "y": 279, "scale": 0.33, "turn": 0},
+            {"part": "bush", "x": 155, "y": 285, "scale": 0.217, "turn": 0},
+            {"part": "bush", "x": 665, "y": 279, "scale": 0.36, "turn": 0},
+            {"part": "bush", "x": 790, "y": 271, "scale": 0.26, "turn": 0},
+            {"part": "bush", "x": 1120, "y": 276, "scale": 0.28, "turn": 0},
+            {"part": "bush", "x": 1422, "y": 273, "scale": 0.23, "turn": 0}
+          ]
+        },
+        {
+          "speed": 0.23,
+          "bands": [
+            {"y": 286, "colour": "#f2c464", "uneven": 4}
+          ],
+          "things": [
+            {"part": "gold", "x": 116, "y": 285, "scale": 0.4, "turn": 0},
+            {"part": "gold", "x": 284, "y": 285, "scale": 1.06, "turn": 0},
+            {"part": "gold", "x": 452, "y": 285, "scale": 0.91, "turn": 0},
+            {"part": "gold", "x": 620, "y": 285, "scale": 1.13, "turn": 0},
+            {"part": "gold", "x": 788, "y": 285, "scale": 0.87, "turn": 0},
+            {"part": "gold", "x": 956, "y": 285, "scale": 0.99, "turn": 0},
+            {"part": "gold", "x": 1124, "y": 285, "scale": 1.11, "turn": 0},
+            {"part": "gold", "x": 1292, "y": 285, "scale": 0.83, "turn": 0},
+            {"part": "gold", "x": 1460, "y": 285, "scale": 1, "turn": 0},
+            {"part": "gold", "x": 1628, "y": 285, "scale": 0.97, "turn": 0},
+            {"part": "bush", "x": 8, "y": 280, "scale": 0.4, "turn": 0},
+            {"part": "bush", "x": 409, "y": 281, "scale": 0.42, "turn": 0},
+            {"part": "bush", "x": 697, "y": 281, "scale": 0.23, "turn": 0},
+            {"part": "bush", "x": 880, "y": 285, "scale": 0.29, "turn": 0},
+            {"part": "bush", "x": 1045, "y": 281, "scale": 0.21, "turn": 0},
+            {"part": "bush", "x": 1161, "y": 282, "scale": 0.32, "turn": 0},
+            {"part": "bush", "x": 1372, "y": 283, "scale": 0.34, "turn": 0},
+            {"part": "bush", "x": 1603, "y": 285, "scale": 0.29, "turn": 0},
+            {"part": "lime", "x": 60, "y": 281, "scale": 0.18, "turn": 0},
+            {"part": "lime", "x": 353, "y": 283, "scale": 0.13, "turn": 0},
+            {"part": "lime", "x": 627, "y": 286, "scale": 0.25, "turn": 0},
+            {"part": "lime", "x": 793, "y": 284, "scale": 0.21, "turn": 0},
+            {"part": "lime", "x": 986, "y": 282, "scale": 0.24, "turn": 0},
+            {"part": "lime", "x": 1243, "y": 285, "scale": 0.3, "turn": 0},
+            {"part": "lime", "x": 1437, "y": 279, "scale": 0.17, "turn": 0},
+            {"part": "lime", "x": 1500, "y": 285, "scale": 0.25, "turn": 0},
+            {"part": "mill", "x": 315, "y": 289, "scale": 0.77, "turn": 0},
+            {"part": "sails", "x": 315, "y": 228.17, "scale": 0.77, "turn": 33, "spin": 15}
+          ]
+        },
+        {
+          "speed": 0.23,
+          "bands": [
+            {"y": 295, "colour": "#c4d47e", "uneven": 3}
+          ],
+          "things": [
+            {"part": "meadow", "x": 65, "y": 298, "scale": 0.76, "turn": 0},
+            {"part": "meadow", "x": 205, "y": 298, "scale": 1.03, "turn": 0},
+            {"part": "meadow", "x": 345, "y": 298, "scale": 0.84, "turn": 0},
+            {"part": "meadow", "x": 485, "y": 298, "scale": 1.01, "turn": 0},
+            {"part": "meadow", "x": 625, "y": 298, "scale": 0.79, "turn": 0},
+            {"part": "meadow", "x": 765, "y": 298, "scale": 0.99, "turn": 0},
+            {"part": "meadow", "x": 905, "y": 298, "scale": 0.89, "turn": 0},
+            {"part": "meadow", "x": 1045, "y": 298, "scale": 1.04, "turn": 0},
+            {"part": "meadow", "x": 1185, "y": 298, "scale": 0.86, "turn": 0},
+            {"part": "meadow", "x": 1325, "y": 298, "scale": 1, "turn": 0},
+            {"part": "meadow", "x": 1465, "y": 298, "scale": 0.83, "turn": 0},
+            {"part": "meadow", "x": 1605, "y": 298, "scale": 1.04, "turn": 0}
+          ]
+        },
+        {
+          "speed": 0.42,
+          "bands": [
+            {"y": 312, "colour": "#d3df8b", "uneven": 0},
+            {"y": 662, "colour": "#c4d47e", "uneven": 0}
+          ],
+          "things": [
+            {"part": "green", "x": 141, "y": 312, "scale": 1, "turn": 0},
+            {"part": "green", "x": 309, "y": 312, "scale": 1.11, "turn": 0},
+            {"part": "green", "x": 477, "y": 312, "scale": 0.8, "turn": 0},
+            {"part": "green", "x": 645, "y": 312, "scale": 0.98, "turn": 0},
+            {"part": "green", "x": 813, "y": 312, "scale": 1.08, "turn": 0},
+            {"part": "green", "x": 981, "y": 312, "scale": 0.86, "turn": 0},
+            {"part": "green", "x": 1149, "y": 312, "scale": 0.99, "turn": 0},
+            {"part": "green", "x": 1317, "y": 312, "scale": 1.1, "turn": 0},
+            {"part": "green", "x": 1485, "y": 312, "scale": 0.84, "turn": 0},
+            {"part": "green", "x": 1653, "y": 312, "scale": 1.01, "turn": 0},
+            {"part": "wheat", "x": 7, "y": 316, "scale": 0.46, "turn": -6},
+            {"part": "spray", "x": 39, "y": 317, "scale": 0.46, "turn": 0},
+            {"part": "pair", "x": 80, "y": 318, "scale": 0.34, "turn": 0},
+            {"part": "wheat", "x": 109, "y": 316, "scale": 0.41, "turn": -4},
+            {"part": "wheat", "x": 129, "y": 317, "scale": 0.32, "turn": 5},
+            {"part": "flowers", "x": 161, "y": 318, "scale": 0.45, "turn": 0},
+            {"part": "wheat", "x": 195, "y": 316, "scale": 0.42, "turn": 0},
+            {"part": "pair", "x": 220, "y": 317, "scale": 0.39, "turn": 0},
+            {"part": "wheat", "x": 248, "y": 318, "scale": 0.47, "turn": -4},
+            {"part": "wheat", "x": 269, "y": 316, "scale": 0.4, "turn": 6},
+            {"part": "wheat", "x": 290, "y": 317, "scale": 0.32, "turn": -6},
+            {"part": "wheat", "x": 313, "y": 318, "scale": 0.36, "turn": 2},
+            {"part": "wheat", "x": 335, "y": 316, "scale": 0.34, "turn": 5},
+            {"part": "flowers", "x": 362, "y": 317, "scale": 0.37, "turn": 0},
+            {"part": "pair", "x": 399, "y": 318, "scale": 0.35, "turn": 0},
+            {"part": "wheat", "x": 439, "y": 316, "scale": 0.31, "turn": -4},
+            {"part": "wheat", "x": 463, "y": 317, "scale": 0.31, "turn": 1},
+            {"part": "pair", "x": 497, "y": 318, "scale": 0.36, "turn": 0},
+            {"part": "flowers", "x": 544, "y": 316, "scale": 0.42, "turn": 0},
+            {"part": "wheat", "x": 589, "y": 317, "scale": 0.38, "turn": 8},
+            {"part": "wheat", "x": 625, "y": 318, "scale": 0.43, "turn": 1},
+            {"part": "daisy", "x": 655, "y": 316, "scale": 0.35, "turn": 0},
+            {"part": "wheat", "x": 682, "y": 317, "scale": 0.38, "turn": -6},
+            {"part": "spray", "x": 724, "y": 318, "scale": 0.48, "turn": 0},
+            {"part": "wheat", "x": 770, "y": 316, "scale": 0.43, "turn": 2},
+            {"part": "pair", "x": 805, "y": 317, "scale": 0.38, "turn": 0},
+            {"part": "wheat", "x": 842, "y": 318, "scale": 0.48, "turn": 3},
+            {"part": "daisy", "x": 876, "y": 316, "scale": 0.42, "turn": 0},
+            {"part": "flowers", "x": 914, "y": 317, "scale": 0.36, "turn": 0},
+            {"part": "wheat", "x": 953, "y": 318, "scale": 0.45, "turn": -3},
+            {"part": "wheat", "x": 985, "y": 316, "scale": 0.41, "turn": 1},
+            {"part": "wheat", "x": 1019, "y": 317, "scale": 0.34, "turn": 4},
+            {"part": "wheat", "x": 1045, "y": 318, "scale": 0.36, "turn": 0},
+            {"part": "pair", "x": 1080, "y": 316, "scale": 0.39, "turn": 0},
+            {"part": "flowers", "x": 1126, "y": 317, "scale": 0.48, "turn": 0},
+            {"part": "wheat", "x": 1176, "y": 318, "scale": 0.48, "turn": -2},
+            {"part": "wheat", "x": 1205, "y": 316, "scale": 0.35, "turn": 9},
+            {"part": "daisy", "x": 1230, "y": 317, "scale": 0.33, "turn": 0},
+            {"part": "wheat", "x": 1262, "y": 318, "scale": 0.47, "turn": -1},
+            {"part": "spray", "x": 1307, "y": 316, "scale": 0.45, "turn": 0},
+            {"part": "wheat", "x": 1350, "y": 317, "scale": 0.37, "turn": 4},
+            {"part": "pair", "x": 1388, "y": 318, "scale": 0.37, "turn": 0},
+            {"part": "wheat", "x": 1424, "y": 316, "scale": 0.41, "turn": -9},
+            {"part": "daisy", "x": 1453, "y": 317, "scale": 0.36, "turn": 0},
+            {"part": "flowers", "x": 1495, "y": 318, "scale": 0.39, "turn": 0},
+            {"part": "wheat", "x": 1532, "y": 316, "scale": 0.34, "turn": -2},
+            {"part": "wheat", "x": 1565, "y": 317, "scale": 0.48, "turn": 4},
+            {"part": "wheat", "x": 1596, "y": 318, "scale": 0.45, "turn": -9},
+            {"part": "wheat", "x": 1629, "y": 316, "scale": 0.35, "turn": -3}
+          ]
+        },
+        {
+          "speed": 0,
+          "bands": [],
+          "things": [
+            {"part": "bunting", "x": 206, "y": 90, "scale": 1, "turn": 0}
+          ]
+        },
+        {
+          "speed": 1.12,
+          "bands": [],
+          "things": [
+            {"part": "bush", "x": 150, "y": 765, "scale": 0.34, "turn": 0},
+            {"part": "lime", "x": 267, "y": 770, "scale": 0.34, "turn": 0},
+            {"part": "bush", "x": 593, "y": 779, "scale": 0.38, "turn": 0},
+            {"part": "lime", "x": 735, "y": 758, "scale": 0.33, "turn": 0},
+            {"part": "bush", "x": 1221, "y": 789, "scale": 0.43, "turn": 0},
+            {"part": "lime", "x": 1547, "y": 767, "scale": 0.32, "turn": 0},
+            {"part": "wheat", "x": 12, "y": 779, "scale": 0.73, "turn": -10},
+            {"part": "spray", "x": 62, "y": 787, "scale": 0.76, "turn": 0},
+            {"part": "pair", "x": 207, "y": 817, "scale": 0.68, "turn": 0},
+            {"part": "flowers", "x": 348, "y": 785, "scale": 0.74, "turn": 0},
+            {"part": "wheat", "x": 397, "y": 779, "scale": 0.74, "turn": 9},
+            {"part": "pair", "x": 470, "y": 781, "scale": 0.9, "turn": 0},
+            {"part": "wheat", "x": 537, "y": 791, "scale": 0.81, "turn": -5},
+            {"part": "daisy", "x": 668, "y": 766, "scale": 1, "turn": 0},
+            {"part": "wheat", "x": 797, "y": 782, "scale": 0.81, "turn": 7},
+            {"part": "flowers", "x": 875, "y": 793, "scale": 0.85, "turn": 0},
+            {"part": "spray", "x": 1000, "y": 809, "scale": 1, "turn": 0},
+            {"part": "pair", "x": 1094, "y": 781, "scale": 0.9, "turn": 0},
+            {"part": "wheat", "x": 1148, "y": 790, "scale": 0.79, "turn": -2},
+            {"part": "wheat", "x": 1311, "y": 803, "scale": 0.97, "turn": -8},
+            {"part": "daisy", "x": 1362, "y": 798, "scale": 0.89, "turn": 0},
+            {"part": "spray", "x": 1445, "y": 801, "scale": 0.94, "turn": 0},
+            {"part": "pair", "x": 1623, "y": 774, "scale": 0.74, "turn": 0}
+          ]
+        }
+      ]
     }
   }
 }
