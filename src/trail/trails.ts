@@ -5,7 +5,7 @@ import { heartsFor } from '../sim/friendship';
 import type { Command, GameEvent, RejectReason } from '../sim/game';
 import type { Clue } from '../sim/wishes';
 import { Battle, TICK, type BattleEvent, type Member, type Pair } from './battle';
-import type { Find, TrailDef } from './types';
+import type { Find, TrailDef, TrailSet } from './types';
 
 // The friends out on the trail (D-131, D-137): they walk from stop to stop by themselves, here, unseen
 // or while the game is closed, and what they find waits in their bag for as long as it takes. A friend
@@ -19,9 +19,25 @@ export interface Bag {
   pieces: string[];
   /** Who follows them home, the first to come first (D-138). */
   kids: KidId[];
+  /** Kids found nowhere else (D-139). They have a place of their own beside those, and come home first. */
+  specials: KidId[];
+}
+
+/** What a trail keeps while the friends are on another (D-139). */
+export interface Resting {
+  done: number;
+  stop: number;
+  tries: number;
+  again: number;
+  lucky: number;
+  bag: Bag;
 }
 
 export interface TrailState {
+  /** The trail they are on; what the others keep; and where who goes once this stop is done with. */
+  where: string;
+  rest: Record<string, Resting>;
+  next: { where: string; team: KidId[]; pair: KidId | null } | null;
   /** Who walks, from the back to the front; nobody before the player has chosen. */
   team: KidId[];
   /** What the two who move together would make; null: no two do. */
@@ -52,15 +68,19 @@ export type TrailEvent =
   | BattleEvent
   | { type: 'arrived'; stop: number }
   /** `finds`: what went into the bag; `first`: the stop's own find, not what it gives again. */
-  | { type: 'stopDone'; stop: number; first: boolean; finds: Find[] }
-  | { type: 'napping'; stop: number; next: number };
+  /** `team`: who did it; by the time it is heard others may be out, on another trail. */
+  | { type: 'stopDone'; where: string; team: KidId[]; stop: number; first: boolean; finds: Find[] }
+  | { type: 'napping'; stop: number; next: number }
+  /** They have gone over to another trail. */
+  | { type: 'moved on'; where: string };
 
 export type TrailCommand = Extract<Command, { type: 'trail' }>;
 
-export const emptyBag = (): Bag => ({ food: {}, materials: 0, clues: 0, seeds: 0, pieces: [], kids: [] });
-export const noTrail = (): TrailState => ({ team: [], pair: null, done: 0, stop: 0, leg: 'walk', ticks: 0, spare: 0, tries: 0, hearts: [], taps: [], again: 0, lucky: 0, walked: 0, bag: emptyBag(), seeds: 0 });
+export const emptyBag = (): Bag => ({ food: {}, materials: 0, clues: 0, seeds: 0, pieces: [], kids: [], specials: [] });
+const fresh = (): Resting => ({ done: 0, stop: 0, tries: 0, again: 0, lucky: 0, bag: emptyBag() });
+export const noTrail = (): TrailState => ({ where: 'bramble_lane', rest: {}, next: null, team: [], pair: null, done: 0, stop: 0, leg: 'walk', ticks: 0, spare: 0, tries: 0, hearts: [], taps: [], again: 0, lucky: 0, walked: 0, bag: emptyBag(), seeds: 0 });
 
-export const bagEmpty = (b: Bag): boolean => !b.materials && !b.clues && !b.seeds && !b.pieces.length && !b.kids.length && !Object.values(b.food).some((n) => n > 0);
+export const bagEmpty = (b: Bag): boolean => !b.materials && !b.clues && !b.seeds && !b.pieces.length && !b.kids.length && !b.specials.length && !Object.values(b.food).some((n) => n > 0);
 
 const TEAM = 4;
 /** How long they take to get up from a nap, in seconds. */
@@ -72,10 +92,11 @@ export class Trails {
   private readonly results: ReadonlyMap<string, KidId>;
   private readonly tiers: ReadonlyMap<KidId, number>;
   private queued: number[] = [];
+  private readonly defs: ReadonlyMap<string, TrailDef>;
 
   constructor(
     private readonly ctx: SimContext,
-    readonly def: TrailDef,
+    readonly set: TrailSet,
     private readonly game: {
       /** One more clue, or null when there is none to give. */
       giveClue: () => Clue | null;
@@ -85,12 +106,38 @@ export class Trails {
       bring: (kind: KidId, events: GameEvent[]) => boolean;
       /** A kind has walked with the friends for a while. */
       closer: (kind: KidId, events: GameEvent[]) => void;
-      /** They did their first stop of the time the player was away. */
-      walkedAway: () => void;
+      /** These did a stop, the first since the player left or since they set out. */
+      walkedAway: (team: readonly KidId[]) => void;
     },
   ) {
     this.results = new Map(ctx.content.recipes.map((r) => [pairKey(r.a, r.b), r.result]));
     this.tiers = new Map(ctx.content.kids.map((k) => [k.id, k.tier]));
+    this.defs = new Map(set.trails.map((t) => [t.id, { ...set, ...t }]));
+  }
+
+  /** Every trail's rules, in the order they open. */
+  get all(): TrailDef[] {
+    return [...this.defs.values()];
+  }
+
+  /** The trail they are on. */
+  get def(): TrailDef {
+    return this.defs.get(this.state.where) ?? this.all[0]!;
+  }
+
+  of(where: string): TrailDef {
+    return this.defs.get(where)!;
+  }
+
+  /** How a trail stands, whether they are on it or not. */
+  record(where: string): Readonly<Resting> {
+    return where === this.state.where ? this.state : (this.state.rest[where] ?? fresh());
+  }
+
+  /** A trail is there once the one before it has been walked to its end. */
+  unlocked(where: string): boolean {
+    const def = this.defs.get(where);
+    return !!def && (!def.after || this.record(def.after).done >= this.of(def.after).stops.length);
   }
 
   private get state(): TrailState {
@@ -104,7 +151,7 @@ export class Trails {
 
   /** The kinds the player has met who can walk here. */
   get known(): KidId[] {
-    return Object.keys(this.def.friends).filter((k) => this.ctx.state.discoveredKids.includes(k));
+    return Object.keys(this.set.friends).filter((k) => this.ctx.state.discoveredKids.includes(k));
   }
 
   /** The trail is there once four who can walk it are known. */
@@ -122,7 +169,7 @@ export class Trails {
       team.slice(i + 1).flatMap((b): Pair[] => {
         const key = pairKey(a, b);
         const result = this.results.get(key);
-        return result && this.def.moves[result] && this.ctx.state.discoveredRecipes.includes(key) ? [{ who: [a, b], result }] : [];
+        return result && this.set.moves[result] && this.ctx.state.discoveredRecipes.includes(key) ? [{ who: [a, b], result }] : [];
       }),
     );
   }
@@ -130,6 +177,14 @@ export class Trails {
   /** A loaded save: somebody the trail no longer has stays at home, and a fight goes on where it was. */
   settle(): void {
     const s = this.state;
+    if (s.next && !(this.defs.has(s.next.where) && s.next.team.every((k) => this.set.friends[k]))) s.next = null;
+    if (!this.defs.has(s.where)) {
+      // A trail the game no longer has: they are at the first one, and nothing of the other is lost.
+      const first = this.all[0]!.id;
+      s.rest[s.where] = this.resting();
+      Object.assign(s, s.rest[first] ?? fresh(), { where: first, leg: 'walk', ticks: 0, hearts: [], taps: [] });
+      delete s.rest[first];
+    }
     if (s.team.length !== TEAM || s.team.some((k) => !this.def.friends[k]) || s.stop >= this.def.stops.length) {
       Object.assign(s, { team: [], pair: null, stop: 0, leg: 'walk', ticks: 0, tries: 0, hearts: [], taps: [] });
       return;
@@ -160,15 +215,32 @@ export class Trails {
       return;
     }
     if (c.act === 'take') {
-      if (bagEmpty(s.bag)) return reject('gone');
-      return this.take(events);
+      const where = c.where ?? s.where;
+      if (bagEmpty(this.record(where).bag)) return reject('gone');
+      return this.take(where, events);
+    }
+    if (c.act === 'stay') {
+      s.next = null;
+      return;
     }
     if (c.act !== 'walk') return;
-    const { team } = c;
-    if (team.length !== TEAM || new Set(team).size !== TEAM || !team.every((k) => this.known.includes(k))) return reject('invalid');
+    const { team, where = s.where } = c;
+    if (team.length !== TEAM || new Set(team).size !== TEAM || !team.every((k) => this.known.includes(k)) || !this.unlocked(where)) return reject('invalid');
     const pairs = this.pairs(team);
     const same = team.every((k, i) => s.team[i] === k);
-    s.pair = (pairs.find((p) => p.result === c.pair) ?? pairs[0])?.result ?? null;
+    const pair = (pairs.find((p) => p.result === c.pair) ?? pairs[0])?.result ?? null;
+    if (where !== s.where) {
+      // The stop they are at is seen through first, whatever comes of it (D-139).
+      s.next = { where, team: [...team], pair };
+      if (!s.team.length || s.leg !== 'fight') {
+        const out: TrailEvent[] = [];
+        this.turn(out);
+        events.push({ type: 'trail', events: out });
+      }
+      return;
+    }
+    s.next = null;
+    s.pair = pair;
     s.team = [...team];
     // Others try at once where the last ones got to; the same four go on, with the pair now chosen.
     if (!same || s.leg === 'fight') {
@@ -177,16 +249,39 @@ export class Trails {
     }
   }
 
-  /** The bag goes home: once, whatever is found meanwhile stays for the next time. */
-  private take(events: GameEvent[]): void {
+  /** What the trail they are on keeps. */
+  private resting(): Resting {
+    const { done, stop, tries, again, lucky, bag } = this.state;
+    return { done, stop, tries, again, lucky, bag };
+  }
+
+  /** Over to the trail that was asked for; this one keeps its place, tries and bag. */
+  private turn(out: TrailEvent[]): void {
+    const s = this.state;
+    const { next } = s;
+    if (!next) return;
+    s.rest[s.where] = this.resting();
+    const there = s.rest[next.where] ?? fresh();
+    delete s.rest[next.where];
+    Object.assign(s, there, { where: next.where, team: next.team, pair: next.pair, next: null, spare: s.team.length ? s.spare : 0 });
+    this.leg('walk');
+    out.push({ type: 'moved on', where: s.where });
+  }
+
+  /** A bag goes home: once, whatever is found meanwhile stays for the next time. */
+  private take(where: string, events: GameEvent[]): void {
     const { state } = this.ctx;
-    const { bag } = this.state;
+    const from = where === this.state.where ? this.state : this.state.rest[where]!;
+    const { bag } = from;
     // The kids first: with a full garden they stay in the bag, and nothing is lost.
+    const special: KidId[] = [];
+    while (bag.specials.length && this.game.bring(bag.specials[0]!, events)) special.push(bag.specials.shift()!);
     const home: KidId[] = [];
-    while (bag.kids.length && this.game.bring(bag.kids[0]!, events)) home.push(bag.kids.shift()!);
-    if (!home.length && bagEmpty({ ...bag, kids: [] })) return void events.push({ type: 'rejected', command: 'trail', reason: 'full' });
-    this.state.bag = { ...emptyBag(), kids: bag.kids };
+    while (!bag.specials.length && bag.kids.length && this.game.bring(bag.kids[0]!, events)) home.push(bag.kids.shift()!);
+    if (!home.length && !special.length && bagEmpty({ ...bag, kids: [], specials: [] })) return void events.push({ type: 'rejected', command: 'trail', reason: 'full' });
+    from.bag = { ...emptyBag(), kids: bag.kids, specials: bag.specials };
     bag.kids = home;
+    bag.specials = special;
     const clues: Clue[] = [];
     for (let i = 0; i < bag.clues; i++) {
       const clue = this.game.giveClue();
@@ -198,7 +293,7 @@ export class Trails {
     state.materials += bag.materials;
     this.state.seeds += bag.seeds;
     for (const piece of bag.pieces) this.game.give(piece);
-    events.push({ type: 'bagTaken', bag, clues });
+    events.push({ type: 'bagTaken', where, bag, clues });
   }
 
   /** One step of the game, watched or not. */
@@ -232,7 +327,7 @@ export class Trails {
     this.queued = [];
     for (const i of taps) s.taps.push([battle.ticks + 1, i]);
     out.push(...battle.step(taps));
-    if (battle.over) out.push(this.ended(battle.over === 'won', events));
+    if (battle.over) this.ended(battle.over === 'won', out, events);
   }
 
   private leg(leg: TrailState['leg']): void {
@@ -252,10 +347,10 @@ export class Trails {
     return new Battle(this.def, members, stop, this.pairs(team).find((p) => p.result === pair) ?? null);
   }
 
-  /** A fight is over: what comes of it, and the leg after it. */
-  private ended(won: boolean, events: GameEvent[]): TrailEvent {
+  /** A fight is over: what comes of it, and the leg after it, here or on another trail. */
+  private ended(won: boolean, out: TrailEvent[], events: GameEvent[]): void {
     const s = this.state;
-    const { stop } = s;
+    const { stop, where } = s;
     const last = this.def.stops.length - 1;
     if (won) {
       const first = !this.found(stop);
@@ -265,12 +360,14 @@ export class Trails {
       Object.assign(s, { stop: stop === last ? 0 : stop + 1, tries: 0 });
       this.leg('walk');
       if (++s.walked % this.def.rules.closer === 0) for (const k of s.team) this.game.closer(k, events);
-      return { type: 'stopDone', stop, first, finds };
+      out.push({ type: 'stopDone', where, team: [...s.team], stop, first, finds });
+    } else {
+      s.tries++;
+      if (s.tries >= this.def.rules.tries) Object.assign(s, { stop: 0, tries: 0 });
+      this.leg('nap');
+      out.push({ type: 'napping', stop, next: s.stop });
     }
-    s.tries++;
-    if (s.tries >= this.def.rules.tries) Object.assign(s, { stop: 0, tries: 0 });
-    this.leg('nap');
-    return { type: 'napping', stop, next: s.stop };
+    this.turn(out);
   }
 
   /** What a stop gives when it was done before: always one small thing (D-138). */
@@ -278,17 +375,21 @@ export class Trails {
     const s = this.state;
     const { bite, materials, kid, waiting, seed, foods } = this.def.rules.again;
     s.again++;
-    const who = s.again % kid === 0 && s.bag.kids.length < waiting ? this.follower(s.again / kid) : null;
+    // So many wait at most, in all the bags together.
+    const waits = s.bag.kids.length + Object.values(s.rest).reduce((n, r) => n + r.bag.kids.length, 0);
+    const who = s.again % kid === 0 && waits < waiting ? this.follower(s.again / kid) : null;
     const finds: Find[] = [who ? { kid: who } : s.again % bite === 0 ? { food: foods[(s.again / bite - 1) % foods.length]! } : { materials }];
     if ('seed' in this.def.stops[stop]!.find && ++s.lucky % seed === 0) finds.push({ seed: true });
     return finds;
   }
 
   /** Whether a stop's own find was found. A decoration the player hasn't got lies there still: some came to the lane later (D-138). */
-  found(stop: number): boolean {
-    const { done, bag } = this.state;
-    const { find } = this.def.stops[stop]!;
-    return stop < done && (!('piece' in find) || bag.pieces.includes(find.piece) || (this.ctx.state.decor.owned[find.piece] ?? 0) > 0);
+  found(stop: number, where = this.state.where): boolean {
+    const { done, bag } = this.record(where);
+    const { find } = this.of(where).stops[stop]!;
+    if (stop >= done) return false;
+    if ('special' in find) return bag.specials.includes(find.special) || this.ctx.state.discoveredKids.includes(find.special);
+    return !('piece' in find) || bag.pieces.includes(find.piece) || (this.ctx.state.decor.owned[find.piece] ?? 0) > 0;
   }
 
   /** The `nth` kid to follow them home: a low one the player knows, no guest of the weather. The same here and away. */
@@ -308,6 +409,7 @@ export class Trails {
     else if ('clue' in f) bag.clues++;
     else if ('seed' in f) bag.seeds++;
     else if ('kid' in f) bag.kids.push(f.kid);
+    else if ('special' in f) bag.specials.push(f.special);
     else bag.pieces.push(f.piece);
   }
 
@@ -318,16 +420,24 @@ export class Trails {
   advance(seconds: number): void {
     const s = this.state;
     if (!s.team.length) return;
-    const { walked } = s;
+    let { walked } = s;
     let left = Math.round((s.spare + seconds) / TICK - 0.5 + 1e-6);
     s.spare = Math.max(0, s.spare + seconds - left * TICK);
     const { rules } = this.def;
     const known = new Map<number, { won: boolean; ticks: number }>();
+    let { where } = s;
     while (left > 0) {
+      // Another trail, with others: nothing that was played before holds there.
+      if (s.where !== where) {
+        known.clear();
+        walked = s.walked;
+      }
+      where = s.where;
       if (s.leg === 'fight' && (this.battle?.ticks ?? 0) > 0) {
+        const { team } = s;
         this.tick([], []);
         left--;
-        if (s.walked !== walked) this.game.walkedAway();
+        if (s.walked !== walked) this.game.walkedAway(team);
         continue;
       }
       if (s.leg !== 'fight') {
@@ -354,8 +464,9 @@ export class Trails {
       }
       left -= outcome.ticks;
       const strong = (s.walked + 1) % rules.closer === 0 || s.walked === walked ? this.strength() : null;
-      this.ended(outcome.won, []);
-      if (outcome.won && s.walked === walked + 1) this.game.walkedAway();
+      const { team } = s;
+      this.ended(outcome.won, [], []);
+      if (outcome.won && s.walked === walked + 1) this.game.walkedAway(team);
       // A new heart makes a friend stronger: what was played before holds no longer.
       if (strong !== null && this.strength() !== strong) known.clear();
     }

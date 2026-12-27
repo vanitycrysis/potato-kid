@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { content } from '../content';
 import { trailWords } from '../content/artData';
 import type { KidId } from '../content/types';
+import type { TrailDef } from '../trail/types';
 import { Battle, type BattleEvent, type Member } from '../trail/battle';
 import { adviceLine, fill, findLine, saidOf, together, warningLine, type Names } from './trailWords';
 
 const words = trailWords!;
-const def = content.trail!;
+const def: TrailDef = { ...content.trail!, ...content.trail!.trails[0]! };
 const names: Names = { words, def, kid: (k) => content.kids.find((x) => x.id === k)!.name.replace(/ Kid$/, '') };
 const team = (kinds: KidId[]): Member[] => kinds.map((kind) => ({ kind, hearts: 0, tier: 1 }));
 /** A fight, stepped until `when`. */

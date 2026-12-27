@@ -90,7 +90,7 @@ export class Wishes {
   /** One step, after everything else in it: grants what `events` fulfilled, then goes on. */
   step(dt: number, events: GameEvent[]): void {
     const { open } = this.state;
-    const walked = events.some((e) => e.type === 'trail' && e.events.some((x) => x.type === 'stopDone'));
+    const walked = events.flatMap((e) => (e.type === 'trail' ? e.events.flatMap((x) => (x.type === 'stopDone' ? x.team : [])) : []));
     for (const wish of [...open]) {
       const kid = this.fulfilled(wish, events, walked);
       if (!kid) continue;
@@ -101,8 +101,7 @@ export class Wishes {
   }
 
   /** The friends did a stop while the player is away: whose wish to walk came true by it. */
-  walkedAway(): KidRef[] {
-    const { team } = this.ctx.state.trail;
+  walkedAway(team: readonly KidId[]): KidRef[] {
     const kids = this.askers();
     const granted = this.state.open.filter((w) => w.want.kind === 'trail' && !w.walked && team.includes(w.type) && kids.some((k) => k.id === w.kidId));
     for (const w of granted) w.walked = true;
@@ -148,7 +147,7 @@ export class Wishes {
   }
 
   /** The kid whose wish came true in this step, or null. */
-  private fulfilled({ kidId, type, want, walked: before }: Wish, events: readonly GameEvent[], walked: boolean): KidRef | null {
+  private fulfilled({ kidId, type, want, walked: before }: Wish, events: readonly GameEvent[], walked: readonly KidId[]): KidRef | null {
     // Friends side by side, whoever sat down last, and whether or not the player put them there.
     if (want.kind === 'friend') {
       const seated = this.ctx.state.world.kids.filter((k) => !k.held && visitOf(k)?.phase === 'stay');
@@ -156,7 +155,7 @@ export class Wishes {
       return kid && seated.some((k) => k !== kid && k.type === want.type && visitOf(k)!.site === visitOf(kid)!.site) ? { id: kidId, type, ...(kid.name ? { name: kid.name } : {}) } : null;
     }
     if (want.kind === 'trail') {
-      if (!before && !(walked && this.ctx.state.trail.team.includes(type))) return null;
+      if (!before && !walked.includes(type)) return null;
       // One who has just left (planted, fused) has none granted: `follow` sees to its wish.
       const kid = this.askers().find((k) => k.id === kidId);
       return kid ? { id: kidId, type, ...(kid.name ? { name: kid.name } : {}) } : null;

@@ -186,6 +186,11 @@ export function migrations(content: Content): Record<number, Migration> {
       const s = state as { trail: { bag: object } };
       return { ...s, trail: { ...s.trail, walked: 0, bag: { ...s.trail.bag, kids: [] } } };
     },
+    // Schema 26 (D-139): several trails, of which the friends are on the first.
+    25: (state) => {
+      const s = state as { trail: { bag: object } };
+      return { ...s, trail: { ...s.trail, where: 'bramble_lane', rest: {}, next: null, bag: { ...s.trail.bag, specials: [] } } };
+    },
   };
 }
 

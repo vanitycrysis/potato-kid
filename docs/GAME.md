@@ -107,7 +107,7 @@ The pace is slow on purpose (D-052): the Garden makes one kid every 20 minutes, 
 - **The bag** keeps what they find until it is taken home: food, Materials, a clue, lucky seeds, and decorations that are found nowhere else: ten of the twelve stops have one of their own, the others a clue and a lucky seed. One the player has not got lies at its stop until they come by, also for a save that passed there before it did.
 - **A stop done again always gives one small thing** (D-138): a Material; every twelfth stop a bite instead, each food in turn; every 144th (about an hour) a kid of tier 1 the player knows, each fourth time of tier 2. The kid waits in the bag, three at most, and comes out of the cottage when the bag is taken home. With a full garden it stays in the bag. The page shows how near the next bite, kid and lucky seed are.
 - **Walking makes friends:** every 144 stops each of the four kinds gets a friendship point. A kid whose kind can walk may wish to; the wish comes true when its kind is among the four as a stop is done. If that was while the player was away, the friendship counts from that stop on, and the thanks and the clue come as they are back.
-- The numbers are in `src/content/trail.json`. `node scripts/trail.mjs` plays every team through every stop.
+- The numbers are in `src/content/trail.json`. `node scripts/trail.mjs` plays every team (a spread of 500, if there are more) through every stop of every trail.
 
 ## Away from the game
 

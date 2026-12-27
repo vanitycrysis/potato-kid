@@ -330,7 +330,7 @@ export class TrailView {
 
   onEvents(events: readonly TrailEvent[]): void {
     if (!this.on) return;
-    for (const e of events) if (e.type !== 'arrived' && e.type !== 'stopDone' && e.type !== 'napping') this.events.push(e);
+    for (const e of events) if (e.type !== 'arrived' && e.type !== 'stopDone' && e.type !== 'napping' && e.type !== 'moved on') this.events.push(e);
   }
 
   private load(): void {
@@ -421,7 +421,8 @@ export class TrailView {
   private sync(walking: boolean, since: number): void {
     const now = this.trails.now;
     const kinds = Object.keys(this.trails.def.friends);
-    const team = now.team.join();
+    // Another trail, another place to stand: all of it anew.
+    const team = [now.where, ...now.team].join();
     if (team !== this.team) {
       this.clear();
       this.team = team;
@@ -448,7 +449,7 @@ export class TrailView {
     }
     for (const [i, f] of this.foes.entries()) {
       const b = battle?.bodies[i + 4];
-      const places = f.kind === 'crumble' ? [BIG] : PLACES[this.foes.length]!;
+      const places = this.big(f.kind) ? [BIG] : PLACES[this.foes.length]!;
       f.home = places[line.indexOf(i + 4)] ?? places[0]!;
       if (!b) {
         f.tells = false;
@@ -472,12 +473,17 @@ export class TrailView {
     }
   }
 
+  /** Whoever waits at a trail's end is big, and alone. */
+  private big(kind: string): boolean {
+    return this.trails.def.stops.at(-1)!.foes[0]![0] === kind;
+  }
+
   private meet(stop: number): void {
     for (const f of this.foes) f.destroy();
     this.foesOf = stop;
     this.foes = this.trails.def.stops[stop]!.foes.map(([kind], i, all) => {
       const f = new Foe(this.parts!, kind);
-      f.home = kind === 'crumble' ? BIG : PLACES[all.length]![i]!;
+      f.home = this.big(kind) ? BIG : PLACES[all.length]![i]!;
       [f.x, f.y] = f.home;
       f.fade = 0;
       this.actors.addChild(f.root);

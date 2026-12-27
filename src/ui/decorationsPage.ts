@@ -1,6 +1,6 @@
 import type { Content } from '../content/types';
 import type { MapScene } from '../render/scene';
-import { trailWords, visitorsData } from '../content/artData';
+import { placeName, visitorsData } from '../content/artData';
 import { countLine, foundOn, giverOf, listed, matches, pieces, seatsLine, TABS, type Piece, type Tab } from './catalogue';
 import { el, icon } from './dom';
 import { formatExact } from './format';
@@ -153,7 +153,7 @@ export class DecorationsPage {
   }
 
   private giver(p: Piece): string {
-    return giverOf(p.id, (type) => this.content.kids.find((k) => k.id === type)?.name ?? '', this.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '', { finds: foundOn(this.content.trail), name: trailWords?.name ?? '' });
+    return giverOf(p.id, (type) => this.content.kids.find((k) => k.id === type)?.name ?? '', this.content.balance.visitors.guests, (who) => visitorsData?.visitors[who]?.name ?? '', { finds: foundOn(this.content.trail), name: placeName });
   }
 
   private row(first: Piece, again: () => void): Row {
@@ -233,7 +233,7 @@ export class DecorationsPage {
   prepare(): void {
     const { state } = this.scene.game;
     const first = listed(pieces(state.decor, this.scene.decorShapes, this.content.balance.decorations.shop), this.tab, state.decor.recent).slice(0, 8);
-    const left = [...first.map((p) => p.id), ...foundOn(this.content.trail)].filter((id) => !this.pictures.has(id) && this.scene.decorShapes[id]);
+    const left = [...first.map((p) => p.id), ...foundOn(this.content.trail).keys()].filter((id) => !this.pictures.has(id) && this.scene.decorShapes[id]);
     // A game that draws all the time is seldom idle: at most this long is waited for it.
     const idle = (run: () => void) => (window.requestIdleCallback ? void window.requestIdleCallback(run, { timeout: 60 }) : void setTimeout(run, 30));
     const next = () => {

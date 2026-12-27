@@ -40,7 +40,9 @@ export interface Body {
   shellDue: number;
 }
 
-export type Cause = 'tap' | 'trick' | 'pair' | 'back' | Act['do'];
+export type Cause = 'tap' | 'trick' | 'pair' | 'back' | 'heat' | Act['do'];
+/** Who a hit is from when it is the place's own (D-139). */
+export const PLACE = -1;
 
 export type BattleEvent =
   | { type: 'hit'; from: number; to: number; amount: number; kept: number; cause: Cause }
@@ -56,6 +58,11 @@ export type BattleEvent =
   /** The foes stand in another order. */
   | { type: 'moved'; who: number }
   | { type: 'down'; who: number }
+  /** The bubble round a foe is gone: spent, or its time was up. */
+  | { type: 'popped'; who: number }
+  /** Squares begin to steam, and then puff. */
+  | { type: 'heat'; slots: number[]; seconds: number }
+  | { type: 'puff'; slots: number[] }
   | { type: 'over'; won: boolean };
 
 export interface Warning {
@@ -86,9 +93,11 @@ export class Battle {
   private later: { at: number; from: number; amount: number }[] = [];
   private reflect: { left: number; amount: number; heal: number; from: number } | null = null;
   private last: { kind: KidId; parts: Part[] } | null = null;
+  /** The squares that steam now, and for how long before they puff. */
+  heat: { slots: number[]; left: number } | null = null;
 
   constructor(
-    private readonly def: TrailDef,
+    readonly def: TrailDef,
     team: readonly Member[],
     stop: number,
     pair: Pair | null,
@@ -150,7 +159,8 @@ export class Battle {
     if (this.over) return events;
     const { rules } = this.def;
     this.ticks++;
-    for (const b of this.bodies) this.wear(b);
+    for (const b of this.bodies) this.wear(b, events);
+    this.bubble(events);
     for (const i of taps)
       if (this.ready(i)) {
         this.tapped = this.time;
@@ -171,6 +181,7 @@ export class Battle {
       this.reflect = null;
       this.healWeakest(from, heal, events);
     }
+    if (!this.over) this.squares(events);
     if (!this.over) this.foesTurn(events);
     const harder = Math.max(0, Math.floor((this.time - rules.long.after) / rules.long.every + EPS));
     for (const b of [...this.friends, ...this.foes]) this.ordinary(b, harder, events);
@@ -178,11 +189,47 @@ export class Battle {
   }
 
   /** What was put on somebody wears off. */
-  private wear(b: Body): void {
+  private wear(b: Body, events: BattleEvent[]): void {
     for (const k of ['slow', 'shield', 'haste'] as const) {
       const e = b[k];
-      if (e && (e.left -= TICK) <= EPS) b[k] = null;
+      if (!e || (e.left -= TICK) > EPS) continue;
+      b[k] = null;
+      if (k === 'shield' && !b.friend) events.push({ type: 'popped', who: b.id });
     }
+  }
+
+  /** How often something the place does every so often has come round by now; null: not in this tick. */
+  private round(first: number, every: number): number | null {
+    const since = Math.round((this.time - first) / TICK);
+    const each = Math.round(every / TICK);
+    return since >= 0 && since % each === 0 ? since / each : null;
+  }
+
+  private bubble(events: BattleEvent[]): void {
+    const { place } = this.def;
+    if (place?.do !== 'bubble' || this.round(place.first, place.every) === null) return;
+    const to = this.foes[0];
+    if (!to) return;
+    to.shield = { amount: place.amount, left: place.seconds };
+    events.push({ type: 'part', to: to.id, part: 'shield' });
+  }
+
+  private squares(events: BattleEvent[]): void {
+    const { place } = this.def;
+    if (place?.do !== 'squares') return;
+    const { first, every, tell, amount, slots } = place;
+    if (this.heat) this.heat.left = Math.max(0, this.heat.left - TICK);
+    const told = this.round(first - tell, every);
+    if (told !== null) {
+      this.heat = { slots: slots[told % slots.length]!, left: tell };
+      events.push({ type: 'heat', slots: this.heat.slots, seconds: tell });
+    }
+    const now = this.round(first, every);
+    if (now === null) return;
+    const hot = slots[now % slots.length]!;
+    this.heat = null;
+    events.push({ type: 'puff', slots: hot });
+    for (const i of hot) this.hit(null, this.bodies[i]!, amount, 'heat', events);
   }
 
   private speed(b: Body): number {
@@ -280,12 +327,15 @@ export class Battle {
     } else this.hit(b, to, act.amount * b.power, act.do, events);
   }
 
-  private hit(from: Body, to: Body, amount: number, cause: Cause, events: BattleEvent[]): void {
+  /** `from`: null for the place itself. */
+  private hit(from: Body | null, to: Body, amount: number, cause: Cause, events: BattleEvent[]): void {
     if (this.over || to.energy <= 0) return;
     const n = amount * (to.shut > EPS ? this.foe(to).shell!.takes : 1);
     const kept = Math.min(to.shield?.amount ?? 0, n);
-    if (to.shield && (to.shield.amount -= kept) <= EPS) to.shield = null;
-    events.push({ type: 'hit', from: from.id, to: to.id, amount: n - kept, kept, cause });
+    const popped = !!to.shield && (to.shield.amount -= kept) <= EPS;
+    if (popped) to.shield = null;
+    events.push({ type: 'hit', from: from?.id ?? PLACE, to: to.id, amount: n - kept, kept, cause });
+    if (popped && !to.friend) events.push({ type: 'popped', who: to.id });
     to.energy = Math.max(0, to.energy - (n - kept));
     if (to.energy > EPS) return;
     Object.assign(to, { energy: 0, charge: 0, ready: 0, telling: false, shut: 0, shield: null, slow: null, haste: null, stun: 0 });

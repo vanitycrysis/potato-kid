@@ -1,6 +1,6 @@
 import type { KidId } from '../content/types';
 import type { DecorState, DecorShape, Misfit } from '../sim/decor';
-import type { TrailDef } from '../trail/types';
+import type { TrailSet } from '../trail/types';
 
 // What the player can put in the garden, as the book lists it and in what words (D-130). The order,
 // the search and the words are Astra's (`own-garden/notes.md`; docs/UI.md).
@@ -25,16 +25,18 @@ export interface Piece {
 
 type Shape = Pick<DecorShape, 'name' | 'seats'> & { water?: number };
 const GIFT = 'keepsake_';
-const NO_TRAIL = { finds: new Set<string>(), name: '' };
+const NO_TRAIL = { finds: new Map<string, string>(), name: () => '' };
 
-/** The decorations that a trail's stops give. */
-export const foundOn = (trail: TrailDef | undefined): ReadonlySet<string> => new Set(trail?.stops.flatMap((s) => ('piece' in s.find ? [s.find.piece] : [])));
+/** The decorations that the trails' stops give, and which trail each is from. */
+export const foundOn = (set: TrailSet | undefined): ReadonlyMap<string, string> =>
+  new Map(set?.trails.flatMap((t) => t.stops.flatMap((s): [string, string][] => ('piece' in s.find ? [[s.find.piece, t.id]] : []))));
 
 /** Where a gift came from, in words: a friend's keepsake, a visitor's (D-130), found on the trail (D-131); '' for the rest. */
-export function giverOf(id: string, kidName: (type: KidId) => string, guests: Readonly<Record<string, { gift: string | null }>>, guestName: (who: string) => string, trail: { finds: ReadonlySet<string>; name: string } = NO_TRAIL): string {
+export function giverOf(id: string, kidName: (type: KidId) => string, guests: Readonly<Record<string, { gift: string | null }>>, guestName: (who: string) => string, trail: { finds: ReadonlyMap<string, string>; name: (trail: string) => string } = NO_TRAIL): string {
   if (id.startsWith(GIFT)) return kidName(id.slice(GIFT.length));
   const who = Object.keys(guests).find((g) => guests[g]!.gift === id);
-  return who ? guestName(who) : trail.finds.has(id) ? trail.name : '';
+  const found = trail.finds.get(id);
+  return who ? guestName(who) : found ? trail.name(found) : '';
 }
 
 /** Everything the player has or can buy. */

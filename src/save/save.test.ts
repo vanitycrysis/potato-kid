@@ -1018,6 +1018,25 @@ describe('schema 25: kids who follow the friends home (D-138)', () => {
   });
 });
 
+describe('schema 26: several trails (D-139)', () => {
+  it('who walked goes on where they were, on Bramble Lane; malformed ones are refused', async () => {
+    const now = newGame().persisted();
+    const { where, rest, next, bag, ...trail } = now.trail;
+    const { specials, ...older } = bag;
+    expect([where, rest, next, specials]).toEqual(['bramble_lane', {}, null, []]);
+    const old = { ...now, trail: { ...trail, team: ['fire', 'water', 'plain', 'stone'], done: 7, stop: 3, again: 300, walked: 12, seeds: 1, bag: { ...older, kids: ['fire'], materials: 5 } } };
+    const storage = new TestStorage();
+    storage.data.set('slotA', encode(25, 4, 1, old as unknown as PersistedState));
+    const state = (await new SaveManager(storage, content).load()).state!;
+    expect(state.trail).toEqual({ ...old.trail, where: 'bramble_lane', rest: {}, next: null, bag: { ...old.trail.bag, specials: [] } });
+    const four = ['fire', 'water', 'plain', 'stone'];
+    const kept = { done: 2, stop: 1, tries: 1, again: 0, lucky: 0, bag };
+    expect(validateState({ ...state, trail: { ...state.trail, rest: { lily_steps: kept }, next: { where: 'lily_steps', team: four, pair: null } } }, content)).toEqual([]);
+    for (const bad of [{ where: undefined }, { rest: null }, { rest: { bramble_lane: kept } }, { rest: { lily_steps: { ...kept, tries: -1 } } }, { rest: { lily_steps: { ...kept, bag: older } } }, { next: undefined }, { next: { where: 'lily_steps', team: ['fire'], pair: null } }, { next: { where: 1, team: four, pair: null } }, { bag: { ...bag, specials: ['nobody'] } }])
+      expect(validateState({ ...state, trail: { ...state.trail, ...bad } } as unknown as PersistedState, content), JSON.stringify(bad)).toContain('trail is invalid');
+  });
+});
+
 describe('the introduction and lessons (schema 12, D-086, GUI_MVP §27.3)', () => {
   const fresh = () => new Game(content, { bounds: { minX: 0, minY: 0, maxX: 2000, maxY: 2000 }, spawnAt: { x: 1000, y: 300 } }, 1).persisted();
 

@@ -25,11 +25,11 @@ describe('audio cues (ART_AUDIO_PLAN priorities)', () => {
   });
 
   it('on the trail only what is seen there sounds; the bag taken home always does (D-137)', () => {
-    const done: GameEvent = { type: 'trail', events: [{ type: 'stopDone', stop: 0, first: true, finds: [] }] };
+    const done: GameEvent = { type: 'trail', events: [{ type: 'stopDone', where: 'bramble_lane', team: [], stop: 0, first: true, finds: [] }] };
     const pair: GameEvent = { type: 'trail', events: [{ type: 'pair', who: [0, 1], result: 'steam' }] };
     expect([cueFor([done]), cueFor([done], true), cueFor([pair]), cueFor([pair], true)]).toEqual([null, 'sfx_upgrade', null, 'sfx_fusion']);
     expect(cueFor([fused(true)], true)).toBeNull();
-    expect(cueFor([{ type: 'bagTaken', bag: emptyBag(), clues: [] }])).toBe('sfx_upgrade');
+    expect(cueFor([{ type: 'bagTaken', where: 'bramble_lane', bag: emptyBag(), clues: [] }])).toBe('sfx_upgrade');
   });
 
   it('is silent for offline arrivals, income and refusals', () => {

@@ -128,7 +128,7 @@ test('a kid who followed them comes home with the bag; with a full garden it wai
     const pk = window.__PK__!;
     for (let i = 0; i < 11; i++) pk.debugAdd!('plain', 300 + 230 * (i % 6), 1500 + 320 * Math.floor(i / 6));
   });
-  await walking(page, { done: 12, again: 60, walked: 72, ticks: 0, bag: { food: {}, materials: 4, clues: 0, seeds: 0, pieces: [], kids: ['fire', 'snow'] } });
+  await walking(page, { done: 12, again: 60, walked: 72, ticks: 0, bag: { food: {}, materials: 4, clues: 0, seeds: 0, pieces: [], kids: ['fire', 'snow'], specials: [] } });
   await openLane(page);
   await expect(page_(page, 'Bramble Lane').locator('.trail-share')).toHaveCount(4);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Open bag' }).click();
@@ -158,7 +158,7 @@ test('all four napping: they try again by themselves, or at once', async ({ page
 
 test('the pieces found are the player’s, from Bramble Lane, and a plot tells of its lucky seed', async ({ page }) => {
   const errors = await start(page);
-  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'], kids: [] } });
+  await walking(page, { done: 8, stop: 8, ticks: 0, bag: { food: { berries: 2 }, materials: 1, clues: 1, seeds: 1, pieces: ['beetle_cart'], kids: [], specials: [] } });
   await openLane(page);
   await page_(page, 'Bramble Lane').getByRole('button', { name: 'Open bag' }).click();
   await page_(page, 'Trail bag').getByRole('button', { name: 'Take everything home' }).click();
