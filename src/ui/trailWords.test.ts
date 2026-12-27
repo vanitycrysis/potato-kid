@@ -4,7 +4,7 @@ import { trailWords } from '../content/artData';
 import type { KidId } from '../content/types';
 import type { TrailDef } from '../trail/types';
 import { Battle, type BattleEvent, type Member } from '../trail/battle';
-import { adviceLine, fill, findLine, saidOf, together, warningLine, type Names } from './trailWords';
+import { adviceLine, coming, fill, findLine, saidOf, together, warningLine, type Names } from './trailWords';
 
 const words = trailWords!;
 const defs: TrailDef[] = content.trail!.trails.map((t) => ({ ...content.trail!, ...t }));
@@ -92,6 +92,37 @@ describe('the trail’s words (D-137)', () => {
     expect([...said('wind', 5, 'throw')]).toEqual(['']);
     expect(said('dandelion', 5, 'throw')).toContain(words.advice.throw.dandelion);
     expect(said('rubber_duck', 5, 'throw')).toContain(words.foes.dart!.advice!.throw!.rubber_duck);
+  });
+
+  it('warns of hot squares, and says what covers both, only if it does (D-139)', () => {
+    const toast = defs.find((d) => d.place?.do === 'squares')!;
+    const own: Names = { ...names, def: toast };
+    const hot = (four: KidId[], lit: KidId | null, asleep: number[] = []) => {
+      const battle = new Battle(toast, team(four), 0, null);
+      while (!battle.heat) {
+        for (const b of battle.friends) Object.assign(b, { charge: 0, energy: b.most });
+        battle.step([]);
+      }
+      battle.warning = null;
+      for (const f of battle.foes) f.telling = false;
+      for (const b of battle.friends) Object.assign(b, { charge: b.kind === lit ? toast.friends[b.kind]!.charge : 0, energy: asleep.includes(b.id) ? 0 : b.most });
+      return battle;
+    };
+    const said = (...of: Parameters<typeof hot>) => [warningLine(own, hot(...of)), adviceLine(own, hot(...of))];
+    const { twoHot, oneHot, wallBoth, brickBoth, tuckPuff, steamNote, bothCovered } = words.captions;
+    expect(said(['plain', 'fire', 'stone', 'kite'], 'stone')).toEqual([twoHot, wallBoth]);
+    expect(said(['plain', 'fire', 'builder', 'kite'], 'builder')).toEqual([twoHot, brickBoth]);
+    expect(said(['plain', 'fire', 'quilt', 'kite'], 'quilt')).toEqual([twoHot, tuckPuff]);
+    // Not ready, or no help there.
+    expect(said(['plain', 'fire', 'stone', 'kite'], null)).toEqual([twoHot, steamNote]);
+    expect(said(['plain', 'fire', 'stone', 'kite'], 'fire')).toEqual([twoHot, steamNote]);
+    // Whoever sleeps feels nothing; with both asleep there is nothing to warn of.
+    const [a, b] = hot(['plain', 'fire', 'stone', 'kite'], null).heat!.slots;
+    expect(said(['plain', 'fire', 'stone', 'kite'], null, [a!])[0]).toBe(oneHot);
+    expect(coming(hot(['plain', 'fire', 'stone', 'kite'], null, [a!, b!]))).toBeNull();
+    const covered = hot(['plain', 'fire', 'stone', 'kite'], null);
+    for (const f of covered.friends) f.shield = { amount: 60, left: 9 };
+    expect(adviceLine(own, covered)).toBe(bothCovered);
   });
 
   it('says a trick by its name, and what a team move is', () => {

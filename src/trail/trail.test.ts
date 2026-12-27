@@ -50,7 +50,7 @@ describe('the trail’s numbers (D-131, D-137)', () => {
   it('friends of the game, foes and finds that exist, and a move for every pair among them', () => {
     const ids = new Set(content.kids.map((k) => k.id));
     const kinds = Object.keys(T.friends);
-    expect(kinds).toHaveLength(18);
+    expect(kinds).toHaveLength(24);
     for (const k of kinds) expect(ids).toContain(k);
     const finds = trails.flatMap((t) => t.stops.flatMap((s) => Object.entries(s.find).map(([what, of]) => `${what} ${of}`)));
     const own = finds.filter((f) => /^(piece|special) /.test(f));

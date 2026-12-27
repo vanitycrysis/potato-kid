@@ -31,9 +31,22 @@ export interface Names {
 /** A foe at most this long in a warning, or it says it without the name. */
 const LONGEST = 26;
 
+/** What lands next: a foe's act, or the hot squares under friends who are awake (D-139). */
+export function coming(battle: Battle): { heat: boolean; left: number; tell: number } | null {
+  const { heat, warning } = battle;
+  const place = battle.def.place;
+  const act = warning && battle.foes.some((f) => f.telling) ? { heat: false, left: warning.left, tell: warning.act.tell } : null;
+  if (!heat || place?.do !== 'squares' || !hotOnes(battle)) return act;
+  return act && act.left <= heat.left ? act : { heat: true, left: heat.left, tell: place.tell };
+}
+
+/** How many who are awake stand on a hot square. */
+const hotOnes = (battle: Battle): number => battle.heat?.slots.filter((i) => battle.bodies[i]!.energy > 0).length ?? 0;
+
 /** The warning over the lane while something gathers itself. */
 export function warningLine(n: Names, battle: Battle): string {
   const { warning } = battle;
+  if (coming(battle)?.heat) return n.words.captions[hotOnes(battle) > 1 ? 'twoHot' : 'oneHot']!;
   const foe = battle.foes.find((f) => f.telling);
   if (!warning || !foe) return '';
   const w = n.words.foes[foe.kind]!;
@@ -49,6 +62,7 @@ export function warningLine(n: Names, battle: Battle): string {
 
 /** What helps against it, by a friend who is awake and has it ready in time; '' when nobody has. */
 export function adviceLine(n: Names, battle: Battle): string {
+  if (coming(battle)?.heat) return coolLine(n, battle);
   const { warning } = battle;
   if (!warning) return '';
   const foe = battle.foes.find((f) => f.telling);
@@ -70,6 +84,16 @@ export function adviceLine(n: Names, battle: Battle): string {
   });
   const best = able.sort((a, b) => b.charge / n.def.friends[b.kind]!.charge - a.charge / n.def.friends[a.kind]!.charge)[0];
   return best ? lines[best.kind]! : '';
+}
+
+/** What helps on hot squares, in the same way. */
+function coolLine(n: Names, battle: Battle): string {
+  const { captions } = n.words;
+  const without = battle.ahead(null, true)!;
+  if (without.harm < 1) return hotOnes(battle) > 1 ? captions.bothCovered! : captions.covered!;
+  const lines: Record<string, string> = { stone: captions.wallBoth!, builder: captions.brickBoth!, quilt: captions.tuckPuff! };
+  const best = battle.friends.find((b) => lines[b.kind] && battle.ahead(b.id, true)!.harm < without.harm - 1);
+  return best ? lines[best.kind]! : captions.steamNote!;
 }
 
 /** What a step of the fight has to say, the most important last. */
@@ -111,6 +135,7 @@ export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events:
       if (all.every((x) => x.type === 'hit' && x.amount < 1)) said = { cue: captions.caught!, line: captions.blocked! };
     } else if (e.type === 'shell' && e.shut) said = { ...said, cue: said.cue ?? foes[kindOf(e.who)]!.tell, line: n.words.advice.shut };
     else if (e.type === 'part' && e.part === 'shield' && e.to >= team.length) said = { cue: said.cue ?? captions.bubble!, line: said.line ?? captions.waitPop! };
+    else if (e.type === 'puff') said = { ...said, line: said.line ?? captions.cool! };
     else if (e.type === 'popped') said = { ...said, cue: said.cue ?? captions.pop! };
     else if (e.type === 'down' && e.who < team.length && !paired) said = { ...said, line: fill(captions.napping!, { who: n.kid(team[e.who]!) }) };
   }

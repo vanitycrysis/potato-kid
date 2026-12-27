@@ -33,7 +33,7 @@ const STEPS = 1.5;
 const BODIES = ['round', 'bean', 'squat', 'tall'];
 const MOST_MARKS = 60;
 /** What each throws; the rest throw a seed. */
-const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop' };
+const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop', crumb: 'mark_slice' };
 const REST = { friend: '#287354', foe: '#ae4e31' };
 
 /** How a friend looks out here: always the same body and face for its kind, on a button too. */
@@ -392,7 +392,7 @@ export class TrailView {
     const cut = (id: string) => new Sheet({ atlas: this.art.parts[id], names: [], under: {}, shapes: { cell: 1, of: {} } } as unknown as MapData, this.loaded.get(id)!);
     this.parts = new Bunch(['all', where].map(cut));
     const about = this.art.places[where];
-    this.scenery = about ? new Place(this.parts, about, `scene_${where.split('_')[0]}_`) : new Lane(this.art.sheet, this.art.map);
+    this.scenery = about ? new Place(this.parts, about, `scene_${where.split('_')[0]}_`, WALK) : new Lane(this.art.sheet, this.art.map);
     this.backdrop.addChild(this.scenery.root);
     this.place = where;
     [this.base, this.wasWalking] = [0, false];
@@ -467,12 +467,13 @@ export class TrailView {
       }
       for (const f of this.foes) {
         // They stand by the way: as the friends come nearer, so do they.
-        if (walking && !still) f.x = f.home[0] + WALK - gone;
+        if (walking && !still) f.x = f.home[0] + (WALK - gone) * (this.scenery instanceof Place ? this.scenery.pace(f.home[1]) : 1);
         f.fade = walking && !still ? clamp(into / 0.3) : f.fade + (1 - f.fade) * (1 - Math.exp(-dt * 10));
         f.update(dt, still, now.leg === 'fight');
         f.act(still);
       }
       this.badges(still);
+      this.warm(still);
     }
     this.events.length = 0;
     for (let i = this.marks.length - 1; i >= 0; i--) {
@@ -488,6 +489,21 @@ export class TrailView {
     }
   }
 
+  /** The squares that are about to puff glow, more and more (D-139). */
+  private warm(still: boolean): void {
+    const cloth = this.scenery instanceof Place ? this.scenery.cloth : null;
+    if (!cloth) return;
+    const { battle } = this.trails;
+    const place = this.trails.def.place;
+    const hot = battle && !battle.over ? battle.heat : null;
+    if (!hot || place?.do !== 'squares') return cloth.heat([], 0);
+    const u = clamp(1 - hot.left / place.tell);
+    cloth.heat(
+      hot.slots.map((i) => this.friends[i]!.home),
+      still ? 0.9 : clamp(u * 6) * (0.7 + 0.3 * u + (u > 0.6 ? 0.08 * Math.sin(this.clock * 16) : 0)),
+    );
+  }
+
   /** The friends and the others as the game has them now. */
   private sync(walking: boolean, since: number): void {
     const now = this.trails.now;
@@ -499,7 +515,7 @@ export class TrailView {
       this.team = team;
       this.friends = now.team.map((k, i) => {
         const f = new Friend(k, kinds, this.art.rig, this.art.textures.map, this.art.reducedMotion, this.art.wild);
-        f.place(FILE[i]!);
+        f.place((this.art.places[now.where]?.file ?? FILE)[i]!);
         this.carry(f, 92);
         this.actors.addChild(f.root);
         return f;
@@ -631,11 +647,18 @@ export class TrailView {
       if (f) this.pop('mark_bubble_pop', this.middle(f), this.around(f) * 1.15, 0);
       return;
     }
+    if (e.type === 'puff') {
+      for (const i of e.slots) {
+        const f = this.friends[i];
+        if (f) this.pop('mark_puff_hot', [f.x, f.y - 8], 96, 0);
+      }
+      return;
+    }
     if (e.type !== 'hit') return;
     const [from, to] = [this.actor(e.from), this.actor(e.to)];
     if (!to) return;
     if (!from) {
-      // The place itself (D-139).
+      // The place itself (D-139): its puff is an event of its own.
       if (e.amount > 0.5) to.move('flinch');
       return;
     }
@@ -727,6 +750,16 @@ export class TrailView {
         round.scale.set(this.size('mark_bubble', this.around(f)) * (0.6 + 0.4 * out(age(round))) * (still ? 1 : 1 + 0.015 * Math.sin(this.clock * 5)));
         round.alpha = f.fade * (0.45 + 0.55 * share);
       }
+      // Two curls of steam rise beside whoever stands on a hot square.
+      const steam = has('steam', a.friend && !!battle?.heat?.slots.includes(id) && !battle.over, () => {
+        const c = new Container();
+        c.addChild(this.part('mark_steam', 26), this.part('mark_steam', 26));
+        return c;
+      });
+      steam?.children.forEach((s, i) => {
+        s.position.set(a.x + (i ? 41 : -39), a.y - 6 - (still ? 0 : 4 + 4 * Math.sin(this.clock * 4 + i * 2)));
+        s.alpha = age(steam);
+      });
       const wall = has('wall', up && a.friend && !!b.shield, () => this.part('mark_shield', 27));
       if (wall) {
         wall.position.set(a.x + 45, a.y - 27);

@@ -5,7 +5,7 @@ import type { TrailEvent, Trails } from '../trail/trails';
 import { el, icon } from './dom';
 import type { Sheets } from './sheet';
 import type { TrailPages } from './trailPages';
-import { adviceLine, fill, saidOf, together, warningLine, type Names } from './trailWords';
+import { adviceLine, coming, fill, saidOf, together, warningLine, type Names } from './trailWords';
 
 // Watching the friends on the trail (D-137; Astra's design): the lane is drawn by `trailView.ts`; this is
 // what stands over it. Four big buttons are the whole of the player's part. Leaving it changes nothing:
@@ -53,7 +53,7 @@ export class TrailWatch {
   private readonly bagButton: HTMLButtonElement;
   private tricks: Trick[] = [];
   private team = '';
-  private shown = { cue: '', line: '', warn: false, pair: '', progress: '' };
+  private shown = { cue: '', line: '', told: '', warn: false, pair: '', progress: '' };
   private spoken: { cue: string; until: number; line: string; lineUntil: number } = { cue: '', until: 0, line: '', lineUntil: 0 };
   /** What the receipt is about; the player may put it away. */
   private paper = '';
@@ -296,9 +296,10 @@ export class TrailWatch {
       t.fill.style.transform = `scaleX(${(battle ? battle.charged(i) : 0).toFixed(3)})`;
     });
 
-    const warn = !!battle?.warning && battle.foes.some((f) => f.telling);
-    if (warn) this.fuse.style.transform = `scaleX(${Math.min(1, 1 - battle!.warning!.left / battle!.warning!.act.tell).toFixed(3)})`;
-    let cue = warn ? warningLine(this.names, battle) : now < this.spoken.until ? this.spoken.cue : '';
+    const next = battle && coming(battle);
+    const warn = !!next;
+    if (next) this.fuse.style.transform = `scaleX(${Math.min(1, 1 - next.left / next.tell).toFixed(3)})`;
+    let cue = battle && warn ? warningLine(this.names, battle) : now < this.spoken.until ? this.spoken.cue : '';
     if (!cue && trail.leg === 'walk' && !this.paper) cue = `${c.next} · ${this.foes(trail.stop)}`;
     let line = now < this.spoken.lineUntil ? this.spoken.line : '';
     // Played out on a copy (`Battle.ahead`): once a tick of the fight, not once a frame.
@@ -312,7 +313,12 @@ export class TrailWatch {
     if (this.shown.warn !== warn) {
       this.shown.warn = warn;
       this.cue.classList.toggle('is-warning', warn);
-      if (warn) this.said.textContent = cue;
+    }
+    // Read out as each begins, also when one follows close on another.
+    const told = warn ? cue : '';
+    if (this.shown.told !== told) {
+      this.shown.told = told;
+      if (told) this.said.textContent = told;
     }
     const pair = this.trails.pairs(trail.team).find((p) => p.result === trail.pair);
     const note = pair ? (battle?.paired ? `${pages.kid(pair.result)} · ${c.used}` : `${pages.kid(pair.who[0])} + ${pages.kid(pair.who[1])} · ${pages.kid(pair.result)}`) : '';
