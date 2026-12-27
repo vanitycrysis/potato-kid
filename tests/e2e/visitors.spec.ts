@@ -208,6 +208,20 @@ test('a note read further down stays there as the balance changes (Codex review)
   expect(await top()).toEqual({ tight: 'true', top: 60 });
 });
 
+test('a trade pressed as the balance changes goes through (Codex review)', async ({ page }) => {
+  await visit(page, 'dell', { price: 90 });
+  await tapVisitor(page);
+  const n = note(page, 'Dell the beaver');
+  await n.getByRole('button', { name: 'Have a look' }).click();
+  const deal = n.getByRole('button', { name: /^Trade 90 Materials/ });
+  await deal.hover();
+  await page.mouse.down();
+  await page.evaluate(() => window.__PK__!.debugGive!({ materials: 700 }));
+  await expect(n).toContainText('3,156 Materials on hand');
+  await page.mouse.up();
+  await expect(n).toContainText('Put away · From Dell');
+});
+
 for (const [w, h, text] of [[320, 568, 1], [360, 640, 1.4], [568, 320, 1], [1200, 800, 1]] as const) {
   test(`every word and button of the note is reached at ${w}x${h}${text > 1 ? ', large text' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
