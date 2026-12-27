@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-98 -147 198 151" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-28 -59L-38 -3H-52M26 -59L36 -3H50" fill="none" stroke="#464638" stroke-width="6"/>
+  <g transform="translate(0 3) rotate(-7 0 -67)">
+    <path d="M19 -95C91 -147 117 -47 31 -39" fill="none" stroke="#464638" stroke-width="26"/>
+    <path d="M19 -95C91 -147 117 -47 31 -39" fill="none" stroke="#e8b372" stroke-width="15"/>
+    <path d="M-83 -135Q-41 -129 35 -139L29 -103C27 -85 79 -43 31 -19Q-5 -5 -47 -19C-85 -37 -55 -77 -47 -101Z" fill="#e2934e" stroke="#464638" stroke-width="5.2"/>
+    <path d="M-83 -135Q-63 -145 35 -139L31 -115Q-21 -103 -57 -113Z" fill="#ffcf6f" stroke="#464638" stroke-width="5"/>
+    <path d="M-70 -133Q-25 -123 31 -137" fill="none" stroke="#a45839" stroke-width="5"/>
+    <path d="M23 -79Q39 -63 33 -51" fill="none" stroke="#fff1d5" stroke-width="7"/>
+    <g transform="translate(-19 -63)">
+      <g transform="translate(-21 0)">
+        <path d="M-6 0Q0 7 6 0" fill="none" stroke="#464638" stroke-width="4"/>
+      </g>
+      <g transform="translate(21 0)">
+        <path d="M-6 0Q0 7 6 0" fill="none" stroke="#464638" stroke-width="4"/>
+      </g>
+      <path d="M-5 10Q0 14 6 8" fill="none" stroke="#464638" stroke-width="3.8"/>
+    </g>
+  </g>
+</svg>

@@ -117,6 +117,160 @@
     }
   },
   "foes": {
+    "crumb": {
+      "name": "Crumb",
+      "about": "A picnic ant. Packs a whole slice.",
+      "trick": "Lobs a slice at the friend at the back.",
+      "tell": "Crumb takes aim!",
+      "hint": "Squeak sends the slice back.",
+      "advice": {
+        "throw": {
+          "sprout": "Three sips help whoever needs one most.",
+          "picnic": "Lunch rush gives everyone a bite.",
+          "fire": "Hot spot hits the whole bunch.",
+          "water": "Save Refill until the slice lands.",
+          "snow": "Snow day slows the whole bunch.",
+          "wind": "Shoo sends the first one to the back.",
+          "chef": "Seconds shares a snack with all four.",
+          "firefighter": "Hose down stops a throw from the back.",
+          "snowman": "Roll up hits the whole bunch.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before the slice lands.",
+          "rubber_duck": "Squeak sends the slice back.",
+          "stone": "Wall up keeps the slice out.",
+          "yo_yo": "There and back taps both ends."
+        }
+      }
+    },
+    "curl": {
+      "name": "Curl",
+      "about": "A croissant. Tucks both ends in tight.",
+      "trick": "Rolls into the friend up front.",
+      "tell": "Curl rolls up front!",
+      "hint": "Steep slows Curl and shares a sip.",
+      "advice": {
+        "bounce": {
+          "watermelon": "Seed spit hits the one at the back.",
+          "sail": "Wake slows Curl alone or behind a pal.",
+          "steam": "Puff hits one Curl and shares a sip.",
+          "yo_yo": "There and back taps both ends.",
+          "sprout": "Three sips help whoever needs one most.",
+          "picnic": "Lunch rush gives everyone a bite.",
+          "pocket_watch": "Borrow time slows one roll.",
+          "fire": "Hot spot hits the whole bunch.",
+          "water": "Refill perks up the sleepiest friend.",
+          "snow": "Snow day slows the whole bunch.",
+          "wind": "Shoo pushes one back or slows a lone Curl.",
+          "chef": "Seconds gives everyone a bite.",
+          "firefighter": "Hose down stops a roll from the back.",
+          "snowman": "Roll up hits the whole bunch.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before Curl rolls.",
+          "dandelion": "Fluff stops every roll.",
+          "plain": "Spud thud stops one roll.",
+          "tea": "Steep slows the first and shares a sip.",
+          "whistle": "Roll call stops a roll from the back."
+        }
+      }
+    },
+    "maple": {
+      "name": "Maple",
+      "about": "A jug of syrup. Sticky down one side.",
+      "trick": "Pours a drink for the sleepiest pal.",
+      "tell": "Maple tips the jug!",
+      "hint": "Spud thud stops the pour.",
+      "advice": {
+        "pour": {
+          "builder": "Brick by brick taps the first one.",
+          "picnic": "Lunch rush speeds up your taps.",
+          "fire": "Hot spot hits the whole bunch.",
+          "snow": "Snow day slows the pour.",
+          "snowman": "Roll up hits the whole bunch.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before Maple pours."
+        }
+      }
+    },
+    "buzz": {
+      "name": "Buzz",
+      "about": "A bumblebee. Dips low over the picnic.",
+      "trick": "Swoops down on all four friends.",
+      "tell": "Buzz swoops across!",
+      "hint": "Use Seconds after the swoop.",
+      "advice": {
+        "jump": {
+          "watermelon": "Seed spit hits the one at the back.",
+          "whistle": "Roll call speeds up your taps.",
+          "steam": "Puff hits Buzz and shares a sip.",
+          "yo_yo": "There and back taps both ends.",
+          "fire": "Hot spot hits the whole bunch.",
+          "water": "Save Refill for after the swoop.",
+          "wind": "Shoo pushes one back or slows a lone Buzz.",
+          "chef": "Use Seconds after the swoop.",
+          "firefighter": "Hose down hits the one at the back.",
+          "snowman": "Roll up hits the whole bunch.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before Buzz swoops.",
+          "dandelion": "Fluff stops the swoop.",
+          "plain": "Spud thud stops the swoop.",
+          "pocket_watch": "Borrow time slows the swoop.",
+          "tea": "Steep slows Buzz up front.",
+          "sail": "Wake slows Buzz alone or behind a pal.",
+          "picnic": "Lunch rush shares a bite with all four.",
+          "quilt": "Tuck in softens the swoop.",
+          "builder": "Brick by brick softens the swoop.",
+          "stone": "Wall up blocks the swoop."
+        }
+      }
+    },
+    "stack": {
+      "name": "Stack",
+      "about": "Three pancakes under one pat of butter.",
+      "trick": "Bumps the front, then jumps on all four.",
+      "tell": "Stack leans forward!",
+      "tells": {
+        "bounce": "Stack leans forward!",
+        "jump": "Pancakes in the air!"
+      },
+      "hint": "Tuck in helps up front. Fluff stops jumps.",
+      "advice": {
+        "bounce": {
+          "watermelon": "Seed spit hits Stack.",
+          "sail": "Wake slows Stack.",
+          "steam": "Puff hits Stack and shares a sip.",
+          "yo_yo": "There and back taps Stack twice.",
+          "sprout": "Three sips help whoever needs one most.",
+          "picnic": "Lunch rush gives everyone a bite.",
+          "pocket_watch": "Borrow time slows the bump.",
+          "fire": "Hot spot hits Stack.",
+          "water": "Refill perks up the sleepiest friend.",
+          "snow": "Snow day slows Stack.",
+          "wind": "Shoo slows Stack.",
+          "chef": "Seconds gives everyone a bite.",
+          "firefighter": "Hose down hits Stack.",
+          "snowman": "Roll up hits Stack with a snowball.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before the bump.",
+          "plain": "Spud thud stops the bump.",
+          "dandelion": "Fluff stops the bump.",
+          "whistle": "Roll call speeds up your taps."
+        },
+        "jump": {
+          "watermelon": "Seed spit hits Stack.",
+          "whistle": "Roll call speeds up your taps.",
+          "steam": "Puff hits Stack and shares a sip.",
+          "yo_yo": "There and back taps Stack twice.",
+          "fire": "Hot spot hits Stack.",
+          "water": "Refill perks up the sleepiest friend.",
+          "wind": "Shoo slows Stack.",
+          "chef": "Use Seconds after the jump.",
+          "firefighter": "Hose down hits Stack.",
+          "snowman": "Roll up hits Stack with a snowball.",
+          "kite": "Tailwind speeds up your taps.",
+          "jelly": "Try Encore before Stack jumps."
+        }
+      }
+    },
     "skim": {
       "name": "Skim",
       "about": "A water strider. Six feet, six tiny boats.",
