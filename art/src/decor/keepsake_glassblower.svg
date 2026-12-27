@@ -5,6 +5,8 @@
   <path d="M-7 -27Q13 -31 18 -42" fill="none" stroke="#82bddc" stroke-width="5"/>
   <path d="M-36 -44Q-37 -57 -28 -61M-22 -66L-20 -67" fill="none" stroke="#fff8e2" stroke-width="5"/>
   <path d="M-21 -76Q-15 -73 -3 -79" fill="none" stroke="#82bddc" stroke-width="4.4"/>
-  <path d="M11 -117Q16 -120 20 -116L36 -91Q40 -85 30 -81Q22 -78 19 -83L4 -106Q0 -113 11 -117Z" fill="#699bc6" stroke="#464638" stroke-width="4.7"/>
-  <path d="M15 -109L28 -89" fill="none" stroke="#3c577f" stroke-width="3.5"/>
+  <g transform="translate(22 -99) rotate(-32)">
+    <ellipse rx="13.5" ry="23" fill="#82bddc" stroke="#464638" stroke-width="4.7"/>
+    <ellipse cx="1" cy="-1" rx="7.5" ry="16.5" fill="#263e5b"/>
+  </g>
 </svg>

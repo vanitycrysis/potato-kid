@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-65 -90 132 92" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-58 -20L-51 -41L44 -52L59 -30L58 -22L40 -19L36 -15L-42 -5L-58 -12Z" fill="#a86446" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-58 -20L-50 -48L-28 -51L-21 -48L-19 -52L43 -59L59 -30L40 -27L36 -23L-41 -13Z" fill="#e9b975" stroke="#464638" stroke-width="4.5"/>
+  <path d="M-30 -22L-14 -24M24 -32L40 -35M-13 -44L4 -46" fill="none" stroke="#af724a" stroke-width="3.3"/>
+  <ellipse cx="-41" cy="-35" rx="7" ry="6" fill="#f6a624" stroke="#874c26" stroke-width="3.3"/>
+  <path d="M-43 -36l2 -1" fill="none" stroke="#fff8e2" stroke-width="3"/>
+  <ellipse cx="-23" cy="-31" rx="6" ry="5" fill="#f6a624" stroke="#874c26" stroke-width="3.3"/>
+  <path d="M-25 -32l2 -1" fill="none" stroke="#fff8e2" stroke-width="3"/>
+  <ellipse cx="-6" cy="-34" rx="7" ry="6" fill="#f6a624" stroke="#874c26" stroke-width="3.3"/>
+  <path d="M-8 -35l2 -1" fill="none" stroke="#fff8e2" stroke-width="3"/>
+  <ellipse cx="10" cy="-43" rx="6.5" ry="5.5" fill="#f6a624" stroke="#874c26" stroke-width="3.3"/>
+  <path d="M8 -44l2 -1" fill="none" stroke="#fff8e2" stroke-width="3"/>
+  <ellipse cx="25" cy="-48" rx="7" ry="6" fill="#f6a624" stroke="#874c26" stroke-width="3.3"/>
+  <path d="M23 -49l2 -1" fill="none" stroke="#fff8e2" stroke-width="3"/>
+  <g transform="translate(8 -43) rotate(-20)">
+    <path d="M0 -3C-27 -4 -29 -29 -8 -21C-18 -52 20 -47 4 -13L2 -2Z" fill="#8cdbed" stroke="#464638" stroke-width="3.8"/>
+    <path d="M-6 -17L0 -8" fill="none" stroke="#3f7ca4" stroke-width="4"/>
+    <path d="M-2 -9L3 0" fill="none" stroke="#464638" stroke-width="5"/>
+  </g>
+  <g transform="translate(29 -47) rotate(24)">
+    <path d="M0 -4C-12 -20 -10 -40 1 -40Q12 -40 8 -22C26 -39 32 -13 14 -8L3 -3Z" fill="#69b2e1" stroke="#464638" stroke-width="4"/>
+    <path d="M1 -32L1 -28M15 -19L13 -16" fill="none" stroke="#fff8e2" stroke-width="3.5"/>
+    <path d="M-1 0L6 -12" fill="none" stroke="#464638" stroke-width="5.6"/>
+  </g>
+</svg>

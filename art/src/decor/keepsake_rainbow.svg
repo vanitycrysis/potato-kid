@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -126 127 133" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-33 -53C-22 -102 71 -80 57 -35Q54 -26 39 -24" fill="none" stroke="#464638" stroke-width="6"/>
+  <path d="M-45 -67L-42 -14C-40 0 39 1 42 -13L45 -65Z" fill="#91b8be" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-41 -61L-38 -18Q-20 -13 19 -14L23 -57Z" fill="#d3e5e6"/>
+  <path d="M-41 -18Q-12 -7 41 -17" fill="none" stroke="#464638" stroke-width="3.5"/>
+  <path d="M-47 -65C-49 -84 45 -85 47 -66C49 -47 -47 -46 -47 -65Z" fill="#537fa1" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-28 -80L-43 -90M-16 -93L-24 -108M1 -98L1 -116M18 -92L26 -107M29 -79L44 -89" fill="none" stroke="#f9c559" stroke-width="6"/>
+  <path d="M-33 -65C-34 -111 32 -113 33 -65Q5 -52 -33 -65Z" fill="#ffda78" stroke="#464638" stroke-width="4.4"/>
+  <path d="M-23 -81Q-19 -89 -10 -91" fill="none" stroke="#fff8e2" stroke-width="4.3"/>
+  <path d="M-45 -66Q-23 -58 1 -62Q24 -66 45 -66L43 -39Q36 -31 30 -38L28 -45Q24 -50 19 -42L18 -28Q15 -18 8 -24Q5 -27 6 -44L-38 -48Q-45 -50 -45 -66Z" fill="#f69e99"/>
+  <path d="M-42 -64Q-23 -59 6 -62L6 -44Q-2 -50 -3 -40L-5 -33Q-13 -24 -18 -36L-19 -44Q-23 -51 -38 -50Z" fill="#f69046"/>
+  <path d="M-45 -66Q-31 -59 -20 -61L-20 -46Q-28 -46 -26 -32Q-27 -18 -35 -23Q-39 -25 -38 -44Q-45 -47 -45 -66Z" fill="#c95540"/>
+  <path d="M-45 -66Q-23 -58 1 -62Q24 -66 45 -66L43 -39Q36 -31 30 -38L28 -45Q24 -50 19 -42L18 -28Q15 -18 8 -24Q5 -27 6 -44Q-2 -50 -3 -40L-5 -33Q-13 -24 -18 -36Q-17 -45 -20 -46Q-28 -46 -26 -32Q-27 -18 -35 -23Q-39 -25 -38 -44Q-45 -47 -45 -66Z" fill="none" stroke="#464638" stroke-width="3.8"/>
+  <path d="M-33 -54L-33 -45M12 -38L12 -33" fill="none" stroke="#fff8e2" stroke-width="3.6"/>
+</svg>

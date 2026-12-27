@@ -240,8 +240,8 @@
     },
     "keepsake_forge": {
       "name": "Frog latch",
-      "shadow": [0, -6, 37, 11],
-      "solid": [-27, -26, 27, 0],
+      "shadow": [0, -6, 49, 11],
+      "solid": [-40, -26, 40, 0],
       "seats": []
     },
     "keepsake_kite": {
@@ -288,8 +288,8 @@
     },
     "keepsake_cactus": {
       "name": "Porch divider",
-      "shadow": [0, -10, 62, 15],
-      "solid": [-56, -30, 56, 0],
+      "shadow": [0, -7, 86, 12],
+      "solid": [-78, -22, 78, 0],
       "seats": []
     },
     "keepsake_mushroom": {
@@ -320,6 +320,408 @@
       "name": "Fog sign",
       "shadow": [0, -6, 32, 11],
       "solid": [-19, -25, 19, 0],
+      "seats": []
+    },
+    "keepsake_captain": {
+      "name": "Stowed lunch",
+      "shadow": [0, -8, 58, 14],
+      "solid": [-47, -30, 47, 0],
+      "seats": []
+    },
+    "keepsake_whistle": {
+      "name": "Last squeak",
+      "shadow": [0, -7, 57, 13],
+      "solid": [-51, -26, 51, 0],
+      "seats": []
+    },
+    "keepsake_pinwheel": {
+      "name": "Birthday spinner",
+      "shadow": [0, -8, 51, 13],
+      "solid": [-44, -32, 44, 0],
+      "seats": []
+    },
+    "keepsake_lantern": {
+      "name": "Page twelve",
+      "shadow": [0, -9, 57, 15],
+      "solid": [-47, -38, 47, 0],
+      "seats": []
+    },
+    "keepsake_picnic": {
+      "name": "Crumb board",
+      "shadow": [0, -32, 61, 36],
+      "solid": [-52, -64, 52, 0],
+      "seats": []
+    },
+    "keepsake_greenhouse": {
+      "name": "Bean ruler",
+      "shadow": [0, -6, 35, 11],
+      "solid": [-23, -24, 23, 0],
+      "seats": []
+    },
+    "keepsake_bouquet": {
+      "name": "Parcel bike",
+      "shadow": [0, -5, 61, 10],
+      "solid": [-54, -19, 54, 0],
+      "seats": []
+    },
+    "keepsake_bonsai": {
+      "name": "Leaf armchair",
+      "shadow": [0, -10, 56, 16],
+      "solid": [-48, -34, 48, 0],
+      "seats": []
+    },
+    "keepsake_terrarium": {
+      "name": "Pocket milepost",
+      "shadow": [0, -9, 53, 14],
+      "solid": [-44, -32, 44, 0],
+      "seats": []
+    },
+    "keepsake_teapot": {
+      "name": "Beetle service",
+      "shadow": [0, -19, 61, 25],
+      "solid": [-52, -53, 52, 0],
+      "seats": []
+    },
+    "keepsake_cookie": {
+      "name": "Pop-up tin",
+      "shadow": [0, -7, 61, 13],
+      "solid": [-52, -34, 52, 0],
+      "seats": []
+    },
+    "keepsake_pretzel": {
+      "name": "Loose ends",
+      "shadow": [0, -9, 54, 14],
+      "solid": [-46, -27, 46, 0],
+      "seats": []
+    },
+    "keepsake_soup": {
+      "name": "Alphabet bowl",
+      "shadow": [0, -8, 43, 14],
+      "solid": [-35, -31, 35, 0],
+      "seats": []
+    },
+    "keepsake_snowglobe": {
+      "name": "Buried cottage",
+      "shadow": [0, -9, 55, 16],
+      "solid": [-48, -34, 48, 0],
+      "seats": []
+    },
+    "keepsake_ice_sculptor": {
+      "name": "Sitting hare",
+      "shadow": [0, -8, 48, 13],
+      "solid": [-39, -28, 39, 0],
+      "seats": []
+    },
+    "keepsake_weather_vane": {
+      "name": "Compass coop",
+      "shadow": [0, -10, 58, 17],
+      "solid": [-51, -36, 51, 0],
+      "seats": []
+    },
+    "keepsake_balloon": {
+      "name": "Flying plait",
+      "shadow": [2, -5, 38, 10],
+      "solid": [-26, -20, 26, 0],
+      "seats": []
+    },
+    "keepsake_steamboat": {
+      "name": "Paddle ticket mill",
+      "shadow": [0, -10, 60, 15],
+      "solid": [-52, -32, 52, 0],
+      "seats": []
+    },
+    "keepsake_lifeguard": {
+      "name": "Towel tent",
+      "shadow": [0, -12, 74, 19],
+      "solid": [-65, -37, 65, 0],
+      "seats": []
+    },
+    "keepsake_kiln": {
+      "name": "Key tile",
+      "shadow": [0, -7, 53, 12],
+      "solid": [-46, -28, 46, 0],
+      "seats": []
+    },
+    "keepsake_aurora": {
+      "name": "Dusk ribbon",
+      "shadow": [0, -6, 76, 11],
+      "solid": [-47, -18, 47, 0],
+      "seats": []
+    },
+    "keepsake_bee": {
+      "name": "Honey trail",
+      "shadow": [0, -23, 65, 29],
+      "solid": [-56, -53, 56, 0],
+      "seats": []
+    },
+    "keepsake_sleepy": {
+      "name": "Bed boat",
+      "shadow": [0, -8, 47, 15],
+      "solid": [-38, -36, 38, 0],
+      "seats": []
+    },
+    "keepsake_umbrella": {
+      "name": "Cherry catcher",
+      "shadow": [0, -7, 43, 13],
+      "solid": [-31, -28, 31, 0],
+      "seats": []
+    },
+    "keepsake_festival": {
+      "name": "Ribbon gate",
+      "shadow": [0, -6, 65, 11],
+      "solid": [-56, -21, 56, 0],
+      "seats": []
+    },
+    "keepsake_observatory": {
+      "name": "Six-legged moon",
+      "shadow": [-2, -8, 47, 14],
+      "solid": [-38, -30, 38, 0],
+      "seats": []
+    },
+    "keepsake_botanical_garden": {
+      "name": "Feather label",
+      "shadow": [1, -5, 23, 8],
+      "solid": [-10, -15, 10, 0],
+      "seats": []
+    },
+    "keepsake_moon_garden": {
+      "name": "Silver heel",
+      "shadow": [0, -44, 67, 51],
+      "solid": [-55, -88, 55, 0],
+      "seats": []
+    },
+    "keepsake_patisserie": {
+      "name": "Liz in icing",
+      "shadow": [0, -9, 46, 14],
+      "solid": [-37, -27, 37, 0],
+      "seats": []
+    },
+    "keepsake_winter_market": {
+      "name": "Mitten stall",
+      "shadow": [0, -8, 57, 14],
+      "solid": [-50, -32, 50, 0],
+      "seats": []
+    },
+    "keepsake_harbor": {
+      "name": "Walking dinghy",
+      "shadow": [2, -18, 94, 24],
+      "solid": [-70, -43, 82, 0],
+      "seats": []
+    },
+    "keepsake_sky_fair": {
+      "name": "Pigeon portrait",
+      "shadow": [0, -4, 24, 9],
+      "solid": [-11, -16, 11, 0],
+      "seats": []
+    },
+    "keepsake_rescue_station": {
+      "name": "Sandal rack",
+      "shadow": [0, -6, 46, 11],
+      "solid": [-37, -19, 37, 0],
+      "seats": []
+    },
+    "keepsake_sculpture_park": {
+      "name": "Visiting plinth",
+      "shadow": [0, -15, 61, 21],
+      "solid": [-52, -48, 52, 0],
+      "seats": []
+    },
+    "keepsake_windmill": {
+      "name": "Grain trail",
+      "shadow": [0, -12, 63, 18],
+      "solid": [-51, -37, 51, 0],
+      "seats": []
+    },
+    "keepsake_mosaic": {
+      "name": "One bubble",
+      "shadow": [0, -5, 42, 10],
+      "solid": [-33, -19, 33, 0],
+      "seats": []
+    },
+    "keepsake_wizard": {
+      "name": "Practice cabbage",
+      "shadow": [0, -11, 62, 16],
+      "solid": [-53, -40, 53, 0],
+      "seats": []
+    },
+    "keepsake_rainbow": {
+      "name": "Borrowed sunset",
+      "shadow": [0, -9, 51, 15],
+      "solid": [-42, -30, 42, 0],
+      "seats": []
+    },
+    "keepsake_blimp": {
+      "name": "Decoy arrow",
+      "shadow": [0, -4, 23, 8],
+      "solid": [-10, -14, 10, 0],
+      "seats": []
+    },
+    "keepsake_spool": {
+      "name": "Royal curtain",
+      "shadow": [0, -7, 62, 12],
+      "solid": [-53, -23, 53, 0],
+      "seats": []
+    },
+    "keepsake_paper_fan": {
+      "name": "Short concert",
+      "shadow": [0, -6, 46, 11],
+      "solid": [-36, -17, 36, 0],
+      "seats": []
+    },
+    "keepsake_jelly": {
+      "name": "Curtain call",
+      "shadow": [0, -10, 61, 16],
+      "solid": [-50, -32, 50, 0],
+      "seats": []
+    },
+    "keepsake_cushion": {
+      "name": "Sofa treasure",
+      "shadow": [0, -24, 61, 28],
+      "solid": [-54, -62, 54, 0],
+      "seats": []
+    },
+    "keepsake_seashell": {
+      "name": "Whispering shore",
+      "shadow": [0, -14, 61, 19],
+      "solid": [-54, -44, 54, 0],
+      "seats": []
+    },
+    "keepsake_flying_saucer": {
+      "name": "Fetch beam",
+      "shadow": [0, -6, 48, 12],
+      "solid": [-38, -18, 38, 0],
+      "seats": []
+    },
+    "keepsake_ring_planet": {
+      "name": "Spare orbit",
+      "shadow": [0, -5, 23, 10],
+      "solid": [-11, -16, 11, 0],
+      "seats": []
+    },
+    "keepsake_wind_up_key": {
+      "name": "Marching drum",
+      "shadow": [0, -7, 49, 13],
+      "solid": [-39, -20, 39, 0],
+      "seats": []
+    },
+    "keepsake_star": {
+      "name": "Wishing step",
+      "shadow": [0, -43, 65, 13],
+      "solid": [-54, -62, 54, 0],
+      "seats": []
+    },
+    "keepsake_gift": {
+      "name": "Box bed",
+      "shadow": [0, -11, 56, 16],
+      "solid": [-45, -37, 45, 0],
+      "seats": []
+    },
+    "keepsake_origami": {
+      "name": "Shopping flock",
+      "shadow": [0, -6, 63, 13],
+      "solid": [-53, -14, 53, 0],
+      "seats": []
+    },
+    "keepsake_puzzle": {
+      "name": "Farm corner",
+      "shadow": [0, -7, 67, 13],
+      "solid": [-59, -23, 59, 0],
+      "seats": []
+    },
+    "keepsake_rubber_duck": {
+      "name": "Duck queue",
+      "shadow": [0, -9, 82, 15],
+      "solid": [-76, -30, 76, 0],
+      "seats": []
+    },
+    "keepsake_handbell": {
+      "name": "Quiet trophy",
+      "shadow": [0, -6, 46, 12],
+      "solid": [-36, -23, 36, 0],
+      "seats": []
+    },
+    "keepsake_fossil": {
+      "name": "School trip",
+      "shadow": [0, -21, 63, 26],
+      "solid": [-55, -59, 55, 0],
+      "seats": []
+    },
+    "keepsake_pocket_watch": {
+      "name": "Snail slide",
+      "shadow": [0, -6, 61, 12],
+      "solid": [-51, -20, 51, 0],
+      "seats": []
+    },
+    "keepsake_storybook": {
+      "name": "Dragon corner",
+      "shadow": [0, -17, 61, 22],
+      "solid": [-53, -56, 53, 0],
+      "seats": []
+    },
+    "keepsake_yo_yo": {
+      "name": "Radish parcel",
+      "shadow": [0, -7, 54, 13],
+      "solid": [-45, -26, 45, 0],
+      "seats": []
+    },
+    "keepsake_acorn": {
+      "name": "Squirrel’s warning",
+      "shadow": [0, -8, 61, 14],
+      "solid": [-51, -32, 51, 0],
+      "seats": []
+    },
+    "keepsake_postcard": {
+      "name": "Return address",
+      "shadow": [0, -6, 61, 12],
+      "solid": [-53, -19, 53, 0],
+      "seats": []
+    },
+    "keepsake_music_box": {
+      "name": "Waltz for two",
+      "shadow": [0, -7, 53, 13],
+      "solid": [-44, -27, 44, 0],
+      "seats": []
+    },
+    "keepsake_magic_slate": {
+      "name": "High tide door",
+      "shadow": [0, -6, 59, 12],
+      "solid": [-49, -20, 49, 0],
+      "seats": []
+    },
+    "keepsake_marble_run": {
+      "name": "Photo finish",
+      "shadow": [0, -7, 61, 13],
+      "solid": [-53, -23, 53, 0],
+      "seats": []
+    },
+    "keepsake_toy_train": {
+      "name": "Oak station",
+      "shadow": [0, -12, 62, 18],
+      "solid": [-55, -42, 55, 0],
+      "seats": []
+    },
+    "keepsake_puppet_theatre": {
+      "name": "Edible scenery",
+      "shadow": [0, -7, 62, 13],
+      "solid": [-52, -24, 52, 0],
+      "seats": []
+    },
+    "keepsake_toy_castle": {
+      "name": "Household knocker",
+      "shadow": [0, -10, 63, 16],
+      "solid": [-55, -30, 55, 0],
+      "seats": []
+    },
+    "keepsake_paper_town": {
+      "name": "Rooftop onion",
+      "shadow": [0, -8, 61, 14],
+      "solid": [-54, -35, 54, 0],
+      "seats": []
+    },
+    "keepsake_treasure_chest": {
+      "name": "Mole’s map",
+      "shadow": [0, -10, 62, 16],
+      "solid": [-55, -31, 55, 0],
       "seats": []
     }
   }

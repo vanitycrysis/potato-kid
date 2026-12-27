@@ -6,9 +6,8 @@
   <path d="M-34 -11Q-27 -22 -17 -18Q-13 -17 -12 -10M10 -10Q12 -19 18 -20Q27 -21 33 -12" fill="none" stroke="#e7b570" stroke-width="3.5"/>
   <path d="M-46 -55C-46 -77 44 -79 45 -56C47 -32 -46 -31 -46 -55Z" fill="#efbb78" stroke="#464638" stroke-width="4.7"/>
   <path d="M-16 -45Q-4 -43 13 -45" fill="none" stroke="#b87951" stroke-width="3.3"/>
-  <path d="M-38 -66L-30 -79L30 -79L38 -66Q41 -45 30 -48Q-1 -51 -30 -48Q-41 -46 -38 -66Z" fill="#b64d40" stroke="#464638" stroke-width="4.7"/>
-  <path d="M-38 -66Q-32 -73 -32 -84Q-33 -90 -27 -89Q-3 -85 27 -89Q34 -90 33 -84Q31 -76 38 -66Q41 -60 34 -60Q4 -54 -34 -59Q-41 -59 -38 -66Z" fill="#e5624d" stroke="#464638" stroke-width="4"/>
-  <path d="M-32 -60Q0 -56 32 -61" fill="none" stroke="#ffba80" stroke-width="3.2"/>
-  <path d="M-23 -82L-18 -78M22 -83L18 -79M-10 -78L8 -71M-9 -71L10 -79" fill="none" stroke="#b44c41" stroke-width="3.2"/>
-  <ellipse cx="0" cy="-75" rx="6" ry="4.5" fill="#ffba80" stroke="#934637" stroke-width="3"/>
+  <path d="M-34 -74C-42 -85 -39 -89 -25 -84Q-5 -94 20 -86C32 -92 37 -91 33 -80Q42 -70 34 -60C43 -50 39 -46 25 -51Q4 -44 -21 -50C-35 -43 -41 -46 -34 -57Q-42 -65 -34 -74Z" fill="#e5624d" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-25 -76Q-20 -81 -11 -81" fill="none" stroke="#ffba80" stroke-width="3.5"/>
+  <path d="M-14 -74Q-6 -72 -4 -69M6 -70L15 -76M-15 -61Q-10 -66 -5 -66M4 -67Q10 -66 16 -62" fill="none" stroke="#b44c41" stroke-width="3.4"/>
+  <ellipse cx="0" cy="-68" rx="6" ry="4.6" fill="#ffba80" stroke="#934637" stroke-width="3.3"/>
 </svg>

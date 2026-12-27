@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -130 140 134" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-59 -16L-52 -29L52 -29L59 -17L54 -5Q-1 -2 -56 -5Z" fill="#d19871" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-63 -115L58 -123L55 -23L-55 -22Z" fill="#fff8e2" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-54 -107L50 -114L47 -32L-47 -31Z" fill="#b5deea"/>
+  <path d="M-49 -53Q-27 -70 -6 -57Q17 -67 48 -56L47 -32L-47 -31Z" fill="#87b958"/>
+  <path d="M-6 -84L17 -100L40 -85L40 -32L-6 -32Z" fill="#ffda78" stroke="#464638" stroke-width="3.5"/>
+  <path d="M-13 -84L16 -108L43 -86L39 -79L17 -97L-8 -77Z" fill="#e87759" stroke="#464638" stroke-width="3.6"/>
+  <path d="M8 -32L8 -52L24 -52L25 -32Z" fill="#aa6949" stroke="#464638" stroke-width="3.3"/>
+  <circle cx="19" cy="-42" r="1.8" fill="#ffda78"/>
+  <path d="M4 -83L30 -84L30 -58L4 -57Z" fill="#d3e5e7" stroke="#464638" stroke-width="3.2"/>
+  <path d="M4 -78L30 -79M17 -83V-78" fill="none" stroke="#464638" stroke-width="2.8"/>
+  <path d="M14 -75C4 -72 9 -58 17 -60C29 -62 27 -76 17 -76Q10 -76 8 -69M12 -68Q16 -61 22 -69" fill="none" stroke="#575453" stroke-width="1.9"/>
+  <circle cx="14" cy="-71" r="1.35" fill="#575453"/>
+  <circle cx="20" cy="-72" r="1.35" fill="#575453"/>
+  <g transform="translate(-2 0) scale(0.87 1)">
+    <path d="M-38 -47L-38 -55Q-49 -62 -50 -72Q-49 -78 -43 -72L-40 -70L-44 -85Q-43 -92 -38 -87L-33 -75L-33 -91Q-29 -98 -26 -90L-25 -74Q-19 -83 -16 -76L-19 -63Q-20 -57 -27 -54L-25 -47Z" fill="#eea573" stroke="#464638" stroke-width="3.6"/>
+    <path d="M-43 -32L-42 -50L-24 -53L-20 -32Z" fill="#537fa1" stroke="#464638" stroke-width="3.5"/>
+    <path d="M-38 -44L-27 -46" fill="none" stroke="#b5deea" stroke-width="3.3"/>
+  </g>
+  <path d="M-54 -107L50 -114L47 -32L-47 -31Z" fill="none" stroke="#464638" stroke-width="3.5"/>
+  <path d="M-58 -16Q0 -13 58 -17" fill="none" stroke="#464638" stroke-width="3.5"/>
+  <path d="M-54 -22L54 -23" fill="none" stroke="#784d39" stroke-width="3.6"/>
+  <path d="M-40 -10L-23 -10" fill="none" stroke="#fff1d5" stroke-width="3.3"/>
+</svg>
