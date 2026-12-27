@@ -250,6 +250,139 @@
       ],
       "seats": []
     },
+    "corn_plane": {
+      "name": "Corn plane",
+      "shadow": [
+        -4,
+        -5,
+        89,
+        12
+      ],
+      "solid": [
+        -74,
+        -32,
+        54,
+        0
+      ],
+      "seats": []
+    },
+    "shell_roll": {
+      "name": "Shell bedroll",
+      "shadow": [
+        0,
+        -7,
+        92,
+        14
+      ],
+      "solid": [
+        -77,
+        -41,
+        77,
+        0
+      ],
+      "seats": []
+    },
+    "pea_counter": {
+      "name": "Pea counter",
+      "shadow": [
+        0,
+        -6,
+        104,
+        13
+      ],
+      "solid": [
+        -96,
+        -37,
+        96,
+        0
+      ],
+      "seats": []
+    },
+    "buttercup_player": {
+      "name": "Buttercup gramophone",
+      "shadow": [
+        1,
+        -6,
+        83,
+        14
+      ],
+      "solid": [
+        -68,
+        -45,
+        68,
+        0
+      ],
+      "seats": []
+    },
+    "pepper_camp": {
+      "name": "Pepper camp",
+      "shadow": [
+        2,
+        -9,
+        122,
+        20
+      ],
+      "solid": [
+        -109,
+        -65,
+        111,
+        0
+      ],
+      "seats": []
+    },
+    "hot_honey": {
+      "name": "Hot honey",
+      "shadow": [
+        0,
+        -8,
+        76,
+        15
+      ],
+      "solid": [
+        -59,
+        -46,
+        59,
+        0
+      ],
+      "seats": []
+    },
+    "popcorn_seat": {
+      "name": "Popcorn seat",
+      "shadow": [
+        0,
+        -8,
+        99,
+        18
+      ],
+      "solid": [
+        -84,
+        -68,
+        84,
+        0
+      ],
+      "seats": [
+        [
+          0,
+          -111
+        ]
+      ]
+    },
+    "harvest_horn": {
+      "name": "Harvest horn",
+      "shadow": [
+        -7,
+        -10,
+        125,
+        20
+      ],
+      "solid": [
+        -110,
+        -60,
+        94,
+        0
+      ],
+      "seats": []
+    },
     "blackberry_table": {
       "name": "Blackberry table",
       "shadow": [

@@ -112,10 +112,10 @@ test('a stop done says what was found; the bag goes home once', async ({ page })
   await expect(paper).toContainText('Stop 1 done!', { timeout: FOUGHT });
   await paper.getByRole('button', { name: 'Open bag' }).click();
   const bag = page_(page, 'Trail bag');
-  await expect(bag).toContainText('1 bite of apple');
+  await expect(bag).toContainText('Corn plane');
   await bag.getByRole('button', { name: 'Take everything home' }).dblclick();
   await expect(bag).toContainText('Home in Applebrook.');
-  expect(await page.evaluate(() => window.__PK__!.pantry().apple)).toBe(1);
+  expect((await trail(page)).state).toMatchObject({ done: 1, bag: { pieces: [], materials: 0 } });
   await bag.getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('.trail-watch')).toBeVisible();
   expect(errors).toEqual([]);

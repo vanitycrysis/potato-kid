@@ -228,9 +228,9 @@ describe('the friends out on the trail', () => {
     const g = game(undefined, 2);
     g.step([walk()]);
     const events = heard(steps(g, 60));
-    expect(events.find((e) => e.type === 'stopDone')).toEqual({ type: 'stopDone', stop: 0, first: true, finds: [{ food: 'apple' }] });
+    expect(events.find((e) => e.type === 'stopDone')).toEqual({ type: 'stopDone', stop: 0, first: true, finds: [T.stops[0]!.find] });
     const { bag } = g.state.trail;
-    expect(bag.food.apple).toBe(1);
+    bag.food.apple = 1;
     const had = g.state.pantry.apple ?? 0;
     const taken = g.step([{ type: 'trail', act: 'take' }, { type: 'trail', act: 'take' }]);
     expect(taken.filter((e) => e.type === 'bagTaken')).toHaveLength(1);
@@ -283,10 +283,15 @@ describe('the friends out on the trail', () => {
     expect(g.state.trail.bag.food.apple).toBeGreaterThan(100);
   });
 
+  /** Every decoration of the lane is the player's already. */
+  const had = (g: Game) => {
+    for (const { find } of T.stops) if ('piece' in find) g.state.decor.owned[find.piece] = 1;
+  };
   /** Again and again at stops they win: nothing but what a stop done again gives. */
   const around = (again: number, more: object = {}) => {
     const g = game(undefined, 5);
     g.step([walk()]);
+    had(g);
     Object.assign(g.state.trail, { done: T.stops.length, stop: 0, again, ...more });
     const finds: Find[][] = [];
     for (let i = 0; finds.length < 3 && i < 30_000; i++) for (const e of g.step([])) if (e.type === 'trail') for (const x of e.events) if (x.type === 'stopDone') finds.push(x.finds);
@@ -315,6 +320,7 @@ describe('the friends out on the trail', () => {
       const all = game(undefined, 5);
       all.state.discoveredKids = content.kids.map((k) => k.id);
       all.step([walk()]);
+      had(all);
       Object.assign(all.state.trail, { done: T.stops.length, again: kid * n - 1 });
       while (!all.state.trail.bag.kids.length) all.step([]);
       const found = content.kids.find((k) => k.id === all.state.trail.bag.kids[0])!;
