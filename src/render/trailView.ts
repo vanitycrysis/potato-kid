@@ -409,7 +409,8 @@ export class TrailView {
         this.loading = false;
         if (!this.on) return void needed.forEach((id) => void Assets.unload(SHEETS[id]!));
         needed.forEach((id, i) => this.loaded.set(id, (textures as Texture[])[i]!));
-        if (this.place !== where) this.arrive(where);
+        // Closed and opened again meanwhile, it may lack the other sheet: then it loads on.
+        if (this.place !== where && ['all', where].every((id) => this.loaded.has(id))) this.arrive(where);
       },
       () => {
         this.loading = false;
