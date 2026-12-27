@@ -900,14 +900,25 @@ export class Game {
     // stops; once no spot near the outlet is free, nothing more arrives either.
     let t = Math.max(0, this.interval - s.spawnProgress);
     let last: number | undefined;
+    // Up to each arrival in turn, so a visitor finds the garden as it was when it came: who had been
+    // met, and what the garden earned (Codex review). One due together with a kid comes after it.
+    let seen = 0;
+    const earned = (at: number) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0);
+    const visitorsUntil = (at: number) => {
+      const from = seen;
+      if (at <= from) return;
+      seen = at;
+      this.visitors?.advance(at - from, [], (x) => earned(from + x));
+    };
     // Tolerance absorbs float drift, as in advanceSpawn.
     while (s.world.kids.length < this.capacity && t <= away + 1e-6) {
+      visitorsUntil(t - 1e-3);
       const before = events.length;
       const kid = this.spawnAtOutlet(() => this.rollSpawnType(), 'offline', events);
       if (!kid) break;
       // What this arrival earned (a Dex milestone, D-087): its popup says so.
-      const earned = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
-      if (earned > 0) awards[kid.id] = earned;
+      const award = events.slice(before).reduce((n, e) => n + (e.type === 'earned' ? e.potatokens : 0), 0);
+      if (award > 0) awards[kid.id] = award;
       s.gardenSpawns++;
       admit(kid, t);
       last = t;
@@ -933,7 +944,7 @@ export class Game {
     // Wishes come while away too, from the kids here now (D-130).
     this.wishes.advance(away, []);
     this.friendship.advance(away);
-    this.visitors?.advance(away, [], (at) => earning.reduce((sum, e) => sum + (e.from <= at ? e.base : 0) + (at < e.until ? e.more : 0), 0));
+    visitorsUntil(away);
     this.syncRngState();
     let potatokens = 0;
     for (const e of events) if (e.type === 'earned') potatokens += e.potatokens;
