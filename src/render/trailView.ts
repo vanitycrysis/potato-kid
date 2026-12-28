@@ -34,6 +34,8 @@ const BODIES = ['round', 'bean', 'squat', 'tall'];
 const MOST_MARKS = 60;
 /** What each throws; the rest throw a seed. */
 const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop', crumb: 'mark_slice' };
+/** What each pours; the rest pour water. */
+const POURED: Readonly<Record<string, string>> = { maple: 'mark_syrup' };
 const REST = { friend: '#287354', foe: '#ae4e31' };
 
 /** How a friend looks out here: always the same body and face for its kind, on a button too. */
@@ -208,6 +210,9 @@ class Foe extends Actor {
   private readonly poses: Partial<Record<Pose, Container>>;
   readonly width: number;
   readonly height: number;
+  /** Where it begins on the side of the friends, and how high it is in each pose. */
+  readonly left: number;
+  private readonly tall: Partial<Record<Pose, number>>;
   pose: Pose = 'rest';
   /** About to do something, or shut in its shell; and whether it is a jump. */
   tells = false;
@@ -224,7 +229,10 @@ class Foe extends Actor {
     super(false, (b.right - b.left) * K);
     this.width = (b.right - b.left) * K;
     this.height = -b.top * K;
-    this.poses = Object.fromEntries((['rest', 'tell', 'tell_jump', 'hit', 'beaten'] as const).filter((p) => sheet.has(`foe_${kind}_${p}`)).map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)]));
+    this.left = b.left * K;
+    const drawn = (['rest', 'tell', 'tell_jump', 'hit', 'beaten'] as const).filter((p) => sheet.has(`foe_${kind}_${p}`));
+    this.tall = Object.fromEntries(drawn.map((p) => [p, -sheet.bounds(`foe_${kind}_${p}`).top * K]));
+    this.poses = Object.fromEntries(drawn.map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)]));
     const all = new Container();
     all.scale.set(K);
     all.addChild(...Object.values(this.poses));
@@ -232,7 +240,7 @@ class Foe extends Actor {
   }
 
   get top(): number {
-    return -this.height;
+    return -(this.tall[this.pose] ?? this.height);
   }
 
   act(still: boolean): void {
@@ -603,9 +611,9 @@ export class TrailView {
     return id < 4 ? this.friends[id] : this.foes[id - 4];
   }
 
-  /** The side of a body that faces the others, where things are thrown from and land. */
+  /** The side of a body that faces the others, where things are thrown from and land: beside its face, not on it. */
   private side(a: Actor): XY {
-    return a.friend ? [a.x + 30, a.y - 30] : [a.x - (a as Foe).width * 0.42, a.y - (a as Foe).height * 0.45];
+    return a.friend ? [a.x + 30, a.y - 30] : [a.x + (a as Foe).left + 2, a.y - (a as Foe).height * 0.28];
   }
 
   private thrown(a: Actor): string {
@@ -641,7 +649,7 @@ export class TrailView {
       const from = this.actor(e.from);
       if (!to || !from || e.amount <= 0) return;
       const at: XY = to.friend ? [to.x + 27, to.y - 8] : this.side(to);
-      this.fly(to.friend ? 'trick_' + (this.spotted && this.healing(this.spotted.kind) ? this.spotted.kind : 'water') : 'trick_water', this.side(from), at, { size: 22, seconds: 0.28, after: to.friend ? 0.12 : 0, arc: 22 });
+      this.fly(to.friend ? 'trick_' + (this.spotted && this.healing(this.spotted.kind) ? this.spotted.kind : 'water') : (POURED[(from as Foe).kind] ?? 'trick_water'), this.side(from), at, { size: 22, seconds: 0.28, after: to.friend ? 0.12 : 0, arc: 22 });
       this.pop('mark_spark', [at[0] + 6, at[1] - 14], 24, 0.36);
       return;
     }
@@ -761,7 +769,8 @@ export class TrailView {
       });
       steam?.children.forEach((s, i) => {
         s.position.set(a.x + (i ? 41 : -39), a.y - 6 - (still ? 0 : 4 + 4 * Math.sin(this.clock * 4 + i * 2)));
-        s.alpha = age(steam);
+        // A shield stands on that side.
+        s.alpha = i && b?.shield ? 0 : age(steam);
       });
       const wall = has('wall', up && a.friend && !!b.shield, () => this.part('mark_shield', 27));
       if (wall) {

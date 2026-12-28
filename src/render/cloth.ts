@@ -12,13 +12,15 @@ export class Cloth {
   readonly root = new Container({ eventMode: 'none' });
   private readonly checks = new Graphics();
   private readonly glow = new Graphics();
+  /** Above the glow, so that they frame a hot square. */
+  private readonly seams = new Graphics();
   private readonly hem = new Graphics();
   private readonly hot: FillGradient;
   private shown = '';
   private lit = '';
 
   constructor(private readonly about: TrailCloth) {
-    this.root.addChild(this.checks, this.glow, this.hem);
+    this.root.addChild(this.checks, this.glow, this.seams, this.hem);
     const middle = { x: 0.5, y: 0.5 };
     const colorStops = about.hot.map(([at, color]) => ({ offset: Number(at), color }));
     this.hot = new FillGradient({ type: 'radial', center: middle, innerRadius: 0, outerCenter: middle, outerRadius: 0.62, colorStops, textureSpace: 'local' });
@@ -59,10 +61,11 @@ export class Cloth {
       g.rect(left, rows[r]!, right - left, rows[r + 1]! - rows[r]!).fill(checks[r % 2]!);
       for (let c = from; c < to; c++) if (c % 2) g.poly(this.quad(r, c, moved)).fill(checks[1 + (r % 2)]!);
     }
+    const l = this.seams.clear();
     const lines = (across: boolean) => {
-      if (across) for (const y of rows.slice(1, -1)) g.moveTo(left, y).lineTo(right, y);
-      else for (let c = from; c <= to; c++) g.moveTo(middle + (c - moved) * this.wide(top), top).lineTo(middle + (c - moved) * this.wide(bottom), bottom);
-      return g;
+      if (across) for (const y of rows.slice(1, -1)) l.moveTo(left, y).lineTo(right, y);
+      else for (let c = from; c <= to; c++) l.moveTo(middle + (c - moved) * this.wide(top), top).lineTo(middle + (c - moved) * this.wide(bottom), bottom);
+      return l;
     };
     for (const across of [false, true]) lines(across).stroke({ width: 7.5, color: seam.soft });
     for (const across of [false, true]) lines(across).stroke({ width: 1.2, color: seam.line });
