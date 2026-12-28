@@ -2,8 +2,8 @@
   <path d="M-87 -32Q-101 -90 -85 -139Q-46 -157 14 -139Q34 -84 17 -33Z" fill="#ffca59" stroke="#464638" stroke-width="4.7"/>
   <path d="M-85 -39Q-31 -34 -7 -58L4 -127H13Q27 -81 14 -39Z" fill="#e39138"/>
   <path d="M-53 -133V-178H-27V-133Z" fill="#e8b372" stroke="#464638" stroke-width="4.7"/>
-  <path d="M-48 -185L-39 -199L62 -178L58 -161Z" fill="#e87c65" stroke="#464638" stroke-width="4.7"/>
-  <ellipse cx="-40" cy="-181" rx="14" ry="14" fill="#ffca59" stroke="#464638" stroke-width="4.6"/>
+  <path d="M-40 -177L-37 -194L62 -178L58 -161Z" fill="#e87c65" stroke="#464638" stroke-width="4.7"/>
+  <ellipse cx="-40" cy="-185" rx="14" ry="14" fill="#ffca59" stroke="#464638" stroke-width="4.6"/>
   <path d="M-92 -153H23V-132H-92ZM-92 -49H23V-28H-92Z" fill="#d28858" stroke="#464638" stroke-width="4.7"/>
   <path d="M-77 -145H-46M-80 -113V-96" fill="none" stroke="#fffdf0" stroke-width="5"/>
   <g transform="translate(-47 -104)">
