@@ -8677,6 +8677,10 @@
       "status": "final",
       "components": []
     },
+    "toast": {
+      "status": "final",
+      "components": []
+    },
     "postcard": {
       "status": "final",
       "components": [

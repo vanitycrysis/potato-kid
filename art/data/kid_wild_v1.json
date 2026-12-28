@@ -1873,6 +1873,52 @@
         "discovery"
       ]
     },
+    "toast": {
+      "name": "Toast Kid",
+      "collection": "special",
+      "tier": 5,
+      "tierAuthority": "D-139",
+      "concept": "A slice of toast with a scalloped crust. The butter bounces when the slice pops up.",
+      "frames": {
+        "stand": {
+          "asset": "kid_body_wildtoast_stand",
+          "boundsPx": [23, 19, 231, 228]
+        },
+        "tuck": {
+          "asset": "kid_body_wildtoast_tuck",
+          "boundsPx": [23, 19, 232, 227]
+        },
+        "pop": {
+          "asset": "kid_body_wildtoast_pop",
+          "boundsPx": [20, 19, 236, 221]
+        },
+        "land": {
+          "asset": "kid_body_wildtoast_land",
+          "boundsPx": [23, 19, 234, 227]
+        }
+      },
+      "faceAnchorPx": [128, 144],
+      "faceScale": 0.96,
+      "faceClearance": "The pat and its drip stay above all four shared faces, even on landing.",
+      "lifetimeBoundsPx": [19, 8, 237, 228],
+      "clips": [
+        "idle",
+        "walk",
+        "blink",
+        "look_around",
+        "sit_down",
+        "seated",
+        "sleep",
+        "wake",
+        "wave",
+        "pick_up",
+        "held",
+        "drop",
+        "spawn",
+        "fusion",
+        "discovery"
+      ]
+    },
     "postcard": {
       "name": "Postcard Kid",
       "collection": "special",
