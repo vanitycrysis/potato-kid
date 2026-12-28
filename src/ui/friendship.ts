@@ -120,7 +120,8 @@ export function friendshipSection(o: { content: Content; type: KidId; name: stri
   const help = el(
     'div',
     'friendship-help',
-    el('p', '', `Every ${o.name} shares these hearts. You keep them after planting or fusing.`),
+    // Of a kid found on a trail there is only one, who stays (D-139).
+    ...(o.content.kids.find((k) => k.id === o.type)?.found ? [] : [el('p', '', `Every ${o.name} shares these hearts. You keep them after planting or fusing.`)]),
     el('p', '', 'Grant a wish for the biggest boost. Food, a seat or a name helps too, each once an hour. Favourite food helps most of those.'),
     ...(o.content.trail?.friends[o.type] ? [el('p', '', 'Walking the trail together helps too.')] : []),
   );
