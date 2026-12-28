@@ -77054,6 +77054,736 @@
         }
       ]
     },
+    "habit_lily_pad": {
+      "fps": 12,
+      "loop": false,
+      "motion": true,
+      "frames": [
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit"
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.3,
+              0.1
+            ],
+            "rotationDeg": 0.3
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -1.3,
+              0.5
+            ],
+            "rotationDeg": 1
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -2.3,
+              0.9
+            ],
+            "rotationDeg": 1.8
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -2.7,
+              1
+            ],
+            "rotationDeg": 2
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.25,
+              "opacity": 0.68,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -2.2,
+              0.6
+            ],
+            "rotationDeg": 1.7
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.413,
+              "opacity": 0.638,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.9,
+              -0.6
+            ],
+            "rotationDeg": 0.7
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.575,
+              "opacity": 0.595,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rolling",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.2,
+              -2.5
+            ],
+            "rotationDeg": -0.9
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.738,
+              "opacity": 0.553,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rolling",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              4.1,
+              -4.4
+            ],
+            "rotationDeg": -3.1
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.9,
+              "opacity": 0.51,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rolling",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              6.2,
+              -5.6
+            ],
+            "rotationDeg": -4.7
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.063,
+              "opacity": 0.468,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.5,
+              -6
+            ],
+            "rotationDeg": -5.7
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.225,
+              "opacity": 0.425,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.9,
+              -5.7
+            ],
+            "rotationDeg": -6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.388,
+              "opacity": 0.383,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.9,
+              -4.7
+            ],
+            "rotationDeg": -6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.55,
+              "opacity": 0.34,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "blink",
+          "rig": {
+            "offsetPx": [
+              7.9,
+              -3.3
+            ],
+            "rotationDeg": -6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.713,
+              "opacity": 0.298,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "blink",
+          "rig": {
+            "offsetPx": [
+              7.9,
+              -2.3
+            ],
+            "rotationDeg": -6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.875,
+              "opacity": 0.255,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rim",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              7.4,
+              -2
+            ],
+            "rotationDeg": -5.6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.038,
+              "opacity": 0.213,
+              "behind": true
+            },
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.25,
+              "opacity": 0.68,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rolling",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              5.8,
+              -2.2
+            ],
+            "rotationDeg": -4.4
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.2,
+              "opacity": 0.17,
+              "behind": true
+            },
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.413,
+              "opacity": 0.638,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "rolling",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              3.1,
+              -2.7
+            ],
+            "rotationDeg": -2.3
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.363,
+              "opacity": 0.128,
+              "behind": true
+            },
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.575,
+              "opacity": 0.595,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -0.4,
+              -3.5
+            ],
+            "rotationDeg": 0.3
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.525,
+              "opacity": 0.085,
+              "behind": true
+            },
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.738,
+              "opacity": 0.553,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -3.1,
+              -4.3
+            ],
+            "rotationDeg": 2.4
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.688,
+              "opacity": 0.043,
+              "behind": true
+            },
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 1.9,
+              "opacity": 0.51,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "return",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -4.8,
+              -4.8
+            ],
+            "rotationDeg": 3.6
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.063,
+              "opacity": 0.468,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "return",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -5.3,
+              -5
+            ],
+            "rotationDeg": 4
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.225,
+              "opacity": 0.425,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "return",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -4.9,
+              -4.6
+            ],
+            "rotationDeg": 3.7
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.388,
+              "opacity": 0.383,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "return",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -3.7,
+              -3.4
+            ],
+            "rotationDeg": 2.8
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.55,
+              "opacity": 0.34,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              -1.7,
+              -1.6
+            ],
+            "rotationDeg": 1.3
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.713,
+              "opacity": 0.298,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.4,
+              -0.4
+            ],
+            "rotationDeg": -0.3
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 2.875,
+              "opacity": 0.255,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.6,
+              0
+            ],
+            "rotationDeg": -1.2
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.038,
+              "opacity": 0.213,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              2,
+              -0.2
+            ],
+            "rotationDeg": -1.5
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.2,
+              "opacity": 0.17,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.8,
+              -0.8
+            ],
+            "rotationDeg": -1.4
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.363,
+              "opacity": 0.128,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              1.4,
+              -1
+            ],
+            "rotationDeg": -1
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.525,
+              "opacity": 0.085,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.6,
+              -0.8
+            ],
+            "rotationDeg": -0.5
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_ring",
+              "at": [
+                128,
+                212
+              ],
+              "scale": 3.688,
+              "opacity": 0.043,
+              "behind": true
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "offsetPx": [
+              0.2,
+              -0.2
+            ],
+            "rotationDeg": -0.1
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit"
+        }
+      ]
+    },
     "fusion": {
       "fps": 12,
       "loop": false,
@@ -77182,7 +77912,8 @@
     "puppet_theatre": "habit_puppet_theatre",
     "toy_castle": "habit_toy_castle",
     "paper_town": "habit_paper_town",
-    "treasure_chest": "habit_treasure_chest"
+    "treasure_chest": "habit_treasure_chest",
+    "lily_pad": "habit_lily_pad"
   },
   "reducedMotion": {
     "fusion_child": {
@@ -77711,6 +78442,11 @@
       "effect": "none"
     },
     "habit_treasure_chest": {
+      "bodyFrame": "stand",
+      "faceState": "open",
+      "effect": "none"
+    },
+    "habit_lily_pad": {
       "bodyFrame": "stand",
       "faceState": "open",
       "effect": "none"

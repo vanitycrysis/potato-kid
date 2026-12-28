@@ -51,19 +51,25 @@ export function warningLine(n: Names, battle: Battle): string {
 export function adviceLine(n: Names, battle: Battle): string {
   const { warning } = battle;
   if (!warning) return '';
-  const foes = battle.foes;
-  const teller = foes.findIndex((f) => f.telling);
-  const own = n.words.foes[foes[teller]?.kind ?? '']?.advice?.[warning.act.do];
-  const advice = own ?? n.words.advice[warning.act.do] ?? {};
+  const foe = battle.foes.find((f) => f.telling);
+  const w = n.words;
+  const own = w.foes[foe?.kind ?? '']?.advice?.[warning.act.do];
+  const lines = { ...w.advice[warning.act.do], ...own };
+  const without = battle.ahead(null);
+  if (!foe || !without) return '';
   const able = battle.friends.filter((b) => {
-    if (!advice[b.kind]) return false;
-    // Some move the first of them (Shoo), some the last (Hose down): no help against another.
-    const moves = n.def.friends[b.kind]!.parts.flatMap((p) => (p.do === 'shoo' ? [0] : p.do === 'fetch' ? [foes.length - 1] : []));
-    if (moves.length && (!moves.includes(teller) || foes.length < 2)) return false;
-    return n.def.friends[b.kind]!.charge - b.charge <= warning.left;
+    if (!lines[b.kind]) return false;
+    const { parts } = n.def.friends[b.kind]!;
+    const then = battle.ahead(b.id)!;
+    if (!then.used) return false;
+    // A sip kept for afterwards: it goes to the one who was hit only if that one is the sleepiest then.
+    if (lines[b.kind] === w.captions.afterDrop) return warning.at !== null && without.sleepiest === warning.at;
+    if (then.harm < without.harm - 1 || then.poured < without.poured - 1) return true;
+    if (parts.some((p) => p.do === 'heal') && then.eased > 1) return true;
+    return then.struck && parts.every((p) => p.do === 'hit' || p.do === 'heal');
   });
   const best = able.sort((a, b) => b.charge / n.def.friends[b.kind]!.charge - a.charge / n.def.friends[a.kind]!.charge)[0];
-  return best ? advice[best.kind]! : '';
+  return best ? lines[best.kind]! : '';
 }
 
 /** What a step of the fight has to say, the most important last. */
@@ -99,11 +105,13 @@ export function saidOf(n: Names, battle: Battle, team: readonly KidId[], events:
     else if (e.type === 'pair') {
       const move = n.def.moves[e.result]!;
       said = { cue: `${n.kid(team[e.who[0]]!)} + ${n.kid(team[e.who[1]]!)} · ${n.kid(e.result)}!`, line: captions[`together${move[0]!.toUpperCase()}${move.slice(1)}`]! };
-    } else if (e.type === 'hit' && e.cause === 'back') said = { cue: captions.reflected! };
+    } else if (e.type === 'hit' && e.cause === 'back') said = { cue: fill(captions.backAt!, { who: foes[kindOf(e.to)]!.name }) };
     else if (e.type === 'hit' && e.cause === 'jump' && !events.slice(0, i).some((x) => x.type === 'hit' && x.cause === 'jump')) {
       const all = events.filter((x) => x.type === 'hit' && x.cause === 'jump');
       if (all.every((x) => x.type === 'hit' && x.amount < 1)) said = { cue: captions.caught!, line: captions.blocked! };
     } else if (e.type === 'shell' && e.shut) said = { ...said, cue: said.cue ?? foes[kindOf(e.who)]!.tell, line: n.words.advice.shut };
+    else if (e.type === 'part' && e.part === 'shield' && e.to >= team.length) said = { cue: said.cue ?? captions.bubble!, line: said.line ?? captions.waitPop! };
+    else if (e.type === 'popped') said = { ...said, cue: said.cue ?? captions.pop! };
     else if (e.type === 'down' && e.who < team.length && !paired) said = { ...said, line: fill(captions.napping!, { who: n.kid(team[e.who]!) }) };
   }
   return said;

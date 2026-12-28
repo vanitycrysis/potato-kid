@@ -145,6 +145,22 @@ export const wildHabits = {
     return { rot: tip, pivotY: 10, sx: 1 - 0.024 * Math.abs(tip) };
   }),
 
+  /** Rock on a ripple. The dew rolls to the low edge, then back into the flower's shade. */
+  lily_pad: bake(2.75, (t, i) => {
+    const tilt = keys([[0, 0], [4, 2], [11, -6], [14, -6], [21, 4], [27, -1.5], [32, 0]])(i);
+    return {
+      rot: tilt, pivotY: 76,
+      y: keys([[0, 0], [4, 1], [10, -6], [15, -2], [21, -5], [26, 0], [29, -1], [32, 0]])(i),
+      body: steps([[0, 'stand'], [7, 'rolling'], [10, 'rim'], [16, 'rolling'],
+        [18, 'stand'], [20, 'return'], [24, 'stand']])(i),
+      face: i === 13 || i === 14 ? 'blink' : 'inherit',
+      marks: [4, 15].map(start => {
+        const k = span(i, start, 16);
+        return k >= 0 && mark('ring', undefined, 128, 212, { s: 1.25 + 2.6 * k, a: 0.68 * (1 - k), behind: true });
+      }),
+    };
+  }),
+
   /** Postcard Kid: a breeze catches it; it flutters, slides a step, and is set straight again. */
   postcard: bake(2.6, (t) => {
     const gust = keys([[0, 0], [0.3, 0, 'out'], [0.6, 1, 'out'], [1.5, 1], [2.0, 0, 'inOut']])(t);

@@ -139,6 +139,8 @@ export type RejectReason =
   | 'plotsBusy'
   | 'plotFull'
   | 'tooFewKids'
+  /** There is only one of this kid (D-139): no plot takes it. */
+  | 'onlyOne'
   /** The plot's sprout is ready: it can't be cancelled (D-074). */
   | 'ready'
   /** The plot's sprout is still growing: there is nothing to bring up yet (D-088). */

@@ -3,15 +3,21 @@
     "plain": { "charge": 9, "parts": [{"do": "hit", "to": "warning", "amount": 14}, {"do": "stun", "to": "warning", "seconds": 1.2}] },
     "fire": { "charge": 10, "parts": [{"do": "hit", "to": "front", "amount": 26}, {"do": "hit", "to": "others", "amount": 20}] },
     "water": { "charge": 8, "parts": [{"do": "heal", "to": "weakest", "amount": 32}, {"do": "heal", "to": "weakest", "amount": 8, "after": 2}] },
-    "snow": { "charge": 11, "parts": [{"do": "slow", "to": "all", "by": 0.4, "seconds": 5}] },
+    "snow": { "charge": 10, "parts": [{"do": "slow", "to": "all", "by": 0.45, "seconds": 5}] },
     "wind": { "charge": 9, "parts": [{"do": "hit", "to": "front", "amount": 18}, {"do": "slow", "to": "front", "by": 0.4, "seconds": 2, "alone": true}, {"do": "shoo"}] },
     "stone": { "charge": 10, "parts": [{"do": "shield", "amount": 46, "seconds": 2.5}] },
     "chef": { "charge": 12, "parts": [{"do": "heal", "to": "friends", "amount": 15}, {"do": "heal", "to": "weakest", "amount": 15}] },
-    "firefighter": { "charge": 11, "parts": [{"do": "hit", "to": "back", "amount": 22}, {"do": "fetch", "stun": 1}] },
-    "snowman": { "charge": 12, "parts": [{"do": "roll", "amounts": [18, 26, 34]}] },
+    "firefighter": { "charge": 10, "parts": [{"do": "hit", "to": "back", "amount": 28}, {"do": "fetch", "stun": 1.5}] },
+    "snowman": { "charge": 11, "parts": [{"do": "roll", "amounts": [20, 28, 36]}] },
     "kite": { "charge": 10, "parts": [{"do": "haste", "by": 0.6, "seconds": 4, "charge": 1}] },
-    "rubber_duck": { "charge": 9, "parts": [{"do": "reflect", "seconds": 5, "amount": 36, "heal": 18}] },
-    "jelly": { "charge": 14, "parts": [{"do": "echo", "share": 0.7, "heal": 12}] }
+    "rubber_duck": { "charge": 9, "parts": [{"do": "reflect", "seconds": 5, "amount": 64, "heal": 26}] },
+    "jelly": { "charge": 12, "parts": [{"do": "echo", "share": 0.9, "heal": 16}] },
+    "watermelon": { "charge": 9, "parts": [{"do": "hit", "to": "back", "amount": 56}] },
+    "sail": { "charge": 11, "parts": [{"do": "hit", "to": "others", "amount": 34}, {"do": "hit", "to": "front", "amount": 14}, {"do": "slow", "to": "all", "by": 0.4, "seconds": 4}] },
+    "dandelion": { "charge": 11, "parts": [{"do": "stun", "to": "all", "seconds": 1.1}] },
+    "whistle": { "charge": 8, "parts": [{"do": "fetch", "stun": 1.8}, {"do": "haste", "by": 0.6, "seconds": 4, "charge": 0.5}] },
+    "steam": { "charge": 10, "parts": [{"do": "hit", "to": "warning", "amount": 31}, {"do": "heal", "to": "friends", "amount": 7}] },
+    "yo_yo": { "charge": 11, "parts": [{"do": "shoo"}, {"do": "fetch", "stun": 1}, {"do": "hit", "to": "front", "amount": 22}, {"do": "hit", "to": "back", "amount": 22}] }
   },
   "trails": [
     {
@@ -38,9 +44,35 @@
         { "foes": [["cobb", 140], ["pepper", 110], ["pollen", 100]], "find": {"piece": "harvest_horn"} },
         { "foes": [["crumble", 385]], "find": {"piece": "blackberry_table"} }
       ]
+    },
+    {
+      "id": "lily_steps",
+      "after": "bramble_lane",
+      "place": {"do": "bubble", "first": 7, "every": 11, "seconds": 6, "amount": 68},
+      "foes": {
+        "skim": {"tap": null, "acts": [{"do": "bounce", "first": 1, "every": 5, "tell": 1.5, "amount": 16}]},
+        "dart": {"tap": null, "acts": [{"do": "throw", "first": 3.4, "every": 5, "tell": 1.9, "amount": 23}]},
+        "drip": {"tap": {"amount": 10, "every": 2, "alone": true}, "acts": [{"do": "pour", "first": 3, "every": 6.5, "tell": 1.8, "amount": 36}]},
+        "pleat": {"tap": {"amount": 12, "every": 2.4}, "acts": [{"do": "jump", "first": 8.1, "every": 11, "tell": 2.5, "amount": 40}]},
+        "admiral": {"tap": {"amount": 13, "every": 2.5}, "acts": [{"do": "throw", "first": 3, "every": 11, "tell": 1.7, "amount": 31}, {"do": "jump", "first": 8.5, "every": 11, "tell": 2.3, "amount": 47}]}
+      },
+      "stops": [
+        { "foes": [["skim", 206], ["skim", 175]], "find": {"piece": "reed_pipes"} },
+        { "foes": [["skim", 194], ["dart", 188]], "find": {"piece": "dew_mobile"} },
+        { "foes": [["pleat", 348]], "find": {"piece": "life_ring"} },
+        { "foes": [["skim", 178], ["drip", 145]], "find": {"clue": true} },
+        { "foes": [["pleat", 190], ["skim", 170]], "find": {"piece": "lily_lamp"} },
+        { "foes": [["skim", 228], ["dart", 256]], "find": {"piece": "bubble_bath"} },
+        { "foes": [["dart", 176], ["skim", 171], ["dart", 126]], "find": {"piece": "frog_fountain"} },
+        { "foes": [["pleat", 168], ["drip", 134]], "find": {"seed": true} },
+        { "foes": [["skim", 174], ["skim", 152], ["drip", 121]], "find": {"piece": "heron_clock"} },
+        { "foes": [["pleat", 186], ["dart", 181]], "find": {"piece": "little_weir"} },
+        { "foes": [["skim", 136], ["pleat", 113], ["dart", 94]], "find": {"piece": "watermill"} },
+        { "foes": [["admiral", 395]], "find": {"special": "lily_pad"} }
+      ]
     }
   ],
-  "moves": {"steam": "all", "blizzard": "all", "sail": "all", "pinwheel": "all", "forge": "big", "hero": "big", "kite": "big", "firefighter": "shield", "builder": "shield", "snowman": "shield", "chef": "heal", "sundae": "heal", "baker": "heal", "cocoa": "heal", "sprout": "heal"},
+  "moves": {"steam": "all", "blizzard": "all", "sail": "all", "pinwheel": "all", "forge": "big", "hero": "big", "kite": "big", "firefighter": "shield", "builder": "shield", "snowman": "shield", "chef": "heal", "sundae": "heal", "baker": "heal", "cocoa": "heal", "sprout": "heal", "raincloud": "all", "lighthouse": "all", "whistle": "all", "glassblower": "big", "captain": "big", "tea": "heal"},
   "pairs": {"all": {"hit": 34}, "big": {"hit": 64}, "shield": {"hit": 28, "shield": 18, "seconds": 4}, "heal": {"hit": 28, "heal": 14}},
   "rules": {
     "energy": 100,

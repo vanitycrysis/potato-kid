@@ -981,7 +981,8 @@ export class GardenPlots {
     const footer = this.sheet.footer;
     const p = this.planting;
     const max = p.maxKids;
-    const live = () => this.game.state.world.kids;
+    // One of whom there is only one is never offered (D-139).
+    const live = () => this.game.state.world.kids.filter((k) => !this.content.kids.find((d) => d.id === k.type)?.found);
     /** The draft: chosen kid ids, in the order chosen. Nothing leaves the map until Add. */
     const draft: number[] = [];
     let filter: 'all' | 'rares' | 'specials' = 'all';

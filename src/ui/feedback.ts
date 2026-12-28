@@ -192,6 +192,8 @@ export function refusalText(reason: RejectReason, command?: string, currency?: '
       return 'All plots are full. Start growing a filled plot first.';
     case 'changed':
       return 'This field changed. Review it again.';
+    case 'onlyOne':
+      return 'There is only one of this kid. It stays in the garden.';
     case 'tooFewKids':
       return 'Add at least 3 kids to Start growing.';
     // D-074: interim copy until LAYOUT-DESIGN settles taking kids out of plots.

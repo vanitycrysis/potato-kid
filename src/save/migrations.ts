@@ -191,6 +191,8 @@ export function migrations(content: Content): Record<number, Migration> {
       const s = state as { trail: { bag: object } };
       return { ...s, trail: { ...s.trail, where: 'bramble_lane', rest: {}, next: null, bag: { ...s.trail.bag, specials: [] } } };
     },
+    // Schema 27 (D-139): Lily Pad Kid. Nothing changes; a build that doesn't know them must refuse the save.
+    26: (state) => state,
   };
 }
 
@@ -204,7 +206,7 @@ function retireAccordion(state: unknown, content: Content): unknown {
     fields?: { food: string | null; workers: Typed[] }[];
     presentation?: { arrivals: (Typed & { kidId?: number; isNew: boolean })[] };
   };
-  const specials = content.kids.filter((k) => k.special && k.id !== RETIRED).map((k) => k.id);
+  const specials = content.kids.filter((k) => k.special && !k.found && k.id !== RETIRED).map((k) => k.id);
   // Its own stream, from the save: the same save always gets the same kids, and the game's rolls
   // go on as they would have.
   const rng = createRng(((s.spawnRngState ?? 0) ^ 0x5eed15) >>> 0);

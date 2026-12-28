@@ -1,0 +1,1008 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 95" width="332" height="95" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="bush_0_1">
+      <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#628f4f" stroke="#464638" stroke-width="5"/>
+      <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#91b955" stroke="none" stroke-width="5"/>
+      <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#bedc7b" stroke="none" stroke-width="5"/>
+      <g transform="translate(-55.248 -54.442) rotate(-12.247) scale(0.994 0.994)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(-2.171 -84.288) rotate(14.436) scale(0.943 0.943)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-61.203 -115.874) rotate(-3.362) scale(1.026 1.026)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(37.055 -117.842) rotate(11.077) scale(0.85 0.85)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-41.372 -47.105) rotate(-23.471) scale(1.056 1.056)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(-71.259 -77.394) rotate(-5.94) scale(1.073 1.073)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-43.16 -86.341) rotate(-13.915) scale(0.663 0.663)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(-10.631 -80.814) rotate(-13.457) scale(0.755 0.755)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-42.839 -83.53) rotate(-23.926) scale(0.78 0.78)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g id="bush_1_1">
+      <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#4d8961" stroke="#464638" stroke-width="5"/>
+      <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#78b073" stroke="none" stroke-width="5"/>
+      <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#b2d680" stroke="none" stroke-width="5"/>
+      <g transform="translate(-5.238 -68.69) rotate(-17.87) scale(0.95 0.95)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#4d8961" stroke-width="4"/>
+      </g>
+      <g transform="translate(-73.404 -89.893) rotate(15.517) scale(0.773 0.773)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#b2d680" stroke-width="4"/>
+      </g>
+      <g transform="translate(26.517 -72.891) rotate(8.066) scale(0.901 0.901)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#4d8961" stroke-width="4"/>
+      </g>
+      <g transform="translate(-53.64 -84.996) rotate(20.299) scale(0.723 0.723)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#b2d680" stroke-width="4"/>
+      </g>
+      <g transform="translate(-66.353 -56.588) rotate(9.347) scale(0.684 0.684)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#4d8961" stroke-width="4"/>
+      </g>
+      <g transform="translate(-25.461 -87.654) rotate(-24.07) scale(1.029 1.029)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#b2d680" stroke-width="4"/>
+      </g>
+      <g transform="translate(-66.065 -49.372) rotate(-20.451) scale(0.879 0.879)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#4d8961" stroke-width="4"/>
+      </g>
+      <g transform="translate(70.109 -46.997) rotate(-3.84) scale(0.701 0.701)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#b2d680" stroke-width="4"/>
+      </g>
+      <g transform="translate(-55.145 -94.559) rotate(-16.824) scale(0.93 0.93)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#4d8961" stroke-width="4"/>
+      </g>
+      <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g id="bush_2_2">
+      <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#7f9d4b" stroke="#464638" stroke-width="5"/>
+      <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#a8c865" stroke="none" stroke-width="5"/>
+      <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#dae27a" stroke="none" stroke-width="5"/>
+      <g transform="translate(29.714 -55.015) rotate(24.914) scale(0.732 0.732)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#7f9d4b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-46.468 -67.683) rotate(12.887) scale(0.691 0.691)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#dae27a" stroke-width="4"/>
+      </g>
+      <g transform="translate(-52.759 -65.008) rotate(13.297) scale(0.976 0.976)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#7f9d4b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-10.117 -53.067) rotate(-19.22) scale(1.095 1.095)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#dae27a" stroke-width="4"/>
+      </g>
+      <g transform="translate(0.983 -46.138) rotate(-2.79) scale(0.983 0.983)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#7f9d4b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-30.224 -46.523) rotate(13.028) scale(0.688 0.688)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#dae27a" stroke-width="4"/>
+      </g>
+      <g transform="translate(48.958 -106.172) rotate(-9.732) scale(0.797 0.797)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#7f9d4b" stroke-width="4"/>
+      </g>
+      <g transform="translate(4.687 -90.475) rotate(21.232) scale(1.052 1.052)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#dae27a" stroke-width="4"/>
+      </g>
+      <g transform="translate(-28.523 -50.892) rotate(-20.155) scale(0.681 0.681)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#7f9d4b" stroke-width="4"/>
+      </g>
+      <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g id="cottage_door">
+      <path d="M-51 -10 V-73 C-51 -147 51 -149 51 -73 V-10Z" fill="#579d83" stroke="#464638" stroke-width="5"/>
+      <path d="M-24 -107 V-15 M3 -123 V-15 M29 -105 V-15" fill="none" stroke="#377e70" stroke-width="4"/>
+      <ellipse cx="0" cy="-83" rx="20" ry="20" fill="#ffe398" stroke="#464638" stroke-width="4"/>
+      <path d="M0 -101 V-65 M-18 -83 H18" fill="none" stroke="#64503e" stroke-width="4"/>
+      <ellipse cx="32" cy="-44" rx="8" ry="8" fill="#f4bd54" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g id="flower_e87759">
+      <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#e87759" stroke="#464638" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+    </g>
+    <g id="plant_5">
+      <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#fff1d5" stroke="#464638" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+    </g>
+    <g id="pond_tuft">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <g transform="translate(0 0) rotate(0) scale(1 1)">
+          <path d="M-18 0 Q-21 -12 -32 -19 Q-17 -21 -9 -9 Q-14 -31 -6 -37 Q5 -28 4 -10 Q13 -26 29 -23 Q20 -13 16 0" fill="#87b958" stroke="#597d50" stroke-width="3.2"/>
+        </g>
+      </g>
+    </g>
+    <g id="stem_f4bd54">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+        <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+          <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#f4bd54" stroke="#464638" stroke-width="3"/>
+          <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+    <g id="stem_f68d6f">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+        <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+          <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#f68d6f" stroke="#464638" stroke-width="3"/>
+          <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+    <g id="stem_f9abb1">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+        <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+          <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#f9abb1" stroke="#464638" stroke-width="3"/>
+          <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+    <g id="stem_ffc754">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+        <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+          <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+          <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+        </g>
+        <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+          <path d="M-6 -7 C-9 -19 8 -18 7 -7 C18 -13 22 4 11 5 C17 16 0 20 0 10 C-9 21 -19 8 -11 3 C-22 1 -16 -13 -6 -7Z" fill="#ffc754" stroke="#464638" stroke-width="3"/>
+          <ellipse cx="0" cy="0" rx="4" ry="4" fill="#f4bd54" stroke="#64503e" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+    <g id="tuft_a8c769">
+      <g transform="translate(0 0) rotate(0) scale(1 1)">
+        <path d="M-18 0 Q-21 -12 -32 -19 Q-17 -21 -9 -9 Q-14 -31 -6 -37 Q5 -28 4 -10 Q13 -26 29 -23 Q20 -13 16 0" fill="#a8c769" stroke="#597d50" stroke-width="3.2"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="scale(.806 .812) translate(0 -165)">
+    <defs>
+      <linearGradient id="tile" x2="0" y2="1">
+        <stop offset="0.0" stop-color="#fa996a"/>
+        <stop offset="1.0" stop-color="#da6047"/>
+      </linearGradient>
+      <linearGradient id="wall" x2="0" y2="1">
+        <stop offset="0.0" stop-color="#f3cd8c"/>
+        <stop offset="0.5" stop-color="#fff0bd"/>
+        <stop offset="1.0" stop-color="#f6da9a"/>
+      </linearGradient>
+    </defs>
+    <defs>
+      <linearGradient id="hill" x2="0" y2="1">
+        <stop stop-color="#ffc48d"/>
+        <stop offset=".29" stop-color="#fff1c4"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 0H412V915H0Z" fill="url(#hill)"/>
+    <ellipse cx="67" cy="162" rx="39" ry="39" fill="#fff6cf"/>
+    <g transform="translate(30 190) rotate(0) scale(0.86)">
+      <path d="M-57 0Q-67 -6 -43 -8Q-39 -25 -23 -23C-15 -54 22 -49 24 -23Q46 -27 47 -10Q79 -4 53 1Q-2 7 -57 0Z" fill="#fff9e6"/>
+    </g>
+    <g transform="translate(374 118) rotate(0) scale(1.1)">
+      <path d="M-57 0Q-67 -6 -43 -8Q-39 -25 -23 -23C-15 -54 22 -49 24 -23Q46 -27 47 -10Q79 -4 53 1Q-2 7 -57 0Z" fill="#fff9e6"/>
+    </g>
+    <g transform="translate(186 194) rotate(0) scale(0.7)">
+      <path d="M-57 0Q-67 -6 -43 -8Q-39 -25 -23 -23C-15 -54 22 -49 24 -23Q46 -27 47 -10Q79 -4 53 1Q-2 7 -57 0Z" fill="#fff9e6"/>
+    </g>
+    <path d="M0 233Q65 175 171 213Q268 161 412 211V327H0Z" fill="#efbb72"/>
+    <path d="M0 249Q78 170 239 245Q316 217 412 234V327H0Z" fill="#dda05c"/>
+    <path d="M0 252Q155 173 269 258Q364 215 412 208V330H0Z" fill="#abb863"/>
+    <path d="M0 267Q126 188 228 256Q355 235 412 221V320H0Z" fill="#d8d56f"/>
+    <g transform="translate(-6 266) rotate(0) scale(0.36)">
+      <path d="M-59 -5 Q-26 -33 -31 -110 L-75 -178 L-36 -189 L-6 -139 L12 -242 L44 -203 L30 -121 L85 -161 L91 -132 L31 -85 Q25 -21 59 -1 Q26 5 15 -5 Q-3 13 -23 -4Z" fill="#b47c53" stroke="#464638" stroke-width="6"/>
+      <path d="M-12 -88 Q-7 -46 -19 -26 M8 -62 l0 17" fill="none" stroke="#784e38" stroke-width="5"/>
+      <g transform="translate(-52 5) rotate(0) scale(0.72 0.72)">
+        <use href="#pond_tuft"/>
+      </g>
+      <g transform="translate(-10 -99) rotate(0) scale(1.6 1.88)">
+        <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#6c984c" stroke="#464638" stroke-width="5"/>
+        <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#99bf55" stroke="none" stroke-width="5"/>
+        <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#d6df77" stroke="none" stroke-width="5"/>
+        <g transform="translate(-55.248 -54.442) rotate(-12.247) scale(0.994 0.994)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(-2.171 -84.288) rotate(14.436) scale(0.943 0.943)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-61.203 -115.874) rotate(-3.362) scale(1.026 1.026)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(37.055 -117.842) rotate(11.077) scale(0.85 0.85)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-41.372 -47.105) rotate(-23.471) scale(1.056 1.056)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(-71.259 -77.394) rotate(-5.94) scale(1.073 1.073)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-43.16 -86.341) rotate(-13.915) scale(0.663 0.663)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(-10.631 -80.814) rotate(-13.457) scale(0.755 0.755)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-42.839 -83.53) rotate(-23.926) scale(0.78 0.78)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+      </g>
+      <g transform="translate(-91 -83) rotate(0) scale(0.94 0.94)">
+        <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#6c984c" stroke="#464638" stroke-width="5"/>
+        <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#99bf55" stroke="none" stroke-width="5"/>
+        <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#d6df77" stroke="none" stroke-width="5"/>
+        <g transform="translate(41.621 -56.353) rotate(-11.919) scale(0.868 0.868)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(-74.934 -68.289) rotate(12.987) scale(0.862 0.862)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-20.145 -60.24) rotate(15.096) scale(0.773 0.773)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(32.284 -86.95) rotate(9.103) scale(0.892 0.892)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-46.631 -76.479) rotate(-11.724) scale(1.012 1.012)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(43.095 -66.573) rotate(-8.221) scale(1.03 1.03)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-61.309 -57.979) rotate(-2.739) scale(1.012 1.012)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(-61.214 -103.213) rotate(-10.441) scale(0.936 0.936)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(64.852 -73.857) rotate(7.77) scale(0.74 0.74)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+      </g>
+      <g transform="translate(93 -92) rotate(-9) scale(0.89 0.89)">
+        <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#6c984c" stroke="#464638" stroke-width="5"/>
+        <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#99bf55" stroke="none" stroke-width="5"/>
+        <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#d6df77" stroke="none" stroke-width="5"/>
+        <g transform="translate(-40.019 -77.183) rotate(5.196) scale(0.816 0.816)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(16.981 -113.085) rotate(16.873) scale(0.656 0.656)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-36.875 -100.425) rotate(-1.487) scale(1.098 1.098)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(47.96 -82.274) rotate(-17.469) scale(0.938 0.938)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(18.325 -52.897) rotate(12.063) scale(0.885 0.885)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(23.697 -113.198) rotate(4.555) scale(0.991 0.991)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-30.714 -115.674) rotate(-1.363) scale(1.039 1.039)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <g transform="translate(30.667 -52.089) rotate(21.055) scale(0.971 0.971)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#d6df77" stroke-width="4"/>
+        </g>
+        <g transform="translate(-16.94 -57.932) rotate(21.779) scale(0.85 0.85)">
+          <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#6c984c" stroke-width="4"/>
+        </g>
+        <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+      </g>
+    </g>
+    <g transform="translate(56 255) rotate(0) scale(0.35)">
+      <use href="#bush_2_2"/>
+    </g>
+    <g transform="translate(218 255) rotate(0) scale(0.35)">
+      <rect x="-20" y="-116" width="40" height="116" rx="9" fill="#d19871" stroke="#464638" stroke-width="5"/>
+      <path d="M-6 -47 v20" fill="none" stroke="#64503e" stroke-width="4"/>
+      <g transform="translate(-37 4) rotate(0) scale(0.69 0.69)">
+        <use href="#pond_tuft"/>
+      </g>
+      <g transform="translate(0 -64) rotate(0) scale(1.0 1.0)">
+        <path d="M-136 -16 Q-93 -67 -41 -167 Q4 -287 44 -171 Q72 -93 136 -17 Q125 9 66 -4 Q38 15 0 -3 Q-33 19 -68 -8 Q-115 10 -136 -16Z" fill="#598866" stroke="#464638" stroke-width="6"/>
+        <path d="M-103 -36 q14 11 27 0 M-40 -63 q16 14 31 -1 M26 -32 q14 15 32 0 M5 -113 q10 10 20 0" fill="none" stroke="#b2ce8a" stroke-width="6"/>
+      </g>
+      <g transform="translate(0 -143) rotate(0) scale(0.86 0.86)">
+        <path d="M-136 -16 Q-93 -67 -41 -167 Q4 -287 44 -171 Q72 -93 136 -17 Q125 9 66 -4 Q38 15 0 -3 Q-33 19 -68 -8 Q-115 10 -136 -16Z" fill="#699e65" stroke="#464638" stroke-width="6"/>
+        <path d="M-103 -36 q14 11 27 0 M-40 -63 q16 14 31 -1 M26 -32 q14 15 32 0 M5 -113 q10 10 20 0" fill="none" stroke="#b2ce8a" stroke-width="6"/>
+      </g>
+      <g transform="translate(0 -222) rotate(0) scale(0.72 0.72)">
+        <path d="M-136 -16 Q-93 -67 -41 -167 Q4 -287 44 -171 Q72 -93 136 -17 Q125 9 66 -4 Q38 15 0 -3 Q-33 19 -68 -8 Q-115 10 -136 -16Z" fill="#8cb967" stroke="#464638" stroke-width="6"/>
+        <path d="M-103 -36 q14 11 27 0 M-40 -63 q16 14 31 -1 M26 -32 q14 15 32 0 M5 -113 q10 10 20 0" fill="none" stroke="#b2ce8a" stroke-width="6"/>
+      </g>
+    </g>
+    <g transform="translate(234 278) rotate(0) scale(0.39)">
+      <use href="#bush_1_1"/>
+    </g>
+    <g transform="translate(403 271) rotate(0) scale(0.52)">
+      <use href="#bush_2_2"/>
+    </g>
+    <g transform="translate(176 256) rotate(0) scale(0.215)">
+      <g transform="translate(0 0) rotate(0) scale(1)">
+        <g transform="translate(0 0) rotate(0) scale(0.72 0.7)">
+          <g>
+            <path d="M-158 -30 L-155 -163 Q-138 -221 -4 -256 Q137 -221 158 -161 L163 -28 Q13 4 -158 -30Z" fill="url(#wall)" stroke="#464638" stroke-width="7"/>
+            <path d="M-154 -154 L-152 -110 Q-120 -98 -99 -116 Q-63 -95 -32 -115 Q0 -96 33 -115 Q71 -99 93 -117 Q124 -100 156 -113 L153 -164Z" fill="#d49565" stroke="none" stroke-width="5"/>
+            <path d="M-158 -44 Q0 -21 162 -45 L161 -23 Q5 10 -158 -22Z" fill="#d19871" stroke="#464638" stroke-width="5"/>
+            <g transform="translate(-102 -81) rotate(0) scale(1 1)">
+              <rect x="-32" y="-35" width="64" height="70" rx="26" fill="#fff0b4" stroke="#464638" stroke-width="5"/>
+              <rect x="-23" y="-26" width="46" height="52" rx="18" fill="#76b5ac" stroke="#464638" stroke-width="4"/>
+              <path d="M0 -24 V26 M-24 -1 H24" fill="none" stroke="#464638" stroke-width="4"/>
+              <rect x="-39" y="27" width="78" height="12" rx="6" fill="#d8b576" stroke="#464638" stroke-width="4"/>
+            </g>
+            <g transform="translate(104 -81) rotate(0) scale(1 1)">
+              <rect x="-32" y="-35" width="64" height="70" rx="26" fill="#fff0b4" stroke="#464638" stroke-width="5"/>
+              <rect x="-23" y="-26" width="46" height="52" rx="18" fill="#76b5ac" stroke="#464638" stroke-width="4"/>
+              <path d="M0 -24 V26 M-24 -1 H24" fill="none" stroke="#464638" stroke-width="4"/>
+              <rect x="-39" y="27" width="78" height="12" rx="6" fill="#d8b576" stroke="#464638" stroke-width="4"/>
+            </g>
+            <path d="M-66 -12 L-65 -73 C-64 -164 65 -165 67 -72 L68 -12Z" fill="#f4c879" stroke="#64503e" stroke-width="6"/>
+          </g>
+          <path d="M-61 -14 Q7 -19 63 -13 L74 3 Q12 15 -73 4Z" fill="#f4d3a2" stroke="#464638" stroke-width="5"/>
+          <path d="M-196 -153 C-143 -194 -122 -280 -12 -286 C94 -293 139 -211 195 -158 Q208 -138 171 -135 Q151 -127 128 -140 Q96 -117 63 -133 Q27 -112 -2 -129 Q-34 -113 -71 -134 Q-111 -118 -134 -141 Q-180 -126 -196 -153Z" fill="url(#tile)" stroke="#64503e" stroke-width="8"/>
+          <path d="M-169 -159 Q-152 -143 -128 -160 Q-100 -136 -72 -151 Q-31 -132 -2 -146 Q34 -132 61 -153 Q94 -134 126 -157 Q146 -145 164 -154" fill="none" stroke="#b9533f" stroke-width="9"/>
+          <path d="M-143 -204 q22 15 47 1 q23 16 46 5 q26 11 53 0 q26 13 51 -1 q19 11 41 -6 q20 11 42 -2 M-92 -247 q20 11 40 0 q22 12 43 1 q26 12 42 -1 q29 10 50 -4" fill="none" stroke="#a84e3e" stroke-width="5"/>
+          <path d="M-129 -212 Q-107 -240 -93 -242 M-109 -188 l-16 20 M-77 -191 l-13 20 M73 -232 l9 9 M135 -184 l6 8" fill="none" stroke="#ffbe83" stroke-width="7"/>
+          <g transform="translate(-163 0) rotate(0) scale(0.45 0.45)">
+            <use href="#bush_1_1"/>
+            <g transform="translate(-62 -64) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(-23 -88) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(43 -46) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(66 -75) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+          </g>
+          <g transform="translate(-163 5) rotate(0) scale(0.61 0.61)">
+            <g transform="translate(-72.5 -8.496) rotate(0) scale(1.035 1.035)">
+              <g transform="translate(0 0) rotate(18.837) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(-43.5 -3.555) rotate(0) scale(1.122 1.122)">
+              <g transform="translate(0 0) rotate(-5.799) scale(1 1)">
+                <use href="#stem_f9abb1"/>
+              </g>
+            </g>
+            <g transform="translate(-14.5 -6.021) rotate(0) scale(0.946 0.946)">
+              <g transform="translate(0 0) rotate(-2.66) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(14.5 7.663) rotate(0) scale(0.974 0.974)">
+              <g transform="translate(0 0) rotate(-18.917) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(43.5 3.216) rotate(0) scale(0.883 0.883)">
+              <g transform="translate(0 0) rotate(0.606) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(72.5 -9.364) rotate(0) scale(0.89 0.89)">
+              <g transform="translate(0 0) rotate(-14.13) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(-77 3) rotate(0) scale(0.8 0.8)">
+              <use href="#pond_tuft"/>
+            </g>
+            <g transform="translate(51 11) rotate(0) scale(0.66 0.66)">
+              <use href="#pond_tuft"/>
+            </g>
+          </g>
+          <g transform="translate(162 0) rotate(0) scale(0.45 0.45)">
+            <use href="#bush_0_1"/>
+            <g transform="translate(-62 -64) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(-23 -88) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(43 -46) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(66 -75) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+          </g>
+          <g transform="translate(162 5) rotate(0) scale(0.61 0.61)">
+            <g transform="translate(-72.5 -8.496) rotate(0) scale(1.035 1.035)">
+              <g transform="translate(0 0) rotate(18.837) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(-43.5 -3.555) rotate(0) scale(1.122 1.122)">
+              <g transform="translate(0 0) rotate(-5.799) scale(1 1)">
+                <use href="#stem_f9abb1"/>
+              </g>
+            </g>
+            <g transform="translate(-14.5 -6.021) rotate(0) scale(0.946 0.946)">
+              <g transform="translate(0 0) rotate(-2.66) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(14.5 7.663) rotate(0) scale(0.974 0.974)">
+              <g transform="translate(0 0) rotate(-18.917) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(43.5 3.216) rotate(0) scale(0.883 0.883)">
+              <g transform="translate(0 0) rotate(0.606) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(72.5 -9.364) rotate(0) scale(0.89 0.89)">
+              <g transform="translate(0 0) rotate(-14.13) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(-77 3) rotate(0) scale(0.8 0.8)">
+              <use href="#pond_tuft"/>
+            </g>
+            <g transform="translate(51 11) rotate(0) scale(0.66 0.66)">
+              <use href="#pond_tuft"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 0) rotate(0) scale(0.71)">
+        <use href="#cottage_door"/>
+      </g>
+    </g>
+    <g transform="translate(98 270) rotate(0) scale(0.31)">
+      <g transform="translate(0 0) rotate(0) scale(1)">
+        <g transform="translate(0 0) rotate(0) scale(0.72 0.7)">
+          <g>
+            <path d="M-158 -30 L-155 -163 Q-138 -221 -4 -256 Q137 -221 158 -161 L163 -28 Q13 4 -158 -30Z" fill="url(#wall)" stroke="#464638" stroke-width="7"/>
+            <path d="M-154 -154 L-152 -110 Q-120 -98 -99 -116 Q-63 -95 -32 -115 Q0 -96 33 -115 Q71 -99 93 -117 Q124 -100 156 -113 L153 -164Z" fill="#d49565" stroke="none" stroke-width="5"/>
+            <path d="M-158 -44 Q0 -21 162 -45 L161 -23 Q5 10 -158 -22Z" fill="#d19871" stroke="#464638" stroke-width="5"/>
+            <g transform="translate(-102 -81) rotate(0) scale(1 1)">
+              <rect x="-32" y="-35" width="64" height="70" rx="26" fill="#fff0b4" stroke="#464638" stroke-width="5"/>
+              <rect x="-23" y="-26" width="46" height="52" rx="18" fill="#76b5ac" stroke="#464638" stroke-width="4"/>
+              <path d="M0 -24 V26 M-24 -1 H24" fill="none" stroke="#464638" stroke-width="4"/>
+              <rect x="-39" y="27" width="78" height="12" rx="6" fill="#d8b576" stroke="#464638" stroke-width="4"/>
+            </g>
+            <g transform="translate(104 -81) rotate(0) scale(1 1)">
+              <rect x="-32" y="-35" width="64" height="70" rx="26" fill="#fff0b4" stroke="#464638" stroke-width="5"/>
+              <rect x="-23" y="-26" width="46" height="52" rx="18" fill="#76b5ac" stroke="#464638" stroke-width="4"/>
+              <path d="M0 -24 V26 M-24 -1 H24" fill="none" stroke="#464638" stroke-width="4"/>
+              <rect x="-39" y="27" width="78" height="12" rx="6" fill="#d8b576" stroke="#464638" stroke-width="4"/>
+            </g>
+            <path d="M-66 -12 L-65 -73 C-64 -164 65 -165 67 -72 L68 -12Z" fill="#f4c879" stroke="#64503e" stroke-width="6"/>
+          </g>
+          <path d="M-61 -14 Q7 -19 63 -13 L74 3 Q12 15 -73 4Z" fill="#f4d3a2" stroke="#464638" stroke-width="5"/>
+          <path d="M-196 -153 C-143 -194 -122 -280 -12 -286 C94 -293 139 -211 195 -158 Q208 -138 171 -135 Q151 -127 128 -140 Q96 -117 63 -133 Q27 -112 -2 -129 Q-34 -113 -71 -134 Q-111 -118 -134 -141 Q-180 -126 -196 -153Z" fill="url(#tile)" stroke="#64503e" stroke-width="8"/>
+          <path d="M-169 -159 Q-152 -143 -128 -160 Q-100 -136 -72 -151 Q-31 -132 -2 -146 Q34 -132 61 -153 Q94 -134 126 -157 Q146 -145 164 -154" fill="none" stroke="#b9533f" stroke-width="9"/>
+          <path d="M-143 -204 q22 15 47 1 q23 16 46 5 q26 11 53 0 q26 13 51 -1 q19 11 41 -6 q20 11 42 -2 M-92 -247 q20 11 40 0 q22 12 43 1 q26 12 42 -1 q29 10 50 -4" fill="none" stroke="#a84e3e" stroke-width="5"/>
+          <path d="M-129 -212 Q-107 -240 -93 -242 M-109 -188 l-16 20 M-77 -191 l-13 20 M73 -232 l9 9 M135 -184 l6 8" fill="none" stroke="#ffbe83" stroke-width="7"/>
+          <g transform="translate(-163 0) rotate(0) scale(0.45 0.45)">
+            <use href="#bush_1_1"/>
+            <g transform="translate(-62 -64) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(-23 -88) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(43 -46) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(66 -75) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+          </g>
+          <g transform="translate(-163 5) rotate(0) scale(0.61 0.61)">
+            <g transform="translate(-72.5 -8.496) rotate(0) scale(1.035 1.035)">
+              <g transform="translate(0 0) rotate(18.837) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(-43.5 -3.555) rotate(0) scale(1.122 1.122)">
+              <g transform="translate(0 0) rotate(-5.799) scale(1 1)">
+                <use href="#stem_f9abb1"/>
+              </g>
+            </g>
+            <g transform="translate(-14.5 -6.021) rotate(0) scale(0.946 0.946)">
+              <g transform="translate(0 0) rotate(-2.66) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(14.5 7.663) rotate(0) scale(0.974 0.974)">
+              <g transform="translate(0 0) rotate(-18.917) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(43.5 3.216) rotate(0) scale(0.883 0.883)">
+              <g transform="translate(0 0) rotate(0.606) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(72.5 -9.364) rotate(0) scale(0.89 0.89)">
+              <g transform="translate(0 0) rotate(-14.13) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(-77 3) rotate(0) scale(0.8 0.8)">
+              <use href="#pond_tuft"/>
+            </g>
+            <g transform="translate(51 11) rotate(0) scale(0.66 0.66)">
+              <use href="#pond_tuft"/>
+            </g>
+          </g>
+          <g transform="translate(162 0) rotate(0) scale(0.45 0.45)">
+            <use href="#bush_0_1"/>
+            <g transform="translate(-62 -64) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(-23 -88) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(43 -46) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+            <g transform="translate(66 -75) rotate(0) scale(0.82 0.82)">
+              <use href="#flower_e87759"/>
+            </g>
+          </g>
+          <g transform="translate(162 5) rotate(0) scale(0.61 0.61)">
+            <g transform="translate(-72.5 -8.496) rotate(0) scale(1.035 1.035)">
+              <g transform="translate(0 0) rotate(18.837) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(-43.5 -3.555) rotate(0) scale(1.122 1.122)">
+              <g transform="translate(0 0) rotate(-5.799) scale(1 1)">
+                <use href="#stem_f9abb1"/>
+              </g>
+            </g>
+            <g transform="translate(-14.5 -6.021) rotate(0) scale(0.946 0.946)">
+              <g transform="translate(0 0) rotate(-2.66) scale(1 1)">
+                <use href="#stem_ffc754"/>
+              </g>
+            </g>
+            <g transform="translate(14.5 7.663) rotate(0) scale(0.974 0.974)">
+              <g transform="translate(0 0) rotate(-18.917) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(43.5 3.216) rotate(0) scale(0.883 0.883)">
+              <g transform="translate(0 0) rotate(0.606) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(72.5 -9.364) rotate(0) scale(0.89 0.89)">
+              <g transform="translate(0 0) rotate(-14.13) scale(1 1)">
+                <g transform="translate(0 0) rotate(0) scale(1 1)">
+                  <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+                  <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+                    <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+                    <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+                    <use href="#plant_5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(-77 3) rotate(0) scale(0.8 0.8)">
+              <use href="#pond_tuft"/>
+            </g>
+            <g transform="translate(51 11) rotate(0) scale(0.66 0.66)">
+              <use href="#pond_tuft"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 0) rotate(0) scale(0.71)">
+        <use href="#cottage_door"/>
+      </g>
+    </g>
+    <g transform="translate(155 267) rotate(0) scale(0.217)">
+      <use href="#bush_1_1"/>
+    </g>
+    <path d="M0 276Q99 302 177 271Q325 224 412 265V915H0Z" fill="#f2c464"/>
+    <path d="M0 288Q105 307 197 279Q297 238 412 275V298L0 324Z" fill="#ffdd80"/>
+    <g transform="translate(315 268) rotate(0) scale(0.56)">
+      <path d="M-42 2L-25 -97L26 -97L43 2Z" fill="#ffedb8" stroke="#514b37" stroke-width="3"/>
+      <path d="M-26 -84L-30 -61Q6 -74 15 -62L24 1H41L26 -85Z" fill="#edbd7c"/>
+      <path d="M-38 -18L-29 -18M-25 -27H-19M25 -41H32M21 -33H26" fill="none" stroke="#d69b61" stroke-width="4"/>
+      <path d="M-13 1L-13 -24C-12 -42 13 -42 13 -25L14 1Z" fill="#478c82" stroke="#514b37" stroke-width="3"/>
+      <path d="M-6 -28V-2M5 -28V-2" fill="none" stroke="#346953" stroke-width="3"/>
+      <ellipse cx="8" cy="-15" rx="2.6" ry="2.6" fill="#ffca59"/>
+      <path d="M-38 -86Q-29 -121 0 -136Q31 -118 37 -85Q26 -79 16 -85Q7 -78 -2 -84Q-12 -79 -21 -85Q-31 -80 -38 -86Z" fill="#db6946" stroke="#514b37" stroke-width="3"/>
+      <path d="M-30 -101Q-21 -95 -12 -100Q-2 -95 7 -100Q17 -95 28 -101M17 -113Q9 -107 -1 -111Q-9 -106 -18 -112" fill="none" stroke="#b05138" stroke-width="3"/>
+      <path d="M-19 -111L-11 -119M-7 -122L-4 -124" fill="none" stroke="#ffb47f" stroke-width="4"/>
+      <path d="M0 -135L0 -150L23 -145L0 -140" fill="#e87c65" stroke="#514b37" stroke-width="3"/>
+      <g transform="translate(0 -79) rotate(33)">
+        <g transform="rotate(0)">
+          <path d="M0 0V-78L18 -79L17 -25L0 -22Z" fill="#fff1d5" stroke="#514b37" stroke-width="3"/>
+          <path d="M0 -42L17 -43M0 -62H18" fill="none" stroke="#9a5536" stroke-width="3"/>
+          <path d="M4 -26V-75" fill="none" stroke="#f4c16f" stroke-width="3.6"/>
+        </g>
+        <g transform="rotate(90)">
+          <path d="M0 0V-78L18 -79L17 -25L0 -22Z" fill="#fff1d5" stroke="#514b37" stroke-width="3"/>
+          <path d="M0 -42L17 -43M0 -62H18" fill="none" stroke="#9a5536" stroke-width="3"/>
+          <path d="M4 -26V-75" fill="none" stroke="#f4c16f" stroke-width="3.6"/>
+        </g>
+        <g transform="rotate(180)">
+          <path d="M0 0V-78L18 -79L17 -25L0 -22Z" fill="#fff1d5" stroke="#514b37" stroke-width="3"/>
+          <path d="M0 -42L17 -43M0 -62H18" fill="none" stroke="#9a5536" stroke-width="3"/>
+          <path d="M4 -26V-75" fill="none" stroke="#f4c16f" stroke-width="3.6"/>
+        </g>
+        <g transform="rotate(270)">
+          <path d="M0 0V-78L18 -79L17 -25L0 -22Z" fill="#fff1d5" stroke="#514b37" stroke-width="3"/>
+          <path d="M0 -42L17 -43M0 -62H18" fill="none" stroke="#9a5536" stroke-width="3"/>
+          <path d="M4 -26V-75" fill="none" stroke="#f4c16f" stroke-width="3.6"/>
+        </g>
+        <ellipse cx="0" cy="0" rx="10" ry="10" fill="#ffca59" stroke="#514b37" stroke-width="3"/>
+        <ellipse cx="0" cy="0" rx="4" ry="4" fill="#9a5536"/>
+      </g>
+    </g>
+    <path d="M0 294Q77 264 188 298Q291 275 412 276V915H0Z" fill="#c4d47e"/>
+    <path d="M0 312Q103 284 183 315Q311 278 412 292V354H0Z" fill="#d3df8b"/>
+    <g transform="translate(8 285) rotate(0) scale(0.41)">
+      <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#628f4f" stroke="#464638" stroke-width="5"/>
+      <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#91b955" stroke="none" stroke-width="5"/>
+      <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#bedc7b" stroke="none" stroke-width="5"/>
+      <g transform="translate(-40.019 -77.183) rotate(5.196) scale(0.816 0.816)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(16.981 -113.085) rotate(16.873) scale(0.656 0.656)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-36.875 -100.425) rotate(-1.487) scale(1.098 1.098)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(47.96 -82.274) rotate(-17.469) scale(0.938 0.938)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(18.325 -52.897) rotate(12.063) scale(0.885 0.885)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(23.697 -113.198) rotate(4.555) scale(0.991 0.991)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-30.714 -115.674) rotate(-1.363) scale(1.039 1.039)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(30.667 -52.089) rotate(21.055) scale(0.971 0.971)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-16.94 -57.932) rotate(21.779) scale(0.85 0.85)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g transform="translate(47 290) rotate(0) scale(0.22)">
+      <path d="M-92 -36 Q-125 -73 -87 -99 Q-96 -132 -55 -132 C-48 -166 13 -173 29 -140 Q78 -153 82 -108 C111 -103 121 -68 100 -49 C123 -6 62 10 40 0 Q12 21 -32 4 Q-95 12 -92 -36Z" fill="#628f4f" stroke="#464638" stroke-width="5"/>
+      <path d="M-92 -66 Q-113 -84 -85 -100 Q-90 -127 -51 -129 C-40 -164 13 -165 27 -136 Q75 -149 78 -104 Q113 -94 93 -61 Q86 -49 66 -51 Q53 -20 22 -36 Q1 -9 -37 -36 Q-82 -25 -92 -66Z" fill="#91b955" stroke="none" stroke-width="5"/>
+      <path d="M-79 -98 Q-83 -122 -48 -123 Q-27 -163 14 -136 Q5 -112 -22 -116 Q-34 -93 -59 -100 Q-66 -91 -79 -98Z" fill="#bedc7b" stroke="none" stroke-width="5"/>
+      <g transform="translate(49.13 -61.153) rotate(-12.054) scale(0.839 0.839)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(0.157 -87.63) rotate(-9.834) scale(1.003 1.003)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-4.94 -74.246) rotate(0.234) scale(1.059 1.059)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(-33.57 -61.315) rotate(-12.475) scale(0.928 0.928)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(58.733 -44.291) rotate(20.108) scale(1.015 1.015)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(-29.408 -63.263) rotate(9.199) scale(1.054 1.054)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-5.595 -110.447) rotate(5.544) scale(0.845 0.845)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <g transform="translate(59.213 -45.505) rotate(18.265) scale(0.865 0.865)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#bedc7b" stroke-width="4"/>
+      </g>
+      <g transform="translate(-36.708 -57.623) rotate(-24.298) scale(0.897 0.897)">
+        <path d="M-9 -3 q5 12 11 2 q6 9 11 -2" fill="none" stroke="#628f4f" stroke-width="4"/>
+      </g>
+      <path d="M-85 -99 q10 -7 19 -4 M28 -138 q5 5 7 14 M80 -105 q-2 10 -10 16 M-92 -35 q14 6 23 -4" fill="none" stroke="#464638" stroke-width="4"/>
+    </g>
+    <g transform="translate(391 294) rotate(0) scale(0.43)">
+      <use href="#bush_1_1"/>
+    </g>
+    <g transform="translate(351 299) rotate(0) scale(0.2)">
+      <use href="#bush_2_2"/>
+    </g>
+    <g transform="translate(35 273) rotate(0) scale(0.51)">
+      <g transform="translate(0 0) rotate(0) scale(0.78)">
+        <use href="#tuft_a8c769"/>
+      </g>
+      <g transform="translate(-21 0) rotate(-14) scale(0.64)">
+        <use href="#stem_f68d6f"/>
+      </g>
+      <g transform="translate(12 2) rotate(8) scale(0.77)">
+        <use href="#stem_ffc754"/>
+      </g>
+      <g transform="translate(-9 6) rotate(3) scale(0.9)">
+        <use href="#stem_f4bd54"/>
+      </g>
+      <g transform="translate(24 8) rotate(21) scale(0.52)">
+        <g transform="translate(0 0) rotate(0) scale(1 1)">
+          <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+          <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+            <use href="#plant_5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 13) rotate(-2) scale(0.58)">
+        <g transform="translate(0 0) rotate(0) scale(1 1)">
+          <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+          <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+            <use href="#flower_e87759"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(384 269) rotate(0) scale(0.26)">
+      <use href="#bush_1_1"/>
+    </g>
+    <g transform="translate(368 272) rotate(0) scale(0.44)">
+      <g transform="translate(0 0) rotate(0) scale(0.78)">
+        <use href="#tuft_a8c769"/>
+      </g>
+      <g transform="translate(-21 0) rotate(-14) scale(0.64)">
+        <use href="#stem_f4bd54"/>
+      </g>
+      <g transform="translate(12 2) rotate(8) scale(0.77)">
+        <g transform="translate(0 0) rotate(0) scale(1 1)">
+          <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+          <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+            <use href="#plant_5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(-9 6) rotate(3) scale(0.9)">
+        <g transform="translate(0 0) rotate(0) scale(1 1)">
+          <path d="M0 0 Q5 -24 -3 -52" fill="none" stroke="#597d50" stroke-width="4"/>
+          <g transform="translate(0 -8) rotate(0) scale(0.52 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(0 -15) rotate(0) scale(-0.5 0.52)">
+            <path d="M0 0 Q-9 -32 37 -33 Q36 3 0 0Z" fill="#87b958" stroke="#464638" stroke-width="3.6"/>
+            <path d="M1 -1 Q9 -11 21 -17" fill="none" stroke="#597d50" stroke-width="3"/>
+          </g>
+          <g transform="translate(-3 -49) rotate(0) scale(1.15 1.15)">
+            <use href="#flower_e87759"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(24 8) rotate(21) scale(0.52)">
+        <use href="#stem_f68d6f"/>
+      </g>
+      <g transform="translate(0 13) rotate(-2) scale(0.58)">
+        <use href="#stem_ffc754"/>
+      </g>
+    </g>
+  </g>
+</svg>

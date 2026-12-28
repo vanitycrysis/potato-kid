@@ -3,7 +3,7 @@ import { content } from '../content';
 import { pairKey } from '../content/validate';
 import { Game, type Command, type GameEvent } from '../sim/game';
 import { Battle, type BattleEvent, type Body, type Pair } from './battle';
-import { fight, member, pairsOf, timed, trail, watcher } from './play';
+import { fight, member, pairsOf, timed, teams, trail, trails, watcher } from './play';
 import { bagEmpty, emptyBag, noTrail, type TrailEvent } from './trails';
 import type { Find, Part, Place, TrailDef } from './types';
 
@@ -47,16 +47,25 @@ const steps = (g: Game, seconds: number) => {
 };
 
 describe('the trail’s numbers (D-131, D-137)', () => {
-  it('twelve friends of the game, foes and finds that exist, and a move for every pair among them', () => {
+  it('friends of the game, foes and finds that exist, and a move for every pair among them', () => {
     const ids = new Set(content.kids.map((k) => k.id));
     const kinds = Object.keys(T.friends);
-    expect(kinds).toHaveLength(12);
+    expect(kinds).toHaveLength(18);
     for (const k of kinds) expect(ids).toContain(k);
-    expect(T.stops).toHaveLength(12);
-    for (const s of T.stops) {
-      expect(s.foes.length).toBeLessThanOrEqual(3);
-      for (const [f, energy] of s.foes) expect(T.foes[f] && energy > 0).toBe(true);
-      if ('food' in s.find) expect(content.balance.feeding.foods.map((f) => f.id)).toContain(s.find.food);
+    const finds = trails.flatMap((t) => t.stops.flatMap((s) => Object.entries(s.find).map(([what, of]) => `${what} ${of}`)));
+    const own = finds.filter((f) => /^(piece|special) /.test(f));
+    expect(new Set(own).size).toBe(own.length);
+    for (const [i, t] of trails.entries()) {
+      expect(t.after).toBe(trails[i - 1]?.id);
+      expect(t.stops).toHaveLength(12);
+      for (const s of t.stops) {
+        expect(s.foes.length).toBeLessThanOrEqual(3);
+        for (const [f, energy] of s.foes) expect(t.foes[f] && energy > 0, f).toBe(true);
+        if ('food' in s.find) expect(content.balance.feeding.foods.map((f) => f.id)).toContain(s.find.food);
+        // A kid found nowhere else is a Special (D-139): no tier, no recipe, and no seed brings it.
+        const { find } = s;
+        if ('special' in find) expect(content.kids.find((k) => k.id === find.special), find.special).toMatchObject({ special: true });
+      }
     }
     for (const r of content.recipes) if (kinds.includes(r.a) && kinds.includes(r.b)) expect(T.moves[r.result], r.result).toBeDefined();
   });
@@ -64,6 +73,16 @@ describe('the trail’s numbers (D-131, D-137)', () => {
   it('whoever walks gets past the first five stops with a little care, and nobody is a must', () => {
     for (const team of [['plain', 'fire', 'water', 'snow'], ['wind', 'stone', 'plain', 'water'], ['jelly', 'rubber_duck', 'kite', 'chef']])
       for (let s = 0; s < 5; s++) expect(fight(team.map((k) => member(k)), s, timed, pairsOf(team)[0] ?? null).won, `${team.join('+')} at ${s + 1}`).toBe(true);
+  });
+
+  it('each trail asks about as much as the last, and more than looking on', () => {
+    const some = teams().filter((_, i) => i % 51 === 0);
+    const through = trails.map((on) => [timed, watcher].map((who) => some.filter((t) => on.stops.every((_, s) => fight(t.map((k) => member(k, 2)), s, who, pairsOf(t)[0] ?? null, on).won)).length / some.length));
+    for (const [care, none] of through) {
+      expect(care).toBeGreaterThan(0.45);
+      expect(care).toBeLessThan(0.8);
+      expect(none).toBeLessThan(0.15);
+    }
   });
 
   it('hearts and good moments both get further', () => {

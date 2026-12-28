@@ -1,6 +1,6 @@
 import { comesOut } from './weatherWords';
 import { personalityBlocks } from './kidCard';
-import { kidRig } from '../content/artData';
+import { kidRig, placeName } from '../content/artData';
 import type { Content, KidId, RecipeDef } from '../content/types';
 import { pairKey } from '../content/validate';
 import type { MapScene } from '../render/scene';
@@ -622,7 +622,7 @@ export class Dex {
     const apex = k.rare || k.special;
     const recipes = apex
       ? [
-          el('p', 'sheet-body-text dex-apex-label', `${k.rare ? 'Rare' : 'Special'} · From planting`),
+          el('p', 'sheet-body-text dex-apex-label', `${k.rare ? 'Rare' : 'Special'} · ${k.found ? `Only at ${placeName(k.found)}` : 'From planting'}`),
           el('p', 'sheet-helper', 'No fusion recipes.'),
           el('p', 'sheet-helper', 'Cannot be bought.'),
         ]

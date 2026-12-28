@@ -1,4 +1,4 @@
-import { kidRig, kidWild, mapRig, mapWild } from '../content/artData';
+import { kidRig, kidWild, mapRig, mapWild, placeName } from '../content/artData';
 import type { Content, FoodDef, KidId } from '../content/types';
 import type { MapScene } from '../render/scene';
 import type { Field, GameEvent, RejectReason } from '../sim/game';
@@ -486,7 +486,9 @@ export class KidCard {
             el('p', 'sheet-helper', 'Planting only. Cannot be bought.'),
             el('p', 'sheet-helper', 'No fusion recipes.'),
           ]
-        : kind
+        : def?.found
+          ? [el('p', 'sheet-helper', `Found only at ${placeName(def.found)}. There is only one, and it stays in the garden.`)]
+          : kind
           ? [el('p', 'sheet-helper', `Found only through planting. No fusion recipes. ${kind} kids cannot be bought.`)]
           : []),
       ...personalityBlocks(this.content, type),
@@ -642,7 +644,7 @@ export class KidCard {
           );
         }
         // Planting is for a kid on the map; a farming kid has View field instead.
-        pick.hidden = !!farm;
+        pick.hidden = !!farm || !!def?.found;
         viewField.hidden = !farm;
         if (farm && route) {
           route.node.remove();

@@ -1,5 +1,5 @@
 import { Assets, Container, Graphics, type Sprite, type Texture } from 'pixi.js';
-import type { KidRig, MapData, TrailWords, WildData } from '../content/artData';
+import type { KidRig, MapData, TrailPlace, TrailWords, WildData } from '../content/artData';
 import type { KidId } from '../content/types';
 import type { Kid } from '../sim/world';
 import { defaultBox } from '../sim/world';
@@ -7,6 +7,8 @@ import type { Battle, BattleEvent } from '../trail/battle';
 import { WAKE, type TrailEvent, type Trails } from '../trail/trails';
 import { TICK } from '../trail/battle';
 import { Lane } from './lane';
+import type { Layers, Parts } from './layers';
+import { Place } from './place';
 import { KidRigView } from './rigView';
 import { Sheet } from './sheet';
 
@@ -30,6 +32,8 @@ const WALK = 240;
 const STEPS = 1.5;
 const BODIES = ['round', 'bean', 'squat', 'tall'];
 const MOST_MARKS = 60;
+/** What each throws; the rest throw a seed. */
+const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop' };
 const REST = { friend: '#287354', foe: '#ae4e31' };
 
 /** How a friend looks out here: always the same body and face for its kind, on a button too. */
@@ -74,6 +78,12 @@ abstract class Actor {
     this.fill.position.set(-w / 2, 0);
     this.fill.roundRect(0, 0.8, w, 6.4, 3.2).fill(friend ? REST.friend : REST.foe);
     this.root.addChild(shade, this.bar, this.body);
+  }
+
+  /** Something under its feet that goes where it goes, so wide. */
+  standOn(node: Container, wide: number, drawn: { left: number; right: number }): void {
+    node.scale.set(wide / (drawn.right - drawn.left));
+    this.root.addChildAt(node, 0);
   }
 
   hideBar(): void {
@@ -192,28 +202,29 @@ class Friend extends Actor {
   }
 }
 
-type Pose = 'rest' | 'tell' | 'hit' | 'beaten';
+type Pose = 'rest' | 'tell' | 'tell_jump' | 'hit' | 'beaten';
 
 class Foe extends Actor {
-  private readonly poses: Record<Pose, Sprite>;
+  private readonly poses: Partial<Record<Pose, Container>>;
   readonly width: number;
   readonly height: number;
   pose: Pose = 'rest';
-  /** About to jump, or shut in its shell. */
+  /** About to do something, or shut in its shell; and whether it is a jump. */
   tells = false;
+  jumps = false;
   /** How high it is on its way to a landing. */
   lift = 0;
   fade = 1;
 
   constructor(
-    sheet: Sheet,
+    sheet: Bunch,
     readonly kind: string,
   ) {
     const b = sheet.bounds(`foe_${kind}_rest`);
     super(false, (b.right - b.left) * K);
     this.width = (b.right - b.left) * K;
     this.height = -b.top * K;
-    this.poses = Object.fromEntries((['rest', 'tell', 'hit', 'beaten'] as const).map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)])) as Record<Pose, Sprite>;
+    this.poses = Object.fromEntries((['rest', 'tell', 'tell_jump', 'hit', 'beaten'] as const).filter((p) => sheet.has(`foe_${kind}_${p}`)).map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)]));
     const all = new Container();
     all.scale.set(K);
     all.addChild(...Object.values(this.poses));
@@ -227,7 +238,7 @@ class Foe extends Actor {
   act(still: boolean): void {
     // Knocked, for a moment, unless its shell took it.
     const hit = !still && !this.tells && this.during('flinch', 0.17) !== null;
-    this.pose = this.down && !hit ? 'beaten' : hit ? 'hit' : this.tells ? 'tell' : 'rest';
+    this.pose = this.down && !hit ? 'beaten' : hit ? 'hit' : this.tells ? (this.jumps && this.poses.tell_jump ? 'tell_jump' : 'tell') : 'rest';
     for (const [p, s] of Object.entries(this.poses)) s.visible = p === this.pose;
     this.body.y -= this.lift;
     this.root.alpha = this.fade;
@@ -245,7 +256,9 @@ export interface TrailArt {
   /** The map's drawings: the lane is made of them. */
   sheet: Sheet;
   map: MapData;
-  parts: MapData['atlas'];
+  /** The trails' sheets: one for all, and each trail's own. */
+  parts: Record<string, MapData['atlas']>;
+  places: Record<string, TrailPlace>;
   rig: KidRig;
   wild?: WildData;
   textures: { map: Map<string, Texture>; ready: (kind: KidId) => boolean; ensure: (kind: KidId) => Promise<void> };
@@ -260,14 +273,40 @@ export interface Room {
   bottom: number;
 }
 
-const SHEET = Object.values(import.meta.glob('../../assets/trail/trail_parts.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)[0];
+const SHEETS = Object.fromEntries(Object.entries(import.meta.glob('../../assets/trail/trail_*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>).map(([path, url]) => [path.replace(/^.*trail_|\.png$/g, ''), url]));
+
+/** The two sheets a trail is drawn from: every trail's, and its own. */
+class Bunch implements Parts {
+  constructor(private readonly sheets: readonly Sheet[]) {}
+
+  has(name: string): boolean {
+    return this.sheets.some((s) => s.has(name));
+  }
+
+  sprite(name: string): Sprite {
+    return this.of(name).sprite(name);
+  }
+
+  bounds(name: string): { left: number; top: number; right: number; bottom: number } {
+    return this.of(name).bounds(name);
+  }
+
+  private of(name: string): Sheet {
+    return this.sheets.find((s) => s.has(name)) ?? this.sheets[0]!;
+  }
+}
 
 export class TrailView {
   readonly root = new Container({ label: 'trail', eventMode: 'none', visible: false });
-  private readonly lane: Lane;
+  /** What stands along the trail they are on. */
+  private scenery: Layers | null = null;
+  private readonly backdrop = new Container();
   private readonly actors = new Container({ sortableChildren: true });
   private readonly above = new Container();
-  private parts: Sheet | null = null;
+  private parts: Bunch | null = null;
+  /** The trail whose drawings are there. */
+  private place = '';
+  private readonly loaded = new Map<string, Texture>();
   private friends: Friend[] = [];
   private foes: Foe[] = [];
   private team = '';
@@ -289,8 +328,7 @@ export class TrailView {
     private readonly art: TrailArt,
     private readonly screen: () => { width: number; height: number },
   ) {
-    this.lane = new Lane(art.sheet, art.map);
-    this.root.addChild(this.lane.root, this.actors, this.above);
+    this.root.addChild(this.backdrop, this.actors, this.above);
   }
 
   get on(): boolean {
@@ -299,7 +337,7 @@ export class TrailView {
 
   /** Whether its drawings are there; until then only the lane shows. */
   get ready(): boolean {
-    return this.parts !== null && this.kinds.every((k) => this.art.textures.ready(k));
+    return this.parts !== null && this.place === this.trails.now.where && this.kinds.every((k) => this.art.textures.ready(k));
   }
 
   /** The kinds it draws now: their costumes stay loaded. */
@@ -319,8 +357,9 @@ export class TrailView {
     this.root.visible = false;
     this.clear();
     // Its drawings are only for whoever watches.
-    if (this.parts && SHEET) void Assets.unload(SHEET);
-    this.parts = null;
+    this.leave();
+    for (const id of this.loaded.keys()) void Assets.unload(SHEETS[id]!);
+    this.loaded.clear();
   }
 
   /** Where nothing of the screen's own covers the lane, in CSS px. */
@@ -333,15 +372,45 @@ export class TrailView {
     for (const e of events) if (e.type !== 'arrived' && e.type !== 'stopDone' && e.type !== 'napping' && e.type !== 'moved on') this.events.push(e);
   }
 
+  /** Nothing of a place is drawn any more. */
+  private leave(): void {
+    this.clear();
+    this.scenery?.destroy();
+    this.scenery = null;
+    this.parts = null;
+    this.place = '';
+  }
+
+  /** The drawings of the trail they are on, in the last one's place. */
+  private arrive(where: string): void {
+    this.leave();
+    for (const id of [...this.loaded.keys()])
+      if (id !== 'all' && id !== where) {
+        this.loaded.delete(id);
+        void Assets.unload(SHEETS[id]!);
+      }
+    const cut = (id: string) => new Sheet({ atlas: this.art.parts[id], names: [], under: {}, shapes: { cell: 1, of: {} } } as unknown as MapData, this.loaded.get(id)!);
+    this.parts = new Bunch(['all', where].map(cut));
+    const about = this.art.places[where];
+    this.scenery = about ? new Place(this.parts, about, `scene_${where.split('_')[0]}_`) : new Lane(this.art.sheet, this.art.map);
+    this.backdrop.addChild(this.scenery.root);
+    this.place = where;
+    [this.base, this.wasWalking] = [0, false];
+  }
+
   private load(): void {
-    if (this.loading || !this.on || !SHEET || performance.now() < this.retryAt) return;
+    if (this.loading || !this.on || performance.now() < this.retryAt) return;
     if (this.ready) return;
     this.loading = true;
-    Promise.all([this.parts ? null : Assets.load<Texture>(SHEET), ...this.kinds.map((k) => this.art.textures.ensure(k))]).then(
-      ([texture]) => {
+    const { where } = this.trails.now;
+    const needed = ['all', where].filter((id) => !this.loaded.has(id));
+    Promise.all([Promise.all(needed.map((id) => Assets.load<Texture>(SHEETS[id]!))), ...this.kinds.map((k) => this.art.textures.ensure(k))]).then(
+      ([textures]) => {
         this.loading = false;
-        if (!this.on) return void Assets.unload(SHEET!);
-        if (texture) this.parts = new Sheet({ atlas: this.art.parts, names: [], under: {}, shapes: { cell: 1, of: {} } } as unknown as MapData, texture);
+        if (!this.on) return void needed.forEach((id) => void Assets.unload(SHEETS[id]!));
+        needed.forEach((id, i) => this.loaded.set(id, (textures as Texture[])[i]!));
+        // Closed and opened again meanwhile, it may lack the other sheet: then it loads on.
+        if (this.place !== where && ['all', where].every((id) => this.loaded.has(id))) this.arrive(where);
       },
       () => {
         this.loading = false;
@@ -383,14 +452,17 @@ export class TrailView {
     if (this.wasWalking && !walking) this.base += WALK;
     this.wasWalking = walking;
     const gone = still || !walking ? 0 : WALK * smooth(clamp(into / STEPS));
-    this.lane.update(still ? 0 : this.base + gone, -ox / s, (width - ox) / s, -oy / s, (height - oy) / s);
+    this.scenery?.update(still ? 0 : this.base + gone, -ox / s, (width - ox) / s, -oy / s, (height - oy) / s);
+
+    if (this.scenery instanceof Place && !still) this.scenery.turn(this.clock);
 
     if (!this.ready) this.load();
     if (this.ready && now.team.length) {
       this.sync(walking, since);
       for (const e of this.events) this.show(e, still);
       for (const [i, f] of this.friends.entries()) {
-        f.walking = walking && !still;
+        // On something that floats they are carried along.
+        f.walking = walking && !still && !this.stand;
         f.update(dt, still, now.leg === 'fight');
         f.act(this.clock, dt, still, i % 2 ? 0.25 : 0);
       }
@@ -429,6 +501,7 @@ export class TrailView {
       this.friends = now.team.map((k, i) => {
         const f = new Friend(k, kinds, this.art.rig, this.art.textures.map, this.art.reducedMotion, this.art.wild);
         f.place(FILE[i]!);
+        this.carry(f, 92);
         this.actors.addChild(f.root);
         return f;
       });
@@ -461,6 +534,7 @@ export class TrailView {
       f.down = b.energy <= 0;
       f.tells = b.telling || b.shut > 0;
       const w = battle.warning;
+      f.jumps = w?.act.do === 'jump';
       const air = w?.act.do === 'jump' ? 0.5 : w?.act.do === 'bounce' ? 0.34 : 0;
       const left = w ? w.left - since * (1 - (b.slow?.by ?? 0)) : Infinity;
       const u = b.telling && air && left < air ? clamp(1 - left / air) : null;
@@ -468,7 +542,7 @@ export class TrailView {
       // The seed is on its way before it lands.
       if (b.telling && w?.act.do === 'throw' && left < 0.32 && w.at !== null && !this.marks.some((m) => m.node.label === 'seed')) {
         const at = this.friends[battle.bodies[w.at]!.energy > 0 ? w.at : battle.friends[0]!.id]!;
-        this.fly('mark_seed', this.side(f), battle.bouncing === null ? this.side(at) : this.side(this.friends[battle.bouncing]!), { size: 16, seconds: Math.max(0.06, left), arc: 44, label: 'seed' });
+        this.fly(this.thrown(f), this.side(f), battle.bouncing === null ? this.side(at) : this.side(this.friends[battle.bouncing]!), { size: 16, seconds: Math.max(0.06, left), arc: 44, label: 'seed' });
       }
     }
   }
@@ -486,9 +560,25 @@ export class TrailView {
       f.home = this.big(kind) ? BIG : PLACES[all.length]![i]!;
       [f.x, f.y] = f.home;
       f.fade = 0;
+      this.carry(f, Math.max(92, f.width * 1.2), f.kind);
       this.actors.addChild(f.root);
       return f;
     });
+  }
+
+  /** What everybody stands on here, if anything. */
+  private get stand(): string | null {
+    const of = this.art.places[this.place]?.stand;
+    return of ? `scene_${this.place.split('_')[0]}_${of}` : null;
+  }
+
+  private carry(a: Actor, wide: number, kind = ''): void {
+    if (!this.stand || !this.parts) return;
+    const own = `scene_${this.place.split('_')[0]}_${this.art.places[this.place]?.own?.[kind]}`;
+    if (this.parts.has(own)) {
+      const b = this.parts.bounds(own);
+      a.standOn(this.parts.sprite(own), (b.right - b.left) * K, b);
+    } else a.standOn(this.parts.sprite(this.stand), wide, this.parts.bounds(this.stand));
   }
 
   private actor(id: number): Actor | undefined {
@@ -498,6 +588,10 @@ export class TrailView {
   /** The side of a body that faces the others, where things are thrown from and land. */
   private side(a: Actor): XY {
     return a.friend ? [a.x + 30, a.y - 30] : [a.x - (a as Foe).width * 0.42, a.y - (a as Foe).height * 0.45];
+  }
+
+  private thrown(a: Actor): string {
+    return THROWN[(a as Foe).kind] ?? 'mark_seed';
   }
 
   /** What just happened, as it is seen. */
@@ -533,9 +627,19 @@ export class TrailView {
       this.pop('mark_spark', [at[0] + 6, at[1] - 14], 24, 0.36);
       return;
     }
+    if (e.type === 'popped') {
+      const f = this.actor(e.who) as Foe | undefined;
+      if (f) this.pop('mark_bubble_pop', this.middle(f), this.around(f) * 1.15, 0);
+      return;
+    }
     if (e.type !== 'hit') return;
     const [from, to] = [this.actor(e.from), this.actor(e.to)];
-    if (!from || !to) return;
+    if (!to) return;
+    if (!from) {
+      // The place itself (D-139).
+      if (e.amount > 0.5) to.move('flinch');
+      return;
+    }
     const at = this.side(to);
     const felt = e.amount > 0.5;
     if (e.cause === 'tap') {
@@ -551,7 +655,7 @@ export class TrailView {
       to.move('flinch', after + 0.18);
       this.pop('mark_pop', [at[0] - 8, at[1] - 10], 32, after + 0.18);
     } else if (e.cause === 'back') {
-      this.fly('mark_seed', this.side(from), at, { size: 16, seconds: 0.22, arc: 30 });
+      this.fly(this.thrown(to), this.side(from), at, { size: 16, seconds: 0.22, arc: 30 });
       to.move('flinch', 0.2);
       this.pop('mark_pop', [at[0] - 8, at[1] - 8], 32, 0.2);
     } else {
@@ -562,6 +666,15 @@ export class TrailView {
         if (!this.marks.some((m) => m.node.label === 'ring' && m.t < 0.02)) for (const [i, y] of [4, 13].entries()) this.grow('mark_ring', [from.x, from.y + y], (from as Foe).width * (1.05 - 0.25 * i), 0.3, 'ring');
       }
     }
+  }
+
+  /** Where a bubble round it has its middle, and how wide it is. */
+  private middle(f: Foe): XY {
+    return [f.x, f.y - f.height * 0.5 - f.lift];
+  }
+
+  private around(f: Foe): number {
+    return Math.hypot(f.width, f.height) * 1.12;
   }
 
   private healing(kind: KidId): boolean {
@@ -605,7 +718,17 @@ export class TrailView {
       stars?.children.forEach((s, i) => s.position.set(a.x + 20 * Math.cos((still ? 0 : this.clock * 4) + i * 2.1), a.y + a.top - 8 + 6 * Math.sin((still ? 0 : this.clock * 4) + i * 2.1)));
       const flake = has('flake', up && !!b.slow, () => this.part('trick_snow', 17));
       flake?.position.set(a.x + (a.friend ? 24 : (a as Foe).width * 0.5), a.y + a.top + 4);
-      const wall = has('wall', up && !!b.shield, () => this.part('mark_shield', 27));
+      const place = this.trails.def.place;
+      const round = has('round', up && !a.friend && !!b.shield && place?.do === 'bubble', () => this.part('mark_bubble', 100));
+      if (round && place?.do === 'bubble') {
+        const f = a as Foe;
+        // It closes round it, trembles a little, and thins as it is spent.
+        const share = clamp(b!.shield!.amount / place.amount);
+        round.position.set(...this.middle(f));
+        round.scale.set(this.size('mark_bubble', this.around(f)) * (0.6 + 0.4 * out(age(round))) * (still ? 1 : 1 + 0.015 * Math.sin(this.clock * 5)));
+        round.alpha = f.fade * (0.45 + 0.55 * share);
+      }
+      const wall = has('wall', up && a.friend && !!b.shield, () => this.part('mark_shield', 27));
       if (wall) {
         wall.position.set(a.x + 45, a.y - 27);
         wall.scale.set(this.size('mark_shield', 27) * (0.65 + 0.35 * age(wall)));

@@ -99,6 +99,14 @@ describe('planting and special kids (D-061, D-063)', () => {
     expect(validateContent(withChanges({ kids: [...content.kids, special] }))).toEqual([]);
   });
 
+  it('a kid there is only one of is a special, and lies at the end of the trail it names (D-139)', () => {
+    const one = { ...special, found: 'bramble_lane' };
+    expect(validateContent(withChanges({ kids: [...content.kids, one] }))).toContain('kid "special_a" must be a special found on bramble_lane');
+    const trail = structuredClone(content.trail!);
+    trail.trails[0]!.stops[11]!.find = { special: 'special_a' };
+    expect(validateContent(withChanges({ kids: [...content.kids, one], trail }))).toEqual([]);
+  });
+
   it('a special kid is tier 5 or above, in no recipe, and never from the Garden', () => {
     const low = validateContent(withChanges({ kids: [...content.kids, { ...special, tier: 4 }] }));
     expect(low).toContain('special kid "special_a" must be tier 5 or above');

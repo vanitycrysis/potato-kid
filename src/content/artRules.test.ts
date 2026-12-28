@@ -178,6 +178,6 @@ describe('GUI colours come only from ui_v2.json (D-036)', () => {
 
   it('content data carries no colours of its own', () => {
     // Its id, name and tier, and whether it's a special or a rare (D-063, D-072): nothing to draw with.
-    for (const kid of content.kids) for (const key of Object.keys(kid)) expect(['id', 'name', 'tier', 'special', 'rare']).toContain(key);
+    for (const kid of content.kids) for (const key of Object.keys(kid)) expect(['id', 'name', 'tier', 'special', 'rare', 'found']).toContain(key);
   });
 });
