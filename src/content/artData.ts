@@ -480,6 +480,20 @@ export const trailWords = pick<TrailWords>('trail_v1.json');
 export const placeName = (trail: string): string => trailWords?.places?.[trail]?.name ?? trailWords?.name ?? '';
 /** Its drawings: `all` for every trail (marks and tricks), and each trail's own, with a sheet each. */
 export const trailSheets = pick<Record<string, MapData['atlas']>>('trail_parts_v1.json');
+/** A checked cloth over the ground, drawn by the game (render/cloth.ts); its squares widen from `far` to `near`. */
+export interface TrailCloth {
+  /** The lines across, from the back edge to the front one, and the x that stays the middle. */
+  rows: number[];
+  middle: number;
+  far: number;
+  near: number;
+  /** No coloured stripe, one, and where two cross. */
+  checks: [string, string, string];
+  seam: { soft: string; line: string };
+  hem: { band: string; ink: string; threads: string };
+  /** A hot square, from its middle outward. */
+  hot: [at: string, colour: string][];
+}
 /** A trail's scenery (D-139): drawings in layers from the back to the front, which repeat after `round` units. */
 export interface TrailPlace {
   round: number;
@@ -489,6 +503,10 @@ export interface TrailPlace {
   stand?: string;
   /** Who stands on something of its own there, in the size it is drawn with itself. */
   own?: Record<string, string>;
+  /** Where the friends stand here, from the back to the front, if not where they always do. */
+  file?: [x: number, y: number][];
+  /** It lies under the last layer. */
+  cloth?: TrailCloth;
   layers: {
     speed: number;
     bands: { y: number; colour: string; uneven: number }[];

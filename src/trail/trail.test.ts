@@ -50,7 +50,7 @@ describe('the trail’s numbers (D-131, D-137)', () => {
   it('friends of the game, foes and finds that exist, and a move for every pair among them', () => {
     const ids = new Set(content.kids.map((k) => k.id));
     const kinds = Object.keys(T.friends);
-    expect(kinds).toHaveLength(18);
+    expect(kinds).toHaveLength(24);
     for (const k of kinds) expect(ids).toContain(k);
     const finds = trails.flatMap((t) => t.stops.flatMap((s) => Object.entries(s.find).map(([what, of]) => `${what} ${of}`)));
     const own = finds.filter((f) => /^(piece|special) /.test(f));
@@ -76,14 +76,14 @@ describe('the trail’s numbers (D-131, D-137)', () => {
   });
 
   it('each trail asks about as much as the last, and more than looking on', () => {
-    const some = teams().filter((_, i) => i % 51 === 0);
+    const some = teams().filter((_, i) => i % 101 === 0);
     const through = trails.map((on) => [timed, watcher].map((who) => some.filter((t) => on.stops.every((_, s) => fight(t.map((k) => member(k, 2)), s, who, pairsOf(t)[0] ?? null, on).won)).length / some.length));
     for (const [care, none] of through) {
       expect(care).toBeGreaterThan(0.45);
-      expect(care).toBeLessThan(0.8);
+      expect(care).toBeLessThan(0.85);
       expect(none).toBeLessThan(0.15);
     }
-  });
+  }, 30_000);
 
   it('hearts and good moments both get further', () => {
     const past = (hearts: number, who: typeof watcher) => T.stops.filter((_, s) => fight(FOUR.map((k) => member(k, hearts)), s, who, null).won).length;

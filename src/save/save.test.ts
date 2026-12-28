@@ -820,10 +820,10 @@ describe('schema 15: Accordion Kid leaves the game (D-123)', () => {
     expect(new Game(content, options, 1, done).step([])).toContainEqual({ type: 'earned', potatokens: last.potatokens, reason: 'milestone' });
   });
 
-  it('is gone from the content: never sprouted, not in the Dex, 105 kids to find', () => {
+  it('is gone from the content: never sprouted, not in the Dex, 106 kids to find', () => {
     expect(content.kids.some((k) => k.id === 'accordion')).toBe(false);
-    expect(content.kids).toHaveLength(105);
-    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(105);
+    expect(content.kids).toHaveLength(106);
+    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(106);
   });
 });
 
@@ -1037,14 +1037,14 @@ describe('schema 26: several trails (D-139)', () => {
   });
 });
 
-describe('schema 27: Lily Pad Kid (D-139)', () => {
-  it('a save of before is the same after; one that has met them is not for an older build', async () => {
+describe('schemas 27 and 28: Lily Pad Kid and Toast Kid (D-139)', () => {
+  it.each([['lily_pad', 26], ['toast', 27]])('a save of before %s is the same after; one that has met them is not for an older build', async (kid, before) => {
     const now = newGame().persisted();
     const storage = new TestStorage();
-    storage.data.set('slotA', encode(26, 4, 1, now));
+    storage.data.set('slotA', encode(before, 4, 1, now));
     expect((await new SaveManager(storage, content).load()).state).toEqual(now);
-    storage.data.set('slotA', encode(SAVE_SCHEMA, 5, 1, { ...now, trail: { ...now.trail, bag: { ...now.trail.bag, specials: ['lily_pad'] } } }));
-    const older = await new SaveManager(storage, content, { schema: 26 }).load();
+    storage.data.set('slotA', encode(SAVE_SCHEMA, 5, 1, { ...now, trail: { ...now.trail, bag: { ...now.trail.bag, specials: [kid] } } }));
+    const older = await new SaveManager(storage, content, { schema: before }).load();
     expect(older.mode).toBe('readOnly');
   });
 });

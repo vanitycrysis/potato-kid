@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-98 -157 196 161" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-27 -42L-45 -3H-59M5 -38L-1 -3H-15M27 -42L45 -3H59" fill="none" stroke="#464638" stroke-width="6"/>
+  <g transform="translate(0 -5)">
+    <ellipse cx="53" cy="-53" rx="38" ry="32" fill="#925676" stroke="#464638" stroke-width="5.1"/>
+    <path d="M57 -73Q69 -73 75 -63" fill="none" stroke="#e5a7ab" stroke-width="6"/>
+    <ellipse cx="1" cy="-47" rx="27" ry="20" fill="#b86859" stroke="#464638" stroke-width="5.1"/>
+  </g>
+  <path d="M-7 -50Q-6 -70 15 -92" fill="none" stroke="#464638" stroke-width="6.3"/>
+  <ellipse cx="15" cy="-88" rx="6.7" ry="6.7" fill="#464638"/>
+  <path d="M11 -50Q26 -61 53 -74" fill="none" stroke="#464638" stroke-width="6.3"/>
+  <ellipse cx="53" cy="-70" rx="6.7" ry="6.7" fill="#464638"/>
+  <g transform="translate(44 -105) rotate(25)">
+    <path d="M-30 -12C-46 -36 -20 -44 0 -38C20 -46 46 -34 30 -12V20Q30 26 24 26H-24Q-30 26 -30 20Z" fill="#a65932" stroke="#464638" stroke-width="5.2"/>
+    <path d="M-20 -14C-34 -32 -10 -32 0 -26C14 -32 34 -30 20 -14V16H-20Z" fill="#ffecba"/>
+  </g>
+  <g transform="translate(-55 -59) rotate(10)">
+    <path d="M-16 -22Q-26 -50 -38 -46M10 -22Q8 -55 -4 -58" fill="none" stroke="#464638" stroke-width="5"/>
+    <ellipse cx="-38" cy="-46" rx="5" ry="5" fill="#464638"/>
+    <ellipse cx="-4" cy="-58" rx="5" ry="5" fill="#464638"/>
+    <path d="M-36 0C-36 -46 34 -50 36 -2Q40 32 0 30Q-36 32 -36 0Z" fill="#e87c65" stroke="#464638" stroke-width="5.2"/>
+    <g transform="translate(-4 -2)">
+      <g transform="translate(-16 0)">
+        <g transform="scale(1 1)">
+          <path d="M-5 -6L4 0L-5 5" fill="none" stroke="#464638" stroke-width="4.2"/>
+        </g>
+      </g>
+      <g transform="translate(16 0)">
+        <g transform="scale(-1 1)">
+          <path d="M-5 -6L4 0L-5 5" fill="none" stroke="#464638" stroke-width="4.2"/>
+        </g>
+      </g>
+      <path d="M-5 11Q0 6 6 11" fill="none" stroke="#464638" stroke-width="3.8"/>
+    </g>
+  </g>
+</svg>

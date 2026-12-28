@@ -771,6 +771,14 @@
         "idea": "A little wooden jetty with a blue sign showing a dragonfly with four pale wings."
       }
     },
+    "toast": {
+      "line": "I saved you the end tent. You can see the sunrise from there.",
+      "story": "Toast Kid pitched a little tent for a beetle. In the morning the roof was gone. On the plate was a note in tiny writing. “Thank you for breakfast in bed.”",
+      "keepsake": {
+        "name": "Toast tent",
+        "idea": "Two pieces of toast pitched together on a green plate, with a red pennant on the ridge."
+      }
+    },
     "postcard": {
       "line": "I leave the best corner for the stamp. You like the ones with birds.",
       "story": "Postcard Kid sent a view of the lane to the house next door. It came back with a tiny face drawn in an upstairs window. For the price of another stamp Postcard Kid added a hand waving from the road.",

@@ -33,7 +33,9 @@ const STEPS = 1.5;
 const BODIES = ['round', 'bean', 'squat', 'tall'];
 const MOST_MARKS = 60;
 /** What each throws; the rest throw a seed. */
-const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop' };
+const THROWN: Readonly<Record<string, string>> = { dart: 'mark_drop', admiral: 'mark_scoop', crumb: 'mark_slice' };
+/** What each pours; the rest pour water. */
+const POURED: Readonly<Record<string, string>> = { maple: 'mark_syrup' };
 const REST = { friend: '#287354', foe: '#ae4e31' };
 
 /** How a friend looks out here: always the same body and face for its kind, on a button too. */
@@ -208,6 +210,9 @@ class Foe extends Actor {
   private readonly poses: Partial<Record<Pose, Container>>;
   readonly width: number;
   readonly height: number;
+  /** Where it begins on the side of the friends, and how high it is in each pose. */
+  readonly left: number;
+  private readonly tall: Partial<Record<Pose, number>>;
   pose: Pose = 'rest';
   /** About to do something, or shut in its shell; and whether it is a jump. */
   tells = false;
@@ -224,7 +229,10 @@ class Foe extends Actor {
     super(false, (b.right - b.left) * K);
     this.width = (b.right - b.left) * K;
     this.height = -b.top * K;
-    this.poses = Object.fromEntries((['rest', 'tell', 'tell_jump', 'hit', 'beaten'] as const).filter((p) => sheet.has(`foe_${kind}_${p}`)).map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)]));
+    this.left = b.left * K;
+    const drawn = (['rest', 'tell', 'tell_jump', 'hit', 'beaten'] as const).filter((p) => sheet.has(`foe_${kind}_${p}`));
+    this.tall = Object.fromEntries(drawn.map((p) => [p, -sheet.bounds(`foe_${kind}_${p}`).top * K]));
+    this.poses = Object.fromEntries(drawn.map((p) => [p, sheet.sprite(`foe_${kind}_${p}`)]));
     const all = new Container();
     all.scale.set(K);
     all.addChild(...Object.values(this.poses));
@@ -232,7 +240,7 @@ class Foe extends Actor {
   }
 
   get top(): number {
-    return -this.height;
+    return -(this.tall[this.pose] ?? this.height);
   }
 
   act(still: boolean): void {
@@ -301,6 +309,8 @@ export class TrailView {
   /** What stands along the trail they are on. */
   private scenery: Layers | null = null;
   private readonly backdrop = new Container();
+  /** What lies on the ground under them all. */
+  private readonly below = new Container();
   private readonly actors = new Container({ sortableChildren: true });
   private readonly above = new Container();
   private parts: Bunch | null = null;
@@ -328,7 +338,7 @@ export class TrailView {
     private readonly art: TrailArt,
     private readonly screen: () => { width: number; height: number },
   ) {
-    this.root.addChild(this.backdrop, this.actors, this.above);
+    this.root.addChild(this.backdrop, this.below, this.actors, this.above);
   }
 
   get on(): boolean {
@@ -392,7 +402,7 @@ export class TrailView {
     const cut = (id: string) => new Sheet({ atlas: this.art.parts[id], names: [], under: {}, shapes: { cell: 1, of: {} } } as unknown as MapData, this.loaded.get(id)!);
     this.parts = new Bunch(['all', where].map(cut));
     const about = this.art.places[where];
-    this.scenery = about ? new Place(this.parts, about, `scene_${where.split('_')[0]}_`) : new Lane(this.art.sheet, this.art.map);
+    this.scenery = about ? new Place(this.parts, about, `scene_${where.split('_')[0]}_`, WALK) : new Lane(this.art.sheet, this.art.map);
     this.backdrop.addChild(this.scenery.root);
     this.place = where;
     [this.base, this.wasWalking] = [0, false];
@@ -468,12 +478,13 @@ export class TrailView {
       }
       for (const f of this.foes) {
         // They stand by the way: as the friends come nearer, so do they.
-        if (walking && !still) f.x = f.home[0] + WALK - gone;
+        if (walking && !still) f.x = f.home[0] + (WALK - gone) * (this.scenery instanceof Place ? this.scenery.pace(f.home[1]) : 1);
         f.fade = walking && !still ? clamp(into / 0.3) : f.fade + (1 - f.fade) * (1 - Math.exp(-dt * 10));
         f.update(dt, still, now.leg === 'fight');
         f.act(still);
       }
       this.badges(still);
+      this.warm(still);
     }
     this.events.length = 0;
     for (let i = this.marks.length - 1; i >= 0; i--) {
@@ -489,6 +500,21 @@ export class TrailView {
     }
   }
 
+  /** The squares that are about to puff glow, more and more (D-139). */
+  private warm(still: boolean): void {
+    const cloth = this.scenery instanceof Place ? this.scenery.cloth : null;
+    if (!cloth) return;
+    const { battle } = this.trails;
+    const place = this.trails.def.place;
+    const hot = battle && !battle.over ? battle.heat : null;
+    if (!hot || place?.do !== 'squares') return cloth.heat([], 0);
+    const u = clamp(1 - hot.left / place.tell);
+    cloth.heat(
+      hot.slots.map((i) => this.friends[i]!.home),
+      still ? 0.9 : clamp(u * 6) * (0.7 + 0.3 * u + (u > 0.6 ? 0.08 * Math.sin(this.clock * 16) : 0)),
+    );
+  }
+
   /** The friends and the others as the game has them now. */
   private sync(walking: boolean, since: number): void {
     const now = this.trails.now;
@@ -500,7 +526,7 @@ export class TrailView {
       this.team = team;
       this.friends = now.team.map((k, i) => {
         const f = new Friend(k, kinds, this.art.rig, this.art.textures.map, this.art.reducedMotion, this.art.wild);
-        f.place(FILE[i]!);
+        f.place((this.art.places[now.where]?.file ?? FILE)[i]!);
         this.carry(f, 92);
         this.actors.addChild(f.root);
         return f;
@@ -585,9 +611,9 @@ export class TrailView {
     return id < 4 ? this.friends[id] : this.foes[id - 4];
   }
 
-  /** The side of a body that faces the others, where things are thrown from and land. */
+  /** The side of a body that faces the others, where things are thrown from and land: beside its face, not on it. */
   private side(a: Actor): XY {
-    return a.friend ? [a.x + 30, a.y - 30] : [a.x - (a as Foe).width * 0.42, a.y - (a as Foe).height * 0.45];
+    return a.friend ? [a.x + 30, a.y - 30] : [a.x + (a as Foe).left + 2, a.y - (a as Foe).height * 0.28];
   }
 
   private thrown(a: Actor): string {
@@ -623,7 +649,7 @@ export class TrailView {
       const from = this.actor(e.from);
       if (!to || !from || e.amount <= 0) return;
       const at: XY = to.friend ? [to.x + 27, to.y - 8] : this.side(to);
-      this.fly(to.friend ? 'trick_' + (this.spotted && this.healing(this.spotted.kind) ? this.spotted.kind : 'water') : 'trick_water', this.side(from), at, { size: 22, seconds: 0.28, after: to.friend ? 0.12 : 0, arc: 22 });
+      this.fly(to.friend ? 'trick_' + (this.spotted && this.healing(this.spotted.kind) ? this.spotted.kind : 'water') : (POURED[(from as Foe).kind] ?? 'trick_water'), this.side(from), at, { size: 22, seconds: 0.28, after: to.friend ? 0.12 : 0, arc: 22 });
       this.pop('mark_spark', [at[0] + 6, at[1] - 14], 24, 0.36);
       return;
     }
@@ -632,11 +658,18 @@ export class TrailView {
       if (f) this.pop('mark_bubble_pop', this.middle(f), this.around(f) * 1.15, 0);
       return;
     }
+    if (e.type === 'puff') {
+      for (const i of e.slots) {
+        const f = this.friends[i];
+        if (f) this.pop('mark_puff_hot', [f.x, f.y - 2], 116, 0, this.below);
+      }
+      return;
+    }
     if (e.type !== 'hit') return;
     const [from, to] = [this.actor(e.from), this.actor(e.to)];
     if (!to) return;
     if (!from) {
-      // The place itself (D-139).
+      // The place itself (D-139): its puff is an event of its own.
       if (e.amount > 0.5) to.move('flinch');
       return;
     }
@@ -728,6 +761,17 @@ export class TrailView {
         round.scale.set(this.size('mark_bubble', this.around(f)) * (0.6 + 0.4 * out(age(round))) * (still ? 1 : 1 + 0.015 * Math.sin(this.clock * 5)));
         round.alpha = f.fade * (0.45 + 0.55 * share);
       }
+      // Two curls of steam rise beside whoever stands on a hot square.
+      const steam = has('steam', a.friend && !!battle?.heat?.slots.includes(id) && !battle.over, () => {
+        const c = new Container();
+        c.addChild(this.part('mark_steam', 26), this.part('mark_steam', 26));
+        return c;
+      });
+      steam?.children.forEach((s, i) => {
+        s.position.set(a.x + (i ? 41 : -39), a.y - 6 - (still ? 0 : 4 + 4 * Math.sin(this.clock * 4 + i * 2)));
+        // A shield stands on that side.
+        s.alpha = i && b?.shield ? 0 : age(steam);
+      });
       const wall = has('wall', up && a.friend && !!b.shield, () => this.part('mark_shield', 27));
       if (wall) {
         wall.position.set(a.x + 45, a.y - 27);
@@ -765,12 +809,12 @@ export class TrailView {
     return s;
   }
 
-  private mark(name: string, width: number, seconds: number, after: number, draw: (s: Sprite, u: number) => void, label = ''): void {
+  private mark(name: string, width: number, seconds: number, after: number, draw: (s: Sprite, u: number) => void, label = '', on = this.above): void {
     if (this.marks.length >= MOST_MARKS) return;
     const s = this.part(name, width);
     s.visible = false;
     s.label = label;
-    this.above.addChild(s);
+    on.addChild(s);
     this.marks.push({ node: s, t: -after, seconds, draw: (u) => draw(s, u) });
   }
 
@@ -780,14 +824,14 @@ export class TrailView {
     this.mark(name, o.size, o.seconds, o.after ?? 0, (s, u) => s.position.set(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u - o.arc * 4 * u * (1 - u)), o.label);
   }
 
-  private pop(name: string, at: XY, size: number, after: number): void {
+  private pop(name: string, at: XY, size: number, after: number, on = this.above): void {
     const k = this.size(name, size);
     if (this.art.reducedMotion) return;
     this.mark(name, size, 0.2, after, (s, u) => {
       s.position.set(at[0], at[1]);
       s.scale.set(k * (0.6 + 0.5 * out(u)));
       s.alpha = 1 - clamp((u - 0.6) / 0.4);
-    });
+    }, '', on);
   }
 
   private grow(name: string, at: XY, size: number, seconds: number, label = ''): void {

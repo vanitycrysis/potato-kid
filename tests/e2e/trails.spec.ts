@@ -277,6 +277,22 @@ test('the next trail opens with the last stop of the one before; they go over wh
   expect(errors).toEqual([]);
 });
 
+test('on Toast Hill two squares grow hot under the friends, and it is said (D-139)', async ({ page }) => {
+  test.setTimeout(PLAYED);
+  const errors = await start(page);
+  const none = { food: {}, materials: 0, clues: 0, seeds: 0, pieces: [], kids: [], specials: [] };
+  const all = { done: 12, stop: 0, tries: 0, again: 0, lucky: 0, bag: none };
+  // Just before the first two warm up: 11.2 seconds in, two of them told.
+  await walking(page, { where: 'toast_hill', rest: { bramble_lane: all, lily_steps: all }, team: ['water', 'fire', 'plain', 'stone'], pair: null, done: 0, stop: 0, leg: 'fight', ticks: 88, hearts: [0, 0, 0, 0], taps: [] });
+  await openLane(page, 'toast_hill');
+  await page_(page, 'Toast Hill').getByRole('button', { name: 'Watch' }).click();
+  await expect(page.locator('.trail-title')).toContainText('Toast Hill');
+  await expect(page.locator('.trail-cue')).toContainText('Two hot squares!', { timeout: FOUGHT });
+  await expect(page.locator('.trail-cue')).toHaveClass(/is-warning/);
+  await expect.poll(async () => (await trail(page)).shown?.friends.length).toBe(4);
+  expect(errors).toEqual([]);
+});
+
 test('the friend at the end of Lily Steps comes home from that trail’s own bag (D-139)', async ({ page }) => {
   const errors = await start(page);
   const bag = { food: {}, materials: 0, clues: 0, seeds: 0, pieces: [], kids: [], specials: ['lily_pad'] };

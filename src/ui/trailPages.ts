@@ -184,7 +184,7 @@ export class TrailPages {
       sheet.body.replaceChildren(
         el('p', 'trail-one', this.c.oneTeam!),
         el('div', 'trail-cards', ...cards),
-        el('div', 'trail-who', el('h3', 'trail-heading', out ? fill(this.c.outAt!, { place: placeName(now.where) }) : this.c.coming!), out ? this.lineup(now.team) : el('p', '', this.c.chooseNote!)),
+        el('div', 'trail-who', el('h3', 'trail-heading', out ? fill(this.c.outAt!, { place: placeName(now.where) }) : this.c.coming!), out ? this.lineup(now.team, 56) : el('p', '', this.c.chooseNote!)),
       );
       sheet.footer.replaceChildren(
         ...(out && !bagEmpty(now.bag) ? [this.button(this.c.open!, 'ui-link trail-change', () => this.bag(launcher, 'page', now.where))] : []),
@@ -324,7 +324,7 @@ export class TrailPages {
     return [
       el('p', 'trail-text', words?.about ?? this.c.route!),
       this.banner(where, 'trail-place-banner'),
-      ...(words?.twist ? [el('div', 'trail-twist', el('i', ''), el('p', '', words.twist))] : []),
+      ...(words?.twist ? [el('div', 'trail-twist', icon(`icon_twist_${where}`), el('p', '', words.twist))] : []),
       map,
       ...pieces,
       ...(now.seeds > 0 ? [el('div', 'trail-ahead is-seed', el('span', 'trail-ahead-picture', this.prize({ seed: true }, 34)), el('span', '', this.c.nextPlot!))] : []),

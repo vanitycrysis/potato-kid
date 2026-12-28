@@ -161,13 +161,21 @@ await small('fx_plant_ready', [['plot', 0, 0], ['plot_foot', 0, 0], ['ripe', 0, 
 const inside = (file) => readFileSync(file, 'utf8').replace(/^[^]*?<svg([^>]*)>/, (_, a) => `<g${(a.match(/ (fill|stroke[\w-]*)="[^"]*"/g) ?? []).join('')}>`).replace(/<\/svg>\s*$/, '</g>');
 const { trails } = JSON.parse(readFileSync('src/content/trail.json', 'utf8'));
 // Far, soft things without a line need no more; nor do the large ones in front.
-const soft = /_(hill|bank|sun|cloud|willow|lime|bush|islet|foam|glint|star|ripple|ring)$/;
+const soft = /_(hill|bank|sun|cloud|willow|lime|bush|islet|foam|glint|star|ripple|ring|ridge|field|gold|meadow|green)$/;
+// Nor what a place shows only small: as sharp as its largest there asks for.
+const largest = {};
+for (const [id, place] of Object.entries(JSON.parse(readFileSync('art/data/trail_places_v1.json', 'utf8')).places))
+  for (const t of place.layers.flatMap((l) => l.things)) {
+    const name = `scene_${id.split('_')[0]}_${t.part}`;
+    largest[name] = Math.max(largest[name] ?? 0, t.scale);
+  }
+const fine = (name) => Math.min(soft.test(name) ? 1.1 : 1.9, 2.4 * (largest[name] ?? 1));
 const places = Object.fromEntries([['all', {}], ...trails.map((t) => [t.id, {}])]);
 for (const f of readdirSync('art/src/trail').sort()) {
   const [what, who] = f.slice(0, -4).split('_');
   const of = what === 'mark' ? 'all' : trails.find((t) => (what === 'foe' ? who in t.foes : t.id.startsWith(`${who}_`)))?.id;
   // Drawn, but not in the game yet.
-  if (of) places[of][f.slice(0, -4)] = { svg: inside(`art/src/trail/${f}`), scale: { mark: 1.4, foe: 1.1, scene: soft.test(f.slice(0, -4)) ? 1.1 : 1.9 }[what] };
+  if (of) places[of][f.slice(0, -4)] = { svg: inside(`art/src/trail/${f}`), scale: { mark: 1.4, foe: 1.1, scene: fine(f.slice(0, -4)) }[what] };
 }
 const walkers = Object.keys(JSON.parse(readFileSync('src/content/trail.json', 'utf8')).friends);
 for (const f of readdirSync('art/src/ui').sort()) if (f.startsWith('icon_trick_') && walkers.includes(f.slice(11, -4))) places.all[f.slice(5, -4)] = { svg: `<g transform="translate(-24 -24)">${inside(`art/src/ui/${f}`)}</g>`, scale: 2.4 };

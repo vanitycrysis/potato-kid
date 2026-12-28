@@ -193,6 +193,8 @@ export function migrations(content: Content): Record<number, Migration> {
     },
     // Schema 27 (D-139): Lily Pad Kid. Nothing changes; a build that doesn't know them must refuse the save.
     26: (state) => state,
+    // Schema 28 (D-139): Toast Kid, in the same way.
+    27: (state) => state,
   };
 }
 

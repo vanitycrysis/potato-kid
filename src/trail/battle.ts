@@ -169,13 +169,26 @@ export class Battle {
     return !this.over && !!b?.friend && b.energy > 0 && this.charged(i) >= 1 - EPS;
   }
 
+  /** In how many real seconds the warning lands: its own clock runs slower while whoever gathers itself is slowed. */
+  landsIn(): number {
+    const { left } = this.warning ?? { left: Infinity };
+    const each = this.foes.filter((f) => f.telling).map((f) => {
+      const pace = this.speed(f);
+      const slowed = f.slow?.left ?? 0;
+      return left <= slowed * pace ? left / pace : slowed + left - slowed * pace;
+    });
+    return Math.min(Infinity, ...each);
+  }
+
   /**
    * How what gathers itself now goes, if a friend's trick goes off as soon as it can before it lands,
    * or nobody's (null). It is played out on a copy, so advice is what is so, not a rule of thumb.
+   * `heat`: the same of the hot squares, until they puff.
    */
-  ahead(friend: number | null): Ahead | null {
-    const w = this.warning;
+  ahead(friend: number | null, heat = false): Ahead | null {
+    const w = heat ? this.heat : this.warning;
     if (!w || this.over) return null;
+    const cause: Cause = heat ? 'heat' : this.warning!.act.do;
     const { def, ...rest } = this;
     const b = Object.assign(Object.create(Battle.prototype) as Battle, structuredClone(rest), { def });
     const tellers = this.foes.filter((f) => f.telling).map((f) => f.id);
@@ -184,8 +197,9 @@ export class Battle {
     const seen: BattleEvent[] = [];
     let used = false;
     // Until it has landed or was stopped, however long that takes whoever is slowed.
-    const coming = b.warning;
-    for (let i = 0; i < LONGEST && b.warning === coming && !b.over; i++) {
+    const next = () => (heat ? b.heat : b.warning);
+    const coming = next();
+    for (let i = 0; i < LONGEST && next() === coming && !b.over; i++) {
       const now = !used && friend !== null && b.ready(friend);
       if (now) used = true;
       seen.push(...b.step(now ? [friend] : []));
@@ -193,7 +207,7 @@ export class Battle {
     const sum = (of: (e: BattleEvent) => number) => seen.reduce((n, e) => n + of(e), 0);
     return {
       used,
-      harm: sum((e) => (e.type === 'hit' && e.cause === w.act.do ? e.amount : 0)),
+      harm: sum((e) => (e.type === 'hit' && e.cause === cause ? e.amount : 0)),
       poured: sum((e) => (e.type === 'heal' && e.from >= this.bodies.findIndex((x) => !x.friend) ? e.amount : 0)),
       eased: sum((e) => (e.type === 'heal' && e.from === friend ? e.amount : 0)),
       struck: seen.some((e) => e.type === 'hit' && e.cause === 'trick' && tellers.includes(e.to)),
