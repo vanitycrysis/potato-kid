@@ -820,10 +820,10 @@ describe('schema 15: Accordion Kid leaves the game (D-123)', () => {
     expect(new Game(content, options, 1, done).step([])).toContainEqual({ type: 'earned', potatokens: last.potatokens, reason: 'milestone' });
   });
 
-  it('is gone from the content: never sprouted, not in the Dex, 105 kids to find', () => {
+  it('is gone from the content: never sprouted, not in the Dex, 106 kids to find', () => {
     expect(content.kids.some((k) => k.id === 'accordion')).toBe(false);
-    expect(content.kids).toHaveLength(105);
-    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(105);
+    expect(content.kids).toHaveLength(106);
+    expect(content.balance.economy.dexMilestones.at(-1)!.kids).toBe(106);
   });
 });
 

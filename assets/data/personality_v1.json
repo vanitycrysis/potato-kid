@@ -651,6 +651,14 @@
       "hates": "sticky little footprints all over the deck.",
       "hobbies": "Counting passengers by their feet and dividing by six."
     },
+    "toast": {
+      "description": "Eats the crusts first. Cuts the rest into triangles and props them up in pairs. By the end of breakfast there’s a campsite on the plate.",
+      "favouriteFood": "berry_jam",
+      "likes": "a spoonful of jam with one whole berry in it.",
+      "hatedFood": "soup",
+      "hates": "watching a perfectly good crust go soggy.",
+      "hobbies": "Listening for the first crunch at a quiet breakfast."
+    },
     "postcard": {
       "description": "Collects broad postcards and thinks a nice afternoon is always worth writing about. Even a familiar path gets a card if the light is good.",
       "favouriteFood": "berry_jam",
