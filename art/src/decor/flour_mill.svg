@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -238 240 244" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-70 -6L-42 -150H43L70 -6Z" fill="#fff1d5" stroke="#464638" stroke-width="4.7"/>
+  <path d="M34 -130L21 -9H66L44 -130Z" fill="#e8b372"/>
+  <path d="M-59 -124Q-47 -186 0 -194Q47 -184 60 -124Z" fill="#e87c65" stroke="#464638" stroke-width="4.7"/>
+  <path d="M-23 -6V-44Q0 -77 23 -44V-6Z" fill="#478c82" stroke="#464638" stroke-width="4.7"/>
+  <g transform="translate(0 -129) rotate(31)">
+    <g transform="rotate(0)">
+      <path d="M0 0V-95" fill="none" stroke="#464638" stroke-width="7"/>
+      <path d="M0 -96H28L27 -33H0Z" fill="#ffca59" stroke="#464638" stroke-width="4.7"/>
+      <path d="M1 -64H26" fill="none" stroke="#a76342" stroke-width="4.5"/>
+      <path d="M11 -87V-76" fill="none" stroke="#fffdf0" stroke-width="5"/>
+    </g>
+    <g transform="rotate(90)">
+      <path d="M0 0V-95" fill="none" stroke="#464638" stroke-width="7"/>
+      <path d="M0 -96H28L27 -33H0Z" fill="#ffca59" stroke="#464638" stroke-width="4.7"/>
+      <path d="M1 -64H26" fill="none" stroke="#a76342" stroke-width="4.5"/>
+      <path d="M11 -87V-76" fill="none" stroke="#fffdf0" stroke-width="5"/>
+    </g>
+    <g transform="rotate(180)">
+      <path d="M0 0V-95" fill="none" stroke="#464638" stroke-width="7"/>
+      <path d="M0 -96H28L27 -33H0Z" fill="#ffca59" stroke="#464638" stroke-width="4.7"/>
+      <path d="M1 -64H26" fill="none" stroke="#a76342" stroke-width="4.5"/>
+      <path d="M11 -87V-76" fill="none" stroke="#fffdf0" stroke-width="5"/>
+    </g>
+    <g transform="rotate(270)">
+      <path d="M0 0V-95" fill="none" stroke="#464638" stroke-width="7"/>
+      <path d="M0 -96H28L27 -33H0Z" fill="#ffca59" stroke="#464638" stroke-width="4.7"/>
+      <path d="M1 -64H26" fill="none" stroke="#a76342" stroke-width="4.5"/>
+      <path d="M11 -87V-76" fill="none" stroke="#fffdf0" stroke-width="5"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="16" ry="16" fill="#e8b372" stroke="#464638" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="6" ry="6" fill="#935031"/>
+  </g>
+  <g transform="translate(-68 -4)">
+    <g transform="scale(1.08)">
+      <path d="M0 0Q-23 1 -28 -21Q-6 -22 0 0Q2 -25 26 -27Q24 -3 0 0Z" fill="#97c769" stroke="#464638" stroke-width="4"/>
+    </g>
+  </g>
+  <g transform="translate(68 -4)">
+    <g transform="scale(1.14)">
+      <path d="M0 0Q-23 1 -28 -21Q-6 -22 0 0Q2 -25 26 -27Q24 -3 0 0Z" fill="#97c769" stroke="#464638" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

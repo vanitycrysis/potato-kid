@@ -161,6 +161,23 @@ export const wildHabits = {
     };
   }),
 
+  /** Pop straight up. The butter lifts, then squishes down as two crumbs bounce off the crust. */
+  toast: bake(2.5, (t, i) => {
+    const squeeze = keys([[0, 0], [6, 1, 'in'], [8, 0, 'out'], [14, 0], [16, 0.8], [20, -0.16], [25, 0]])(i);
+    return {
+      sx: 1 + 0.045 * squeeze, sy: 1 - 0.115 * squeeze,
+      y: keys([[0, 0], [7, 0], [11, -20, 'out'], [15, 0, 'in']])(i),
+      body: steps([[0, 'stand'], [4, 'tuck'], [8, 'pop'], [15, 'land'], [18, 'tuck'], [21, 'stand']])(i),
+      face: i === 6 || i === 7 || i === 16 ? 'blink' : 'inherit',
+      marks: [
+        fly('steam', undefined, i, 8, 14, 79, -23, -15, -53, { s0: 0.7, s1: 0.36, behind: true }),
+        fly('steam', undefined, i, 13, 14, 174, -12, 12, -58, { s0: 0.7, s1: 0.4, behind: true }),
+        cast('crumb', [undefined, 46, 204], i - 15, 9, -44, 21, { size: 0.63, arc: 16, spin: -130 }),
+        cast('crumb', [undefined, 211, 204], i - 15, 10, 45, 21, { size: 0.71, arc: 21, spin: 155 }),
+      ],
+    };
+  }),
+
   /** Postcard Kid: a breeze catches it; it flutters, slides a step, and is set straight again. */
   postcard: bake(2.6, (t) => {
     const gust = keys([[0, 0], [0.3, 0, 'out'], [0.6, 1, 'out'], [1.5, 1], [2.0, 0, 'inOut']])(t);

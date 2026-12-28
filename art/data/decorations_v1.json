@@ -215,6 +215,60 @@
       "solid": [-118, -77, 125, 0],
       "seats": []
     },
+    "crumb_seesaw": {
+      "name": "Crumb seesaw",
+      "shadow": [0, -6, 69, 13],
+      "solid": [-63, -37, 65, 0],
+      "seats": []
+    },
+    "bread_bin": {
+      "name": "Bread bin",
+      "shadow": [0, -10, 99, 20],
+      "solid": [-90, -59, 90, 0],
+      "seats": []
+    },
+    "jam_swing": {
+      "name": "Jam swing",
+      "shadow": [0, -7, 116, 15],
+      "solid": [-102, -39, 102, 0],
+      "seats": []
+    },
+    "sun_kite": {
+      "name": "Sun kite",
+      "shadow": [3, -6, 44, 12],
+      "solid": [-29, -27, 32, 0],
+      "seats": []
+    },
+    "honey_pump": {
+      "name": "Honey pump",
+      "shadow": [0, -9, 104, 17],
+      "solid": [-97, -46, 97, 0],
+      "seats": []
+    },
+    "bun_cushion": {
+      "name": "Bun cushion",
+      "shadow": [0, -18, 126, 25],
+      "solid": [-110, -117, 110, 0],
+      "seats": [[0, -81]]
+    },
+    "butter_bell": {
+      "name": "Butter bell",
+      "shadow": [0, -21, 104, 24],
+      "solid": [-95, -58, 95, 0],
+      "seats": []
+    },
+    "wheat_arch": {
+      "name": "Wheat arch",
+      "shadow": [0, -7, 107, 16],
+      "solid": [-91, -36, 91, 0],
+      "seats": []
+    },
+    "flour_mill": {
+      "name": "Flour mill",
+      "shadow": [0, -8, 101, 19],
+      "solid": [-76, -55, 76, 0],
+      "seats": []
+    },
     "keepsake_watermelon": {
       "name": "Melon ferry",
       "shadow": [0, -6, 44, 11],
@@ -789,6 +843,12 @@
       "name": "Ferry stop",
       "shadow": [0, -7, 66, 14],
       "solid": [-62, -48, 62, 0],
+      "seats": []
+    },
+    "keepsake_toast": {
+      "name": "Toast tent",
+      "shadow": [0, -13, 78, 16],
+      "solid": [-71, -43, 71, 0],
       "seats": []
     },
     "keepsake_postcard": {
