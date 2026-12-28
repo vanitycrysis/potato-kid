@@ -37,7 +37,7 @@ export function coming(battle: Battle): { heat: boolean; left: number; tell: num
   const place = battle.def.place;
   const act = warning && battle.foes.some((f) => f.telling) ? { heat: false, left: warning.left, tell: warning.act.tell } : null;
   if (!heat || place?.do !== 'squares' || !hotOnes(battle)) return act;
-  return act && act.left <= heat.left ? act : { heat: true, left: heat.left, tell: place.tell };
+  return act && battle.landsIn() <= heat.left ? act : { heat: true, left: heat.left, tell: place.tell };
 }
 
 /** How many who are awake stand on a hot square. */

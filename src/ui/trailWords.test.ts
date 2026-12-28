@@ -125,6 +125,29 @@ describe('the trail’s words (D-137)', () => {
     expect(adviceLine(own, covered)).toBe(bothCovered);
   });
 
+  it('warns of the squares first when a slowed foe lands after them (Codex review, #187)', () => {
+    const toast = defs.find((d) => d.place?.do === 'squares')!;
+    const battle = new Battle(toast, team(['plain', 'fire', 'stone', 'snow']), 11, null);
+    while (!battle.warning || !battle.heat) {
+      for (const b of battle.friends) Object.assign(b, { charge: 0, energy: b.most });
+      battle.step([]);
+    }
+    [battle.warning.left, battle.heat.left] = [0.9, 1.1];
+    expect(coming(battle)!.heat).toBe(false);
+    battle.foes[0]!.slow = { by: 0.45, left: 5 };
+    expect(battle.landsIn()).toBeCloseTo(0.9 / 0.55);
+    expect(coming(battle)!.heat).toBe(true);
+    // Slowed for only a moment more, it is there first after all.
+    battle.foes[0]!.slow = { by: 0.45, left: 0.2 };
+    expect(battle.landsIn()).toBeCloseTo(0.99);
+    expect(coming(battle)!.heat).toBe(false);
+    // And that is when it does land.
+    const { warning } = battle;
+    const from = battle.time;
+    while (battle.warning === warning) battle.step([]);
+    expect(battle.time - from).toBeCloseTo(1, 1);
+  });
+
   it('still says what helps when whoever gathers itself is slowed (Codex review, #186)', () => {
     const lily = defs[1]!;
     const battle = new Battle(lily, team(['plain', 'fire', 'stone', 'snow']), 11, null);

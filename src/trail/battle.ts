@@ -169,6 +169,17 @@ export class Battle {
     return !this.over && !!b?.friend && b.energy > 0 && this.charged(i) >= 1 - EPS;
   }
 
+  /** In how many real seconds the warning lands: its own clock runs slower while whoever gathers itself is slowed. */
+  landsIn(): number {
+    const { left } = this.warning ?? { left: Infinity };
+    const each = this.foes.filter((f) => f.telling).map((f) => {
+      const pace = this.speed(f);
+      const slowed = f.slow?.left ?? 0;
+      return left <= slowed * pace ? left / pace : slowed + left - slowed * pace;
+    });
+    return Math.min(Infinity, ...each);
+  }
+
   /**
    * How what gathers itself now goes, if a friend's trick goes off as soon as it can before it lands,
    * or nobody's (null). It is played out on a copy, so advice is what is so, not a rule of thumb.
