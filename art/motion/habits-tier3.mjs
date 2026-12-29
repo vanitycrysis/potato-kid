@@ -194,17 +194,33 @@ export const tier3 = {
     return pose;
   }),
 
-  /** Test the hammer's weight with a short lift, then inspect the polished edge. */
+  /** A pair of blows on the near edge. The handle swings towards us, seen end-on at contact. */
   blacksmith: bake(2.4, (t, i) => {
     const hammer = part('blacksmith', 'front_hammer');
-    const lift = keys([[0, 0], [4, -0.3], [8, 1, 'out'], [11, 0.65], [16, 1], [20, 1], [24, -0.1], [27, 0]])(i);
+    const handle = part('blacksmith', 'front_handle');
+    const lift = keys([[0, 0], [2, -0.18], [5, 1, 'out'], [6, 1], [8, 0], [13, 0.82, 'out'], [14, 0.82], [16, 0], [21, 0.38, 'out'], [25, -0.12], [28, 0]])(i);
+    const age = i - (i < 16 ? 8 : 16);
+    const blow = age === 0 || age === 1;
+    const turn = keys([[6, 0], [7, 1], [10, 1], [12, 0], [14, 0], [15, 1], [18, 1], [21, 0]])(i);
+    const dip = keys([[0, 0], [6, -0.03], [8, 0.06, 'in'], [13, -0.02, 'out'], [14, -0.02], [16, 0.06, 'in'], [21, -0.02, 'out'], [28, 0]])(i);
+    // The lower corner of the striking face lands on the anvil. Cast from that same
+    // corner at full compression so the sparks stay put as the kid springs back.
+    const head = { about: [163, 95], x: 20, y: 76, sx: 0.7, sy: 0.72, rot: 28 };
+    const rise = -17 * lift;
     const pose = {
-      ...stretch(1 + 0.038 * lift), rot: -2 * lift, pivotY: MID,
-      parts: { [hammer]: { about: [204, 165], y: -12 * lift, rot: -2 * lift } },
+      sy: 1 - dip, face: blow ? 'blink' : 'inherit',
+      parts: {
+        [handle]: blow ? { about: [213, 120], x: -9, y: 52, rot: -28, sy: 0.4 }
+          : { y: rise, about: [213, 166], sy: 1 - 0.32 * turn, rot: 5 * turn },
+        [hammer]: blow ? head
+          : { about: [163, 95], x: 33 * turn, y: rise + 23 * turn, sx: 1 - 0.44 * turn, sy: 1 - 0.14 * turn },
+      },
     };
-    const flash = span(i, 13, 9);
-    pose.marks = [flash >= 0 && mark('spark', ...onPart(pose, hammer, 181 + 47 * flash, 39 + 6 * flash),
-      { s: 0.7 * Math.sin(Math.PI * flash), rot: 70 * flash, a: Math.min(1, 5 * flash, 5 * (1 - flash)) })];
+    const edge = onPart({ sy: 0.94, parts: { [hammer]: head } }, hammer, ...head.about);
+    pose.marks = [
+      cast('spark', edge, age, 6, -75, 27, { size: 0.62, grow: -0.23, arc: 7, spin: 70 }),
+      cast('spark', edge, age, 5, 67, -34, { size: 0.56, grow: -0.22, spin: -60 }),
+    ];
     return pose;
   }),
 
