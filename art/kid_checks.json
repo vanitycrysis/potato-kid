@@ -47,6 +47,7 @@
   },
   "released": {},
   "joined": {
+    "blacksmith": [["kid_blacksmith_front_handle", "kid_blacksmith_front_hammer"]],
     "flashlight": [["kid_flashlight_back_beam", "kid_flashlight_front_torch"]],
     "dandelion": [["kid_dandelion_front_clock", "kid_dandelion_front_fluff"]],
     "mushroom": [["kid_mushroom_front_stem", "kid_mushroom_front_cap"]],
@@ -94,6 +95,7 @@
     "umbrella": [["kid_umbrella_front_handle", "kid_umbrella_front_canopy"]]
   },
   "mounted": {
+    "blacksmith": ["kid_blacksmith_front_hammer"],
     "flashlight": ["kid_flashlight_back_beam"]
   }
 }

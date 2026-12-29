@@ -512,3 +512,7 @@ At the owner's request, Claude put back the 21 kids of TEMPLATE-REDRAW batches 1
 ## STAR-LINE (2026-12-25)
 
 At the owner's request, Claude removed the highlight stroke from Star's body (`kid_body_wildstar_stand.svg`). Nothing else in the drawing changed.
+
+## Blacksmith (2026-12-29, D-140)
+
+ChatGPT/Codex adapted the horned anvil and cross-peen hammer from its Blacksmith sketch 01. The shared arm holds the bare handle. The hammer head and handle move separately for two strikes on the near edge of the anvil, with the existing spark mark at contact. The project scripts baked the habit and exported the sprites and sidecars. No external artwork was used.
