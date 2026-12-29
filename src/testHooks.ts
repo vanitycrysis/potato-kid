@@ -81,6 +81,8 @@ declare global {
       drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
       /** Fusion parents still on screen, on their way together (D-101). */
       ghosts?: () => number;
+      /** Drawings of kids left on the map that belong to no kid there (owner, D-140). */
+      strays?: () => number;
       /** Only with `?debug=1`: suspend, then resume as if `awayMs` passed; resolves after the save. */
       debugAway?: (awayMs: number) => Promise<void>;
       /** Only with `?debug=1`: sends a UI command straight to the sim (refusal tests). */
@@ -258,6 +260,7 @@ export function installTestHooks(deps: TestHookDeps): void {
           birds: () => scene.birdsShown,
           drawnOf: (kidId: number) => scene.drawnOf(kidId),
           ghosts: () => scene.ghostCount,
+          strays: () => scene.strayCount,
           debugAway: async (awayMs: number) => {
             scene.suspend();
             deps.setLastOffline(scene.resume(scene.game.state.accountedUntil + awayMs));

@@ -22,6 +22,11 @@ export class StepView {
     private readonly boxOf: (type: KidId) => Box,
   ) {}
 
+  /** Test hook: what the kid there is drawn in. */
+  get kidDrawn(): Container | null {
+    return this.now?.view.root ?? null;
+  }
+
   /** Who is seen there, and its middle and sides in world units. */
   get shown(): { type: KidId; x: number; y: number; half: number; k: number; face: { x: number; y: number } } | null {
     const n = this.now;
