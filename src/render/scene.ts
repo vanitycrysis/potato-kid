@@ -922,6 +922,14 @@ export class MapScene {
     return this.ghosts.length;
   }
 
+  /** Debug hook (`?debug=1`): only the kids are drawn, on plain paper, so nothing covers one in a review capture. */
+  debugPlainGround(): void {
+    this.app.renderer.background.color = '#f4efe2';
+    for (const c of this.app.stage.children) if (c !== this.camera) c.renderable = false;
+    for (const c of this.camera.children) if (c !== this.kidLayer) c.renderable = false;
+    for (const c of this.kidLayer.children) if (c.label !== KID) c.renderable = false;
+  }
+
   /** Test hook: how many kids are drawn on the map that no longer are, or are drawn twice. */
   get strayCount(): number {
     const own = new Set<unknown>(this.ghosts.flatMap((g) => [g.view.root, g.view.under]));

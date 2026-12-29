@@ -79,6 +79,8 @@ declare global {
       debugPose?: (kidId: number, clip: string | null, t?: number) => void;
       /** What a kid's view draws now: its clip's offset, scale and rotation, body and face frames, marks. */
       drawnOf?: (kidId: number) => { body: string; face: string; offset: [number, number]; scale: [number, number]; rotation: number; faceAt: [number, number]; parts: number; marks: number; depth: number; underDepth: number | null; poseMissing: boolean } | undefined;
+      /** Only the kids are drawn, on plain paper (review captures). */
+      debugPlainGround?: () => void;
       /** Fusion parents still on screen, on their way together (D-101). */
       ghosts?: () => number;
       /** Drawings of kids left on the map that belong to no kid there (owner, D-140). */
@@ -259,6 +261,7 @@ export function installTestHooks(deps: TestHookDeps): void {
           debugPose: (kidId: number, clip: string | null, t?: number) => scene.debugPose(kidId, clip, t),
           birds: () => scene.birdsShown,
           drawnOf: (kidId: number) => scene.drawnOf(kidId),
+          debugPlainGround: () => scene.debugPlainGround(),
           ghosts: () => scene.ghostCount,
           strays: () => scene.strayCount,
           debugAway: async (awayMs: number) => {

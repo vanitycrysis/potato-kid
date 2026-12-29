@@ -56,6 +56,8 @@ New tools: `npm run art:kids` checks in every clip frame, on every body, that he
 
 **The owner has played build `-d`** (2026-12-29): fun, with two notes (D-140; word for word in `.review/kit/owner-notes-2026-12-29.md`). STUCK-KIDS, kids left drawn after fusing unseen, is fixed (#189). BLACKSMITH is redrawn (#190): behind an anvil, a hammer in its hand (`art/review/redraws/blacksmith.png`). **The owner has the build with both,** `potato-kid-2026-12-29-a.apk` (`main` at 343879bb). **Next: their notes on it.** They have not yet said how the trick buttons feel, how hard the two new trails are, or how smoothly Toast Hill runs.
 
+The review captures (`review.spec`, `motion.spec`) show the kids on plain paper now (CAPTURE-GROUND): on Applebrook, bushes had covered some of the frames.
+
 For a blind reading of sketches, a subagent of Claude's is not blind: it is started with the project's notes. A Codex task without `--write`, in an empty folder that holds only the grey sheet, is.
 
 `.review/soak.spec.ts` (not tracked; `npx playwright test -c .review/soak.config.ts` after `npm run build`) plays at random for 40 seconds, four times side by side, and looks for drawings left without a kid.
