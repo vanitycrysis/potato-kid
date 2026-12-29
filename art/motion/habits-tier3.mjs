@@ -205,12 +205,12 @@ export const tier3 = {
     const dip = keys([[0, 0], [6, -0.03], [8, 0.06, 'in'], [13, -0.02, 'out'], [14, -0.02], [16, 0.06, 'in'], [21, -0.02, 'out'], [28, 0]])(i);
     // The lower corner of the striking face lands on the anvil. Cast from that same
     // corner at full compression so the sparks stay put as the kid springs back.
-    const head = { about: [163, 95], x: 9, y: 78, sx: 0.86, sy: 0.56, rot: -6 };
+    const head = { about: [163, 95], x: 20, y: 76, sx: 0.7, sy: 0.72, rot: 28 };
     const rise = -17 * lift;
     const pose = {
       sy: 1 - dip, face: blow ? 'blink' : 'inherit',
       parts: {
-        [handle]: blow ? { about: [213, 120], x: -7, y: 45, rot: -43, sy: 0.255 }
+        [handle]: blow ? { about: [213, 120], x: -9, y: 52, rot: -28, sy: 0.4 }
           : { y: rise, about: [213, 166], sy: 1 - 0.32 * turn, rot: 5 * turn },
         [hammer]: blow ? head
           : { about: [163, 95], x: 33 * turn, y: rise + 23 * turn, sx: 1 - 0.44 * turn, sy: 1 - 0.14 * turn },
@@ -218,7 +218,7 @@ export const tier3 = {
     };
     const edge = onPart({ sy: 0.94, parts: { [hammer]: head } }, hammer, ...head.about);
     pose.marks = [
-      cast('spark', edge, age, 6, -75, 27, { size: 0.68, grow: -0.26, arc: 13, spin: 70 }),
+      cast('spark', edge, age, 6, -75, 27, { size: 0.62, grow: -0.23, arc: 7, spin: 70 }),
       cast('spark', edge, age, 5, 67, -34, { size: 0.56, grow: -0.22, spin: -60 }),
     ];
     return pose;

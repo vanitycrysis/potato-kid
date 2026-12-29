@@ -30728,13 +30728,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_handle": {
               "offsetPx": [
-                -7,
-                45
+                -9,
+                52
               ],
-              "rotationDeg": -43,
+              "rotationDeg": -28,
               "scale": [
                 1,
-                0.255
+                0.4
               ],
               "pivotPx": [
                 213,
@@ -30743,13 +30743,13 @@
             },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                9,
-                78
+                20,
+                76
               ],
-              "rotationDeg": -6,
+              "rotationDeg": 28,
               "scale": [
-                0.86,
-                0.56
+                0.7,
+                0.72
               ],
               "pivotPx": [
                 163,
@@ -30761,17 +30761,17 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -25,
-                -1.8
+                -14,
+                -3.7
               ],
-              "scale": 0.68,
+              "scale": 0.62,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                -25,
-                -1.8
+                -14,
+                -3.7
               ],
               "scale": 0.56,
               "anchor": "hand_right"
@@ -30790,13 +30790,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_handle": {
               "offsetPx": [
-                -7,
-                45
+                -9,
+                52
               ],
-              "rotationDeg": -43,
+              "rotationDeg": -28,
               "scale": [
                 1,
-                0.255
+                0.4
               ],
               "pivotPx": [
                 213,
@@ -30805,13 +30805,13 @@
             },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                9,
-                78
+                20,
+                76
               ],
-              "rotationDeg": -6,
+              "rotationDeg": 28,
               "scale": [
-                0.86,
-                0.56
+                0.7,
+                0.72
               ],
               "pivotPx": [
                 163,
@@ -30823,18 +30823,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -37.5,
-                -4.5
+                -26.5,
+                -3.1
               ],
               "rotationDeg": 11.7,
-              "scale": 0.637,
+              "scale": 0.582,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                -11.6,
-                -8.6
+                -0.6,
+                -10.5
               ],
               "rotationDeg": -12,
               "scale": 0.516,
@@ -30886,18 +30886,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -50,
-                -4.3
+                -39,
+                -0.9
               ],
               "rotationDeg": 23.3,
-              "scale": 0.593,
+              "scale": 0.543,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                1.8,
-                -15.4
+                12.8,
+                -17.3
               ],
               "rotationDeg": -24,
               "scale": 0.472,
@@ -30949,18 +30949,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -62.5,
-                -1.3
+                -51.5,
+                2.8
               ],
               "rotationDeg": 35,
-              "scale": 0.55,
+              "scale": 0.505,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                15.2,
-                -22.2
+                26.2,
+                -24.1
               ],
               "rotationDeg": -36,
               "scale": 0.428,
@@ -30995,18 +30995,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -75,
-                4.7
+                -64,
+                8.1
               ],
               "rotationDeg": 46.7,
-              "scale": 0.507,
+              "scale": 0.467,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                28.6,
-                -29
+                39.6,
+                -30.9
               ],
               "rotationDeg": -48,
               "scale": 0.384,
@@ -31042,11 +31042,11 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -87.5,
-                13.5
+                -76.5,
+                14.9
               ],
               "rotationDeg": 58.3,
-              "scale": 0.463,
+              "scale": 0.428,
               "opacity": 0.5,
               "anchor": "hand_right"
             }
@@ -31123,13 +31123,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_handle": {
               "offsetPx": [
-                -7,
-                45
+                -9,
+                52
               ],
-              "rotationDeg": -43,
+              "rotationDeg": -28,
               "scale": [
                 1,
-                0.255
+                0.4
               ],
               "pivotPx": [
                 213,
@@ -31138,13 +31138,13 @@
             },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                9,
-                78
+                20,
+                76
               ],
-              "rotationDeg": -6,
+              "rotationDeg": 28,
               "scale": [
-                0.86,
-                0.56
+                0.7,
+                0.72
               ],
               "pivotPx": [
                 163,
@@ -31156,17 +31156,17 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -25,
-                -1.8
+                -14,
+                -3.7
               ],
-              "scale": 0.68,
+              "scale": 0.62,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                -25,
-                -1.8
+                -14,
+                -3.7
               ],
               "scale": 0.56,
               "anchor": "hand_right"
@@ -31185,13 +31185,13 @@
           "componentTransforms": {
             "kid_blacksmith_front_handle": {
               "offsetPx": [
-                -7,
-                45
+                -9,
+                52
               ],
-              "rotationDeg": -43,
+              "rotationDeg": -28,
               "scale": [
                 1,
-                0.255
+                0.4
               ],
               "pivotPx": [
                 213,
@@ -31200,13 +31200,13 @@
             },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                9,
-                78
+                20,
+                76
               ],
-              "rotationDeg": -6,
+              "rotationDeg": 28,
               "scale": [
-                0.86,
-                0.56
+                0.7,
+                0.72
               ],
               "pivotPx": [
                 163,
@@ -31218,18 +31218,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -37.5,
-                -4.5
+                -26.5,
+                -3.1
               ],
               "rotationDeg": 11.7,
-              "scale": 0.637,
+              "scale": 0.582,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                -11.6,
-                -8.6
+                -0.6,
+                -10.5
               ],
               "rotationDeg": -12,
               "scale": 0.516,
@@ -31281,18 +31281,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -50,
-                -4.3
+                -39,
+                -0.9
               ],
               "rotationDeg": 23.3,
-              "scale": 0.593,
+              "scale": 0.543,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                1.8,
-                -15.4
+                12.8,
+                -17.3
               ],
               "rotationDeg": -24,
               "scale": 0.472,
@@ -31344,18 +31344,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -62.5,
-                -1.3
+                -51.5,
+                2.8
               ],
               "rotationDeg": 35,
-              "scale": 0.55,
+              "scale": 0.505,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                15.2,
-                -22.2
+                26.2,
+                -24.1
               ],
               "rotationDeg": -36,
               "scale": 0.428,
@@ -31407,18 +31407,18 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -75,
-                4.7
+                -64,
+                8.1
               ],
               "rotationDeg": 46.7,
-              "scale": 0.507,
+              "scale": 0.467,
               "anchor": "hand_right"
             },
             {
               "asset": "fx_mark_spark",
               "at": [
-                28.6,
-                -29
+                39.6,
+                -30.9
               ],
               "rotationDeg": -48,
               "scale": 0.384,
@@ -31454,11 +31454,11 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -87.5,
-                13.5
+                -76.5,
+                14.9
               ],
               "rotationDeg": 58.3,
-              "scale": 0.463,
+              "scale": 0.428,
               "opacity": 0.5,
               "anchor": "hand_right"
             }
