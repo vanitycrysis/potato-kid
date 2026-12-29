@@ -5270,13 +5270,69 @@
       "status": "final",
       "components": [
         {
+          "asset": "kid_blacksmith_front_anvil",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "torso",
+          "sourcePivot": [
+            106,
+            152
+          ],
+          "fitByBody": {
+            "round": [
+              0.8,
+              0.83
+            ],
+            "tall": [
+              0.67,
+              0.89
+            ],
+            "squat": [
+              0.932,
+              0.659
+            ],
+            "bean": [
+              0.81,
+              0.78
+            ]
+          }
+        },
+        {
+          "asset": "kid_blacksmith_front_handle",
+          "status": "final",
+          "layer": "front",
+          "attachTo": "hand_right",
+          "sourcePivot": [
+            198,
+            179
+          ],
+          "fitByBody": {
+            "round": [
+              1.08,
+              1
+            ],
+            "tall": [
+              1.1,
+              1.024
+            ],
+            "squat": [
+              1.16,
+              0.952
+            ],
+            "bean": [
+              1.08,
+              0.988
+            ]
+          }
+        },
+        {
           "asset": "kid_blacksmith_front_hammer",
           "status": "final",
           "layer": "front",
           "attachTo": "hand_right",
           "sourcePivot": [
             199,
-            172
+            179
           ],
           "fitByBody": {
             "round": [
@@ -5284,16 +5340,16 @@
               1
             ],
             "tall": [
-              1.08,
-              1
+              1,
+              1.024
             ],
             "squat": [
-              0.92,
-              1
+              0.89,
+              0.952
             ],
             "bean": [
-              1.12,
-              1
+              1,
+              0.988
             ]
           }
         }

@@ -30535,26 +30535,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              -0.1,
-              0
-            ],
-            "rotationDeg": 0.1,
             "scale": [
-              1.001,
-              0.999
+              1,
+              1.002
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                1.5
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                0.5
-              ],
-              "rotationDeg": 0.1,
-              "pivotPx": [
-                204,
-                165
+                1.5
               ]
             }
           }
@@ -30563,26 +30559,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              -0.4,
-              0
-            ],
-            "rotationDeg": 0.3,
             "scale": [
-              1.004,
-              0.994
+              1,
+              1.007
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                3.1
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                1.8
-              ],
-              "rotationDeg": 0.3,
-              "pivotPx": [
-                204,
-                165
+                3.1
               ]
             }
           }
@@ -30591,110 +30583,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              -0.8,
-              0
-            ],
-            "rotationDeg": 0.5,
             "scale": [
-              1.007,
-              0.99
+              1,
+              1.015
             ]
           },
           "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
+            "kid_blacksmith_front_handle": {
               "offsetPx": [
                 0,
-                3.2
-              ],
-              "rotationDeg": 0.5,
-              "pivotPx": [
-                204,
-                165
+                -8.1
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.9,
-              0
-            ],
-            "rotationDeg": 0.6,
-            "scale": [
-              1.008,
-              0.989
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                3.6
-              ],
-              "rotationDeg": 0.6,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              0.8,
-              0
-            ],
-            "rotationDeg": -0.5,
-            "scale": [
-              0.993,
-              1.01
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -3.2
-              ],
-              "rotationDeg": -0.5,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2,
-              0
-            ],
-            "rotationDeg": -1.3,
-            "scale": [
-              0.982,
-              1.026
-            ]
-          },
-          "componentTransforms": {
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
                 -8.1
-              ],
-              "rotationDeg": -1.3,
-              "pivotPx": [
-                204,
-                165
               ]
             }
           }
@@ -30703,26 +30607,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              2.7,
-              0
-            ],
-            "rotationDeg": -1.8,
             "scale": [
-              0.976,
-              1.035
+              1,
+              1.023
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -14.8
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                -11
-              ],
-              "rotationDeg": -1.8,
-              "pivotPx": [
-                204,
-                165
+                -14.8
               ]
             }
           }
@@ -30731,82 +30631,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
             "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.7,
-              0
-            ],
-            "rotationDeg": -1.8,
-            "scale": [
-              0.975,
-              1.035
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -11.1
-              ],
-              "rotationDeg": -1.8,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.2,
-              0
-            ],
-            "rotationDeg": -1.5,
-            "scale": [
-              0.981,
+              1,
               1.028
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -17
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                -8.7
-              ],
-              "rotationDeg": -1.5,
-              "pivotPx": [
-                204,
-                165
+                -17
               ]
             }
           }
@@ -30815,26 +30655,22 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              1.9,
-              0
-            ],
-            "rotationDeg": -1.3,
             "scale": [
-              0.983,
-              1.025
+              1,
+              1.03
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -17
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                -7.8
-              ],
-              "rotationDeg": -1.3,
-              "pivotPx": [
-                204,
-                165
+                -17
               ]
             }
           }
@@ -30843,82 +30679,81 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              2,
-              0
-            ],
-            "rotationDeg": -1.4,
             "scale": [
-              0.982,
-              1.026
+              1,
+              1.008
             ]
           },
           "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
+            "kid_blacksmith_front_handle": {
               "offsetPx": [
                 0,
-                -8.1
+                -8.5
               ],
-              "rotationDeg": -1.4,
+              "rotationDeg": 5,
+              "scale": [
+                1,
+                0.68
+              ],
               "pivotPx": [
-                204,
-                165
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                33,
+                14.5
+              ],
+              "scale": [
+                0.56,
+                0.86
+              ],
+              "pivotPx": [
+                163,
+                95
               ]
             }
           }
         },
         {
           "bodyFrame": "stand",
-          "faceState": "inherit",
+          "faceState": "blink",
           "rig": {
-            "offsetPx": [
-              2.3,
-              0
-            ],
-            "rotationDeg": -1.5,
             "scale": [
-              0.98,
-              1.029
+              1,
+              0.94
             ]
           },
           "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
+            "kid_blacksmith_front_handle": {
               "offsetPx": [
-                0,
-                -9.1
+                -7,
+                45
               ],
-              "rotationDeg": -1.5,
+              "rotationDeg": -43,
+              "scale": [
+                1,
+                0.255
+              ],
               "pivotPx": [
-                204,
-                165
+                213,
+                120
               ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.6,
-              0
-            ],
-            "rotationDeg": -1.8,
-            "scale": [
-              0.976,
-              1.034
-            ]
-          },
-          "componentTransforms": {
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
-                0,
-                -10.7
+                9,
+                78
               ],
-              "rotationDeg": -1.8,
+              "rotationDeg": -6,
+              "scale": [
+                0.86,
+                0.56
+              ],
               "pivotPx": [
-                204,
-                165
+                163,
+                95
               ]
             }
           },
@@ -30926,12 +30761,83 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -21.7,
-                -150.4
+                -25,
+                -1.8
               ],
-              "rotationDeg": 7.8,
-              "scale": 0.239,
-              "opacity": 0.556,
+              "scale": 0.68,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -25,
+                -1.8
+              ],
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "blink",
+          "rig": {
+            "scale": [
+              1,
+              0.969
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                -7,
+                45
+              ],
+              "rotationDeg": -43,
+              "scale": [
+                1,
+                0.255
+              ],
+              "pivotPx": [
+                213,
+                120
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                9,
+                78
+              ],
+              "rotationDeg": -6,
+              "scale": [
+                0.86,
+                0.56
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -37.5,
+                -4.5
+              ],
+              "rotationDeg": 11.7,
+              "scale": 0.637,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -11.6,
+                -8.6
+              ],
+              "rotationDeg": -12,
+              "scale": 0.516,
               "anchor": "hand_right"
             }
           ]
@@ -30940,26 +30846,102 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              2.9,
-              0
-            ],
-            "rotationDeg": -1.9,
             "scale": [
-              0.974,
-              1.037
+              1,
+              0.991
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -8.9
+              ],
+              "rotationDeg": 5,
+              "scale": [
+                1,
+                0.68
+              ],
+              "pivotPx": [
+                213,
+                166
+              ]
+            },
             "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                33,
+                14.1
+              ],
+              "scale": [
+                0.56,
+                0.86
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -50,
+                -4.3
+              ],
+              "rotationDeg": 23.3,
+              "scale": 0.593,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                1.8,
+                -15.4
+              ],
+              "rotationDeg": -24,
+              "scale": 0.472,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.007
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
               "offsetPx": [
                 0,
                 -11.7
               ],
-              "rotationDeg": -1.9,
+              "rotationDeg": 2.5,
+              "scale": [
+                1,
+                0.84
+              ],
               "pivotPx": [
-                204,
-                165
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                16.5,
+                -0.2
+              ],
+              "scale": [
+                0.78,
+                0.93
+              ],
+              "pivotPx": [
+                163,
+                95
               ]
             }
           },
@@ -30967,252 +30949,21 @@
             {
               "asset": "fx_mark_spark",
               "at": [
-                -17.3,
-                -151.7
+                -62.5,
+                -1.3
               ],
-              "rotationDeg": 15.6,
-              "scale": 0.45,
+              "rotationDeg": 35,
+              "scale": 0.55,
               "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
-            "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                -12.4,
-                -152
-              ],
-              "rotationDeg": 23.3,
-              "scale": 0.606,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
-            "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                -7.2,
-                -151.7
-              ],
-              "rotationDeg": 31.1,
-              "scale": 0.689,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
-            "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                -2,
-                -151.3
-              ],
-              "rotationDeg": 38.9,
-              "scale": 0.689,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
-            "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                3.2,
-                -151
-              ],
-              "rotationDeg": 46.7,
-              "scale": 0.606,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              3,
-              0
-            ],
-            "rotationDeg": -2,
-            "scale": [
-              0.973,
-              1.038
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -12
-              ],
-              "rotationDeg": -2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
-            {
-              "asset": "fx_mark_spark",
-              "at": [
-                8.5,
-                -150.7
-              ],
-              "rotationDeg": 54.4,
-              "scale": 0.45,
-              "anchor": "hand_right"
-            }
-          ]
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              2.6,
-              0
-            ],
-            "rotationDeg": -1.7,
-            "scale": [
-              0.977,
-              1.033
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                -10.4
-              ],
-              "rotationDeg": -1.7,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          },
-          "marks": [
+            },
             {
               "asset": "fx_mark_spark",
               "at": [
                 15.2,
-                -147.3
+                -22.2
               ],
-              "rotationDeg": 62.2,
-              "scale": 0.239,
-              "opacity": 0.556,
+              "rotationDeg": -36,
+              "scale": 0.428,
               "anchor": "hand_right"
             }
           ]
@@ -31221,26 +30972,518 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              1.3,
-              0
-            ],
-            "rotationDeg": -0.9,
             "scale": [
-              0.988,
+              1,
               1.017
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -13.4
+              ]
+            },
             "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -13.4
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -75,
+                4.7
+              ],
+              "rotationDeg": 46.7,
+              "scale": 0.507,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                28.6,
+                -29
+              ],
+              "rotationDeg": -48,
+              "scale": 0.384,
+              "opacity": 0.6,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.02
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -13.9
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -13.9
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -87.5,
+                13.5
+              ],
+              "rotationDeg": 58.3,
+              "scale": 0.463,
+              "opacity": 0.5,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.02
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -13.9
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -13.9
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -7
+              ],
+              "rotationDeg": 5,
+              "scale": [
+                1,
+                0.68
+              ],
+              "pivotPx": [
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                33,
+                16
+              ],
+              "scale": [
+                0.56,
+                0.86
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "blink",
+          "rig": {
+            "scale": [
+              1,
+              0.94
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                -7,
+                45
+              ],
+              "rotationDeg": -43,
+              "scale": [
+                1,
+                0.255
+              ],
+              "pivotPx": [
+                213,
+                120
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                9,
+                78
+              ],
+              "rotationDeg": -6,
+              "scale": [
+                0.86,
+                0.56
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -25,
+                -1.8
+              ],
+              "scale": 0.68,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -25,
+                -1.8
+              ],
+              "scale": 0.56,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "blink",
+          "rig": {
+            "scale": [
+              1,
+              0.969
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                -7,
+                45
+              ],
+              "rotationDeg": -43,
+              "scale": [
+                1,
+                0.255
+              ],
+              "pivotPx": [
+                213,
+                120
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                9,
+                78
+              ],
+              "rotationDeg": -6,
+              "scale": [
+                0.86,
+                0.56
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -37.5,
+                -4.5
+              ],
+              "rotationDeg": 11.7,
+              "scale": 0.637,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -11.6,
+                -8.6
+              ],
+              "rotationDeg": -12,
+              "scale": 0.516,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              0.991
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -4.1
+              ],
+              "rotationDeg": 5,
+              "scale": [
+                1,
+                0.68
+              ],
+              "pivotPx": [
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                33,
+                18.9
+              ],
+              "scale": [
+                0.56,
+                0.86
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -50,
+                -4.3
+              ],
+              "rotationDeg": 23.3,
+              "scale": 0.593,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                1.8,
+                -15.4
+              ],
+              "rotationDeg": -24,
+              "scale": 0.472,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.007
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
               "offsetPx": [
                 0,
                 -5.4
               ],
-              "rotationDeg": -0.9,
+              "rotationDeg": 3.9,
+              "scale": [
+                1,
+                0.751
+              ],
               "pivotPx": [
-                204,
-                165
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                25.7,
+                12.5
+              ],
+              "scale": [
+                0.658,
+                0.891
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -62.5,
+                -1.3
+              ],
+              "rotationDeg": 35,
+              "scale": 0.55,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                15.2,
+                -22.2
+              ],
+              "rotationDeg": -36,
+              "scale": 0.428,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.017
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -6.2
+              ],
+              "rotationDeg": 1.1,
+              "scale": [
+                1,
+                0.929
+              ],
+              "pivotPx": [
+                213,
+                166
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                7.3,
+                -1.1
+              ],
+              "scale": [
+                0.902,
+                0.969
+              ],
+              "pivotPx": [
+                163,
+                95
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -75,
+                4.7
+              ],
+              "rotationDeg": 46.7,
+              "scale": 0.507,
+              "anchor": "hand_right"
+            },
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                28.6,
+                -29
+              ],
+              "rotationDeg": -48,
+              "scale": 0.384,
+              "opacity": 0.6,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.02
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -6.5
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -6.5
+              ]
+            }
+          },
+          "marks": [
+            {
+              "asset": "fx_mark_spark",
+              "at": [
+                -87.5,
+                13.5
+              ],
+              "rotationDeg": 58.3,
+              "scale": 0.463,
+              "opacity": 0.5,
+              "anchor": "hand_right"
+            }
+          ]
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.019
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -5.4
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -5.4
               ]
             }
           }
@@ -31249,111 +31492,121 @@
           "bodyFrame": "stand",
           "faceState": "inherit",
           "rig": {
-            "offsetPx": [
-              0.1,
-              0
-            ],
-            "rotationDeg": -0.1,
             "scale": [
-              0.999,
+              1,
+              1.017
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                -2.2
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                -2.2
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.013
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                1
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.007
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                2
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
+              1.003
+            ]
+          },
+          "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                1.6
+              ]
+            },
+            "kid_blacksmith_front_hammer": {
+              "offsetPx": [
+                0,
+                1.6
+              ]
+            }
+          }
+        },
+        {
+          "bodyFrame": "stand",
+          "faceState": "inherit",
+          "rig": {
+            "scale": [
+              1,
               1.001
             ]
           },
           "componentTransforms": {
+            "kid_blacksmith_front_handle": {
+              "offsetPx": [
+                0,
+                0.5
+              ]
+            },
             "kid_blacksmith_front_hammer": {
               "offsetPx": [
                 0,
-                -0.4
-              ],
-              "rotationDeg": -0.1,
-              "pivotPx": [
-                204,
-                165
+                0.5
               ]
             }
           }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.3,
-              0
-            ],
-            "rotationDeg": 0.2,
-            "scale": [
-              1.003,
-              0.996
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                1.2
-              ],
-              "rotationDeg": 0.2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.2,
-              0
-            ],
-            "rotationDeg": 0.2,
-            "scale": [
-              1.002,
-              0.997
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                0.9
-              ],
-              "rotationDeg": 0.2,
-              "pivotPx": [
-                204,
-                165
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit",
-          "rig": {
-            "offsetPx": [
-              -0.1,
-              0
-            ],
-            "scale": [
-              1.001,
-              0.999
-            ]
-          },
-          "componentTransforms": {
-            "kid_blacksmith_front_hammer": {
-              "offsetPx": [
-                0,
-                0.3
-              ]
-            }
-          }
-        },
-        {
-          "bodyFrame": "stand",
-          "faceState": "inherit"
         },
         {
           "bodyFrame": "stand",

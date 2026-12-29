@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Horned anvil</title>
+  <g fill="none" stroke="#1a1a1a" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#809ba9" d="M24 163 L83 163 L83 155 L172 155 L172 176 L159 176 C131 192 146 204 188 207 L193 229 Q117 231 46 229 L51 208 C98 204 103 193 83 186 Q46 186 24 163Z"/>
+    <path fill="#d3e4e8" stroke-width="5" d="M84 157 H170 V168 H84Z"/>
+    <path stroke-width="5" d="M52 208 Q120 206 187 207"/>
+  </g>
+</svg>
