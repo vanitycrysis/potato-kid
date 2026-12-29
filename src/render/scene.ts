@@ -922,6 +922,18 @@ export class MapScene {
     return this.ghosts.length;
   }
 
+  /** Test hook: how many kids are drawn on the map that no longer are, or are drawn twice. */
+  get strayCount(): number {
+    const own = new Set<unknown>(this.ghosts.flatMap((g) => [g.view.root, g.view.under]));
+    for (const k of this.game.state.world.kids) {
+      const view = this.views.get(k.id);
+      if (view) own.add(view.root).add(view.under);
+    }
+    for (const c of this.fieldsView?.kidsDrawn ?? []) own.add(c);
+    if (this.step.kidDrawn) own.add(this.step.kidDrawn);
+    return this.kidLayer.children.filter((c) => c.label === KID && !own.has(c)).length;
+  }
+
   /** Test hook: world → screen for an arbitrary world point. */
   worldToScreen(x: number, y: number): { x: number; y: number } {
     const p = this.camera.toGlobal({ x, y });
@@ -2128,7 +2140,9 @@ export class MapScene {
         const cue = { childDrawn: false };
         for (const p of e.parents) {
           if (this.drag?.kidId === p.id) this.endHeld();
-          if (!this.away) this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
+          // Unseen, they are gone at once: left drawn, they stood there stuck for good (owner, D-140).
+          if (this.away) this.removeView(p.id);
+          else this.ghostView(p, { x: e.child.x, y: e.child.y }, cue);
         }
         this.addView(e.child, (child) => {
           cue.childDrawn = true;

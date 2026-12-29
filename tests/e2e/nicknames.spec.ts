@@ -281,6 +281,7 @@ test('opening and closing rare cards never piles up watched sleeves (Codex revie
   await page.waitForTimeout(100);
   const at = await page.evaluate((i) => window.__PK__!.screenPointOf(i)!, id);
   await page.mouse.click(at.x, at.y - 20);
-  await page.waitForTimeout(100);
-  expect(await page.evaluate(() => window.__PK__!.watchedSleeves())).toBe(1);
+  await expect(page.getByRole('dialog', { name: 'Rainbow Kid' }).locator('.portrait-sleeve')).toHaveCount(1);
+  // The card before may still be on its way out, longer on a slow computer; piled-up ones never go.
+  await expect.poll(() => page.evaluate(() => window.__PK__!.watchedSleeves())).toBe(1);
 });

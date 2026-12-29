@@ -345,9 +345,10 @@ test('what the garden did meanwhile is not acted out later (Codex review, #179)'
     const box = pk.kids().find((k) => k.id === one)!.box;
     pk.debugAdd!('water', 1300 + (box.right - box.left) + 2, 3300, { body: 'round', scale: 1 });
     for (let i = 0; i < 200 && pk.kids().length !== before + 1; i++) await new Promise((r) => setTimeout(r, 20));
-    return { fused: pk.kids().length === before + 1, ghosts: pk.ghosts!() };
+    return { fused: pk.kids().length === before + 1, ghosts: pk.ghosts!(), strays: pk.strays!() };
   });
-  expect(ghosts).toEqual({ fused: true, ghosts: 0 });
+  // The two are gone from the map too: left drawn, they stood there stuck (owner, D-140).
+  expect(ghosts).toEqual({ fused: true, ghosts: 0, strays: 0 });
 });
 
 for (const [name, width, height] of [['a wide low screen', 844, 390], ['a small phone', 320, 568]] as const)

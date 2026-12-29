@@ -109,12 +109,28 @@ test('a heart that fills in the garden brings a note, which opens the kind in th
   await shot(page, 'friend-rise');
   const note = page.locator('.heart-note');
   // The card about what it ate has its few seconds first.
-  await expect(note).toBeVisible({ timeout: 15_000 });
-  await expect(note).toContainText('Flower Kid');
-  await expect(note).toContainText('New story');
-  await page.waitForTimeout(600);
-  await shot(page, 'friend-note');
-  await note.click();
+  if (process.env.WISH_SHOTS) {
+    await expect(note).toBeVisible({ timeout: 15_000 });
+    await page.waitForTimeout(600);
+    await shot(page, 'friend-note');
+  }
+  // It is up for a few seconds, and a click of Playwright's takes several frames: on a computer that
+  // draws one a second it comes too late. So it is read, seen to be uncovered and pressed in one go.
+  const said = await page.waitForFunction(
+    () => {
+      const n = document.querySelector<HTMLElement>('.heart-note');
+      if (!n) return null;
+      const r = n.getBoundingClientRect();
+      if (!n.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) return null;
+      const text = n.textContent!;
+      n.click();
+      return text;
+    },
+    null,
+    { timeout: 30_000 },
+  );
+  expect(await said.jsonValue()).toContain('Flower Kid');
+  expect(await said.jsonValue()).toContain('New story');
   const dex = page.getByRole('dialog', { name: 'Potato-Dex' });
   await expect(dex.getByRole('button', { name: 'My story' })).toBeVisible();
 });

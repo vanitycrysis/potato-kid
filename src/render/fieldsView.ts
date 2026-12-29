@@ -191,6 +191,11 @@ export class FieldsView {
     });
   }
 
+  /** Test hook: what the kids at work are drawn in. */
+  get kidsDrawn(): Container[] {
+    return this.nodes.flatMap((n) => [...n.views.values()].map((v) => v.root));
+  }
+
   private create(i: number, site: FarmField): FieldNode {
     const bed = this.sheet.sprite('field');
     bed.position.set(site.worldGround[0], site.worldGround[1]);
