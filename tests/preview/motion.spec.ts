@@ -13,7 +13,7 @@ const TYPE = process.env.PK_TYPE ?? 'plain';
 const BODY = process.env.PK_BODY ?? 'round';
 const FACE = process.env.PK_FACE ?? 'classic';
 const motion = JSON.parse(readFileSync('assets/data/kid_motion_v1.json', 'utf8')) as { fps: number; clips: Record<string, { frames: unknown[] }>; habits: Record<string, string> };
-/** A patch of the v5 map where a 5 x 4 grid stands clear of scenery (as in ingame.spec.ts). */
+/** The kids stand in a grid on plain paper: nothing of the map is drawn or in their way (`open=1`). */
 const GRID = { x: 1100, y: 3000 };
 const CELLS = 20;
 
@@ -33,7 +33,7 @@ for (const name of clips) {
       const page = await browser.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 3 });
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
-      await page.goto('/?seed=34&debug=1&calm=1');
+      await page.goto('/?seed=34&debug=1&calm=1&open=1');
       await page.waitForFunction(() => window.__PK__?.ready === true);
       await page.evaluate(
         ({ type, body, face, clip, frames, fps, g }) => {
@@ -52,6 +52,7 @@ for (const name of clips) {
       await page.waitForFunction(() => window.__PK__!.kids().every((k) => !!window.__PK__!.presentationOf(k.id)), undefined, { timeout: 60_000 });
       // And in its habit's own frames, which load after its stand.
       await page.waitForFunction(() => window.__PK__!.kids().every((k) => !window.__PK__!.drawnOf!(k.id)?.poseMissing), undefined, { timeout: 60_000 });
+      await page.evaluate(() => window.__PK__!.debugPlainGround!());
       await page.waitForTimeout(900);
       await page.screenshot({ path: `${OUT}/motion-${name.replace(':', '-')}-${type}-${BODY}${face}${sheet ? `-${sheet + 1}` : ''}.png` });
       expect(errors).toEqual([]);

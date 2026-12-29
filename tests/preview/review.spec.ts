@@ -13,7 +13,7 @@ const rig = JSON.parse(readFileSync('assets/data/kid_rig_v2.json', 'utf8')) as {
 const bodies = Object.keys(rig.appearance.bodyWeights);
 const faces = Object.keys(rig.appearance.faceWeights);
 
-/** A patch of the v5 map where the grid stands clear of scenery (as in ingame.spec.ts). */
+/** The kids stand in a grid on plain paper: nothing of the map is drawn or in their way (`open=1`). */
 const GRID = { x: 1100, y: 3000 };
 
 test.skip(types.length === 0, 'set PK_REVIEW to the type ids to capture');
@@ -24,7 +24,7 @@ for (const type of types) {
     const page = await browser.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 3 });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto('/?seed=34&debug=1&calm=1');
+    await page.goto('/?seed=34&debug=1&calm=1&open=1');
     await page.waitForFunction(() => window.__PK__?.ready === true);
     // One type per capture: two different types side by side could be a recipe and fuse.
     const placed = await page.evaluate(
@@ -40,6 +40,7 @@ for (const type of types) {
     // Every kid drawn (a costume loads when its type first appears), then a moment to settle: on a
     // slow machine a fixed wait alone captured an empty map.
     await page.waitForFunction(() => window.__PK__!.kids().every((k) => !!window.__PK__!.presentationOf(k.id)), undefined, { timeout: 60_000 });
+    await page.evaluate(() => window.__PK__!.debugPlainGround!());
     await page.waitForTimeout(900);
     await page.screenshot({ path: `${OUT}/${type}.png` });
     await page.addStyleTag({ content: 'html{filter:grayscale(1)}' });

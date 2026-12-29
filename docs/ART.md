@@ -65,7 +65,7 @@ The plain kid, as the game draws it: four bodies across, four faces down. Take a
 | `PK_REVIEW=<ids> npx playwright test -c playwright.preview.config.ts review.spec` | Captures those kids through the engine, every body with every face, colour and grey, into `.review/` |
 | `PK_MOTION=<clips> [PK_TYPE=<id>] [PK_BODY=<body>] [PK_FACE=<face>] npx playwright test -c playwright.preview.config.ts motion.spec` | Captures every frame of those clips through the engine, twenty to a sheet, with the event effects that play over them. `habit:<id>` shows a kid's own habit |
 
-Build first (`npm run build`): the preview captures run against `dist/`. The debug hook behind `motion.spec` is `window.__PK__.debugPose(kidId, clip, seconds)`.
+Build first (`npm run build`): the preview captures run against `dist/`. They draw only the kids, on plain paper: no scenery, birds or weather. The debug hook behind `motion.spec` is `window.__PK__.debugPose(kidId, clip, seconds)`.
 
 The checker is a floor under the review, not the review. It cannot judge whether a grip convinces, how a costume reads, or whether a motion reads as what it is meant to be.
 
